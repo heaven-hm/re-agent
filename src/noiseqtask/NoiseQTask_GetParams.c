@@ -3,7 +3,7 @@
  *
  * Name      : NoiseQTask_GetParams
  * Module    : noiseqtask
- * Signature : void NoiseQTask_GetParams(NoiseQTask * n, void ** arg2)
+ * Signature : void NoiseQTask_GetParams(NoiseQTask * noiseQTask, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "noiseqtask.h"
 
-void NoiseQTask_GetParams(NoiseQTask * n, void ** arg2)
+void NoiseQTask_GetParams(NoiseQTask * noiseQTask, void ** dataPtr)
 {
-  rt_native_method_enter(0x005203F0u, "NoiseQTask_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(n)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t num = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x005203F0u, "NoiseQTask_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(noiseQTask)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t num = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((noiseQTask)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_00a8383c;
   return;
 

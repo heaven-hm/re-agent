@@ -3,7 +3,7 @@
  *
  * Name      : Rain_UpdateGrid
  * Module    : fx
- * Signature : void Rain_UpdateGrid(Rain * r)
+ * Signature : void Rain_UpdateGrid(Rain * rain)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void Rain_UpdateGrid(Rain * r)
+void Rain_UpdateGrid(Rain * rain)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  int32_t result = (int32_t)igi_guest_addr((const void *)(rain));
   double doubleValue1;
   uint32_t uintValue2;
   bool byteValue3;

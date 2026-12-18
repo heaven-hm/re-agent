@@ -14,11 +14,11 @@ extern "C" {
 #endif
 
 void Hatch_Close(void);
-void Hatch_Create(PlanePart * o, MagicCreateArg * arg);
+void Hatch_Create(PlanePart * planePart, MagicCreateArg * arg);
 void Hatch_Init(void);
 uint32_t Hatch_LoadParameters();
-void Hatch_ParseDef(void * arg1, DefParseArg * a);
-void Hatch_Run(PlanePart * o);
+void Hatch_ParseDef(void * dataPtr, DefParseArg * defParseArg);
+void Hatch_Run(PlanePart * planePart);
 #ifdef __cplusplus
 }
 #endif

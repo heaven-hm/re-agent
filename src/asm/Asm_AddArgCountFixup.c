@@ -3,7 +3,7 @@
  *
  * Name      : Asm_AddArgCountFixup
  * Module    : asm
- * Signature : AsmRef * Asm_AddArgCountFixup(QvmAsm * a, int pos)
+ * Signature : AsmRef * Asm_AddArgCountFixup(QvmAsm * qvmAsm, int pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "asm.h"
 
-AsmRef * Asm_AddArgCountFixup(QvmAsm * a, int pos)
+AsmRef * Asm_AddArgCountFixup(QvmAsm * qvmAsm, int pos)
 {
-  rt_native_method_enter(0x004BADC0u, "Asm_AddArgCountFixup", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(a)), (uint64_t)(uint32_t)(pos));
-  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
+  rt_native_method_enter(0x004BADC0u, "Asm_AddArgCountFixup", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvmAsm)), (uint64_t)(uint32_t)(pos));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvmAsm)))));
   uint32_t position = (uint32_t)(pos);
   uint32_t * alloc;
 

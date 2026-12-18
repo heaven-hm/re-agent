@@ -3,7 +3,7 @@
  *
  * Name      : Voice_Update
  * Module    : sound
- * Signature : char Voice_Update(Voice * v)
+ * Signature : char Voice_Update(Voice * voice)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-char Voice_Update(Voice * v)
+char Voice_Update(Voice * voice)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(voice));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

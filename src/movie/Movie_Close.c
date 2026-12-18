@@ -3,7 +3,7 @@
  *
  * Name      : Movie_Close
  * Module    : movie
- * Signature : void Movie_Close(Movie * m)
+ * Signature : void Movie_Close(Movie * movie)
  * Evidence  : CFG gate PASS, structural score 0.636, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "movie.h"
 
-void Movie_Close(Movie * m)
+void Movie_Close(Movie * movie)
 {
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(movie));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t * ptrVal3;

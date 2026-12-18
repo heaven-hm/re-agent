@@ -3,7 +3,7 @@
  *
  * Name      : Gun_CollFilter
  * Module    : weapon
- * Signature : void Gun_CollFilter(Gun * g, char * msg)
+ * Signature : void Gun_CollFilter(Gun * gun, char * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void Gun_CollFilter(Gun * g, char * msg)
+void Gun_CollFilter(Gun * gun, char * msg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
   uint8_t * message = (uint8_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   char charValue2;

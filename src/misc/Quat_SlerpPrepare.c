@@ -3,7 +3,7 @@
  *
  * Name      : Quat_SlerpPrepare
  * Module    : misc
- * Signature : void Quat_SlerpPrepare(char * arg1, float * arg2, float * arg3, const Quat * a, const Quat * b)
+ * Signature : void Quat_SlerpPrepare(char * text, float * floatPtr, float * floatPtr2, const Quat * quat, const Quat * quat2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "misc.h"
 
-void Quat_SlerpPrepare(char * arg1, float * arg2, float * arg3, const Quat * a, const Quat * b)
+void Quat_SlerpPrepare(char * text, float * floatPtr, float * floatPtr2, const Quat * quat, const Quat * quat2)
 {
-  uint8_t * flip = (uint8_t *)igi_ptr((uintptr_t)(arg1));
-  float * angle = (float *)igi_ptr((uintptr_t)(arg2));
-  float * inv_sin = (float *)igi_ptr((uintptr_t)(arg3));
-  uint32_t valueA = (uint32_t)igi_guest_addr((const void *)(a));
-  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(b));
+  uint8_t * flip = (uint8_t *)igi_ptr((uintptr_t)(text));
+  float * angle = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * inv_sin = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  uint32_t valueA = (uint32_t)igi_guest_addr((const void *)(quat));
+  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(quat2));
   float floatValue1;
   long double floatValue2;
 

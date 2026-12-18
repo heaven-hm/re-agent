@@ -3,7 +3,7 @@
  *
  * Name      : Display_SetClearColor
  * Module    : display
- * Signature : uint32_t Display_SetClearColor(uint32_t result, uint32_t group, uint32_t valueB)
+ * Signature : uint32_t Display_SetClearColor(uint32_t red, uint32_t green, uint32_t blue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "display.h"
 
-uint32_t Display_SetClearColor(uint32_t result, uint32_t group, uint32_t valueB)
+uint32_t Display_SetClearColor(uint32_t red, uint32_t green, uint32_t blue)
 {
-  rt_native_method_enter(0x00491E70u, "Display_SetClearColor", 3u, (uint64_t)(uint32_t)(result), (uint64_t)(uint32_t)(group), (uint64_t)(uint32_t)(valueB));
-  globalData_00bcadf0 = result & 0xff;
-  globalData_00bcadf4 = group & 0xff;
-  globalData_00bcadf8 = valueB & 0xff;
+  rt_native_method_enter(0x00491E70u, "Display_SetClearColor", 3u, (uint64_t)(uint32_t)(red), (uint64_t)(uint32_t)(green), (uint64_t)(uint32_t)(blue));
+  globalData_00bcadf0 = red & 0xff;
+  globalData_00bcadf4 = green & 0xff;
+  globalData_00bcadf8 = blue & 0xff;
   return 0;
 }

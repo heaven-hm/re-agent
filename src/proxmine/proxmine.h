@@ -14,12 +14,12 @@ extern "C" {
 #endif
 
 void ProxMine_Close(void);
-void ProxMine_Config(void * arg1, WeaponConfigMsg * m);
-void ProxMine_Create(Gun * g, void * arg2);
-void ProxMine_Move(Gun * g, GunMoveMsg * m);
+void ProxMine_Config(void * dataPtr, WeaponConfigMsg * weaponConfigMsg);
+void ProxMine_Create(Gun * gun, void * dataPtr);
+void ProxMine_Move(Gun * gun, GunMoveMsg * gunMoveMsg);
 void ProxMine_Open(void);
-void ProxMine_ReadArgs(void * arg1, WeaponInitArgs * a);
-void ProxMine_Use(Gun * g, WeaponUseMsg * msg);
+void ProxMine_ReadArgs(void * dataPtr, WeaponInitArgs * weaponInitArgs);
+void ProxMine_Use(Gun * gun, WeaponUseMsg * msg);
 #ifdef __cplusplus
 }
 #endif

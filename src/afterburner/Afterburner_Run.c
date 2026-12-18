@@ -3,7 +3,7 @@
  *
  * Name      : Afterburner_Run
  * Module    : afterburner
- * Signature : void Afterburner_Run(Part * o)
+ * Signature : void Afterburner_Run(Part * part)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "afterburner.h"
 
-void Afterburner_Run(Part * o)
+void Afterburner_Run(Part * part)
 {
-  double object = (double)igi_guest_addr((const void *)(o));
+  double object = (double)igi_guest_addr((const void *)(part));
   int32_t * ptrVal1;
   float floatValue2;
   int32_t intValue3;

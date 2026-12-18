@@ -3,7 +3,7 @@
  *
  * Name      : Script_DeleteSymbol
  * Module    : script
- * Signature : void Script_DeleteSymbol(const char * arg1)
+ * Signature : void Script_DeleteSymbol(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-void Script_DeleteSymbol(const char * arg1)
+void Script_DeleteSymbol(const char * text)
 {
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
   uint32_t uintValue1;
   int32_t symbol;
 

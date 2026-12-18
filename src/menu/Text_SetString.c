@@ -3,7 +3,7 @@
  *
  * Name      : Text_SetString
  * Module    : menu
- * Signature : void Text_SetString(Text * t, const char * s)
+ * Signature : void Text_SetString(Text * text2, const char * text3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void Text_SetString(Text * t, const char * s)
+void Text_SetString(Text * text2, const char * text3)
 {
-  rt_native_method_enter(0x004B6E90u, "Text_SetString", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
-  uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(t));
-  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  rt_native_method_enter(0x004B6E90u, "Text_SetString", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text3)));
+  uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(text2));
+  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text3)))));
   Grid_Clear(((Grid *)igi_ptr((uintptr_t)((*task)))));
   Grid_Print(((Grid *)igi_ptr((uintptr_t)((*task)))), ((const char *)igi_ptr((uintptr_t)((text)))), (int)(0), (int)(0));
   return;

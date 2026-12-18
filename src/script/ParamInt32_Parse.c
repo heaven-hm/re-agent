@@ -3,7 +3,7 @@
  *
  * Name      : ParamInt32_Parse
  * Module    : script
- * Signature : void ParamInt32_Parse(int * v, ParamCursor * c)
+ * Signature : void ParamInt32_Parse(int * intPtr, ParamCursor * paramCursor)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-void ParamInt32_Parse(int * v, ParamCursor * c)
+void ParamInt32_Parse(int * intPtr, ParamCursor * paramCursor)
 {
-  rt_native_method_enter(0x004F00B0u, "ParamInt32_Parse", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(v));
-  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(c));
+  rt_native_method_enter(0x004F00B0u, "ParamInt32_Parse", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramCursor)));
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(paramCursor));
   uint32_t argInt;
 
   ParamCursor_Need(((ParamCursor *)igi_ptr((uintptr_t)((count)))), (int)(1));

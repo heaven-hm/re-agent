@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_FaceTo
  * Module    : human
- * Signature : char HumanAI_FaceTo(HumanAI * ai, const Vec3d * pos, float arg3, char arg4)
+ * Signature : char HumanAI_FaceTo(HumanAI * humanAI, const Vec3d * pos, float floatValue, char character)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-char HumanAI_FaceTo(HumanAI * ai, const Vec3d * pos, float arg3, char arg4)
+char HumanAI_FaceTo(HumanAI * humanAI, const Vec3d * pos, float floatValue, char character)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
   uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
-  uint32_t tol = (uint32_t)(arg3);
-  uint32_t flat = (uint32_t)(arg4);
+  uint32_t tol = (uint32_t)(floatValue);
+  uint32_t flat = (uint32_t)(character);
   *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3ec8)))) = 0x40490fdb;
   *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3ecc)))) = 0x40490fdb;
   HumanAI_TurnTo((HumanAI *)(uintptr_t)(aiState), (const Vec3d *)(uintptr_t)(position), (float)(tol), (char)(flat));

@@ -3,7 +3,7 @@
  *
  * Name      : MineField_Explode
  * Module    : object
- * Signature : void MineField_Explode(MineField * m)
+ * Signature : void MineField_Explode(MineField * mineField)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void MineField_Explode(MineField * m)
+void MineField_Explode(MineField * mineField)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(mineField));
   int32_t byId;
   uint32_t stackUint_60;
   uint8_t localVar_58 [80];

@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_Angle
  * Module    : core
- * Signature : long double Vec3d_Angle(const Vec3d * a, const Vec3d * b)
+ * Signature : long double Vec3d_Angle(const Vec3d * vec3D, const Vec3d * vec3D2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-long double Vec3d_Angle(const Vec3d * a, const Vec3d * b)
+long double Vec3d_Angle(const Vec3d * vec3D, const Vec3d * vec3D2)
 {
-  double * valueA = (double *)igi_ptr((uintptr_t)(a));
-  double * valueB = (double *)igi_ptr((uintptr_t)(b));
+  double * valueA = (double *)igi_ptr((uintptr_t)(vec3D));
+  double * valueB = (double *)igi_ptr((uintptr_t)(vec3D2));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;

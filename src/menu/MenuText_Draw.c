@@ -3,7 +3,7 @@
  *
  * Name      : MenuText_Draw
  * Module    : menu
- * Signature : void MenuText_Draw(MenuText * mt)
+ * Signature : void MenuText_Draw(MenuText * menuText)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void MenuText_Draw(MenuText * mt)
+void MenuText_Draw(MenuText * menuText)
 {
-  double material = (double)igi_guest_addr((const void *)(mt));
+  double material = (double)igi_guest_addr((const void *)(menuText));
   float floatValue1;
   float floatValue2;
   float floatValue3;

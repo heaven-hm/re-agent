@@ -3,7 +3,7 @@
  *
  * Name      : FadeOut_FreeScene
  * Module    : fadeout
- * Signature : void FadeOut_FreeScene(FadeOut * f)
+ * Signature : void FadeOut_FreeScene(FadeOut * fadeOut)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fadeout.h"
 
-void FadeOut_FreeScene(FadeOut * f)
+void FadeOut_FreeScene(FadeOut * fadeOut)
 {
-  rt_native_method_enter(0x004E92B0u, "FadeOut_FreeScene", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(f)));
-  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
+  rt_native_method_enter(0x004E92B0u, "FadeOut_FreeScene", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(fadeOut)));
+  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fadeOut)))));
   Scene_Free(((Scene *)igi_ptr((uintptr_t)((filePtr + 0x30)))));
   return;
 

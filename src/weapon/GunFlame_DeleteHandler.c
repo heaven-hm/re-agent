@@ -3,7 +3,7 @@
  *
  * Name      : GunFlame_DeleteHandler
  * Module    : weapon
- * Signature : void GunFlame_DeleteHandler(GunPart * p)
+ * Signature : void GunFlame_DeleteHandler(GunPart * gunPart)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "weapon.h"
 
-void GunFlame_DeleteHandler(GunPart * p)
+void GunFlame_DeleteHandler(GunPart * gunPart)
 {
-  rt_native_method_enter(0x004776A0u, "GunFlame_DeleteHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)));
-  uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
+  rt_native_method_enter(0x004776A0u, "GunFlame_DeleteHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gunPart)));
+  uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunPart)))));
   uint32_t listeners;
 
   listeners = Camera_GetListeners();
-  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((listeners)))))))), ((void *)igi_ptr((uintptr_t)((p)))));
+  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((listeners)))))))), ((void *)igi_ptr((uintptr_t)((gunPart)))));
   return;
 
 }

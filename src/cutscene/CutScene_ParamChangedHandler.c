@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_ParamChangedHandler
  * Module    : cutscene
- * Signature : void CutScene_ParamChangedHandler(CutScene * c, const char * arg2)
+ * Signature : void CutScene_ParamChangedHandler(CutScene * cutScene, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "cutscene.h"
 
-void CutScene_ParamChangedHandler(CutScene * c, const char * arg2)
+void CutScene_ParamChangedHandler(CutScene * cutScene, const char * text)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
-  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(cutScene));
+  char * arg = (char *)igi_ptr((uintptr_t)(text));
   int32_t * ptrVal1;
   uint32_t changedEvent;
   uint32_t * uintPtr3;

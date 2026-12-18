@@ -3,7 +3,7 @@
  *
  * Name      : RadarDish_GetSoundSource
  * Module    : radardish
- * Signature : void RadarDish_GetSoundSource(RadarDish * r, void ** arg2)
+ * Signature : void RadarDish_GetSoundSource(RadarDish * radarDish, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "radardish.h"
 
-void RadarDish_GetSoundSource(RadarDish * r, void ** arg2)
+void RadarDish_GetSoundSource(RadarDish * radarDish, void ** dataPtr)
 {
-  rt_native_method_enter(0x00449270u, "RadarDish_GetSoundSource", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(r)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((r)))));
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00449270u, "RadarDish_GetSoundSource", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(radarDish)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((radarDish)))));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = result + 0x20;
   out[1] = result + 0x70;
   out[2] = *((int32_t *)igi_ptr((uintptr_t)((result + 0x178))));

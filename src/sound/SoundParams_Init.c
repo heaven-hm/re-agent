@@ -3,7 +3,7 @@
  *
  * Name      : SoundParams_Init
  * Module    : sound
- * Signature : void SoundParams_Init(SoundParams * p)
+ * Signature : void SoundParams_Init(SoundParams * soundParams)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void SoundParams_Init(SoundParams * p)
+void SoundParams_Init(SoundParams * soundParams)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(soundParams));
   SoundParams_InitBasic((SoundParams *)(uintptr_t)(param));
   *(uint32_t *)(param + 0x20) = 0;
   *(uint32_t *)(param + 0x28) = 0;

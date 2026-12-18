@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_Draw
  * Module    : menu
- * Signature : void StatusMessageScreen_Draw(StatusMessageScreen * s)
+ * Signature : void StatusMessageScreen_Draw(StatusMessageScreen * statusMessageScreen)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_Draw(StatusMessageScreen * s)
+void StatusMessageScreen_Draw(StatusMessageScreen * statusMessageScreen)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(statusMessageScreen));
   float floatValue1;
   int32_t mode;
   int32_t mode2;

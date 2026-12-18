@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_Create
  * Module    : menu
- * Signature : void ComputerHilight_Create(ComputerHilight * h)
+ * Signature : void ComputerHilight_Create(ComputerHilight * computerHilight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ComputerHilight_Create(ComputerHilight * h)
+void ComputerHilight_Create(ComputerHilight * computerHilight)
 {
-  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerHilight)))));
   VarString_Init(((VarString *)igi_ptr((uintptr_t)((handle + 0x38)))));
   *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x8c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x88)))) = 0;

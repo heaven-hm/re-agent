@@ -3,7 +3,7 @@
  *
  * Name      : LevelTimer_ParamsChanged
  * Module    : core
- * Signature : void LevelTimer_ParamsChanged(LevelTimer * t, const char * arg2)
+ * Signature : void LevelTimer_ParamsChanged(LevelTimer * levelTimer, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void LevelTimer_ParamsChanged(LevelTimer * t, const char * arg2)
+void LevelTimer_ParamsChanged(LevelTimer * levelTimer, const char * text)
 {
-  int32_t timeValue = (int32_t)igi_guest_addr((const void *)(t));
-  char * name = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t timeValue = (int32_t)igi_guest_addr((const void *)(levelTimer));
+  char * name = (char *)igi_ptr((uintptr_t)(text));
   int32_t * ptrVal1;
   uint32_t changedEvent;
   uint32_t * uintPtr3;

@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_AddMaskType
  * Module    : ai
- * Signature : int AIDetection_AddMaskType(uint16_t arg1)
+ * Signature : int AIDetection_AddMaskType(uint16_t uint16Value)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-int AIDetection_AddMaskType(uint16_t arg1)
+int AIDetection_AddMaskType(uint16_t uint16Value)
 {
-  uint32_t type = (uint32_t)(arg1);
+  uint32_t type = (uint32_t)(uint16Value);
   int16_t * shortPtr1;
   int32_t intValue2;
 

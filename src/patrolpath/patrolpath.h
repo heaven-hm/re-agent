@@ -13,14 +13,14 @@
 extern "C" {
 #endif
 
-void PatrolPath_Changed(PatrolPath * p);
+void PatrolPath_Changed(PatrolPath * patrolPath);
 void PatrolPath_Close(void);
-int PatrolPath_CountCommands(PatrolPath * p);
-void PatrolPath_Create(PatrolPath * p);
-void PatrolPath_Delete(PatrolPath * p);
-PatrolPath * PatrolPath_Find(int id);
-PatrolPath * PatrolPath_FromNode(Node * n);
-void PatrolPath_GetParams(PatrolPath * p, void ** arg2);
+int PatrolPath_CountCommands(PatrolPath * patrolPath);
+void PatrolPath_Create(PatrolPath * patrolPath);
+void PatrolPath_Delete(PatrolPath * patrolPath);
+PatrolPath * PatrolPath_Find(int intValue);
+PatrolPath * PatrolPath_FromNode(Node * node);
+void PatrolPath_GetParams(PatrolPath * patrolPath, void ** dataPtr);
 void PatrolPath_Open(void);
 #ifdef __cplusplus
 }

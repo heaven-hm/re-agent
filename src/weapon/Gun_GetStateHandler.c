@@ -3,7 +3,7 @@
  *
  * Name      : Gun_GetStateHandler
  * Module    : weapon
- * Signature : void Gun_GetStateHandler(Gun * g, char ** arg2)
+ * Signature : void Gun_GetStateHandler(Gun * gun, char ** text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "weapon.h"
 
-void Gun_GetStateHandler(Gun * g, char ** arg2)
+void Gun_GetStateHandler(Gun * gun, char ** text)
 {
-  rt_native_method_enter(0x00478A80u, "Gun_GetStateHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00478A80u, "Gun_GetStateHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun)))));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(text));
   *out = group + 0xf4;
   return;
 

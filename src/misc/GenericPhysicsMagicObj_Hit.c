@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsMagicObj_Hit
  * Module    : misc
- * Signature : void GenericPhysicsMagicObj_Hit(PhysObj * o, HitMsg * msg)
+ * Signature : void GenericPhysicsMagicObj_Hit(PhysObj * physObj, HitMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void GenericPhysicsMagicObj_Hit(PhysObj * o, HitMsg * msg)
+void GenericPhysicsMagicObj_Hit(PhysObj * physObj, HitMsg * msg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(physObj));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   float floatValue2;

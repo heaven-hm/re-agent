@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Delete
  * Module    : vehicle
- * Signature : void Wheel_Delete(Wheel * w)
+ * Signature : void Wheel_Delete(Wheel * wheel)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Wheel_Delete(Wheel * w)
+void Wheel_Delete(Wheel * wheel)
 {
-  rt_native_method_enter(0x00430170u, "Wheel_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(w)));
-  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((w)))));
+  rt_native_method_enter(0x00430170u, "Wheel_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(wheel)));
+  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((wheel)))));
   int32_t intValue1;
   int16_t type;
 

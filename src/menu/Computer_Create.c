@@ -3,7 +3,7 @@
  *
  * Name      : Computer_Create
  * Module    : menu
- * Signature : void Computer_Create(Computer * t)
+ * Signature : void Computer_Create(Computer * computer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void Computer_Create(Computer * t)
+void Computer_Create(Computer * computer)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(computer));
   int32_t mapEnabled;
   uint32_t find;
   long double hour;

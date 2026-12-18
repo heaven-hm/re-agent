@@ -3,7 +3,7 @@
  *
  * Name      : Cursor_CreateHandler
  * Module    : cursor
- * Signature : void Cursor_CreateHandler(Cursor * c, void * owner)
+ * Signature : void Cursor_CreateHandler(Cursor * cursor, void * owner)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,20 +14,20 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "cursor.h"
+#include "../us_guest_types.h"
 
-void Cursor_CreateHandler(Cursor * c, void * owner)
+void Cursor_CreateHandler(Cursor * cursor, void * owner)
 {
-  rt_native_method_enter(0x00424C10u, "Cursor_CreateHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(owner)));
-  int32_t param1 = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
-  uint32_t param2 = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((owner)))));
-  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x20)))) = param2;
-  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x34)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x24)))) = 0x140;
-  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x28)))) = 0xf0;
-  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x2c)))) = 0xfffffffe;
-  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x30)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x38)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x3c)))) = 0;
+  rt_native_method_enter(0x00424C10u, "Cursor_CreateHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cursor)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(owner)));
+  GuestCursor *self = (GuestCursor *)igi_ptr((uintptr_t)(cursor));
+  self->owner = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(owner))));
+  self->sprite = 0;
+  self->x = 0x140;
+  self->y = 0xF0;
+  self->hotX = -2;
+  self->hotY = 0;
+  self->prevButtons = 0;
+  self->buttons = 0;
   return;
 
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Display_AddFrameCallback
  * Module    : display
- * Signature : uint32_t Display_AddFrameCallback(uint32_t param1)
+ * Signature : uint32_t Display_AddFrameCallback(uint32_t callback)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "display.h"
 
-uint32_t Display_AddFrameCallback(uint32_t param1)
+uint32_t Display_AddFrameCallback(uint32_t callback)
 {
-  rt_native_method_enter(0x004916C0u, "Display_AddFrameCallback", 1u, (uint64_t)(uint32_t)(param1));
-  Display_AddCallback(param1,&globalData_00bcae00);
+  rt_native_method_enter(0x004916C0u, "Display_AddFrameCallback", 1u, (uint64_t)(uint32_t)(callback));
+  Display_AddCallback(callback, ((void *)igi_ptr((uintptr_t)((int32_t *)&globalData_00bcae00))));
   return 0;
 }

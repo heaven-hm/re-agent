@@ -3,7 +3,7 @@
  *
  * Name      : Rain_DrawCell
  * Module    : fx
- * Signature : void Rain_DrawCell(RainDrawItem * it)
+ * Signature : void Rain_DrawCell(RainDrawItem * rainDrawItem)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void Rain_DrawCell(RainDrawItem * it)
+void Rain_DrawCell(RainDrawItem * rainDrawItem)
 {
-  int32_t * item = (int32_t *)igi_ptr((uintptr_t)(it));
+  int32_t * item = (int32_t *)igi_ptr((uintptr_t)(rainDrawItem));
   double doubleValue1;
   double * doublePtr2;
   int32_t intValue3;

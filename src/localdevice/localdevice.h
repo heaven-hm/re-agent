@@ -13,23 +13,23 @@
 extern "C" {
 #endif
 
-int LocalDevice_Close(int arg1, LocalFile * f);
+int LocalDevice_Close(int intValue, LocalFile * localFile);
 uint32_t LocalDevice_Control();
-int LocalDevice_Delete(int arg1, const char * arg2);
+int LocalDevice_Delete(int intValue, const char * text);
 uint32_t LocalDevice_EnumDir();
-int LocalDevice_Eof(int arg1, LocalFile * f);
-int LocalDevice_GetError(int arg1, LocalFile * f);
-int LocalDevice_GetTime(int arg1, FILETIME * arg2, const char * arg3);
-int LocalDevice_GetUnused(int arg1, LocalFile * f);
-int LocalDevice_Init(const char * arg1);
-LocalFile * LocalDevice_Open(int arg1, const char * arg2, int arg3);
-int LocalDevice_Read(int arg1, LocalFile * f, void * buf, int arg4);
+int LocalDevice_Eof(int intValue, LocalFile * localFile);
+int LocalDevice_GetError(int intValue, LocalFile * localFile);
+int LocalDevice_GetTime(int intValue, FILETIME * filetime, const char * text);
+int LocalDevice_GetUnused(int intValue, LocalFile * localFile);
+int LocalDevice_Init(const char * text);
+LocalFile * LocalDevice_Open(int intValue, const char * text, int intValue2);
+int LocalDevice_Read(int intValue, LocalFile * localFile, void * buf, int intValue2);
 void LocalDevice_Register(void);
-int LocalDevice_Seek(int arg1, LocalFile * f, long arg3, int arg4);
-int LocalDevice_Size(int arg1, LocalFile * f);
-int LocalDevice_Tell(int arg1, LocalFile * f);
+int LocalDevice_Seek(int intValue, LocalFile * localFile, long longValue, int intValue2);
+int LocalDevice_Size(int intValue, LocalFile * localFile);
+int LocalDevice_Tell(int intValue, LocalFile * localFile);
 void LocalDevice_Unregister(void);
-int LocalDevice_Write(int arg1, LocalFile * f, const void * buf, int arg4);
+int LocalDevice_Write(int intValue, LocalFile * localFile, const void * buf, int intValue2);
 #ifdef __cplusplus
 }
 #endif

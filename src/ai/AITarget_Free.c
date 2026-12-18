@@ -3,7 +3,7 @@
  *
  * Name      : AITarget_Free
  * Module    : ai
- * Signature : void AITarget_Free(AITarget * t)
+ * Signature : void AITarget_Free(AITarget * aiTarget)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-void AITarget_Free(AITarget * t)
+void AITarget_Free(AITarget * aiTarget)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((aiTarget)))));
   TaskRef_Remove((Task **)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0xc))))));
   *((uint8_t *)igi_ptr((uintptr_t)((task + 8)))) = 0;
   List_Remove((Node *)(uintptr_t)(task));

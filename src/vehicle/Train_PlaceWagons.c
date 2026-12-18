@@ -3,7 +3,7 @@
  *
  * Name      : Train_PlaceWagons
  * Module    : vehicle
- * Signature : void Train_PlaceWagons(Train * t, Vec3d * p, int arg3)
+ * Signature : void Train_PlaceWagons(Train * train, Vec3d * vec3D, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "vehicle.h"
 
-void Train_PlaceWagons(Train * t, Vec3d * p, int arg3)
+void Train_PlaceWagons(Train * train, Vec3d * vec3D, int intValue)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(t));
-  double * param = (double *)igi_ptr((uintptr_t)(p));
-  int32_t quiet = (int32_t)(arg3);
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(train));
+  double * param = (double *)igi_ptr((uintptr_t)(vec3D));
+  int32_t quiet = (int32_t)(intValue);
   float floatValue1;
   int32_t * ptrVal2;
   char charValue3;

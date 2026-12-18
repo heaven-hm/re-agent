@@ -3,7 +3,7 @@
  *
  * Name      : File_Exists
  * Module    : core
- * Signature : int File_Exists(const char * arg1)
+ * Signature : int File_Exists(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-int File_Exists(const char * arg1)
+int File_Exists(const char * text)
 {
-  rt_native_method_enter(0x004B1FC0u, "File_Exists", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
-  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  rt_native_method_enter(0x004B1FC0u, "File_Exists", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   int32_t open_004B1510;
 
   open_004B1510 = File_Open_004B1510(((void *)igi_ptr((uintptr_t)(path))),&globalData_0053b604);

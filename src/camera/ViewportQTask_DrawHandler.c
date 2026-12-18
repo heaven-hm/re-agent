@@ -3,7 +3,7 @@
  *
  * Name      : ViewportQTask_DrawHandler
  * Module    : camera
- * Signature : void ViewportQTask_DrawHandler(Viewport * v)
+ * Signature : void ViewportQTask_DrawHandler(Viewport * viewport)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "camera.h"
 
-void ViewportQTask_DrawHandler(Viewport * v)
+void ViewportQTask_DrawHandler(Viewport * viewport)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(viewport));
   float floatValue1;
   float floatValue2;
   float floatValue3;

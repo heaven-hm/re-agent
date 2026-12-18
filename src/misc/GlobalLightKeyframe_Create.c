@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLightKeyframe_Create
  * Module    : misc
- * Signature : void GlobalLightKeyframe_Create(GlobalLightKeyframe * k)
+ * Signature : void GlobalLightKeyframe_Create(GlobalLightKeyframe * globalLightKeyframe)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void GlobalLightKeyframe_Create(GlobalLightKeyframe * k)
+void GlobalLightKeyframe_Create(GlobalLightKeyframe * globalLightKeyframe)
 {
-  rt_native_method_enter(0x00528260u, "GlobalLightKeyframe_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(k)));
-  int32_t itemIndex = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((k)))));
+  rt_native_method_enter(0x00528260u, "GlobalLightKeyframe_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(globalLightKeyframe)));
+  int32_t itemIndex = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((globalLightKeyframe)))));
   uint32_t * uintPtr1;
   int32_t intValue2;
 

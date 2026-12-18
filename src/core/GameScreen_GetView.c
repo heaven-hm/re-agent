@@ -3,7 +3,7 @@
  *
  * Name      : GameScreen_GetView
  * Module    : core
- * Signature : uint32_t GameScreen_GetView(int32_t text)
+ * Signature : uint32_t GameScreen_GetView(int32_t gameScreenAddress)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,9 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
-uint32_t GameScreen_GetView(int32_t text)
+uint32_t GameScreen_GetView(int32_t gameScreenAddress)
 {
-  rt_native_method_enter(0x00485320u, "GameScreen_GetView", 1u, (uint64_t)(uint32_t)(text));
-  return *((uint32_t *)igi_ptr((uintptr_t)((text + 0x24))));
+  rt_native_method_enter(0x00485320u, "GameScreen_GetView", 1u, (uint64_t)(uint32_t)(gameScreenAddress));
+  GuestGameScreen *screen = (GuestGameScreen *)igi_ptr((uintptr_t)(uint32_t)gameScreenAddress);
+  return screen->view;
 }

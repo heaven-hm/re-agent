@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_BlendTo
  * Module    : anim
- * Signature : void BoneObj_BlendTo(Bone * arg1, BlendNode * arg2, float arg3, int arg4)
+ * Signature : void BoneObj_BlendTo(Bone * bone2, BlendNode * blendNode, float floatValue, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.625, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-void BoneObj_BlendTo(Bone * arg1, BlendNode * arg2, float arg3, int arg4)
+void BoneObj_BlendTo(Bone * bone2, BlendNode * blendNode, float floatValue, int intValue)
 {
-  int32_t bone = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t node = (int32_t)igi_guest_addr((const void *)(arg2));
-  double duration = (double)(arg3);
-  uint32_t result = (uint32_t)(arg4);
+  int32_t bone = (int32_t)igi_guest_addr((const void *)(bone2));
+  int32_t node = (int32_t)igi_guest_addr((const void *)(blendNode));
+  double duration = (double)(floatValue);
+  uint32_t result = (uint32_t)(intValue);
   int32_t * ptrVal1;
   int32_t allocFade;
   int32_t * ptrVal3;

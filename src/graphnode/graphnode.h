@@ -13,16 +13,16 @@
 extern "C" {
 #endif
 
-void GraphNode_AddLink(GraphNode * arg1, GraphLink * arg2);
+void GraphNode_AddLink(GraphNode * graphNode, GraphLink * graphLink);
 void GraphNode_Close(void);
-void GraphNode_Create(GraphNodeTask * n, int * id);
-void GraphNode_Delete(GraphNodeTask * n);
-void GraphNode_GetParamTable(GraphNodeTask * n, ParamTable ** arg2);
+void GraphNode_Create(GraphNodeTask * graphNodeTask, int * intPtr);
+void GraphNode_Delete(GraphNodeTask * graphNodeTask);
+void GraphNode_GetParamTable(GraphNodeTask * graphNodeTask, ParamTable ** paramTablePtr);
 bool GraphNode_HasCriteria();
 void GraphNode_Open(void);
-void GraphNode_ParamsChanged(GraphNodeTask * n);
-void GraphNode_RemoveLink(GraphNode * arg1, GraphLink * arg2);
-void GraphNode_Run(GraphNodeTask * n);
+void GraphNode_ParamsChanged(GraphNodeTask * graphNodeTask);
+void GraphNode_RemoveLink(GraphNode * graphNode, GraphLink * graphLink);
+void GraphNode_Run(GraphNodeTask * graphNodeTask);
 #ifdef __cplusplus
 }
 #endif

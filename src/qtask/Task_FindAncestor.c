@@ -3,7 +3,7 @@
  *
  * Name      : Task_FindAncestor
  * Module    : qtask
- * Signature : Task * Task_FindAncestor(Task * arg1, uint16_t arg2)
+ * Signature : Task * Task_FindAncestor(Task * start, uint16_t type)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,20 +14,21 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
 
-Task * Task_FindAncestor(Task * arg1, uint16_t arg2)
+Task * Task_FindAncestor(Task * start, uint16_t type)
 {
-  rt_native_method_enter(0x00401CC0u, "Task_FindAncestor", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)(arg2));
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t type = (uint32_t)(arg2);
-  int32_t intValue1;
-  char charValue2;
+  rt_native_method_enter(0x00401CC0u, "Task_FindAncestor", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(start)), (uint64_t)(uint32_t)(type));
+  GuestTask *startView = (GuestTask *)igi_ptr((uintptr_t)(start));
+  uint32_t parentAddress = startView->parent;
 
-  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((task + 0x14))));
-  while ((intValue1 != 0 &&
-         (charValue2 = TaskType_IsA((uint16_t)(*((uint16_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c))))), (uint16_t)(type)), charValue2 == '\0'))) {
-    intValue1 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x14))));
+  while (parentAddress != 0) {
+    GuestTask *parent = (GuestTask *)igi_ptr(parentAddress);
+    if (TaskType_IsA(parent->type, type)) {
+      break;
+    }
+    parentAddress = parent->parent;
   }
-  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(intValue1)))));
+  return (Task *)igi_ptr(parentAddress);
 
 }

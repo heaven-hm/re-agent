@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_Footstep
  * Module    : human
- * Signature : void Soldier_Footstep(Soldier * h)
+ * Signature : void Soldier_Footstep(Soldier * soldier)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Soldier_Footstep(Soldier * h)
+void Soldier_Footstep(Soldier * soldier)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(soldier));
   float floatValue1;
   int32_t intValue2;
   char crouching;

@@ -3,7 +3,7 @@
  *
  * Name      : GraphOpen
  * Module    : misc
- * Signature : void GraphOpen(Graph * g, const char * arg2)
+ * Signature : void GraphOpen(Graph * graph, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void GraphOpen(Graph * g, const char * arg2)
+void GraphOpen(Graph * graph, const char * text)
 {
-  uint32_t group = (uint32_t)igi_guest_addr((const void *)(g));
-  int32_t path = (int32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t group = (uint32_t)igi_guest_addr((const void *)(graph));
+  int32_t path = (int32_t)igi_guest_addr((const void *)(text));
   uint32_t uintValue1;
   int32_t find;
   uint32_t localVar_20;

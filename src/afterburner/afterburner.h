@@ -14,12 +14,12 @@ extern "C" {
 #endif
 
 void Afterburner_Close(void);
-void Afterburner_Create(Part * o, MagicCreateArg * arg2);
-void Afterburner_Draw(Part * o);
-void Afterburner_DrawPrim(Prim * p);
+void Afterburner_Create(Part * part, MagicCreateArg * magicCreateArg);
+void Afterburner_Draw(Part * part);
+void Afterburner_DrawPrim(Prim * prim);
 void Afterburner_Init(void);
-void Afterburner_Move(Part * o, PartMoveArg * a);
-void Afterburner_Run(Part * o);
+void Afterburner_Move(Part * part, PartMoveArg * partMoveArg);
+void Afterburner_Run(Part * part);
 #ifdef __cplusplus
 }
 #endif

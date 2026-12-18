@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_TrackMovement
  * Module    : camera
- * Signature : void BinocularOverlay_TrackMovement(BinocularOverlay * ov)
+ * Signature : void BinocularOverlay_TrackMovement(BinocularOverlay * binocularOverlay)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_TrackMovement(BinocularOverlay * ov)
+void BinocularOverlay_TrackMovement(BinocularOverlay * binocularOverlay)
 {
-  int32_t overlap = (int32_t)igi_guest_addr((const void *)(ov));
+  int32_t overlap = (int32_t)igi_guest_addr((const void *)(binocularOverlay));
   char charValue1;
   uint32_t type;
   int32_t * ptrVal3;

@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_IsAlarm
  * Module    : world
- * Signature : char AlarmControl_IsAlarm(AlarmControl * a)
+ * Signature : char AlarmControl_IsAlarm(AlarmControl * control)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,11 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-char AlarmControl_IsAlarm(AlarmControl * a)
+char AlarmControl_IsAlarm(AlarmControl * control)
 {
-  rt_native_method_enter(0x00440C00u, "AlarmControl_IsAlarm", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(a)));
-  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
-  return (char)(*((uint8_t *)igi_ptr((uintptr_t)((valueA + 0x2a1)))));
+  rt_native_method_enter(0x00440C00u, "AlarmControl_IsAlarm", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(control)));
+  GuestAlarmControl *self = (GuestAlarmControl *)igi_ptr((uintptr_t)(control));
+  return (char)self->isAlarm;
 
 }

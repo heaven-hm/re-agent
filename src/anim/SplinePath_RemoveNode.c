@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_RemoveNode
  * Module    : anim
- * Signature : void SplinePath_RemoveNode(SplinePath * p, SplinePathNode * n)
+ * Signature : void SplinePath_RemoveNode(SplinePath * splinePath, SplinePathNode * splinePathNode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-void SplinePath_RemoveNode(SplinePath * p, SplinePathNode * n)
+void SplinePath_RemoveNode(SplinePath * splinePath, SplinePathNode * splinePathNode)
 {
-  rt_native_method_enter(0x0051A160u, "SplinePath_RemoveNode", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(p)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(n)));
-  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((p)))));
-  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
+  rt_native_method_enter(0x0051A160u, "SplinePath_RemoveNode", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePath)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePathNode)));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePath)))));
+  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePathNode)))));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;

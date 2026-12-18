@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_DrawCells
  * Module    : fx
- * Signature : void WaterMesh_DrawCells(WaterMesh * w)
+ * Signature : void WaterMesh_DrawCells(WaterMesh * waterMesh)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void WaterMesh_DrawCells(WaterMesh * w)
+void WaterMesh_DrawCells(WaterMesh * waterMesh)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(waterMesh));
   double doubleValue1;
   double * doublePtr2;
   uint32_t * uintPtr3;

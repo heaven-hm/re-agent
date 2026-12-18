@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_Strip
  * Module    : core
- * Signature : void D3DQVertex_Strip(QVertexStrip * s)
+ * Signature : void D3DQVertex_Strip(QVertexStrip * qVertexStrip)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void D3DQVertex_Strip(QVertexStrip * s)
+void D3DQVertex_Strip(QVertexStrip * qVertexStrip)
 {
-  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(s));
+  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(qVertexStrip));
   float * floatPtr1;
   float * floatPtr2;
   float floatValue3;

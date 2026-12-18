@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_Delete
  * Module    : ai
- * Signature : void AIGraph_Delete(AIGraph * g)
+ * Signature : void AIGraph_Delete(AIGraph * aiGraph)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-void AIGraph_Delete(AIGraph * g)
+void AIGraph_Delete(AIGraph * aiGraph)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(aiGraph));
   uint32_t type;
 
   if (*(int32_t *)(group + 0xb8) != 0) {

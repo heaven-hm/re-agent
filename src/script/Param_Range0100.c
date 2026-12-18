@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "script.h"
+#include "../us_guest_types.h"
 
 ParamRange * Param_Range0100(void)
 {
   rt_native_method_enter(0x004F1CB0u, "Param_Range0100", 0u);
-  _globalData_00a76be8 = 0;
-  _globalData_00a76bec = 0x42c80000;
-  return ((ParamRange *)igi_ptr((uintptr_t)((&globalData_00a76be8))));
-
+  GuestParamRange *r = (GuestParamRange *)igi_ptr((uintptr_t)US_PARAM_RANGE_0100_BASE);
+  r->min_bits = 0;
+  r->max_bits = US_PARAM_RANGE_0100_MAX;
+  return ((ParamRange *)igi_ptr((uintptr_t)US_PARAM_RANGE_0100_BASE));
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AmmoType_Open
  * Module    : weapon
- * Signature : void AmmoType_Open(DirEntry * e)
+ * Signature : void AmmoType_Open(DirEntry * dirEntry)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void AmmoType_Open(DirEntry * e)
+void AmmoType_Open(DirEntry * dirEntry)
 {
-  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(e));
+  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(dirEntry));
   int32_t intValue1;
   uint8_t stackBytes_100 [256];
 

@@ -3,7 +3,7 @@
  *
  * Name      : TaskEvent_UnmapSlot
  * Module    : qtask
- * Signature : void TaskEvent_UnmapSlot(uint8_t arg1)
+ * Signature : void TaskEvent_UnmapSlot(uint8_t byteValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-void TaskEvent_UnmapSlot(uint8_t arg1)
+void TaskEvent_UnmapSlot(uint8_t byteValue)
 {
-  uint32_t slot = (uint32_t)(arg1);
+  uint32_t slot = (uint32_t)(byteValue);
   (&globalData_0054ff24)[*(char *)(uintptr_t)(int64_t)(((int32_t)&globalData_00a969e0 + (slot & 0xff)))] = 0xff;
   *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00a969e0 + (slot & 0xff))) = 0xff;
   TaskType_UpdateMasks();

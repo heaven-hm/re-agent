@@ -3,7 +3,7 @@
  *
  * Name      : QCube_DrawObjects
  * Module    : object
- * Signature : void QCube_DrawObjects(Terrain * w)
+ * Signature : void QCube_DrawObjects(Terrain * terrain)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void QCube_DrawObjects(Terrain * w)
+void QCube_DrawObjects(Terrain * terrain)
 {
-  uint32_t weight = (uint32_t)igi_guest_addr((const void *)(w));
+  uint32_t weight = (uint32_t)igi_guest_addr((const void *)(terrain));
   int32_t intValue1;
   bool byteValue2;
   uint8_t * bytePtr3;

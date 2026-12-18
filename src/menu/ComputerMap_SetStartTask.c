@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_SetStartTask
  * Module    : menu
- * Signature : void ComputerMap_SetStartTask(Task * t)
+ * Signature : void ComputerMap_SetStartTask(Task * task2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerMap_SetStartTask(Task * t)
+void ComputerMap_SetStartTask(Task * task2)
 {
-  rt_native_method_enter(0x0046AB50u, "ComputerMap_SetStartTask", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  rt_native_method_enter(0x0046AB50u, "ComputerMap_SetStartTask", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   _globalData_005bdd9c = task;
   return;
 

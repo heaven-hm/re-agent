@@ -14,11 +14,11 @@ extern "C" {
 #endif
 
 void FlatWater_Close(void);
-void FlatWater_Create(FlatWater * w);
-void FlatWater_Delete(FlatWater * w);
-void FlatWater_GetParams(void * arg1, void ** arg2);
+void FlatWater_Create(FlatWater * flatWater);
+void FlatWater_Delete(FlatWater * flatWater);
+void FlatWater_GetParams(void * dataPtr, void ** dataPtr2);
 void FlatWater_Open(void);
-void FlatWater_ParamsChanged(FlatWater * w);
+void FlatWater_ParamsChanged(FlatWater * flatWater);
 uint32_t FlatWater_Render();
 
 #ifdef __cplusplus

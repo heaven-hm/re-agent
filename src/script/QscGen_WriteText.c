@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_WriteText
  * Module    : script
- * Signature : void QscGen_WriteText(void * f, const char * s)
+ * Signature : void QscGen_WriteText(void * dataPtr, const char * text2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void QscGen_WriteText(void * f, const char * s)
+void QscGen_WriteText(void * dataPtr, const char * text2)
 {
-  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(f));
-  char * text = (char *)igi_ptr((uintptr_t)(s));
+  uint32_t filePtr = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  char * text = (char *)igi_ptr((uintptr_t)(text2));
   char charValue1;
   uint32_t uintValue2;
   char * charPtr3;

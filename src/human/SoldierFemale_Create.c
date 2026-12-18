@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_Create
  * Module    : human
- * Signature : void SoldierFemale_Create(Soldier * h, void * arg2)
+ * Signature : void SoldierFemale_Create(Soldier * soldier, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void SoldierFemale_Create(Soldier * h, void * arg2)
+void SoldierFemale_Create(Soldier * soldier, void * dataPtr)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(soldier));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t type;
 
   type = Human_GetType();

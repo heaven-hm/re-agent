@@ -3,7 +3,7 @@
  *
  * Name      : AreaActivate_Delete
  * Module    : world
- * Signature : void AreaActivate_Delete(AreaActivate * a)
+ * Signature : void AreaActivate_Delete(AreaActivate * areaActivate)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void AreaActivate_Delete(AreaActivate * a)
+void AreaActivate_Delete(AreaActivate * areaActivate)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(areaActivate));
   int32_t deactivateEvent;
 
   deactivateEvent = Task_GetId((Task *)(uintptr_t)(valueA));

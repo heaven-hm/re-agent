@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_UpdateBounce
  * Module    : weapon
- * Signature : void Grenade_UpdateBounce(Grenade * g)
+ * Signature : void Grenade_UpdateBounce(Grenade * grenade)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void Grenade_UpdateBounce(Grenade * g)
+void Grenade_UpdateBounce(Grenade * grenade)
 {
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grenade)))));
   uint32_t dynamic;
   int32_t frames;
 

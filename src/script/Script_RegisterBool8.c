@@ -3,7 +3,7 @@
  *
  * Name      : Script_RegisterBool8
  * Module    : script
- * Signature : void Script_RegisterBool8(const char * arg1, char * arg2)
+ * Signature : void Script_RegisterBool8(const char * text, char * text2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void Script_RegisterBool8(const char * arg1, char * arg2)
+void Script_RegisterBool8(const char * text, char * text2)
 {
-  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t var = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
+  uint32_t var = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text2)))));
   Script_RegisterSymbol(((const char *)igi_ptr((uintptr_t)((name)))), ((void *)igi_ptr((uintptr_t)((Script_Bool8Value)))), ((void *)igi_ptr((uintptr_t)((var)))), (int)(1), (int)(0), (int)(1), (int)(1));
   return;
 

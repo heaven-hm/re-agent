@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_CanSee
  * Module    : ai
- * Signature : void AIStationaryGun_CanSee(AIStationaryGun * g, DetectQuery * q)
+ * Signature : void AIStationaryGun_CanSee(AIStationaryGun * gun, DetectQuery * query)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,23 +14,21 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "ai.h"
+#include "../us_guest_types.h"
 
-void AIStationaryGun_CanSee(AIStationaryGun * g, DetectQuery * q)
+void AIStationaryGun_CanSee(AIStationaryGun * gun, DetectQuery * query)
 {
-  rt_native_method_enter(0x0046FB60u, "AIStationaryGun_CanSee", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(q)));
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
-  uint8_t * quat = (uint8_t *)igi_ptr((uintptr_t)(q));
-  int32_t intValue1;
-
-  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((quat + 8))));
-  if ((((intValue1 == group) || (intValue1 == *((int32_t *)igi_ptr((uintptr_t)((group + 0x14)))))) ||
-      (*((int32_t *)igi_ptr((uintptr_t)((quat + 0xc)))) == group)) ||
-     ((*((int32_t *)igi_ptr((uintptr_t)((quat + 0xc)))) == *((int32_t *)igi_ptr((uintptr_t)((group + 0x14)))) || (intValue1 == *((int32_t *)igi_ptr((uintptr_t)((group + 0x130)))))))
-     ) {
-    *quat = 0;
+  rt_native_method_enter(0x0046FB60u, "AIStationaryGun_CanSee", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(query)));
+  GuestAIStationaryGun *self = (GuestAIStationaryGun *)igi_ptr((uintptr_t)(gun));
+  GuestDetectQuery *q = (GuestDetectQuery *)igi_ptr((uintptr_t)(query));
+  uint32_t gunAddress = igi_guest_addr(self);
+  if (q->a == gunAddress || q->a == self->parent ||
+      q->b == gunAddress || q->b == self->parent ||
+      q->a == self->owner) {
+    q->result = 0;
     return;
   }
-  *quat = 1;
+  q->result = 1;
   return;
 
 }

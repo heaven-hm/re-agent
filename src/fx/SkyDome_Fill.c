@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_Fill
  * Module    : fx
- * Signature : void SkyDome_Fill(SkyDome * d)
+ * Signature : void SkyDome_Fill(SkyDome * skyDome)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void SkyDome_Fill(SkyDome * d)
+void SkyDome_Fill(SkyDome * skyDome)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
+  int32_t data = (int32_t)igi_guest_addr((const void *)(skyDome));
   uint32_t uintValue1;
   float floatValue2;
   uint32_t * unaffEDI;

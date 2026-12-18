@@ -3,7 +3,7 @@
  *
  * Name      : Switch_Destroy
  * Module    : world
- * Signature : void Switch_Destroy(Switch * s)
+ * Signature : void Switch_Destroy(Switch * switchObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void Switch_Destroy(Switch * s)
+void Switch_Destroy(Switch * switchObj)
 {
-  rt_native_method_enter(0x00445840u, "Switch_Destroy", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  if (*((char *)igi_ptr((uintptr_t)((text + 0x220)))) != '\0') {
-    *((uint8_t *)igi_ptr((uintptr_t)((text + 0x1c2)))) = 1;
+  rt_native_method_enter(0x00445840u, "Switch_Destroy", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(switchObj)));
+  GuestSwitch *self = (GuestSwitch *)igi_ptr((uintptr_t)(switchObj));
+  if (self->destroyable != '\0') {
+    self->isDestroyed = 1;
   }
   return;
 

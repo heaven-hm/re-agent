@@ -3,7 +3,7 @@
  *
  * Name      : QvmLex_Free
  * Module    : qtask
- * Signature : void QvmLex_Free(QvmLexer * arg1)
+ * Signature : void QvmLex_Free(QvmLexer * qvmLexer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-void QvmLex_Free(QvmLexer * arg1)
+void QvmLex_Free(QvmLexer * qvmLexer)
 {
-  int32_t lex = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t lex = (int32_t)igi_guest_addr((const void *)(qvmLexer));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
 

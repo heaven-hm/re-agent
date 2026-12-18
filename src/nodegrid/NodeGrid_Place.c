@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_Place
  * Module    : nodegrid
- * Signature : NodeGrid * NodeGrid_Place(int * arg1, int * arg2, double * arg3, Graph * arg4, int arg5, const double * pos)
+ * Signature : NodeGrid * NodeGrid_Place(int * intPtr, int * intPtr2, double * doublePtr, Graph * graph2, int intValue, const double * pos)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "nodegrid.h"
 
-NodeGrid * NodeGrid_Place(int * arg1, int * arg2, double * arg3, Graph * arg4, int arg5, const double * pos)
+NodeGrid * NodeGrid_Place(int * intPtr, int * intPtr2, double * doublePtr, Graph * graph2, int intValue, const double * pos)
 {
-  uint32_t * outX = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t * outY = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  double * outPos = (double *)igi_ptr((uintptr_t)(arg3));
-  int32_t graph = (int32_t)igi_guest_addr((const void *)(arg4));
-  int32_t nodeId = (int32_t)(arg5);
+  uint32_t * outX = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
+  uint32_t * outY = (uint32_t *)igi_ptr((uintptr_t)(intPtr2));
+  double * outPos = (double *)igi_ptr((uintptr_t)(doublePtr));
+  int32_t graph = (int32_t)igi_guest_addr((const void *)(graph2));
+  int32_t nodeId = (int32_t)(intValue);
   double * position = (double *)igi_ptr((uintptr_t)(pos));
   double doubleValue1;
   int32_t intValue2;

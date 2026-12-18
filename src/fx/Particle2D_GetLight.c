@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_GetLight
  * Module    : fx
- * Signature : void Particle2D_GetLight(Particle2DTask * t, float * arg2)
+ * Signature : void Particle2D_GetLight(Particle2DTask * particle2DTask, float * floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void Particle2D_GetLight(Particle2DTask * t, float * arg2)
+void Particle2D_GetLight(Particle2DTask * particle2DTask, float * floatPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  float * out = (float *)igi_ptr((uintptr_t)(arg2));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(particle2DTask));
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
   float floatValue1;
   float floatValue2;
   float floatValue3;

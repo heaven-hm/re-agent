@@ -3,7 +3,7 @@
  *
  * Name      : Anim_GetPosKeyCount
  * Module    : anim
- * Signature : int Anim_GetPosKeyCount(int arg1, int id)
+ * Signature : int Anim_GetPosKeyCount(int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-int Anim_GetPosKeyCount(int arg1, int id)
+int Anim_GetPosKeyCount(int intValue, int intValue2)
 {
-  int32_t skel = (int32_t)(arg1);
-  int32_t itemId = (int32_t)(id);
+  int32_t skel = (int32_t)(intValue);
+  int32_t itemId = (int32_t)(intValue2);
   return (int)(**(uint32_t **)(*(int32_t *)((&globalData_00a538f4)[skel * 10] + itemId * 4) + 8));
 
 }

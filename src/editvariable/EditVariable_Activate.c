@@ -3,7 +3,7 @@
  *
  * Name      : EditVariable_Activate
  * Module    : editvariable
- * Signature : void EditVariable_Activate(EditVariable * v)
+ * Signature : void EditVariable_Activate(EditVariable * editVariable)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "editvariable.h"
 
-void EditVariable_Activate(EditVariable * v)
+void EditVariable_Activate(EditVariable * editVariable)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(editVariable));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

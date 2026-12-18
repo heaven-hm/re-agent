@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_UpdateLengths
  * Module    : anim
- * Signature : void SplinePath_UpdateLengths(SplinePath * p)
+ * Signature : void SplinePath_UpdateLengths(SplinePath * splinePath)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void SplinePath_UpdateLengths(SplinePath * p)
+void SplinePath_UpdateLengths(SplinePath * splinePath)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(splinePath));
   int32_t intValue1;
   float floatValue2;
   int32_t * ptrVal3;

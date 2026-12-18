@@ -3,7 +3,7 @@
  *
  * Name      : Car_OnWorldEvent1
  * Module    : vehicle
- * Signature : void Car_OnWorldEvent1(Car * c, void * arg2)
+ * Signature : void Car_OnWorldEvent1(Car * car, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Car_OnWorldEvent1(Car * c, void * arg2)
+void Car_OnWorldEvent1(Car * car, void * dataPtr)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(car));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t event1;
   uint32_t type;
 

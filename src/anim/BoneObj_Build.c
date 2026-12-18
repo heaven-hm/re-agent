@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Build
  * Module    : anim
- * Signature : void BoneObj_Build(Bone * arg1, int arg2)
+ * Signature : void BoneObj_Build(Bone * bone, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void BoneObj_Build(Bone * arg1, int arg2)
+void BoneObj_Build(Bone * bone, int intValue)
 {
-  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
-  int32_t index = (int32_t)(arg2);
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(bone));
+  int32_t index = (int32_t)(intValue);
   float floatValue1;
   int32_t * ptrVal2;
   float * floatPtr3;

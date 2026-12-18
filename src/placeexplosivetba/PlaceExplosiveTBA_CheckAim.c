@@ -3,7 +3,7 @@
  *
  * Name      : PlaceExplosiveTBA_CheckAim
  * Module    : placeexplosivetba
- * Signature : void PlaceExplosiveTBA_CheckAim(PlaceExplosive * t, AimArg * a)
+ * Signature : void PlaceExplosiveTBA_CheckAim(PlaceExplosive * placeExplosive, AimArg * aimArg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "placeexplosivetba.h"
 
-void PlaceExplosiveTBA_CheckAim(PlaceExplosive * t, AimArg * a)
+void PlaceExplosiveTBA_CheckAim(PlaceExplosive * placeExplosive, AimArg * aimArg)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(placeExplosive));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(aimArg));
   float floatValue1;
   int32_t intValue2;
   double * doublePtr3;

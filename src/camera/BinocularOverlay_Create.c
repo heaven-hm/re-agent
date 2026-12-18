@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_Create
  * Module    : camera
- * Signature : void BinocularOverlay_Create(BinocularOverlay * ov)
+ * Signature : void BinocularOverlay_Create(BinocularOverlay * binocularOverlay)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_Create(BinocularOverlay * ov)
+void BinocularOverlay_Create(BinocularOverlay * binocularOverlay)
 {
-  int32_t overlap = (int32_t)igi_guest_addr((const void *)(ov));
+  int32_t overlap = (int32_t)igi_guest_addr((const void *)(binocularOverlay));
   uint32_t uintValue1;
   uint16_t inCX;
   int32_t intValue2;

@@ -3,7 +3,7 @@
  *
  * Name      : TexRes_Load
  * Module    : misc
- * Signature : int TexRes_Load(void * arg1, Texture * arg2, int arg3, int a4)
+ * Signature : int TexRes_Load(void * dataPtr, Texture * texture, int intValue, int intValue3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "misc.h"
 
-int TexRes_Load(void * arg1, Texture * arg2, int arg3, int a4)
+int TexRes_Load(void * dataPtr, Texture * texture, int intValue, int intValue3)
 {
-  uint32_t file = (uint32_t)igi_guest_addr((const void *)(arg1));
-  int32_t tex = (int32_t)igi_guest_addr((const void *)(arg2));
-  int32_t max = (int32_t)(arg3);
-  uint32_t argValue4 = (uint32_t)(a4);
+  uint32_t file = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  int32_t tex = (int32_t)igi_guest_addr((const void *)(texture));
+  int32_t max = (int32_t)(intValue);
+  uint32_t argValue4 = (uint32_t)(intValue3);
   int32_t intValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;

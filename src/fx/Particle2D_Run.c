@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Run
  * Module    : fx
- * Signature : void Particle2D_Run(Particle2DTask * t)
+ * Signature : void Particle2D_Run(Particle2DTask * particle2DTask)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void Particle2D_Run(Particle2DTask * t)
+void Particle2D_Run(Particle2DTask * particle2DTask)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(particle2DTask));
   float floatValue1;
   uint32_t * uintPtr2;
   int32_t entryOffset;

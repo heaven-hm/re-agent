@@ -3,7 +3,7 @@
  *
  * Name      : Heli_GetStateSize
  * Module    : vehicle
- * Signature : void Heli_GetStateSize(Heli * h, int * arg2)
+ * Signature : void Heli_GetStateSize(Heli * heli, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "vehicle.h"
 
-void Heli_GetStateSize(Heli * h, int * arg2)
+void Heli_GetStateSize(Heli * heli, int * intPtr)
 {
-  rt_native_method_enter(0x00432BD0u, "Heli_GetStateSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00432BD0u, "Heli_GetStateSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heli)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   *out = 0x78;
   return;
 

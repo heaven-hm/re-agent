@@ -3,7 +3,7 @@
  *
  * Name      : Random_Seed
  * Module    : misc
- * Signature : void Random_Seed(Random * r, unsigned int arg2)
+ * Signature : void Random_Seed(Random * random, unsigned int uintValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-void Random_Seed(Random * r, unsigned int arg2)
+void Random_Seed(Random * random, unsigned int uintValue)
 {
-  rt_native_method_enter(0x004B47E0u, "Random_Seed", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(r)), (uint64_t)(uint32_t)(arg2));
-  uint32_t * randomState = (uint32_t *)igi_ptr((uintptr_t)(r));
-  uint32_t seed = (uint32_t)(arg2);
+  rt_native_method_enter(0x004B47E0u, "Random_Seed", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(random)), (uint64_t)(uint32_t)(uintValue));
+  uint32_t * randomState = (uint32_t *)igi_ptr((uintptr_t)(random));
+  uint32_t seed = (uint32_t)(uintValue);
   Random_Init(((Random *)igi_ptr((uintptr_t)((randomState)))));
   *randomState = *randomState ^ seed;
   randomState[1] = randomState[1] + seed * 0x8000;

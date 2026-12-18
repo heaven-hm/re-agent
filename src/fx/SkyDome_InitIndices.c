@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_InitIndices
  * Module    : fx
- * Signature : void SkyDome_InitIndices(SkyDome * d)
+ * Signature : void SkyDome_InitIndices(SkyDome * skyDome)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void SkyDome_InitIndices(SkyDome * d)
+void SkyDome_InitIndices(SkyDome * skyDome)
 {
-  rt_native_method_enter(0x0052CFA0u, "SkyDome_InitIndices", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(d)));
-  int32_t data = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((d)))));
+  rt_native_method_enter(0x0052CFA0u, "SkyDome_InitIndices", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(skyDome)));
+  int32_t data = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((skyDome)))));
   int16_t entryOffset;
   int16_t * shortPtr2;
   int32_t intValue3;

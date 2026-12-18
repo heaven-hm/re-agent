@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_StatusDisplayHandler
  * Module    : camera
- * Signature : void BinocularOverlay_StatusDisplayHandler(BinocularOverlay * ov)
+ * Signature : void BinocularOverlay_StatusDisplayHandler(BinocularOverlay * binocularOverlay)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_StatusDisplayHandler(BinocularOverlay * ov)
+void BinocularOverlay_StatusDisplayHandler(BinocularOverlay * binocularOverlay)
 {
-  int32_t overlap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ov)))));
+  int32_t overlap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((binocularOverlay)))));
   TransContext_Create((TransContext *)(uintptr_t)(overlap + 0x88), (const float *)(uintptr_t)(overlap + 0x38), (const double *)(uintptr_t)(overlap + 0x60), (float)(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x78))))));
   TransContext_Select((TransContext *)(uintptr_t)(overlap + 0x88));
   BinocularOverlay_Draw((BinocularOverlay *)(uintptr_t)(overlap));

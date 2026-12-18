@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_Add
  * Module    : ai
- * Signature : void AIDetection_Add(void * arg1)
+ * Signature : void AIDetection_Add(void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AIDetection_Add(void * arg1)
+void AIDetection_Add(void * dataPtr)
 {
-  rt_native_method_enter(0x00489680u, "AIDetection_Add", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  rt_native_method_enter(0x00489680u, "AIDetection_Add", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   QTaskList_Add(((QTaskList *)igi_ptr((uintptr_t)((globalData_005c8ac0)))), ((void *)igi_ptr((uintptr_t)((task)))));
   return;
 

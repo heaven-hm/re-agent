@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLimit_Create
  * Module    : menu
- * Signature : void ComputerLimit_Create(ComputerLimit * l)
+ * Signature : void ComputerLimit_Create(ComputerLimit * computerLimit)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerLimit_Create(ComputerLimit * l)
+void ComputerLimit_Create(ComputerLimit * computerLimit)
 {
-  rt_native_method_enter(0x00466F10u, "ComputerLimit_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)));
-  uint32_t length = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
+  rt_native_method_enter(0x00466F10u, "ComputerLimit_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerLimit)));
+  uint32_t length = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerLimit)))));
   globalData_005bdc68 = length;
   return;
 

@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_DrawBox
  * Module    : menu
- * Signature : void StatusMessageScreen_DrawBox(StatusMessageScreen * s, int i, float x, float y, int arg5)
+ * Signature : void StatusMessageScreen_DrawBox(StatusMessageScreen * statusMessageScreen, int intValue, float floatValue, float floatValue6, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_DrawBox(StatusMessageScreen * s, int i, float x, float y, int arg5)
+void StatusMessageScreen_DrawBox(StatusMessageScreen * statusMessageScreen, int intValue, float floatValue, float floatValue6, int intValue2)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  int32_t index = (int32_t)(i);
-  double coordX = (double)(x);
-  double coordY = (double)(y);
-  uint32_t flags = (uint32_t)(arg5);
+  int32_t text = (int32_t)igi_guest_addr((const void *)(statusMessageScreen));
+  int32_t index = (int32_t)(intValue);
+  double coordX = (double)(floatValue);
+  double coordY = (double)(floatValue6);
+  uint32_t flags = (uint32_t)(intValue2);
   float floatValue1;
   float floatValue2;
   float floatValue3;

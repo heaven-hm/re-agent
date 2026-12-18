@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_CollFilter
  * Module    : vehicle
- * Signature : void Vehicle_CollFilter(Vehicle * v, void ** msg)
+ * Signature : void Vehicle_CollFilter(Vehicle * vehicle, void ** message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "vehicle.h"
+#include "../us_guest_types.h"
 
-void Vehicle_CollFilter(Vehicle * v, void ** msg)
+void Vehicle_CollFilter(Vehicle * vehicle, void ** message)
 {
-  rt_native_method_enter(0x004F4390u, "Vehicle_CollFilter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(v)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
-  int32_t message = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((msg)))));
-  *((bool *)igi_ptr((uintptr_t)(message))) = *((int32_t *)igi_ptr((uintptr_t)((message + 4)))) != vector;
+  rt_native_method_enter(0x004F4390u, "Vehicle_CollFilter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vehicle)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(message)));
+  GuestSkipFilter *filter = (GuestSkipFilter *)igi_ptr((uintptr_t)(message));
+  uint32_t vehicleAddress = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(vehicle))));
+  filter->visible = (vehicleAddress != filter->excluded);
   return;
 
 }

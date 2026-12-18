@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_New
  * Module    : menu
- * Signature : ComputerStartup * ComputerStartup_New(void * arg1, int arg2, const float * arg3, char ** arg4, const float * arg5, const float * arg6, float arg7)
+ * Signature : ComputerStartup * ComputerStartup_New(void * dataPtr, int intValue, const float * floatPtr, char ** text, const float * floatPtr2, const float * floatPtr3, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "menu.h"
 
-ComputerStartup * ComputerStartup_New(void * arg1, int arg2, const float * arg3, char ** arg4, const float * arg5, const float * arg6, float arg7)
+ComputerStartup * ComputerStartup_New(void * dataPtr, int intValue, const float * floatPtr, char ** text, const float * floatPtr2, const float * floatPtr3, float floatValue)
 {
-  int32_t parent = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t count = (int32_t)(arg2);
-  int32_t frames = (int32_t)igi_guest_addr((const void *)(arg3));
-  uint32_t * names = (uint32_t *)igi_ptr((uintptr_t)(arg4));
-  uint32_t * textColor = (uint32_t *)igi_ptr((uintptr_t)(arg5));
-  uint32_t * barColor = (uint32_t *)igi_ptr((uintptr_t)(arg6));
-  uint32_t depth = (uint32_t)(arg7);
+  int32_t parent = (int32_t)igi_guest_addr((const void *)(dataPtr));
+  int32_t count = (int32_t)(intValue);
+  int32_t frames = (int32_t)igi_guest_addr((const void *)(floatPtr));
+  uint32_t * names = (uint32_t *)igi_ptr((uintptr_t)(text));
+  uint32_t * textColor = (uint32_t *)igi_ptr((uintptr_t)(floatPtr2));
+  uint32_t * barColor = (uint32_t *)igi_ptr((uintptr_t)(floatPtr3));
+  uint32_t depth = (uint32_t)(floatValue);
   char mode;
   int32_t intValue2;
   uint32_t uintValue3;

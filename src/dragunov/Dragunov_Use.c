@@ -3,7 +3,7 @@
  *
  * Name      : Dragunov_Use
  * Module    : dragunov
- * Signature : void Dragunov_Use(ZoomGun * g, WeaponUseMsg * msg)
+ * Signature : void Dragunov_Use(ZoomGun * zoomGun, WeaponUseMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "dragunov.h"
 
-void Dragunov_Use(ZoomGun * g, WeaponUseMsg * msg)
+void Dragunov_Use(ZoomGun * zoomGun, WeaponUseMsg * msg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(zoomGun));
   int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   int32_t intValue1;
   float * floatPtr2;

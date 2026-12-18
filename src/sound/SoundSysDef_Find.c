@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysDef_Find
  * Module    : sound
- * Signature : void SoundSysDef_Find(Task * t, SoundFindArg * arg2)
+ * Signature : void SoundSysDef_Find(Task * task2, SoundFindArg * soundFindArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundSysDef_Find(Task * t, SoundFindArg * arg2)
+void SoundSysDef_Find(Task * task2, SoundFindArg * soundFindArg)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(soundFindArg));
   int32_t * ptrVal1;
   uint32_t findEvent;
   uint32_t * uintPtr3;

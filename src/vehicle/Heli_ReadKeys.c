@@ -3,7 +3,7 @@
  *
  * Name      : Heli_ReadKeys
  * Module    : vehicle
- * Signature : void Heli_ReadKeys(Heli * h, float ** arg2)
+ * Signature : void Heli_ReadKeys(Heli * heli, float ** floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Heli_ReadKeys(Heli * h, float ** arg2)
+void Heli_ReadKeys(Heli * heli, float ** floatPtr)
 {
-  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(heli));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(floatPtr));
   float floatValue1;
 
   *(uint32_t *)(*arg + 4) = 0;

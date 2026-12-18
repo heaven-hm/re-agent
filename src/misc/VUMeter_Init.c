@@ -3,7 +3,7 @@
  *
  * Name      : VUMeter_Init
  * Module    : misc
- * Signature : void VUMeter_Init(VUMeter * m, int arg2, float arg3)
+ * Signature : void VUMeter_Init(VUMeter * vuMeter, int intValue, float floatValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-void VUMeter_Init(VUMeter * m, int arg2, float arg3)
+void VUMeter_Init(VUMeter * vuMeter, int intValue, float floatValue)
 {
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
-  uint32_t period = (uint32_t)(arg2);
-  uint32_t decay = (uint32_t)(arg3);
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(vuMeter));
+  uint32_t period = (uint32_t)(intValue);
+  uint32_t decay = (uint32_t)(floatValue);
   *matrix = 0;
   matrix[1] = 0;
   matrix[2] = 0;

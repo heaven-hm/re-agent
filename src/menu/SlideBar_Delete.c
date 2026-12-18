@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_Delete
  * Module    : menu
- * Signature : void SlideBar_Delete(SlideBar * sb)
+ * Signature : void SlideBar_Delete(SlideBar * slideBar2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void SlideBar_Delete(SlideBar * sb)
+void SlideBar_Delete(SlideBar * slideBar2)
 {
-  int32_t slideBar = (int32_t)igi_guest_addr((const void *)(sb));
+  int32_t slideBar = (int32_t)igi_guest_addr((const void *)(slideBar2));
   int32_t deactivateEvent;
 
   VarString_Free((VarString *)(uintptr_t)(slideBar + 0xb8));

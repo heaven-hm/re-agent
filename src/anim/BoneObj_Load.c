@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Load
  * Module    : anim
- * Signature : void BoneObj_Load(const char * arg1)
+ * Signature : void BoneObj_Load(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void BoneObj_Load(const char * arg1)
+void BoneObj_Load(const char * text)
 {
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
   uint32_t uintValue1;
   uint32_t form;
   int32_t intValue3;

@@ -14,12 +14,17 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
+
+#define TASK_TYPE_BASE 0x00AF5EE0u
+#define TASK_MAX_TYPES 0x180
 
 int32_t TaskType_IsUsed(int32_t type)
 {
   rt_native_method_enter(0x00407CD0u, "TaskType_IsUsed", 1u, (uint64_t)(uint32_t)(type));
-  if ((type < 0) || (0x17f < type)) {
+  if (type < 0 || type >= TASK_MAX_TYPES) {
     return 0;
   }
-  return (int32_t)(char)(&globalData_00af5f05)[type * 0x30];
+  GuestTaskTypeEntry *entry = (GuestTaskTypeEntry *)igi_ptr((uintptr_t)(TASK_TYPE_BASE + (uint32_t)type * sizeof(GuestTaskTypeEntry)));
+  return (int32_t)(char)entry->used;
 }

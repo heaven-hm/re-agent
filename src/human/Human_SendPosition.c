@@ -3,7 +3,7 @@
  *
  * Name      : Human_SendPosition
  * Module    : human
- * Signature : void Human_SendPosition(Human * h)
+ * Signature : void Human_SendPosition(Human * human2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_SendPosition(Human * h)
+void Human_SendPosition(Human * human2)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
   uint16_t uintValue1;
   uint32_t uintValue2;
   CodePointer * charPtr3;

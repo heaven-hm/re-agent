@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_GetDeathVelocity
  * Module    : human
- * Signature : void Soldier_GetDeathVelocity(double * arg1, Human * h, int arg3, int arg4)
+ * Signature : void Soldier_GetDeathVelocity(double * doublePtr, Human * human2, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-void Soldier_GetDeathVelocity(double * arg1, Human * h, int arg3, int arg4)
+void Soldier_GetDeathVelocity(double * doublePtr, Human * human2, int intValue, int intValue2)
 {
-  double * out = (double *)igi_ptr((uintptr_t)(arg1));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
-  uint32_t model = (uint32_t)(arg3);
-  uint32_t anim = (uint32_t)(arg4);
+  double * out = (double *)igi_ptr((uintptr_t)(doublePtr));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
+  uint32_t model = (uint32_t)(intValue);
+  uint32_t anim = (uint32_t)(intValue2);
   float floatValue1;
   char zero;
   int32_t posKeyCount;

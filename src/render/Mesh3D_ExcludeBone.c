@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_ExcludeBone
  * Module    : render
- * Signature : int Mesh3D_ExcludeBone(BoneMeshObj * o, void * arg2)
+ * Signature : int Mesh3D_ExcludeBone(BoneMeshObj * boneMeshObj, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-int Mesh3D_ExcludeBone(BoneMeshObj * o, void * arg2)
+int Mesh3D_ExcludeBone(BoneMeshObj * boneMeshObj, void * dataPtr)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t clip = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(boneMeshObj));
+  uint32_t clip = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   long double floatValue1;
   long double floatValue2;
   long double floatValue3;

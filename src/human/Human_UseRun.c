@@ -3,7 +3,7 @@
  *
  * Name      : Human_UseRun
  * Module    : human
- * Signature : void Human_UseRun(HumanSM * sm, Human * h)
+ * Signature : void Human_UseRun(HumanSM * humanStateMachine, Human * human2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void Human_UseRun(HumanSM * sm, Human * h)
+void Human_UseRun(HumanSM * humanStateMachine, Human * human2)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
-  uint32_t human = (uint32_t)igi_guest_addr((const void *)(h));
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanStateMachine));
+  uint32_t human = (uint32_t)igi_guest_addr((const void *)(human2));
   CodePointer * charPtr1;
 
   if ((*(uint8_t *)(stateMachine + 8) & 1) != 0) {

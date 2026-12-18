@@ -3,7 +3,7 @@
  *
  * Name      : Task_FindById
  * Module    : qtask
- * Signature : Task * Task_FindById(int id)
+ * Signature : Task * Task_FindById(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-Task * Task_FindById(int id)
+Task * Task_FindById(int intValue)
 {
-  rt_native_method_enter(0x004F1030u, "Task_FindById", 1u, (uint64_t)(uint32_t)(id));
-  int32_t itemId = (int32_t)(id);
+  rt_native_method_enter(0x004F1030u, "Task_FindById", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t itemId = (int32_t)(intValue);
   if (((itemId < 0) || (0xfff < itemId)) ||
      (((uint32_t *)igi_ptr((uintptr_t)((&globalData_00a71890)[itemId]))) == (uint32_t *)0x0)) {
     return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));

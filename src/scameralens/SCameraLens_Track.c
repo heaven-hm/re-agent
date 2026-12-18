@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Track
  * Module    : scameralens
- * Signature : void SCameraLens_Track(SCameraLens * l)
+ * Signature : void SCameraLens_Track(SCameraLens * sCameraLens)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_Track(SCameraLens * l)
+void SCameraLens_Track(SCameraLens * sCameraLens)
 {
-  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
+  int32_t length = (int32_t)igi_guest_addr((const void *)(sCameraLens));
   float floatValue1;
   int16_t shortValue2;
   int32_t intValue3;

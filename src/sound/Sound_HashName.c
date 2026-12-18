@@ -18,23 +18,16 @@
 int32_t Sound_HashName(char * key)
 {
   rt_native_method_enter(0x00497410u, "Sound_HashName", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(key)));
-  char * charPtr1;
-  char charValue2;
-  int32_t intValue3;
-  uint32_t uintValue4;
-
-  intValue3 = 0;
-  uintValue4 = 1;
-  charValue2 = *key;
-  while (charValue2 != '\0') {
-    if (('`' < charValue2) && (charValue2 < '{')) {
-      *key = charValue2 + -0x20;
+  char *source = (char *)igi_ptr((uintptr_t)(key));
+  int32_t hash = 0;
+  uint32_t weight = 1;
+  while (*source != '\0') {
+    if ('`' < *source && *source < '{') {
+      *source = (char)(*source - 0x20);
     }
-    intValue3 = intValue3 + (int32_t)*key * uintValue4;
-    charPtr1 = key + 1;
-    key = key + 1;
-    uintValue4 = uintValue4 + 0x13d & 0xffff;
-    charValue2 = *charPtr1;
+    hash = hash + (int32_t)(*source) * (int32_t)weight;
+    weight = (weight + 0x13Du) & 0xFFFFu;
+    source = source + 1;
   }
-  return intValue3;
+  return hash;
 }

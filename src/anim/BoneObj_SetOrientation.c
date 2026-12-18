@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_SetOrientation
  * Module    : anim
- * Signature : void BoneObj_SetOrientation(OrientData * d, int arg2, int arg3, const Quat * q)
+ * Signature : void BoneObj_SetOrientation(OrientData * orientData, int intValue, int intValue2, const Quat * quat2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-void BoneObj_SetOrientation(OrientData * d, int arg2, int arg3, const Quat * q)
+void BoneObj_SetOrientation(OrientData * orientData, int intValue, int intValue2, const Quat * quat2)
 {
-  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(d));
-  uint32_t bone = (uint32_t)(arg2);
-  uint32_t mode = (uint32_t)(arg3);
-  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
+  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(orientData));
+  uint32_t bone = (uint32_t)(intValue);
+  uint32_t mode = (uint32_t)(intValue2);
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(quat2));
   int32_t intValue1;
   uint32_t * uintPtr2;
 

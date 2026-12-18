@@ -3,7 +3,7 @@
  *
  * Name      : KnifeStab_Try
  * Module    : weapon
- * Signature : int KnifeStab_Try(FireArgs * f, float arg2)
+ * Signature : int KnifeStab_Try(FireArgs * fireArgs, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-int KnifeStab_Try(FireArgs * f, float arg2)
+int KnifeStab_Try(FireArgs * fireArgs, float floatValue)
 {
-  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(f));
-  uint32_t angle = (uint32_t)(arg2);
+  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(fireArgs));
+  uint32_t angle = (uint32_t)(floatValue);
   float floatValue1;
   char charValue2;
   uint32_t event7;

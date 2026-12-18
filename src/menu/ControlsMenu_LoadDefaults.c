@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_LoadDefaults
  * Module    : menu
- * Signature : void ControlsMenu_LoadDefaults(ControlsMenu * cm)
+ * Signature : void ControlsMenu_LoadDefaults(ControlsMenu * controlsMenu)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ControlsMenu_LoadDefaults(ControlsMenu * cm)
+void ControlsMenu_LoadDefaults(ControlsMenu * controlsMenu)
 {
-  rt_native_method_enter(0x004237C0u, "ControlsMenu_LoadDefaults", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cm)));
-  uint32_t cameraMode = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cm)))));
+  rt_native_method_enter(0x004237C0u, "ControlsMenu_LoadDefaults", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(controlsMenu)));
+  uint32_t cameraMode = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((controlsMenu)))));
   int32_t defaultKeys;
   int32_t actionCount;
   int32_t binding;

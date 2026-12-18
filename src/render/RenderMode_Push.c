@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_Push
  * Module    : render
- * Signature : void RenderMode_Push(int arg1)
+ * Signature : void RenderMode_Push(int modeArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "render.h"
 
-void RenderMode_Push(int arg1)
+void RenderMode_Push(int modeArg)
 {
-  rt_native_method_enter(0x004B0FD0u, "RenderMode_Push", 1u, (uint64_t)(uint32_t)(arg1));
-  uint32_t mode = (uint32_t)(arg1);
-  globalData_00942304 = globalData_00942304 + -1;
-  *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00942308 + globalData_00942304 * 4)))) = globalData_00a94a64;
-  RenderMode_Select((int)(mode));
+  rt_native_method_enter(0x004B0FD0u, "RenderMode_Push", 1u, (uint64_t)(uint32_t)(modeArg));
+  int32_t *stack = (int32_t *)igi_ptr((uintptr_t)(0x00942308u));
+  globalData_00942304 = globalData_00942304 - 1;
+  stack[globalData_00942304] = globalData_00a94a64;
+  RenderMode_Select((int)(modeArg));
   return;
 
 }

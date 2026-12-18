@@ -3,7 +3,7 @@
  *
  * Name      : Smoke_Move
  * Module    : fx
- * Signature : void Smoke_Move(Smoke * t, MoveArg * a)
+ * Signature : void Smoke_Move(Smoke * smoke, MoveArg * moveArg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void Smoke_Move(Smoke * t, MoveArg * a)
+void Smoke_Move(Smoke * smoke, MoveArg * moveArg)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(a));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(smoke));
+  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(moveArg));
   double * doublePtr1;
   float * floatPtr2;
   int32_t intValue3;

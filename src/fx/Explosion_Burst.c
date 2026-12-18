@@ -3,7 +3,7 @@
  *
  * Name      : Explosion_Burst
  * Module    : fx
- * Signature : void Explosion_Burst(Explosion * e)
+ * Signature : void Explosion_Burst(Explosion * explosion)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void Explosion_Burst(Explosion * e)
+void Explosion_Burst(Explosion * explosion)
 {
-  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(explosion));
   int64_t longValue1;
   float floatValue2;
   uint16_t uintValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : LensflareItem_GetParams
  * Module    : camera
- * Signature : void LensflareItem_GetParams(LensflareItem * it, void ** arg2)
+ * Signature : void LensflareItem_GetParams(LensflareItem * item, void ** outParams)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "camera.h"
 
-void LensflareItem_GetParams(LensflareItem * it, void ** arg2)
+void LensflareItem_GetParams(LensflareItem * item, void ** outParams)
 {
-  rt_native_method_enter(0x00520E70u, "LensflareItem_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(it)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t item = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((it)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00520E70u, "LensflareItem_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(item)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outParams)));
+  uint32_t *out = (uint32_t *)igi_ptr((uintptr_t)(outParams));
+  (void)item;
   *out = globalData_00a83970;
   return;
 

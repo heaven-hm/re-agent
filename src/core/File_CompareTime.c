@@ -3,7 +3,7 @@
  *
  * Name      : File_CompareTime
  * Module    : core
- * Signature : LONG File_CompareTime(const FILETIME * a, const FILETIME * b)
+ * Signature : LONG File_CompareTime(const FILETIME * filetime, const FILETIME * filetime2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-LONG File_CompareTime(const FILETIME * a, const FILETIME * b)
+LONG File_CompareTime(const FILETIME * filetime, const FILETIME * filetime2)
 {
-  rt_native_method_enter(0x005098F0u, "File_CompareTime", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(a)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(b)));
-  FILETIME * valueA = (FILETIME *)igi_ptr((uintptr_t)(a));
-  FILETIME * valueB = (FILETIME *)igi_ptr((uintptr_t)(b));
+  rt_native_method_enter(0x005098F0u, "File_CompareTime", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(filetime)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(filetime2)));
+  FILETIME * valueA = (FILETIME *)igi_ptr((uintptr_t)(filetime));
+  FILETIME * valueB = (FILETIME *)igi_ptr((uintptr_t)(filetime2));
   CompareFileTime(valueA,valueB);
   return (LONG)(0);
 

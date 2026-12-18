@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetGerman
  * Module    : core
- * Signature : void AppContext_SetGerman(int on)
+ * Signature : void AppContext_SetGerman(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void AppContext_SetGerman(int on)
+void AppContext_SetGerman(int intValue)
 {
-  rt_native_method_enter(0x0048F2B0u, "AppContext_SetGerman", 1u, (uint64_t)(uint32_t)(on));
-  uint32_t enabled = (uint32_t)(on);
+  rt_native_method_enter(0x0048F2B0u, "AppContext_SetGerman", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t enabled = (uint32_t)(intValue);
   globalData_005c8bdc = enabled;
   return;
 

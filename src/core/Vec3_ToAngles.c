@@ -3,7 +3,7 @@
  *
  * Name      : Vec3_ToAngles
  * Module    : core
- * Signature : void Vec3_ToAngles(const float * v, float * arg2, float * arg3)
+ * Signature : void Vec3_ToAngles(const float * floatPtr, float * floatPtr2, float * floatPtr3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-void Vec3_ToAngles(const float * v, float * arg2, float * arg3)
+void Vec3_ToAngles(const float * floatPtr, float * floatPtr2, float * floatPtr3)
 {
-  float * vector = (float *)igi_ptr((uintptr_t)(v));
-  float * pitch = (float *)igi_ptr((uintptr_t)(arg2));
-  float * yaw = (float *)igi_ptr((uintptr_t)(arg3));
+  float * vector = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * pitch = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  float * yaw = (float *)igi_ptr((uintptr_t)(floatPtr3));
   float floatValue1;
   long double floatValue2;
 

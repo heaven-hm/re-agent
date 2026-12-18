@@ -3,7 +3,7 @@
  *
  * Name      : VirModel_Get
  * Module    : virmodel
- * Signature : VirModel * VirModel_Get(const char * arg1)
+ * Signature : VirModel * VirModel_Get(const char * text)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "virmodel.h"
 
-VirModel * VirModel_Get(const char * arg1)
+VirModel * VirModel_Get(const char * text)
 {
-  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg1));
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(text));
   uint32_t ___d_00548210;
   uint8_t byteValue1;
   uint8_t * entryOffset;

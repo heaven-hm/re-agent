@@ -14,13 +14,13 @@ extern "C" {
 #endif
 
 void Gear_Close(void);
-void Gear_Create(PlanePart * o, MagicCreateArg * arg);
+void Gear_Create(PlanePart * planePart, MagicCreateArg * arg);
 uint16_t Gear_GetType();
 void Gear_Init(void);
 uint32_t Gear_LoadParameters();
-void Gear_ParseDef(void * arg1, DefParseArg * a);
-void Gear_Run(PlanePart * o);
-void Gear_SetMatrix(PlanePart * o, Matrix * arg2);
+void Gear_ParseDef(void * dataPtr, DefParseArg * defParseArg);
+void Gear_Run(PlanePart * planePart);
+void Gear_SetMatrix(PlanePart * planePart, Matrix * matrix);
 #ifdef __cplusplus
 }
 #endif

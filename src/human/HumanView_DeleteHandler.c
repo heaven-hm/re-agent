@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_DeleteHandler
  * Module    : human
- * Signature : void HumanView_DeleteHandler(HumanView * v)
+ * Signature : void HumanView_DeleteHandler(HumanView * humanView)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanView_DeleteHandler(HumanView * v)
+void HumanView_DeleteHandler(HumanView * humanView)
 {
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanView)))));
   uint32_t world;
 
   if (*((char *)igi_ptr((uintptr_t)((vector + 0xd9)))) != '\0') {

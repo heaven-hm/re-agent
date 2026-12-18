@@ -3,7 +3,7 @@
  *
  * Name      : HeliWheel_Create
  * Module    : vehicle
- * Signature : void HeliWheel_Create(VehiclePart * p, MagicCreateArg * arg2)
+ * Signature : void HeliWheel_Create(VehiclePart * vehiclePart, MagicCreateArg * magicCreateArg)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void HeliWheel_Create(VehiclePart * p, MagicCreateArg * arg2)
+void HeliWheel_Create(VehiclePart * vehiclePart, MagicCreateArg * magicCreateArg)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(vehiclePart));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(magicCreateArg));
   float floatValue1;
   int32_t find;
   int32_t intValue3;

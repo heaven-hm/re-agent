@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_LeaveWorldHandler
  * Module    : fx
- * Signature : void ExplodeObject_LeaveWorldHandler(ExplodeObject * o, void ** arg2)
+ * Signature : void ExplodeObject_LeaveWorldHandler(ExplodeObject * explodeObject, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void ExplodeObject_LeaveWorldHandler(ExplodeObject * o, void ** arg2)
+void ExplodeObject_LeaveWorldHandler(ExplodeObject * explodeObject, void ** dataPtr)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * world = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(explodeObject));
+  uint32_t * world = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   int32_t * ptrVal1;
   uint32_t event1;
   uint32_t * uintPtr3;

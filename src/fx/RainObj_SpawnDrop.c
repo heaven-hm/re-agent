@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_SpawnDrop
  * Module    : fx
- * Signature : void RainObj_SpawnDrop(RainObj * r, const Vec3f * pos, const Vec3f * dir, float arg4, float arg5, int unk)
+ * Signature : void RainObj_SpawnDrop(RainObj * rainObj, const Vec3f * pos, const Vec3f * dir, float floatValue, float floatValue5, int unk)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void RainObj_SpawnDrop(RainObj * r, const Vec3f * pos, const Vec3f * dir, float arg4, float arg5, int unk)
+void RainObj_SpawnDrop(RainObj * rainObj, const Vec3f * pos, const Vec3f * dir, float floatValue, float floatValue5, int unk)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
+  int32_t result = (int32_t)igi_guest_addr((const void *)(rainObj));
   uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
   float * direction = (float *)igi_ptr((uintptr_t)(dir));
-  double spread = (double)(arg4);
-  double speed = (double)(arg5);
+  double spread = (double)(floatValue);
+  double speed = (double)(floatValue5);
   uint32_t unknownValue = (uint32_t)(unk);
   float floatValue1;
   float floatValue2;

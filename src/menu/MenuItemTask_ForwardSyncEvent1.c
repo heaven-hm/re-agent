@@ -3,7 +3,7 @@
  *
  * Name      : MenuItemTask_ForwardSyncEvent1
  * Module    : menu
- * Signature : void MenuItemTask_ForwardSyncEvent1(MenuItemTask * t, void * arg2)
+ * Signature : void MenuItemTask_ForwardSyncEvent1(MenuItemTask * menuItemTask, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void MenuItemTask_ForwardSyncEvent1(MenuItemTask * t, void * arg2)
+void MenuItemTask_ForwardSyncEvent1(MenuItemTask * menuItemTask, void * dataPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(menuItemTask));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t * ptrVal1;
   uint32_t event1;
   uint32_t * uintPtr3;

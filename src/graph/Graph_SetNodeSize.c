@@ -3,7 +3,7 @@
  *
  * Name      : Graph_SetNodeSize
  * Module    : graph
- * Signature : void Graph_SetNodeSize(uint16_t arg1, int arg2)
+ * Signature : void Graph_SetNodeSize(uint16_t uint16Value, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "graph.h"
 
-void Graph_SetNodeSize(uint16_t arg1, int arg2)
+void Graph_SetNodeSize(uint16_t uint16Value, int intValue)
 {
-  int32_t type = (int32_t)(arg1);
-  uint32_t size = (uint32_t)(arg2);
+  int32_t type = (int32_t)(uint16Value);
+  uint32_t size = (uint32_t)(intValue);
   int16_t * shortPtr1;
   int32_t intValue2;
   int32_t intValue3;

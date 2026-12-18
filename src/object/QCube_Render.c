@@ -3,7 +3,7 @@
  *
  * Name      : QCube_Render
  * Module    : object
- * Signature : void QCube_Render(Terrain * w, const char * arg2, int arg3)
+ * Signature : void QCube_Render(Terrain * terrain, const char * text, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "object.h"
 
-void QCube_Render(Terrain * w, const char * arg2, int arg3)
+void QCube_Render(Terrain * terrain, const char * text, int intValue)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  char * flags = (char *)igi_ptr((uintptr_t)(arg2));
-  int32_t full = (int32_t)(arg3);
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(terrain));
+  char * flags = (char *)igi_ptr((uintptr_t)(text));
+  int32_t full = (int32_t)(intValue);
   uint32_t enclosingEvent;
   int32_t intValue2;
   uint32_t * uintPtr3;

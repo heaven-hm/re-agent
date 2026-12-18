@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_GetUsePos
  * Module    : object
- * Signature : void GenericTBA_GetUsePos(GenericTBA * t, Vec3d * pos, Matrix * m)
+ * Signature : void GenericTBA_GetUsePos(GenericTBA * genericTBA, Vec3d * pos, Matrix * matrix2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "object.h"
 
-void GenericTBA_GetUsePos(GenericTBA * t, Vec3d * pos, Matrix * m)
+void GenericTBA_GetUsePos(GenericTBA * genericTBA, Vec3d * pos, Matrix * matrix2)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(genericTBA));
   double * position = (double *)igi_ptr((uintptr_t)(pos));
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(matrix2));
   int32_t intValue1;
   uint32_t * uintPtr2;
 

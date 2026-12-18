@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_Update
  * Module    : human
- * Signature : void SoldierFemale_Update(Soldier * h)
+ * Signature : void SoldierFemale_Update(Soldier * soldier)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void SoldierFemale_Update(Soldier * h)
+void SoldierFemale_Update(Soldier * soldier)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(soldier));
   float * floatPtr1;
   float floatValue2;
   float floatValue3;

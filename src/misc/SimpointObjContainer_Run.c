@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjContainer_Run
  * Module    : misc
- * Signature : void SimpointObjContainer_Run(SimpointObjContainer * c)
+ * Signature : void SimpointObjContainer_Run(SimpointObjContainer * simpointObjContainer)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void SimpointObjContainer_Run(SimpointObjContainer * c)
+void SimpointObjContainer_Run(SimpointObjContainer * simpointObjContainer)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(simpointObjContainer));
   float floatValue1;
   float floatValue2;
   float floatValue3;

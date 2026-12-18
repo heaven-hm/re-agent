@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Delete
  * Module    : menu
- * Signature : void TypeWriterBox_Delete(TypeWriterBox * tw)
+ * Signature : void TypeWriterBox_Delete(TypeWriterBox * typeWriterBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void TypeWriterBox_Delete(TypeWriterBox * tw)
+void TypeWriterBox_Delete(TypeWriterBox * typeWriterBox)
 {
-  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(tw));
+  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(typeWriterBox));
   int32_t * ptrVal1;
   int32_t deactivateEvent;
 

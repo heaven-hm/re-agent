@@ -3,7 +3,7 @@
  *
  * Name      : MenuLoader_Changed
  * Module    : menu
- * Signature : void MenuLoader_Changed(MenuLoader * ml)
+ * Signature : void MenuLoader_Changed(MenuLoader * menuLoader)
  * Evidence  : CFG gate PASS, structural score 0.778, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void MenuLoader_Changed(MenuLoader * ml)
+void MenuLoader_Changed(MenuLoader * menuLoader)
 {
-  rt_native_method_enter(0x00419210u, "MenuLoader_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ml)));
-  int32_t model = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ml)))));
+  rt_native_method_enter(0x00419210u, "MenuLoader_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuLoader)));
+  int32_t model = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuLoader)))));
   uint32_t uintValue1;
   int32_t get;
   int32_t find;

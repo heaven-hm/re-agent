@@ -3,7 +3,7 @@
  *
  * Name      : Human_WakeIfVisible
  * Module    : human
- * Signature : void Human_WakeIfVisible(Human * h)
+ * Signature : void Human_WakeIfVisible(Human * human2)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_WakeIfVisible(Human * h)
+void Human_WakeIfVisible(Human * human2)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
   int32_t boneMeshLOD;
   long double floatValue2;
   long double floatValue3;

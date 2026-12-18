@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Draw
  * Module    : menu
- * Signature : void ControlsMenu_Draw(ControlsMenu * cm)
+ * Signature : void ControlsMenu_Draw(ControlsMenu * controlsMenu)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ControlsMenu_Draw(ControlsMenu * cm)
+void ControlsMenu_Draw(ControlsMenu * controlsMenu)
 {
-  double cameraMode = (double)igi_guest_addr((const void *)(cm));
+  double cameraMode = (double)igi_guest_addr((const void *)(controlsMenu));
   int32_t intValue1;
   uint16_t type;
   int32_t fade;

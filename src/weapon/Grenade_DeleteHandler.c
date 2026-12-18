@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_DeleteHandler
  * Module    : weapon
- * Signature : void Grenade_DeleteHandler(Grenade * g)
+ * Signature : void Grenade_DeleteHandler(Grenade * grenade)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void Grenade_DeleteHandler(Grenade * g)
+void Grenade_DeleteHandler(Grenade * grenade)
 {
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grenade)))));
   uint32_t world;
 
   if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x72c)))) != 0) {

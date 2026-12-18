@@ -3,7 +3,7 @@
  *
  * Name      : Chunk_Data
  * Module    : chunk
- * Signature : void * Chunk_Data(Chunk * c, Chunk * arg2)
+ * Signature : void * Chunk_Data(Chunk * chunk, Chunk * chunk2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "chunk.h"
 
-void * Chunk_Data(Chunk * c, Chunk * arg2)
+void * Chunk_Data(Chunk * chunk, Chunk * chunk2)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
-  int32_t parent = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(chunk));
+  int32_t parent = (int32_t)igi_guest_addr((const void *)(chunk2));
   uint32_t uintValue1;
   uint32_t uintValue2;
 

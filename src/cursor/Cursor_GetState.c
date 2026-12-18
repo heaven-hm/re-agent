@@ -3,7 +3,7 @@
  *
  * Name      : Cursor_GetState
  * Module    : cursor
- * Signature : void Cursor_GetState(Cursor * c, int * x, int * y, int * arg4, int * arg5)
+ * Signature : void Cursor_GetState(Cursor * cursor, int * intPtr, int * intPtr2, int * buttons, int * prevButtons)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,19 +14,21 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "cursor.h"
+#include "../us_guest_types.h"
 
-void Cursor_GetState(Cursor * c, int * x, int * y, int * arg4, int * arg5)
+void Cursor_GetState(Cursor * cursor, int * intPtr, int * intPtr2, int * buttons, int * prevButtons)
 {
-  rt_native_method_enter(0x00424E50u, "Cursor_GetState", 5u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(x)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(y)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg4)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg5)));
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
-  uint32_t * coordX = (uint32_t *)igi_ptr((uintptr_t)(x));
-  uint32_t * coordY = (uint32_t *)igi_ptr((uintptr_t)(y));
-  uint32_t * buttons = (uint32_t *)igi_ptr((uintptr_t)(arg4));
-  uint32_t * prev = (uint32_t *)igi_ptr((uintptr_t)(arg5));
-  *coordX = *((uint32_t *)igi_ptr((uintptr_t)((count + 0x24))));
-  *coordY = *((uint32_t *)igi_ptr((uintptr_t)((count + 0x28))));
-  *buttons = *((uint32_t *)igi_ptr((uintptr_t)((count + 0x3c))));
-  *prev = *((uint32_t *)igi_ptr((uintptr_t)((count + 0x38))));
+  rt_native_method_enter(0x00424E50u, "Cursor_GetState", 5u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cursor)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(buttons)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(prevButtons)));
+  GuestCursor *self = (GuestCursor *)igi_ptr((uintptr_t)(cursor));
+  uint32_t *outX = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
+  uint32_t *outY = (uint32_t *)igi_ptr((uintptr_t)(intPtr2));
+  uint32_t *outButtons = (uint32_t *)igi_ptr((uintptr_t)(buttons));
+  uint32_t *outPrev = (uint32_t *)igi_ptr((uintptr_t)(prevButtons));
+
+  *outX = (uint32_t)self->x;
+  *outY = (uint32_t)self->y;
+  *outButtons = (uint32_t)self->buttons;
+  *outPrev = (uint32_t)self->prevButtons;
   return;
 
 }

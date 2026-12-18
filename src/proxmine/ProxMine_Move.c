@@ -3,7 +3,7 @@
  *
  * Name      : ProxMine_Move
  * Module    : proxmine
- * Signature : void ProxMine_Move(Gun * g, GunMoveMsg * m)
+ * Signature : void ProxMine_Move(Gun * gun, GunMoveMsg * gunMoveMsg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "proxmine.h"
 
-void ProxMine_Move(Gun * g, GunMoveMsg * m)
+void ProxMine_Move(Gun * gun, GunMoveMsg * gunMoveMsg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(m));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(gunMoveMsg));
   float floatValue1;
   uint32_t world;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Dragunov_Render
  * Module    : dragunov
- * Signature : void Dragunov_Render(ZoomGun * g, void * msg)
+ * Signature : void Dragunov_Render(ZoomGun * zoomGun, void * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "dragunov.h"
 
-void Dragunov_Render(ZoomGun * g, void * msg)
+void Dragunov_Render(ZoomGun * zoomGun, void * msg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(zoomGun));
   uint32_t message = (uint32_t)igi_guest_addr((const void *)(msg));
   float floatValue1;
   float floatValue2;

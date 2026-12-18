@@ -3,7 +3,7 @@
  *
  * Name      : Draw_Sprite
  * Module    : draw
- * Signature : void Draw_Sprite(const Sprite * arg1, float x, float y, float r, float g, float b, int arg7, int arg8, int arg9)
+ * Signature : void Draw_Sprite(const Sprite * sprite, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, int intValue, int intValue2, int intValue3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "draw.h"
 
-void Draw_Sprite(const Sprite * arg1, float x, float y, float r, float g, float b, int arg7, int arg8, int arg9)
+void Draw_Sprite(const Sprite * sprite, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, int intValue, int intValue2, int intValue3)
 {
-  uint32_t * sheet = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  double coordX = (double)(x);
-  double coordY = (double)(y);
-  double result = (double)(r);
-  double group = (double)(g);
-  double valueB = (double)(b);
-  int32_t frame = (int32_t)(arg7);
-  uint32_t unk4 = (uint32_t)(arg8);
-  uint32_t unk8 = (uint32_t)(arg9);
+  uint32_t * sheet = (uint32_t *)igi_ptr((uintptr_t)(sprite));
+  double coordX = (double)(floatValue);
+  double coordY = (double)(floatValue2);
+  double result = (double)(floatValue3);
+  double group = (double)(floatValue4);
+  double valueB = (double)(floatValue5);
+  int32_t frame = (int32_t)(intValue);
+  uint32_t unk4 = (uint32_t)(intValue2);
+  uint32_t unk8 = (uint32_t)(intValue3);
   uint32_t * uintPtr1;
   uint32_t localVar_5c;
   uint32_t localVar_58;

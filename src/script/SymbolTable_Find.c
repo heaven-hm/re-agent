@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Find
  * Module    : script
- * Signature : char SymbolTable_Find(SymbolTable * arg1, Symbol ** arg2, const char * arg3)
+ * Signature : char SymbolTable_Find(SymbolTable * symbolTable, Symbol ** symbolPtr, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-char SymbolTable_Find(SymbolTable * arg1, Symbol ** arg2, const char * arg3)
+char SymbolTable_Find(SymbolTable * symbolTable, Symbol ** symbolPtr, const char * text)
 {
-  int32_t * table = (int32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg3));
+  int32_t * table = (int32_t *)igi_ptr((uintptr_t)(symbolTable));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(symbolPtr));
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(text));
   uint8_t byteValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_Free
  * Module    : modelfile
- * Signature : void ModelFile_Free(ModelFile * f)
+ * Signature : void ModelFile_Free(ModelFile * modelFile)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "modelfile.h"
 
-void ModelFile_Free(ModelFile * f)
+void ModelFile_Free(ModelFile * modelFile)
 {
-  rt_native_method_enter(0x004CF9D0u, "ModelFile_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(f)));
-  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
+  rt_native_method_enter(0x004CF9D0u, "ModelFile_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(modelFile)));
+  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((modelFile)))));
   int32_t entryOffset;
   int32_t intValue2;
 

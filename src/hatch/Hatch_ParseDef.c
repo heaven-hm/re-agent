@@ -3,7 +3,7 @@
  *
  * Name      : Hatch_ParseDef
  * Module    : hatch
- * Signature : void Hatch_ParseDef(void * arg1, DefParseArg * a)
+ * Signature : void Hatch_ParseDef(void * dataPtr, DefParseArg * defParseArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "hatch.h"
 
-void Hatch_ParseDef(void * arg1, DefParseArg * a)
+void Hatch_ParseDef(void * dataPtr, DefParseArg * defParseArg)
 {
-  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(defParseArg));
   float * floatPtr1;
   long double argReal;
 

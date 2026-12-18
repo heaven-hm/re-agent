@@ -3,7 +3,7 @@
  *
  * Name      : Script_Load
  * Module    : script
- * Signature : Script * Script_Load(const char * arg1)
+ * Signature : Script * Script_Load(const char * text)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-Script * Script_Load(const char * arg1)
+Script * Script_Load(const char * text)
 {
-  char * path = (char *)igi_ptr((uintptr_t)(arg1));
+  char * path = (char *)igi_ptr((uintptr_t)(text));
   char charValue1;
   int32_t compileScripts;
   uint32_t * extension;

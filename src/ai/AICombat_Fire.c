@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_Fire
  * Module    : ai
- * Signature : char AICombat_Fire(HumanAI * ai)
+ * Signature : char AICombat_Fire(HumanAI * humanAI)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-char AICombat_Fire(HumanAI * ai)
+char AICombat_Fire(HumanAI * humanAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
   char zero;
   uint32_t get;
   uint32_t uintValue3;

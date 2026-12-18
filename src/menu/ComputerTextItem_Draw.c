@@ -3,7 +3,7 @@
  *
  * Name      : ComputerTextItem_Draw
  * Module    : menu
- * Signature : void ComputerTextItem_Draw(ComputerTextItem * it)
+ * Signature : void ComputerTextItem_Draw(ComputerTextItem * computerTextItem)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ComputerTextItem_Draw(ComputerTextItem * it)
+void ComputerTextItem_Draw(ComputerTextItem * computerTextItem)
 {
-  int32_t item = (int32_t)igi_guest_addr((const void *)(it));
+  int32_t item = (int32_t)igi_guest_addr((const void *)(computerTextItem));
   int32_t entryOffset;
 
   entryOffset = *(int32_t *)(item + 0x7c);

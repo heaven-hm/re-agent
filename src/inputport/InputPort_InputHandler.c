@@ -3,7 +3,7 @@
  *
  * Name      : InputPort_InputHandler
  * Module    : inputport
- * Signature : void InputPort_InputHandler(InputState * arg1)
+ * Signature : void InputPort_InputHandler(InputState * inputState)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "inputport.h"
 
-void InputPort_InputHandler(InputState * arg1)
+void InputPort_InputHandler(InputState * inputState)
 {
-  int32_t out = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t out = (int32_t)igi_guest_addr((const void *)(inputState));
   float floatValue1;
   uint32_t uintValue2;
   int32_t entryOffset;

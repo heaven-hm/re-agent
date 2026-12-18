@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Create
  * Module    : vehicle
- * Signature : void Heli_Create(Heli * h)
+ * Signature : void Heli_Create(Heli * heli)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "vehicle.h"
 
-void Heli_Create(Heli * h)
+void Heli_Create(Heli * heli)
 {
-  rt_native_method_enter(0x00431540u, "Heli_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)));
-  uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  rt_native_method_enter(0x00431540u, "Heli_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heli)));
+  uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli)))));
   uint32_t taskList3;
 
   Heli_Reset(((Heli *)igi_ptr((uintptr_t)((handle)))));
   taskList3 = Game_GetTaskList3();
-  QTaskList_Add(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList3)))))))), ((void *)igi_ptr((uintptr_t)((h)))));
+  QTaskList_Add(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList3)))))))), ((void *)igi_ptr((uintptr_t)((heli)))));
   return;
 
 }

@@ -13,14 +13,14 @@
 extern "C" {
 #endif
 
-Light * Light_Add(const Vec3f * dir, const Vec3f * arg2, const Vec3f * arg3, char arg4, char on);
+Light * Light_Add(const Vec3f * dir, const Vec3f * vec3F, const Vec3f * vec3F2, char character, char character2);
 void Light_Close(void);
 uint32_t Light_GetActive();
 void Light_Open(void);
 void Light_Pop(void);
-void Light_PushPoint(const Vec3d * pos, const Vec3f * arg2, float arg3);
-void Light_PushSpot(const Vec3d * pos, const Vec3f * arg2, float arg3, const Vec3f * dir, float arg5);
-void Light_Remove(Light * l);
+void Light_PushPoint(const Vec3d * pos, const Vec3f * vec3F, float floatValue);
+void Light_PushSpot(const Vec3d * pos, const Vec3f * vec3F, float floatValue, const Vec3f * dir, float floatValue2);
+void Light_Remove(Light * light);
 void Light_ResetFrame(void);
 #ifdef __cplusplus
 }

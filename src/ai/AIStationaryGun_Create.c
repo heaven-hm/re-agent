@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_Create
  * Module    : ai
- * Signature : void AIStationaryGun_Create(AIStationaryGun * g, MagicCreateArg * arg2)
+ * Signature : void AIStationaryGun_Create(AIStationaryGun * aiStationaryGun, MagicCreateArg * magicCreateArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AIStationaryGun_Create(AIStationaryGun * g, MagicCreateArg * arg2)
+void AIStationaryGun_Create(AIStationaryGun * aiStationaryGun, MagicCreateArg * magicCreateArg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(aiStationaryGun));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(magicCreateArg));
   float floatValue1;
   int32_t find;
   uint32_t * byKey;

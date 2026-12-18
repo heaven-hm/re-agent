@@ -3,7 +3,7 @@
  *
  * Name      : TransparencyList_Compare
  * Module    : transparencylist
- * Signature : int TransparencyList_Compare(const TransEntry * a, const TransEntry * b)
+ * Signature : int TransparencyList_Compare(const TransEntry * transEntry, const TransEntry * transEntry2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "transparencylist.h"
 
-int TransparencyList_Compare(const TransEntry * a, const TransEntry * b)
+int TransparencyList_Compare(const TransEntry * transEntry, const TransEntry * transEntry2)
 {
-  float * valueA = (float *)igi_ptr((uintptr_t)(a));
-  float * valueB = (float *)igi_ptr((uintptr_t)(b));
+  float * valueA = (float *)igi_ptr((uintptr_t)(transEntry));
+  float * valueB = (float *)igi_ptr((uintptr_t)(transEntry2));
   if (*valueB < *valueA) {
     return (int)(0xffffffff);
   }

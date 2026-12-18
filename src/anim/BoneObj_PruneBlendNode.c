@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_PruneBlendNode
  * Module    : anim
- * Signature : BlendNode * BoneObj_PruneBlendNode(BlendNode * arg1)
+ * Signature : BlendNode * BoneObj_PruneBlendNode(BlendNode * blendNode)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-BlendNode * BoneObj_PruneBlendNode(BlendNode * arg1)
+BlendNode * BoneObj_PruneBlendNode(BlendNode * blendNode)
 {
-  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(blendNode));
   int32_t intValue1;
   int32_t * ptrVal2;
   int32_t * ptrVal3;

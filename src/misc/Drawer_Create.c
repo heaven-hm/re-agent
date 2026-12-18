@@ -3,7 +3,7 @@
  *
  * Name      : Drawer_Create
  * Module    : misc
- * Signature : void Drawer_Create(Drawer * d, DrawerArg * arg2)
+ * Signature : void Drawer_Create(Drawer * drawer, DrawerArg * drawerArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void Drawer_Create(Drawer * d, DrawerArg * arg2)
+void Drawer_Create(Drawer * drawer, DrawerArg * drawerArg)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(d));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t data = (int32_t)igi_guest_addr((const void *)(drawer));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(drawerArg));
   float floatValue1;
   int32_t find;
   uint32_t * uintPtr3;

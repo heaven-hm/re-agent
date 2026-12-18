@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_GetTree
  * Module    : object
- * Signature : int DynCube_GetTree(int arg1, uint16_t arg2)
+ * Signature : int DynCube_GetTree(int categoryRaw, uint16_t typeRaw)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "object.h"
 
-int DynCube_GetTree(int arg1, uint16_t arg2)
+int DynCube_GetTree(int categoryRaw, uint16_t typeRaw)
 {
-  rt_native_method_enter(0x004C7290u, "DynCube_GetTree", 2u, (uint64_t)(uint32_t)(arg1), (uint64_t)(uint32_t)(arg2));
-  int32_t category = (int32_t)(arg1);
-  uint32_t type = (uint32_t)(arg2);
-  bool byteValue1;
-  uint8_t byteValue2;
-  int32_t intValue3;
+  rt_native_method_enter(0x004C7290u, "DynCube_GetTree", 2u, (uint64_t)(uint32_t)(categoryRaw), (uint64_t)(uint32_t)(typeRaw));
+  int32_t category = categoryRaw;
+  uint32_t type = typeRaw;
+  bool hasPrimaryHandlers;
+  uint8_t hasAlternateHandlers;
+  int32_t typeOffset;
 
-  intValue3 = (type & 0xffff) * 4;
-  if ((((*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a982e0 + intValue3)))) == 0) && (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a988e0 + intValue3)))) == 0)) &&
-      (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9c4e0 + intValue3)))) == 0)) && (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9cae0 + intValue3)))) == 0)) {
-    byteValue1 = false;
+  typeOffset = (int32_t)(type & 0xffffu) * 4;
+  if ((((*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a982e0 + typeOffset)))) == 0) && (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a988e0 + typeOffset)))) == 0)) &&
+      (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9c4e0 + typeOffset)))) == 0)) && (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9cae0 + typeOffset)))) == 0)) {
+    hasPrimaryHandlers = false;
   }
   else {
-    byteValue1 = true;
+    hasPrimaryHandlers = true;
   }
-  if (((*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9ace0 + intValue3)))) == 0) && (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9a0e0 + intValue3)))) == 0)) &&
-     ((*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9a6e0 + intValue3)))) == 0 && (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a99ae0 + intValue3)))) == 0)))) {
-    byteValue2 = 0;
+  if (((*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9ace0 + typeOffset)))) == 0) && (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9a0e0 + typeOffset)))) == 0)) &&
+     ((*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a9a6e0 + typeOffset)))) == 0 && (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00a99ae0 + typeOffset)))) == 0)))) {
+    hasAlternateHandlers = 0;
   }
   else {
-    byteValue2 = 1;
+    hasAlternateHandlers = 1;
   }
   if (category == 4) {
     return (int)(4);
@@ -46,10 +46,10 @@ int DynCube_GetTree(int arg1, uint16_t arg2)
     return (int)(5);
   }
   if (category == 2) {
-    if (byteValue1) {
-      return (int)(2 - (uint32_t)byteValue2);
+    if (hasPrimaryHandlers) {
+      return (int)(2 - (uint32_t)hasAlternateHandlers);
     }
-    return (int)((-(uint32_t)byteValue2 & 0xfffffffe) + 3);
+    return (int)((-(uint32_t)hasAlternateHandlers & 0xfffffffe) + 3);
   }
   if (category == 1) {
     return (int)(0);

@@ -3,7 +3,7 @@
  *
  * Name      : WeaponConfig_Create
  * Module    : weapon
- * Signature : void WeaponConfig_Create(WeaponConfig * c)
+ * Signature : void WeaponConfig_Create(WeaponConfig * weaponConfig)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void WeaponConfig_Create(WeaponConfig * c)
+void WeaponConfig_Create(WeaponConfig * weaponConfig)
 {
-  rt_native_method_enter(0x00407BA0u, "WeaponConfig_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
-  uint32_t count = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  rt_native_method_enter(0x00407BA0u, "WeaponConfig_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(weaponConfig)));
+  uint32_t count = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((weaponConfig)))));
   WeaponConfig_Clear(((WeaponConfig *)igi_ptr((uintptr_t)((count)))));
   return;
 

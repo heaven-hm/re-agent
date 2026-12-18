@@ -3,7 +3,7 @@
  *
  * Name      : IntroScreen_Delete
  * Module    : introscreen
- * Signature : void IntroScreen_Delete(IntroScreen * s)
+ * Signature : void IntroScreen_Delete(IntroScreen * introScreen)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "introscreen.h"
 
-void IntroScreen_Delete(IntroScreen * s)
+void IntroScreen_Delete(IntroScreen * introScreen)
 {
-  rt_native_method_enter(0x00415450u, "IntroScreen_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  rt_native_method_enter(0x00415450u, "IntroScreen_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(introScreen)));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((introScreen)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x30)))) != 0) {
     Resource_Flush(((void *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 0x30)))))))));
   }

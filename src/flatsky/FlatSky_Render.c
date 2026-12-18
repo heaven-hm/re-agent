@@ -3,7 +3,7 @@
  *
  * Name      : FlatSky_Render
  * Module    : flatsky
- * Signature : void FlatSky_Render(FlatSky * s)
+ * Signature : void FlatSky_Render(FlatSky * flatSky)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "flatsky.h"
 
-void FlatSky_Render(FlatSky * s)
+void FlatSky_Render(FlatSky * flatSky)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(flatSky));
   float floatValue1;
   float floatValue2;
   float floatValue3;

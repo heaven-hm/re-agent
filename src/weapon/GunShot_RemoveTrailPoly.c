@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_RemoveTrailPoly
  * Module    : weapon
- * Signature : void GunShot_RemoveTrailPoly(GunShot * s, int i)
+ * Signature : void GunShot_RemoveTrailPoly(GunShot * gunShot, int intValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void GunShot_RemoveTrailPoly(GunShot * s, int i)
+void GunShot_RemoveTrailPoly(GunShot * gunShot, int intValue)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  int32_t index = (int32_t)(i);
+  int32_t text = (int32_t)igi_guest_addr((const void *)(gunShot));
+  int32_t index = (int32_t)(intValue);
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

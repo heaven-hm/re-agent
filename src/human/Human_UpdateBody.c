@@ -3,7 +3,7 @@
  *
  * Name      : Human_UpdateBody
  * Module    : human
- * Signature : void Human_UpdateBody(Human * h)
+ * Signature : void Human_UpdateBody(Human * human2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_UpdateBody(Human * h)
+void Human_UpdateBody(Human * human2)
 {
-  double human = (double)igi_guest_addr((const void *)(h));
+  double human = (double)igi_guest_addr((const void *)(human2));
   float floatValue1;
   int32_t intValue2;
   float floatValue3;

@@ -13,9 +13,9 @@
 extern "C" {
 #endif
 
-void Offscreen_Blit(BlitPrim * p);
+void Offscreen_Blit(BlitPrim * blitPrim);
 void Offscreen_Clear(void);
-void Offscreen_ClipWindow(ClipWindowPrim * p);
+void Offscreen_ClipWindow(ClipWindowPrim * clipWindowPrim);
 int Offscreen_GetMode(void);
 void Offscreen_Init(void);
 int Offscreen_Open(void);

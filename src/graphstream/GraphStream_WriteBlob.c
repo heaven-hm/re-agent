@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteBlob
  * Module    : graphstream
- * Signature : char GraphStream_WriteBlob(GraphStream * s, const void * arg2, int arg3)
+ * Signature : char GraphStream_WriteBlob(GraphStream * graphStream, const void * dataPtr, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "graphstream.h"
 
-char GraphStream_WriteBlob(GraphStream * s, const void * arg2, int arg3)
+char GraphStream_WriteBlob(GraphStream * graphStream, const void * dataPtr, int intValue)
 {
-  rt_native_method_enter(0x004FA7A0u, "GraphStream_WriteBlob", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)(arg3));
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  uint32_t size = (uint32_t)(arg3);
+  rt_native_method_enter(0x004FA7A0u, "GraphStream_WriteBlob", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStream)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)(intValue));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStream)))));
+  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t size = (uint32_t)(intValue);
   GraphStream_WriteUByte(((GraphStream *)igi_ptr((uintptr_t)((text)))), (uint8_t)(10));
   GraphStream_WriteInt(((GraphStream *)igi_ptr((uintptr_t)((text)))), (int)(size));
   File_Flush(*((uint32_t *)igi_ptr((uintptr_t)((text + 4)))));

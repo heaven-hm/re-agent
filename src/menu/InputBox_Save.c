@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Save
  * Module    : menu
- * Signature : void InputBox_Save(InputBox * ib)
+ * Signature : void InputBox_Save(InputBox * inputBox)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void InputBox_Save(InputBox * ib)
+void InputBox_Save(InputBox * inputBox)
 {
-  int32_t indexB = (int32_t)igi_guest_addr((const void *)(ib));
+  int32_t indexB = (int32_t)igi_guest_addr((const void *)(inputBox));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;

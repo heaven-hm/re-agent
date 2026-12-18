@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_Delete
  * Module    : anim
- * Signature : void SplinePathNode_Delete(SplinePathNode * n)
+ * Signature : void SplinePathNode_Delete(SplinePathNode * splinePathNode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void SplinePathNode_Delete(SplinePathNode * n)
+void SplinePathNode_Delete(SplinePathNode * splinePathNode)
 {
-  rt_native_method_enter(0x00519B80u, "SplinePathNode_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(n)));
-  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
+  rt_native_method_enter(0x00519B80u, "SplinePathNode_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePathNode)));
+  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePathNode)))));
   SplinePath_RemoveNode(((SplinePath *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((num + 0x14)))))))), ((SplinePathNode *)igi_ptr((uintptr_t)((num)))));
   return;
 

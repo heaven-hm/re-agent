@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_SetColor
  * Module    : fx
- * Signature : void BandFilter_SetColor(BandFilter * t, float r, float g, float b)
+ * Signature : void BandFilter_SetColor(BandFilter * bandFilter, float floatValue, float floatValue2, float floatValue3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "fx.h"
 
-void BandFilter_SetColor(BandFilter * t, float r, float g, float b)
+void BandFilter_SetColor(BandFilter * bandFilter, float floatValue, float floatValue2, float floatValue3)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  double result = (double)(r);
-  double group = (double)(g);
-  double valueB = (double)(b);
+  int32_t task = (int32_t)igi_guest_addr((const void *)(bandFilter));
+  double result = (double)(floatValue);
+  double group = (double)(floatValue2);
+  double valueB = (double)(floatValue3);
   if (0.0 <= result) {
     if (1.0 < result) {
       result = 1.0;

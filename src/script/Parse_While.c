@@ -3,7 +3,7 @@
  *
  * Name      : Parse_While
  * Module    : script
- * Signature : int Parse_While(Lexer * arg1, Block ** arg2)
+ * Signature : int Parse_While(Lexer * lexer, Block ** blockPtr)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-int Parse_While(Lexer * arg1, Block ** arg2)
+int Parse_While(Lexer * lexer, Block ** blockPtr)
 {
-  int32_t lex = (int32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t lex = (int32_t)igi_guest_addr((const void *)(lexer));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(blockPtr));
   uint32_t * alloc;
   int32_t intValue2;
 

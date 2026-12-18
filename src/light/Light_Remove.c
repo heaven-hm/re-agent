@@ -3,7 +3,7 @@
  *
  * Name      : Light_Remove
  * Module    : light
- * Signature : void Light_Remove(Light * l)
+ * Signature : void Light_Remove(Light * light)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "light.h"
 
-void Light_Remove(Light * l)
+void Light_Remove(Light * light)
 {
-  int32_t length = (int32_t)igi_guest_addr((const void *)(l));
+  int32_t length = (int32_t)igi_guest_addr((const void *)(light));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t intValue3;

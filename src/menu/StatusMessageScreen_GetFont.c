@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_GetFont
  * Module    : menu
- * Signature : void * StatusMessageScreen_GetFont(StatusMessageScreen * s, int i)
+ * Signature : void * StatusMessageScreen_GetFont(StatusMessageScreen * statusMessageScreen, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void * StatusMessageScreen_GetFont(StatusMessageScreen * s, int i)
+void * StatusMessageScreen_GetFont(StatusMessageScreen * statusMessageScreen, int intValue)
 {
-  rt_native_method_enter(0x00485FB0u, "StatusMessageScreen_GetFont", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)), (uint64_t)(uint32_t)(i));
-  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
-  uint32_t index = (uint32_t)(i);
+  rt_native_method_enter(0x00485FB0u, "StatusMessageScreen_GetFont", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(statusMessageScreen)), (uint64_t)(uint32_t)(intValue));
+  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((statusMessageScreen)))));
+  uint32_t index = (uint32_t)(intValue);
   int32_t message;
   uint32_t font;
 

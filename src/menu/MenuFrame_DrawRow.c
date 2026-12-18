@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_DrawRow
  * Module    : menu
- * Signature : int MenuFrame_DrawRow(MenuFrame * mf, int x, int y, int w, int arg5, int arg6, int arg7, int arg8)
+ * Signature : int MenuFrame_DrawRow(MenuFrame * menuFrame, int intValue, int intValue4, int intValue5, int intValue6, int intValue7, int intValue8, int intValue9)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "menu.h"
 
-int MenuFrame_DrawRow(MenuFrame * mf, int x, int y, int w, int arg5, int arg6, int arg7, int arg8)
+int MenuFrame_DrawRow(MenuFrame * menuFrame, int intValue, int intValue4, int intValue5, int intValue6, int intValue7, int intValue8, int intValue9)
 {
-  int32_t modelFile = (int32_t)igi_guest_addr((const void *)(mf));
-  int32_t coordX = (int32_t)(x);
-  int32_t coordY = (int32_t)(y);
-  int32_t weight = (int32_t)(w);
-  int32_t left = (int32_t)(arg5);
-  int32_t mid = (int32_t)(arg6);
-  int32_t right = (int32_t)(arg7);
-  int32_t bottom = (int32_t)(arg8);
+  int32_t modelFile = (int32_t)igi_guest_addr((const void *)(menuFrame));
+  int32_t coordX = (int32_t)(intValue);
+  int32_t coordY = (int32_t)(intValue4);
+  int32_t weight = (int32_t)(intValue5);
+  int32_t left = (int32_t)(intValue6);
+  int32_t mid = (int32_t)(intValue7);
+  int32_t right = (int32_t)(intValue8);
+  int32_t bottom = (int32_t)(intValue9);
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : ParamString_Copy
  * Module    : script
- * Signature : void ParamString_Copy(char * arg1, char ** dst)
+ * Signature : void ParamString_Copy(char * text, char ** dst)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-void ParamString_Copy(char * arg1, char ** dst)
+void ParamString_Copy(char * text, char ** dst)
 {
-  char * field = (char *)igi_ptr((uintptr_t)(arg1));
+  char * field = (char *)igi_ptr((uintptr_t)(text));
   uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   char charValue1;
   uint32_t uintValue2;

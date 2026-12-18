@@ -3,7 +3,7 @@
  *
  * Name      : QCube_RunTaskList
  * Module    : object
- * Signature : void QCube_RunTaskList(DynCubeObj * t)
+ * Signature : void QCube_RunTaskList(DynCubeObj * dynCubeObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "object.h"
 
-void QCube_RunTaskList(DynCubeObj * t)
+void QCube_RunTaskList(DynCubeObj * dynCubeObj)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(dynCubeObj));
   CodePointer * charPtr1;
   uint32_t renderData;
 

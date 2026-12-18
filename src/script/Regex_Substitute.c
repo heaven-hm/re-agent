@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Substitute
  * Module    : script
- * Signature : void Regex_Substitute(char * arg1, int arg2, const char * arg3, const char * src)
+ * Signature : void Regex_Substitute(char * text, int intValue, const char * text2, const char * src)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-void Regex_Substitute(char * arg1, int arg2, const char * arg3, const char * src)
+void Regex_Substitute(char * text, int intValue, const char * text2, const char * src)
 {
-  char * out = (char *)igi_ptr((uintptr_t)(arg1));
-  int32_t size = (int32_t)(arg2);
-  char * tmpl = (char *)igi_ptr((uintptr_t)(arg3));
+  char * out = (char *)igi_ptr((uintptr_t)(text));
+  int32_t size = (int32_t)(intValue);
+  char * tmpl = (char *)igi_ptr((uintptr_t)(text2));
   uint32_t source = (uint32_t)igi_guest_addr((const void *)(src));
   char charValue1;
   int32_t intValue2;

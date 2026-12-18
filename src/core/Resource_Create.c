@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Create
  * Module    : core
- * Signature : Resource * Resource_Create(const char * arg1, const char * arg2, void * arg3, int arg4, int arg5, const int * arg6)
+ * Signature : Resource * Resource_Create(const char * text, const char * text2, void * dataPtr, int intValue, int intValue2, const int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "core.h"
 
-Resource * Resource_Create(const char * arg1, const char * arg2, void * arg3, int arg4, int arg5, const int * arg6)
+Resource * Resource_Create(const char * text, const char * text2, void * dataPtr, int intValue, int intValue2, const int * intPtr)
 {
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t info = (uint32_t)igi_guest_addr((const void *)(arg2));
-  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(arg3));
-  uint32_t size = (uint32_t)(arg4);
-  uint32_t type = (uint32_t)(arg5);
-  uint32_t * time = (uint32_t *)igi_ptr((uintptr_t)(arg6));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
+  uint32_t info = (uint32_t)igi_guest_addr((const void *)(text2));
+  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
+  uint32_t size = (uint32_t)(intValue);
+  uint32_t type = (uint32_t)(intValue2);
+  uint32_t * time = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   char * charPtr1;
   char * charPtr2;
   uint32_t uintValue3;

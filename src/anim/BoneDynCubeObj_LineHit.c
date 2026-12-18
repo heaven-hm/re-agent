@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_LineHit
  * Module    : anim
- * Signature : void BoneDynCubeObj_LineHit(BoneDynCubeObj * obj, BoneLineQuery * q)
+ * Signature : void BoneDynCubeObj_LineHit(BoneDynCubeObj * obj, BoneLineQuery * boneLineQuery)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void BoneDynCubeObj_LineHit(BoneDynCubeObj * obj, BoneLineQuery * q)
+void BoneDynCubeObj_LineHit(BoneDynCubeObj * obj, BoneLineQuery * boneLineQuery)
 {
   double object = (double)igi_guest_addr((const void *)(obj));
-  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(boneLineQuery));
   uint32_t register0x00000010;
   uint32_t stackFloat_000000e8;
   uint32_t stackFloat_000000f0;

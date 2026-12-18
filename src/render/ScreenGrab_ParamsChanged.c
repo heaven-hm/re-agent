@@ -3,7 +3,7 @@
  *
  * Name      : ScreenGrab_ParamsChanged
  * Module    : render
- * Signature : void ScreenGrab_ParamsChanged(ScreenGrab * g)
+ * Signature : void ScreenGrab_ParamsChanged(ScreenGrab * screenGrab)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void ScreenGrab_ParamsChanged(ScreenGrab * g)
+void ScreenGrab_ParamsChanged(ScreenGrab * screenGrab)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(screenGrab));
   char * alloc;
 
   if (*(int32_t *)(group + 0x20) == 0) {

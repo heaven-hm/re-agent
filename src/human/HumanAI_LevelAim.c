@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_LevelAim
  * Module    : human
- * Signature : void HumanAI_LevelAim(HumanAI * ai)
+ * Signature : void HumanAI_LevelAim(HumanAI * humanAI)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanAI_LevelAim(HumanAI * ai)
+void HumanAI_LevelAim(HumanAI * humanAI)
 {
-  double aiState = (double)igi_guest_addr((const void *)(ai));
+  double aiState = (double)igi_guest_addr((const void *)(humanAI));
   float floatValue1;
   float floatValue2;
   int32_t intValue3;

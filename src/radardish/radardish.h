@@ -14,14 +14,14 @@ extern "C" {
 #endif
 
 void RadarDish_Close(void);
-void RadarDish_Create(RadarDish * r, MagicCreateArg * arg2);
-void RadarDish_Delete(RadarDish * r);
-void RadarDish_GetSoundSource(RadarDish * r, void ** arg2);
+void RadarDish_Create(RadarDish * radarDish, MagicCreateArg * magicCreateArg);
+void RadarDish_Delete(RadarDish * radarDish);
+void RadarDish_GetSoundSource(RadarDish * radarDish, void ** dataPtr);
 void RadarDish_Open(void);
-void RadarDish_ParamsChanged(RadarDish * r, char * arg2);
-void RadarDish_ParseDef(Task * t, DefArg * arg2);
-void RadarDish_Run(RadarDish * r);
-void RadarDish_Stop(RadarDish * r);
+void RadarDish_ParamsChanged(RadarDish * radarDish, char * text);
+void RadarDish_ParseDef(Task * task2, DefArg * defArg);
+void RadarDish_Run(RadarDish * radarDish);
+void RadarDish_Stop(RadarDish * radarDish);
 #ifdef __cplusplus
 }
 #endif

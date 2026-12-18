@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Run
  * Module    : sound
- * Signature : void SoundDefTriggerOnce_Run(SoundDefTriggerOnce * s)
+ * Signature : void SoundDefTriggerOnce_Run(SoundDefTriggerOnce * soundDefTriggerOnce)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void SoundDefTriggerOnce_Run(SoundDefTriggerOnce * s)
+void SoundDefTriggerOnce_Run(SoundDefTriggerOnce * soundDefTriggerOnce)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(soundDefTriggerOnce));
   int32_t * ptrVal1;
   int32_t rate;
   uint32_t uintValue3;

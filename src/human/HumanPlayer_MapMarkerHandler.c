@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_MapMarkerHandler
  * Module    : human
- * Signature : void HumanPlayer_MapMarkerHandler(HumanPlayer * h, HumanShapeQuery * q)
+ * Signature : void HumanPlayer_MapMarkerHandler(HumanPlayer * humanPlayer, HumanShapeQuery * humanShapeQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void HumanPlayer_MapMarkerHandler(HumanPlayer * h, HumanShapeQuery * q)
+void HumanPlayer_MapMarkerHandler(HumanPlayer * humanPlayer, HumanShapeQuery * humanShapeQuery)
 {
-  rt_native_method_enter(0x00413730u, "HumanPlayer_MapMarkerHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(q)));
-  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  int32_t quat = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((q)))));
+  rt_native_method_enter(0x00413730u, "HumanPlayer_MapMarkerHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanShapeQuery)));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayer)))));
+  int32_t quat = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanShapeQuery)))));
   *((int32_t *)igi_ptr((uintptr_t)((quat + 0xc)))) = human + 0x20;
   *((int32_t *)igi_ptr((uintptr_t)((quat + 0x10)))) = human + 0x78;
   *((uint32_t *)igi_ptr((uintptr_t)((quat + 0x14)))) = *((uint32_t *)igi_ptr((uintptr_t)((human + 0xa0))));

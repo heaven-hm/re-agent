@@ -3,7 +3,7 @@
  *
  * Name      : Siren_RemoveSymbols
  * Module    : world
- * Signature : void Siren_RemoveSymbols(Siren * s)
+ * Signature : void Siren_RemoveSymbols(Siren * siren)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Siren_RemoveSymbols(Siren * s)
+void Siren_RemoveSymbols(Siren * siren)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(siren));
   uint16_t type;
   int32_t deactivateEvent;
   uint8_t stackBytes_c0 [64];

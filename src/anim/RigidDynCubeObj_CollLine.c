@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_CollLine
  * Module    : anim
- * Signature : void RigidDynCubeObj_CollLine(RigidDynCubeObj * o, RigidLineQuery * q)
+ * Signature : void RigidDynCubeObj_CollLine(RigidDynCubeObj * rigidDynCubeObj, RigidLineQuery * rigidLineQuery)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void RigidDynCubeObj_CollLine(RigidDynCubeObj * o, RigidLineQuery * q)
+void RigidDynCubeObj_CollLine(RigidDynCubeObj * rigidDynCubeObj, RigidLineQuery * rigidLineQuery)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(rigidDynCubeObj));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(rigidLineQuery));
   float floatValue1;
   float floatValue2;
   uint16_t uintValue3;

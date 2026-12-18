@@ -3,7 +3,7 @@
  *
  * Name      : Sector_FloodPortals
  * Module    : world
- * Signature : void Sector_FloodPortals(Sector * s, float * arg2, float * arg3, int arg4)
+ * Signature : void Sector_FloodPortals(Sector * sector, float * floatPtr, float * floatPtr2, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "world.h"
 
-void Sector_FloodPortals(Sector * s, float * arg2, float * arg3, int arg4)
+void Sector_FloodPortals(Sector * sector, float * floatPtr, float * floatPtr2, int intValue)
 {
-  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(s));
-  float * min = (float *)igi_ptr((uintptr_t)(arg2));
-  float * max = (float *)igi_ptr((uintptr_t)(arg3));
-  int32_t lod = (int32_t)(arg4);
+  int32_t * text = (int32_t *)igi_ptr((uintptr_t)(sector));
+  float * min = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * max = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  int32_t lod = (int32_t)(intValue);
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

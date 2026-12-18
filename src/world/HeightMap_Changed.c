@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Changed
  * Module    : world
- * Signature : void HeightMap_Changed(HeightMap * hm)
+ * Signature : void HeightMap_Changed(HeightMap * heightMap)
  * Evidence  : CFG gate PASS, structural score 0.938, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void HeightMap_Changed(HeightMap * hm)
+void HeightMap_Changed(HeightMap * heightMap)
 {
-  int32_t hitMask = (int32_t)igi_guest_addr((const void *)(hm));
+  int32_t hitMask = (int32_t)igi_guest_addr((const void *)(heightMap));
   uint8_t uintValue1;
   double doubleValue2;
   double doubleValue3;

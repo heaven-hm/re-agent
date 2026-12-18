@@ -13,9 +13,9 @@
 extern "C" {
 #endif
 
-void Sync_Create(Sync * s);
+void Sync_Create(Sync * sync);
 uint32_t Sync_Delete();
-void Sync_Draw(Sync * s);
+void Sync_Draw(Sync * sync);
 uint8_t Sync_GetEvent0();
 uint8_t Sync_GetEvent1();
 void Sync_Init(void);

@@ -3,7 +3,7 @@
  *
  * Name      : Primitive_Unregister
  * Module    : misc
- * Signature : void Primitive_Unregister(int id)
+ * Signature : void Primitive_Unregister(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void Primitive_Unregister(int id)
+void Primitive_Unregister(int intValue)
 {
-  rt_native_method_enter(0x004978E0u, "Primitive_Unregister", 1u, (uint64_t)(uint32_t)(id));
-  uint32_t itemId = (uint32_t)(id);
+  rt_native_method_enter(0x004978E0u, "Primitive_Unregister", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t itemId = (uint32_t)(intValue);
   RenderMode_DeleteMethod((int)(itemId));
   return;
 

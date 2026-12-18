@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_AddSymbols
  * Module    : world
- * Signature : void Cabinet_AddSymbols(Cabinet * c)
+ * Signature : void Cabinet_AddSymbols(Cabinet * cabinet)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Cabinet_AddSymbols(Cabinet * c)
+void Cabinet_AddSymbols(Cabinet * cabinet)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(cabinet));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

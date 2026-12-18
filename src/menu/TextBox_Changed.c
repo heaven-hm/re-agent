@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Changed
  * Module    : menu
- * Signature : void TextBox_Changed(TextBox * tb, void * arg2)
+ * Signature : void TextBox_Changed(TextBox * textBox2, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void TextBox_Changed(TextBox * tb, void * arg2)
+void TextBox_Changed(TextBox * textBox2, void * dataPtr)
 {
-  int32_t textBox = (int32_t)igi_guest_addr((const void *)(tb));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t textBox = (int32_t)igi_guest_addr((const void *)(textBox2));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t font;
   uint32_t changedEvent;
   uint32_t type;

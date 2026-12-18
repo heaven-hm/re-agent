@@ -3,7 +3,7 @@
  *
  * Name      : ParamInt16_Format
  * Module    : script
- * Signature : void ParamInt16_Format(int16_t * v, ParamText * t)
+ * Signature : void ParamInt16_Format(int16_t * int16Ptr, ParamText * paramText)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void ParamInt16_Format(int16_t * v, ParamText * t)
+void ParamInt16_Format(int16_t * int16Ptr, ParamText * paramText)
 {
-  int16_t * vector = (int16_t *)igi_ptr((uintptr_t)(v));
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int16_t * vector = (int16_t *)igi_ptr((uintptr_t)(int16Ptr));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(paramText));
   char * charPtr1;
   char charValue2;
   char * charPtr3;

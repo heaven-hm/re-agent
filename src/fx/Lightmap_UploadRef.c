@@ -3,7 +3,7 @@
  *
  * Name      : Lightmap_UploadRef
  * Module    : fx
- * Signature : void Lightmap_UploadRef(LightmapRef * r)
+ * Signature : void Lightmap_UploadRef(LightmapRef * lightmapRef)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void Lightmap_UploadRef(LightmapRef * r)
+void Lightmap_UploadRef(LightmapRef * lightmapRef)
 {
-  int32_t * result = (int32_t *)igi_ptr((uintptr_t)(r));
+  int32_t * result = (int32_t *)igi_ptr((uintptr_t)(lightmapRef));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

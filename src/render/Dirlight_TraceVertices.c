@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_TraceVertices
  * Module    : render
- * Signature : void Dirlight_TraceVertices(Dirlight * dl, TraceArg * arg2)
+ * Signature : void Dirlight_TraceVertices(Dirlight * dirlight, TraceArg * traceArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void Dirlight_TraceVertices(Dirlight * dl, TraceArg * arg2)
+void Dirlight_TraceVertices(Dirlight * dirlight, TraceArg * traceArg)
 {
-  int32_t delta = (int32_t)igi_guest_addr((const void *)(dl));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t delta = (int32_t)igi_guest_addr((const void *)(dirlight));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(traceArg));
   float * floatPtr1;
   int32_t intValue2;
   float * floatPtr3;

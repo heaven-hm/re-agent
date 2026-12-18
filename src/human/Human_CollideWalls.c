@@ -3,7 +3,7 @@
  *
  * Name      : Human_CollideWalls
  * Module    : human
- * Signature : void Human_CollideWalls(Human * h, double * arg2, double * to, float * vel, uint32_t * arg5)
+ * Signature : void Human_CollideWalls(Human * human2, double * doublePtr, double * doublePtr2, float * vel, uint32_t * uintPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "human.h"
 
-void Human_CollideWalls(Human * h, double * arg2, double * to, float * vel, uint32_t * arg5)
+void Human_CollideWalls(Human * human2, double * doublePtr, double * doublePtr2, float * vel, uint32_t * uintPtr)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
-  double * from = (double *)igi_ptr((uintptr_t)(arg2));
-  double * targetOffset = (double *)igi_ptr((uintptr_t)(to));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
+  double * from = (double *)igi_ptr((uintptr_t)(doublePtr));
+  double * targetOffset = (double *)igi_ptr((uintptr_t)(doublePtr2));
   float * velocity = (float *)igi_ptr((uintptr_t)(vel));
-  uint32_t * bits = (uint32_t *)igi_ptr((uintptr_t)(arg5));
+  uint32_t * bits = (uint32_t *)igi_ptr((uintptr_t)(uintPtr));
   double doubleValue1;
   float floatValue2;
   float floatValue3;

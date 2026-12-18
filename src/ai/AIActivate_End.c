@@ -3,7 +3,7 @@
  *
  * Name      : AIActivate_End
  * Module    : ai
- * Signature : uint32_t AIActivate_End(int32_t param1)
+ * Signature : uint32_t AIActivate_End(int32_t aiAddress)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,17 +14,20 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "ai.h"
+#include "../us_guest_types.h"
 
-uint32_t AIActivate_End(int32_t param1)
+uint32_t AIActivate_End(int32_t aiAddress)
 {
-  rt_native_method_enter(0x0048E870u, "AIActivate_End", 1u, (uint64_t)(uint32_t)(param1));
-  if (*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x3ab0)))) != 0) {
-    AIClaim_Release(((Claim *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x3ab0)))))))));
-    *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x3ab0)))) = 0;
+  rt_native_method_enter(0x0048E870u, "AIActivate_End", 1u, (uint64_t)(uint32_t)(aiAddress));
+  GuestHumanAI *self = (GuestHumanAI *)igi_ptr((uintptr_t)(aiAddress));
+  if (self->claim != 0) {
+    AIClaim_Release((Claim *)igi_ptr((uintptr_t)(self->claim)));
+    self->claim = 0;
   }
-  if (*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x3ab4)))) != 0) {
-    AIClaim_Release(((Claim *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x3ab4)))))))));
-    *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x3ab4)))) = 0;
+  if (self->alarmClaim != 0) {
+    AIClaim_Release((Claim *)igi_ptr((uintptr_t)(self->alarmClaim)));
+    self->alarmClaim = 0;
   }
   return 0;
+
 }

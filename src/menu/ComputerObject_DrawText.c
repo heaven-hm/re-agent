@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_DrawText
  * Module    : menu
- * Signature : void ComputerObject_DrawText(MapQuery * q)
+ * Signature : void ComputerObject_DrawText(MapQuery * mapQuery)
  * Evidence  : CFG gate PASS, structural score 0.375, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ComputerObject_DrawText(MapQuery * q)
+void ComputerObject_DrawText(MapQuery * mapQuery)
 {
-  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(mapQuery));
   float floatValue1;
   float floatValue2;
   float floatValue3;

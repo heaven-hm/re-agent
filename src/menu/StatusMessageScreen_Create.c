@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_Create
  * Module    : menu
- * Signature : void StatusMessageScreen_Create(StatusMessageScreen * s)
+ * Signature : void StatusMessageScreen_Create(StatusMessageScreen * statusMessageScreen)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_Create(StatusMessageScreen * s)
+void StatusMessageScreen_Create(StatusMessageScreen * statusMessageScreen)
 {
-  rt_native_method_enter(0x00485B20u, "StatusMessageScreen_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)));
-  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((s)))));
+  rt_native_method_enter(0x00485B20u, "StatusMessageScreen_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(statusMessageScreen)));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((statusMessageScreen)))));
   uint8_t * uintPtr1;
   int32_t intValue2;
 

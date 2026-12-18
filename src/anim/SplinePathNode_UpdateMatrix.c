@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_UpdateMatrix
  * Module    : anim
- * Signature : void SplinePathNode_UpdateMatrix(SplinePathNode * n)
+ * Signature : void SplinePathNode_UpdateMatrix(SplinePathNode * splinePathNode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void SplinePathNode_UpdateMatrix(SplinePathNode * n)
+void SplinePathNode_UpdateMatrix(SplinePathNode * splinePathNode)
 {
-  double num = (double)igi_guest_addr((const void *)(n));
+  double num = (double)igi_guest_addr((const void *)(splinePathNode));
   float floatValue1;
   int32_t intValue2;
   char zero;

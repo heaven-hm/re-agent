@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_CreateHandler
  * Module    : anim
- * Signature : void RigidDynCubeObj_CreateHandler(RigidDynCubeObj * o, RigidCreateArg * arg2)
+ * Signature : void RigidDynCubeObj_CreateHandler(RigidDynCubeObj * rigidDynCubeObj, RigidCreateArg * rigidCreateArg)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void RigidDynCubeObj_CreateHandler(RigidDynCubeObj * o, RigidCreateArg * arg2)
+void RigidDynCubeObj_CreateHandler(RigidDynCubeObj * rigidDynCubeObj, RigidCreateArg * rigidCreateArg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(rigidDynCubeObj));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(rigidCreateArg));
   float floatValue1;
   int32_t find;
   uint32_t * uintPtr3;

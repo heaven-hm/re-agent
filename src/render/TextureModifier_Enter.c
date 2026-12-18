@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Enter
  * Module    : render
- * Signature : void TextureModifier_Enter(TextureModifier * tm)
+ * Signature : void TextureModifier_Enter(TextureModifier * textureModifier)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void TextureModifier_Enter(TextureModifier * tm)
+void TextureModifier_Enter(TextureModifier * textureModifier)
 {
-  rt_native_method_enter(0x00505E40u, "TextureModifier_Enter", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tm)));
-  int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tm)))));
+  rt_native_method_enter(0x00505E40u, "TextureModifier_Enter", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textureModifier)));
+  int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textureModifier)))));
   if ((*((int32_t *)igi_ptr((uintptr_t)((timer + 0xbc)))) < 0) ||
      (*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((timer + 0x68)))) + 0xdcc)))) + *((int32_t *)igi_ptr((uintptr_t)((timer + 0xbc)))) * 0xc)))) == 0)) {
     *((uint32_t *)igi_ptr((uintptr_t)((timer + 0xdc)))) = 0;

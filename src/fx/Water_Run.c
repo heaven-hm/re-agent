@@ -3,7 +3,7 @@
  *
  * Name      : Water_Run
  * Module    : fx
- * Signature : void Water_Run(Water * w)
+ * Signature : void Water_Run(Water * water)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void Water_Run(Water * w)
+void Water_Run(Water * water)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(water));
   *(int32_t *)(weight + 0x4ba0) = *(int32_t *)(weight + 0x4ba0) + 1;
   return;
 

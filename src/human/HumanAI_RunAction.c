@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_RunAction
  * Module    : human
- * Signature : void HumanAI_RunAction(HumanAI * ai)
+ * Signature : void HumanAI_RunAction(HumanAI * humanAI)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanAI_RunAction(HumanAI * ai)
+void HumanAI_RunAction(HumanAI * humanAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
   bool byteValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

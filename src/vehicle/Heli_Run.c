@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Run
  * Module    : vehicle
- * Signature : void Heli_Run(Heli * h)
+ * Signature : void Heli_Run(Heli * heli)
  * Evidence  : CFG gate PASS, structural score 0.947, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Heli_Run(Heli * h)
+void Heli_Run(Heli * heli)
 {
-  int32_t handle = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t handle = (int32_t)igi_guest_addr((const void *)(heli));
   float floatValue1;
   int32_t * ptrVal2;
   char expr;

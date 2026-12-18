@@ -14,11 +14,11 @@ extern "C" {
 #endif
 
 void InputPort_Init(void);
-void InputPort_InputHandler(InputState * arg1);
-Task * InputPort_New(Task * arg1);
+void InputPort_InputHandler(InputState * inputState);
+Task * InputPort_New(Task * task);
 void InputPort_ResetUnused(void);
-void InputPort_Run(Task * t);
-void InputPort_Setup(int arg1, int arg2, InputBinding * arg3, int arg4, float arg5, float arg6, float arg7, float arg8, float arg9, float arg10, float arg11, float arg12, float arg13, float arg14, float arg15, float arg16);
+void InputPort_Run(Task * task2);
+void InputPort_Setup(int intValue, int intValue2, InputBinding * inputBinding, int intValue3, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8, float floatValue9, float floatValue10, float floatValue11, float floatValue12);
 void InputPort_Shutdown(void);
 #ifdef __cplusplus
 }

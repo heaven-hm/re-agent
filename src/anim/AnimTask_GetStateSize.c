@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_GetStateSize
  * Module    : anim
- * Signature : void AnimTask_GetStateSize(AnimTask * t, int * arg2)
+ * Signature : void AnimTask_GetStateSize(AnimTask * animTask, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void AnimTask_GetStateSize(AnimTask * t, int * arg2)
+void AnimTask_GetStateSize(AnimTask * animTask, int * intPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(animTask));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   int32_t byId;
   uint32_t stateSizeEvent;
 

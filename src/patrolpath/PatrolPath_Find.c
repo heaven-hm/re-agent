@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPath_Find
  * Module    : patrolpath
- * Signature : PatrolPath * PatrolPath_Find(int id)
+ * Signature : PatrolPath * PatrolPath_Find(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "patrolpath.h"
 
-PatrolPath * PatrolPath_Find(int id)
+PatrolPath * PatrolPath_Find(int intValue)
 {
-  int32_t itemId = (int32_t)(id);
+  int32_t itemId = (int32_t)(intValue);
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

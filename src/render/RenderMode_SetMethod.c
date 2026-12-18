@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_SetMethod
  * Module    : render
- * Signature : uint32_t RenderMode_SetMethod(int32_t mode, int32_t method, uint32_t callback)
+ * Signature : uint32_t RenderMode_SetMethod(int32_t modeArg, int32_t methodArg, uint32_t callback)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,10 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "render.h"
+#include "../us_guest_types.h"
 
-uint32_t RenderMode_SetMethod(int32_t mode, int32_t method, uint32_t callback)
+#define RENDER_MODES_BASE 0x00A950A0u
+#define RENDER_MODE_STRIDE 0x208u
+
+uint32_t RenderMode_SetMethod(int32_t modeArg, int32_t methodArg, uint32_t callback)
 {
-  rt_native_method_enter(0x004B0EC0u, "RenderMode_SetMethod", 3u, (uint64_t)(uint32_t)(mode), (uint64_t)(uint32_t)(method), (uint64_t)(uint32_t)(callback));
-  (&globalData_00a950a4)[method + mode * 0x82] = callback;
+  rt_native_method_enter(0x004B0EC0u, "RenderMode_SetMethod", 3u, (uint64_t)(uint32_t)(modeArg), (uint64_t)(uint32_t)(methodArg), (uint64_t)(uint32_t)(callback));
+  GuestRenderModeEntry *mode = (GuestRenderModeEntry *)igi_ptr((uintptr_t)(RENDER_MODES_BASE + (uint32_t)(modeArg) * RENDER_MODE_STRIDE));
+  mode->methods[methodArg] = callback;
   return 0;
 }

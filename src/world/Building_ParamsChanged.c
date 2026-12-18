@@ -3,7 +3,7 @@
  *
  * Name      : Building_ParamsChanged
  * Module    : world
- * Signature : void Building_ParamsChanged(Building * b)
+ * Signature : void Building_ParamsChanged(Building * building)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Building_ParamsChanged(Building * b)
+void Building_ParamsChanged(Building * building)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(building));
   float floatValue1;
   uint32_t world;
   long double radius;

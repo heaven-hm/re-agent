@@ -3,7 +3,7 @@
  *
  * Name      : PictureBox_Layout
  * Module    : menu
- * Signature : void PictureBox_Layout(PictureBox * pb)
+ * Signature : void PictureBox_Layout(PictureBox * pictureBox)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void PictureBox_Layout(PictureBox * pb)
+void PictureBox_Layout(PictureBox * pictureBox)
 {
-  int32_t progressBar = (int32_t)igi_guest_addr((const void *)(pb));
+  int32_t progressBar = (int32_t)igi_guest_addr((const void *)(pictureBox));
   int32_t * ptrVal1;
   char expr;
   uint32_t sprite;

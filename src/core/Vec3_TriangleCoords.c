@@ -3,7 +3,7 @@
  *
  * Name      : Vec3_TriangleCoords
  * Module    : core
- * Signature : char Vec3_TriangleCoords(float * arg1, float * arg2, const float * p, const float * e1, const float * e2, const float * arg6)
+ * Signature : char Vec3_TriangleCoords(float * floatPtr, float * floatPtr2, const float * floatPtr3, const float * floatPtr4, const float * floatPtr5, const float * floatPtr6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "core.h"
 
-char Vec3_TriangleCoords(float * arg1, float * arg2, const float * p, const float * e1, const float * e2, const float * arg6)
+char Vec3_TriangleCoords(float * floatPtr, float * floatPtr2, const float * floatPtr3, const float * floatPtr4, const float * floatPtr5, const float * floatPtr6)
 {
-  float * s_out = (float *)igi_ptr((uintptr_t)(arg1));
-  float * t_out = (float *)igi_ptr((uintptr_t)(arg2));
-  float * param = (float *)igi_ptr((uintptr_t)(p));
-  float * edge1 = (float *)igi_ptr((uintptr_t)(e1));
-  float * edge2 = (float *)igi_ptr((uintptr_t)(e2));
-  float * normal = (float *)igi_ptr((uintptr_t)(arg6));
+  float * s_out = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * t_out = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  float * param = (float *)igi_ptr((uintptr_t)(floatPtr3));
+  float * edge1 = (float *)igi_ptr((uintptr_t)(floatPtr4));
+  float * edge2 = (float *)igi_ptr((uintptr_t)(floatPtr5));
+  float * normal = (float *)igi_ptr((uintptr_t)(floatPtr6));
   float floatValue1;
   float floatValue2;
   float floatValue3;

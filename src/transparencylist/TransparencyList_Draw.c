@@ -3,7 +3,7 @@
  *
  * Name      : TransparencyList_Draw
  * Module    : transparencylist
- * Signature : void TransparencyList_Draw(TransListNode * n)
+ * Signature : void TransparencyList_Draw(TransListNode * transListNode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "transparencylist.h"
 
-void TransparencyList_Draw(TransListNode * n)
+void TransparencyList_Draw(TransListNode * transListNode)
 {
-  int32_t * num = (int32_t *)igi_ptr((uintptr_t)(n));
+  int32_t * num = (int32_t *)igi_ptr((uintptr_t)(transListNode));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t intValue3;

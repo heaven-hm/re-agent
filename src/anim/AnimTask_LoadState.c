@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_LoadState
  * Module    : anim
- * Signature : void AnimTask_LoadState(AnimTask * t, void ** msg)
+ * Signature : void AnimTask_LoadState(AnimTask * animTask, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void AnimTask_LoadState(AnimTask * t, void ** msg)
+void AnimTask_LoadState(AnimTask * animTask, void ** msg)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(animTask));
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
   int32_t byId;
   uint32_t loadEvent;

@@ -3,7 +3,7 @@
  *
  * Name      : Str_ToFloat
  * Module    : misc
- * Signature : double Str_ToFloat(const char * s)
+ * Signature : double Str_ToFloat(const char * text2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-double Str_ToFloat(const char * s)
+double Str_ToFloat(const char * text2)
 {
-  uint32_t text = (uint32_t)igi_guest_addr((const void *)(s));
+  uint32_t text = (uint32_t)igi_guest_addr((const void *)(text2));
   crt_atof((const char *)(uintptr_t)(text));
   return (double)(0);
 

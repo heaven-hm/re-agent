@@ -42,16 +42,20 @@ TYPE_NAMES = {
 EXTERNAL_CALLS = {
     # Runtime guest-memory allocator (runtime/src/memory.c).
     "scratch_alloc",
-    # Runtime native-method entry logging hook (runtime/src/main.c).
+    # Runtime guest-stack frame helpers and native-method entry logging hook
+    # (runtime/src/main.c).
+    "src_guest_stack_alloc", "src_guest_stack_free",
     "rt_native_method_enter",
     # x87 pseudo-intrinsics and floating-point flags printed by Ghidra.
     "ABS", "CARRY4", "NAN", "ROUND", "SQRT", "f2xm1", "fcos", "fpatan",
     "fptan", "fscale", "fsin", "log2",
     # Inline assembly that has no C body.
     "call", "swi",
-    # Compiler builtins / standard C library calls.
-    "builtin_memcpy", "builtin_strncpy", "memcpy", "strncpy", "strcmp",
-    "snprintf", "fprintf", "printf", "strlen", "vsnprintf", "va_start", "va_end",
+    # Compiler builtins and C standard library calls/macros (declared by the
+    # standard headers included through src/igi.h).
+    "builtin_memcpy", "builtin_strncpy", "memcpy", "memset", "strcpy",
+    "strncpy", "strcmp", "snprintf", "fprintf", "printf", "strlen",
+    "vsnprintf", "va_start", "va_end", "offsetof",
     # Imported ordinal and multimedia entry points.
     "Ordinal_1", "mciSendCommandA",
     "mixerClose", "mixerGetControlDetailsA", "mixerGetDevCapsA",

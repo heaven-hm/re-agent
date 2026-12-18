@@ -3,7 +3,7 @@
  *
  * Name      : Train_SaveState
  * Module    : vehicle
- * Signature : void Train_SaveState(Train * t, void ** msg)
+ * Signature : void Train_SaveState(Train * train, void ** msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Train_SaveState(Train * t, void ** msg)
+void Train_SaveState(Train * train, void ** msg)
 {
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((train)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   uint32_t * uintPtr1;
   int32_t intValue2;

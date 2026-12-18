@@ -3,7 +3,7 @@
  *
  * Name      : crt_flsbuf
  * Module    : core
- * Signature : int crt_flsbuf(int c, CrtFile * fp)
+ * Signature : int crt_flsbuf(int intValue, CrtFile * crtFile)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-int crt_flsbuf(int c, CrtFile * fp)
+int crt_flsbuf(int intValue, CrtFile * crtFile)
 {
-  uint32_t param1 = (uint32_t)(c);
-  int32_t * param2 = (int32_t *)igi_ptr((uintptr_t)(fp));
+  uint32_t param1 = (uint32_t)(intValue);
+  int32_t * param2 = (int32_t *)igi_ptr((uintptr_t)(crtFile));
   uint32_t uintValue1;
   uint32_t uintValue2;
   int32_t intValue3;

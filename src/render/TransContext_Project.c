@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_Project
  * Module    : render
- * Signature : void TransContext_Project(float * arg1, float * arg2, const double * p)
+ * Signature : void TransContext_Project(float * floatPtr, float * floatPtr2, const double * doublePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "render.h"
 
-void TransContext_Project(float * arg1, float * arg2, const double * p)
+void TransContext_Project(float * floatPtr, float * floatPtr2, const double * doublePtr)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  float * depth = (float *)igi_ptr((uintptr_t)(arg2));
-  double * param = (double *)igi_ptr((uintptr_t)(p));
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * depth = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  double * param = (double *)igi_ptr((uintptr_t)(doublePtr));
   long double floatValue1;
   long double floatValue2;
   long double floatValue3;

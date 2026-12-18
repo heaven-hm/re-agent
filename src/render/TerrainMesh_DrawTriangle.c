@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_DrawTriangle
  * Module    : render
- * Signature : void TerrainMesh_DrawTriangle(TerrainPoly * t)
+ * Signature : void TerrainMesh_DrawTriangle(TerrainPoly * terrainPoly)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void TerrainMesh_DrawTriangle(TerrainPoly * t)
+void TerrainMesh_DrawTriangle(TerrainPoly * terrainPoly)
 {
-  double * task = (double *)igi_ptr((uintptr_t)(t));
+  double * task = (double *)igi_ptr((uintptr_t)(terrainPoly));
   float floatValue1;
   double doubleValue2;
   double doubleValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Origo_Changed
  * Module    : origo
- * Signature : void Origo_Changed(Origo * o)
+ * Signature : void Origo_Changed(Origo * origo)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "origo.h"
 
-void Origo_Changed(Origo * o)
+void Origo_Changed(Origo * origo)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(origo));
   uint32_t * uintPtr1;
   int32_t intValue2;
   uint32_t uintValue3;

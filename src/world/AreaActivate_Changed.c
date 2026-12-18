@@ -3,7 +3,7 @@
  *
  * Name      : AreaActivate_Changed
  * Module    : world
- * Signature : void AreaActivate_Changed(AreaActivate * a)
+ * Signature : void AreaActivate_Changed(AreaActivate * areaActivate)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void AreaActivate_Changed(AreaActivate * a)
+void AreaActivate_Changed(AreaActivate * areaActivate)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(areaActivate));
   float * floatPtr1;
   float floatValue2;
   double doubleValue3;

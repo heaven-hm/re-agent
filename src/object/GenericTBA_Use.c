@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_Use
  * Module    : object
- * Signature : void GenericTBA_Use(GenericTBA * t)
+ * Signature : void GenericTBA_Use(GenericTBA * tba)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "object.h"
+#include "../us_guest_types.h"
 
-void GenericTBA_Use(GenericTBA * t)
+void GenericTBA_Use(GenericTBA * tba)
 {
-  rt_native_method_enter(0x004484F0u, "GenericTBA_Use", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((task + 0x239)))) = 1;
-  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x23c)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x68))));
+  rt_native_method_enter(0x004484F0u, "GenericTBA_Use", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tba)));
+  GuestGenericTBA *self = (GuestGenericTBA *)igi_ptr((uintptr_t)(tba));
+  GuestLevelFlow *levelFlow = (GuestLevelFlow *)igi_ptr((uintptr_t)(globalData_00bc2360));
+  self->inUse = 1;
+  self->useTick = levelFlow->nTick;
   return;
 
 }

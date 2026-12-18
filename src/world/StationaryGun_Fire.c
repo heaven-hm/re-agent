@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Fire
  * Module    : world
- * Signature : void StationaryGun_Fire(StatGun * o, char arg2)
+ * Signature : void StationaryGun_Fire(StatGun * statGun, char character)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void StationaryGun_Fire(StatGun * o, char arg2)
+void StationaryGun_Fire(StatGun * statGun, char character)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  uint32_t fire = (uint32_t)(arg2);
+  int32_t object = (int32_t)igi_guest_addr((const void *)(statGun));
+  uint32_t fire = (uint32_t)(character);
   int32_t get;
   uint32_t event0;
   uint8_t localVar_30;

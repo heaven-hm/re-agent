@@ -3,7 +3,7 @@
  *
  * Name      : Missile_GetModelSize
  * Module    : vehicle
- * Signature : void Missile_GetModelSize(Task * t, int * arg2)
+ * Signature : void Missile_GetModelSize(Task * task2, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "vehicle.h"
 
-void Missile_GetModelSize(Task * t, int * arg2)
+void Missile_GetModelSize(Task * task2, int * intPtr)
 {
-  rt_native_method_enter(0x00429910u, "Missile_GetModelSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00429910u, "Missile_GetModelSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   *out = 0x10;
   return;
 

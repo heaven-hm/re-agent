@@ -3,7 +3,7 @@
  *
  * Name      : Switch_ParamsChanged
  * Module    : world
- * Signature : void Switch_ParamsChanged(Switch * s)
+ * Signature : void Switch_ParamsChanged(Switch * switch2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Switch_ParamsChanged(Switch * s)
+void Switch_ParamsChanged(Switch * switch2)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(switch2));
   float floatValue1;
   uint8_t uintValue2;
   uint32_t find;

@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Blast
  * Module    : world
- * Signature : void AlarmLight_Blast(AlarmLight * al, void * arg2)
+ * Signature : void AlarmLight_Blast(AlarmLight * alarmLight, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void AlarmLight_Blast(AlarmLight * al, void * arg2)
+void AlarmLight_Blast(AlarmLight * alarmLight, void * dataPtr)
 {
-  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(al));
-  uint32_t blast = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(alarmLight));
+  uint32_t blast = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   float floatValue1;
   long double radius;
 

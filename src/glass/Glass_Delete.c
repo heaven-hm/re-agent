@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Delete
  * Module    : glass
- * Signature : void Glass_Delete(Glass * g)
+ * Signature : void Glass_Delete(Glass * glass)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "glass.h"
 
-void Glass_Delete(Glass * g)
+void Glass_Delete(Glass * glass)
 {
-  rt_native_method_enter(0x00449950u, "Glass_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(g)));
-  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((g)))));
+  rt_native_method_enter(0x00449950u, "Glass_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(glass)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((glass)))));
   uint32_t taskList3;
 
   taskList3 = Game_GetTaskList3();
-  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList3)))))))), ((void *)igi_ptr((uintptr_t)((g)))));
+  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((taskList3)))))))), ((void *)igi_ptr((uintptr_t)((glass)))));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x68)))),group);
   return;
 

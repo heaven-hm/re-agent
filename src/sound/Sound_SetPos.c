@@ -3,7 +3,7 @@
  *
  * Name      : Sound_SetPos
  * Module    : sound
- * Signature : void Sound_SetPos(Task * t, Vec3d * pos)
+ * Signature : void Sound_SetPos(Task * task2, Vec3d * pos)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void Sound_SetPos(Task * t, Vec3d * pos)
+void Sound_SetPos(Task * task2, Vec3d * pos)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
   uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00548816 * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])
             (task,position);

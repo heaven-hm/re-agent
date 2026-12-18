@@ -3,7 +3,7 @@
  *
  * Name      : VarString_CheckRefs
  * Module    : varstring
- * Signature : void VarString_CheckRefs(VarString * v)
+ * Signature : void VarString_CheckRefs(VarString * varString)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "varstring.h"
 
-void VarString_CheckRefs(VarString * v)
+void VarString_CheckRefs(VarString * varString)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(v));
+  int32_t vector = (int32_t)igi_guest_addr((const void *)(varString));
   bool byteValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMenu_OpenScreen
  * Module    : menu
- * Signature : void ComputerMenu_OpenScreen(int arg1)
+ * Signature : void ComputerMenu_OpenScreen(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ComputerMenu_OpenScreen(int arg1)
+void ComputerMenu_OpenScreen(int intValue)
 {
-  int32_t screen = (int32_t)(arg1);
+  int32_t screen = (int32_t)(intValue);
   uint16_t extraOutVar;
   int32_t get;
   uint32_t view;

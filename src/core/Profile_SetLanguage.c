@@ -3,7 +3,7 @@
  *
  * Name      : Profile_SetLanguage
  * Module    : core
- * Signature : void Profile_SetLanguage(int arg1)
+ * Signature : void Profile_SetLanguage(int intValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Profile_SetLanguage(int arg1)
+void Profile_SetLanguage(int intValue)
 {
-  uint32_t language = (uint32_t)(arg1);
+  uint32_t language = (uint32_t)(intValue);
   int32_t active;
 
   active = Profile_GetActive();

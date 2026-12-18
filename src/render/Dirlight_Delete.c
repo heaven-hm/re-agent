@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_Delete
  * Module    : render
- * Signature : void Dirlight_Delete(Dirlight * dl)
+ * Signature : void Dirlight_Delete(Dirlight * dirlight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void Dirlight_Delete(Dirlight * dl)
+void Dirlight_Delete(Dirlight * dirlight)
 {
-  int32_t delta = (int32_t)igi_guest_addr((const void *)(dl));
+  int32_t delta = (int32_t)igi_guest_addr((const void *)(dirlight));
   int32_t intValue1;
   uint32_t uintValue2;
   int32_t intValue3;

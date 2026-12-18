@@ -3,7 +3,7 @@
  *
  * Name      : LightmapInfo_GetParams
  * Module    : fx
- * Signature : void LightmapInfo_GetParams(LightmapInfo * arg1, void ** arg2)
+ * Signature : void LightmapInfo_GetParams(LightmapInfo * lightmapInfo, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "fx.h"
 
-void LightmapInfo_GetParams(LightmapInfo * arg1, void ** arg2)
+void LightmapInfo_GetParams(LightmapInfo * lightmapInfo, void ** dataPtr)
 {
-  rt_native_method_enter(0x00525370u, "LightmapInfo_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t info = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00525370u, "LightmapInfo_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lightmapInfo)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t info = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lightmapInfo)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_00a83b3c;
   return;
 

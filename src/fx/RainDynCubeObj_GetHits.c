@@ -3,7 +3,7 @@
  *
  * Name      : RainDynCubeObj_GetHits
  * Module    : fx
- * Signature : void RainDynCubeObj_GetHits(void ** arg1, int * arg2, int * n)
+ * Signature : void RainDynCubeObj_GetHits(void ** dataPtr, int * intPtr, int * intPtr2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "fx.h"
 
-void RainDynCubeObj_GetHits(void ** arg1, int * arg2, int * n)
+void RainDynCubeObj_GetHits(void ** dataPtr, int * intPtr, int * intPtr2)
 {
-  rt_native_method_enter(0x004F8140u, "RainDynCubeObj_GetHits", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(n)));
-  int32_t hits = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  int32_t counts = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  int32_t * num = (int32_t *)igi_ptr((uintptr_t)(n));
+  rt_native_method_enter(0x004F8140u, "RainDynCubeObj_GetHits", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr2)));
+  int32_t hits = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  int32_t counts = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr)))));
+  int32_t * num = (int32_t *)igi_ptr((uintptr_t)(intPtr2));
   int32_t intValue1;
   int32_t * ptrVal2;
 

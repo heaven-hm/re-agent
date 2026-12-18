@@ -3,7 +3,7 @@
  *
  * Name      : HumanMonitor_Lookup
  * Module    : human
- * Signature : GraphNode * HumanMonitor_Lookup(HumanAI * ai, MonitorGraph * mg)
+ * Signature : GraphNode * HumanMonitor_Lookup(HumanAI * humanAI, MonitorGraph * monitorGraph)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-GraphNode * HumanMonitor_Lookup(HumanAI * ai, MonitorGraph * mg)
+GraphNode * HumanMonitor_Lookup(HumanAI * humanAI, MonitorGraph * monitorGraph)
 {
-  int32_t * aiState = (int32_t *)igi_ptr((uintptr_t)(ai));
-  int32_t * manager = (int32_t *)igi_ptr((uintptr_t)(mg));
+  int32_t * aiState = (int32_t *)igi_ptr((uintptr_t)(humanAI));
+  int32_t * manager = (int32_t *)igi_ptr((uintptr_t)(monitorGraph));
   int32_t intValue1;
   int32_t * ptrVal2;
   uint32_t * uintPtr3;

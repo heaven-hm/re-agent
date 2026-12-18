@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_PlaceInitial
  * Module    : ai
- * Signature : void AIStationaryGun_PlaceInitial(AIStationaryGun * g, Matrix * arg2)
+ * Signature : void AIStationaryGun_PlaceInitial(AIStationaryGun * aiStationaryGun, Matrix * matrix)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AIStationaryGun_PlaceInitial(AIStationaryGun * g, Matrix * arg2)
+void AIStationaryGun_PlaceInitial(AIStationaryGun * aiStationaryGun, Matrix * matrix)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  float * parent = (float *)igi_ptr((uintptr_t)(arg2));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(aiStationaryGun));
+  float * parent = (float *)igi_ptr((uintptr_t)(matrix));
   float floatValue1;
   float floatValue2;
   float floatValue3;

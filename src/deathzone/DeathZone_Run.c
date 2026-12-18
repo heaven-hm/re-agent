@@ -3,7 +3,7 @@
  *
  * Name      : DeathZone_Run
  * Module    : deathzone
- * Signature : void DeathZone_Run(DeathZone * z)
+ * Signature : void DeathZone_Run(DeathZone * deathZone)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "deathzone.h"
 
-void DeathZone_Run(DeathZone * z)
+void DeathZone_Run(DeathZone * deathZone)
 {
-  int32_t coordZ = (int32_t)igi_guest_addr((const void *)(z));
+  int32_t coordZ = (int32_t)igi_guest_addr((const void *)(deathZone));
   uint16_t uintValue1;
   CodePointer * charPtr2;
   char charValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_DeleteHandler
  * Module    : world
- * Signature : void Elevator_DeleteHandler(Elevator * e)
+ * Signature : void Elevator_DeleteHandler(Elevator * elevator)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Elevator_DeleteHandler(Elevator * e)
+void Elevator_DeleteHandler(Elevator * elevator)
 {
-  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(elevator));
   int32_t deactivateEvent;
   int32_t intValue2;
 

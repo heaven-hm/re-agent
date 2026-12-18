@@ -14,10 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 char Game_IsPaused(void)
 {
   rt_native_method_enter(0x00416D50u, "Game_IsPaused", 0u);
-  return (char)(((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_0057babc >> 8)) << 8) | ((uint64_t)(*((uint8_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe0))))) & 0xFFULL))));
-
+  GuestGame *game = (GuestGame *)igi_ptr((uintptr_t)globalData_0057babc);
+  return (char)game->paused;
 }

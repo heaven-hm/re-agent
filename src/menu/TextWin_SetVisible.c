@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_SetVisible
  * Module    : menu
- * Signature : void TextWin_SetVisible(TextWin * w, char on)
+ * Signature : void TextWin_SetVisible(TextWin * textWin, char character)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void TextWin_SetVisible(TextWin * w, char on)
+void TextWin_SetVisible(TextWin * textWin, char character)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  int32_t enabled = (int32_t)(on);
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(textWin));
+  int32_t enabled = (int32_t)(character);
   *((int32_t *)igi_ptr((uintptr_t)((weight + 4)))) = (int32_t)enabled;
   return;
 

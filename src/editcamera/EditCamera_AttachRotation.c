@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_AttachRotation
  * Module    : editcamera
- * Signature : void EditCamera_AttachRotation(Vec3d * pos, Matrix * rot, int arg3)
+ * Signature : void EditCamera_AttachRotation(Vec3d * pos, Matrix * rot, int intValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "editcamera.h"
 
-void EditCamera_AttachRotation(Vec3d * pos, Matrix * rot, int arg3)
+void EditCamera_AttachRotation(Vec3d * pos, Matrix * rot, int intValue)
 {
   double * position = (double *)igi_ptr((uintptr_t)(pos));
   float * rotation = (float *)igi_ptr((uintptr_t)(rot));
-  uint32_t target = (uint32_t)(arg3);
+  uint32_t target = (uint32_t)(intValue);
   float floatValue1;
   float floatValue2;
   float floatValue3;

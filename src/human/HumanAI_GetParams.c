@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_GetParams
  * Module    : human
- * Signature : void HumanAI_GetParams(HumanAI * ai, void ** arg2)
+ * Signature : void HumanAI_GetParams(HumanAI * humanAI, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void HumanAI_GetParams(HumanAI * ai, void ** arg2)
+void HumanAI_GetParams(HumanAI * humanAI, void ** dataPtr)
 {
-  rt_native_method_enter(0x004505C0u, "HumanAI_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ai)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x004505C0u, "HumanAI_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_0058a9d4;
   return;
 

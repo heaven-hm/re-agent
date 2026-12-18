@@ -3,7 +3,7 @@
  *
  * Name      : Keyboard_VKToDIK
  * Module    : keyboard
- * Signature : int Keyboard_VKToDIK(WPARAM vk, LPARAM arg2)
+ * Signature : int Keyboard_VKToDIK(WPARAM wparamValue, LPARAM lparamValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "keyboard.h"
 
-int Keyboard_VKToDIK(WPARAM vk, LPARAM arg2)
+int Keyboard_VKToDIK(WPARAM wparamValue, LPARAM lparamValue)
 {
-  rt_native_method_enter(0x00490190u, "Keyboard_VKToDIK", 2u, (uint64_t)(uint32_t)(vk), (uint64_t)(uint32_t)(arg2));
-  uint32_t virtualKey = (uint32_t)(vk);
-  uint32_t lparam = (uint32_t)(arg2);
+  rt_native_method_enter(0x00490190u, "Keyboard_VKToDIK", 2u, (uint64_t)(uint32_t)(wparamValue), (uint64_t)(uint32_t)(lparamValue));
+  uint32_t virtualKey = (uint32_t)(wparamValue);
+  uint32_t lparam = (uint32_t)(lparamValue);
   switch(virtualKey) {
   case 0x11:
   case 0x12:

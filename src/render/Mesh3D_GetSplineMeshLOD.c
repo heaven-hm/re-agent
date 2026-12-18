@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_GetSplineMeshLOD
  * Module    : render
- * Signature : int Mesh3D_GetSplineMeshLOD(SplineMeshObj * o)
+ * Signature : int Mesh3D_GetSplineMeshLOD(SplineMeshObj * splineMeshObj)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-int Mesh3D_GetSplineMeshLOD(SplineMeshObj * o)
+int Mesh3D_GetSplineMeshLOD(SplineMeshObj * splineMeshObj)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(splineMeshObj));
   int32_t intValue1;
   float floatValue2;
   float floatValue3;

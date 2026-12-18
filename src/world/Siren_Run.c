@@ -3,7 +3,7 @@
  *
  * Name      : Siren_Run
  * Module    : world
- * Signature : void Siren_Run(Siren * s)
+ * Signature : void Siren_Run(Siren * siren)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Siren_Run(Siren * s)
+void Siren_Run(Siren * siren)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(siren));
   uint32_t type;
   uint32_t uintValue2;
   long double floatValue3;

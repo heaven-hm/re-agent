@@ -3,7 +3,7 @@
  *
  * Name      : Fog_Compute
  * Module    : misc
- * Signature : void Fog_Compute(float * arg1, const Vec3d * pos, float arg3, float arg4, int * arg5, int arg6)
+ * Signature : void Fog_Compute(float * floatPtr, const Vec3d * pos, float floatValue, float floatValue2, int * intPtr, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "misc.h"
 
-void Fog_Compute(float * arg1, const Vec3d * pos, float arg3, float arg4, int * arg5, int arg6)
+void Fog_Compute(float * floatPtr, const Vec3d * pos, float floatValue, float floatValue2, int * intPtr, int intValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
   uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
-  double depth = (double)(arg3);
-  double scale = (double)(arg4);
-  int32_t layers = (int32_t)igi_guest_addr((const void *)(arg5));
-  uint32_t count = (uint32_t)(arg6);
+  double depth = (double)(floatValue);
+  double scale = (double)(floatValue2);
+  int32_t layers = (int32_t)igi_guest_addr((const void *)(intPtr));
+  uint32_t count = (uint32_t)(intValue);
   float floatValue1;
   int32_t intValue2;
   uint8_t localVar_c [12];

@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_New
  * Module    : menu
- * Signature : Task * StatusScreen_New(void * arg1)
+ * Signature : Task * StatusScreen_New(void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-Task * StatusScreen_New(void * arg1)
+Task * StatusScreen_New(void * dataPtr)
 {
-  uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   Task_New(parent,globalData_005c8a74,0);
   return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 

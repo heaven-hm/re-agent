@@ -3,7 +3,7 @@
  *
  * Name      : Reader_ReadLine
  * Module    : misc
- * Signature : int Reader_ReadLine(Reader * r)
+ * Signature : int Reader_ReadLine(Reader * reader)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-int Reader_ReadLine(Reader * r)
+int Reader_ReadLine(Reader * reader)
 {
-  uint32_t * result = (uint32_t *)igi_ptr((uintptr_t)(r));
+  uint32_t * result = (uint32_t *)igi_ptr((uintptr_t)(reader));
   int32_t intValue1;
   char charValue2;
   char * charPtr3;

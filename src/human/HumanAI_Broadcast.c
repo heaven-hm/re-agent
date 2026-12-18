@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Broadcast
  * Module    : human
- * Signature : void HumanAI_Broadcast(AIMessage * m)
+ * Signature : void HumanAI_Broadcast(AIMessage * aiMessage)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanAI_Broadcast(AIMessage * m)
+void HumanAI_Broadcast(AIMessage * aiMessage)
 {
-  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(m));
+  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(aiMessage));
   uint16_t uintValue1;
   CodePointer * charPtr2;
   int32_t * ptrVal3;

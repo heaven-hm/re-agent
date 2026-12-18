@@ -3,7 +3,7 @@
  *
  * Name      : Primitive_Draw
  * Module    : misc
- * Signature : void Primitive_Draw(RenderNode * n)
+ * Signature : void Primitive_Draw(RenderNode * renderNode)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void Primitive_Draw(RenderNode * n)
+void Primitive_Draw(RenderNode * renderNode)
 {
-  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
+  int32_t num = (int32_t)igi_guest_addr((const void *)(renderNode));
   (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[*(int32_t *)(num + 4)]))(num);
   return;
 

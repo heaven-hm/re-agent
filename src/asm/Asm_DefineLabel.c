@@ -3,7 +3,7 @@
  *
  * Name      : Asm_DefineLabel
  * Module    : asm
- * Signature : AsmLabel * Asm_DefineLabel(QvmAsm * a, const char * arg2)
+ * Signature : AsmLabel * Asm_DefineLabel(QvmAsm * qvmAsm, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "asm.h"
 
-AsmLabel * Asm_DefineLabel(QvmAsm * a, const char * arg2)
+AsmLabel * Asm_DefineLabel(QvmAsm * qvmAsm, const char * text)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
-  char * name = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(qvmAsm));
+  char * name = (char *)igi_ptr((uintptr_t)(text));
   char charValue1;
   uint32_t * alloc;
   uint32_t uintValue3;

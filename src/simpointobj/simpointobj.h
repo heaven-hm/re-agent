@@ -14,11 +14,11 @@ extern "C" {
 #endif
 
 void SimpointObj_Close(void);
-void SimpointObj_Create(SimpointObj * o);
-void SimpointObj_Delete(SimpointObj * o);
+void SimpointObj_Create(SimpointObj * simpointObj);
+void SimpointObj_Delete(SimpointObj * simpointObj);
 uint16_t SimpointObj_GetType();
 void SimpointObj_Open(void);
-void SimpointObj_Run(SimpointObj * o);
+void SimpointObj_Run(SimpointObj * simpointObj);
 #ifdef __cplusplus
 }
 #endif

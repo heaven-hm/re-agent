@@ -3,7 +3,7 @@
  *
  * Name      : Display_AddCallback
  * Module    : display
- * Signature : uint32_t Display_AddCallback(uint32_t param1, int32_t * param2)
+ * Signature : uint32_t Display_AddCallback(uint32_t callback, int32_t * listHead)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,23 @@
  */
 #include "display.h"
 
-uint32_t Display_AddCallback(uint32_t param1, int32_t * param2)
-{
-  rt_native_method_enter(0x00491650u, "Display_AddCallback", 2u, (uint64_t)(uint32_t)(param1), (uint64_t)(uint32_t)igi_guest_addr((const void *)(param2)));
-  int32_t * ptrVal1;
-  int32_t intValue2;
+#define DISPLAY_CALLBACK_COUNT 32
+#define DISPLAY_CALLBACK_STRIDE 8u
+#define DISPLAY_CALLBACKS_BASE 0x00C28A40u
 
-  intValue2 = 0;
-  ptrVal1 = &globalData_00c28a44;
-  do {
-    if (*ptrVal1 == 0) {
-      ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)((intValue2 * 8 + 0xc28a40))));
-      *ptrVal1 = *param2;
-      (&globalData_00c28a44)[intValue2 * 2] = param1;
-      *param2 = (int32_t)ptrVal1;
+uint32_t Display_AddCallback(uint32_t callback, int32_t * listHead)
+{
+  rt_native_method_enter(0x00491650u, "Display_AddCallback", 2u, (uint64_t)(uint32_t)(callback), (uint64_t)(uint32_t)igi_guest_addr((const void *)(listHead)));
+  uint32_t *callbacks = (uint32_t *)igi_ptr((uintptr_t)(DISPLAY_CALLBACKS_BASE));
+  for (int32_t index = 0; index < DISPLAY_CALLBACK_COUNT; index++) {
+    if (callbacks[index * 2 + 1] == 0) {
+      callbacks[index * 2] = (uint32_t)(*listHead);
+      callbacks[index * 2 + 1] = callback;
+      *listHead = (int32_t)(DISPLAY_CALLBACKS_BASE + (uint32_t)index * DISPLAY_CALLBACK_STRIDE);
       return 0;
     }
-    ptrVal1 = ptrVal1 + 2;
-    intValue2 = intValue2 + 1;
-  } while ((int32_t)ptrVal1 < 0xc28b44);
+  }
   Error_Show(((const char *)igi_ptr((uintptr_t)((string_No_more_Display_callbacks_availa_00542344)))));
   do {
-                    // WARNING: Do nothing block with infinite loop
-  } while( true );
+  } while (1);
 }

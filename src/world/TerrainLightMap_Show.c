@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_Show
  * Module    : world
- * Signature : void TerrainLightMap_Show(TerrainLightMap * lm)
+ * Signature : void TerrainLightMap_Show(TerrainLightMap * lightMap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,29 +14,21 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void TerrainLightMap_Show(TerrainLightMap * lm)
+void TerrainLightMap_Show(TerrainLightMap * lightMap)
 {
-  rt_native_method_enter(0x004F82B0u, "TerrainLightMap_Show", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lm)));
-  int32_t lightmap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lm)))));
-  char running;
-
-  running = Level_IsRunning();
-  if (running == '\0') {
-    if (*((int32_t *)igi_ptr((uintptr_t)((lightmap + 0x108)))) != 0) {
-      *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xe0)))) = 1;
-      *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00b97b20 + globalData_00b97d24 * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xd8))));
-      globalData_00b97d24 = globalData_00b97d24 + 1;
-      return;
-    }
-  }
-  else if (*((int32_t *)igi_ptr((uintptr_t)((lightmap + 0x108)))) != 0) {
-    *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xe0)))) = 1;
-    *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00b97b20 + globalData_00b97d24 * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xd8))));
+  rt_native_method_enter(0x004F82B0u, "TerrainLightMap_Show", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lightMap)));
+  GuestTerrainLightMap *self = (GuestTerrainLightMap *)igi_ptr((uintptr_t)(lightMap));
+  int32_t *visibleLightMaps = (int32_t *)igi_ptr((uintptr_t)(&globalData_00b97b20));
+  (void)Level_IsRunning();
+  if (self->texture != 0) {
+    self->visible = 1;
+    visibleLightMaps[globalData_00b97d24] = self->slot;
     globalData_00b97d24 = globalData_00b97d24 + 1;
     return;
   }
-  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xe0)))) = 0;
+  self->visible = 0;
   return;
 
 }

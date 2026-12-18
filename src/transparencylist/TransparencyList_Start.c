@@ -3,7 +3,7 @@
  *
  * Name      : TransparencyList_Start
  * Module    : transparencylist
- * Signature : void TransparencyList_Start(TransListNode * n)
+ * Signature : void TransparencyList_Start(TransListNode * transListNode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "transparencylist.h"
 
-void TransparencyList_Start(TransListNode * n)
+void TransparencyList_Start(TransListNode * transListNode)
 {
-  rt_native_method_enter(0x00532100u, "TransparencyList_Start", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(n)));
-  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((n)))));
+  rt_native_method_enter(0x00532100u, "TransparencyList_Start", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(transListNode)));
+  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((transListNode)))));
   int32_t intValue1;
 
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((num + 0xc))));

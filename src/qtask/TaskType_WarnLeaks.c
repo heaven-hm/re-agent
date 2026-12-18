@@ -14,24 +14,19 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "qtask.h"
+#include "../us_guest_types.h"
+
+#define TASK_TYPE_BASE 0x00AF5EE0u
+#define TASK_MAX_TYPES 0x180
 
 void TaskType_WarnLeaks(void)
 {
   rt_native_method_enter(0x00401230u, "TaskType_WarnLeaks", 0u);
-  uint32_t name;
-  char * charPtr2;
-  int32_t intValue3;
-
-  intValue3 = 0;
-  charPtr2 = &globalData_00af5f05;
-  do {
-    if (*charPtr2 != '\0') {
-      name = TaskType_GetName((uint16_t)(intValue3));
-      Warning_Show(((const char *)igi_ptr((uintptr_t)((string_QTasktype_s_not_deallocated_0053616c)))), name);
+  for (int32_t index = 0; index < TASK_MAX_TYPES; index++) {
+    GuestTaskTypeEntry *entry = (GuestTaskTypeEntry *)igi_ptr((uintptr_t)(TASK_TYPE_BASE + (uint32_t)index * sizeof(GuestTaskTypeEntry)));
+    if (entry->used != 0) {
+      Warning_Show((const char *)igi_ptr((uintptr_t)(string_QTasktype_s_not_deallocated_0053616c)), TaskType_GetName((uint16_t)index));
     }
-    charPtr2 = charPtr2 + 0x30;
-    intValue3 = intValue3 + 1;
-  } while ((int32_t)charPtr2 < 0xafa705);
+  }
   return;
-
 }

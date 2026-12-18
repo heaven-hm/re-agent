@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_MoveHandler
  * Module    : fx
- * Signature : void ExplodeObject_MoveHandler(ExplodeObject * o, MoveArg * arg2)
+ * Signature : void ExplodeObject_MoveHandler(ExplodeObject * explodeObject, MoveArg * moveArg)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void ExplodeObject_MoveHandler(ExplodeObject * o, MoveArg * arg2)
+void ExplodeObject_MoveHandler(ExplodeObject * explodeObject, MoveArg * moveArg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(explodeObject));
+  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(moveArg));
   double * doublePtr1;
   float floatValue2;
   float floatValue3;

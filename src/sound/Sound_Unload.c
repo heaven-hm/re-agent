@@ -3,7 +3,7 @@
  *
  * Name      : Sound_Unload
  * Module    : sound
- * Signature : void Sound_Unload(const char * arg1)
+ * Signature : void Sound_Unload(const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void Sound_Unload(const char * arg1)
+void Sound_Unload(const char * text)
 {
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
   int32_t * ptrVal1;
   uint32_t hBucket;
   uint32_t hName;

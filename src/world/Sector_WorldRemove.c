@@ -3,7 +3,7 @@
  *
  * Name      : Sector_WorldRemove
  * Module    : world
- * Signature : void Sector_WorldRemove(Sector * s, void ** arg2)
+ * Signature : void Sector_WorldRemove(Sector * sector, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void Sector_WorldRemove(Sector * s, void ** arg2)
+void Sector_WorldRemove(Sector * sector, void ** dataPtr)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(sector));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t * ptrVal1;
   uint32_t event1;
   uint32_t * uintPtr3;

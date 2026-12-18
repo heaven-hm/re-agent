@@ -3,7 +3,7 @@
  *
  * Name      : TaskRef_Remove
  * Module    : qtask
- * Signature : void TaskRef_Remove(Task ** arg1)
+ * Signature : void TaskRef_Remove(Task ** taskPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-void TaskRef_Remove(Task ** arg1)
+void TaskRef_Remove(Task ** taskPtr)
 {
-  rt_native_method_enter(0x00401B20u, "TaskRef_Remove", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
-  int32_t * ref = (int32_t *)igi_ptr((uintptr_t)(arg1));
+  rt_native_method_enter(0x00401B20u, "TaskRef_Remove", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(taskPtr)));
+  int32_t * ref = (int32_t *)igi_ptr((uintptr_t)(taskPtr));
   int32_t * ptrVal1;
   int32_t intValue2;
   uint32_t uintValue3;

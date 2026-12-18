@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_Draw
  * Module    : fx
- * Signature : void RainObj_Draw(RainPrim * arg1)
+ * Signature : void RainObj_Draw(RainPrim * rainPrim)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void RainObj_Draw(RainPrim * arg1)
+void RainObj_Draw(RainPrim * rainPrim)
 {
-  int32_t prim = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t prim = (int32_t)igi_guest_addr((const void *)(rainPrim));
   int32_t intValue1;
   float * floatPtr2;
   uint32_t * uintPtr3;

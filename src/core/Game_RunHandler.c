@@ -3,7 +3,7 @@
  *
  * Name      : Game_RunHandler
  * Module    : core
- * Signature : void Game_RunHandler(Game * g)
+ * Signature : void Game_RunHandler(Game * game)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Game_RunHandler(Game * g)
+void Game_RunHandler(Game * game)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(game));
   int32_t * ptrVal1;
   char complete;
   int32_t find;

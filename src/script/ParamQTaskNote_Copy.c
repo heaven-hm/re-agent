@@ -3,7 +3,7 @@
  *
  * Name      : ParamQTaskNote_Copy
  * Module    : script
- * Signature : void ParamQTaskNote_Copy(void * v, char ** dst)
+ * Signature : void ParamQTaskNote_Copy(void * dataPtr, char ** dst)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-void ParamQTaskNote_Copy(void * v, char ** dst)
+void ParamQTaskNote_Copy(void * dataPtr, char ** dst)
 {
-  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((v)))));
+  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   char charValue1;
   char * text;

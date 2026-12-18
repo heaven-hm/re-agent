@@ -3,7 +3,7 @@
  *
  * Name      : MenuItemTask_AddToList
  * Module    : menu
- * Signature : void MenuItemTask_AddToList(ItemList ** arg1, ItemNode * arg2)
+ * Signature : void MenuItemTask_AddToList(ItemList ** itemListPtr, ItemNode * itemNode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void MenuItemTask_AddToList(ItemList ** arg1, ItemNode * arg2)
+void MenuItemTask_AddToList(ItemList ** itemListPtr, ItemNode * itemNode)
 {
-  rt_native_method_enter(0x00504DC0u, "MenuItemTask_AddToList", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00504DC0u, "MenuItemTask_AddToList", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(itemListPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(itemNode)));
+  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(itemListPtr));
+  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(itemNode));
   node[1] = 0;
   *node = 0;
   List_AddTail(((List *)igi_ptr((uintptr_t)((*list)))), ((Node *)igi_ptr((uintptr_t)((node)))));

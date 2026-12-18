@@ -3,7 +3,7 @@
  *
  * Name      : AIFallFlat_Update
  * Module    : ai
- * Signature : void AIFallFlat_Update(HumanAI * ai, AIAction * a)
+ * Signature : void AIFallFlat_Update(HumanAI * humanAI, AIAction * aiAction)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AIFallFlat_Update(HumanAI * ai, AIAction * a)
+void AIFallFlat_Update(HumanAI * humanAI, AIAction * aiAction)
 {
-  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(ai));
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(humanAI));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(aiAction));
   int32_t intValue1;
   int32_t frames;
   int32_t stackInt_8;

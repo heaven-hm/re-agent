@@ -14,10 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 int Flow_GetFps(void)
 {
   rt_native_method_enter(0x00402870u, "Flow_GetFps", 0u);
-  return (int)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c8c + 0x3c)))));
+  GuestFlow *flow = (GuestFlow *)igi_ptr((uintptr_t)globalData_00567c8c);
+  return flow->fps;
 
 }

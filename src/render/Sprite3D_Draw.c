@@ -3,7 +3,7 @@
  *
  * Name      : Sprite3D_Draw
  * Module    : render
- * Signature : void Sprite3D_Draw(Sprite3D * s)
+ * Signature : void Sprite3D_Draw(Sprite3D * sprite3D)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void Sprite3D_Draw(Sprite3D * s)
+void Sprite3D_Draw(Sprite3D * sprite3D)
 {
-  double text = (double)igi_guest_addr((const void *)(s));
+  double text = (double)igi_guest_addr((const void *)(sprite3D));
   float floatValue1;
   uint32_t uintValue2;
   float stackFloat_18;

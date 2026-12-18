@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_Slot11
  * Module    : anim
- * Signature : void SplineObjWaypoint_Slot11(SplineObjWaypoint * w, void * arg2)
+ * Signature : void SplineObjWaypoint_Slot11(SplineObjWaypoint * splineObjWaypoint, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void SplineObjWaypoint_Slot11(SplineObjWaypoint * w, void * arg2)
+void SplineObjWaypoint_Slot11(SplineObjWaypoint * splineObjWaypoint, void * dataPtr)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(w));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t weight = (int32_t)igi_guest_addr((const void *)(splineObjWaypoint));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t type;
 
   if (*(char *)(*(int32_t *)(weight + 0x14) + 0x4d) != '\0') {

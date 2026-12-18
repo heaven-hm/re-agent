@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Changed
  * Module    : menu
- * Signature : void ControlsMenu_Changed(ControlsMenu * cm, void * arg2)
+ * Signature : void ControlsMenu_Changed(ControlsMenu * controlsMenu, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ControlsMenu_Changed(ControlsMenu * cm, void * arg2)
+void ControlsMenu_Changed(ControlsMenu * controlsMenu, void * dataPtr)
 {
-  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cm));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(controlsMenu));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t actionCount;
   uint32_t string;
   int32_t intValue3;

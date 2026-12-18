@@ -3,7 +3,7 @@
  *
  * Name      : Car_GetTrackFactor
  * Module    : vehicle
- * Signature : long double Car_GetTrackFactor(Car * c, int arg2)
+ * Signature : long double Car_GetTrackFactor(Car * car, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-long double Car_GetTrackFactor(Car * c, int arg2)
+long double Car_GetTrackFactor(Car * car, int intValue)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
-  int32_t joint = (int32_t)(arg2);
+  int32_t count = (int32_t)igi_guest_addr((const void *)(car));
+  int32_t joint = (int32_t)(intValue);
   float floatValue1;
 
   floatValue1 = *(float *)(count + 0x72c);

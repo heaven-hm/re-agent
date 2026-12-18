@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalContainer_Delete
  * Module    : sound
- * Signature : void ConditionalContainer_Delete(ConditionalContainer * c)
+ * Signature : void ConditionalContainer_Delete(ConditionalContainer * conditionalContainer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void ConditionalContainer_Delete(ConditionalContainer * c)
+void ConditionalContainer_Delete(ConditionalContainer * conditionalContainer)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(conditionalContainer));
   int32_t deactivateEvent;
 
   deactivateEvent = Task_GetId((Task *)(uintptr_t)(count));

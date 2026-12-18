@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Create
  * Module    : glass
- * Signature : void Glass_Create(Glass * g, MagicCreateArg * arg2)
+ * Signature : void Glass_Create(Glass * glass, MagicCreateArg * magicCreateArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "glass.h"
 
-void Glass_Create(Glass * g, MagicCreateArg * arg2)
+void Glass_Create(Glass * glass, MagicCreateArg * magicCreateArg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(glass));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(magicCreateArg));
   float floatValue1;
   uint32_t taskList3;
   int32_t find;
@@ -28,7 +28,7 @@ void Glass_Create(Glass * g, MagicCreateArg * arg2)
   long double radius;
 
   taskList3 = Game_GetTaskList3();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(g));
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(glass));
   find = VirModel_Find((const char *)(uintptr_t)(*arg));
   if (find == 0) {
     Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *arg);

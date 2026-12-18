@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_LineHit
  * Module    : anim
- * Signature : void RigidDynCubeObj_LineHit(RigidDynCubeObj * obj, CollLineQuery * q)
+ * Signature : void RigidDynCubeObj_LineHit(RigidDynCubeObj * obj, CollLineQuery * collLineQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void RigidDynCubeObj_LineHit(RigidDynCubeObj * obj, CollLineQuery * q)
+void RigidDynCubeObj_LineHit(RigidDynCubeObj * obj, CollLineQuery * collLineQuery)
 {
   int32_t object = (int32_t)igi_guest_addr((const void *)(obj));
-  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(collLineQuery));
   float floatValue1;
   float floatValue2;
   float floatValue3;

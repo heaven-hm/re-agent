@@ -3,7 +3,7 @@
  *
  * Name      : Body_AddAeroForces
  * Module    : human
- * Signature : void Body_AddAeroForces(AeroPart * arg1, int arg2, float k, Body * arg4, const float * m, const float * v)
+ * Signature : void Body_AddAeroForces(AeroPart * aeroPart, int intValue, float floatValue, Body * body2, const float * floatPtr, const float * floatPtr3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "human.h"
 
-void Body_AddAeroForces(AeroPart * arg1, int arg2, float k, Body * arg4, const float * m, const float * v)
+void Body_AddAeroForces(AeroPart * aeroPart, int intValue, float floatValue, Body * body2, const float * floatPtr, const float * floatPtr3)
 {
-  int32_t parts = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t count = (int32_t)(arg2);
-  double itemIndex = (double)(k);
-  uint32_t body = (uint32_t)igi_guest_addr((const void *)(arg4));
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
-  float * vector = (float *)igi_ptr((uintptr_t)(v));
+  int32_t parts = (int32_t)igi_guest_addr((const void *)(aeroPart));
+  int32_t count = (int32_t)(intValue);
+  double itemIndex = (double)(floatValue);
+  uint32_t body = (uint32_t)igi_guest_addr((const void *)(body2));
+  float * matrix = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * vector = (float *)igi_ptr((uintptr_t)(floatPtr3));
   float floatValue1;
   float * floatPtr2;
   long double floatValue3;

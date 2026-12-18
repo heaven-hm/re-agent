@@ -3,7 +3,7 @@
  *
  * Name      : Parse_Keyword
  * Module    : script
- * Signature : int Parse_Keyword(Lexer * arg1)
+ * Signature : int Parse_Keyword(Lexer * lexer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-int Parse_Keyword(Lexer * arg1)
+int Parse_Keyword(Lexer * lexer)
 {
-  int32_t lex = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t lex = (int32_t)igi_guest_addr((const void *)(lexer));
   uint8_t byteValue1;
   uint8_t * bytePtr2;
   int32_t intValue3;

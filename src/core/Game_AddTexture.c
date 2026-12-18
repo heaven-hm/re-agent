@@ -3,7 +3,7 @@
  *
  * Name      : Game_AddTexture
  * Module    : core
- * Signature : GameTexture * Game_AddTexture(const char * arg1)
+ * Signature : GameTexture * Game_AddTexture(const char * text)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-GameTexture * Game_AddTexture(const char * arg1)
+GameTexture * Game_AddTexture(const char * text)
 {
-  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(arg1));
+  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(text));
   uint8_t byteValue1;
   uint8_t * bytePtr2;
   int32_t intValue3;

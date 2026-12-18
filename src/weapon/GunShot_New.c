@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_New
  * Module    : weapon
- * Signature : GunShot * GunShot_New(void * arg1, void * arg2, void * b)
+ * Signature : GunShot * GunShot_New(void * dataPtr, void * dataPtr2, void * dataPtr3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "weapon.h"
 
-GunShot * GunShot_New(void * arg1, void * arg2, void * b)
+GunShot * GunShot_New(void * dataPtr, void * dataPtr2, void * dataPtr3)
 {
-  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(arg1));
-  int32_t gun = (int32_t)igi_guest_addr((const void *)(arg2));
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  int32_t gun = (int32_t)igi_guest_addr((const void *)(dataPtr2));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(dataPtr3));
   uint16_t extraOutVar;
   int32_t intValue1;
   uint32_t uintValue2;

@@ -3,7 +3,7 @@
  *
  * Name      : M16A2_Use
  * Module    : core
- * Signature : void M16A2_Use(Gun * g, WeaponUseMsg * msg)
+ * Signature : void M16A2_Use(Gun * gun, WeaponUseMsg * msg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void M16A2_Use(Gun * g, WeaponUseMsg * msg)
+void M16A2_Use(Gun * gun, WeaponUseMsg * msg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
   int32_t message = (int32_t)igi_guest_addr((const void *)(msg));
   float * floatPtr1;
   float floatValue2;

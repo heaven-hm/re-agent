@@ -3,7 +3,7 @@
  *
  * Name      : SoundFree_File
  * Module    : sound
- * Signature : void SoundFree_File(FileInfo * f)
+ * Signature : void SoundFree_File(FileInfo * fileInfo)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void SoundFree_File(FileInfo * f)
+void SoundFree_File(FileInfo * fileInfo)
 {
-  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(f));
+  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(fileInfo));
   uint8_t byteValue1;
   uint8_t * bytePtr2;
   int32_t intValue3;

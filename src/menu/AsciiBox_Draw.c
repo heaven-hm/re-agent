@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Draw
  * Module    : menu
- * Signature : void AsciiBox_Draw(AsciiBox * ab)
+ * Signature : void AsciiBox_Draw(AsciiBox * asciiBox)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void AsciiBox_Draw(AsciiBox * ab)
+void AsciiBox_Draw(AsciiBox * asciiBox)
 {
-  double angleBeta = (double)igi_guest_addr((const void *)(ab));
+  double angleBeta = (double)igi_guest_addr((const void *)(asciiBox));
   char * charPtr1;
   char charValue2;
   int32_t intValue3;

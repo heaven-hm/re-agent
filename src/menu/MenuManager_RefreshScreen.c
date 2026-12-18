@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_RefreshScreen
  * Module    : menu
- * Signature : void MenuManager_RefreshScreen(MenuManager * mm)
+ * Signature : void MenuManager_RefreshScreen(MenuManager * menuManager)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void MenuManager_RefreshScreen(MenuManager * mm)
+void MenuManager_RefreshScreen(MenuManager * menuManager)
 {
-  rt_native_method_enter(0x00419090u, "MenuManager_RefreshScreen", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mm)));
-  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mm)))));
+  rt_native_method_enter(0x00419090u, "MenuManager_RefreshScreen", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))) != 0) {
     MenuManager_ArrangeWindow(((MenuManager *)igi_ptr((uintptr_t)((minimap)))), ((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))))))));
   }

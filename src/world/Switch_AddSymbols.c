@@ -3,7 +3,7 @@
  *
  * Name      : Switch_AddSymbols
  * Module    : world
- * Signature : void Switch_AddSymbols(Switch * s)
+ * Signature : void Switch_AddSymbols(Switch * switch2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Switch_AddSymbols(Switch * s)
+void Switch_AddSymbols(Switch * switch2)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(switch2));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

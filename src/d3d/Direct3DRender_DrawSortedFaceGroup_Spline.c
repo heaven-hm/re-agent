@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_DrawSortedFaceGroup_Spline
  * Module    : d3d
- * Signature : void Direct3DRender_DrawSortedFaceGroup_Spline(SplinePrim * p)
+ * Signature : void Direct3DRender_DrawSortedFaceGroup_Spline(SplinePrim * splinePrim)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_DrawSortedFaceGroup_Spline(SplinePrim * p)
+void Direct3DRender_DrawSortedFaceGroup_Spline(SplinePrim * splinePrim)
 {
-  double * param = (double *)igi_ptr((uintptr_t)(p));
+  double * param = (double *)igi_ptr((uintptr_t)(splinePrim));
   uint32_t * uintPtr1;
   int32_t intValue2;
   int32_t intValue3;

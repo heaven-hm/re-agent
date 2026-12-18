@@ -3,7 +3,7 @@
  *
  * Name      : SoundInst_Push
  * Module    : sound
- * Signature : void SoundInst_Push(SoundInst * s, SoundInst ** arg2)
+ * Signature : void SoundInst_Push(SoundInst * soundInst, SoundInst ** soundInstPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "sound.h"
 
-void SoundInst_Push(SoundInst * s, SoundInst ** arg2)
+void SoundInst_Push(SoundInst * soundInst, SoundInst ** soundInstPtr)
 {
-  rt_native_method_enter(0x004E6290u, "SoundInst_Push", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
-  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x004E6290u, "SoundInst_Push", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundInst)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundInstPtr)));
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(soundInst));
+  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(soundInstPtr));
   uint32_t uintValue1;
 
   uintValue1 = *list;

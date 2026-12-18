@@ -3,7 +3,7 @@
  *
  * Name      : AIPlayAnim_Update
  * Module    : ai
- * Signature : void AIPlayAnim_Update(HumanAI * ai, AIAction * a)
+ * Signature : void AIPlayAnim_Update(HumanAI * humanAI, AIAction * aiAction)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AIPlayAnim_Update(HumanAI * ai, AIAction * a)
+void AIPlayAnim_Update(HumanAI * humanAI, AIAction * aiAction)
 {
-  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(ai));
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(a));
+  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(humanAI));
+  int32_t valueA = (int32_t)igi_guest_addr((const void *)(aiAction));
   char charValue1;
 
   Debug_Log

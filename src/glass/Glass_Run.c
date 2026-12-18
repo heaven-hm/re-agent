@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Run
  * Module    : glass
- * Signature : void Glass_Run(Glass * g)
+ * Signature : void Glass_Run(Glass * glass)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "glass.h"
 
-void Glass_Run(Glass * g)
+void Glass_Run(Glass * glass)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(glass));
   int32_t * ptrVal1;
   uint32_t uintValue2;
   uint32_t * uintPtr3;

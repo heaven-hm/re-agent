@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AnimEventsCB
  * Module    : anim
- * Signature : int BoneObj_AnimEventsCB(BoneEvent * ev, int n, Bone * arg3, AnimInst * arg4)
+ * Signature : int BoneObj_AnimEventsCB(BoneEvent * boneEvent, int intValue, Bone * bone2, AnimInst * animInst)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-int BoneObj_AnimEventsCB(BoneEvent * ev, int n, Bone * arg3, AnimInst * arg4)
+int BoneObj_AnimEventsCB(BoneEvent * boneEvent, int intValue, Bone * bone2, AnimInst * animInst)
 {
-  int32_t eventId = (int32_t)igi_guest_addr((const void *)(ev));
-  uint32_t num = (uint32_t)(n);
-  int32_t * bone = (int32_t *)igi_ptr((uintptr_t)(arg3));
-  double inst = (double)igi_guest_addr((const void *)(arg4));
+  int32_t eventId = (int32_t)igi_guest_addr((const void *)(boneEvent));
+  uint32_t num = (uint32_t)(intValue);
+  int32_t * bone = (int32_t *)igi_ptr((uintptr_t)(bone2));
+  double inst = (double)igi_guest_addr((const void *)(animInst));
   float * floatPtr1;
   float floatValue2;
   int32_t * ptrVal3;

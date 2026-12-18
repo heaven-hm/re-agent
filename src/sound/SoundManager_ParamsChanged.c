@@ -3,7 +3,7 @@
  *
  * Name      : SoundManager_ParamsChanged
  * Module    : sound
- * Signature : void SoundManager_ParamsChanged(SoundManager * m, char * arg2)
+ * Signature : void SoundManager_ParamsChanged(SoundManager * soundManager, char * text)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundManager_ParamsChanged(SoundManager * m, char * arg2)
+void SoundManager_ParamsChanged(SoundManager * soundManager, char * text)
 {
-  uint8_t * matrix = (uint8_t *)igi_ptr((uintptr_t)(m));
-  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
+  uint8_t * matrix = (uint8_t *)igi_ptr((uintptr_t)(soundManager));
+  char * arg = (char *)igi_ptr((uintptr_t)(text));
   uint8_t byteValue1;
   int32_t * ptrVal2;
   int32_t * ptrVal3;

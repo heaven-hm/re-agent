@@ -3,7 +3,7 @@
  *
  * Name      : Human_MapSelectHandler
  * Module    : human
- * Signature : void Human_MapSelectHandler(Human * h, char * arg2)
+ * Signature : void Human_MapSelectHandler(Human * human, char * outFlag)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
-void Human_MapSelectHandler(Human * h, char * arg2)
+void Human_MapSelectHandler(Human * human, char * outFlag)
 {
-  rt_native_method_enter(0x004609F0u, "Human_MapSelectHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  *((bool *)igi_ptr((uintptr_t)(out))) = *((int32_t *)igi_ptr((uintptr_t)((human + 0xfc)))) == 1;
+  rt_native_method_enter(0x004609F0u, "Human_MapSelectHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(outFlag)));
+  GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
+  bool *out = (bool *)igi_ptr((uintptr_t)(outFlag));
+  *out = (self->team == 1);
   return;
 
 }

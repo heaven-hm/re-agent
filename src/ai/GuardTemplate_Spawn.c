@@ -3,7 +3,7 @@
  *
  * Name      : GuardTemplate_Spawn
  * Module    : ai
- * Signature : void GuardTemplate_Spawn(GuardTemplate * t, Task * arg2)
+ * Signature : void GuardTemplate_Spawn(GuardTemplate * guardTemplate, Task * task2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void GuardTemplate_Spawn(GuardTemplate * t, Task * arg2)
+void GuardTemplate_Spawn(GuardTemplate * guardTemplate, Task * task2)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  int32_t parent = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(guardTemplate));
+  int32_t parent = (int32_t)igi_guest_addr((const void *)(task2));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;

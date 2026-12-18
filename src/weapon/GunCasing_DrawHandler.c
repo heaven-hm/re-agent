@@ -3,7 +3,7 @@
  *
  * Name      : GunCasing_DrawHandler
  * Module    : weapon
- * Signature : void GunCasing_DrawHandler(GunCasing * c)
+ * Signature : void GunCasing_DrawHandler(GunCasing * gunCasing)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void GunCasing_DrawHandler(GunCasing * c)
+void GunCasing_DrawHandler(GunCasing * gunCasing)
 {
-  uint32_t count = (uint32_t)igi_guest_addr((const void *)(c));
+  uint32_t count = (uint32_t)igi_guest_addr((const void *)(gunCasing));
   int32_t currentCamera;
   uint32_t type;
 

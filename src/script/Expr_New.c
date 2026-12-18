@@ -3,7 +3,7 @@
  *
  * Name      : Expr_New
  * Module    : script
- * Signature : Expr * Expr_New(int arg1, void * arg2, int arg3, Expr * arg4)
+ * Signature : Expr * Expr_New(int intValue, void * dataPtr, int intValue2, Expr * expr)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "script.h"
 
-Expr * Expr_New(int arg1, void * arg2, int arg3, Expr * arg4)
+Expr * Expr_New(int intValue, void * dataPtr, int intValue2, Expr * expr)
 {
-  int32_t type = (int32_t)(arg1);
-  char * data = (char *)igi_ptr((uintptr_t)(arg2));
-  int32_t line = (int32_t)(arg3);
-  int32_t prev = (int32_t)igi_guest_addr((const void *)(arg4));
+  int32_t type = (int32_t)(intValue);
+  char * data = (char *)igi_ptr((uintptr_t)(dataPtr));
+  int32_t line = (int32_t)(intValue2);
+  int32_t prev = (int32_t)igi_guest_addr((const void *)(expr));
   char charValue1;
   uint8_t uintValue2;
   uint32_t * alloc;

@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_LoadTextures
  * Module    : modelfile
- * Signature : void ModelFile_LoadTextures(ModelFile * f)
+ * Signature : void ModelFile_LoadTextures(ModelFile * modelFile)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "modelfile.h"
 
-void ModelFile_LoadTextures(ModelFile * f)
+void ModelFile_LoadTextures(ModelFile * modelFile)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(modelFile));
   int32_t intValue1;
   int32_t intValue2;
   int32_t * ptrVal3;

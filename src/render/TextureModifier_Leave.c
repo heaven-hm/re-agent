@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Leave
  * Module    : render
- * Signature : void TextureModifier_Leave(TextureModifier * tm)
+ * Signature : void TextureModifier_Leave(TextureModifier * textureModifier)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void TextureModifier_Leave(TextureModifier * tm)
+void TextureModifier_Leave(TextureModifier * textureModifier)
 {
-  rt_native_method_enter(0x00505ED0u, "TextureModifier_Leave", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tm)));
-  int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tm)))));
+  rt_native_method_enter(0x00505ED0u, "TextureModifier_Leave", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textureModifier)));
+  int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textureModifier)))));
   int32_t intValue1;
   int32_t intValue2;
 

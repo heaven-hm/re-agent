@@ -14,10 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 void * Flow_GetScreen(void)
 {
   rt_native_method_enter(0x00402890u, "Flow_GetScreen", 0u);
-  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c8c + 0x20)))))))));
+  GuestFlow *flow = (GuestFlow *)igi_ptr((uintptr_t)globalData_00567c8c);
+  return (void *)igi_ptr(flow->screen);
 
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_UpdateAnimDirection
  * Module    : anim
- * Signature : void BoneObj_UpdateAnimDirection(AnimInst * arg1)
+ * Signature : void BoneObj_UpdateAnimDirection(AnimInst * animInst)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void BoneObj_UpdateAnimDirection(AnimInst * arg1)
+void BoneObj_UpdateAnimDirection(AnimInst * animInst)
 {
-  int32_t inst = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t inst = (int32_t)igi_guest_addr((const void *)(animInst));
   if (*(float *)(inst + 0x28) < 0.0) {
     *(uint32_t *)(inst + 8) = *(uint32_t *)(inst + 8) | 2;
     return;

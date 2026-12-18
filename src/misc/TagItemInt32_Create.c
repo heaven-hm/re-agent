@@ -3,7 +3,7 @@
  *
  * Name      : TagItemInt32_Create
  * Module    : misc
- * Signature : void TagItemInt32_Create(TagItem * t)
+ * Signature : void TagItemInt32_Create(TagItem * tagItem)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,16 +14,16 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "misc.h"
+#include "../us_guest_types.h"
 
-void TagItemInt32_Create(TagItem * t)
+void TagItemInt32_Create(TagItem * tagItem)
 {
-  rt_native_method_enter(0x004FEAA0u, "TagItemInt32_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  uint32_t uintValue1;
+  rt_native_method_enter(0x004FEAA0u, "TagItemInt32_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tagItem)));
+  GuestTagItem *self = (GuestTagItem *)igi_ptr((uintptr_t)(tagItem));
+  uint32_t paramType = Param_Int32();
 
-  uintValue1 = Param_Int32();
-  TagItem_SetParamType(((TagItem *)igi_ptr((uintptr_t)((task)))), ((void *)igi_ptr((uintptr_t)((uintValue1)))));
-  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x124)))) = 0;
+  TagItem_SetParamType(((TagItem *)igi_ptr((uintptr_t)(self))), (void *)igi_ptr(paramType));
+  self->value.i = 0;
   return;
 
 }

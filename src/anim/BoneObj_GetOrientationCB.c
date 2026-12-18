@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetOrientationCB
  * Module    : anim
- * Signature : int BoneObj_GetOrientationCB(Quat * arg1, Bone * arg2, OrientData * d)
+ * Signature : int BoneObj_GetOrientationCB(Quat * quat, Bone * bone2, OrientData * orientData)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-int BoneObj_GetOrientationCB(Quat * arg1, Bone * arg2, OrientData * d)
+int BoneObj_GetOrientationCB(Quat * quat, Bone * bone2, OrientData * orientData)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  float * bone = (float *)igi_ptr((uintptr_t)(arg2));
-  float * data = (float *)igi_ptr((uintptr_t)(d));
+  float * out = (float *)igi_ptr((uintptr_t)(quat));
+  float * bone = (float *)igi_ptr((uintptr_t)(bone2));
+  float * data = (float *)igi_ptr((uintptr_t)(orientData));
   float floatValue1;
   float floatValue2;
   float floatValue3;

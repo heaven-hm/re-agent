@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_SetRotZ
  * Module    : core
- * Signature : void Matrix_SetRotZ(Matrix * m, float a)
+ * Signature : void Matrix_SetRotZ(Matrix * matrix2, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void Matrix_SetRotZ(Matrix * m, float a)
+void Matrix_SetRotZ(Matrix * matrix2, float floatValue)
 {
-  float * matrix = (float *)igi_ptr((uintptr_t)(m));
-  double valueA = (double)(a);
+  float * matrix = (float *)igi_ptr((uintptr_t)(matrix2));
+  double valueA = (double)(floatValue);
   long double floatValue1;
   long double floatValue2;
 

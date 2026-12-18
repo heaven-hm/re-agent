@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_NearClip
  * Module    : object
- * Signature : void SectorObject_NearClip(SectorObject * so, void * arg2)
+ * Signature : void SectorObject_NearClip(SectorObject * sectorObject, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void SectorObject_NearClip(SectorObject * so, void * arg2)
+void SectorObject_NearClip(SectorObject * sectorObject, void * dataPtr)
 {
-  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(so));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t * sectorObj = (int32_t *)igi_ptr((uintptr_t)(sectorObject));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t intValue1;
   int32_t * ptrVal2;
   uint32_t nearClipEvent;

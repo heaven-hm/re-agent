@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_SetLOD
  * Module    : core
- * Signature : void D3DTex_SetLOD(int * in)
+ * Signature : void D3DTex_SetLOD(int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void D3DTex_SetLOD(int * in)
+void D3DTex_SetLOD(int * intPtr)
 {
-  rt_native_method_enter(0x0050BBD0u, "D3DTex_SetLOD", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(in)));
-  uint32_t * input = (uint32_t *)igi_ptr((uintptr_t)(in));
+  rt_native_method_enter(0x0050BBD0u, "D3DTex_SetLOD", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t * input = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   globalData_00a7ceb0 = *input;
   return;
 

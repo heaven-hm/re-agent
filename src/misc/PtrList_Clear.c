@@ -3,7 +3,7 @@
  *
  * Name      : PtrList_Clear
  * Module    : misc
- * Signature : void PtrList_Clear(PtrList * l, int i)
+ * Signature : void PtrList_Clear(PtrList * ptrList, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-void PtrList_Clear(PtrList * l, int i)
+void PtrList_Clear(PtrList * ptrList, int intValue)
 {
-  rt_native_method_enter(0x004B7450u, "PtrList_Clear", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(l)), (uint64_t)(uint32_t)(i));
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((l)))));
-  int32_t index = (int32_t)(i);
+  rt_native_method_enter(0x004B7450u, "PtrList_Clear", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ptrList)), (uint64_t)(uint32_t)(intValue));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ptrList)))));
+  int32_t index = (int32_t)(intValue);
   *((uint32_t *)igi_ptr((uintptr_t)((length + 0x14 + index * 4)))) = 0;
   return;
 

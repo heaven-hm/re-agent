@@ -3,7 +3,7 @@
  *
  * Name      : FireBall_New
  * Module    : misc
- * Signature : FireBall * FireBall_New(Vec3d * pos, const char * arg2, float arg3, int arg4, int a5, int a6, int arg7, int arg8, float arg9, float arg10)
+ * Signature : FireBall * FireBall_New(Vec3d * pos, const char * text, float floatValue, int intValue, int intValue2, int intValue4, int intValue5, int intValue6, float floatValue2, float floatValue3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "misc.h"
 
-FireBall * FireBall_New(Vec3d * pos, const char * arg2, float arg3, int arg4, int a5, int a6, int arg7, int arg8, float arg9, float arg10)
+FireBall * FireBall_New(Vec3d * pos, const char * text, float floatValue, int intValue, int intValue2, int intValue4, int intValue5, int intValue6, float floatValue2, float floatValue3)
 {
   uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
-  uint32_t model = (uint32_t)igi_guest_addr((const void *)(arg2));
-  double scale = (double)(arg3);
-  uint32_t life = (uint32_t)(arg4);
-  uint32_t argValue5 = (uint32_t)(a5);
-  uint32_t argValue6 = (uint32_t)(a6);
-  uint32_t delay = (uint32_t)(arg7);
-  uint32_t animFrames = (uint32_t)(arg8);
-  uint32_t angle = (uint32_t)(arg9);
-  uint32_t spin = (uint32_t)(arg10);
+  uint32_t model = (uint32_t)igi_guest_addr((const void *)(text));
+  double scale = (double)(floatValue);
+  uint32_t life = (uint32_t)(intValue);
+  uint32_t argValue5 = (uint32_t)(intValue2);
+  uint32_t argValue6 = (uint32_t)(intValue4);
+  uint32_t delay = (uint32_t)(intValue5);
+  uint32_t animFrames = (uint32_t)(intValue6);
+  uint32_t angle = (uint32_t)(floatValue2);
+  uint32_t spin = (uint32_t)(floatValue3);
   float floatValue1;
   uint32_t dynamic;
   int32_t intValue3;

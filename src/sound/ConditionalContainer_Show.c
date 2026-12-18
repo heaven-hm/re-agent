@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalContainer_Show
  * Module    : sound
- * Signature : void ConditionalContainer_Show(ConditionalContainer * c)
+ * Signature : void ConditionalContainer_Show(ConditionalContainer * conditionalContainer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void ConditionalContainer_Show(ConditionalContainer * c)
+void ConditionalContainer_Show(ConditionalContainer * conditionalContainer)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(conditionalContainer));
   int32_t * ptrVal1;
   uint32_t event0;
   uint32_t * uintPtr3;

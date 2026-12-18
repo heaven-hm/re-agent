@@ -3,7 +3,7 @@
  *
  * Name      : LightmapTex_Upload
  * Module    : fx
- * Signature : void LightmapTex_Upload(LightmapTex * t)
+ * Signature : void LightmapTex_Upload(LightmapTex * lightmapTex)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void LightmapTex_Upload(LightmapTex * t)
+void LightmapTex_Upload(LightmapTex * lightmapTex)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(lightmapTex));
   Mem_PushMode(1);
   Texture_Download(task,0,(int32_t)*(int16_t *)(task + 0x28) << 2,(int32_t)*(int16_t *)(task + 0x28),
                    (int32_t)*(int16_t *)(task + 0x2a),3,*(uint32_t *)(task + 0x24));

@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_GetError
  * Module    : localdevice
- * Signature : int LocalDevice_GetError(int arg1, LocalFile * f)
+ * Signature : int LocalDevice_GetError(int intValue, LocalFile * localFile)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "localdevice.h"
 
-int LocalDevice_GetError(int arg1, LocalFile * f)
+int LocalDevice_GetError(int intValue, LocalFile * localFile)
 {
-  rt_native_method_enter(0x0050A5B0u, "LocalDevice_GetError", 2u, (uint64_t)(uint32_t)(arg1), (uint64_t)(uint32_t)igi_guest_addr((const void *)(f)));
-  uint32_t dev = (uint32_t)(arg1);
-  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((f)))));
+  rt_native_method_enter(0x0050A5B0u, "LocalDevice_GetError", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(localFile)));
+  uint32_t dev = (uint32_t)(intValue);
+  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((localFile)))));
   return (int)(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x9c)))));
 
 }

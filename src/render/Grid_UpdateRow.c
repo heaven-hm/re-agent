@@ -3,7 +3,7 @@
  *
  * Name      : Grid_UpdateRow
  * Module    : render
- * Signature : void Grid_UpdateRow(Grid * g, int arg2)
+ * Signature : void Grid_UpdateRow(Grid * grid, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void Grid_UpdateRow(Grid * g, int arg2)
+void Grid_UpdateRow(Grid * grid, int intValue)
 {
-  int32_t * group = (int32_t *)igi_ptr((uintptr_t)(g));
-  int32_t row = (int32_t)(arg2);
+  int32_t * group = (int32_t *)igi_ptr((uintptr_t)(grid));
+  int32_t row = (int32_t)(intValue);
   int32_t intValue1;
   uint8_t byteValue2;
   int32_t intValue3;

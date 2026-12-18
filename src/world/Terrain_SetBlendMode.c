@@ -3,7 +3,7 @@
  *
  * Name      : Terrain_SetBlendMode
  * Module    : world
- * Signature : void Terrain_SetBlendMode(int arg1)
+ * Signature : void Terrain_SetBlendMode(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Terrain_SetBlendMode(int arg1)
+void Terrain_SetBlendMode(int intValue)
 {
-  int32_t mode = (int32_t)(arg1);
+  int32_t mode = (int32_t)(intValue);
   if (mode == 0) {
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x1b,0);
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x22,globalData_00a7e068);

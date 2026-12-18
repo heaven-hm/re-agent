@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Blast
  * Module    : glass
- * Signature : void Glass_Blast(Glass * g, BlastArg * arg2)
+ * Signature : void Glass_Blast(Glass * glass, BlastArg * blastArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "glass.h"
 
-void Glass_Blast(Glass * g, BlastArg * arg2)
+void Glass_Blast(Glass * glass, BlastArg * blastArg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(glass));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(blastArg));
   int32_t intValue1;
   long double floatValue2;
   double stackDouble_18;

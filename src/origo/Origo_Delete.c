@@ -3,7 +3,7 @@
  *
  * Name      : Origo_Delete
  * Module    : origo
- * Signature : void Origo_Delete(Origo * o)
+ * Signature : void Origo_Delete(Origo * origo)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "origo.h"
 
-void Origo_Delete(Origo * o)
+void Origo_Delete(Origo * origo)
 {
-  rt_native_method_enter(0x005209E0u, "Origo_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(o)));
-  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((o)))));
+  rt_native_method_enter(0x005209E0u, "Origo_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(origo)));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((origo)))));
   DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((object + 0xf0)))),object);
   return;
 

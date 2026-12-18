@@ -3,7 +3,7 @@
  *
  * Name      : File_Close
  * Module    : core
- * Signature : void File_Close(File * f)
+ * Signature : void File_Close(File * file)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void File_Close(File * f)
+void File_Close(File * file)
 {
-  int32_t * filePtr = (int32_t *)igi_ptr((uintptr_t)(f));
+  int32_t * filePtr = (int32_t *)igi_ptr((uintptr_t)(file));
   if (filePtr == (int32_t *)&globalData_00943980) {
     _globalData_00943988 = 0;
     return;

@@ -3,7 +3,7 @@
  *
  * Name      : Shadow_Delete
  * Module    : misc
- * Signature : void Shadow_Delete(Shadow * sh)
+ * Signature : void Shadow_Delete(Shadow * shadow)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void Shadow_Delete(Shadow * sh)
+void Shadow_Delete(Shadow * shadow)
 {
-  rt_native_method_enter(0x004E09C0u, "Shadow_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sh)));
-  int32_t shader = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sh)))));
+  rt_native_method_enter(0x004E09C0u, "Shadow_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(shadow)));
+  int32_t shader = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((shadow)))));
   Task_Delete(((Task *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((shader + 0x74)))))))));
   return;
 

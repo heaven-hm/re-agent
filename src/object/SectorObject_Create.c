@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Create
  * Module    : object
- * Signature : void SectorObject_Create(SectorObject * so)
+ * Signature : void SectorObject_Create(SectorObject * sectorObject)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void SectorObject_Create(SectorObject * so)
+void SectorObject_Create(SectorObject * sectorObject)
 {
-  rt_native_method_enter(0x004DDF60u, "SectorObject_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(so)));
-  int32_t sectorObj = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((so)))));
+  rt_native_method_enter(0x004DDF60u, "SectorObject_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sectorObject)));
+  int32_t sectorObj = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sectorObject)))));
   int32_t intValue1;
   uint32_t * uintPtr2;
 

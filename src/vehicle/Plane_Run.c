@@ -3,7 +3,7 @@
  *
  * Name      : Plane_Run
  * Module    : vehicle
- * Signature : void Plane_Run(Plane * p)
+ * Signature : void Plane_Run(Plane * plane)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Plane_Run(Plane * p)
+void Plane_Run(Plane * plane)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(p));
+  int32_t param = (int32_t)igi_guest_addr((const void *)(plane));
   int32_t * ptrVal1;
   char expr;
   int32_t intValue3;

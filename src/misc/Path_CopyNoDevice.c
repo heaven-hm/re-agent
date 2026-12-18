@@ -3,7 +3,7 @@
  *
  * Name      : Path_CopyNoDevice
  * Module    : misc
- * Signature : const char * Path_CopyNoDevice(char * arg1, int arg2, const char * arg3)
+ * Signature : const char * Path_CopyNoDevice(char * text, int intValue, const char * text2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-const char * Path_CopyNoDevice(char * arg1, int arg2, const char * arg3)
+const char * Path_CopyNoDevice(char * text, int intValue, const char * text2)
 {
-  char * out = (char *)igi_ptr((uintptr_t)(arg1));
-  size_t size = (size_t)(arg2);
-  char * path = (char *)igi_ptr((uintptr_t)(arg3));
+  char * out = (char *)igi_ptr((uintptr_t)(text));
+  size_t size = (size_t)(intValue);
+  char * path = (char *)igi_ptr((uintptr_t)(text2));
   char charValue1;
   int32_t intValue2;
 

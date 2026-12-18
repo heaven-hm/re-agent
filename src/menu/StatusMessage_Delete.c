@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessage_Delete
  * Module    : menu
- * Signature : void StatusMessage_Delete(StatusMessage * m)
+ * Signature : void StatusMessage_Delete(StatusMessage * statusMessage)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void StatusMessage_Delete(StatusMessage * m)
+void StatusMessage_Delete(StatusMessage * statusMessage)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(m));
+  int32_t matrix = (int32_t)igi_guest_addr((const void *)(statusMessage));
   int32_t deactivateEvent;
 
   deactivateEvent = Task_GetId((Task *)(uintptr_t)(matrix));

@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_CreateHandler
  * Module    : world
- * Signature : void Elevator_CreateHandler(Elevator * e)
+ * Signature : void Elevator_CreateHandler(Elevator * elevator)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Elevator_CreateHandler(Elevator * e)
+void Elevator_CreateHandler(Elevator * elevator)
 {
-  int32_t entry = (int32_t)igi_guest_addr((const void *)(e));
+  int32_t entry = (int32_t)igi_guest_addr((const void *)(elevator));
   float floatValue1;
   uint8_t * uintPtr2;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : WeaponConfig_Clear
  * Module    : weapon
- * Signature : void WeaponConfig_Clear(WeaponConfig * c)
+ * Signature : void WeaponConfig_Clear(WeaponConfig * weaponConfig)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void WeaponConfig_Clear(WeaponConfig * c)
+void WeaponConfig_Clear(WeaponConfig * weaponConfig)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(weaponConfig));
   int32_t intValue1;
   uint32_t * uintPtr2;
 

@@ -3,7 +3,7 @@
  *
  * Name      : Heli_GetSoundInfo
  * Module    : vehicle
- * Signature : void Heli_GetSoundInfo(Heli * h, void ** arg2)
+ * Signature : void Heli_GetSoundInfo(Heli * heli, void ** dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "vehicle.h"
 
-void Heli_GetSoundInfo(Heli * h, void ** arg2)
+void Heli_GetSoundInfo(Heli * heli, void ** dataPtr)
 {
-  rt_native_method_enter(0x00433000u, "Heli_GetSoundInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)));
-  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  rt_native_method_enter(0x00433000u, "Heli_GetSoundInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heli)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli)))));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = handle + 0x8c0;
   return;
 

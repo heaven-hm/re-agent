@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_DrawLine
  * Module    : menu
- * Signature : void StatusMessageScreen_DrawLine(StatusMessageScreen * s, int i, float x, float y)
+ * Signature : void StatusMessageScreen_DrawLine(StatusMessageScreen * statusMessageScreen, int intValue, float floatValue, float floatValue3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_DrawLine(StatusMessageScreen * s, int i, float x, float y)
+void StatusMessageScreen_DrawLine(StatusMessageScreen * statusMessageScreen, int intValue, float floatValue, float floatValue3)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  int32_t index = (int32_t)(i);
-  double coordX = (double)(x);
-  double coordY = (double)(y);
+  int32_t text = (int32_t)igi_guest_addr((const void *)(statusMessageScreen));
+  int32_t index = (int32_t)(intValue);
+  double coordX = (double)(floatValue);
+  double coordY = (double)(floatValue3);
   float floatValue1;
   float floatValue2;
   int32_t height;

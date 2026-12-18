@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Create
  * Module    : menu
- * Signature : void ComputerObjective_Create(ComputerObjective * c)
+ * Signature : void ComputerObjective_Create(ComputerObjective * computerObjective)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerObjective_Create(ComputerObjective * c)
+void ComputerObjective_Create(ComputerObjective * computerObjective)
 {
-  rt_native_method_enter(0x004673B0u, "ComputerObjective_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  rt_native_method_enter(0x004673B0u, "ComputerObjective_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerObjective)));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerObjective)))));
   int32_t intValue1;
 
   VarString_Init(((VarString *)igi_ptr((uintptr_t)((count + 0x20)))));

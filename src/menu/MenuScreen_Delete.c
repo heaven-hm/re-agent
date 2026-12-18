@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_Delete
  * Module    : menu
- * Signature : void MenuScreen_Delete(MenuScreen * ms)
+ * Signature : void MenuScreen_Delete(MenuScreen * menuScreen)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void MenuScreen_Delete(MenuScreen * ms)
+void MenuScreen_Delete(MenuScreen * menuScreen)
 {
-  int32_t milliseconds = (int32_t)igi_guest_addr((const void *)(ms));
+  int32_t milliseconds = (int32_t)igi_guest_addr((const void *)(menuScreen));
   int32_t deactivateEvent;
 
   VarString_Free((VarString *)(uintptr_t)(milliseconds + 0xac));

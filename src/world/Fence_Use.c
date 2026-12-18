@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Use
  * Module    : world
- * Signature : void Fence_Use(Fence * f, UseQuery * q)
+ * Signature : void Fence_Use(Fence * fence, UseQuery * useQuery)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void Fence_Use(Fence * f, UseQuery * q)
+void Fence_Use(Fence * fence, UseQuery * useQuery)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(f));
-  int32_t quat = (int32_t)igi_guest_addr((const void *)(q));
+  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(fence));
+  int32_t quat = (int32_t)igi_guest_addr((const void *)(useQuery));
   double doubleValue1;
   double doubleValue2;
   double doubleValue3;

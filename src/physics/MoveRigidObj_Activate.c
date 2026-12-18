@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Activate
  * Module    : physics
- * Signature : void MoveRigidObj_Activate(MoveRigidObj * t)
+ * Signature : void MoveRigidObj_Activate(MoveRigidObj * moveRigidObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "physics.h"
 
-void MoveRigidObj_Activate(MoveRigidObj * t)
+void MoveRigidObj_Activate(MoveRigidObj * moveRigidObj)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(moveRigidObj));
   uint8_t stackBytes_c0 [64];
   uint8_t stackBytes_80 [128];
 

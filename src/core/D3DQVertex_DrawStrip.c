@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_DrawStrip
  * Module    : core
- * Signature : void D3DQVertex_DrawStrip(StripNode * n)
+ * Signature : void D3DQVertex_DrawStrip(StripNode * stripNode)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void D3DQVertex_DrawStrip(StripNode * n)
+void D3DQVertex_DrawStrip(StripNode * stripNode)
 {
-  int32_t num = (int32_t)igi_guest_addr((const void *)(n));
+  int32_t num = (int32_t)igi_guest_addr((const void *)(stripNode));
   int32_t index;
   int32_t intValue2;
   uint32_t uintValue3;

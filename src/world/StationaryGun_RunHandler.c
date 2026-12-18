@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_RunHandler
  * Module    : world
- * Signature : void StationaryGun_RunHandler(StatGun * o)
+ * Signature : void StationaryGun_RunHandler(StatGun * statGun)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void StationaryGun_RunHandler(StatGun * o)
+void StationaryGun_RunHandler(StatGun * statGun)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(statGun));
   float floatValue1;
   int32_t * ptrVal2;
   float floatValue3;

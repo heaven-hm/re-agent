@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_JoinWorldHandler
  * Module    : fx
- * Signature : void ExplodeObject_JoinWorldHandler(ExplodeObject * o, JoinArg * arg2)
+ * Signature : void ExplodeObject_JoinWorldHandler(ExplodeObject * explodeObject, JoinArg * joinArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void ExplodeObject_JoinWorldHandler(ExplodeObject * o, JoinArg * arg2)
+void ExplodeObject_JoinWorldHandler(ExplodeObject * explodeObject, JoinArg * joinArg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(explodeObject));
+  int32_t arg = (int32_t)igi_guest_addr((const void *)(joinArg));
   float floatValue1;
   int32_t * ptrVal2;
   uint32_t position;

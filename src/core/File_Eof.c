@@ -3,7 +3,7 @@
  *
  * Name      : File_Eof
  * Module    : core
- * Signature : int File_Eof(File * f)
+ * Signature : int File_Eof(File * file)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-int File_Eof(File * f)
+int File_Eof(File * file)
 {
-  int32_t * filePtr = (int32_t *)igi_ptr((uintptr_t)(f));
+  int32_t * filePtr = (int32_t *)igi_ptr((uintptr_t)(file));
   (**(CodePointer **)(&globalData_009436d4 + *filePtr * 0x8c))(*filePtr,filePtr);
   return (int)(0);
 

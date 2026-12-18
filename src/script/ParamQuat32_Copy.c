@@ -3,7 +3,7 @@
  *
  * Name      : ParamQuat32_Copy
  * Module    : script
- * Signature : void ParamQuat32_Copy(uint32_t * q, uint32_t ** dst)
+ * Signature : void ParamQuat32_Copy(uint32_t * quat, uint32_t ** dst)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,14 @@
  */
 #include "script.h"
 
-void ParamQuat32_Copy(uint32_t * q, uint32_t ** dst)
+void ParamQuat32_Copy(uint32_t * quat, uint32_t ** dst)
 {
-  rt_native_method_enter(0x004EFEE0u, "ParamQuat32_Copy", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(q)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)));
-  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(q));
-  uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-
-  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*destination)));
-  for (intValue1 = 5; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = *quat;
-    quat = quat + 1;
-    uintPtr2 = uintPtr2 + 1;
+  rt_native_method_enter(0x004EFEE0u, "ParamQuat32_Copy", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(quat)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)));
+  uint32_t *source = (uint32_t *)igi_ptr((uintptr_t)(quat));
+  uint32_t *destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
+  uint32_t *target = (uint32_t *)igi_ptr((uintptr_t)(*destination));
+  for (int32_t index = 0; index < 5; index++) {
+    target[index] = source[index];
   }
   return;
 

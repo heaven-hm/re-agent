@@ -3,7 +3,7 @@
  *
  * Name      : Display_DrawPrimitive
  * Module    : display
- * Signature : void Display_DrawPrimitive(void * arg1)
+ * Signature : void Display_DrawPrimitive(void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "display.h"
 
-void Display_DrawPrimitive(void * arg1)
+void Display_DrawPrimitive(void * dataPtr)
 {
-  rt_native_method_enter(0x00491D70u, "Display_DrawPrimitive", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
-  uint32_t prim = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  rt_native_method_enter(0x00491D70u, "Display_DrawPrimitive", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t prim = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   Primitive_Draw(((RenderNode *)igi_ptr((uintptr_t)((prim)))));
   return;
 

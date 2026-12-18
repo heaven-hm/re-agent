@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_ParseIds
  * Module    : menu
- * Signature : void ComputerHilight_ParseIds(ComputerHilight * h)
+ * Signature : void ComputerHilight_ParseIds(ComputerHilight * computerHilight)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerHilight_ParseIds(ComputerHilight * h)
+void ComputerHilight_ParseIds(ComputerHilight * computerHilight)
 {
-  rt_native_method_enter(0x00468690u, "ComputerHilight_ParseIds", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(h)));
-  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((h)))));
+  rt_native_method_enter(0x00468690u, "ComputerHilight_ParseIds", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerHilight)));
+  int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerHilight)))));
   char charValue1;
   bool byteValue2;
   int32_t entryOffset;

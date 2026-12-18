@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_Create
  * Module    : world
- * Signature : void Cabinet_Create(Cabinet * c)
+ * Signature : void Cabinet_Create(Cabinet * cabinet)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-void Cabinet_Create(Cabinet * c)
+void Cabinet_Create(Cabinet * cabinet)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(cabinet));
   float floatValue1;
   uint32_t taskList0;
   long double radius;

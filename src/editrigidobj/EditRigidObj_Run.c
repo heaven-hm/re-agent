@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_Run
  * Module    : editrigidobj
- * Signature : void EditRigidObj_Run(EditRigidObj * o)
+ * Signature : void EditRigidObj_Run(EditRigidObj * editRigidObj)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 3/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "editrigidobj.h"
 
-void EditRigidObj_Run(EditRigidObj * o)
+void EditRigidObj_Run(EditRigidObj * editRigidObj)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(o));
+  int32_t object = (int32_t)igi_guest_addr((const void *)(editRigidObj));
   int32_t intValue1;
   int32_t * ptrVal2;
   uint32_t uintValue3;

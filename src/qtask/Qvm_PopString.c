@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopString
  * Module    : qtask
- * Signature : int Qvm_PopString(Qvm * vm, char ** arg2, int * len, int arg4)
+ * Signature : int Qvm_PopString(Qvm * qvm, char ** text, int * len, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "qtask.h"
 
-int Qvm_PopString(Qvm * vm, char ** arg2, int * len, int arg4)
+int Qvm_PopString(Qvm * qvm, char ** text, int * len, int intValue)
 {
-  int32_t virtualMachine = (int32_t)igi_guest_addr((const void *)(vm));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t virtualMachine = (int32_t)igi_guest_addr((const void *)(qvm));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(text));
   uint32_t * length = (uint32_t *)igi_ptr((uintptr_t)(len));
-  int32_t * type = (int32_t *)igi_ptr((uintptr_t)(arg4));
+  int32_t * type = (int32_t *)igi_ptr((uintptr_t)(intValue));
   char charValue1;
   uint32_t * uintPtr2;
   int32_t intValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_LerpVec
  * Module    : anim
- * Signature : void BoneObj_LerpVec(float * arg1, const float * a, const float * b, float t)
+ * Signature : void BoneObj_LerpVec(float * floatPtr, const float * floatPtr2, const float * floatPtr3, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-void BoneObj_LerpVec(float * arg1, const float * a, const float * b, float t)
+void BoneObj_LerpVec(float * floatPtr, const float * floatPtr2, const float * floatPtr3, float floatValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(arg1));
-  float * valueA = (float *)igi_ptr((uintptr_t)(a));
-  float * valueB = (float *)igi_ptr((uintptr_t)(b));
-  double timeValue = (double)(t);
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * valueA = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  float * valueB = (float *)igi_ptr((uintptr_t)(floatPtr3));
+  double timeValue = (double)(floatValue);
   float floatValue1;
   float floatValue2;
   float floatValue3;

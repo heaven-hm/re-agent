@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_GetWaypointPos
  * Module    : anim
- * Signature : void SplineObj_GetWaypointPos(Vec3d * arg1, int id, int arg3)
+ * Signature : void SplineObj_GetWaypointPos(Vec3d * vec3D, int intValue, int intValue2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-void SplineObj_GetWaypointPos(Vec3d * arg1, int id, int arg3)
+void SplineObj_GetWaypointPos(Vec3d * vec3D, int intValue, int intValue2)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  uint32_t itemId = (uint32_t)(id);
-  int32_t index = (int32_t)(arg3);
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(vec3D));
+  uint32_t itemId = (uint32_t)(intValue);
+  int32_t index = (int32_t)(intValue2);
   uint32_t byId;
   int32_t child;
   uint16_t extraOutVar;

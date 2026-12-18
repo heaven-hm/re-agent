@@ -3,7 +3,7 @@
  *
  * Name      : Level_Create
  * Module    : core
- * Signature : void Level_Create(Task * arg1)
+ * Signature : void Level_Create(Task * task2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void Level_Create(Task * arg1)
+void Level_Create(Task * task2)
 {
-  rt_native_method_enter(0x004F0600u, "Level_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg1)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
+  rt_native_method_enter(0x004F0600u, "Level_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   globalData_00a758a4 = task;
   return;
 

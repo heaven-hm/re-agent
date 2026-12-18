@@ -17,9 +17,9 @@ void Keys_Clear(void);
 int Keys_GetCount(void);
 void Keys_Install(void);
 int Keys_Pop(void);
-void Keys_Push(int arg1);
+void Keys_Push(int intValue);
 void Keys_Uninstall(void);
-int Keys_WndProc(void * arg1, unsigned msg, int arg3);
+int Keys_WndProc(void * dataPtr, unsigned msg, int intValue);
 #ifdef __cplusplus
 }
 #endif

@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Unzoom
  * Module    : camera
- * Signature : void Binocular_Unzoom(Binocular * b)
+ * Signature : void Binocular_Unzoom(Binocular * binocular)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "camera.h"
 
-void Binocular_Unzoom(Binocular * b)
+void Binocular_Unzoom(Binocular * binocular)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(binocular));
   uint16_t type;
   int32_t deselectEvent;
 

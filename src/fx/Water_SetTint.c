@@ -3,7 +3,7 @@
  *
  * Name      : Water_SetTint
  * Module    : fx
- * Signature : void Water_SetTint(const float * c)
+ * Signature : void Water_SetTint(const float * floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void Water_SetTint(const float * c)
+void Water_SetTint(const float * floatPtr)
 {
-  rt_native_method_enter(0x005196D0u, "Water_SetTint", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
-  uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(c));
+  rt_native_method_enter(0x005196D0u, "Water_SetTint", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)));
+  uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
   globalData_00ba2030 = *count;
   globalData_00ba2034 = count[1];
   globalData_00ba2038 = count[2];

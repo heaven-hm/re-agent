@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Translate
  * Module    : fx
- * Signature : void Particle2D_Translate(Particle2DTask * ps, const double * arg2)
+ * Signature : void Particle2D_Translate(Particle2DTask * particle2DTask, const double * doublePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void Particle2D_Translate(Particle2DTask * ps, const double * arg2)
+void Particle2D_Translate(Particle2DTask * particle2DTask, const double * doublePtr)
 {
-  int32_t particleSystem = (int32_t)igi_guest_addr((const void *)(ps));
-  double * delta = (double *)igi_ptr((uintptr_t)(arg2));
+  int32_t particleSystem = (int32_t)igi_guest_addr((const void *)(particle2DTask));
+  double * delta = (double *)igi_ptr((uintptr_t)(doublePtr));
   double * doublePtr1;
   int32_t intValue2;
 

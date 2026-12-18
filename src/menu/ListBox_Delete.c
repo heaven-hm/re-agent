@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_Delete
  * Module    : menu
- * Signature : void ListBox_Delete(ListBox * lb)
+ * Signature : void ListBox_Delete(ListBox * listBox2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ListBox_Delete(ListBox * lb)
+void ListBox_Delete(ListBox * listBox2)
 {
-  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(listBox2));
   int32_t deactivateEvent;
 
   if (*(int32_t *)(listBox + 0xbf4) != 0) {

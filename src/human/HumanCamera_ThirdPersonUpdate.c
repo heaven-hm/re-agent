@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_ThirdPersonUpdate
  * Module    : human
- * Signature : void HumanCamera_ThirdPersonUpdate(HumanCamera * c)
+ * Signature : void HumanCamera_ThirdPersonUpdate(HumanCamera * humanCamera)
  * Evidence  : CFG gate FAIL, structural score 0.667, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanCamera_ThirdPersonUpdate(HumanCamera * c)
+void HumanCamera_ThirdPersonUpdate(HumanCamera * humanCamera)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(humanCamera));
   float floatValue1;
   float floatValue2;
   float floatValue3;

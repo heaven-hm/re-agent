@@ -3,7 +3,7 @@
  *
  * Name      : Flow_RunHandler
  * Module    : core
- * Signature : void Flow_RunHandler(Flow * arg1)
+ * Signature : void Flow_RunHandler(Flow * flow2)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Flow_RunHandler(Flow * arg1)
+void Flow_RunHandler(Flow * flow2)
 {
-  int32_t flow = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t flow = (int32_t)igi_guest_addr((const void *)(flow2));
   int32_t intValue1;
   int32_t * ptrVal2;
   char playing;

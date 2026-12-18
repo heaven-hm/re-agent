@@ -3,7 +3,7 @@
  *
  * Name      : AIClaim_Release
  * Module    : ai
- * Signature : void AIClaim_Release(Claim * c)
+ * Signature : void AIClaim_Release(Claim * claim)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ai.h"
 
-void AIClaim_Release(Claim * c)
+void AIClaim_Release(Claim * claim)
 {
-  rt_native_method_enter(0x00453390u, "AIClaim_Release", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  rt_native_method_enter(0x00453390u, "AIClaim_Release", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(claim)));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((claim)))));
   AIClaim_Set(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((count + 8)))))))), (char)(0));
   return;
 

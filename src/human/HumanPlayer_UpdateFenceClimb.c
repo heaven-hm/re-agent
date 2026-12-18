@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_UpdateFenceClimb
  * Module    : human
- * Signature : void HumanPlayer_UpdateFenceClimb(HumanPlayer * h)
+ * Signature : void HumanPlayer_UpdateFenceClimb(HumanPlayer * humanPlayer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanPlayer_UpdateFenceClimb(HumanPlayer * h)
+void HumanPlayer_UpdateFenceClimb(HumanPlayer * humanPlayer)
 {
-  double human = (double)igi_guest_addr((const void *)(h));
+  double human = (double)igi_guest_addr((const void *)(humanPlayer));
   float * floatPtr1;
   CodePointer * charPtr2;
   double doubleValue3;

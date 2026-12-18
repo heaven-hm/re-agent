@@ -3,7 +3,7 @@
  *
  * Name      : SoundDef_SetPos
  * Module    : sound
- * Signature : void SoundDef_SetPos(void * t, const Vec3d * pos)
+ * Signature : void SoundDef_SetPos(void * task, const Vec3d * pos)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,20 +14,16 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "sound.h"
+#include "../us_guest_types.h"
 
-void SoundDef_SetPos(void * t, const Vec3d * pos)
+void SoundDef_SetPos(void * task, const Vec3d * pos)
 {
-  rt_native_method_enter(0x004EABB0u, "SoundDef_SetPos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)));
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-
-  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((task + 0xa0))));
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = *position;
-    position = position + 1;
-    uintPtr2 = uintPtr2 + 1;
+  rt_native_method_enter(0x004EABB0u, "SoundDef_SetPos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)));
+  GuestSoundDefBase *self = (GuestSoundDefBase *)igi_ptr((uintptr_t)(task));
+  uint32_t taskAddress = igi_guest_addr(self);
+  uint32_t *position = (uint32_t *)igi_ptr((uintptr_t)(pos));
+  for (int32_t index = 0; index < 6; index++) {
+    *((uint32_t *)igi_ptr((uintptr_t)(taskAddress + (uint32_t)offsetof(GuestSoundDefBase, offset) + (uint32_t)index * 4u))) = position[index];
   }
   return;
 

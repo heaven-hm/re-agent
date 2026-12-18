@@ -3,7 +3,7 @@
  *
  * Name      : Gun_UnusedPointsHandler
  * Module    : weapon
- * Signature : void Gun_UnusedPointsHandler(void * obj, float * arg2)
+ * Signature : void Gun_UnusedPointsHandler(void * obj, float * floatPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void Gun_UnusedPointsHandler(void * obj, float * arg2)
+void Gun_UnusedPointsHandler(void * obj, float * floatPtr)
 {
   uint32_t object = (uint32_t)igi_guest_addr((const void *)(obj));
-  float * out = (float *)igi_ptr((uintptr_t)(arg2));
+  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
   float stackFloat_c;
   float stackFloat_8;
   float stackFloat_4;

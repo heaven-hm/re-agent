@@ -3,7 +3,7 @@
  *
  * Name      : Movie_SetFont
  * Module    : movie
- * Signature : void Movie_SetFont(Movie * m, int arg2, const char * arg3)
+ * Signature : void Movie_SetFont(Movie * movie, int intValue, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "movie.h"
 
-void Movie_SetFont(Movie * m, int arg2, const char * arg3)
+void Movie_SetFont(Movie * movie, int intValue, const char * text)
 {
-  rt_native_method_enter(0x00491240u, "Movie_SetFont", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(m)), (uint64_t)(uint32_t)(arg2), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)));
-  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
-  int32_t index = (int32_t)(arg2);
-  int32_t name = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));
+  rt_native_method_enter(0x00491240u, "Movie_SetFont", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(movie)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((movie)))));
+  int32_t index = (int32_t)(intValue);
+  int32_t name = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   uint32_t uintValue1;
 
   if ((((-1 < index) && (index < 4)) && (name != 0)) &&

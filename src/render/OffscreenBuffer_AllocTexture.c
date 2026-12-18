@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_AllocTexture
  * Module    : render
- * Signature : void OffscreenBuffer_AllocTexture(TextureDesc * d)
+ * Signature : void OffscreenBuffer_AllocTexture(TextureDesc * textureDesc)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void OffscreenBuffer_AllocTexture(TextureDesc * d)
+void OffscreenBuffer_AllocTexture(TextureDesc * textureDesc)
 {
-  int32_t * data = (int32_t *)igi_ptr((uintptr_t)(d));
+  int32_t * data = (int32_t *)igi_ptr((uintptr_t)(textureDesc));
   int32_t intValue1;
   int32_t intValue2;
   int32_t intValue3;

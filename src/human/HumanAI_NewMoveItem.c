@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_NewMoveItem
  * Module    : human
- * Signature : MoveItem * HumanAI_NewMoveItem(HumanAI * ai)
+ * Signature : MoveItem * HumanAI_NewMoveItem(HumanAI * humanAI)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-MoveItem * HumanAI_NewMoveItem(HumanAI * ai)
+MoveItem * HumanAI_NewMoveItem(HumanAI * humanAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(ai));
+  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
   int32_t * ptrVal1;
 
   ptrVal1 = globalData_0058a9c8;

@@ -13,15 +13,15 @@
 extern "C" {
 #endif
 
-void EditVariable_Activate(EditVariable * v);
-void EditVariable_Changed(EditVariable * v);
+void EditVariable_Activate(EditVariable * editVariable);
+void EditVariable_Changed(EditVariable * editVariable);
 void EditVariable_Close(void);
-void EditVariable_Create(EditVariable * v);
-void EditVariable_Deactivate(EditVariable * v);
-void EditVariable_Delete(EditVariable * v);
-void EditVariable_GetParams(void * arg1, ParamTable ** arg2);
+void EditVariable_Create(EditVariable * editVariable);
+void EditVariable_Deactivate(EditVariable * editVariable);
+void EditVariable_Delete(EditVariable * editVariable);
+void EditVariable_GetParams(void * dataPtr, ParamTable ** paramTablePtr);
 void EditVariable_Init(void);
-void EditVariable_Run(EditVariable * v);
+void EditVariable_Run(EditVariable * editVariable);
 #ifdef __cplusplus
 }
 #endif

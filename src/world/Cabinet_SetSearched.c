@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_SetSearched
  * Module    : world
- * Signature : void Cabinet_SetSearched(Cabinet * c)
+ * Signature : void Cabinet_SetSearched(Cabinet * cabinet)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void Cabinet_SetSearched(Cabinet * c)
+void Cabinet_SetSearched(Cabinet * cabinet)
 {
-  rt_native_method_enter(0x00444B90u, "Cabinet_SetSearched", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x128)))) = 1;
+  rt_native_method_enter(0x00444B90u, "Cabinet_SetSearched", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cabinet)));
+  GuestCabinet *self = (GuestCabinet *)igi_ptr((uintptr_t)(cabinet));
+  self->searched = 1;
   return;
 
 }

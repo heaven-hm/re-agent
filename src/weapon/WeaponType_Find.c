@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_Find
  * Module    : weapon
- * Signature : WeaponType * WeaponType_Find(int id)
+ * Signature : WeaponType * WeaponType_Find(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-WeaponType * WeaponType_Find(int id)
+WeaponType * WeaponType_Find(int intValue)
 {
-  rt_native_method_enter(0x00413BD0u, "WeaponType_Find", 1u, (uint64_t)(uint32_t)(id));
-  int32_t itemId = (int32_t)(id);
+  rt_native_method_enter(0x00413BD0u, "WeaponType_Find", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t itemId = (int32_t)(intValue);
   int32_t count;
   int32_t * ptrVal2;
   int32_t intValue3;

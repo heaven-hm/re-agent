@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_Changed
  * Module    : menu
- * Signature : void SlideBar_Changed(SlideBar * sb, void * arg2)
+ * Signature : void SlideBar_Changed(SlideBar * slideBar2, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void SlideBar_Changed(SlideBar * sb, void * arg2)
+void SlideBar_Changed(SlideBar * slideBar2, void * dataPtr)
 {
-  int32_t slideBar = (int32_t)igi_guest_addr((const void *)(sb));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t slideBar = (int32_t)igi_guest_addr((const void *)(slideBar2));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;

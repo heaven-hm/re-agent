@@ -3,7 +3,7 @@
  *
  * Name      : FramesSet
  * Module    : misc
- * Signature : void FramesSet(int arg1)
+ * Signature : void FramesSet(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void FramesSet(int arg1)
+void FramesSet(int intValue)
 {
-  uint32_t fps = (uint32_t)(arg1);
+  uint32_t fps = (uint32_t)(intValue);
   uint32_t uintValue1;
 
   uintValue1 = Timer_GetMs();

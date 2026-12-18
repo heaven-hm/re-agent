@@ -3,7 +3,7 @@
  *
  * Name      : AIActivate_Check
  * Module    : ai
- * Signature : char AIActivate_Check(HumanAI * ai, GraphNode * arg2, int * arg3)
+ * Signature : char AIActivate_Check(HumanAI * humanAI, GraphNode * graphNode, int * intPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "ai.h"
 
-char AIActivate_Check(HumanAI * ai, GraphNode * arg2, int * arg3)
+char AIActivate_Check(HumanAI * humanAI, GraphNode * graphNode, int * intPtr)
 {
-  rt_native_method_enter(0x0048E7A0u, "AIActivate_Check", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ai)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)));
-  uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ai)))));
-  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(arg2));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg3));
+  rt_native_method_enter(0x0048E7A0u, "AIActivate_Check", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphNode)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(graphNode));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   char charValue1;
 
   charValue1 = AICombat_TryNode(((HumanAI *)igi_ptr((uintptr_t)((aiState)))), ((GraphNode *)igi_ptr((uintptr_t)((node)))), (char)(0), (char)(0));

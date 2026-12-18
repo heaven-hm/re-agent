@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_FillSolid
  * Module    : fx
- * Signature : void BandFilter_FillSolid(BandFilter * t)
+ * Signature : void BandFilter_FillSolid(BandFilter * bandFilter)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void BandFilter_FillSolid(BandFilter * t)
+void BandFilter_FillSolid(BandFilter * bandFilter)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(bandFilter));
   int32_t entryOffset;
   int32_t intValue2;
   int32_t * ptrVal3;

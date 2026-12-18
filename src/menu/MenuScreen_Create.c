@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_Create
  * Module    : menu
- * Signature : void MenuScreen_Create(MenuScreen * ms, void * arg)
+ * Signature : void MenuScreen_Create(MenuScreen * menuScreen, void * arg)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void MenuScreen_Create(MenuScreen * ms, void * arg)
+void MenuScreen_Create(MenuScreen * menuScreen, void * arg)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(ms));
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(menuScreen));
   uint32_t param2 = (uint32_t)igi_guest_addr((const void *)(arg));
   uint32_t type;
 

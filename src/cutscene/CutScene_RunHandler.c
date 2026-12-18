@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_RunHandler
  * Module    : cutscene
- * Signature : void CutScene_RunHandler(CutScene * c)
+ * Signature : void CutScene_RunHandler(CutScene * cutScene)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "cutscene.h"
 
-void CutScene_RunHandler(CutScene * c)
+void CutScene_RunHandler(CutScene * cutScene)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(c));
+  int32_t count = (int32_t)igi_guest_addr((const void *)(cutScene));
   int32_t * ptrVal1;
   char expr;
   uint32_t uintValue3;

@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_CheckCell
  * Module    : fx
- * Signature : void RainObj_CheckCell(RainObj * r, RainCell * c)
+ * Signature : void RainObj_CheckCell(RainObj * rainObj, RainCell * rainCell)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void RainObj_CheckCell(RainObj * r, RainCell * c)
+void RainObj_CheckCell(RainObj * rainObj, RainCell * rainCell)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(r));
-  double * count = (double *)igi_ptr((uintptr_t)(c));
+  int32_t result = (int32_t)igi_guest_addr((const void *)(rainObj));
+  double * count = (double *)igi_ptr((uintptr_t)(rainCell));
   float floatValue1;
   long double floatValue2;
   float localVar_c;

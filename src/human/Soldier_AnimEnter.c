@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_AnimEnter
  * Module    : human
- * Signature : void Soldier_AnimEnter(HumanSM * sm, Human * h)
+ * Signature : void Soldier_AnimEnter(HumanSM * humanStateMachine, Human * human2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void Soldier_AnimEnter(HumanSM * sm, Human * h)
+void Soldier_AnimEnter(HumanSM * humanStateMachine, Human * human2)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(sm));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanStateMachine));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
   int32_t intValue1;
 
   *(uint8_t *)(human + 0x696) = 0;

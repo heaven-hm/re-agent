@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_CreateHandler
  * Module    : cutscene
- * Signature : void CutScene_CreateHandler(CutScene * c)
+ * Signature : void CutScene_CreateHandler(CutScene * cutScene)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "cutscene.h"
 
-void CutScene_CreateHandler(CutScene * c)
+void CutScene_CreateHandler(CutScene * cutScene)
 {
-  rt_native_method_enter(0x004F4EE0u, "CutScene_CreateHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(c)));
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((c)))));
+  rt_native_method_enter(0x004F4EE0u, "CutScene_CreateHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cutScene)));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cutScene)))));
   uint32_t uintValue1;
 
   VarString_Init(((VarString *)igi_ptr((uintptr_t)((count + 0x7c)))));

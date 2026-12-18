@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_Run
  * Module    : ai
- * Signature : void AIStationaryGun_Run(AIStationaryGun * g)
+ * Signature : void AIStationaryGun_Run(AIStationaryGun * aiStationaryGun)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-void AIStationaryGun_Run(AIStationaryGun * g)
+void AIStationaryGun_Run(AIStationaryGun * aiStationaryGun)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(g));
+  int32_t group = (int32_t)igi_guest_addr((const void *)(aiStationaryGun));
   float floatValue1;
   float floatValue2;
   uint32_t event2;

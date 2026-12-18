@@ -3,7 +3,7 @@
  *
  * Name      : Parse_Statement
  * Module    : script
- * Signature : int Parse_Statement(Lexer * arg1, Block ** arg2)
+ * Signature : int Parse_Statement(Lexer * lexer, Block ** blockPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-int Parse_Statement(Lexer * arg1, Block ** arg2)
+int Parse_Statement(Lexer * lexer, Block ** blockPtr)
 {
-  uint32_t lex = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
+  uint32_t lex = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lexer)))));
+  uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((blockPtr)))));
   uint32_t uintValue1;
 
   uintValue1 = Parse_Keyword((Lexer *)(uintptr_t)(lex));

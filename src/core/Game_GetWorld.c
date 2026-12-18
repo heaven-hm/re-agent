@@ -14,9 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 uint32_t Game_GetWorld(void)
 {
   rt_native_method_enter(0x00416920u, "Game_GetWorld", 0u);
-  return *((uint32_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0x20))));
+  GuestGame *game = (GuestGame *)igi_ptr((uintptr_t)globalData_0057babc);
+  return game->world;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Run
  * Module    : vehicle
- * Signature : void Wheel_Run(Wheel * w)
+ * Signature : void Wheel_Run(Wheel * wheel)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Wheel_Run(Wheel * w)
+void Wheel_Run(Wheel * wheel)
 {
-  double weight = (double)igi_guest_addr((const void *)(w));
+  double weight = (double)igi_guest_addr((const void *)(wheel));
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;

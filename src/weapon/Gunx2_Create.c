@@ -3,7 +3,7 @@
  *
  * Name      : Gunx2_Create
  * Module    : weapon
- * Signature : void Gunx2_Create(Gunx2 * t, MagicCreateArg * a)
+ * Signature : void Gunx2_Create(Gunx2 * gunx2, MagicCreateArg * magicCreateArg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void Gunx2_Create(Gunx2 * t, MagicCreateArg * a)
+void Gunx2_Create(Gunx2 * gunx2, MagicCreateArg * magicCreateArg)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(a));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(gunx2));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(magicCreateArg));
   int32_t find;
   uint32_t uintValue2;
   int32_t intValue3;

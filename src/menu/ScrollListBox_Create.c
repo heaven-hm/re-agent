@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Create
  * Module    : menu
- * Signature : void ScrollListBox_Create(ScrollListBox * lb, void * arg2)
+ * Signature : void ScrollListBox_Create(ScrollListBox * scrollListBox, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ScrollListBox_Create(ScrollListBox * lb, void * arg2)
+void ScrollListBox_Create(ScrollListBox * scrollListBox, void * dataPtr)
 {
-  int32_t listBox = (int32_t)igi_guest_addr((const void *)(lb));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t listBox = (int32_t)igi_guest_addr((const void *)(scrollListBox));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t type;
   uint32_t uintValue2;
 

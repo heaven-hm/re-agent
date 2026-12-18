@@ -3,7 +3,7 @@
  *
  * Name      : Human_ApplyGravity
  * Module    : human
- * Signature : void Human_ApplyGravity(Human * h)
+ * Signature : void Human_ApplyGravity(Human * human2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_ApplyGravity(Human * h)
+void Human_ApplyGravity(Human * human2)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(h));
+  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
   *(float *)(human + 0x664) = *(float *)(human + 0x664) * 0.99;
   *(float *)(human + 0x668) = *(float *)(human + 0x668) * 0.99;
   *(float *)(human + 0x66c) = (*(float *)(human + 0x66c) - 84.74169) * 0.99;

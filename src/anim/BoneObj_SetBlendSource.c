@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_SetBlendSource
  * Module    : anim
- * Signature : void BoneObj_SetBlendSource(BlendSource * s, void * arg2, void * arg3, void * arg4, void * arg5, void * arg6)
+ * Signature : void BoneObj_SetBlendSource(BlendSource * blendSource, void * dataPtr, void * dataPtr2, void * dataPtr3, void * dataPtr4, void * dataPtr5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "anim.h"
 
-void BoneObj_SetBlendSource(BlendSource * s, void * arg2, void * arg3, void * arg4, void * arg5, void * arg6)
+void BoneObj_SetBlendSource(BlendSource * blendSource, void * dataPtr, void * dataPtr2, void * dataPtr3, void * dataPtr4, void * dataPtr5)
 {
-  rt_native_method_enter(0x004D4750u, "BoneObj_SetBlendSource", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(s)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg4)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg5)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg6)));
-  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(s));
-  uint32_t getPosition = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  uint32_t getOrientation = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg3)))));
-  uint32_t getEvents = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg4)))));
-  uint32_t free = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg5)))));
-  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg6)))));
+  rt_native_method_enter(0x004D4750u, "BoneObj_SetBlendSource", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(blendSource)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr4)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr5)));
+  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(blendSource));
+  uint32_t getPosition = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t getOrientation = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2)))));
+  uint32_t getEvents = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr3)))));
+  uint32_t free = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr4)))));
+  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr5)))));
   *text = getPosition;
   text[1] = getOrientation;
   text[2] = getEvents;

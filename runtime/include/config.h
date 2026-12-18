@@ -59,6 +59,14 @@ typedef struct RuntimeConfig {
     double log_delay;                   /* minimum seconds between log lines (0 = no throttle) */
     char path[1024];                    /* INI file actually loaded, or "" */
     char error[512];                    /* load error message, empty on success */
+
+    /* Distinct-native execution inventory.  inventory records every entered
+       C11 native once with a count to inventory_file at exit, independent of
+       the detailed-log throttle/filters.  exclude_filter is a comma-separated
+       blacklist applied to live detailed logs; filter remains the include list. */
+    int inventory;                      /* write distinct entered natives to a file */
+    char inventory_file[1024];          /* inventory output path ("" = native_inventory.log) */
+    char exclude_filter[256];           /* comma-separated names / hex addresses to suppress */
 } RuntimeConfig;
 
 extern RuntimeConfig g_rt_config;

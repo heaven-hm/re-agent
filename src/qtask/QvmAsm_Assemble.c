@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_Assemble
  * Module    : qtask
- * Signature : int QvmAsm_Assemble(const char * arg1, const char * arg2)
+ * Signature : int QvmAsm_Assemble(const char * text, const char * text2)
  * Evidence  : CFG gate PASS, structural score 0.967, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-int QvmAsm_Assemble(const char * arg1, const char * arg2)
+int QvmAsm_Assemble(const char * text, const char * text2)
 {
-  uint32_t path = (uint32_t)igi_guest_addr((const void *)(arg1));
-  uint32_t source = (uint32_t)igi_guest_addr((const void *)(arg2));
+  uint32_t path = (uint32_t)igi_guest_addr((const void *)(text));
+  uint32_t source = (uint32_t)igi_guest_addr((const void *)(text2));
   uint8_t * uintPtr1;
   char charValue2;
   uint32_t * uintPtr3;

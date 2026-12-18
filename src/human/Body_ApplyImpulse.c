@@ -3,7 +3,7 @@
  *
  * Name      : Body_ApplyImpulse
  * Module    : human
- * Signature : void Body_ApplyImpulse(Body * b, const float * M, const float * n, const float * r, float arg5, float arg6, float arg7)
+ * Signature : void Body_ApplyImpulse(Body * body, const float * floatPtr, const float * floatPtr2, const float * floatPtr3, float floatValue, float floatValue15, float floatValue16)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "human.h"
 
-void Body_ApplyImpulse(Body * b, const float * M, const float * n, const float * r, float arg5, float arg6, float arg7)
+void Body_ApplyImpulse(Body * body, const float * floatPtr, const float * floatPtr2, const float * floatPtr3, float floatValue, float floatValue15, float floatValue16)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(b));
-  float * matrix = (float *)igi_ptr((uintptr_t)(M));
-  float * num = (float *)igi_ptr((uintptr_t)(n));
-  float * result = (float *)igi_ptr((uintptr_t)(r));
-  double dot = (double)(arg5);
-  uint32_t unused = (uint32_t)(arg6);
-  double bounce = (double)(arg7);
+  int32_t valueB = (int32_t)igi_guest_addr((const void *)(body));
+  float * matrix = (float *)igi_ptr((uintptr_t)(floatPtr));
+  float * num = (float *)igi_ptr((uintptr_t)(floatPtr2));
+  float * result = (float *)igi_ptr((uintptr_t)(floatPtr3));
+  double dot = (double)(floatValue);
+  uint32_t unused = (uint32_t)(floatValue15);
+  double bounce = (double)(floatValue16);
   float * floatPtr1;
   float floatValue2;
   float floatValue3;

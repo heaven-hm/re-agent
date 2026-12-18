@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_FadeIn
  * Module    : anim
- * Signature : void BoneObj_FadeIn(Bone * arg1, BlendSource * src, float arg3, int arg4)
+ * Signature : void BoneObj_FadeIn(Bone * bone2, BlendSource * src, float floatValue, int intValue)
  * Evidence  : CFG gate PASS, structural score 0.571, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-void BoneObj_FadeIn(Bone * arg1, BlendSource * src, float arg3, int arg4)
+void BoneObj_FadeIn(Bone * bone2, BlendSource * src, float floatValue, int intValue)
 {
-  int32_t bone = (int32_t)igi_guest_addr((const void *)(arg1));
+  int32_t bone = (int32_t)igi_guest_addr((const void *)(bone2));
   int32_t source = (int32_t)igi_guest_addr((const void *)(src));
-  uint32_t duration = (uint32_t)(arg3);
-  uint32_t result = (uint32_t)(arg4);
+  uint32_t duration = (uint32_t)(floatValue);
+  uint32_t result = (uint32_t)(intValue);
   int32_t * ptrVal1;
   int32_t allocFade;
   int32_t * ptrVal3;

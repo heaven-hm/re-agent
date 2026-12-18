@@ -3,7 +3,7 @@
  *
  * Name      : Model_GetBonePoint
  * Module    : model
- * Signature : void Model_GetBonePoint(int * arg1, ModelTask * t, int i, const char * arg4)
+ * Signature : void Model_GetBonePoint(int * intPtr, ModelTask * modelTask, int intValue, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "model.h"
 
-void Model_GetBonePoint(int * arg1, ModelTask * t, int i, const char * arg4)
+void Model_GetBonePoint(int * intPtr, ModelTask * modelTask, int intValue, const char * text)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg1));
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  int32_t index = (int32_t)(i);
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg4));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(modelTask));
+  int32_t index = (int32_t)(intValue);
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
   char charValue1;
   uint32_t type;
   uint32_t * find;

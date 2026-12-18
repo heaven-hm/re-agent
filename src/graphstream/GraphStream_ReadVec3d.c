@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_ReadVec3d
  * Module    : graphstream
- * Signature : char GraphStream_ReadVec3d(GraphStream * s, Vec3d * arg2)
+ * Signature : char GraphStream_ReadVec3d(GraphStream * graphStream, Vec3d * vec3D)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "graphstream.h"
 
-char GraphStream_ReadVec3d(GraphStream * s, Vec3d * arg2)
+char GraphStream_ReadVec3d(GraphStream * graphStream, Vec3d * vec3D)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(arg2));
+  int32_t text = (int32_t)igi_guest_addr((const void *)(graphStream));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(vec3D));
   int32_t intValue1;
   uint32_t * uintPtr2;
   uint8_t localVar_1c;

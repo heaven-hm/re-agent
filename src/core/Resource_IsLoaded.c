@@ -3,7 +3,7 @@
  *
  * Name      : Resource_IsLoaded
  * Module    : core
- * Signature : int Resource_IsLoaded(const char * arg1, Resource ** arg2)
+ * Signature : int Resource_IsLoaded(const char * text, Resource ** resourcePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-int Resource_IsLoaded(const char * arg1, Resource ** arg2)
+int Resource_IsLoaded(const char * text, Resource ** resourcePtr)
 {
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(arg1));
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(arg2));
+  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
+  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(resourcePtr));
   int32_t intValue1;
   int32_t intValue2;
   uint8_t * bytePtr3;

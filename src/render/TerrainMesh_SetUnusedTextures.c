@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_SetUnusedTextures
  * Module    : render
- * Signature : void TerrainMesh_SetUnusedTextures(Terrain * t)
+ * Signature : void TerrainMesh_SetUnusedTextures(Terrain * terrain)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "render.h"
+#include "../us_guest_types.h"
 
-void TerrainMesh_SetUnusedTextures(Terrain * t)
+void TerrainMesh_SetUnusedTextures(Terrain * terrain)
 {
-  rt_native_method_enter(0x005116B0u, "TerrainMesh_SetUnusedTextures", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)));
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  _globalData_00a7da40 = *((uint32_t *)igi_ptr((uintptr_t)((task + 0xdbc))));
+  rt_native_method_enter(0x005116B0u, "TerrainMesh_SetUnusedTextures", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terrain)));
+  GuestTerrain *self = (GuestTerrain *)igi_ptr((uintptr_t)(terrain));
+  _globalData_00a7da40 = self->textures;
   return;
 
 }

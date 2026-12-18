@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_CheckUse
  * Module    : terminal
- * Signature : void Terminal_CheckUse(Terminal * t, char * arg2)
+ * Signature : void Terminal_CheckUse(Terminal * terminal, char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "terminal.h"
 
-void Terminal_CheckUse(Terminal * t, char * arg2)
+void Terminal_CheckUse(Terminal * terminal, char * text)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
-  int32_t user = (int32_t)igi_guest_addr((const void *)(arg2));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(terminal));
+  int32_t user = (int32_t)igi_guest_addr((const void *)(text));
   float floatValue1;
   double stackDouble_30;
   double stackDouble_28;

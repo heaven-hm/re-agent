@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Changed
  * Module    : world
- * Signature : void AlarmLight_Changed(AlarmLight * al, const char * arg2)
+ * Signature : void AlarmLight_Changed(AlarmLight * alarmLight, const char * text)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void AlarmLight_Changed(AlarmLight * al, const char * arg2)
+void AlarmLight_Changed(AlarmLight * alarmLight, const char * text)
 {
-  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(al));
-  char * arg = (char *)igi_ptr((uintptr_t)(arg2));
+  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(alarmLight));
+  char * arg = (char *)igi_ptr((uintptr_t)(text));
   float floatValue1;
   int32_t intValue2;
   int32_t * ptrVal3;

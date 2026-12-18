@@ -3,7 +3,7 @@
  *
  * Name      : Primitive_SetHandler
  * Module    : misc
- * Signature : void Primitive_SetHandler(int id, void * fn)
+ * Signature : void Primitive_SetHandler(int intValue, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void Primitive_SetHandler(int id, void * fn)
+void Primitive_SetHandler(int intValue, void * dataPtr)
 {
-  uint32_t itemId = (uint32_t)(id);
-  uint32_t callback = (uint32_t)igi_guest_addr((const void *)(fn));
+  uint32_t itemId = (uint32_t)(intValue);
+  uint32_t callback = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t localVar_8;
   uint32_t localVar_4;
 

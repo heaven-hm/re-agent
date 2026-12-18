@@ -3,7 +3,7 @@
  *
  * Name      : Level_SetTaskId
  * Module    : core
- * Signature : void Level_SetTaskId(int id, Task * arg2)
+ * Signature : void Level_SetTaskId(int intValue, Task * task2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void Level_SetTaskId(int id, Task * arg2)
+void Level_SetTaskId(int intValue, Task * task2)
 {
-  int32_t itemId = (int32_t)(id);
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(arg2));
+  int32_t itemId = (int32_t)(intValue);
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(task2));
   int32_t * ptrVal1;
   uint32_t uintValue2;
 

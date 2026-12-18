@@ -3,7 +3,7 @@
  *
  * Name      : Terrain_SetMaterial
  * Module    : world
- * Signature : void Terrain_SetMaterial(Terrain * t, int i, void * m)
+ * Signature : void Terrain_SetMaterial(Terrain * terrain, int index, void * material)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,14 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void Terrain_SetMaterial(Terrain * t, int i, void * m)
+void Terrain_SetMaterial(Terrain * terrain, int index, void * material)
 {
-  rt_native_method_enter(0x004CE3E0u, "Terrain_SetMaterial", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(t)), (uint64_t)(uint32_t)(i), (uint64_t)(uint32_t)igi_guest_addr((const void *)(m)));
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((t)))));
-  int32_t index = (int32_t)(i);
-  uint32_t matrix = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((m)))));
-  *((uint32_t *)igi_ptr((uintptr_t)((task + 0xd3c + index * 4)))) = matrix;
+  rt_native_method_enter(0x004CE3E0u, "Terrain_SetMaterial", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terrain)), (uint64_t)(uint32_t)(index), (uint64_t)(uint32_t)igi_guest_addr((const void *)(material)));
+  GuestTerrain *self = (GuestTerrain *)igi_ptr((uintptr_t)(terrain));
+  self->materials[index] = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(material))));
   return;
 
 }

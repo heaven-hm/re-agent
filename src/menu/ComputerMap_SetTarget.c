@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_SetTarget
  * Module    : menu
- * Signature : void ComputerMap_SetTarget(ComputerMap * arg1, Task * t)
+ * Signature : void ComputerMap_SetTarget(ComputerMap * computerMap, Task * task2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerMap_SetTarget(ComputerMap * arg1, Task * t)
+void ComputerMap_SetTarget(ComputerMap * computerMap, Task * task2)
 {
-  int32_t map = (int32_t)igi_guest_addr((const void *)(arg1));
-  int32_t task = (int32_t)igi_guest_addr((const void *)(t));
+  int32_t map = (int32_t)igi_guest_addr((const void *)(computerMap));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
   int32_t intValue1;
   int32_t intValue2;
   uint32_t selectEvent;

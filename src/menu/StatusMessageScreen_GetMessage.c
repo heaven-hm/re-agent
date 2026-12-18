@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_GetMessage
  * Module    : menu
- * Signature : StatusMessage * StatusMessageScreen_GetMessage(StatusMessageScreen * s, int i)
+ * Signature : StatusMessage * StatusMessageScreen_GetMessage(StatusMessageScreen * statusMessageScreen, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-StatusMessage * StatusMessageScreen_GetMessage(StatusMessageScreen * s, int i)
+StatusMessage * StatusMessageScreen_GetMessage(StatusMessageScreen * statusMessageScreen, int intValue)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(s));
-  int32_t index = (int32_t)(i);
+  int32_t text = (int32_t)igi_guest_addr((const void *)(statusMessageScreen));
+  int32_t index = (int32_t)(intValue);
   return (StatusMessage *)igi_guest_ptr((uint32_t)(**((uint32_t **)igi_ptr((uintptr_t)((text + 0x20 + index * 0x102c))))));
 
 }
