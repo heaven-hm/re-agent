@@ -13,9 +13,9 @@
 extern "C" {
 #endif
 
-uint32_t Display_AddCallback();
-uint32_t Display_AddFrameCallback();
-uint32_t Display_AddSetModeCallback();
+uint32_t Display_AddCallback(uint32_t callback, int32_t * listHead);
+uint32_t Display_AddFrameCallback(uint32_t callback);
+uint32_t Display_AddSetModeCallback(uint32_t callback);
 void Display_CallMethodCB(RenderModeInfo * arg1, int * arg2);
 uint32_t Display_CheckCapabilities();
 void Display_Clear(void);
@@ -46,12 +46,12 @@ int Display_GetVSyncMethod(void);
 uint32_t Display_InitDirectDraw();
 void Display_NextFrame(void);
 void Display_Open(void);
-uint32_t Display_RemoveFrameCallback();
-uint32_t Display_RemoveSetModeCallback();
+uint32_t Display_RemoveFrameCallback(uint32_t callback);
+uint32_t Display_RemoveSetModeCallback(uint32_t callback);
 void Display_RunCallbacks(DisplayCallback * arg1);
-uint32_t Display_SetClearColor();
+uint32_t Display_SetClearColor(uint32_t red, uint32_t green, uint32_t blue);
 void Display_SetMode(DisplayMode * arg1);
-void Display_SetPreferredDevice(const char * arg1, const char * arg2);
+void Display_SetPreferredDevice(const char * description, const char * device);
 void Display_Snapshot(void * arg1);
 void Display_SwapBuffers(void);
 void Display_UnsetMode(DisplayMode * arg1);

@@ -3,7 +3,7 @@
  *
  * Name      : Display_SetPreferredDevice
  * Module    : display
- * Signature : void Display_SetPreferredDevice(const char * arg1, const char * arg2)
+ * Signature : void Display_SetPreferredDevice(const char * description, const char * device)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,10 @@
  */
 #include "display.h"
 
-void Display_SetPreferredDevice(const char * arg1, const char * arg2)
+void Display_SetPreferredDevice(const char * description, const char * device)
 {
-  uint32_t desc = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg1)))));
-  uint32_t device = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg2)))));
-  globalData_005c9f9c = desc;
-  globalData_005c9fa0 = device;
+  globalData_005c9f9c = (uint32_t)igi_guest_addr((const void *)igi_ptr((uintptr_t)(description)));
+  globalData_005c9fa0 = (uint32_t)igi_guest_addr((const void *)igi_ptr((uintptr_t)(device)));
   return;
 
 }

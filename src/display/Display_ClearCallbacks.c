@@ -15,18 +15,17 @@
  */
 #include "display.h"
 
+#define DISPLAY_CALLBACK_COUNT 32
+#define DISPLAY_CALLBACKS_BASE 0x00C28A40u
+
 void Display_ClearCallbacks(void)
 {
-  uint32_t * uintPtr1;
-
-  uintPtr1 = &globalData_00c28a44;
+  uint32_t *callbacks = (uint32_t *)igi_ptr((uintptr_t)(DISPLAY_CALLBACKS_BASE));
   globalData_00bcadec = 0;
   globalData_00bcae00 = 0;
   globalData_00bcadfc = 0;
-  do {
-    *uintPtr1 = 0;
-    uintPtr1 = uintPtr1 + 2;
-  } while ((int32_t)uintPtr1 < 0xc28b44);
+  for (int32_t index = 0; index < DISPLAY_CALLBACK_COUNT; index++) {
+    callbacks[index * 2 + 1] = 0;
+  }
   return;
-
 }
