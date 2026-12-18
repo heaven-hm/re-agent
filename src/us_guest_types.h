@@ -982,6 +982,18 @@ _Static_assert(offsetof(GuestSwitch, pressTick) == 0x1C8, "GuestSwitch.pressTick
 _Static_assert(offsetof(GuestSwitch, registered) == 0x1CC, "GuestSwitch.registered");
 _Static_assert(offsetof(GuestSwitch, destroyable) == 0x220, "GuestSwitch.destroyable");
 
+/* glass/siren.c Siren guest view (US size 0x2D8); ExplodeObj base fields used by sound sourcing. */
+typedef struct GuestSiren {
+    uint8_t prefix0[0x20];
+    GuestVec3d pos;                 /* 0x20 */
+    uint8_t fields38[0x70 - 0x38];
+    uint8_t matrix[0x28];           /* 0x70: Matrix */
+    uint8_t fields98[0x2D8 - 0x98];
+} GuestSiren;
+_Static_assert(sizeof(GuestSiren) == 0x2D8, "GuestSiren");
+_Static_assert(offsetof(GuestSiren, pos) == 0x20, "GuestSiren.pos");
+_Static_assert(offsetof(GuestSiren, matrix) == 0x70, "GuestSiren.matrix");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
