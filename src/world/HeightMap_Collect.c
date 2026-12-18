@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Collect
  * Module    : world
- * Signature : void HeightMap_Collect(HeightMap * hm)
+ * Signature : void HeightMap_Collect(HeightMap * heightMap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,13 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void HeightMap_Collect(HeightMap * hm)
+void HeightMap_Collect(HeightMap * heightMap)
 {
-  int32_t hitMask = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((hm)))));
-  if ((-1 < *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xbc))))) &&
-     (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00ba2088 + *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xf8)))) * 0x30)))) != 0)) {
-    *((int32_t *)igi_ptr((uintptr_t)((&globalData_00b97d40 + globalData_00b97df4 * 4)))) = *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xf8))));
+  GuestHeightMap *self = (GuestHeightMap *)igi_ptr((uintptr_t)(heightMap));
+  int32_t *collBumpList = (int32_t *)igi_ptr((uintptr_t)(&globalData_00b97d40));
+  if (self->hmpIndex >= 0 &&
+      *((int32_t *)igi_ptr((uintptr_t)(&globalData_00ba2088 + self->slot * 0x30))) != 0) {
+    collBumpList[globalData_00b97df4] = self->slot;
     globalData_00b97df4 = globalData_00b97df4 + 1;
   }
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Leave
  * Module    : world
- * Signature : void HeightMap_Leave(HeightMap * hm)
+ * Signature : void HeightMap_Leave(HeightMap * heightMap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,20 +14,19 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void HeightMap_Leave(HeightMap * hm)
+void HeightMap_Leave(HeightMap * heightMap)
 {
-  int32_t hitMask = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((hm)))));
-  int32_t intValue1;
-  int32_t intValue2;
-
-  if (*((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xe8)))) != 0) {
+  GuestHeightMap *self = (GuestHeightMap *)igi_ptr((uintptr_t)(heightMap));
+  int32_t *collBumpList = (int32_t *)igi_ptr((uintptr_t)(&globalData_00b97d40));
+  if (self->shown != 0) {
     globalData_00ba2058 = 0;
-    intValue1 = globalData_00b97df4 + -1;
-    intValue2 = globalData_00b97df4 + -2;
-    globalData_00b97df4 = intValue1;
-    if (-1 < intValue2) {
-      globalData_00ba2058 = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00b97d40 + intValue2 * 4))));
+    int32_t newDepth = globalData_00b97df4 - 1;
+    int32_t previousTop = newDepth - 1;
+    globalData_00b97df4 = newDepth;
+    if (previousTop >= 0) {
+      globalData_00ba2058 = collBumpList[previousTop];
     }
   }
   return;

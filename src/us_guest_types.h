@@ -1045,6 +1045,34 @@ _Static_assert(offsetof(GuestTerrainLightMap, unkE4) == 0xE4, "GuestTerrainLight
 _Static_assert(offsetof(GuestTerrainLightMap, texture) == 0x108, "GuestTerrainLightMap.texture");
 _Static_assert(offsetof(GuestTerrainLightMap, children) == 0x10C, "GuestTerrainLightMap.children");
 
+/* editobj/areaactivate.c AreaActivate guest layout (US size 0xB8). */
+typedef struct GuestAreaActivate {
+    GuestTask task;                 /* 0x00 */
+    GuestVec3d min;                 /* 0x20 */
+    GuestVec3d max;                 /* 0x38 */
+    GuestVec3d pos;                 /* 0x50 */
+    uint8_t matrix[0x28];           /* 0x68 */
+    uint8_t half[0x0C];             /* 0x90 */
+    uint8_t size[0x0C];             /* 0x9C */
+    int32_t nActive;                /* 0xA8 */
+    uint32_t mask;                  /* 0xAC */
+    uint32_t criteria;              /* 0xB0 */
+    uint8_t unkB4;                  /* 0xB4 */
+    uint8_t registered;             /* 0xB5 */
+    uint8_t unkB6[2];               /* 0xB6 */
+} GuestAreaActivate;
+_Static_assert(sizeof(GuestAreaActivate) == 0xB8, "GuestAreaActivate");
+_Static_assert(offsetof(GuestAreaActivate, min) == 0x20, "GuestAreaActivate.min");
+_Static_assert(offsetof(GuestAreaActivate, max) == 0x38, "GuestAreaActivate.max");
+_Static_assert(offsetof(GuestAreaActivate, pos) == 0x50, "GuestAreaActivate.pos");
+_Static_assert(offsetof(GuestAreaActivate, matrix) == 0x68, "GuestAreaActivate.matrix");
+_Static_assert(offsetof(GuestAreaActivate, half) == 0x90, "GuestAreaActivate.half");
+_Static_assert(offsetof(GuestAreaActivate, size) == 0x9C, "GuestAreaActivate.size");
+_Static_assert(offsetof(GuestAreaActivate, nActive) == 0xA8, "GuestAreaActivate.nActive");
+_Static_assert(offsetof(GuestAreaActivate, mask) == 0xAC, "GuestAreaActivate.mask");
+_Static_assert(offsetof(GuestAreaActivate, criteria) == 0xB0, "GuestAreaActivate.criteria");
+_Static_assert(offsetof(GuestAreaActivate, registered) == 0xB5, "GuestAreaActivate.registered");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u

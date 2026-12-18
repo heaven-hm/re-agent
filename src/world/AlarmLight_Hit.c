@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Hit
  * Module    : world
- * Signature : void AlarmLight_Hit(AlarmLight * al)
+ * Signature : void AlarmLight_Hit(AlarmLight * alarmLight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,9 @@
  */
 #include "world.h"
 
-void AlarmLight_Hit(AlarmLight * al)
+void AlarmLight_Hit(AlarmLight * alarmLight)
 {
-  uint32_t alphaAngle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((al)))));
-  AlarmLight_Destroy(((AlarmLight *)igi_ptr((uintptr_t)((alphaAngle)))));
+  AlarmLight_Destroy((AlarmLight *)igi_ptr((uintptr_t)(alarmLight)));
   return;
 
 }

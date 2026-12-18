@@ -3,7 +3,7 @@
  *
  * Name      : AreaActivate_Create
  * Module    : world
- * Signature : void AreaActivate_Create(AreaActivate * a)
+ * Signature : void AreaActivate_Create(AreaActivate * area)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,14 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-void AreaActivate_Create(AreaActivate * a)
+void AreaActivate_Create(AreaActivate * area)
 {
-  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
-  *((uint8_t *)igi_ptr((uintptr_t)((valueA + 0xb5)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0xa8)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0xac)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0xb0)))) = 0;
+  GuestAreaActivate *self = (GuestAreaActivate *)igi_ptr((uintptr_t)(area));
+  self->registered = 0;
+  self->nActive = 0;
+  self->mask = 0;
+  self->criteria = 0;
   return;
 
 }

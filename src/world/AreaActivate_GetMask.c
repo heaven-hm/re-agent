@@ -3,7 +3,7 @@
  *
  * Name      : AreaActivate_GetMask
  * Module    : world
- * Signature : unsigned int AreaActivate_GetMask(AreaActivate * a)
+ * Signature : unsigned int AreaActivate_GetMask(AreaActivate * area)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -14,10 +14,11 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
-unsigned int AreaActivate_GetMask(AreaActivate * a)
+unsigned int AreaActivate_GetMask(AreaActivate * area)
 {
-  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((a)))));
-  return (unsigned int)(*((uint32_t *)igi_ptr((uintptr_t)((valueA + 0xac)))));
+  GuestAreaActivate *self = (GuestAreaActivate *)igi_ptr((uintptr_t)(area));
+  return (unsigned int)self->mask;
 
 }
