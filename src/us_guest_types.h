@@ -1337,6 +1337,66 @@ _Static_assert(offsetof(GuestQTaskList, count) == 0x00, "GuestQTaskList.count");
 _Static_assert(offsetof(GuestQTaskList, max) == 0x04, "GuestQTaskList.max");
 _Static_assert(offsetof(GuestQTaskList, items) == 0x08, "GuestQTaskList.items");
 
+/* mission/missiontypes.h ConditionalContainer, define/definetypes.h SoundDef
+ * base, transctx SoundParams, flatwater SoundManager views. */
+typedef struct GuestConditionalContainer {
+    GuestTask task;                 /* 0x00 */
+    uint8_t cond[0x50];             /* 0x20: VarString */
+    uint8_t onTrue[0x50];           /* 0x70: VarString */
+    uint8_t onFalse[0x50];          /* 0xC0: VarString */
+    uint8_t active;                 /* 0x110 */
+    uint8_t registered;             /* 0x111 */
+    uint8_t shown;                  /* 0x112 */
+    uint8_t pad113;                 /* 0x113 */
+} GuestConditionalContainer;
+_Static_assert(sizeof(GuestConditionalContainer) == 0x114, "GuestConditionalContainer");
+_Static_assert(offsetof(GuestConditionalContainer, cond) == 0x20, "GuestConditionalContainer.cond");
+_Static_assert(offsetof(GuestConditionalContainer, onTrue) == 0x70, "GuestConditionalContainer.onTrue");
+_Static_assert(offsetof(GuestConditionalContainer, onFalse) == 0xC0, "GuestConditionalContainer.onFalse");
+_Static_assert(offsetof(GuestConditionalContainer, active) == 0x110, "GuestConditionalContainer.active");
+_Static_assert(offsetof(GuestConditionalContainer, registered) == 0x111, "GuestConditionalContainer.registered");
+_Static_assert(offsetof(GuestConditionalContainer, shown) == 0x112, "GuestConditionalContainer.shown");
+
+typedef struct GuestSoundDefBase {
+    GuestTask task;                 /* 0x00 */
+    uint32_t bucket;                /* 0x20 */
+    uint32_t hash;                  /* 0x24 */
+    int32_t id;                     /* 0x28 */
+    uint32_t flags;                 /* 0x2C */
+    uint8_t params[0x88 - 0x30];    /* 0x30: SoundParams */
+    uint8_t pos[0x18];              /* 0x88: Vec3d */
+    uint32_t offset[6];             /* 0xA0: Vec3d bits */
+} GuestSoundDefBase;
+_Static_assert(offsetof(GuestSoundDefBase, bucket) == 0x20, "GuestSoundDefBase.bucket");
+_Static_assert(offsetof(GuestSoundDefBase, hash) == 0x24, "GuestSoundDefBase.hash");
+_Static_assert(offsetof(GuestSoundDefBase, id) == 0x28, "GuestSoundDefBase.id");
+_Static_assert(offsetof(GuestSoundDefBase, flags) == 0x2C, "GuestSoundDefBase.flags");
+_Static_assert(offsetof(GuestSoundDefBase, pos) == 0x88, "GuestSoundDefBase.pos");
+_Static_assert(offsetof(GuestSoundDefBase, offset) == 0xA0, "GuestSoundDefBase.offset");
+
+typedef struct GuestSoundParams {
+    uint32_t volume;                /* 0x00: float bits */
+    uint32_t pitch;                 /* 0x04: float bits */
+    uint32_t pan;                   /* 0x08: float bits */
+    uint32_t unkC;                  /* 0x0C */
+    uint32_t minDist[2];            /* 0x10: double bits */
+    uint32_t maxDist[2];            /* 0x18: double bits */
+    uint8_t tail[0x58 - 0x20];
+} GuestSoundParams;
+_Static_assert(sizeof(GuestSoundParams) == 0x58, "GuestSoundParams");
+_Static_assert(offsetof(GuestSoundParams, volume) == 0x00, "GuestSoundParams.volume");
+_Static_assert(offsetof(GuestSoundParams, minDist) == 0x10, "GuestSoundParams.minDist");
+_Static_assert(offsetof(GuestSoundParams, maxDist) == 0x18, "GuestSoundParams.maxDist");
+
+typedef struct GuestSoundManager {
+    GuestTask task;                 /* 0x00 */
+    uint8_t name[0x20];             /* 0x20 */
+    uint32_t sound;                 /* 0x40: Task ** */
+} GuestSoundManager;
+_Static_assert(sizeof(GuestSoundManager) == 0x44, "GuestSoundManager");
+_Static_assert(offsetof(GuestSoundManager, name) == 0x20, "GuestSoundManager.name");
+_Static_assert(offsetof(GuestSoundManager, sound) == 0x40, "GuestSoundManager.sound");
+
 /* Recovered from the US binary and IGI-RE weapon/weapontypes.h. */
 #define US_WEAPON_TYPE_SIZE 0x6E8u
 #define US_WEAPON_TYPES_BASE 0x0056E258u
