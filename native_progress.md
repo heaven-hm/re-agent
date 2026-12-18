@@ -936,3 +936,59 @@ pytest tests/native/test_AmmoType_Get.py tests/native/test_AmmoType_GetEnum.py \
 
 Active count unchanged (1,663); behavior-preserving Workstream-C refactor plus
 new Workstream-B differential tests, not a promotion.
+
+---
+
+## Keys_Clear / Keys_GetCount typed refactor + full end-to-end differential run (2026-12-18, `develop`, Refs #19)
+
+Completed the keys-subsystem readability batch (same `GuestKeyQueue` view from
+`Keys_Push/Pop`; no header change). `Keys_Clear` `0x0048A8C0`
+(`src/keys/Keys_Clear.c`) resets only `head`/`count` (retail does **not** zero
+the `keys[]` array); `Keys_GetCount` `0x0048A910` (`src/keys/Keys_GetCount.c`)
+returns `count != 0`. Both are active leaf, previously no dedicated test.
+`Keys_Install` `0x0048A710` stays catalog (it registers a WndProc callback);
+`Keys_WndProc` is out of scope. New `tests/native/test_Keys_Clear.py`
+(populated ring head=31/count=7 + array markers; full-snapshot h.check verifies
+head/count cleared and the key array preserved) and
+`tests/native/test_Keys_GetCount.py` (count 0 -> eax 0; count 5 -> eax 1).
+Targeted Keys Clear/GetCount/Push/Pop + manifest batch: **118 passed**.
+
+### Full headless end-to-end differential stack (live run, US retail oracle)
+
+Build: `cmake --build build --target igi1` exit 0 (includes all current src).
+Command:
+
+```text
+pytest tests/test_us_native_batch.py tests/native/ \
+  tests/test_active_catalog_parity.py tests/test_unicorn_parity.py \
+  tests/test_abi_analysis.py tests/test_source_bridge.py -q
+→ 1 failed, 1445 passed, 412 skipped, 17 subtests passed in 190.74s
+```
+
+The single failure is the **strict exhaustive**
+`test_active_catalog_parity.py::test_every_active_function_matches_retail_igi_exe`
+(all 1,663 active hooks on zeroed/scratch args). It lists exactly the same three
+pre-existing synthetic-scratch / engine-state divergences, independent of the
+recent Keys/Param_Range/AmmoType C+B refactors (those names/addresses are absent
+from the mismatch list; stash-control for this class was recorded earlier):
+
+- `0x00406320 config/Config_GetLanguageName` — zero-config pointer/global
+  remap `src=0x0053331C retail=0x2053341C`; needs config/engine init and the
+  `0x20000000` guest-remap/global investigation vs the external Unicorn oracle.
+  Invalid scratch state, not a verified real-input mismatch.
+- `0x004237C0 menu/ControlsMenu_LoadDefaults` — `src_fault_signal_14`
+  (30 ms difftest watchdog / synthetic menu-state loop); needs a constructed
+  menu/engine object fixture, not zeroed args.
+- `0x0050BF10 render/OffscreenBuffer_DeAllocPalette` — zeroed scratch gives
+  `slot=0` -> `slots[-1]` underflow `signal_11`; an impossible real state
+  (retail is bounds-check-free). The valid custom-fixture C11-vs-retail test
+  `tests/native/test_OffscreenBuffer_DeAllocPalette.py` **passes**.
+
+`412 skipped` are the documented allocator/heap-fixture-blocked dedicated
+tests (`Pool_*`/`Mem_*` active->active direct calls bypass address fakes; see
+the probe note above), catalog/not-active generated tests, and
+oracle-unsupported synthetic states. Per #19 the strict parity assertion was
+NOT weakened, allowlisted, or skipped to force green; the red audit and every
+mismatch/skip status are preserved here. This exhaustive scratch fuzz is not
+gameplay verification: registered (1,663), default-batch/dedicated-verified,
+fixture-blocked, and not-tested counts remain distinct in the sections above.

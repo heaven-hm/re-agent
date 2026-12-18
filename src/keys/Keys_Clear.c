@@ -14,12 +14,13 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "keys.h"
+#include "../us_guest_types.h"
 
 void Keys_Clear(void)
 {
   rt_native_method_enter(0x0048A8C0u, "Keys_Clear", 0u);
-  globalData_005c8ba0 = 0;
-  globalData_005c8ba4 = 0;
+  GuestKeyQueue *q = (GuestKeyQueue *)igi_ptr((uintptr_t)US_KEY_QUEUE_BASE);
+  q->head = 0;
+  q->count = 0;
   return;
-
 }
