@@ -14,9 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "script.h"
+#include "../us_guest_types.h"
 
 uint32_t Param_Degrees(void)
 {
   rt_native_method_enter(0x004F0F30u, "Param_Degrees", 0u);
-  return globalData_00a70ca4;
+  return *(uint32_t *)igi_ptr((uintptr_t)US_PARAM_TYPE_DEGREES_ADDR);
 }

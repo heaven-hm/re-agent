@@ -14,9 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "script.h"
+#include "../us_guest_types.h"
 
 uint32_t Param_RGB(void)
 {
   rt_native_method_enter(0x004F0F40u, "Param_RGB", 0u);
-  return globalData_00a71880;
+  return *(uint32_t *)igi_ptr((uintptr_t)US_PARAM_TYPE_RGB_ADDR);
 }

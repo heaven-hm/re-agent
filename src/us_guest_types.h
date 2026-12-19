@@ -1808,4 +1808,17 @@ _Static_assert(sizeof(GuestGameEventFlags) == 0x0F, "GuestGameEventFlags");
 _Static_assert(offsetof(GuestGameEventFlags, event0) == 0x00, "GuestGameEventFlags.event0");
 _Static_assert(offsetof(GuestGameEventFlags, event14) == 0x0E, "GuestGameEventFlags.event14");
 
+/* script parameter type-code globals returned by the Param_* descriptor
+ * accessors (US addresses). Each getter reads one 32-bit value; the names
+ * mirror the recovered accessor that owns the address. */
+#define US_PARAM_TYPE_INT16_ADDR   0x00A70C78u
+#define US_PARAM_TYPE_INT32_ADDR   0x00A70C7Cu
+#define US_PARAM_TYPE_ANGLE_ADDR   0x00A70C84u
+#define US_PARAM_TYPE_BOOL8_ADDR   0x00A70C90u
+#define US_PARAM_TYPE_GRAPH_ADDR   0x00A70CA0u
+#define US_PARAM_TYPE_DEGREES_ADDR 0x00A70CA4u
+#define US_PARAM_TYPE_REAL32_ADDR  0x00A71870u
+#define US_PARAM_TYPE_REAL64_ADDR  0x00A71874u
+#define US_PARAM_TYPE_RGB_ADDR     0x00A71880u
+
 #endif
