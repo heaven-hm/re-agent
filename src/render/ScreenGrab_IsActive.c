@@ -14,11 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "render.h"
+#include "../us_guest_types.h"
 
 uint32_t ScreenGrab_IsActive(void)
 {
   rt_native_method_enter(0x004EE940u, "ScreenGrab_IsActive", 0u);
-  if ((globalData_00a70c5b == '\0') && (globalData_00a70c5a == '\0')) {
+  const GuestScreenGrabFlags *flags =
+      (const GuestScreenGrabFlags *)(g_mem + US_SCREENGRAB_FLAGS_ADDR);
+  if (flags->flag5B == 0 && flags->flag5A == 0) {
     return 0;
   }
   return 1;
