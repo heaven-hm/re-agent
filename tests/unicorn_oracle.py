@@ -49,6 +49,17 @@ class UnicornOracle:
     def run(self, addr: int, args: list[int], buffers: dict[int, bytes],
             ret_mask: int = 0xFFFFFFFF,
             fakes: dict[int, tuple[int, int, int]] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
+        res = self._run_impl(addr, args, buffers, ret_mask, fakes)
+        try:
+            from tests import coverage_registry
+            coverage_registry.record_oracle_addr(addr, res[0].status, res[0].detail)
+        except Exception:
+            pass
+        return res
+
+    def _run_impl(self, addr: int, args: list[int], buffers: dict[int, bytes],
+                  ret_mask: int = 0xFFFFFFFF,
+                  fakes: dict[int, tuple[int, int, int]] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
         """fakes: {callee_addr: (nargs, pop_bytes, return_value)}; each call is logged
         and skipped, mirroring igi1's FAKE command."""
         fakes = fakes or {}
