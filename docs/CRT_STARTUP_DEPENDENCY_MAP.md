@@ -59,17 +59,49 @@ The PE entry `0x004A50F5` is `Crt_WinMainStartup`, tagged `us-crt-anchor`, but:
 - it is **not** in `src_native_hooks.json` / `active_src_files.txt`;
 - the generator rejects it `reserved / crt-or-reserved / addressable=false`
   (whole static CRT/anchor range gate);
-- strict dispatch (`cpu.c:396-398`, reached via `rt_call_indirect*`
-  `cpu.c:421-482`) finds no host import thunk (`0x4A50F5` is internal static CRT,
-  not a PE import), no recompiled-guest entry it is allowed to run, and no native
-  `rt_src_` hook, so it calls
-  `rt_native_fail(... "unregistered function (no generated or native entry)")` →
-  `FATAL ... caller FDFDFD00`, `0` native calls, zeroed regs, sentinel entry stack.
+- in strict native mode (`rt_native_strict()`), `rt_dispatch` serves it from the
+  audited host service `rt_crt_host_winmain_startup` (`runtime/src/crt_startup.c`)
+  instead of its guest body (`cpu.c:321-330`);
+- the host service reproduces the recovered Stage-0 bootstrap and calls the
+  game's WinMain, `AppMain_WinMain @ 0x0048F530`, through
+  `guest_call_host` → `guest_call` → `rt_dispatch`. `AppMain_WinMain` is
+  catalog-only (rejected `uses-x87`), so its generated entry runs the strict
+  guard and calls
+  `rt_native_fail(... "no registered native implementation")` →
+  `FATAL: native mode: cannot execute AppMain_WinMain @ 0048F530 (caller FDFDFD00)`,
+  exit code 1.
 
 This is the **process/CRT + Win32 platform bootstrap boundary**, not a missing
-game-logic native. The 1661/1663 `rt_src_*` gameplay/script/render natives are a
+game-logic native. The active `rt_src_*` gameplay/script/render natives are a
 different layer and are already differential-verified; the entry never reaches
 them.
+
+### Strict-native dispatch audit (`guest_call_host` / `rt_dispatch`)
+
+The CRT bootstrap can reach game code only through `guest_call_host`
+(`main.c`) → `guest_call` (`main.c`) → `rt_dispatch` (`cpu.c:321`). In strict
+native mode:
+
+1. **Host thunks run.** `rt_dispatch` serves `THUNK_BASE` addresses from
+   `thunk_lookup`; these are host implementations of PE imports/COM methods
+   (`runtime/src`, `shim/src`), not guest x86.
+2. **The CRT anchor is host code.** `rt_crt_host_anchor_lookup(target) == target`
+   is served by `rt_crt_host_winmain_startup` only while `rt_native_strict()`;
+   in hybrid/original mode the branch is skipped and the guest (recompiled)
+   path is preserved.
+3. **Every generated guest entry fails closed.** `tools/recomp/gen.py` emits, for
+   each generated function, a strict guard before the recompiled body: if a
+   registered native hook (`hle`/`NATIVE`/`BLOCK_HOOKS`/`rt_src_` C11) did not
+   run, it calls `rt_native_fail`. A registered hook that declines also fails in
+   strict mode (`gen_src_bridge.py` emits the same guard after the hook).
+   Therefore no recompiled guest instruction executes in native mode.
+4. **The blocker is explicit.** `AppMain_WinMain @ 0x0048F530` has no native, so
+   the boot stops there with the fatal above. It stays a blocker until it is
+   implemented, verified and registered.
+5. **Zero guest x86 dispatches.** The native-mode boot records
+   `guest_calls=0`, emits no `guest x86 call` line, and reports
+   `src C11 execution summary: 0 calls`. `tests/test_native_mode.py` asserts all
+   of this plus the fatal blocker.
 
 ### Classification caveat — `crt-or-reserved` is an over-broad shared reason
 
