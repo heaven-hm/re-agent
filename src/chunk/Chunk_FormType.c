@@ -19,9 +19,10 @@
 unsigned int Chunk_FormType(Chunk * chunk)
 {
   rt_native_method_enter(0x004B7570u, "Chunk_FormType", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(chunk)));
-  GuestChunk *self = (GuestChunk *)igi_ptr((uintptr_t)(chunk));
-  if (self == 0) {
-    return (unsigned int)(0);
+  const GuestChunk *self = (const GuestChunk *)igi_ptr((uintptr_t)(chunk));
+
+  if (self == NULL) {
+    return 0;
   }
-  return (unsigned int)(self->form);
+  return self->form;
 }
