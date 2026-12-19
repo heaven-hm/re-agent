@@ -18,7 +18,5 @@
 void AIStationaryGun_Close(void)
 {
   rt_native_method_enter(0x004703F0u, "AIStationaryGun_Close", 0u);
-  TaskType_Free((uint16_t)(globalData_0053fec0));
-  return;
-
+  TaskType_Free(globalData_0053fec0);
 }
