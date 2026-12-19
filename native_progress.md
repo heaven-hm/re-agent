@@ -1076,3 +1076,37 @@ failures. Those need QVM/callback/heap/engine-state fixtures or runtime work —
 not test-lookup reconciliation — and no assertion was deleted or retail result
 faked. The curated primary differential gate remains 1445 passed / 412 skipped /
 1 strict-audit failure (the three recorded engine-state scratch cases).
+
+## Strict parity vector fix + Config_GetLanguageName dedicated test (2026-12-19, `develop`, Refs #19)
+
+Two small test-infra slices; no `src/`, `runtime/` or gate change, no promotion,
+no native count change (1,665 active hooks).
+
+* `tests/test_active_catalog_parity.py` vector 1: pure-scalar functions
+  (`arg_is_ptr == 0`) were given 4 KiB zeroed heap buffers as their scalar
+  arguments, contradicting the vector-1 comment ("0 for scalar indices") and
+  duplicating vector 2. Vector 1 now gives heap buffers only for pointer
+  params and `0` for scalar params (mixed functions already got `0` for their
+  scalar params; pure-scalar functions now match the comment).
+* New dedicated regression test `tests/native/test_Config_GetLanguageName.py`
+  (added to the CI py_compile list): locks the disassembly-verified contract
+  `eax = 0x0053331C + language * 0x10` for language 0..3 via `h.check`
+  (igi1 DIFF + Unicorn oracle). This also records the correct vector for the
+  strict-audit red case `0x00406320 config/Config_GetLanguageName`: with the
+  correct scalar vector both sides are IDENTICAL (base 0x0053331C,
+  stride 0x10).
+
+Command/result (real host pytest; the emu/Unicorn harness runs the same
+src-vs-retail comparison through `tests/emu.py`):
+
+```text
+python3 -m py_compile tests/test_active_catalog_parity.py \
+  tests/native/test_Config_GetLanguageName.py
+→ OK
+pytest tests/test_active_catalog_parity.py -q
+→ 2 passed in ~14.3s (strict audit: 0 mismatches)
+pytest tests/native/test_Config_GetLanguageName.py -q
+→ 1 passed in ~0.3s
+cmake --build build --target igi1
+→ exit 0
+```
