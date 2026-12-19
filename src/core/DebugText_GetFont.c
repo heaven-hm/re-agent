@@ -13,10 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "core.h"
-
 /* Guest-pointer slot holding the debug text font. */
 #define US_DEBUG_TEXT_FONT_ADDR 0x00A5EBD4u
+
+#include "core.h"
 
 void * DebugText_GetFont(void)
 {

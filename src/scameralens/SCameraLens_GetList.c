@@ -13,11 +13,11 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "scameralens.h"
-
 /* Guest-pointer slot resolved by SCameraLens_GetList. */
 #define US_SCAMERALENS_GETLIST_ADDR 0x0057C18Cu
 #define US_SCAMERALENS_GETLIST_OFFSET 0x0u
+
+#include "scameralens.h"
 
 void * SCameraLens_GetList(void)
 {

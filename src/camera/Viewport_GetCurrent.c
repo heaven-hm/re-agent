@@ -13,10 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "camera.h"
-
 /* Guest-pointer slot holding the current viewport. */
 #define US_VIEWPORT_PTR_ADDR 0x00A5EC68u
+
+#include "camera.h"
 
 Viewport * Viewport_GetCurrent(void)
 {

@@ -13,12 +13,12 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "physics.h"
-
 /* Physics object type table: 0x2D8-byte entries indexed by type id. Retail
  * computes edx*8 + 0x00A5EFE0 with edx = 91*index, i.e. index*0x2D8 bytes. */
 #define US_PHYSICS_OBJ_TYPE_BASE 0x00A5EFE0u
 #define US_PHYSICS_OBJ_TYPE_SIZE 0x2D8u
+
+#include "physics.h"
 
 PhysicsObjType * PhysicsObjType_Get(int intValue)
 {

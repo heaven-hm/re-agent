@@ -13,12 +13,12 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "config.h"
-
 /* Difficulty name strings: 0x10-byte entries; retail computes index<<4 +
  * 0x0053337C. */
 #define US_DIFFICULTY_NAMES_BASE 0x0053337Cu
 #define US_DIFFICULTY_NAME_SIZE 0x10u
+
+#include "config.h"
 
 const char * Config_GetDifficultyName(int intValue)
 {
