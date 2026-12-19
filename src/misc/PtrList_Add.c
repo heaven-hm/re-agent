@@ -15,16 +15,29 @@
  */
 #include "misc.h"
 
+/* Header of the guest PtrList written by PtrList_Add: the running item count
+ * lives at 0x08 and the guest-pointer items array starts at 0x14. */
+typedef struct GuestPtrList {
+    uint32_t magic;     /* 0x00 */
+    int32_t current;    /* 0x04 */
+    int32_t count;      /* 0x08 */
+    int32_t capacity;   /* 0x0C */
+    uint32_t magic2;    /* 0x10 */
+    uint32_t items[];   /* 0x14 */
+} GuestPtrList;
+
+_Static_assert(sizeof(GuestPtrList) == 0x14, "GuestPtrList");
+_Static_assert(offsetof(GuestPtrList, count) == 0x08, "GuestPtrList.count");
+_Static_assert(offsetof(GuestPtrList, items) == 0x14, "GuestPtrList.items");
+
 int PtrList_Add(PtrList * ptrList, void * dataPtr)
 {
   rt_native_method_enter(0x004B7430u, "PtrList_Add", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ptrList)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ptrList)))));
-  uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
-  int32_t intValue1;
+  GuestPtrList *list = (GuestPtrList *)igi_ptr((uintptr_t)(ptrList));
+  uint32_t dataAddr = (uint32_t)igi_guest_addr((const void *)igi_ptr((uintptr_t)(dataPtr)));
+  int32_t index = list->count;
 
-  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((length + 8))));
-  *((int32_t *)igi_ptr((uintptr_t)((length + 8)))) = intValue1 + 1;
-  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x14 + intValue1 * 4)))) = param;
-  return intValue1;
-
+  list->count = index + 1;
+  list->items[index] = dataAddr;
+  return index;
 }
