@@ -148,3 +148,8 @@ def test_native_mode_boot_terminates_with_diagnostic(tmp_path: Path) -> None:
             "(caller FDFDFD00): no registered native implementation") in proc.stderr
     assert "FATAL: native mode:" in proc.stderr
     assert ("cannot execute Crt_WinMainStartup @ 004A50F5") not in proc.stderr
+    # Strict-native policy: no guest x86 dispatch and no C11 native call ran
+    # before the blocker. (The CRT bootstrap itself is host code.)
+    assert "native execution policy: strict (guest game code forbidden)" in proc.stderr
+    assert "guest x86 call" not in proc.stderr
+    assert "src C11 execution summary: 0 calls" in proc.stderr
