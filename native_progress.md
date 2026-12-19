@@ -1110,3 +1110,17 @@ pytest tests/native/test_Config_GetLanguageName.py -q
 cmake --build build --target igi1
 → exit 0
 ```
+
+## ControlsMenu_LoadDefaults dedicated regression (2026-12-19, `develop`, Refs #19)
+
+`tests/native/test_ControlsMenu_LoadDefaults.py` (added to the CI py_compile
+list): zeroed config globals make the defaults loop a no-op, so the check
+locks no-fault behavior for a synthetic zeroed menu object (16-byte
+zeroed buffer). The strict audit's scratch vector faulted on synthetic
+menu-state inputs; with the zeroed config/menu state both sides are
+IDENTICAL.
+
+```text
+pytest tests/native/test_ControlsMenu_LoadDefaults.py -q
+→ 1 passed in ~0.3s
+```
