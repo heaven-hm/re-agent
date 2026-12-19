@@ -181,6 +181,7 @@ The test tree uses an IGI-RE-style layout:
 - `tests/fixtures/` — reusable game-state builders.
 - `tests/helpers/` — shared assertions and memory helpers.
 - A full pytest run writes `build/reports/test_report.json`, summarizing active native functions, generated native tests, passed/failed/skipped counts, module tests, runtime tests, and the unverified test list.
+- The same session writes `build/reports/diff_function_coverage.json`, a runtime per-function ledger separating `oracle_verified` (US retail Unicorn compared), `harness_identical` (src vs recompiled guest only), `fault`, `blocked_oracle`, `mismatch`, and `not_tested`. Use `python3 tools/diff_coverage_report.py [--list ...]` to inspect it; `IGI_DIFF_COVERAGE_MERGE=1` merges split sessions.
 - Top-level tests — runtime, ABI, instrumentation, catalog, and typed-global tests.
 
 - `tests/test_abi_analysis.py` - synthetic CFG/ABI cases: register inputs,
