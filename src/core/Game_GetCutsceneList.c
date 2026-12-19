@@ -15,9 +15,12 @@
  */
 #include "core.h"
 
+/* Guest-pointer slot holding the cutscene list head. */
+#define US_GAME_GETCUTSCENELIST_ADDR 0x0057BAB0u
+
 void * Game_GetCutsceneList(void)
 {
   rt_native_method_enter(0x004168F0u, "Game_GetCutsceneList", 0u);
-  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057bab0)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return (void *)igi_ptr((uintptr_t)globalData_0057bab0);
 }
