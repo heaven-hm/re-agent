@@ -13,11 +13,11 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "core.h"
-
 /* Guest-pointer slot resolved by AppContext_GetName. */
 #define US_APPCONTEXT_GETNAME_ADDR 0x005C8BD4u
 #define US_APPCONTEXT_GETNAME_OFFSET 0x0u
+
+#include "core.h"
 
 const char * AppContext_GetName(void)
 {

@@ -13,11 +13,11 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "menu.h"
-
 /* Guest-pointer slot resolved by ComputerHilight_GetList. */
 #define US_COMPUTERHILIGHT_GETLIST_ADDR 0x005BDC80u
 #define US_COMPUTERHILIGHT_GETLIST_OFFSET 0x0u
+
+#include "menu.h"
 
 QTaskList * ComputerHilight_GetList(void)
 {

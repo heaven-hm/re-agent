@@ -13,11 +13,11 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "menu.h"
-
 /* Guest-pointer slot resolved by Computer_GetCamera. */
 #define US_COMPUTER_GETCAMERA_ADDR 0x005BE2CCu
 #define US_COMPUTER_GETCAMERA_OFFSET 0x138u
+
+#include "menu.h"
 
 void * Computer_GetCamera(void)
 {

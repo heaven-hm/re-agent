@@ -13,10 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "human.h"
-
 /* Guest-pointer slot holding the human parameter table. */
 #define US_HUMAN_GETPARAMTABLE_ADDR 0x005BDC18u
+
+#include "human.h"
 
 void * Human_GetParamTable(void)
 {

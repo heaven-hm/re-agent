@@ -13,14 +13,14 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "menu.h"
-
 /* Computer objective table: a base-pointer slot whose object starts with a
  * 0x70-byte header, followed by 0xCC-byte objective entries. Retail returns
  * NULL when the base pointer is NULL. */
 #define US_COMPUTER_OBJECTIVE_BASE_ADDR 0x005BDC78u
 #define US_COMPUTER_OBJECTIVE_HEADER 0x70u
 #define US_COMPUTER_OBJECTIVE_SIZE 0xCCu
+
+#include "menu.h"
 
 Objective * ComputerObjective_Get(int intValue)
 {

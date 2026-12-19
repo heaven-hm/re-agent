@@ -13,10 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "object.h"
-
 /* Guest-pointer slot holding the mine list head. */
 #define US_MINE_LIST_ADDR 0x005BE3A8u
+
+#include "object.h"
 
 void * Mine_GetList(void)
 {

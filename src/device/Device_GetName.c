@@ -13,12 +13,12 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "device.h"
-
 /* Device table: 0x8C-byte entries; GetName returns the entry's name string.
  * Retail computes ecx*0x23 dwords (0x8C bytes) + 0x0094372C. */
 #define US_DEVICE_TABLE_BASE 0x0094372Cu
 #define US_DEVICE_SIZE 0x8Cu
+
+#include "device.h"
 
 const char * Device_GetName(int intValue)
 {

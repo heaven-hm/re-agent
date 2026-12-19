@@ -13,10 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "menu.h"
-
 /* Guest-pointer slot holding the active status screen. */
 #define US_STATUS_SCREEN_PTR_ADDR 0x005C8A48u
+
+#include "menu.h"
 
 StatusScreen * StatusScreen_Get(void)
 {

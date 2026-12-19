@@ -13,10 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "weapon.h"
-
 /* Guest-pointer slot holding the gun-holder list head. */
 #define US_GUN_HOLDER_LIST_ADDR 0x005BE330u
+
+#include "weapon.h"
 
 void * GunHolder_GetList(void)
 {

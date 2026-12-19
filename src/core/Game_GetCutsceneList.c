@@ -13,10 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "core.h"
-
 /* Guest-pointer slot holding the cutscene list head. */
 #define US_GAME_GETCUTSCENELIST_ADDR 0x0057BAB0u
+
+#include "core.h"
 
 void * Game_GetCutsceneList(void)
 {

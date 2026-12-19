@@ -13,10 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "graph.h"
-
 /* Guest-pointer slot holding the graph parameter table. */
 #define US_GRAPH_GETPARAMTABLE_ADDR 0x00A76D10u
+
+#include "graph.h"
 
 void * Graph_GetParamTable(void)
 {

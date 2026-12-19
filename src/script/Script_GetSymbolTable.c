@@ -13,11 +13,11 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "script.h"
-
 /* Guest-pointer slot resolved by Script_GetSymbolTable. */
 #define US_SCRIPT_GETSYMBOLTABLE_ADDR 0x00A43E88u
 #define US_SCRIPT_GETSYMBOLTABLE_OFFSET 0x0u
+
+#include "script.h"
 
 SymbolTable * Script_GetSymbolTable(void)
 {

@@ -13,11 +13,11 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "menu.h"
-
 /* Guest-pointer slot resolved by ComputerMenu_Get. */
 #define US_COMPUTERMENU_GET_ADDR 0x005BE2B0u
 #define US_COMPUTERMENU_GET_OFFSET 0x0u
+
+#include "menu.h"
 
 ComputerMenu * ComputerMenu_Get(void)
 {
