@@ -15,9 +15,11 @@
  */
 #include "config.h"
 
+/* Number of bindable actions the input configuration knows about. */
+#define CONFIG_ACTION_COUNT 0x1b
+
 int Config_GetActionCount(void)
 {
   rt_native_method_enter(0x004062B0u, "Config_GetActionCount", 0u);
-  return (int)(0x1b);
-
+  return CONFIG_ACTION_COUNT;
 }
