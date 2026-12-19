@@ -21,6 +21,8 @@ def test_Game_IsRaining(h) -> None:
             mem={GLOBAL_ADDR: struct.pack("<B", value)},
             watch={GLOBAL_ADDR: 1},
         )
-        assert (res.eax & 0xFF) == (value & 0xFF), (
-            f"global={value:#02x}: eax={res.eax & 0xFFFFFFFF:#x}"
+        # The 32-bit ABI return is fully defined, so compare every eax bit
+        # against the Unicorn oracle instead of only the global's width.
+        assert res.eax == res.retail_eax, (
+            f"global={value:#02x}: eax={res.eax:#x} oracle={res.retail_eax:#x}"
         )
