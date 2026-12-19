@@ -166,10 +166,55 @@ def render(name: str, addr: int, src: str, gaddr: int, width: int, kind: str,
     return head + body
 
 
+def classify_branch(src_path: Path) -> tuple[str, int] | None:
+    """Broad shape: void args, one global, no callees/igi_ptr/struct access.
+
+    Control flow is allowed; the generated test is a boundary-value sweep whose
+    only assertion is the differential harness comparison.
+    """
+    text = src_path.read_text(errors="replace")
+    ent = ENTER_RE.search(text)
+    if not ent:
+        return None
+    includes = list(INCLUDE_RE.finditer(text))
+    body = text[includes[-1].end():] if includes else text
+    sig = re.search(r"[A-Za-z_][\w\s\*]*?\b\w+\s*\(\s*void\s*\)\s*\{", body)
+    if not sig:
+        return None
+    body = body[sig.end():]
+    body = re.sub(r"rt_native_method_enter\s*\([^;]*\)\s*;", "", body, count=1)
+    if "igi_ptr" in body or "->" in body:
+        return None
+    tokens = re.findall(r"[A-Za-z_]\w*", body)
+    globs = sorted({t for t in tokens if t.startswith("globalData_")})
+    if len(globs) != 1:
+        return None
+    return ("sweep", int(ent.group(1), 16), globs[0])
+
+
+def render_sweep(name: str, addr: int, src: str, gaddr: int, width: int) -> str:
+    mask = (1 << (width * 8)) - 1
+    head = DOC.format(
+        name=name, addr=addr, src=src, width=width, gaddr=gaddr,
+        what=f"Boundary sweep over the {width}-byte US global at 0x{gaddr:08X}; the only assertion is the differential comparison.",
+    )
+    body = f'''
+def test_{name}(h) -> None:
+    for value in ({", ".join(f"0x{v:0{width * 2}X}" for v in WIDTH_CASES[width])}):
+        h.check(
+            "{name}",
+            mem={{GLOBAL_ADDR: struct.pack("{PACK[width]}", value & {mask:#x})}},
+            watch={{GLOBAL_ADDR: {width}}},
+        )
+'''
+    return head + body
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--broad", action="store_true")
     args = ap.parse_args()
 
     active = [
@@ -185,15 +230,26 @@ def main() -> int:
         out = ROOT / "tests" / "native" / f"test_{name}.py"
         if out.exists() or not src_path.exists():
             continue
-        info = classify(src_path)
-        if not info:
-            continue
-        kind, gname, addr, ret_type, assigned = info
-        width = layout.get(gname, 0)
-        if width not in WIDTH_CASES:
-            continue
-        gaddr = int(gname.rsplit("_", 1)[1], 16)
-        generated.append((out, render(name, addr, rel, gaddr, width, kind, ret_type, assigned)))
+        if args.broad:
+            info = classify_branch(src_path)
+            if not info:
+                continue
+            _kind, addr, gname = info
+            width = layout.get(gname, 0)
+            if width not in WIDTH_CASES:
+                continue
+            gaddr = int(gname.rsplit("_", 1)[1], 16)
+            generated.append((out, render_sweep(name, addr, rel, gaddr, width)))
+        else:
+            info = classify(src_path)
+            if not info:
+                continue
+            kind, gname, addr, ret_type, assigned = info
+            width = layout.get(gname, 0)
+            if width not in WIDTH_CASES:
+                continue
+            gaddr = int(gname.rsplit("_", 1)[1], 16)
+            generated.append((out, render(name, addr, rel, gaddr, width, kind, ret_type, assigned)))
         if args.limit and len(generated) >= args.limit:
             break
 
