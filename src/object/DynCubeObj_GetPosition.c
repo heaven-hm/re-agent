@@ -15,8 +15,11 @@
  */
 #include "object.h"
 
+/* Byte offset of the embedded position inside a dynamic-cube object. */
+#define DYN_CUBE_POSITION_OFFSET 0x20
+
 int32_t DynCubeObj_GetPosition(int32_t object)
 {
   rt_native_method_enter(0x004C3440u, "DynCubeObj_GetPosition", 1u, (uint64_t)(uint32_t)(object));
-  return object + 0x20;
+  return object + DYN_CUBE_POSITION_OFFSET;
 }
