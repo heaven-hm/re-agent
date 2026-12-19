@@ -1877,4 +1877,14 @@ _Static_assert(sizeof(GuestMoviePlayFlags) == 0x02, "GuestMoviePlayFlags");
 _Static_assert(offsetof(GuestMoviePlayFlags, flag70) == 0x00, "GuestMoviePlayFlags.flag70");
 _Static_assert(offsetof(GuestMoviePlayFlags, flag71) == 0x01, "GuestMoviePlayFlags.flag71");
 
+/* render/ScreenGrab_IsActive: adjacent screen-grab flag bytes. */
+#define US_SCREENGRAB_FLAGS_ADDR 0x00A70C5Au
+typedef struct GuestScreenGrabFlags {
+    uint8_t flag5A;   /* 0x00: 0x00A70C5A */
+    uint8_t flag5B;   /* 0x01: 0x00A70C5B */
+} GuestScreenGrabFlags;
+_Static_assert(sizeof(GuestScreenGrabFlags) == 0x02, "GuestScreenGrabFlags");
+_Static_assert(offsetof(GuestScreenGrabFlags, flag5A) == 0x00, "GuestScreenGrabFlags.flag5A");
+_Static_assert(offsetof(GuestScreenGrabFlags, flag5B) == 0x01, "GuestScreenGrabFlags.flag5B");
+
 #endif
