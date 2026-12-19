@@ -15,19 +15,20 @@
  */
 #include "misc.h"
 
+#define FRAME_ARENA_BASE 0x684118u
+
 void * Frame_Alloc(int intValue)
 {
   rt_native_method_enter(0x00497800u, "Frame_Alloc", 1u, (uint64_t)(uint32_t)(intValue));
   int32_t size = (int32_t)(intValue);
-  int32_t intValue1;
-  uint32_t uintValue2;
+  int32_t frame = globalData_006e5b98;
 
-  intValue1 = globalData_006e5b98;
+  /* Bump allocator: advance the cursor, track the high-water mark, and hand
+   * back the previous cursor as a guest pointer. */
   globalData_006e5b98 = globalData_006e5b98 + size;
-  uintValue2 = globalData_006e5b98 - 0x684118;
-  if (globalData_006e5ba0 < uintValue2) {
-    globalData_006e5ba0 = uintValue2;
+  uint32_t used = globalData_006e5b98 - FRAME_ARENA_BASE;
+  if (globalData_006e5ba0 < used) {
+    globalData_006e5ba0 = used;
   }
-  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(intValue1)))));
-
+  return (void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(frame))));
 }
