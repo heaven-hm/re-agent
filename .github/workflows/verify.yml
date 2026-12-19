@@ -115,6 +115,58 @@ jobs:
             cc -std=gnu11 -c -Iruntime/include -Ishim/include -I/tmp/igi_gen $SDL_CFLAGS "$f" -o /tmp/igi_gen/obj.o
           done
 
+  pytest:
+    # The full pytest needs the retail IGI.EXE (differential harness) and a
+    # built igi1 (cmake -DIGI_EXE + build). On public CI (no IGI.EXE) the
+    # game-dependent tests are reported unavailable, not run.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+
+      - name: Install Python test dependencies
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Install SDL2 (Linux)
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev libgl1-mesa-dev ninja-build pkg-config
+
+      - name: Locate retail IGI.EXE (required for the full pytest)
+        id: exe
+        run: |
+          EXE="${IGI_EXE:-}"
+          if [ -z "$EXE" ] && [ -f "$HOME/Downloads/IGI/IGI.EXE" ]; then EXE="$HOME/Downloads/IGI/IGI.EXE"; fi
+          if [ -n "$EXE" ] && [ -f "$EXE" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "exe=$EXE" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configure and build igi1 (requires the retail IGI.EXE)
+        if: steps.exe.outputs.found == 'true'
+        run: |
+          cmake -S . -B build -G Ninja -DIGI_EXE="$EXE"
+          cmake --build build --parallel
+        env:
+          EXE: ${{ steps.exe.outputs.exe }}
+
+      - name: Verify igi1 was built
+        if: steps.exe.outputs.found == 'true'
+        run: test -x build/igi1
+
+      - name: Run the full pytest suite (requires build/igi1 and the retail IGI.EXE)
+        if: steps.exe.outputs.found == 'true'
+        run: python3 -m pytest tests/ -q
+
+      - name: Full pytest unavailable (retail IGI.EXE not found)
+        if: steps.exe.outputs.found != 'true'
+        run: echo "US retail IGI.EXE not found; game-dependent differential tests unavailable (skipped)."
+
   windows-mingw:
     name: host-compile (windows-mingw64)
     runs-on: windows-latest
