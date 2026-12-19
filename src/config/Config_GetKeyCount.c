@@ -15,9 +15,11 @@
  */
 #include "config.h"
 
+/* Number of scancodes the key-binding table covers. */
+#define CONFIG_KEY_COUNT 0x7f
+
 int Config_GetKeyCount(void)
 {
   rt_native_method_enter(0x00406270u, "Config_GetKeyCount", 0u);
-  return (int)(0x7f);
-
+  return CONFIG_KEY_COUNT;
 }
