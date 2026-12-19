@@ -19,7 +19,7 @@
 int Human_GetTeam(Human * human)
 {
   rt_native_method_enter(0x00463130u, "Human_GetTeam", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)));
-  GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
-  return self->team;
+  const GuestHuman *self = (const GuestHuman *)igi_ptr((uintptr_t)(human));
 
+  return self->team;
 }
