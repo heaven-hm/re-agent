@@ -15,29 +15,49 @@
  */
 #include "keyboard.h"
 
+#define VK_CONTROL 0x11u
+#define VK_MENU 0x12u
+#define VK_PRIOR 0x21u
+#define VK_NEXT 0x22u
+#define VK_LEFT 0x25u
+#define VK_UP 0x26u
+#define VK_RIGHT 0x27u
+#define VK_DOWN 0x28u
+
+/* LPARAM bit layout: scan code in bits 16-22, E0-extended prefix in bit 24. */
+#define LPARAM_SCAN_CODE_MASK 0x007F0000u
+#define LPARAM_EXTENDED_FLAG 0x01000000u
+#define DIK_EXTENDED 0x80u
+
 int Keyboard_VKToDIK(WPARAM wparamValue, LPARAM lparamValue)
 {
   rt_native_method_enter(0x00490190u, "Keyboard_VKToDIK", 2u, (uint64_t)(uint32_t)(wparamValue), (uint64_t)(uint32_t)(lparamValue));
   uint32_t virtualKey = (uint32_t)(wparamValue);
   uint32_t lparam = (uint32_t)(lparamValue);
-  switch(virtualKey) {
-  case 0x11:
-  case 0x12:
-    return (int)((int32_t)((int32_t)lparam >> 1 & 0x800000U | lparam & 0x7f0000) >> 0x10);
-  default:
-    return (int)((int32_t)lparam >> 0x10 & 0x7f);
-  case 0x21:
-    return (int)(0xc9);
-  case 0x22:
-    return (int)(0xd1);
-  case 0x25:
-    return (int)(0xcb);
-  case 0x26:
-    return (int)(200);
-  case 0x27:
-    return (int)(0xcd);
-  case 0x28:
-    return (int)(0xd0);
+  uint32_t scanCode = (lparam & LPARAM_SCAN_CODE_MASK) >> 16;
+  uint32_t extendedScanCode = scanCode;
+  if ((lparam & LPARAM_EXTENDED_FLAG) != 0) {
+    extendedScanCode |= DIK_EXTENDED;
   }
 
+  switch (virtualKey) {
+  case VK_CONTROL:
+  case VK_MENU:
+    /* Ctrl/Alt report the E0 prefix as DIK bit 7. */
+    return (int)(extendedScanCode);
+  case VK_PRIOR:
+    return 0xC9;
+  case VK_NEXT:
+    return 0xD1;
+  case VK_LEFT:
+    return 0xCB;
+  case VK_UP:
+    return 0xC8;
+  case VK_RIGHT:
+    return 0xCD;
+  case VK_DOWN:
+    return 0xD0;
+  default:
+    return (int)(scanCode);
+  }
 }
