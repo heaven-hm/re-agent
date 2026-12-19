@@ -1781,4 +1781,31 @@ _Static_assert(sizeof(GuestPlayerProfile) == US_PROFILE_STRIDE, "GuestPlayerProf
 _Static_assert(offsetof(GuestPlayerProfile, keyCount) == US_PROFILE_KEYCOUNT_OFFSET,
                "GuestPlayerProfile.keyCount");
 
+/* game managed event flag bytes (US 0x00539540). The Game_GetEvent* leaf
+ * getters each return one byte of this block; events 5 and 10 have no active
+ * accessor in this build. Kept as individual bytes to preserve the exact
+ * original access width and addresses. */
+#define US_GAME_EVENT_FLAGS_BASE 0x00539540u
+
+typedef struct GuestGameEventFlags {
+    uint8_t event0;   /* 0x00: 0x00539540 */
+    uint8_t event1;   /* 0x01: 0x00539541 */
+    uint8_t event2;   /* 0x02: 0x00539542 */
+    uint8_t event3;   /* 0x03: 0x00539543 */
+    uint8_t event4;   /* 0x04: 0x00539544 */
+    uint8_t event5;   /* 0x05: 0x00539545 */
+    uint8_t event6;   /* 0x06: 0x00539546 */
+    uint8_t event7;   /* 0x07: 0x00539547 */
+    uint8_t event8;   /* 0x08: 0x00539548 */
+    uint8_t event9;   /* 0x09: 0x00539549 */
+    uint8_t event10;  /* 0x0A: 0x0053954A */
+    uint8_t event11;  /* 0x0B: 0x0053954B */
+    uint8_t event12;  /* 0x0C: 0x0053954C */
+    uint8_t event13;  /* 0x0D: 0x0053954D */
+    uint8_t event14;  /* 0x0E: 0x0053954E */
+} GuestGameEventFlags;
+_Static_assert(sizeof(GuestGameEventFlags) == 0x0F, "GuestGameEventFlags");
+_Static_assert(offsetof(GuestGameEventFlags, event0) == 0x00, "GuestGameEventFlags.event0");
+_Static_assert(offsetof(GuestGameEventFlags, event14) == 0x0E, "GuestGameEventFlags.event14");
+
 #endif
