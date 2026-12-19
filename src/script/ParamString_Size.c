@@ -18,19 +18,19 @@
 void ParamString_Size(char * text, int * intPtr)
 {
   rt_native_method_enter(0x004F0380u, "ParamString_Size", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
-  char * field = (char *)igi_ptr((uintptr_t)(text));
-  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
-  char charValue1;
-  uint32_t uintValue2;
+  char *cursor = (char *)igi_ptr((uintptr_t)(text));
+  uint32_t *size = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
+  uint32_t remaining = 0xFFFFFFFFu;
+  char ch;
 
-  uintValue2 = 0xffffffff;
+  /* Bounded strlen: counts the terminating NUL too, and stops after 4 GiB. */
   do {
-    if (uintValue2 == 0) break;
-    uintValue2 = uintValue2 - 1;
-    charValue1 = *field;
-    field = field + 1;
-  } while (charValue1 != '\0');
-  *size = ~uintValue2;
-  return;
-
+    if (remaining == 0) {
+      break;
+    }
+    remaining--;
+    ch = *cursor;
+    cursor++;
+  } while (ch != '\0');
+  *size = ~remaining;
 }
