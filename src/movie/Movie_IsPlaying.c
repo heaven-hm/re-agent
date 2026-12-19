@@ -14,11 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "movie.h"
+#include "../us_guest_types.h"
 
 uint32_t Movie_IsPlaying(void)
 {
   rt_native_method_enter(0x00491220u, "Movie_IsPlaying", 0u);
-  if ((globalData_005c8e71 == '\0') && (globalData_005c8e70 == '\0')) {
+  const GuestMoviePlayFlags *flags =
+      (const GuestMoviePlayFlags *)(g_mem + US_MOVIE_PLAY_FLAGS_ADDR);
+  if (flags->flag71 == 0 && flags->flag70 == 0) {
     return 0;
   }
   return 1;
