@@ -18,8 +18,7 @@
 void Script_SetWarningLevel(int intValue)
 {
   rt_native_method_enter(0x004B8970u, "Script_SetWarningLevel", 1u, (uint64_t)(uint32_t)(intValue));
-  uint32_t level = (uint32_t)(intValue);
-  globalData_00a96598 = level;
+  globalData_00a96598 = (uint32_t)intValue;
   return;
 
 }
