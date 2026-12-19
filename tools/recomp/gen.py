@@ -1865,9 +1865,9 @@ class FuncGen:
                 if reg == 0:
                     return ['fpush(c, PRDF32(%s));' % ep]
                 if reg == 2:
-                    return ['PWRF32(%s, ST(0));' % ep]
+                    return ['rt_fst32(c->fcw, %s, ST(0));' % ep]
                 if reg == 3:
-                    return ['PWRF32(%s, ST(0)); fpop(c);' % ep]
+                    return ['rt_fst32(c->fcw, %s, ST(0)); fpop(c);' % ep]
                 if reg == 4:
                     return ['XSPILL; rt_fldenv(c, %s); XRELOAD;' % ea]
                 if reg == 5:

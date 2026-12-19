@@ -104,6 +104,23 @@ static inline double rt_ldf64(const uint8_t *p) { double v; memcpy(&v, p, 8); re
 static inline void rt_stf32(uint8_t *p, double v) { float t = (float)v; memcpy(p, &t, 4); }
 static inline void rt_stf64(uint8_t *p, double v) { memcpy(p, &v, 8); }
 
+/* fst/fstp m32: the x87 rounds to single precision with the control word's
+ * rounding mode (bits 10-11), while a C cast always rounds to nearest.  The
+ * double is the current guest value; directed modes move one ulp when the
+ * nearest float lies on the wrong side. */
+static inline void rt_fst32(uint32_t fcw, uint8_t *p, double v)
+{
+    float f = (float)v;
+    if ((fcw & 0x0C00u) != 0 && !isnan(v) && (double)f != v) {
+        switch ((fcw >> 10) & 3u) {
+        case 1: if ((double)f > v) f = nextafterf(f, -INFINITY); break;   /* round down */
+        case 2: if ((double)f < v) f = nextafterf(f, INFINITY); break;    /* round up */
+        default: if (fabs((double)f) > fabs(v)) f = nextafterf(f, 0.0f); break; /* truncate */
+        }
+    }
+    memcpy(p, &f, 4);
+}
+
 /* By host pointer (the generator folds small displacements into the pointer). */
 #define PRD8(p) ((uint32_t)*(p))
 #define PRD16(p) rt_ld16(p)
