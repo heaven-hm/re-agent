@@ -14,12 +14,19 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "misc.h"
+
+#define ALIAS_TABLE 0x009423C0u
+#define ALIAS_TABLE_END 0x00943640u
+#define ALIAS_ENTRY_BYTES 0x94u
+
 void Alias_Clear(void)
 {
   rt_native_method_enter(0x004B12D0u, "Alias_Clear", 0u);
-  uint32_t *slot = (uint32_t *)igi_ptr((uintptr_t)(0x009423c0u));
-  while ((uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(slot)))) < 0x00943640u) {
-    *slot = 0;
-    slot += 0x25;
+  uint8_t *entry = (uint8_t *)igi_ptr((uintptr_t)(ALIAS_TABLE));
+
+  /* Zero the first word of every fixed-size entry until the table end. */
+  while ((uint32_t)(uintptr_t)entry < ALIAS_TABLE_END) {
+    *(uint32_t *)entry = 0;
+    entry += ALIAS_ENTRY_BYTES;
   }
 }
