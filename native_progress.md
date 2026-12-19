@@ -19,7 +19,7 @@ verification status for every new native.
 | Blocked functions | 4058 |
 | Remaining unresolved functions | 4058 |
 
-Current active C11 natives: **1666** (`build/gen/active_src_files.txt`).
+Current active C11 natives: **1668** (`build/gen/active_src_files.txt`).
 The 4058 blocked functions are the catalog-only files reported in
 `build/gen/src_native_rejections.json` (primary stage/reason per file). They
 stay in the unresolved inventory; none of them is registered as an active
@@ -328,6 +328,121 @@ descriptive variable names, typed guest-layout views from
 remains the authority; global addresses, structure offsets, signatures and
 side effects were checked against the US build through the differential tests.
 
+## x87 native support and first promoted x87 natives (2026-12-19, `issue21-x87-native`, Refs #21)
+
+Instruction-level x87 support is inventoried and differentially verified.
+This is **partial x87 translation**: the matrix proves decoding coverage and the
+differential harness proves the tested instruction forms, but the model uses
+`double` registers and approximates precision control, exception flags and the
+tag word. Promotion is per function and only claims the semantics its test
+exercises (recorded in `tools/x87_verified_functions.txt`).
+
+- `tools/recomp/x87_matrix.py` classifies every x87 instruction in the US retail
+  executable through the same `emit_x87` path the C11 generator uses.
+  `docs/X87_SUPPORT.md` is the checked-in matrix; regenerate it with
+  `python3 tools/recomp/x87_matrix.py IGI.EXE --json build/gen/x87_support_matrix.json --markdown docs/X87_SUPPORT.md`.
+  The current executable has 75,413 x87 instructions in 1,452 functions across
+  49 mnemonics, and every one has a C11 translation (0 unsupported).
+- Guest x87 state lives in `Ctx` (`runtime/include/recomp.h`): eight stack
+  registers in physical order plus `ftop`, `fcw` and `fsw`. Registers are
+  `double` (`x87_t`); this is **not** a full 80-bit x87 register implementation
+  and is documented as such. Precision control (24/53/64-bit) is not modelled;
+  the control word's rounding mode is honoured for `fst`/`fstp` m32 stores
+  (`rt_fst32`).
+- Stack-depth analysis (`FuncGen.fpu_flow`) tracks the x87 depth across blocks,
+  calls, returns and merge points, fails closed (`TOP`) when a callee's effect is
+  unknown, and switches to a dynamic context-backed stack when static depths
+  conflict. Functions must have a proven, balanced (0) stack effect to be
+  eligible for promotion.
+- `tools/recomp/difftest.py` executes each x87 instruction form used by the exe
+  in the generated C and in Unicorn from identical random states (FPU stack,
+  control word, memory) and compares stack depth, condition codes, register
+  values and memory. `--x87-only` restricts it to x87 forms; the pytest wrapper
+  is `tests/test_x87_difftest.py`.
+- Known oracle divergence: Unicorn/QEMU does not complete `fyl2x` on a negative
+  ST(0) with the invalid-operation exception masked (it leaves the stack
+  untouched), while the architecture returns the QNaN indefinite and pops. The
+  random generator tests the defined domain; the divergence is documented in
+  `docs/X87_SUPPORT.md`.
+- Promotion: a `uses-x87` ABI rejection is waived only for functions listed in
+  `tools/x87_verified_functions.txt`, and an entry is only added after
+  `tests/test_x87_native_batch.py` passes. Every other classifier check
+  (register inputs, stdcall, segments, narrow stack parameters) still applies.
+
+### Vec3d_Equal
+
+```text
+Address: 0x004B3360
+Function: Vec3d_Equal
+Implementation source: src/core/Vec3d_Equal.c
+Dedicated test file: tests/test_x87_native_batch.py
+Differential result: PASS (x87 manifest + NaN/signed-zero/infinity edge cases; C11 src vs US retail x86 through Unicorn)
+ABI verification: PASS (cdecl-clean apart from the waived uses-x87 reason; balanced x87 stack effect proven by FuncGen.fpu_flow)
+Registration status: active native (build/gen/active_src_files.txt; listed in tools/x87_verified_functions.txt)
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none; the source reproduces the x87 C3 test with igi_x87_equal
+  (the retail code treats unordered compares as equal)
+```
+
+### Vec3d_IsZero
+
+```text
+Address: 0x004B3320
+Function: Vec3d_IsZero
+Implementation source: src/core/Vec3d_IsZero.c
+Dedicated test file: tests/test_x87_native_batch.py
+Differential result: PASS (x87 manifest + NaN/signed-zero edge cases; C11 src vs US retail x86 through Unicorn)
+ABI verification: PASS (cdecl-clean apart from the waived uses-x87 reason; balanced x87 stack effect proven by FuncGen.fpu_flow)
+Registration status: active native (build/gen/active_src_files.txt; listed in tools/x87_verified_functions.txt)
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none; the source reproduces the x87 C3 test with igi_x87_equal
+```
+
+### MipMapControl_Create
+
+```text
+Address: 0x0051EE80
+Function: MipMapControl_Create
+Implementation source: src/misc/MipMapControl_Create.c
+Dedicated test file: tests/test_x87_native_batch.py
+Differential result: PASS (x87 manifest; C11 src vs US retail x86 through Unicorn)
+ABI verification: PASS (cdecl-clean apart from the waived uses-x87 reason; balanced x87 stack effect proven by FuncGen.fpu_flow)
+Registration status: active native (build/gen/active_src_files.txt; listed in tools/x87_verified_functions.txt)
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none; the single x87 pair is fld m32/fstp m32 of the same value (exact)
+```
+
+Not promoted, with the precise evidence:
+
+- `Human_ParamChangedHandler` (0x0045F890) stays rejected, for two independent
+  reasons.
+  1. The x87 stack effect is unprovable. The chain is
+     `Human_ParamChangedHandler` -> `BoneObj_Update` (0x004D38C0) ->
+     `0x004D3A90` -> `0x004D3F50`. `BoneObj_Update`'s own body is balanced on
+     both branches (entry depth 0 at the callee and at its `ret`), and
+     `0x004D3A90` is balanced too (summary 0 when its callees are assumed
+     neutral), but `0x004D3F50` makes two indirect calls through function
+     pointers (`call [esi+0x18]` at 0x004D3F9D and `call [esi+8]` at
+     0x004D3FCF) whose x87 return convention is unknown. Right after the first
+     call, `fstp dword [esp+0x64]` stores the return value; a merge then sees
+     depth -1 on that path and 0 on the path that skips the call, which only
+     agrees if the call returns one value. That cannot be proven statically, so
+     the analysis correctly fails closed with `TOP`.
+  2. The body has a `multi-level-ptr` safety rejection (`(void **)` cast at the
+     `BoneDynCubeObj_SetModel` call), independent of x87.
+
+  The recovered `Matrix_SetRotZ(..., (float)(world))` was wrong: retail passes
+  the bit pattern of the value loaded from +0xF8. It now uses `igi_bits_float`
+  (bit reinterpretation), and `tests/native/test_Human_ParamChangedHandler.py`
+  is the dedicated differential test, which skips until the function becomes
+  active. The trial waiver run (temporary ledger entries, reverted) confirmed
+  the x87 reason is waived but the safety reasons are not.
+- `FPU_SetTruncate` (0x00498460) stays rejected. Its x87 form is supported and
+  its stack effect is proven, but the recovered body reads an uninitialized
+  `inFPUControlWord` and stores `inFPUControlWord | 0xC00` into the guest
+  control-word global. A faithful implementation needs the live guest x87
+  control word, which source natives cannot read.
+
 ## Manifest hygiene
 
 `tools/us_verified_native_batch.txt` has 114 active verified entries and matches the active native table (`tests/test_us_native_batch.py` passes for every entry). Functions that need custom guest-memory fixtures are verified by their dedicated test file and pass the safety/ABI gate directly, so they do not need a relaxed manifest entry.
@@ -408,7 +523,7 @@ Blocked functions by primary stage/reason (counts from
 
 | Primary reason | Count |
 | --- | ---: |
-| uses-x87 | 823 |
+| uses-x87 | 821 |
 | stack-frame-pseudo-locals | 550 |
 | uses-CodePointer | 481 |
 | uses-extraOut | 364 |
@@ -1232,3 +1347,153 @@ tests/native/test_Human_GetType.py .. tests/native/test_Graph_GetType.py
 
 Active count unchanged (1,665); behavior-preserving Workstream-C refactor plus
 new Workstream-B differential tests, not a promotion.
+
+## Runtime differential coverage ledger + Flow/GameScreen/Level fixtures (2026-12-19, `develop`, Refs #19)
+
+Added a runtime per-function differential coverage ledger (no promotion, no ABI
+or gate changes):
+
+- `tests/coverage_registry.py` records every `Emu.diff` / `Emu.call_src`
+  outcome and every Unicorn oracle result observed by `Harness.check`;
+  `tests/emu.py`, `tests/harness.py`, `tests/unicorn_oracle.py`, and
+  `tests/conftest.py` feed it. `tests/conftest.py` writes the ledger to
+  `build/reports/diff_function_coverage.json` and includes its totals in
+  `build/reports/test_report.json`.
+- `tests/test_coverage_registry.py` unit-tests the classification/merge rules
+  (6 passed); `tools/diff_coverage_report.py` summarizes or lists
+  `not_tested` / `faults` / `mismatches` / `blocked_oracle` / `partial`.
+  `IGI_DIFF_COVERAGE_MERGE=1` merges split pytest sessions.
+- Status separation stays honest: `oracle_verified` requires a real US retail
+  Unicorn comparison; `harness_identical` means src == recompiled guest without
+  an external oracle result; a src runtime fault is recorded as `fault`, not as
+  a behavioral mismatch.
+
+Full native sweep plus focused fixture verification:
+
+```text
+IGI_DIFF_COVERAGE_MERGE=1 pytest tests/native/ -q
+→ 1326 passed, 412 skipped (before the new fixture files)
+pytest tests/native/ -q   # after the 11 new fixture files below
+→ 1337 passed, 412 skipped in 114.83s
+pytest tests/test_active_catalog_parity.py tests/test_unicorn_parity.py tests/test_coverage_registry.py -q
+→ 9 passed in 80.26s
+python3 tools/diff_coverage_report.py
+→ active_functions 1665; oracle_verified 1283; harness_identical 137;
+  fault 243; mismatch 0; blocked_oracle 0; not_tested 2;
+  with_dedicated_tests 83; with_generated_fixtures_only 1580
+```
+
+The two `not_tested` entries are `core/LevelLoad` and
+`graphstream/GraphStream_ReadBlob` (engine resource/file fixtures still
+missing, matching the existing `tests/test_new_active_functions.py` gap list).
+The 243 `fault` entries are functions where every attempted synthetic case
+faulted before a comparable differential result (mostly the generated
+zero/ones/rand default cases); they are not claimed as verified. No
+(functional) mismatch was found in this sweep.
+
+Eleven new dedicated fixture tests (each its own `tests/native/test_*.py`,
+one function per file, added to the CI py_compile list) close synthetic-state
+gaps for simple accessors by constructing valid guest globals/objects:
+
+- `Flow_GetFps`, `Flow_GetRenders`, `Flow_GetScreen`, `Flow_SetRequest`,
+  `Flow_PauseBegin` (nested count>0 path), `Flow_PauseEnd` (nested count>1
+  path), `Game_GetWorld`, `Game_IsPaused`, `GameScreen_GetView`,
+  `Level_GetTick`, `LevelFlow_IsComplete`.
+- Reads/writes are checked against US retail through `h.check` (eax plus
+  watched guest memory); each file passes individually (`1 passed` each).
+  `Flow_PauseBegin`/`Flow_PauseEnd` still document the Timer_GetMs ->
+  Win32 GetTickCount branch as oracle-blocked because the Unicorn oracle does
+  not model that import.
+
+Accompanying behavior-preserving readability refactor in the same slice:
+
+- `src/us_guest_types.h`: added `us_guest_read_u32_global()` helper, typed
+  `GuestFlow.pauseAccum` at offset `0x50`, and named US global-slot constants
+  (`US_FLOW_PTR_ADDR`, `US_FLOW_PAUSE_START_ADDR`, `US_FLOW_PAUSE_COUNT_ADDR`,
+  `US_GAME_PTR_ADDR`, `US_LEVEL_PTR_ADDR`, `US_LEVEL_FLOW_PTR_ADDR`).
+- `Flow_GetFps/Renders/Screen/SetRequest/PauseBegin/PauseEnd`,
+  `Game_GetWorld`, `Game_IsPaused`, `Level_GetTick`,
+  `LevelFlow_IsComplete`: replaced raw `globalData_*`/pointer arithmetic with
+  typed guest views/global reads. Signatures, addresses, and behavior are
+  unchanged.
+
+```text
+tools/check_compile.sh <11 changed sources>
+→ 11 files checked, 0 failed
+python3 tools/verify_sources.py
+→ all gates ok
+cmake --build build --target igi1
+→ exit 0
+pytest tests/native/test_Flow_GetFps.py .. tests/native/test_LevelFlow_IsComplete.py \
+  tests/modules/test_flow.py tests/modules/test_core_state.py -q
+→ 15 passed in 1.05s
+```
+
+## Native-mode boot slice: strict host service for the CRT startup anchor (Refs #19)
+
+Native mode first stopped at the PE entry: `cannot execute Crt_WinMainStartup
+@ 004A50F5 (caller FDFDFD00): no registered native implementation`
+(`tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic`
+locked that fatal). The anchor is reserved (`stage=reserved`,
+`primary_reason=crt-or-reserved`, `addressable=false`) with unresolved CRT
+internals, so the recompiled guest entry wall rejects it in strict native
+mode.
+
+Implemented an explicit, audited host service for the anchor (no force
+promotion of the reserved body, no stubbed WinMain, no guest-fallback hole):
+
+- New `runtime/src/crt_startup.c`: `rt_crt_host_anchor_lookup()` maps the
+  anchor address `0x004A50F5` and `rt_crt_host_winmain_startup()` performs
+  the Stage-0 bootstrap from the recovered body + `docs/CRT_STARTUP_DEPENDENCY_MAP.md`
+  using the existing host Win32 shim bridge (`GetVersion`,
+  `GetCommandLineA`, `GetStartupInfoA`, `GetModuleHandleA`):
+  version globals at `0x936070/74/78/7C`, command line pointer stored in
+  the `0xC32554` slot, show parameter (10 when STARTUPINFO flag is absent),
+  and the module handle. It then calls the game's WinMain
+  (`AppMain_WinMain @ 0x0048F530`) with the recovered argument list
+  (module, 0, cmdline, show) through `guest_call_host`.
+- `runtime/src/cpu.c` `rt_dispatch`: routes anchor addresses to the host
+  service only when the strict policy is on (`rt_native_strict()`); hybrid
+  and original runs keep the guest path.
+- `runtime/include/recomp.h`: declarations for the anchor lookup/service.
+- `tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic`
+  updated: the boot now stops at the next blocker,
+  `AppMain_WinMain @ 0048F530` (still a strict-wall fatal), and no longer
+  reports `Crt_WinMainStartup` as the first unregistered function.
+
+Deferred (documented, next slices): the `Unresolved_004A*` CRT init
+helpers, SEH/GS frame work and `Crt_ProcessExit`; `AppMain_WinMain`
+itself has no native yet and remains the first blocker.
+
+```text
+cmake --build build --target igi1
+→ exit 0 (no new warnings)
+IGI_EXEC_MODE=native headless boot (mode=native config)
+→ FATAL: native mode: cannot execute AppMain_WinMain @ 0048F530 (caller FDFDFD00): no registered native implementation
+pytest tests/test_native_mode.py -q
+→ 7 passed
+```
+
+## Native-mode boot slice: AppMain_WinMain eligibility cleanup (Refs #19)
+
+The native-mode boot stopped at `AppMain_WinMain @ 0048F530
+(caller FDFDFD00): no registered native implementation` (the CRT startup
+anchor `Crt_WinMainStartup @ 004A50F5` is now served by the strict host
+service from the previous slice).
+
+`src/core/AppMain_WinMain.c` was rejected by the src bridge safety gate
+with `stack-struct-locals`: the recovered body mixed a
+`CHAR localVar_400 [1024]` stack array with scalar locals. Removed the
+stack array (the buffer only feeds the DirectX capability-missing
+message path, `Game_DataSymbolLoad` + `MessageBoxA`) and moved it to a
+file-scope static buffer `directx_msg[1024]`; usages updated. The file
+still does not become addressable: it is now rejected at stage `abi`
+with `uses-x87` (an `fld`/`fistp` sequence in the recovered body),
+so AppMain_WinMain remains the first blocker.
+
+```text
+cmake -S . -B build (gen_src_bridge re-run)
+→ total=5724, active=1665, catalog=4059; stack-struct-locals 217→216
+cmake --build build --target igi_src_catalog
+→ exit 0 (AppMain_WinMain.c compiles)
+```

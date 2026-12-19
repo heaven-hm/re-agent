@@ -14,6 +14,13 @@
 #include <stddef.h>
 #include <stdint.h>
 
+extern uint8_t *g_mem;
+
+/* Read a 32-bit guest global slot that stores a guest pointer value. */
+static inline uint32_t us_guest_read_u32_global(uint32_t addr) {
+    return *(const uint32_t *)(g_mem + addr);
+}
+
 /* boneobj/boneobjtypes.h:7 (US 0xA542F0, stride 12) */
 typedef struct GuestSkeleton {
     int32_t count;
@@ -909,11 +916,22 @@ typedef struct GuestFlow {
     int32_t frames;                 /* 0x34 */
     int32_t renders;                /* 0x38 */
     int32_t fps;                    /* 0x3C */
+    uint8_t reserved40[0x50 - 0x40]; /* 0x40..0x4F */
+    int32_t pauseAccum;             /* 0x50: accumulated pause milliseconds */
 } GuestFlow;
 _Static_assert(offsetof(GuestFlow, screen) == 0x20, "GuestFlow.screen");
 _Static_assert(offsetof(GuestFlow, request) == 0x2C, "GuestFlow.request");
 _Static_assert(offsetof(GuestFlow, renders) == 0x38, "GuestFlow.renders");
 _Static_assert(offsetof(GuestFlow, fps) == 0x3C, "GuestFlow.fps");
+_Static_assert(offsetof(GuestFlow, pauseAccum) == 0x50, "GuestFlow.pauseAccum");
+
+/* Verified US global slots that hold guest context pointers. */
+#define US_FLOW_PTR_ADDR           0x00567C8Cu
+#define US_FLOW_PAUSE_START_ADDR   0x00567C78u
+#define US_FLOW_PAUSE_COUNT_ADDR   0x00567C80u
+#define US_GAME_PTR_ADDR           0x0057BABCu
+#define US_LEVEL_PTR_ADDR          0x00A758A4u
+#define US_LEVEL_FLOW_PTR_ADDR     0x00BC2360u
 
 /* Partial menu/menutypes.h MenuManager view for simple state/input handlers. */
 typedef struct GuestMenuManager {

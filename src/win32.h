@@ -364,6 +364,16 @@ void *swi(int32_t);
 /* Ghidra prints `NAN(x)` for the x87 unordered comparison. */
 static inline int igi_nan_cmp(double value) { return value != value; }
 
+/* Reinterpret a 32-bit float bit pattern. The decompiler prints `(float)bits`
+ * where the target stores a float and reloads its bits (or the reverse); a C
+ * cast would convert the numeric value instead. */
+static inline float igi_bits_float(uint32_t bits) { float f; memcpy(&f, &bits, 4); return f; }
+
+/* The x87 compare instructions set C3 for both "equal" and "unordered", and the
+ * retail code tests C3 (`fnstsw ax; test ah, 0x40`) to accept a component. C's
+ * `==` is false for NaN, so use this when reproducing that test. */
+static inline int igi_x87_equal(double a, double b) { return a == b || igi_nan_cmp(a) || igi_nan_cmp(b); }
+
 #define NAN (__builtin_nanf(""))
 
 /* Windows keeps the SEH registration chain in this thread-local global. */

@@ -797,6 +797,21 @@ def main() -> int:
                     except ValueError:
                         pass
 
+    # Functions whose x87 use has been verified against the US retail code.
+    # The ledger is the evidence: every entry has a differential test in
+    # tests/test_x87_native_batch.py, and the x87 support matrix
+    # (docs/X87_SUPPORT.md) must translate every instruction in the function.
+    x87_verified: set[int] = set()
+    x87_path = root / "tools" / "x87_verified_functions.txt"
+    if x87_path.is_file():
+        for raw in x87_path.read_text().splitlines():
+            raw = raw.split("#", 1)[0].strip().split()
+            if raw:
+                try:
+                    x87_verified.add(int(raw[0], 16))
+                except ValueError:
+                    pass
+
     for p in all_src_files:
         info = parsed_by_path.get(p)
         if not info:
@@ -843,7 +858,7 @@ def main() -> int:
                    {"arrays": sorted(_lv_arr)[:8], "scalar_locals": sorted(_lv - _lv_arr)[:8]})
             continue
         ok_bin, r_bin, ev_bin = abi_model.cdecl_clean(addr)
-        if not ok_bin:
+        if not ok_bin and not (r_bin == "uses-x87" and addr in x87_verified):
             reject(p, "abi", r_bin, ev_bin)
             continue
         ev_src: dict = {}

@@ -15,6 +15,11 @@
  */
 #include "core.h"
 
+/* Buffer for the DirectX capability-missing message (the recovered
+ * body's 1024-byte stack array; file scope so the src bridge safety
+ * gate accepts the function). */
+static CHAR directx_msg[1024];
+
 uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
 {
   DWORD DVar1;
@@ -39,7 +44,6 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
   uint32_t localVar_450;
   WNDCLASSA localVar_44c;
   uint64_t localVar_424;
-  CHAR localVar_400 [1024];
 
   objectHandle = CreateMutexA((LPSECURITY_ATTRIBUTES)0x0,1,string_IGIMUTEX_00541ecc);
   localVar_460 = 0;
@@ -96,8 +100,8 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
     DirectX_GetVersion((DWORD *)(uintptr_t)(&localVar_464), (DWORD *)(uintptr_t)(&windowHandle2));
     lpParam = (LPVOID)0x0;
     if (localVar_464 < 0x700) {
-      Game_DataSymbolLoad(localVar_400,string_This_application_requires_Direct_00541e68,7);
-      MessageBoxA((HWND)0x0,localVar_400,string_Error_00541e60,0x10);
+      Game_DataSymbolLoad(directx_msg,string_This_application_requires_Direct_00541e68,7);
+      MessageBoxA((HWND)0x0,directx_msg,string_Error_00541e60,0x10);
       lpParam = (LPVOID)0x1;
       Crt_ProcessExit();
     }

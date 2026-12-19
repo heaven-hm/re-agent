@@ -245,6 +245,20 @@ BLOCK_HOOKS = {
     ]),
 }
 
+# Legacy prefixes that can precede an x87 opcode. emit_x87 strips them and the
+# support matrix (tools/recomp/x87_matrix.py) uses the same helper, so a
+# prefixed instruction is never missed by the inventory.
+X87_PREFIXES = (0x66, 0x67, 0xF2, 0xF3, 0x2E, 0x36, 0x3E, 0x26, 0x64, 0x65, 0x9B)
+
+
+def x87_opcode_index(raw):
+    """Index of the x87 opcode in `raw` after any legacy prefixes, or None."""
+    i = 0
+    while i < len(raw) and raw[i] in X87_PREFIXES:
+        i += 1
+    return i if i < len(raw) and 0xD8 <= raw[i] <= 0xDF else None
+
+
 # Instruction emitters produce C with a few tokens that are expanded per code copy
 # (FuncGen.lower): ST(i), fpush(c, v), fpop(c) and FTOP address the x87 stack;
 # SPILL/RELOAD synchronise registers and x87 state with the context around calls,
@@ -1816,9 +1830,9 @@ class FuncGen:
     def emit_x87(self, ins, raw):
         if ins.mnem == 'wait':
             return []
-        i = 0
-        while raw[i] in (0x66, 0x67, 0xF2, 0xF3, 0x2E, 0x36, 0x3E, 0x26, 0x64, 0x65, 0x9B):
-            i += 1
+        i = x87_opcode_index(raw)
+        if i is None:
+            raise Unsupported('not an x87 opcode: %s' % raw.hex())
         op = raw[i]
         modrm = raw[i + 1]
         reg = (modrm >> 3) & 7
@@ -1865,9 +1879,9 @@ class FuncGen:
                 if reg == 0:
                     return ['fpush(c, PRDF32(%s));' % ep]
                 if reg == 2:
-                    return ['PWRF32(%s, ST(0));' % ep]
+                    return ['rt_fst32(c->fcw, %s, ST(0));' % ep]
                 if reg == 3:
-                    return ['PWRF32(%s, ST(0)); fpop(c);' % ep]
+                    return ['rt_fst32(c->fcw, %s, ST(0)); fpop(c);' % ep]
                 if reg == 4:
                     return ['XSPILL; rt_fldenv(c, %s); XRELOAD;' % ea]
                 if reg == 5:

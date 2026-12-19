@@ -8,6 +8,7 @@ register state, and asserts bit-for-bit equivalence.
 from __future__ import annotations
 
 import dataclasses
+import functools
 import hashlib
 import json
 import os
@@ -16,6 +17,11 @@ import subprocess
 import threading
 import time
 from pathlib import Path
+
+try:
+    from tests import coverage_registry
+except Exception:  # pragma: no cover - instrumentation must never break the harness
+    coverage_registry = None
 
 RETAIL_US_SHA256 = "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01"
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -100,6 +106,32 @@ def verify_retail_sha256(exe_path: Path) -> str:
     return digest
 
 
+def _tracked(kind: str):
+    """Decorator recording differential results in the coverage ledger."""
+
+    def wrap(method):
+        @functools.wraps(method)
+        def wrapper(self, target, *args, **kwargs):
+            res = method(self, target, *args, **kwargs)
+            if coverage_registry is not None:
+                try:
+                    if isinstance(target, ActiveFunc):
+                        fn = target
+                    elif isinstance(target, str):
+                        fn = self._funcs_by_name.get(target)
+                    else:
+                        fn = self._funcs_by_addr.get(target)
+                    if fn is not None:
+                        coverage_registry.record_call(fn, res.status, kind, res.detail)
+                except Exception:
+                    pass
+            return res
+
+        return wrapper
+
+    return wrap
+
+
 class Emu:
     """Persistent differential test session against `igi1` + `IGI.EXE`."""
 
@@ -146,9 +178,15 @@ class Emu:
         self._stderr_thread.start()
         self._funcs_by_name: dict[str, ActiveFunc] = {}
         self._funcs_by_addr: dict[int, ActiveFunc] = {}
-        for fn in self.list_active():
+        funcs = self.list_active()
+        for fn in funcs:
             self._funcs_by_name[fn.name] = fn
             self._funcs_by_addr[fn.addr] = fn
+        if coverage_registry is not None:
+            try:
+                coverage_registry.register_active(funcs)
+            except Exception:
+                pass
 
     def _drain_stderr(self) -> None:
         assert self._proc.stderr is not None
@@ -317,6 +355,7 @@ class Emu:
             raise RuntimeError(f"REPORT failed: {resp}")
         return json.loads(Path(path).read_text())
 
+    @_tracked("diff")
     def diff(self, target: str | int | ActiveFunc, *args: int, ret_mask: int | None = None) -> DiffResult:
         if isinstance(target, ActiveFunc):
             fn = target
@@ -355,6 +394,7 @@ class Emu:
             )
         return res
 
+    @_tracked("call_src")
     def call_src(self, target: str | int | ActiveFunc, *args: int, ret_mask: int | None = None) -> DiffResult:
         if isinstance(target, ActiveFunc):
             fn = target

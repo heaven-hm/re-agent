@@ -19,7 +19,7 @@
 int Flow_GetFps(void)
 {
   rt_native_method_enter(0x00402870u, "Flow_GetFps", 0u);
-  GuestFlow *flow = (GuestFlow *)igi_ptr((uintptr_t)globalData_00567c8c);
+  GuestFlow *flow = (GuestFlow *)igi_ptr((uintptr_t)us_guest_read_u32_global(US_FLOW_PTR_ADDR));
   return flow->fps;
 
 }
