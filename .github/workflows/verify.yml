@@ -42,6 +42,9 @@ jobs:
             tools/resolve_us_names.py \
             tools/verify_sources.py \
             tests/emu.py \
+            tests/coverage_registry.py \
+            tests/test_coverage_registry.py \
+            tools/diff_coverage_report.py \
             tests/test_active_catalog_parity.py \
             tests/test_modules_igire_style.py \
             tests/test_live_engine_boot.py \
@@ -91,6 +94,17 @@ jobs:
             tests/native/test_Train_GetType.py \
             tests/native/test_Wheel_GetType.py \
             tests/native/test_Graph_GetType.py \
+            tests/native/test_Flow_GetFps.py \
+            tests/native/test_Flow_GetRenders.py \
+            tests/native/test_Flow_GetScreen.py \
+            tests/native/test_Flow_SetRequest.py \
+            tests/native/test_Flow_PauseBegin.py \
+            tests/native/test_Flow_PauseEnd.py \
+            tests/native/test_Game_GetWorld.py \
+            tests/native/test_Game_IsPaused.py \
+            tests/native/test_GameScreen_GetView.py \
+            tests/native/test_Level_GetTick.py \
+            tests/native/test_LevelFlow_IsComplete.py \
             tests/native/test_Alias_Remove.py \
             tests/native/test_Alias_Set.py \
             tests/native/test_HumanCamera_AddHuman.py \
