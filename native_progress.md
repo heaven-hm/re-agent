@@ -19,7 +19,7 @@ verification status for every new native.
 | Blocked functions | 4058 |
 | Remaining unresolved functions | 4058 |
 
-Current active C11 natives: **1666** (`build/gen/active_src_files.txt`).
+Current active C11 natives: **1668** (`build/gen/active_src_files.txt`).
 The 4058 blocked functions are the catalog-only files reported in
 `build/gen/src_native_rejections.json` (primary stage/reason per file). They
 stay in the unresolved inventory; none of them is registered as an active
@@ -328,6 +328,100 @@ descriptive variable names, typed guest-layout views from
 remains the authority; global addresses, structure offsets, signatures and
 side effects were checked against the US build through the differential tests.
 
+## x87 native support and first promoted x87 natives (2026-12-19, `issue21-x87-native`, Refs #21)
+
+Instruction-level x87 support is inventoried and differentially verified:
+
+- `tools/recomp/x87_matrix.py` classifies every x87 instruction in the US retail
+  executable through the same `emit_x87` path the C11 generator uses.
+  `docs/X87_SUPPORT.md` is the checked-in matrix; regenerate it with
+  `python3 tools/recomp/x87_matrix.py IGI.EXE --json build/gen/x87_support_matrix.json --markdown docs/X87_SUPPORT.md`.
+  The current executable has 75,413 x87 instructions in 1,452 functions across
+  49 mnemonics, and every one has a C11 translation (0 unsupported).
+- Guest x87 state lives in `Ctx` (`runtime/include/recomp.h`): eight stack
+  registers in physical order plus `ftop`, `fcw` and `fsw`. Registers are
+  `double` (`x87_t`); this is **not** a full 80-bit x87 register implementation
+  and is documented as such. Precision control (24/53/64-bit) is not modelled;
+  the control word's rounding mode is honoured for `fst`/`fstp` m32 stores
+  (`rt_fst32`).
+- Stack-depth analysis (`FuncGen.fpu_flow`) tracks the x87 depth across blocks,
+  calls, returns and merge points, fails closed (`TOP`) when a callee's effect is
+  unknown, and switches to a dynamic context-backed stack when static depths
+  conflict. Functions must have a proven, balanced (0) stack effect to be
+  eligible for promotion.
+- `tools/recomp/difftest.py` executes each x87 instruction form used by the exe
+  in the generated C and in Unicorn from identical random states (FPU stack,
+  control word, memory) and compares stack depth, condition codes, register
+  values and memory. `--x87-only` restricts it to x87 forms; the pytest wrapper
+  is `tests/test_x87_difftest.py`.
+- Known oracle divergence: Unicorn/QEMU does not complete `fyl2x` on a negative
+  ST(0) with the invalid-operation exception masked (it leaves the stack
+  untouched), while the architecture returns the QNaN indefinite and pops. The
+  random generator tests the defined domain; the divergence is documented in
+  `docs/X87_SUPPORT.md`.
+- Promotion: a `uses-x87` ABI rejection is waived only for functions listed in
+  `tools/x87_verified_functions.txt`, and an entry is only added after
+  `tests/test_x87_native_batch.py` passes. Every other classifier check
+  (register inputs, stdcall, segments, narrow stack parameters) still applies.
+
+### Vec3d_Equal
+
+```text
+Address: 0x004B3360
+Function: Vec3d_Equal
+Implementation source: src/core/Vec3d_Equal.c
+Dedicated test file: tests/test_x87_native_batch.py
+Differential result: PASS (x87 manifest + NaN/signed-zero/infinity edge cases; C11 src vs US retail x86 through Unicorn)
+ABI verification: PASS (cdecl-clean apart from the waived uses-x87 reason; balanced x87 stack effect proven by FuncGen.fpu_flow)
+Registration status: active native (build/gen/active_src_files.txt; listed in tools/x87_verified_functions.txt)
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none; the source reproduces the x87 C3 test with igi_x87_equal
+  (the retail code treats unordered compares as equal)
+```
+
+### Vec3d_IsZero
+
+```text
+Address: 0x004B3320
+Function: Vec3d_IsZero
+Implementation source: src/core/Vec3d_IsZero.c
+Dedicated test file: tests/test_x87_native_batch.py
+Differential result: PASS (x87 manifest + NaN/signed-zero edge cases; C11 src vs US retail x86 through Unicorn)
+ABI verification: PASS (cdecl-clean apart from the waived uses-x87 reason; balanced x87 stack effect proven by FuncGen.fpu_flow)
+Registration status: active native (build/gen/active_src_files.txt; listed in tools/x87_verified_functions.txt)
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none; the source reproduces the x87 C3 test with igi_x87_equal
+```
+
+### MipMapControl_Create
+
+```text
+Address: 0x0051EE80
+Function: MipMapControl_Create
+Implementation source: src/misc/MipMapControl_Create.c
+Dedicated test file: tests/test_x87_native_batch.py
+Differential result: PASS (x87 manifest; C11 src vs US retail x86 through Unicorn)
+ABI verification: PASS (cdecl-clean apart from the waived uses-x87 reason; balanced x87 stack effect proven by FuncGen.fpu_flow)
+Registration status: active native (build/gen/active_src_files.txt; listed in tools/x87_verified_functions.txt)
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none; the single x87 pair is fld m32/fstp m32 of the same value (exact)
+```
+
+Not promoted, with the precise evidence:
+
+- `Human_ParamChangedHandler` (0x0045F890) stays rejected. Its x87 stack
+  summary is `TOP` because callee 0x004D38C0 (`BoneObj_Update`) has an unknown
+  x87 effect, so the stack cannot be proven. Independently, the recovered
+  `Matrix_SetRotZ(..., (float)(world))` converts the integer bit pattern
+  instead of reinterpreting the float bits that the retail `fld`/`fst`/`fstp`
+  sequence passes on the stack, so the C would differ from retail even with a
+  proof.
+- `FPU_SetTruncate` (0x00498460) stays rejected. Its x87 form is supported and
+  its stack effect is proven, but the recovered body reads an uninitialized
+  `inFPUControlWord` and stores `inFPUControlWord | 0xC00` into the guest
+  control-word global. A faithful implementation needs the live guest x87
+  control word, which source natives cannot read.
+
 ## Manifest hygiene
 
 `tools/us_verified_native_batch.txt` has 114 active verified entries and matches the active native table (`tests/test_us_native_batch.py` passes for every entry). Functions that need custom guest-memory fixtures are verified by their dedicated test file and pass the safety/ABI gate directly, so they do not need a relaxed manifest entry.
@@ -408,7 +502,7 @@ Blocked functions by primary stage/reason (counts from
 
 | Primary reason | Count |
 | --- | ---: |
-| uses-x87 | 823 |
+| uses-x87 | 821 |
 | stack-frame-pseudo-locals | 550 |
 | uses-CodePointer | 481 |
 | uses-extraOut | 364 |
