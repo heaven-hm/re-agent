@@ -10,6 +10,7 @@ log of faked calls.
 """
 from __future__ import annotations
 
+import dataclasses
 import struct
 from pathlib import Path
 
@@ -63,13 +64,17 @@ class Harness:
             self._bufs[addr + off] = chunk
 
     def check(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
-              ptr_args=None, setup=None):
+              ptr_args=None, setup=None, ret_mask=None):
         """name: function name or address. args may contain results of alloc().
         mem:   {guest_addr: bytes} written to both sides before the call (globals!).
         watch: {guest_addr: length} extra regions compared afterwards.
         fakes: {callee_addr: (nargs, pop_bytes, ret)} faked on both sides; the
                callee must be an active src/ function.
-        setup: callable(harness) run after reset to build buffers; returns args."""
+        setup: callable(harness) run after reset to build buffers; returns args.
+        ret_mask: explicit ABI return mask for both igi1 DIFF and the Unicorn
+                  oracle. Defaults to the active table's mask. It may only widen
+                  that mask (an ABI return the table under-describes); narrowing
+                  is rejected so a test can never silently weaken the default check."""
         emu = self.emu
         emu.reset()
         if setup:
@@ -77,6 +82,12 @@ class Harness:
         if args is None:
             args = ()
         fn = emu._funcs_by_name[name] if isinstance(name, str) else emu._funcs_by_addr[name]
+        mask = fn.ret_mask if ret_mask is None else ret_mask & 0xFFFFFFFF
+        if (mask & fn.ret_mask) != fn.ret_mask:
+            raise ValueError(
+                f"ret_mask 0x{mask:08X} would narrow {fn.name}'s active-table mask "
+                f"0x{fn.ret_mask:08X}; pass a wider mask instead"
+            )
         fakes = fakes or {}
         emu.unfake()
         all_fakes_active = all(addr in emu._funcs_by_addr for addr in fakes)
@@ -92,12 +103,12 @@ class Harness:
         for addr, length in (watch or {}).items():
             regions.setdefault(addr, emu.read(addr, length))
         if all_fakes_active:
-            res = emu.diff(fn, *args)
+            res = emu.diff(fn, *args, ret_mask=mask)
             if res.status == "FAULT":
                 pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")
             assert res.status == "IDENTICAL", f"src vs recompiled: {res}"
         else:
-            res = emu.call_src(fn, *args)
+            res = emu.call_src(fn, *args, ret_mask=mask)
             if res.status == "FAULT":
                 pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")
             assert res.status == "IDENTICAL", f"src execution failed: {res}"
@@ -105,15 +116,18 @@ class Harness:
         src_calls = emu.calls(1)
         emu.unfake()
 
-        ref, ref_mem = self.oracle.run(fn.addr, list(args), regions, fn.ret_mask, fakes)
+        ref, ref_mem = self.oracle.run(fn.addr, list(args), regions, mask, fakes)
         if ref.status != "OK":
             pytest.skip(f"Unicorn oracle: {ref.status} {ref.detail}")
         if check_eax:
-            assert res.eax & fn.ret_mask == ref.eax, f"eax src={res.eax:08X} x86={ref.eax:08X}"
+            assert res.eax == ref.eax, (
+                f"eax src={res.eax:08X} x86={ref.eax:08X} mask={mask:08X}"
+            )
         for a in regions:
             assert src_mem[a] == ref_mem[a], f"memory @{a:08X} differs\\n src={src_mem[a].hex()}\\n x86={ref_mem[a].hex()}"
         assert src_calls == ref.calls, f"faked-call log differs\\n src={src_calls}\\n x86={ref.calls}"
-        return res
+        # Expose the oracle's ABI-masked return so tests can assert it directly.
+        return dataclasses.replace(res, retail_eax=ref.eax)
 
 
 _shared: Harness | None = None
