@@ -18,7 +18,5 @@
 void Cursor_Close(void)
 {
   rt_native_method_enter(0x00424E10u, "Cursor_Close", 0u);
-  TaskType_Free((uint16_t)(globalData_0057bc60));
-  return;
-
+  TaskType_Free(globalData_0057bc60);
 }
