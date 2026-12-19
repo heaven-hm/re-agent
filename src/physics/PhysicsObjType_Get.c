@@ -15,10 +15,14 @@
  */
 #include "physics.h"
 
+/* Physics object type table: 0x2D8-byte entries indexed by type id. Retail
+ * computes edx*8 + 0x00A5EFE0 with edx = 91*index, i.e. index*0x2D8 bytes. */
+#define US_PHYSICS_OBJ_TYPE_BASE 0x00A5EFE0u
+#define US_PHYSICS_OBJ_TYPE_SIZE 0x2D8u
+
 PhysicsObjType * PhysicsObjType_Get(int intValue)
 {
   rt_native_method_enter(0x004EE120u, "PhysicsObjType_Get", 1u, (uint64_t)(uint32_t)(intValue));
-  int32_t index = (int32_t)(intValue);
-  return ((PhysicsObjType *)igi_ptr((uintptr_t)((&globalData_00a5efe0 + index * 0x2d8))));
-
+  uint32_t index = (uint32_t)intValue;
+  return (PhysicsObjType *)igi_ptr(US_PHYSICS_OBJ_TYPE_BASE + index * US_PHYSICS_OBJ_TYPE_SIZE);
 }
