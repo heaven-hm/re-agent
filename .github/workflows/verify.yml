@@ -49,6 +49,7 @@ jobs:
             tests/test_active_catalog_parity.py \
             tests/test_modules_igire_style.py \
             tests/test_x87_helpers.py \
+            tests/test_x87_architecture.py \
             tests/test_x87_matrix.py \
             tests/test_x87_difftest.py \
             tests/test_x87_native_batch.py \
