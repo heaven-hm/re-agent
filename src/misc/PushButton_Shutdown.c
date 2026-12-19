@@ -18,7 +18,5 @@
 void PushButton_Shutdown(void)
 {
   rt_native_method_enter(0x0052CB20u, "PushButton_Shutdown", 0u);
-  TaskType_Free((uint16_t)(globalData_0054f718));
-  return;
-
+  TaskType_Free(globalData_0054f718);
 }
