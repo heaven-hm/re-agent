@@ -330,7 +330,12 @@ side effects were checked against the US build through the differential tests.
 
 ## x87 native support and first promoted x87 natives (2026-12-19, `issue21-x87-native`, Refs #21)
 
-Instruction-level x87 support is inventoried and differentially verified:
+Instruction-level x87 support is inventoried and differentially verified.
+This is **partial x87 translation**: the matrix proves decoding coverage and the
+differential harness proves the tested instruction forms, but the model uses
+`double` registers and approximates precision control, exception flags and the
+tag word. Promotion is per function and only claims the semantics its test
+exercises (recorded in `tools/x87_verified_functions.txt`).
 
 - `tools/recomp/x87_matrix.py` classifies every x87 instruction in the US retail
   executable through the same `emit_x87` path the C11 generator uses.

@@ -1,12 +1,17 @@
 # x87 C11 natives verified against the US retail IGI.EXE.
 #
+# Scope: PARTIAL x87 support. Each entry records the x87 instruction forms it
+# exercises; a passing differential test proves those semantics for that
+# function only and does not imply general 80-bit precision or a complete
+# exception/tag-word model (see docs/X87_SUPPORT.md).
+#
 # Every entry is exercised by tests/test_x87_native_batch.py: the recovered C11
 # implementation inside igi1 and the retail x86 bytes in the Unicorn oracle must
 # agree on the return value, written buffers and guest memory from identical
 # guest state. Entries are only added after that test passes, and
 # docs/X87_SUPPORT.md must translate every x87 instruction in the function.
 #
-# Format: address name source
-0x004B3320 Vec3d_IsZero src/core/Vec3d_IsZero.c
-0x004B3360 Vec3d_Equal src/core/Vec3d_Equal.c
-0x0051EE80 MipMapControl_Create src/misc/MipMapControl_Create.c
+# Format: address name source  # x87: instruction forms exercised
+0x004B3320 Vec3d_IsZero src/core/Vec3d_IsZero.c  # x87: fld m64, fcomp m64, fnstsw (C3 test only)
+0x004B3360 Vec3d_Equal src/core/Vec3d_Equal.c  # x87: fld m64, fcomp m64, fnstsw (C3 test only)
+0x0051EE80 MipMapControl_Create src/misc/MipMapControl_Create.c  # x87: fld m32, fstp m32 (same value)
