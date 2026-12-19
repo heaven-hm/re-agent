@@ -414,13 +414,29 @@ Remaining issues: none; the single x87 pair is fld m32/fstp m32 of the same valu
 
 Not promoted, with the precise evidence:
 
-- `Human_ParamChangedHandler` (0x0045F890) stays rejected. Its x87 stack
-  summary is `TOP` because callee 0x004D38C0 (`BoneObj_Update`) has an unknown
-  x87 effect, so the stack cannot be proven. Independently, the recovered
-  `Matrix_SetRotZ(..., (float)(world))` converts the integer bit pattern
-  instead of reinterpreting the float bits that the retail `fld`/`fst`/`fstp`
-  sequence passes on the stack, so the C would differ from retail even with a
-  proof.
+- `Human_ParamChangedHandler` (0x0045F890) stays rejected, for two independent
+  reasons.
+  1. The x87 stack effect is unprovable. The chain is
+     `Human_ParamChangedHandler` -> `BoneObj_Update` (0x004D38C0) ->
+     `0x004D3A90` -> `0x004D3F50`. `BoneObj_Update`'s own body is balanced on
+     both branches (entry depth 0 at the callee and at its `ret`), and
+     `0x004D3A90` is balanced too (summary 0 when its callees are assumed
+     neutral), but `0x004D3F50` makes two indirect calls through function
+     pointers (`call [esi+0x18]` at 0x004D3F9D and `call [esi+8]` at
+     0x004D3FCF) whose x87 return convention is unknown. Right after the first
+     call, `fstp dword [esp+0x64]` stores the return value; a merge then sees
+     depth -1 on that path and 0 on the path that skips the call, which only
+     agrees if the call returns one value. That cannot be proven statically, so
+     the analysis correctly fails closed with `TOP`.
+  2. The body has a `multi-level-ptr` safety rejection (`(void **)` cast at the
+     `BoneDynCubeObj_SetModel` call), independent of x87.
+
+  The recovered `Matrix_SetRotZ(..., (float)(world))` was wrong: retail passes
+  the bit pattern of the value loaded from +0xF8. It now uses `igi_bits_float`
+  (bit reinterpretation), and `tests/native/test_Human_ParamChangedHandler.py`
+  is the dedicated differential test, which skips until the function becomes
+  active. The trial waiver run (temporary ledger entries, reverted) confirmed
+  the x87 reason is waived but the safety reasons are not.
 - `FPU_SetTruncate` (0x00498460) stays rejected. Its x87 form is supported and
   its stack effect is proven, but the recovered body reads an uninitialized
   `inFPUControlWord` and stores `inFPUControlWord | 0xC00` into the guest
