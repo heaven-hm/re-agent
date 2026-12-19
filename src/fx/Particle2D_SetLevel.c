@@ -15,19 +15,21 @@
  */
 #include "fx.h"
 
+#define PARTICLE2D_ITEMS_OFFSET 0x6C
+#define PARTICLE2D_COUNT_OFFSET 0xF0
+#define PARTICLE2D_ITEM_LEVEL_OFFSET 0x30
+
 uint32_t Particle2D_SetLevel(int32_t particleSystem, uint32_t level)
 {
   rt_native_method_enter(0x004FE5E0u, "Particle2D_SetLevel", 2u, (uint64_t)(uint32_t)(particleSystem), (uint64_t)(uint32_t)(level));
-  int32_t intValue1;
-  int32_t intValue2;
+  /* Retail re-reads the count and the item-array pointer on every iteration,
+   * so keep both loads inside the loop condition/body. */
+  const int32_t *count = (const int32_t *)igi_ptr((uintptr_t)(particleSystem + PARTICLE2D_COUNT_OFFSET));
 
-  intValue2 = 0;
-  if (0 < *((int32_t *)igi_ptr((uintptr_t)((particleSystem + 0xf0))))) {
-    do {
-      intValue1 = intValue2 * 4;
-      intValue2 = intValue2 + 1;
-      *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((particleSystem + 0x6c)))) + intValue1)))) + 0x30)))) = level;
-    } while (intValue2 < *((int32_t *)igi_ptr((uintptr_t)((particleSystem + 0xf0)))));
+  for (int32_t index = 0; index < *count; index++) {
+    int32_t items = *((const int32_t *)igi_ptr((uintptr_t)(particleSystem + PARTICLE2D_ITEMS_OFFSET)));
+    int32_t item = *((const int32_t *)igi_ptr((uintptr_t)(items + index * 4)));
+    *((uint32_t *)igi_ptr((uintptr_t)(item + PARTICLE2D_ITEM_LEVEL_OFFSET))) = level;
   }
   return 0;
 }
