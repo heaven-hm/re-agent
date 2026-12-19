@@ -14,9 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "vehicle.h"
+#include "../us_guest_types.h"
 
 uint16_t Train_GetType(void)
 {
   rt_native_method_enter(0x0042BC20u, "Train_GetType", 0u);
-  return globalData_0057bcb8;
+  return *(uint16_t *)igi_ptr((uintptr_t)US_TRAIN_TYPE_ADDR);
 }
