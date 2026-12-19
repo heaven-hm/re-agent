@@ -1887,4 +1887,7 @@ _Static_assert(sizeof(GuestScreenGrabFlags) == 0x02, "GuestScreenGrabFlags");
 _Static_assert(offsetof(GuestScreenGrabFlags, flag5A) == 0x00, "GuestScreenGrabFlags.flag5A");
 _Static_assert(offsetof(GuestScreenGrabFlags, flag5B) == 0x01, "GuestScreenGrabFlags.flag5B");
 
+/* core/Level_Delete: active level handle cleared on teardown. */
+#define US_LEVEL_HANDLE_ADDR 0x00A758A4u
+
 #endif
