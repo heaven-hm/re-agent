@@ -16,9 +16,11 @@
  *   * GetModuleHandleA(NULL) -> the module handle argument.
  *
  * It then calls the game's WinMain (AppMain_WinMain @ 0x0048F530) with
- * the recovered argument list (module, 0, cmdline, show). The remaining
- * CRT init helpers (Unresolved_004A*) and Crt_ProcessExit are deferred;
- * AppMain_WinMain has no native yet and is the next blocker.
+ * the recovered argument list (module, 0, cmdline, show) through
+ * guest_call_host_native: that entry only runs a registered C11 native and
+ * never dispatches into generated guest code. The remaining CRT init helpers
+ * (Unresolved_004A*) and Crt_ProcessExit are deferred; AppMain_WinMain has no
+ * native yet, so strict boot stops there with an explicit fatal.
  *
  * The service is strict-native only: when the strict policy is off it
  * declines, so hybrid/original runs keep the guest (recompiled) path.
@@ -70,7 +72,7 @@ void rt_crt_host_winmain_startup(Ctx *c)
     /* GetCommandLineA -> command line pointer (globalData_00c32554).
      * The store keeps the 32-bit guest slot (the host pointer is
      * truncated); the full host pointer is passed to AppMain_WinMain
-     * through guest_call_host, which mirrors it into the guest stack. */
+     * through guest_call_host_native, which mirrors it into the guest stack. */
     void *cmd = GetCommandLineA();
     WR32(0xC32554u, (uint32_t)(uintptr_t)cmd);
 
@@ -88,5 +90,5 @@ void rt_crt_host_winmain_startup(Ctx *c)
     /* AppMain_WinMain (0x0048F530), recovered argument list:
      * (module, 0, cmdline, show). */
     uintptr_t hargs[4] = { (uintptr_t)mod, 0u, (uintptr_t)cmd, show };
-    (void)guest_call_host(c, 0x0048F530u, 4, hargs);
+    (void)guest_call_host_native(c, 0x0048F530u, 4, hargs);
 }

@@ -129,7 +129,10 @@ def test_native_mode_boot_terminates_with_diagnostic(tmp_path: Path) -> None:
     exe = find_retail_exe()
     verify_retail_sha256(exe)
     cfg = tmp_path / "boot.ini"
-    cfg.write_text("[execution]\nmode = native\n[logging]\nenabled = true\nlevel = info\n")
+    # Guest-call and dispatch logging on: any guest body or guest dispatch on
+    # the way to the blocker would be recorded in stderr.
+    cfg.write_text("[execution]\nmode = native\n[logging]\nenabled = true\nlevel = info\n"
+                   "guest_calls = true\ndispatch = true\n")
     env = dict(os.environ)
     env.update({
         "IGI_CONFIG": str(cfg),
@@ -144,12 +147,14 @@ def test_native_mode_boot_terminates_with_diagnostic(tmp_path: Path) -> None:
                           cwd=tmp_path, env=env, capture_output=True, text=True,
                           timeout=30)
     assert proc.returncode == 1, proc.stderr
+    # The native-only CRT entry refuses an unregistered target before dispatch.
     assert ("native mode: cannot execute AppMain_WinMain @ 0048F530 "
-            "(caller FDFDFD00): no registered native implementation") in proc.stderr
+            "(caller FDFDFD00): no registered native C11 implementation") in proc.stderr
     assert "FATAL: native mode:" in proc.stderr
     assert ("cannot execute Crt_WinMainStartup @ 004A50F5") not in proc.stderr
     # Strict-native policy: no guest x86 dispatch and no C11 native call ran
     # before the blocker. (The CRT bootstrap itself is host code.)
     assert "native execution policy: strict (guest game code forbidden)" in proc.stderr
     assert "guest x86 call" not in proc.stderr
+    assert "-> guest x86" not in proc.stderr
     assert "src C11 execution summary: 0 calls" in proc.stderr
