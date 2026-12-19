@@ -14,11 +14,14 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 uint32_t Level_IsRunning(void)
 {
   rt_native_method_enter(0x004F1160u, "Level_IsRunning", 0u);
-  if ((globalData_00a758be == '\0') && (globalData_00a758bd != '\0')) {
+  const GuestLevelRunFlags *flags =
+      (const GuestLevelRunFlags *)(g_mem + US_LEVEL_RUN_FLAGS_ADDR);
+  if (flags->flagBE == 0 && flags->flagBD != 0) {
     return 0;
   }
   return 1;

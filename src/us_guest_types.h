@@ -1857,4 +1857,14 @@ _Static_assert(offsetof(GuestGameEventFlags, event14) == 0x0E, "GuestGameEventFl
 /* mem/Mem_GetMode: allocator mode selector byte. */
 #define US_MEM_MODE_ADDR    0x009422FDu
 
+/* core/Level_IsRunning: adjacent level-state flag bytes. */
+#define US_LEVEL_RUN_FLAGS_ADDR 0x00A758BDu
+typedef struct GuestLevelRunFlags {
+    uint8_t flagBD;   /* 0x00: 0x00A758BD */
+    uint8_t flagBE;   /* 0x01: 0x00A758BE */
+} GuestLevelRunFlags;
+_Static_assert(sizeof(GuestLevelRunFlags) == 0x02, "GuestLevelRunFlags");
+_Static_assert(offsetof(GuestLevelRunFlags, flagBD) == 0x00, "GuestLevelRunFlags.flagBD");
+_Static_assert(offsetof(GuestLevelRunFlags, flagBE) == 0x01, "GuestLevelRunFlags.flagBE");
+
 #endif
