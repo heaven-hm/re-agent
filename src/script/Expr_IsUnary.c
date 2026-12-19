@@ -19,14 +19,14 @@ int Expr_IsUnary(int intValue)
 {
   rt_native_method_enter(0x004BA340u, "Expr_IsUnary", 1u, (uint64_t)(uint32_t)(intValue));
   uint32_t opcode = (uint32_t)(intValue);
+  /* Prefix operators: the same set Expr_Precedence groups at level 2. */
   switch(opcode) {
   case 3:
   case 4:
   case 0xd:
   case 0x14:
-    return (int)(1);
+    return 1;
   default:
-    return (int)(0);
+    return 0;
   }
-
 }
