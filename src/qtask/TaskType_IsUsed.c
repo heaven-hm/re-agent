@@ -25,6 +25,9 @@ int32_t TaskType_IsUsed(int32_t type)
   if (type < 0 || type >= TASK_MAX_TYPES) {
     return 0;
   }
-  GuestTaskTypeEntry *entry = (GuestTaskTypeEntry *)igi_ptr((uintptr_t)(TASK_TYPE_BASE + (uint32_t)type * sizeof(GuestTaskTypeEntry)));
+  const GuestTaskTypeEntry *entry = (const GuestTaskTypeEntry *)igi_ptr(
+      (uintptr_t)(TASK_TYPE_BASE + (uint32_t)type * sizeof(GuestTaskTypeEntry)));
+
+  /* used is a byte; retail sign-extends it through char. */
   return (int32_t)(char)entry->used;
 }
