@@ -14,9 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "glass.h"
+#include "../us_guest_types.h"
 
 uint16_t Glass_GetType(void)
 {
   rt_native_method_enter(0x00449D20u, "Glass_GetType", 0u);
-  return globalData_0057c220;
+  return *(uint16_t *)igi_ptr((uintptr_t)US_GLASS_TYPE_ADDR);
 }

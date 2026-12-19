@@ -14,9 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
+#include "../us_guest_types.h"
 
 uint16_t Human_GetType(void)
 {
   rt_native_method_enter(0x00460BE0u, "Human_GetType", 0u);
-  return globalData_005bdaf8;
+  return *(uint16_t *)igi_ptr((uintptr_t)US_HUMAN_TYPE_ADDR);
 }

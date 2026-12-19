@@ -14,9 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
 
 uint16_t Door_GetType(void)
 {
   rt_native_method_enter(0x00447D20u, "Door_GetType", 0u);
-  return globalData_0057c1c0;
+  return *(uint16_t *)igi_ptr((uintptr_t)US_DOOR_TYPE_ADDR);
 }

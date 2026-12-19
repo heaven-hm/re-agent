@@ -14,9 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "weapon.h"
+#include "../us_guest_types.h"
 
 uint16_t Gun_GetType(void)
 {
   rt_native_method_enter(0x00477BF0u, "Gun_GetType", 0u);
-  return globalData_005be3c6;
+  return *(uint16_t *)igi_ptr((uintptr_t)US_GUN_TYPE_ADDR);
 }

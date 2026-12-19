@@ -14,9 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "vehicle.h"
+#include "../us_guest_types.h"
 
 uint16_t Car_GetType(void)
 {
   rt_native_method_enter(0x0042FDC0u, "Car_GetType", 0u);
-  return globalData_0053bda8;
+  return *(uint16_t *)igi_ptr((uintptr_t)US_CAR_TYPE_ADDR);
 }

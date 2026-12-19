@@ -14,9 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "graph.h"
+#include "../us_guest_types.h"
 
 uint16_t Graph_GetType(void)
 {
   rt_native_method_enter(0x004F9210u, "Graph_GetType", 0u);
-  return globalData_0054e364;
+  return *(uint16_t *)igi_ptr((uintptr_t)US_GRAPH_TYPE_ADDR);
 }

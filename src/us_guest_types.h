@@ -1821,4 +1821,16 @@ _Static_assert(offsetof(GuestGameEventFlags, event14) == 0x0E, "GuestGameEventFl
 #define US_PARAM_TYPE_REAL64_ADDR  0x00A71874u
 #define US_PARAM_TYPE_RGB_ADDR     0x00A71880u
 
+/* per-module task/object type codes returned by the *_GetType leaf getters
+ * (each getter reads one 16-bit word at its US address). */
+#define US_HUMAN_TYPE_ADDR  0x005BDAF8u
+#define US_GUN_TYPE_ADDR    0x005BE3C6u
+#define US_GEAR_TYPE_ADDR   0x0057BD64u
+#define US_GLASS_TYPE_ADDR  0x0057C220u
+#define US_DOOR_TYPE_ADDR   0x0057C1C0u
+#define US_CAR_TYPE_ADDR    0x0053BDA8u
+#define US_TRAIN_TYPE_ADDR  0x0057BCB8u
+#define US_WHEEL_TYPE_ADDR  0x0057BD30u
+#define US_GRAPH_TYPE_ADDR  0x0054E364u
+
 #endif
