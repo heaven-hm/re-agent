@@ -18,8 +18,5 @@
 void Task_SetUnusedRoot(int intValue)
 {
   rt_native_method_enter(0x00401F30u, "Task_SetUnusedRoot", 1u, (uint64_t)(uint32_t)(intValue));
-  uint32_t value = (uint32_t)(intValue);
-  _globalData_00567c60 = value;
-  return;
-
+  _globalData_00567c60 = (uint32_t)(intValue);
 }
