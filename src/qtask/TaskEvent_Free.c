@@ -21,7 +21,10 @@
 uint32_t TaskEvent_Free(uint32_t index)
 {
   rt_native_method_enter(0x004018C0u, "TaskEvent_Free", 1u, (uint64_t)(uint32_t)(index));
-  GuestTaskEvent *event = (GuestTaskEvent *)igi_ptr((uintptr_t)(TASK_EVENT_BASE + (uint32_t)(index & 0xffu) * sizeof(GuestTaskEvent)));
+  GuestTaskEvent *event = (GuestTaskEvent *)igi_ptr(
+      (uintptr_t)(TASK_EVENT_BASE + (uint32_t)(index & 0xFFu) * sizeof(GuestTaskEvent)));
+
+  /* Only the low byte indexes the 256-slot table; used marks the slot free. */
   event->used = 0;
   return 0;
 }
