@@ -15,9 +15,13 @@
  */
 #include "core.h"
 
+/* Guest-pointer slot resolved by AppContext_GetName. */
+#define US_APPCONTEXT_GETNAME_ADDR 0x005C8BD4u
+#define US_APPCONTEXT_GETNAME_OFFSET 0x0u
+
 const char * AppContext_GetName(void)
 {
   rt_native_method_enter(0x0048F0B0u, "AppContext_GetName", 0u);
-  return ((const char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005c8bd4)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return (const char *)igi_ptr((uintptr_t)(globalData_005c8bd4 + US_APPCONTEXT_GETNAME_OFFSET));
 }
