@@ -15,26 +15,23 @@
  */
 #include "fx.h"
 
+#define WATER_ENTRIES 0x00A80200u
+#define WATER_COUNT 0x00A8101Cu
+#define WATER_ID_OFFSET 0x4C20
+#define WATER_RESULT_OFFSET 0xF8
+
 void * Water_FindById(int intValue)
 {
   rt_native_method_enter(0x00519690u, "Water_FindById", 1u, (uint64_t)(uint32_t)(intValue));
   int32_t itemId = (int32_t)(intValue);
-  int32_t intValue1;
-  int32_t * ptrVal2;
-  int32_t intValue3;
+  int32_t result = 0;
 
-  intValue1 = 0;
-  if (0 < globalData_00a8101c) {
-    ptrVal2 = &globalData_00a80200;
-    intValue3 = globalData_00a8101c;
-    do {
-      if (*((int32_t *)igi_ptr((uintptr_t)((*ptrVal2 + 0x4c20)))) == itemId) {
-        intValue1 = *ptrVal2 + 0xf8;
-      }
-      ptrVal2 = ptrVal2 + 1;
-      intValue3 = intValue3 + -1;
-    } while (intValue3 != 0);
+  /* Scan the pointer list; the last entry whose id matches wins. */
+  for (int32_t index = 0; index < globalData_00a8101c; index++) {
+    int32_t water = (int32_t)(&globalData_00a80200)[index];
+    if (*((int32_t *)igi_ptr((uintptr_t)(water + WATER_ID_OFFSET))) == itemId) {
+      result = water + WATER_RESULT_OFFSET;
+    }
   }
-  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(intValue1)))));
-
+  return (void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(result))));
 }
