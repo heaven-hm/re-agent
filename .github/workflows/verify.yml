@@ -82,6 +82,15 @@ jobs:
             tests/native/test_Param_Real32.py \
             tests/native/test_Param_Real64.py \
             tests/native/test_Param_Degrees.py \
+            tests/native/test_Human_GetType.py \
+            tests/native/test_Gun_GetType.py \
+            tests/native/test_Gear_GetType.py \
+            tests/native/test_Glass_GetType.py \
+            tests/native/test_Door_GetType.py \
+            tests/native/test_Car_GetType.py \
+            tests/native/test_Train_GetType.py \
+            tests/native/test_Wheel_GetType.py \
+            tests/native/test_Graph_GetType.py \
             tests/native/test_Alias_Remove.py \
             tests/native/test_Alias_Set.py \
             tests/native/test_HumanCamera_AddHuman.py \

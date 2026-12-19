@@ -1199,3 +1199,36 @@ pytest tests/native/test_script.py tests/test_us_native_batch.py -q
 
 Active count unchanged (1,665); behavior-preserving Workstream-C refactor plus
 new Workstream-B differential tests, not a promotion.
+
+## Workstream C+B: *_GetType 16-bit getters named addresses + differential tests (2026-12-19, `develop`, Refs #19)
+
+Bounded evidence-backed readability refactor of nine active, manifest-verified
+module type-code leaf getters with new dedicated eax/memory differential
+coverage. No promotion, no ABI or guest/host pointer-semantics change.
+
+- Added named US address constants in `src/us_guest_types.h`:
+  `US_HUMAN_TYPE_ADDR 0x005BDAF8`, `US_GUN_TYPE_ADDR 0x005BE3C6`,
+  `US_GEAR_TYPE_ADDR 0x0057BD64`, `US_GLASS_TYPE_ADDR 0x0057C220`,
+  `US_DOOR_TYPE_ADDR 0x0057C1C0`, `US_CAR_TYPE_ADDR 0x0053BDA8`,
+  `US_TRAIN_TYPE_ADDR 0x0057BCB8`, `US_WHEEL_TYPE_ADDR 0x0057BD30`,
+  `US_GRAPH_TYPE_ADDR 0x0054E364`.
+- Replaced the raw `globalData_*` reads in `Human/weapon.Gun/gear.Gear/
+  glass.Glass/world.Door/vehicle.Car/Train/Wheel/graph.Graph` `*_GetType.c`
+  with typed 16-bit guest reads through `igi_ptr()`. Signatures and
+  `rt_native_method_enter` calls are unchanged.
+- New dedicated differential tests `tests/native/test_Human_GetType.py` ..
+  `test_Graph_GetType.py` (added to the CI `py_compile` list): each plants a
+  nonzero 16-bit value at its fixed global and compares eax + the watched
+  2-byte global against US retail through `h.check` (igi1 DIFF + Unicorn).
+
+Build: `cmake -S . -B build` exit 0 (`gen_src_bridge` kept active=1665,
+catalog=4059, total=5724); `cmake --build build --target igi1` exit 0.
+
+```text
+# each test run one by one:
+tests/native/test_Human_GetType.py .. tests/native/test_Graph_GetType.py
+→ 1 passed each (9 total)
+```
+
+Active count unchanged (1,665); behavior-preserving Workstream-C refactor plus
+new Workstream-B differential tests, not a promotion.
