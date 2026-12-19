@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
+/* Byte size of the serialized animation data payload. */
+#define ANIM_DATA_PAYLOAD_SIZE 0x2008c
+
 void AnimData_GetSize(void * dataPtr, int * intPtr)
 {
   rt_native_method_enter(0x004F36B0u, "AnimData_GetSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
-  *out = 0x2008c;
-  return;
-
+  uint32_t * sizeOut = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
+  *sizeOut = ANIM_DATA_PAYLOAD_SIZE;
 }
