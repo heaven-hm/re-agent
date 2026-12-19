@@ -18,7 +18,7 @@
 void Hatch_Close(void)
 {
   rt_native_method_enter(0x004360B0u, "Hatch_Close", 0u);
-  TaskType_Free((uint16_t)(globalData_0057bd6c));
+  TaskType_Free((uint16_t)globalData_0057bd6c);
   return;
 
 }
