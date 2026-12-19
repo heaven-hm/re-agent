@@ -1851,4 +1851,7 @@ _Static_assert(offsetof(GuestGameEventFlags, event14) == 0x0E, "GuestGameEventFl
 #define US_WHEEL_TYPE_ADDR  0x0057BD30u
 #define US_GRAPH_TYPE_ADDR  0x0054E364u
 
+/* misc/QObj_GetEvent: current queued-object event byte. */
+#define US_QOBJ_EVENT_ADDR  0x0054863Au
+
 #endif

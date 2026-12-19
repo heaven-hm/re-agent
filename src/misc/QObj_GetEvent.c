@@ -14,9 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "misc.h"
+#include "../us_guest_types.h"
 
 uint8_t QObj_GetEvent(void)
 {
   rt_native_method_enter(0x004D97E0u, "QObj_GetEvent", 0u);
-  return globalData_0054863a;
+  return *(const uint8_t *)(g_mem + US_QOBJ_EVENT_ADDR);
 }
