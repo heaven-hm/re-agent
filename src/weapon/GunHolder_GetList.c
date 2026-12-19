@@ -5,7 +5,7 @@
  * Module    : weapon
  * Signature : void * GunHolder_GetList(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph)
+ * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,9 +15,12 @@
  */
 #include "weapon.h"
 
+/* Guest-pointer slot holding the gun-holder list head. */
+#define US_GUN_HOLDER_LIST_ADDR 0x005BE330u
+
 void * GunHolder_GetList(void)
 {
   rt_native_method_enter(0x0046EAD0u, "GunHolder_GetList", 0u);
-  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005be330)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return (void *)igi_ptr((uintptr_t)globalData_005be330);
 }
