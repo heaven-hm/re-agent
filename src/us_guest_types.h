@@ -1854,4 +1854,7 @@ _Static_assert(offsetof(GuestGameEventFlags, event14) == 0x0E, "GuestGameEventFl
 /* misc/QObj_GetEvent: current queued-object event byte. */
 #define US_QOBJ_EVENT_ADDR  0x0054863Au
 
+/* mem/Mem_GetMode: allocator mode selector byte. */
+#define US_MEM_MODE_ADDR    0x009422FDu
+
 #endif

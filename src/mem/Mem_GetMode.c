@@ -14,10 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "mem.h"
+#include "../us_guest_types.h"
 
 char Mem_GetMode(void)
 {
   rt_native_method_enter(0x004B0DB0u, "Mem_GetMode", 0u);
-  return (char)(globalData_009422fd);
-
+  return (char)(*(const uint8_t *)(g_mem + US_MEM_MODE_ADDR));
 }
