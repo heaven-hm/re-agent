@@ -1091,10 +1091,12 @@ no native count change (1,665 active hooks).
 * New dedicated regression test `tests/native/test_Config_GetLanguageName.py`
   (added to the CI py_compile list): locks the disassembly-verified contract
   `eax = 0x0053331C + language * 0x10` for language 0..3 via `h.check`
-  (igi1 DIFF + Unicorn oracle). This also records the correct vector for the
-  strict-audit red case `0x00406320 config/Config_GetLanguageName`: with the
-  correct scalar vector both sides are IDENTICAL (base 0x0053331C,
-  stride 0x10).
+  (igi1 DIFF + Unicorn oracle). Honest status: the recorded strict-audit red
+  (`0x00406320 config/Config_GetLanguageName`, src=`0x0053331C` vs
+  in-igi1 recompiled retail=`0x2053341C` under zero-config scratch state)
+  remains an open blocker (guest-remap/global-init investigation); this
+  test covers only the disassembly-verified base/stride for scalar args and
+  shows src == external Unicorn oracle for those args.
 
 Command/result (real host pytest; the emu/Unicorn harness runs the same
 src-vs-retail comparison through `tests/emu.py`):
@@ -1116,11 +1118,34 @@ cmake --build build --target igi1
 `tests/native/test_ControlsMenu_LoadDefaults.py` (added to the CI py_compile
 list): zeroed config globals make the defaults loop a no-op, so the check
 locks no-fault behavior for a synthetic zeroed menu object (16-byte
-zeroed buffer). The strict audit's scratch vector faulted on synthetic
-menu-state inputs; with the zeroed config/menu state both sides are
-IDENTICAL.
+zeroed buffer). The recorded strict-audit red (synthetic watchdog /
+menu-state loop) remains open; this test covers only the zeroed config/menu
+state, where both sides are IDENTICAL.
 
 ```text
 pytest tests/native/test_ControlsMenu_LoadDefaults.py -q
 → 1 passed in ~0.3s
+```
+
+## Game_GetEvent* typed GuestGameEventFlags view (2026-12-19, `develop`, Refs #19)
+
+Behavior-preserving Workstream-C refactor of the active `Game_GetEvent*`
+byte getters (no promotion, no gate change, active count unchanged at 1,665).
+
+* `src/us_guest_types.h`: added `US_GAME_EVENT_FLAGS_BASE 0x00539540` and
+  the `GuestGameEventFlags` view (15 `uint8_t` members; static asserts on
+  size and offsets).
+* `src/core/Game_GetEvent{0,1,2,3,4,6,7,8,9,11,12,13,14}.c`: replaced
+  `return globalData_005395NN;` with a typed-view member read. `Game_GetEvent5`
+  and `Game_GetEvent10` have no active accessor and are unchanged.
+
+Verified (real host + emu/Unicorn via the existing harness):
+
+```text
+pytest tests/native/test_core.py -k Game_GetEvent tests/modules/test_core_accessors.py -k Game_GetEvent -q
+→ 65 passed
+pytest tests/test_active_catalog_parity.py -q
+→ 2 passed (strict audit: 0 mismatches)
+cmake --build build --target igi1
+→ exit 0
 ```
