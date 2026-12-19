@@ -18,9 +18,14 @@
 uint32_t ParamEnum_Setup(uint32_t * param1, uint32_t param2)
 {
   rt_native_method_enter(0x004F1D60u, "ParamEnum_Setup", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(param1)), (uint64_t)(uint32_t)(param2));
-  param1[3] = param2;
-  *param1 = param1 + 1;
-  param1[2] = param1;
-  param1[1] = 0;
+  /* Header written by retail (observed layout): word 0 points at the next
+   * word, word 1 is cleared, word 2 points back at the header, and word 3
+   * stores the caller-supplied type value. */
+  uint32_t *const words = param1;
+
+  words[3] = param2;
+  words[0] = (uint32_t)(uintptr_t)(words + 1);
+  words[2] = (uint32_t)(uintptr_t)words;
+  words[1] = 0;
   return 0;
 }
