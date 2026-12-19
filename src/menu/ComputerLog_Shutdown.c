@@ -18,7 +18,7 @@
 void ComputerLog_Shutdown(void)
 {
   rt_native_method_enter(0x00468DA0u, "ComputerLog_Shutdown", 0u);
-  TaskType_Free((uint16_t)(globalData_005bdc98));
+  TaskType_Free((uint16_t)globalData_005bdc98);
   return;
 
 }
