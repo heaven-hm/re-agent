@@ -15,14 +15,18 @@
  */
 #include "menu.h"
 
+/* MenuWindow words copied into the child-size record, and its leading kind byte. */
+#define MENU_WINDOW_FIELD_A_OFFSET 0x28
+#define MENU_WINDOW_FIELD_B_OFFSET 0x2C
+#define CHILD_SIZE_KIND 1
+
 void MenuWindow_GetSize(MenuWindow * menuWindow, ChildSize * childSize)
 {
   rt_native_method_enter(0x00424400u, "MenuWindow_GetSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuWindow)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(childSize)));
-  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuWindow)))));
-  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(childSize));
-  *out = 1;
-  *((uint32_t *)igi_ptr((uintptr_t)((out + 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((weight + 0x28))));
-  *((uint32_t *)igi_ptr((uintptr_t)((out + 8)))) = *((uint32_t *)igi_ptr((uintptr_t)((weight + 0x2c))));
-  return;
+  const uint8_t *window = (const uint8_t *)igi_ptr((uintptr_t)(menuWindow));
+  uint8_t *sizeOut = (uint8_t *)igi_ptr((uintptr_t)(childSize));
 
+  sizeOut[0] = CHILD_SIZE_KIND;
+  *((uint32_t *)(sizeOut + 4)) = *((const uint32_t *)(window + MENU_WINDOW_FIELD_A_OFFSET));
+  *((uint32_t *)(sizeOut + 8)) = *((const uint32_t *)(window + MENU_WINDOW_FIELD_B_OFFSET));
 }
