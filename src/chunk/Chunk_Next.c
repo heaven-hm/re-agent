@@ -19,9 +19,11 @@
 Chunk * Chunk_Next(Chunk * chunk)
 {
   rt_native_method_enter(0x004B7470u, "Chunk_Next", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(chunk)));
-  GuestChunk *self = (GuestChunk *)igi_ptr((uintptr_t)(chunk));
-  if (self == 0 || self->next == 0) {
-    return 0;
+  const GuestChunk *self = (const GuestChunk *)igi_ptr((uintptr_t)(chunk));
+
+  if (self == NULL || self->next == 0) {
+    return NULL;
   }
-  return (Chunk *)(((char *)igi_ptr((uintptr_t)(self))) + (int32_t)self->next);
+  /* next is a signed byte offset from the chunk header. */
+  return (Chunk *)((uint8_t *)igi_ptr((uintptr_t)(self)) + (int32_t)self->next);
 }
