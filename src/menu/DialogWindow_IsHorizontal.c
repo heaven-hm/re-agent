@@ -18,7 +18,9 @@
 int DialogWindow_IsHorizontal(MenuWindow * menuWindow)
 {
   rt_native_method_enter(0x0041A1D0u, "DialogWindow_IsHorizontal", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuWindow)));
-  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuWindow)))));
-  return (int)((int32_t)*((char *)igi_ptr((uintptr_t)((weight + 0x59)))));
+  /* The decompiler's igi_ptr/igi_guest_addr round-trip is an identity;
+   * retail reads the signed orientation byte directly at window + 0x59. */
+  const uint8_t *self = (const uint8_t *)igi_ptr((uintptr_t)(menuWindow));
 
+  return (int)((int32_t)(int8_t)self[0x59]);
 }
