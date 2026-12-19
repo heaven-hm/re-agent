@@ -23,7 +23,7 @@ void RenderMode_Delete(int modeArg)
 {
   rt_native_method_enter(0x004B0E50u, "RenderMode_Delete", 1u, (uint64_t)(uint32_t)(modeArg));
   GuestRenderModeEntry *mode = (GuestRenderModeEntry *)igi_ptr((uintptr_t)(RENDER_MODES_BASE + (uint32_t)(modeArg) * RENDER_MODE_STRIDE));
-  mode->used = 0;
-  return;
 
+  /* Mark the mode record free; name, method table and tail are kept. */
+  mode->used = 0;
 }
