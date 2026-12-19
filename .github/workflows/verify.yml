@@ -73,6 +73,15 @@ jobs:
             tests/native/test_Game_GetEvent12.py \
             tests/native/test_Game_GetEvent13.py \
             tests/native/test_Game_GetEvent14.py \
+            tests/native/test_Param_RGB.py \
+            tests/native/test_Param_Angle.py \
+            tests/native/test_Param_Bool8.py \
+            tests/native/test_Param_Graph.py \
+            tests/native/test_Param_Int16.py \
+            tests/native/test_Param_Int32.py \
+            tests/native/test_Param_Real32.py \
+            tests/native/test_Param_Real64.py \
+            tests/native/test_Param_Degrees.py \
             tests/native/test_Alias_Remove.py \
             tests/native/test_Alias_Set.py \
             tests/native/test_HumanCamera_AddHuman.py \
