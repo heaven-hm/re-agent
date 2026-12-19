@@ -18,7 +18,5 @@
 void Spas12_Close(void)
 {
   rt_native_method_enter(0x00472CF0u, "Spas12_Close", 0u);
-  TaskType_Free((uint16_t)(globalData_005be350));
-  return;
-
+  TaskType_Free(globalData_005be350);
 }
