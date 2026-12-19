@@ -14,47 +14,76 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "fx.h"
+#include "../us_guest_types.h"
+
+/* US retail data touched by the CubeModifier module (see globals.h). */
+#define US_TERRAIN_PTR_ADDR 0x00A44344u
+#define US_CUBE_MODIFIER_SLOTS 100u
+
+/* Guest layout of a CubeModifier task (0x178 bytes, CubeModifier_Init). */
+typedef struct GuestCubeModifier {
+  uint8_t unk000[0x20];
+  uint32_t world; /* 0x020 Terrain * */
+  uint32_t unk024;
+  uint32_t unk028;
+  uint32_t unk02c;
+  uint32_t unk030;
+  uint32_t unk034;
+  uint32_t unk038;
+  uint32_t unk03c;
+  uint32_t unk040;
+  uint32_t unk044;
+  uint32_t unk048;
+  uint32_t unk04c;
+  uint32_t unk050;
+  uint32_t unk054;
+  uint32_t unk058;
+  uint32_t unk05c;
+  uint32_t unk060;
+  uint32_t unk064;
+  uint32_t unk068;
+  uint32_t unk06c;
+  uint32_t level; /* 0x070 LOD shift used by CubeModifier_Changed */
+  char name[0x100]; /* 0x074 symbol buffer */
+  uint32_t unk174;
+} GuestCubeModifier;
+
+_Static_assert(offsetof(GuestCubeModifier, world) == 0x020, "GuestCubeModifier.world");
+_Static_assert(offsetof(GuestCubeModifier, level) == 0x070, "GuestCubeModifier.level");
+_Static_assert(offsetof(GuestCubeModifier, name) == 0x074, "GuestCubeModifier.name");
+_Static_assert(sizeof(GuestCubeModifier) == 0x178, "GuestCubeModifier");
 
 void CubeModifier_Create(CubeModifier * cubeModifier)
 {
-  int32_t cameraMode = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cubeModifier)))));
-  int32_t * ptrVal1;
-  uint32_t uintValue2;
-  uint32_t * uintPtr3;
-  int32_t intValue4;
+  rt_native_method_enter(0x0052B320u, "CubeModifier_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cubeModifier)));
+  GuestCubeModifier *self = (GuestCubeModifier *)igi_ptr((uintptr_t)cubeModifier);
+  uint32_t *slots = (uint32_t *)igi_ptr((uintptr_t)US_CUBE_MODIFIERS_BASE);
+  uint32_t slot;
 
-  uintValue2 = globalData_00a44344;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x28)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x30)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x38)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x40)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x48)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x50)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x58)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x60)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x68)))) = 0;
-  intValue4 = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x20)))) = uintValue2;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x2c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x34)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x3c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x44)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x4c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x54)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x5c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 100)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x6c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x70)))) = 10;
-  Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(cameraMode + 0x74))),&globalData_00567c74);
-  if (globalData_00a843ac != 0) {
-    uintPtr3 = &globalData_00a843ac;
-    do {
-      ptrVal1 = uintPtr3 + 1;
-      uintPtr3 = uintPtr3 + 1;
-      intValue4 = intValue4 + 1;
-    } while (*ptrVal1 != 0);
+  self->unk028 = 0;
+  self->unk030 = 0;
+  self->unk038 = 0;
+  self->unk040 = 0;
+  self->unk048 = 0;
+  self->unk050 = 0;
+  self->unk058 = 0;
+  self->unk060 = 0;
+  self->unk068 = 0;
+  self->world = *(uint32_t *)igi_ptr((uintptr_t)US_TERRAIN_PTR_ADDR);
+  self->unk02c = 0;
+  self->unk034 = 0;
+  self->unk03c = 0;
+  self->unk044 = 0;
+  self->unk04c = 0;
+  self->unk054 = 0;
+  self->unk05c = 0;
+  self->unk064 = 0;
+  self->unk06c = 0;
+  self->level = 10;
+  /* Retail pushes only (dst, fmt); the third stack slot is the caller's edi,
+   * which is zero here, and the empty format never consumes it. */
+  Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(self->name))), (void *)igi_ptr((uintptr_t)US_EMPTY_STRING_ADDR), 0);
+  for (slot = 0; slots[slot] != 0; slot++) {
   }
-  (&globalData_00a843ac)[intValue4] = cameraMode;
-  return;
-
+  slots[slot] = (uint32_t)igi_guest_addr(cubeModifier);
 }
