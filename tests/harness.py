@@ -26,6 +26,22 @@ except ImportError:
 WATCH = 256   # bytes compared at the start of every pointer-argument buffer
 
 
+def resolve_ret_mask(name: str, table_mask: int, override: int | None) -> int:
+    """Return the ABI return mask to compare, honouring an explicit override.
+
+    The active table's mask is the default. An override may only widen it: a
+    narrower mask would silently weaken the differential check, so it is
+    rejected instead.
+    """
+    mask = table_mask if override is None else override & 0xFFFFFFFF
+    if (mask & table_mask) != table_mask:
+        raise ValueError(
+            f"ret_mask 0x{mask:08X} would narrow {name}'s active-table mask "
+            f"0x{table_mask:08X}; pass a wider mask instead"
+        )
+    return mask
+
+
 def u32(*vals: int) -> bytes:
     return b"".join(struct.pack("<I", v & 0xFFFFFFFF) for v in vals)
 
@@ -82,12 +98,7 @@ class Harness:
         if args is None:
             args = ()
         fn = emu._funcs_by_name[name] if isinstance(name, str) else emu._funcs_by_addr[name]
-        mask = fn.ret_mask if ret_mask is None else ret_mask & 0xFFFFFFFF
-        if (mask & fn.ret_mask) != fn.ret_mask:
-            raise ValueError(
-                f"ret_mask 0x{mask:08X} would narrow {fn.name}'s active-table mask "
-                f"0x{fn.ret_mask:08X}; pass a wider mask instead"
-            )
+        mask = resolve_ret_mask(fn.name, fn.ret_mask, ret_mask)
         fakes = fakes or {}
         emu.unfake()
         all_fakes_active = all(addr in emu._funcs_by_addr for addr in fakes)
