@@ -15,11 +15,13 @@
  */
 #include "display.h"
 
+#define COLOR_CHANNEL_MASK 0xFFu
+
 uint32_t Display_SetClearColor(uint32_t red, uint32_t green, uint32_t blue)
 {
   rt_native_method_enter(0x00491E70u, "Display_SetClearColor", 3u, (uint64_t)(uint32_t)(red), (uint64_t)(uint32_t)(green), (uint64_t)(uint32_t)(blue));
-  globalData_00bcadf0 = red & 0xff;
-  globalData_00bcadf4 = green & 0xff;
-  globalData_00bcadf8 = blue & 0xff;
+  globalData_00bcadf0 = red & COLOR_CHANNEL_MASK;
+  globalData_00bcadf4 = green & COLOR_CHANNEL_MASK;
+  globalData_00bcadf8 = blue & COLOR_CHANNEL_MASK;
   return 0;
 }
