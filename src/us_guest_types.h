@@ -1867,4 +1867,14 @@ _Static_assert(sizeof(GuestLevelRunFlags) == 0x02, "GuestLevelRunFlags");
 _Static_assert(offsetof(GuestLevelRunFlags, flagBD) == 0x00, "GuestLevelRunFlags.flagBD");
 _Static_assert(offsetof(GuestLevelRunFlags, flagBE) == 0x01, "GuestLevelRunFlags.flagBE");
 
+/* movie/Movie_IsPlaying: adjacent movie-state flag bytes. */
+#define US_MOVIE_PLAY_FLAGS_ADDR 0x005C8E70u
+typedef struct GuestMoviePlayFlags {
+    uint8_t flag70;   /* 0x00: 0x005C8E70 */
+    uint8_t flag71;   /* 0x01: 0x005C8E71 */
+} GuestMoviePlayFlags;
+_Static_assert(sizeof(GuestMoviePlayFlags) == 0x02, "GuestMoviePlayFlags");
+_Static_assert(offsetof(GuestMoviePlayFlags, flag70) == 0x00, "GuestMoviePlayFlags.flag70");
+_Static_assert(offsetof(GuestMoviePlayFlags, flag71) == 0x01, "GuestMoviePlayFlags.flag71");
+
 #endif
