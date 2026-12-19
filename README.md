@@ -279,9 +279,9 @@ The executable target is described in [Running the game](#running-the-game).
 - **Third-party code.** The runtime, shim and recompiler are adapted from HenryKun55/igi-recomp under the MIT license (see [THIRD_PARTY_LICENSE_igi-recomp](THIRD_PARTY_LICENSE_igi-recomp)). This project's own source and tools are GPL-2.0-or-later.
 
 ## Thanks
-- HeavenHM [IGI-Decomp] ([https://github.com/heaven-hm/project-igi-decomp](https://github.com/heaven-hm/project-igi-decomp)) for the recovered C function bodies and structures.
+- HeavenHM [IGI-Decomp](https://github.com/heaven-hm/project-igi-decomp) for the base and recovered game natives methods and signatures and verified research.
 - HenryKun55's [igi-recomp](https://github.com/HenryKun55/igi-recomp) for the portable macOS runtime, SDL/OpenGL shims and x86-to-C recompiler; the `runtime/`, `shim/` and `tools/recomp/` folders are adapted from it.
-- The IGI-RE project [neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE) for reference function names only; its implementations and methods are not used as the source of the recovered C code.
+- The IGI-RE project [neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE) for reference function names its implementations and methods are not used
 - The Ghidra, Binary Ninja, SDL and C11 compiler projects this work stands on.
 
 ## License
