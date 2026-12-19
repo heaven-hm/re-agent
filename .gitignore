@@ -57,6 +57,7 @@ build
 build2
 out
 out2
+dist
 
 *.csv
 *.txt
@@ -64,3 +65,4 @@ out2
 *.log
 /logs
 docs/
+.openqodex
