@@ -23,8 +23,9 @@ void TaskEvent_ResetAll(void)
 {
   rt_native_method_enter(0x004011D0u, "TaskEvent_ResetAll", 0u);
   GuestTaskEvent *events = (GuestTaskEvent *)igi_ptr((uintptr_t)(TASK_EVENT_BASE));
+
+  /* Mark every task-event slot free; type and flag are left untouched. */
   for (int32_t index = 0; index < TASK_MAX_SLOTS; index++) {
     events[index].used = 0;
   }
-  return;
 }
