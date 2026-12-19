@@ -52,8 +52,18 @@ separately by the instrumentation below.
   evidence (not a gate, because callers may reserve space in the prologue).
 - **x87.** Instructions are checked with Capstone's `X86_GRP_FPU` group, so
   prefixed opcodes (`66 d9 e8`, `f3 d9 e8`, segment prefixes) are detected.
-  x87 functions stay rejected (`uses-x87`) until their floating-point convention
-  and runtime semantics are supported.
+  The C11 generator translates them over the guest FPU stack in `Ctx`
+  (`st[8]`, `ftop`, `fcw`, `fsw`): `tools/recomp/x87_matrix.py` classifies every
+  x87 instruction in the executable through the same `emit_x87` path and writes
+  `docs/X87_SUPPORT.md` (currently 75,413 instructions, 49 mnemonics,
+  0 unsupported). `FuncGen.fpu_flow` proves the stack depth across blocks,
+  calls and merges and fails closed (`TOP`) otherwise. The registers are
+  `double`, which is not a complete 80-bit x87 implementation; precision
+  control is not modelled and the limitation is documented in
+  `docs/X87_SUPPORT.md`. A function is only waived past `uses-x87` when it is
+  listed in `tools/x87_verified_functions.txt`, which requires a passing
+  differential test (`tests/test_x87_native_batch.py`) and a balanced, proven
+  x87 stack effect; every other ABI check still applies.
 - **Narrow stack reads.** ESP/EBP offsets are tracked over the CFG.  Byte/word
   reads from incoming slots (offset >= 4 relative to entry) are rejected
   (`narrow-stack-param`); reads from locals are accepted.  Upper-bit garbage in
