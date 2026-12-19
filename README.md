@@ -4,7 +4,7 @@
 
 # Project I.G.I Reversed
 
-**An independent reverse-engineering project for the US retail Project I.G.I.: I'm Going In (Innerloop Studios, 2000). It recovers readable C11 representations from the original machine code using Ghidra 12.2 and Binary Ninja, with a portable runtime for macOS, Linux and Windows. The recovered C is a reading aid, not the original source code.**
+**An independent reverse-engineering project for Project I.G.I. It recovers readable C representations from the original machine code using Ghidra and Binary Ninja, with a portable runtime for macOS, Linux and Windows.**
 
 ![Project I.G.I. running on macOS](docs/media/igi-running.jpg)
 
@@ -16,7 +16,7 @@
 This repository has two parts:
 
 - **The reconstructed C catalog in `src/`.** One file per recovered function, 5,724 in total, with full descriptive method, parameter, and local variable names verified against the US retail binary.
-- **The portable runtime in `runtime/`, `shim/` and `tools/recomp/`.** It builds all 5,724 `src/` C11 functions (`libigi_src_active.a` + `libigi_src_catalog.a`), recompiles your own `IGI.EXE` to C for functions not yet moved to direct native C11 dispatch, and runs the game on a host with SDL2 and OpenGL. It has no `<windows.h>` / Win32 dependency. This part is adapted from [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) (MIT); see [THIRD_PARTY_LICENSE_igi-recomp](THIRD_PARTY_LICENSE_igi-recomp).
+- **The portable runtime in `runtime/`, `shim/` and `tools/recomp/`.** It builds all 5,724 `src/` C11 functions (`libigi_src_active.a` + `libigi_src_catalog.a`), recompiles your own `IGI.EXE` to C for functions not yet moved to direct native C11 dispatch, and runs the game on a host with SDL2 and OpenGL. It has no `<windows.h>` / Win32 dependency. This part is adapted from [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) (MIT); see [THIRD_PARTY_LICENSE](THIRD_PARTY_LICENSE_igi-recomp).
 
 Both the `src/` C11 tree and the runtime target the same US retail v1.0 `IGI.EXE`. ABI-verified `src/` functions (`1,665` active hooks by default, controllable with `IGI_SRC_NATIVE`) execute directly inside `build/igi1` (`igi1.app` on macOS, `igi1.exe` on Windows, `igi1` on Linux) on top of the 4 GiB-aligned `g_mem` guest memory image and SDL2/OpenGL shims.
 
@@ -37,13 +37,13 @@ Both the `src/` C11 tree and the runtime target the same US retail v1.0 `IGI.EXE
 
 ## Where this work started
 
-The research behind this tree is my own independent work, started about **two months before** the IGI decompilation and recompilation projects. I independently analysed the US retail executable using **Ghidra 12.2 and Binary Ninja**. The recovered C representations come from that analysis; they are not copied from another project's implementations. I also did my own independent research of the C++ IGI Project Open project at <https://github.com/heaven-hm/project-open-igi>, started about 2-3 months ago.
+The research behind this tree is my own independent work, started about **two months before** the IGI decompilation and recompilation projects. I independently analysed the US retail executable using **Ghidra 12.2 and Binary Ninja**. The recovered C representations come from that analysis; they are not copied from another project's implementations. I also did my own independent research of the C++ IGI Decomp Project at <https://github.com/heaven-hm/project-igi-decomp>, started about 2-3 months ago.
 
 This project is a hybrid of recomp and decomp. It is stable: it runs the original game and also custom-made methods (C11 Natives) both. This gives better customisations for future mods and development.
 
 Where this project comes from and how it is derived:
 
-- **Project Open IGI (`https://github.com/heaven-hm/project-open-igi`)** is the C++ project for the same US retail `IGI.EXE`. This repository's runtime scope, executable target, and US-retail boundary all start from that C++ project's work; the two repos study the same executable and agree on what counts as the US v1.0 target.
+- **Project IGI Decino (`https://github.com/heaven-hm/project-igi-decomp`)** is the C++ project for the same US retail `IGI.EXE`. This repository's runtime scope, executable target, and US-retail boundary all start from that C++ project's work; the two repos study the same executable and agree on what counts as the US v1.0 target.
 - **C11 native research (`https://github.com/heaven-hm/project-igi-natives/tree/feature/binaryninja-verified-natives/assets`)** is where my per-address C exports, headers, evidence notes and catalogs were first recorded, through Binary Ninja and Ghidra. This reconstruction grew out of that verified native list; the recovered function bodies are its record refined into per-function C files.
 
 In `mode = hybrid` (the default), registered native C11 game-function hooks run directly, and any function not yet moved to native C11 keeps running on the recompiled guest x86 path. The active direct-native count is **1,665** C11 functions by default (`1,384` before the recent runtime-configuration and native-stats additions); the rest fall back to guest x86. New in this pass: per-entry native method logging (`native_methods`), per-subsystem diagnostics (player, movement, physics, collision, animation), a position/velocity sample rate (`sample_hz`), and log throttling (`log_delay`). `mode = native` runs only registered native C11 hooks (no guest game code), and `mode = original` bypasses native hooks entirely.
@@ -52,7 +52,7 @@ Recovered function bodies come from my independent static analysis of the US ret
 
 ## Goal
 
-Reconstruct Project IGI using the independently recovered function bodies from static analysis in **project-open-igi**.
+Reconstruct Project IGI using the independently recovered function bodies from static analysis in **project-igi-decomp**.
 Use the Binary Ninja-verified native assets from **project-igi-natives** for function addresses, signatures, and cross-validation.
 
 All recovered function bodies are independently recovered through my own static analysis.
@@ -279,7 +279,7 @@ The executable target is described in [Running the game](#running-the-game).
 - **Third-party code.** The runtime, shim and recompiler are adapted from HenryKun55/igi-recomp under the MIT license (see [THIRD_PARTY_LICENSE_igi-recomp](THIRD_PARTY_LICENSE_igi-recomp)). This project's own source and tools are GPL-2.0-or-later.
 
 ## Thanks
-
+- HeavenHM [IGI-Decomp] ([https://github.com/heaven-hm/project-igi-decomp](https://github.com/heaven-hm/project-igi-decomp)) for the recovered C function bodies and structures.
 - HenryKun55's [igi-recomp](https://github.com/HenryKun55/igi-recomp) for the portable macOS runtime, SDL/OpenGL shims and x86-to-C recompiler; the `runtime/`, `shim/` and `tools/recomp/` folders are adapted from it.
 - The IGI-RE project [neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE) for reference function names only; its implementations and methods are not used as the source of the recovered C code.
 - The Ghidra, Binary Ninja, SDL and C11 compiler projects this work stands on.

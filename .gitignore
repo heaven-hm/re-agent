@@ -50,6 +50,7 @@ LANGUAGE/
 /.zed/
 .venv
 .opencode
+.commandcode
 
 /ghidra-project
 build
