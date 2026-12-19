@@ -1534,3 +1534,17 @@ one small commit each):
 
 Counts stay honest: these are differential-tested for the recorded fixtures,
 not gameplay-verified.
+
+## Integration sweep after the parallel batches (2026-12-20, `develop`, Refs #19)
+
+- Reviewed the 39 agent commits landed since `61dbab1e2`: every one carries a
+  dedicated test. Three tests use the honest catalog/rejected skip guard
+  (`Graph_ReadNodeCriteria`, `Ammo_Close`, `CubeModifier_Create`); none hides an
+  active failure.
+- Targeted Unicorn differential sweep over every test added in the range:
+  `63 passed, 2 skipped` against US retail.
+- Integration defect found and fixed: readable rewrites that placed `#define`s
+  between the include and the function signature were reclassified
+  `unparsed-source` by a later bridge regeneration (active 1668 -> 1648).
+  Moving the constant block above the include restored them; after
+  regeneration the active table is 1677. Fix commit `5844b993d`.
