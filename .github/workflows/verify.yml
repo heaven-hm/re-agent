@@ -132,7 +132,21 @@ jobs:
             tests/native/test_Anim_GetPosKey.py \
             tests/native/test_QCube_Clear.py \
             tests/native/test_QCube_Reset.py \
+<<<<<<< Updated upstream
             tests/native/test_Human_ParamChangedHandler.py \
+=======
+            tests/native/test_Viewport_SetFog.py \
+            tests/native/test_Viewport_GetDrawWorld.py \
+            tests/native/test_AppContext_IsActive.py \
+            tests/native/test_AppContext_GetWinInput.py \
+            tests/native/test_AppContext_GetQvmOnly.py \
+            tests/native/test_AppContext_IsFullscreen.py \
+            tests/native/test_Human_GetGunshotEvent.py \
+            tests/native/test_Human_GetPunchEvent.py \
+            tests/native/test_WeaponType_GetCount.py \
+            tests/native/test_Display_GetMode.py \
+            tests/native/test_HumanPlayer_SetUnlimitedAmmo.py \
+>>>>>>> Stashed changes
             tests/test_native_method_logging.py
 
       - name: Check the reconstructed tree
