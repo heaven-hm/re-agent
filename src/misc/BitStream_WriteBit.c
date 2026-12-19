@@ -15,24 +15,31 @@
  */
 #include "misc.h"
 
+/* BitStream writer state (12 bytes): a guest cursor to the next output byte,
+ * the mask of the bit being written, and the byte accumulated so far. */
+typedef struct GuestBitStreamWriter {
+    uint32_t cursor;  /* 0x00: guest address of the next output byte */
+    int32_t mask;     /* 0x04: mask of the bit currently being written */
+    int32_t bits;     /* 0x08: accumulated output byte */
+} GuestBitStreamWriter;
+
+_Static_assert(sizeof(GuestBitStreamWriter) == 0xC, "GuestBitStreamWriter");
+
 void BitStream_WriteBit(BitStream * bitStream, int intValue)
 {
   rt_native_method_enter(0x00530810u, "BitStream_WriteBit", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(bitStream)), (uint64_t)(uint32_t)(intValue));
-  int32_t * baseValue = (int32_t *)igi_ptr((uintptr_t)(bitStream));
-  int32_t bit = (int32_t)(intValue);
-  int32_t intValue1;
+  GuestBitStreamWriter *stream = (GuestBitStreamWriter *)igi_ptr((uintptr_t)(bitStream));
 
-  if (bit != 0) {
-    baseValue[2] = baseValue[2] | baseValue[1];
+  if (intValue != 0) {
+    stream->bits |= stream->mask;
   }
-  intValue1 = baseValue[1];
-  baseValue[1] = intValue1 >> 1;
-  if (intValue1 >> 1 == 0) {
-    *((char *)igi_ptr((uintptr_t)(*baseValue))) = (char)baseValue[2];
-    baseValue[2] = 0;
-    *baseValue = *baseValue + 1;
-    baseValue[1] = 0x80;
+  int32_t mask = stream->mask;
+  stream->mask = mask >> 1;
+  if ((mask >> 1) == 0) {
+    /* Last bit of the byte: flush it and restart on the next one. */
+    *((char *)igi_ptr((uintptr_t)(stream->cursor))) = (char)stream->bits;
+    stream->bits = 0;
+    stream->cursor++;
+    stream->mask = 0x80;
   }
-  return;
-
 }
