@@ -1313,3 +1313,48 @@ pytest tests/native/test_Flow_GetFps.py .. tests/native/test_LevelFlow_IsComplet
   tests/modules/test_flow.py tests/modules/test_core_state.py -q
 → 15 passed in 1.05s
 ```
+
+## Native-mode boot slice: strict host service for the CRT startup anchor (Refs #19)
+
+Native mode first stopped at the PE entry: `cannot execute Crt_WinMainStartup
+@ 004A50F5 (caller FDFDFD00): no registered native implementation`
+(`tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic`
+locked that fatal). The anchor is reserved (`stage=reserved`,
+`primary_reason=crt-or-reserved`, `addressable=false`) with unresolved CRT
+internals, so the recompiled guest entry wall rejects it in strict native
+mode.
+
+Implemented an explicit, audited host service for the anchor (no force
+promotion of the reserved body, no stubbed WinMain, no guest-fallback hole):
+
+- New `runtime/src/crt_startup.c`: `rt_crt_host_anchor_lookup()` maps the
+  anchor address `0x004A50F5` and `rt_crt_host_winmain_startup()` performs
+  the Stage-0 bootstrap from the recovered body + `docs/CRT_STARTUP_DEPENDENCY_MAP.md`
+  using the existing host Win32 shim bridge (`GetVersion`,
+  `GetCommandLineA`, `GetStartupInfoA`, `GetModuleHandleA`):
+  version globals at `0x936070/74/78/7C`, command line pointer stored in
+  the `0xC32554` slot, show parameter (10 when STARTUPINFO flag is absent),
+  and the module handle. It then calls the game's WinMain
+  (`AppMain_WinMain @ 0x0048F530`) with the recovered argument list
+  (module, 0, cmdline, show) through `guest_call_host`.
+- `runtime/src/cpu.c` `rt_dispatch`: routes anchor addresses to the host
+  service only when the strict policy is on (`rt_native_strict()`); hybrid
+  and original runs keep the guest path.
+- `runtime/include/recomp.h`: declarations for the anchor lookup/service.
+- `tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic`
+  updated: the boot now stops at the next blocker,
+  `AppMain_WinMain @ 0048F530` (still a strict-wall fatal), and no longer
+  reports `Crt_WinMainStartup` as the first unregistered function.
+
+Deferred (documented, next slices): the `Unresolved_004A*` CRT init
+helpers, SEH/GS frame work and `Crt_ProcessExit`; `AppMain_WinMain`
+itself has no native yet and remains the first blocker.
+
+```text
+cmake --build build --target igi1
+→ exit 0 (no new warnings)
+IGI_EXEC_MODE=native headless boot (mode=native config)
+→ FATAL: native mode: cannot execute AppMain_WinMain @ 0048F530 (caller FDFDFD00): no registered native implementation
+pytest tests/test_native_mode.py -q
+→ 7 passed
+```

@@ -120,7 +120,12 @@ def test_no_guest_game_function_runs_in_native_mode(tmp_path: Path) -> None:
 
 
 def test_native_mode_boot_terminates_with_diagnostic(tmp_path: Path) -> None:
-    """A real headless boot stops at the first unregistered game function."""
+    """A real headless boot stops at the first unregistered game function.
+
+    The CRT startup anchor (Crt_WinMainStartup @ 0x004A50F5) is served by
+    the strict-native host service (rt_crt_host_winmain_startup); the boot
+    now stops at the next blocker, AppMain_WinMain @ 0x0048F530.
+    """
     exe = find_retail_exe()
     verify_retail_sha256(exe)
     cfg = tmp_path / "boot.ini"
@@ -139,6 +144,7 @@ def test_native_mode_boot_terminates_with_diagnostic(tmp_path: Path) -> None:
                           cwd=tmp_path, env=env, capture_output=True, text=True,
                           timeout=30)
     assert proc.returncode == 1, proc.stderr
-    assert ("native mode: cannot execute Crt_WinMainStartup @ 004A50F5 "
+    assert ("native mode: cannot execute AppMain_WinMain @ 0048F530 "
             "(caller FDFDFD00): no registered native implementation") in proc.stderr
     assert "FATAL: native mode:" in proc.stderr
+    assert ("cannot execute Crt_WinMainStartup @ 004A50F5") not in proc.stderr
