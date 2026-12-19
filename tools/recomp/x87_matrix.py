@@ -24,9 +24,8 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gen import TOP, FuncGen, Generator, Unsupported  # noqa: E402
+from gen import TOP, FuncGen, Generator, Unsupported, x87_opcode_index  # noqa: E402
 
-X87_OPCODES = (0xD8, 0xD9, 0xDA, 0xDB, 0xDC, 0xDD, 0xDE, 0xDF)
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
@@ -105,7 +104,7 @@ def build_matrix(exe: str, with_stack_analysis: bool = True) -> dict:
         for a in sorted(fn.insns):
             ins = fn.insns[a]
             raw = bytes(ins.raw.bytes)
-            if not raw or raw[0] not in X87_OPCODES:
+            if x87_opcode_index(raw) is None:
                 continue
             if fg is None:
                 fg = FuncGen(g, fn)
@@ -232,6 +231,15 @@ def to_markdown(matrix: dict) -> str:
     else:
         lines += ["", "Every x87 instruction in the executable has a translation."]
     lines += [
+        "",
+        "## Scope",
+        "",
+        "**Partial x87 translation.** The matrix proves that every x87 instruction in",
+        "the executable has a C11 translation and reports the tracked stack effect. It",
+        "does not prove 80-bit precision, the full exception model or tag-word",
+        "equivalence. Promotion is per function: a promoted function is only verified",
+        "for the x87 semantics its differential test exercises, and never implies",
+        "general x87 support.",
         "",
         "## Limits",
         "",
