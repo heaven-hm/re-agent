@@ -1,5 +1,10 @@
 """Unicorn differential tests for x87 C11 natives verified for promotion.
 
+Scope: partial x87 support. A manifest entry proves the x87 semantics that the
+entry exercises for that function only (recorded in the ledger); it does not
+imply general 80-bit precision or a complete exception/tag-word model. See
+docs/X87_SUPPORT.md.
+
 The manifest is tools/x87_verified_functions.txt. An x87 function is only
 waived past the ABI classifier's ``uses-x87`` rejection when it is listed
 there, and it is only listed after this test passes: the recovered C11
