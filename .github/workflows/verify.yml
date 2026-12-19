@@ -39,6 +39,7 @@ jobs:
             tools/gen_globals.py \
             tools/gen_src_bridge.py \
             tools/make_app.py \
+            tools/recomp/x87_matrix.py \
             tools/resolve_us_names.py \
             tools/verify_sources.py \
             tests/emu.py \
@@ -47,6 +48,10 @@ jobs:
             tools/diff_coverage_report.py \
             tests/test_active_catalog_parity.py \
             tests/test_modules_igire_style.py \
+            tests/test_x87_helpers.py \
+            tests/test_x87_matrix.py \
+            tests/test_x87_difftest.py \
+            tests/test_x87_native_batch.py \
             tests/test_live_engine_boot.py \
             tests/conftest.py \
             tests/harness.py \
