@@ -18,27 +18,28 @@
 uint32_t Path_GetDir(uint8_t * out, int32_t size, char * path)
 {
   rt_native_method_enter(0x004B1EE0u, "Path_GetDir", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(out)), (uint64_t)(uint32_t)(size), (uint64_t)(uint32_t)igi_guest_addr((const void *)(path)));
-  char charValue1;
-  char * charPtr2;
-  int32_t intValue3;
-  int32_t intValue4;
+  /* Copy at most `size` path bytes into out; if a separator was copied,
+   * terminate the result just after the last one. */
+  char *lastSeparator = (char *)0x0;
+  int32_t copied = 0;
+  int32_t offset;
 
-  charPtr2 = (char *)0x0;
-  intValue4 = 0;
   if (0 < size) {
-    intValue3 = (int32_t)out - (int32_t)path;
+    offset = (int32_t)out - (int32_t)path;
     do {
-      charValue1 = *path;
-      if (charValue1 == '\0') break;
-      if ((charValue1 == '\\') || (charValue1 == '/')) {
-        charPtr2 = path + intValue3;
+      char ch = *path;
+      if (ch == '\0') {
+        break;
       }
-      path[intValue3] = charValue1;
-      intValue4 = intValue4 + 1;
-      path = path + 1;
-    } while (intValue4 < size);
-    if (charPtr2 != (char *)0x0) {
-      *charPtr2 = '\0';
+      if (ch == '\\' || ch == '/') {
+        lastSeparator = path + offset;
+      }
+      path[offset] = ch;
+      copied++;
+      path++;
+    } while (copied < size);
+    if (lastSeparator != (char *)0x0) {
+      *lastSeparator = '\0';
       return 0;
     }
   }
