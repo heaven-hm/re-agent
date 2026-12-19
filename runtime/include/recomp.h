@@ -594,6 +594,16 @@ jmp_buf *rt_jmpbuf(uint32_t guest_buf);
 void rt_longjmp(Ctx *c, uint32_t guest_buf) __attribute__((noreturn));
 
 
+/* Explicit host service for the static CRT/process anchor range
+ * (Crt_WinMainStartup @ 0x004A50F5). Returns the addr when `addr` is an
+ * anchor; the strict dispatch routes anchors here instead of the guest
+ * entry wall. */
+uint32_t rt_crt_host_anchor_lookup(uint32_t addr);
+/* Strict-native host bootstrap of the CRT startup anchor: performs the
+ * Stage-0 bootstrap and calls the game's WinMain (AppMain_WinMain).
+ * Declines (does nothing) when the strict policy is off. */
+void rt_crt_host_winmain_startup(Ctx *c);
+
 /* Call the guest code at `target` (a recompiled function or a host thunk). */
 void rt_dispatch(Ctx *c, uint32_t target);
 /* Indirect call or jump from generated code, with the GuestFastFn convention (the

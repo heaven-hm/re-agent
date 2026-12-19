@@ -359,6 +359,15 @@ uint32_t g_current_thunk;
 
 void rt_dispatch(Ctx *c, uint32_t target)
 {
+    /* Explicit host service for the static CRT/process anchor range
+     * (Crt_WinMainStartup @ 0x004A50F5). In strict native mode the
+     * recompiled guest entry wall forbids the anchor's guest body, so
+     * the audited host bootstrap runs instead; otherwise the guest
+     * (hybrid/original) path is preserved. */
+    if (rt_crt_host_anchor_lookup(target) == target && rt_native_strict()) {
+        rt_crt_host_winmain_startup(c);
+        return;
+    }
     GuestFn fn;
     if (target >= THUNK_BASE && target < THUNK_BASE + THUNK_MAX * THUNK_STRIDE) {
         fn = thunk_lookup(target);
