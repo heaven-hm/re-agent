@@ -14,15 +14,21 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "misc.h"
-uint32_t Str_ToUpper(char * text)
+
+uint32_t Str_ToUpper(char *text)
 {
-  rt_native_method_enter(0x00517580u, "Str_ToUpper", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
-  char *cursor = text;
-  while (*cursor != '\0') {
-    if ((*cursor > '`') && (*cursor < '{')) {
-      *cursor = (char)(*cursor - 0x20);
+    rt_native_method_enter(0x00517580u, "Str_ToUpper", 1u, (uint64_t)(uint32_t)igi_guest_addr(text));
+
+    char *current = text;
+    int8_t character = (int8_t)*current;
+
+    while (character != '\0') {
+        if (character >= 'a' && character <= 'z') {
+            *current = (char)(character - 0x20);
+        }
+
+        character = (int8_t)*++current;
     }
-    cursor++;
-  }
-  return 0;
+
+    return (uint32_t)character;
 }
