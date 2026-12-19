@@ -25,10 +25,26 @@ def pytest_runtest_logreport(report) -> None:
         }
 
 
+def pytest_runtest_setup(item) -> None:
+    from tests import coverage_registry
+
+    coverage_registry.set_current_test(item.nodeid)
+
+
 def pytest_sessionfinish(session, exitstatus) -> None:
     import tests.harness as hm
 
-    _write_test_report()
+    cov_data = None
+    try:
+        from tests import coverage_registry
+
+        root = Path(__file__).resolve().parent.parent
+        cov_data = coverage_registry.write_report(
+            root / "build" / "reports" / "diff_function_coverage.json"
+        )
+    except Exception:
+        pass
+    _write_test_report(cov_data)
 
     if hm._shared is not None:
         hm._shared.close()
@@ -42,7 +58,7 @@ def _category(nodeid: str) -> str:
     return "runtime"
 
 
-def _write_test_report() -> None:
+def _write_test_report(cov_data: dict | None = None) -> None:
     root = Path(__file__).resolve().parent.parent
     active_path = root / "build" / "gen" / "active_src_files.txt"
     active_count = 0
@@ -89,6 +105,14 @@ def _write_test_report() -> None:
         },
         "unverified": unverified,
     }
+    if cov_data is not None:
+        report["differential_coverage"] = {
+            "report": "build/reports/diff_function_coverage.json",
+            **cov_data["totals"],
+            "not_tested": cov_data["not_tested"],
+            "mismatches": cov_data["mismatches"],
+            "blocked_oracle": cov_data["blocked_oracle"],
+        }
 
     out_dir = root / "build" / "reports"
     out_dir.mkdir(parents=True, exist_ok=True)

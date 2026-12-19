@@ -17,11 +17,12 @@
 
 void MipMapControl_Create(MipMapControl * mipMapControl)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(mipMapControl));
-  *(uint32_t *)(matrix + 0x20) = _globalData_00bc79f0;
-  *(uint32_t *)(matrix + 0x24) = globalData_00bc79e8;
-  *(int32_t *)(matrix + 0x28) = (int32_t)globalData_00bc79ec;
-  *(uint8_t *)(matrix + 0x2c) = globalData_00bc79ed;
+  rt_native_method_enter(0x0051EE80u, "MipMapControl_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mipMapControl)));
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((mipMapControl)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x20)))) = _globalData_00bc79f0;
+  *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x24)))) = globalData_00bc79e8;
+  *((int32_t *)igi_ptr((uintptr_t)((matrix + 0x28)))) = (int32_t)globalData_00bc79ec;
+  *((uint8_t *)igi_ptr((uintptr_t)((matrix + 0x2c)))) = globalData_00bc79ed;
   return;
 
 }

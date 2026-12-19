@@ -30,6 +30,8 @@ uint32_t Human_ParamChangedHandler(int32_t param1)
   world = *(uint32_t *)(param1 + 0xf8);
   *(uint32_t *)(param1 + 0x50c) = world;
   *(uint32_t *)(param1 + 0x508) = world;
-  Matrix_SetRotZ((Matrix *)(uintptr_t)(param1 + 0x78), (float)(world));
+  /* Retail loads the 32-bit value at +0xf8, stores it three times and passes
+   * the same bits to Matrix_SetRotZ: reinterpret them, do not convert the integer. */
+  Matrix_SetRotZ((Matrix *)(uintptr_t)(param1 + 0x78), igi_bits_float(world));
   return 0;
 }

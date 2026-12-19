@@ -39,11 +39,20 @@ jobs:
             tools/gen_globals.py \
             tools/gen_src_bridge.py \
             tools/make_app.py \
+            tools/recomp/x87_matrix.py \
             tools/resolve_us_names.py \
             tools/verify_sources.py \
             tests/emu.py \
+            tests/coverage_registry.py \
+            tests/test_coverage_registry.py \
+            tools/diff_coverage_report.py \
             tests/test_active_catalog_parity.py \
             tests/test_modules_igire_style.py \
+            tests/test_x87_helpers.py \
+            tests/test_x87_architecture.py \
+            tests/test_x87_matrix.py \
+            tests/test_x87_difftest.py \
+            tests/test_x87_native_batch.py \
             tests/test_live_engine_boot.py \
             tests/conftest.py \
             tests/harness.py \
@@ -91,6 +100,17 @@ jobs:
             tests/native/test_Train_GetType.py \
             tests/native/test_Wheel_GetType.py \
             tests/native/test_Graph_GetType.py \
+            tests/native/test_Flow_GetFps.py \
+            tests/native/test_Flow_GetRenders.py \
+            tests/native/test_Flow_GetScreen.py \
+            tests/native/test_Flow_SetRequest.py \
+            tests/native/test_Flow_PauseBegin.py \
+            tests/native/test_Flow_PauseEnd.py \
+            tests/native/test_Game_GetWorld.py \
+            tests/native/test_Game_IsPaused.py \
+            tests/native/test_GameScreen_GetView.py \
+            tests/native/test_Level_GetTick.py \
+            tests/native/test_LevelFlow_IsComplete.py \
             tests/native/test_Alias_Remove.py \
             tests/native/test_Alias_Set.py \
             tests/native/test_HumanCamera_AddHuman.py \
@@ -112,6 +132,7 @@ jobs:
             tests/native/test_Anim_GetPosKey.py \
             tests/native/test_QCube_Clear.py \
             tests/native/test_QCube_Reset.py \
+            tests/native/test_Human_ParamChangedHandler.py \
             tests/test_native_method_logging.py
 
       - name: Check the reconstructed tree

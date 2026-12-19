@@ -104,6 +104,23 @@ static inline double rt_ldf64(const uint8_t *p) { double v; memcpy(&v, p, 8); re
 static inline void rt_stf32(uint8_t *p, double v) { float t = (float)v; memcpy(p, &t, 4); }
 static inline void rt_stf64(uint8_t *p, double v) { memcpy(p, &v, 8); }
 
+/* fst/fstp m32: the x87 rounds to single precision with the control word's
+ * rounding mode (bits 10-11), while a C cast always rounds to nearest.  The
+ * double is the current guest value; directed modes move one ulp when the
+ * nearest float lies on the wrong side. */
+static inline void rt_fst32(uint32_t fcw, uint8_t *p, double v)
+{
+    float f = (float)v;
+    if ((fcw & 0x0C00u) != 0 && !isnan(v) && (double)f != v) {
+        switch ((fcw >> 10) & 3u) {
+        case 1: if ((double)f > v) f = nextafterf(f, -INFINITY); break;   /* round down */
+        case 2: if ((double)f < v) f = nextafterf(f, INFINITY); break;    /* round up */
+        default: if (fabs((double)f) > fabs(v)) f = nextafterf(f, 0.0f); break; /* truncate */
+        }
+    }
+    memcpy(p, &f, 4);
+}
+
 /* By host pointer (the generator folds small displacements into the pointer). */
 #define PRD8(p) ((uint32_t)*(p))
 #define PRD16(p) rt_ld16(p)
@@ -350,8 +367,48 @@ static inline int16_t rt_fist16(Ctx *c, double v)
     return rt_fist16_slow(c, v);
 }
 
-double rt_ld80(uint32_t a);
-void rt_st80(uint32_t a, double v);
+/* 80-bit extended load/store between guest memory and the double register
+ * model. The model keeps 53 significand bits, so an extended value is rounded
+ * to the nearest double on load and stored back with a 64-bit significand. */
+static inline double rt_ld80(uint32_t a)
+{
+    uint64_t mant = RD64(a);
+    uint32_t se = RD16(a + 8u);
+    int sign = (se >> 15) & 1;
+    int exp = (int)(se & 0x7FFFu);
+    double v;
+    if (exp == 0 && mant == 0)
+        v = 0.0;
+    else if (exp == 0x7FFF)
+        v = (mant << 1) ? NAN : INFINITY;
+    else
+        v = ldexp((double)mant, exp - 16383 - 63);
+    return sign ? -v : v;
+}
+
+static inline void rt_st80(uint32_t a, double v)
+{
+    uint64_t mant = 0;
+    uint32_t se = 0;
+    if (signbit(v))
+        se = 0x8000u;
+    v = fabs(v);
+    if (isnan(v)) {
+        se |= 0x7FFFu;
+        mant = 0xC000000000000000ull;
+    } else if (isinf(v)) {
+        se |= 0x7FFFu;
+        mant = 0x8000000000000000ull;
+    } else if (v != 0.0) {
+        int e;
+        double m = frexp(v, &e);    /* v = m * 2^e, 0.5 <= m < 1 */
+        mant = (uint64_t)ldexp(m, 64);
+        se |= (uint32_t)(e - 1 + 16383) & 0x7FFFu;
+    }
+    WR64(a, mant);
+    WR16(a + 8u, se);
+}
+
 void rt_fninit(Ctx *c);
 void rt_fnstenv(Ctx *c, uint32_t a);
 void rt_fldenv(Ctx *c, uint32_t a);
@@ -593,6 +650,16 @@ jmp_buf *rt_jmpbuf(uint32_t guest_buf);
 /* Resume the matching host setjmp; guest registers are already in the context. */
 void rt_longjmp(Ctx *c, uint32_t guest_buf) __attribute__((noreturn));
 
+
+/* Explicit host service for the static CRT/process anchor range
+ * (Crt_WinMainStartup @ 0x004A50F5). Returns the addr when `addr` is an
+ * anchor; the strict dispatch routes anchors here instead of the guest
+ * entry wall. */
+uint32_t rt_crt_host_anchor_lookup(uint32_t addr);
+/* Strict-native host bootstrap of the CRT startup anchor: performs the
+ * Stage-0 bootstrap and calls the game's WinMain (AppMain_WinMain).
+ * Declines (does nothing) when the strict policy is off. */
+void rt_crt_host_winmain_startup(Ctx *c);
 
 /* Call the guest code at `target` (a recompiled function or a host thunk). */
 void rt_dispatch(Ctx *c, uint32_t target);
