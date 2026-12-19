@@ -15,15 +15,16 @@
  */
 #include "script.h"
 
+#define PARAM_REAL32X3_WORDS 3
+
 void ParamReal32x3_Copy(uint32_t * vector, uint32_t ** dst)
 {
   rt_native_method_enter(0x004EFB60u, "ParamReal32x3_Copy", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vector)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)));
   uint32_t *source = (uint32_t *)igi_ptr((uintptr_t)(vector));
-  uint32_t *destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
-  uint32_t *target = (uint32_t *)igi_ptr((uintptr_t)(*destination));
-  for (int32_t index = 0; index < 3; index++) {
+  /* dst is a guest slot holding the guest address of the destination. */
+  uint32_t *slot = (uint32_t *)igi_ptr((uintptr_t)(dst));
+  uint32_t *target = (uint32_t *)igi_ptr((uintptr_t)(*slot));
+  for (int32_t index = 0; index < PARAM_REAL32X3_WORDS; index++) {
     target[index] = source[index];
   }
-  return;
-
 }
