@@ -1358,3 +1358,27 @@ IGI_EXEC_MODE=native headless boot (mode=native config)
 pytest tests/test_native_mode.py -q
 → 7 passed
 ```
+
+## Native-mode boot slice: AppMain_WinMain eligibility cleanup (Refs #19)
+
+The native-mode boot stopped at `AppMain_WinMain @ 0048F530
+(caller FDFDFD00): no registered native implementation` (the CRT startup
+anchor `Crt_WinMainStartup @ 004A50F5` is now served by the strict host
+service from the previous slice).
+
+`src/core/AppMain_WinMain.c` was rejected by the src bridge safety gate
+with `stack-struct-locals`: the recovered body mixed a
+`CHAR localVar_400 [1024]` stack array with scalar locals. Removed the
+stack array (the buffer only feeds the DirectX capability-missing
+message path, `Game_DataSymbolLoad` + `MessageBoxA`) and moved it to a
+file-scope static buffer `directx_msg[1024]`; usages updated. The file
+still does not become addressable: it is now rejected at stage `abi`
+with `uses-x87` (an `fld`/`fistp` sequence in the recovered body),
+so AppMain_WinMain remains the first blocker.
+
+```text
+cmake -S . -B build (gen_src_bridge re-run)
+→ total=5724, active=1665, catalog=4059; stack-struct-locals 217→216
+cmake --build build --target igi_src_catalog
+→ exit 0 (AppMain_WinMain.c compiles)
+```
