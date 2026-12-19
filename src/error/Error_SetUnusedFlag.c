@@ -18,8 +18,7 @@
 void Error_SetUnusedFlag(int intValue)
 {
   rt_native_method_enter(0x004AF8B0u, "Error_SetUnusedFlag", 1u, (uint64_t)(uint32_t)(intValue));
-  uint32_t value = (uint32_t)(intValue);
-  _globalData_0093627c = value;
+  _globalData_0093627c = (uint32_t)intValue;
   return;
 
 }
