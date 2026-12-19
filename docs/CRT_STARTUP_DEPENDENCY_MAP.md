@@ -108,6 +108,67 @@ requires strict native policy plus a registered C11 native before
    dispatch event, and reports `src C11 execution summary: 0 calls`.
    `tests/test_native_mode.py` asserts all of this plus the fatal blocker.
 
+### AppMain_WinMain dependency chain
+
+`AppMain_WinMain @ 0x0048F530` is the platform/game seam and the current strict
+boot blocker. Its own x87 stack summary is balanced (0) but **unproven**: many
+callees have unknown x87 effects. Its ABI record is `uses-x87`, and after that is
+waived the body-level checks (`takes-func-ptr`, non-active callee ABIs) apply.
+Direct callees ("active native" = registered C11 native):
+
+| Callee | Name | Status |
+|---|---|---|
+| `0x00401000` | Game_Start | active native |
+| `0x00401050` | Game_Update | uses-CodePointer |
+| `0x0048F0C0` | AppContext_SetCmdLine | active native |
+| `0x0048F0D0` | AppContext_SethInstance | active native |
+| `0x0048F0E0` | AppContext_SethWnd | active native |
+| `0x0048F0F0` | AppContext_SetFileSysCfg | active native |
+| `0x0048F100` | AppContext_SetName | active native |
+| `0x0048F120` | AppContext_SetFullscreen | narrow-stack-param |
+| `0x0048F130` | AppContext_IsFullscreen | active native |
+| `0x0048F140` | AppContext_SetActive | uses-CodePointer |
+| `0x0048F170` | AppContext_IsActive | active native |
+| `0x0048F1A0` | AppContext_SetDebugged | narrow-stack-param |
+| `0x0048F1C0` | AppContext_SetCompileScripts | narrow-stack-param |
+| `0x0048F1E0` | AppContext_SetDebugText | narrow-stack-param |
+| `0x0048F200` | AppContext_SetUnused44 | active native |
+| `0x0048F210` | AppContext_SetPlayIntro | active native |
+| `0x0048F240` | AppContext_SetLightmapsUsed | narrow-stack-param |
+| `0x0048F260` | AppContext_SetTerrainLightmapsUsed | narrow-stack-param |
+| `0x0048F280` | AppContext_SetWinInput | active native |
+| `0x0048F290` | AppContext_SetUnused4C | active native |
+| `0x0048F2A0` | AppContext_SetUnused50 | active native |
+| `0x0048F2B0` | AppContext_SetGerman | active native |
+| `0x0048F300` | AppContext_SetCountry | gate-fail |
+| `0x0048F360` | AppMain_ParseCmdLineArgs | local-stack-array |
+| `0x00498460` | FPU_SetTruncate | active native |
+| `0x00498480` | DirectX_GetVersion | stack-frame-pseudo-locals |
+| `0x004A53B3` | Game_DataSymbolLoad | crt-or-reserved |
+| `0x004A5AD5` | Crt_ProcessExit | crt-or-reserved |
+| `0x004AF7B0` | Error_Show | not in src catalog (hand-native layer) |
+
+Function-pointer edges: `AppMain_WinProc` (stdcall, `ret 16`) is installed as
+`WNDCLASSA.lpfnWndProc`, and `Main_ParseWindowCB`, `Main_ParseWinInputCB`,
+`Main_ParseGermanyCB`, `Main_ParseHardcoreGermanCB` and `Main_ParseUSACB` are passed
+to `AppMain_ParseCmdLineArgs`. The bridge rejects functions that take another
+function's address (`takes-func-ptr`), so this representation is required before
+`AppMain_WinMain` can be promoted.
+
+Implemented in this slice: `FPU_SetTruncate @ 0x00498460` (the boot path calls it
+right after window creation). Retail is
+`fnstcw [0x006E5BC4]; or word [0x006E5BC4], 0xC00; fldcw [0x006E5BC4]` with a
+balanced x87 stack. The recovered body read an uninitialized local; it now uses
+the `igi_x87_control`/`igi_x87_set_control` runtime service, keeps the saved
+global in sync, and is listed in `tools/x87_verified_functions.txt` after a
+passing differential test.
+
+Remaining blockers for `AppMain_WinMain` itself: the x87-stack proof (callees
+above are unproven), the function-pointer representation, and the blocked
+callees in the table. Strict-native boot therefore still fails at
+`AppMain_WinMain` with the explicit diagnostic above; no stub or guest fallback
+is used.
+
 ### Classification caveat — `crt-or-reserved` is an over-broad shared reason
 
 `load_reserved_addresses()` (`gen_src_bridge.py:32-44`) builds `reserved` from

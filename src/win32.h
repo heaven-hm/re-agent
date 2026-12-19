@@ -369,6 +369,11 @@ static inline int igi_nan_cmp(double value) { return value != value; }
  * cast would convert the numeric value instead. */
 static inline float igi_bits_float(uint32_t bits) { float f; memcpy(&f, &bits, 4); return f; }
 
+/* Guest x87 control word (runtime/src/main.c). Use these when a recovered body
+ * reads or writes the control word through fnstcw/fldcw. */
+uint32_t igi_x87_control(void);
+void igi_x87_set_control(uint32_t control);
+
 /* The x87 compare instructions set C3 for both "equal" and "unordered", and the
  * retail code tests C3 (`fnstsw ax; test ah, 0x40`) to accept a component. C's
  * `==` is false for NaN, so use this when reproducing that test. */
