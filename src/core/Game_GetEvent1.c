@@ -14,9 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 uint8_t Game_GetEvent1(void)
 {
   rt_native_method_enter(0x004167E0u, "Game_GetEvent1", 0u);
-  return globalData_00539541;
+  GuestGameEventFlags *eventFlags =
+      (GuestGameEventFlags *)igi_ptr((uintptr_t)US_GAME_EVENT_FLAGS_BASE);
+  return eventFlags->event1;
 }
