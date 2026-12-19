@@ -59,6 +59,7 @@ jobs:
             tests/native/test_ParamEvent_Alloc.py \
             tests/native/test_OffscreenBuffer_DeAllocPalette.py \
             tests/native/test_Config_GetLanguageName.py \
+            tests/native/test_ControlsMenu_LoadDefaults.py \
             tests/native/test_Alias_Remove.py \
             tests/native/test_Alias_Set.py \
             tests/native/test_HumanCamera_AddHuman.py \
