@@ -19,8 +19,9 @@ uint32_t Vec3d_Equal(double * valueA, double * valueB)
 {
   rt_native_method_enter(0x004B3360u, "Vec3d_Equal", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(valueA)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(valueB)));
   /* Retail compares each component with `fcomp` and tests C3 (AH & 0x40), so an
-   * unordered (NaN) comparison counts as equal: igi_x87_equal reproduces it. */
-  if ((igi_x87_equal(*valueA, *valueB) && igi_x87_equal(valueA[1], valueB[1])) &&
+   * unordered (NaN) comparison counts as equal: igi_x87_equal reproduces it.
+   * Keep the short-circuit order. */
+  if (igi_x87_equal(valueA[0], valueB[0]) && igi_x87_equal(valueA[1], valueB[1]) &&
       igi_x87_equal(valueA[2], valueB[2])) {
     return 1;
   }
