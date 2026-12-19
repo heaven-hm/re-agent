@@ -1165,39 +1165,3 @@ pytest tests/native/test_Game_GetEvent0.py tests/native/test_Game_GetEvent1.py \
   tests/native/test_Game_GetEvent14.py -q
 → 13 passed
 ```
-
-## Workstream C+B: Game_GetEvent0..14 typed event-flag view + differential tests (2026-12-19, `develop`, Refs #19)
-
-Bounded evidence-backed readability refactor of the 13 active, catalog-verified
-`Game_GetEvent*` leaf getters in `src/core/` (addresses `0x004167D0`..`0x00416890`),
-with new dedicated eax/memory differential coverage. No promotion, no ABI or
-guest/host pointer-semantics change.
-
-- Added a static-asserted `GuestGameEventFlags` view to `src/us_guest_types.h`:
-  15 individual bytes at `US_GAME_EVENT_FLAGS_BASE 0x00539540` (`event0` at
-  offset `0x00` .. `event14` at offset `0x0E`; events 5 and 10 have no active
-  accessor in this build). Kept byte fields to preserve the original 8-bit
-  read width and every address.
-- Replaced the raw `globalData_0053954x` reads with the typed view in
-  `Game_GetEvent0/1/2/3/4/6/7/8/9/11/12/13/14` (`src/core/`). Signatures,
-  `rt_native_method_enter` calls, and returned bytes are unchanged.
-- New dedicated differential tests `tests/native/test_Game_GetEvent0.py` ..
-  `test_Game_GetEvent14.py` (added to the CI `py_compile` list): each writes a
-  nonzero flag byte into the 15-byte block and compares eax + the full block
-  against US retail through `h.check` (igi1 DIFF + Unicorn oracle). The default
-  batch only exercised zeroed state.
-
-Build: `cmake -S . -B build -G Ninja -DIGI_EXE=...` exit 0 (`gen_src_bridge`
-kept active=1665, catalog=4059, total=5724); `cmake --build build --target igi1`
-exit 0.
-
-```text
-# each test run one by one:
-tests/native/test_Game_GetEvent{0,1,2,3,4,6,7,8,9,11,12,13,14}.py
-→ 1 passed each (13 total)
-pytest tests/native/test_core.py tests/test_us_native_batch.py -q
-→ 233 passed, 28 skipped
-```
-
-Active count unchanged (1,665); behavior-preserving Workstream-C refactor plus
-new Workstream-B differential tests, not a promotion.
