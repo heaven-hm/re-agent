@@ -5,7 +5,7 @@
  * Module    : config
  * Signature : const char * Config_GetDifficultyName(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph)
+ * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,10 +15,14 @@
  */
 #include "config.h"
 
+/* Difficulty name strings: 0x10-byte entries; retail computes index<<4 +
+ * 0x0053337C. */
+#define US_DIFFICULTY_NAMES_BASE 0x0053337Cu
+#define US_DIFFICULTY_NAME_SIZE 0x10u
+
 const char * Config_GetDifficultyName(int intValue)
 {
   rt_native_method_enter(0x00406330u, "Config_GetDifficultyName", 1u, (uint64_t)(uint32_t)(intValue));
-  int32_t difficulty = (int32_t)(intValue);
-  return ((const char *)igi_ptr((uintptr_t)((&globalData_0053337c + difficulty * 0x10))));
-
+  uint32_t difficulty = (uint32_t)intValue;
+  return (const char *)igi_ptr(US_DIFFICULTY_NAMES_BASE + difficulty * US_DIFFICULTY_NAME_SIZE);
 }
