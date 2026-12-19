@@ -15,9 +15,13 @@
  */
 #include "menu.h"
 
+/* Guest-pointer slot resolved by ComputerMap_Get. */
+#define US_COMPUTERMAP_GET_ADDR 0x005BDD98u
+#define US_COMPUTERMAP_GET_OFFSET 0x0u
+
 ComputerMap * ComputerMap_Get(void)
 {
   rt_native_method_enter(0x0046AB10u, "ComputerMap_Get", 0u);
-  return ((ComputerMap *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005bdd98)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return (ComputerMap *)igi_ptr((uintptr_t)(globalData_005bdd98 + US_COMPUTERMAP_GET_OFFSET));
 }
