@@ -18,27 +18,23 @@
 int32_t Str_ToInt(char * text)
 {
   rt_native_method_enter(0x00517510u, "Str_ToInt", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
-  uint8_t byteValue1;
-  int32_t intValue2;
-
+  /* '$' and "0x"/"0X" both introduce a hex literal; skip the prefix so text[1]
+   * is the first digit. Everything else is a plain decimal string. */
   if (*text != '$') {
-    if ((*text != '0') || ((text[1] != 'x' && (text[1] != 'X')))) {
-      intValue2 = Crt_AsciiToInt(text);
-      return intValue2;
+    if (*text != '0' || (text[1] != 'x' && text[1] != 'X')) {
+      return Crt_AsciiToInt(text);
     }
-    text = text + 1;
+    text++;
   }
-  intValue2 = 0;
-  byteValue1 = text[1];
-  while (byteValue1 != 0) {
-    if ((char)byteValue1 < ':') {
-      intValue2 = intValue2 * 0x10 + (byteValue1 & 0xf);
-    }
-    else {
-      intValue2 = intValue2 * 0x10 + 9 + (byteValue1 & 0xf);
-    }
-    byteValue1 = text[2];
-    text = text + 1;
+
+  int32_t value = 0;
+  uint8_t digit = (uint8_t)text[1];
+  while (digit != 0) {
+    /* '0'-'9' are their own nibble; letters are (c & 0xf) + 9. The signed
+     * compare keeps bytes >= 0x80 on the digit path, as retail does. */
+    value = value * 0x10 + ((int8_t)digit < ':' ? (digit & 0xf) : 9 + (digit & 0xf));
+    digit = (uint8_t)text[2];
+    text++;
   }
-  return intValue2;
+  return value;
 }
