@@ -15,11 +15,16 @@
  */
 #include "misc.h"
 
+#define FLOAT_ONE_BITS 0x3f800000
+
 uint32_t Float_Log2(int32_t bits)
 {
   rt_native_method_enter(0x00499FF0u, "Float_Log2", 1u, (uint64_t)(uint32_t)(bits));
-  if (bits + 0xc0800000U == 0 || bits < 0x3f800000) {
+  /* Unsigned distance above 1.0f; the signed test rejects everything below
+   * 1.0f (and every negative bit pattern) before the shift. */
+  uint32_t aboveOne = (uint32_t)bits + (0u - FLOAT_ONE_BITS);
+  if (aboveOne == 0 || bits < FLOAT_ONE_BITS) {
     return 0;
   }
-  return bits + 0xc0800000U >> 0x14;
+  return aboveOne >> 0x14;
 }
