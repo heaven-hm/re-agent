@@ -15,13 +15,16 @@
  */
 #include "render.h"
 
+#define SCENE_LIST 0x00684100u
+#define SCENE_LIST_FIRST_NODE 0x00684104u
+
 void Scene_InitList(void)
 {
   rt_native_method_enter(0x00497550u, "Scene_InitList", 0u);
-  uint32_t *sceneList = (uint32_t *)igi_ptr((uintptr_t)(0x00684100u));
-  sceneList[0] = 0x00684104u;
-  sceneList[1] = 0;
-  sceneList[2] = 0x00684100u;
-  return;
+  uint32_t *sceneList = (uint32_t *)igi_ptr((uintptr_t)(SCENE_LIST));
 
+  /* Empty intrusive list: head -> sentinel node, tail pointer -> head. */
+  sceneList[0] = SCENE_LIST_FIRST_NODE;
+  sceneList[1] = 0;
+  sceneList[2] = SCENE_LIST;
 }

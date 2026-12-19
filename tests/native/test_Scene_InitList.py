@@ -1,29 +1,25 @@
 """Dedicated differential test for Scene_InitList (retail VA 0x00497550).
 
 Exactly one src function under test: ``Scene_InitList``
-(src/render/Scene_InitList.c). It initialises the three-word circular list head
-at 0x00684100 to {0x00684104, 0, 0x00684100}. This case pre-fills the twelve
-bytes with a nonzero pattern so a missed or misplaced store would diverge,
-against US retail through igi1 DIFF + Unicorn, and checks the final words.
+(src/render/Scene_InitList.c). Initialises the scene list header at
+0x00684100: head = 0x00684104, count/field = 0, back pointer = 0x00684100.
+This case seeds the header plus a guard word with sentinels so an extra write
+would show, against US retail through igi1 DIFF + Unicorn (the watched span).
 """
 from __future__ import annotations
 
 import struct
 
-LIST_ADDR = 0x00684100
-SPAN = 12
-SEED = b"\xA5" * SPAN
+HEADER = 0x00684100
+SPAN = 0x10
+SENTINEL = 0xA5A5A5A5
 
 
 def test_Scene_InitList(h) -> None:
-    h.check(
-        "Scene_InitList",
-        [],
-        mem={LIST_ADDR: SEED},
-        watch={LIST_ADDR: SPAN},
-    )
+    seed = struct.pack("<4I", *([SENTINEL] * 4))
+    h.check("Scene_InitList", [], mem={HEADER: seed}, watch={HEADER: SPAN})
 
-    head, zero, tail = struct.unpack("<III", h.emu.read(LIST_ADDR, SPAN))
-    assert head == 0x00684104, f"next={head:#x}, expected 0x00684104"
-    assert zero == 0, f"middle word={zero:#x}, expected 0"
-    assert tail == 0x00684100, f"prev={tail:#x}, expected 0x00684100"
+    words = struct.unpack("<4I", h.emu.read(HEADER, SPAN))
+    assert words == (0x00684104, 0, 0x00684100, SENTINEL), (
+        f"header={tuple(hex(w) for w in words)}"
+    )
