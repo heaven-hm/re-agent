@@ -18,8 +18,7 @@
 void Script_SetLineSize(int intValue)
 {
   rt_native_method_enter(0x004B8A00u, "Script_SetLineSize", 1u, (uint64_t)(uint32_t)(intValue));
-  uint32_t size = (uint32_t)(intValue);
-  globalData_00a969c4 = size;
+  globalData_00a969c4 = (uint32_t)intValue;
   return;
 
 }
