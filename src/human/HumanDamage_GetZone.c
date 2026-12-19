@@ -15,8 +15,13 @@
  */
 #include "human.h"
 
+#define DAMAGE_ZONE_STRIDE 0x10
+#define DAMAGE_ZONES_OFFSET 8
+
 int32_t HumanDamage_GetZone(int32_t data, int32_t zone)
 {
   rt_native_method_enter(0x00489E10u, "HumanDamage_GetZone", 2u, (uint64_t)(uint32_t)(data), (uint64_t)(uint32_t)(zone));
-  return zone * 0x10 + *((int32_t *)igi_ptr((uintptr_t)((data + 8))));
+  const int32_t *zones = (const int32_t *)igi_ptr((uintptr_t)(data));
+
+  return zone * DAMAGE_ZONE_STRIDE + zones[DAMAGE_ZONES_OFFSET / 4];
 }
