@@ -18,15 +18,13 @@
 unsigned int Random_Next(Random * random)
 {
   rt_native_method_enter(0x004B4740u, "Random_Next", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(random)));
-  uint32_t * randomState = (uint32_t *)igi_ptr((uintptr_t)(random));
-  uint32_t uintValue1;
-
-  uintValue1 = randomState[2] ^ *randomState >> 7;
-  randomState[2] = uintValue1;
-  uintValue1 = randomState[1] ^ uintValue1;
-  randomState[1] = uintValue1;
-  uintValue1 = *randomState + uintValue1;
-  *randomState = uintValue1;
-  return (unsigned int)(uintValue1);
-
+  /* Three-word xorshift-style step over { a, b, c }; returns the new a. */
+  uint32_t *state = (uint32_t *)igi_ptr((uintptr_t)(random));
+  uint32_t value = state[2] ^ (state[0] >> 7);
+  state[2] = value;
+  value ^= state[1];
+  state[1] = value;
+  value += state[0];
+  state[0] = value;
+  return value;
 }
