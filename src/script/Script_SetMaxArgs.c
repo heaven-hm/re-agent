@@ -18,8 +18,7 @@
 void Script_SetMaxArgs(int intValue)
 {
   rt_native_method_enter(0x004B89F0u, "Script_SetMaxArgs", 1u, (uint64_t)(uint32_t)(intValue));
-  uint32_t count = (uint32_t)(intValue);
-  globalData_00a969c0 = count;
+  globalData_00a969c0 = (uint32_t)intValue;
   return;
 
 }
