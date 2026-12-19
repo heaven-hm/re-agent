@@ -174,3 +174,10 @@ def test_MipMapControl_Create_copies_global_state(h) -> None:
         0x00BC79ED: b"\x7b",
     }
     h.check(0x0051EE80, setup=lambda hs: (hs.alloc(0x40),), mem=mem)
+
+
+def test_FPU_SetTruncate_sets_truncate_rounding(h) -> None:
+    """fnstcw/or/fldcw: the guest control word and its saved copy get RC=11."""
+    h.check(0x00498460, [], mem={0x006E5BC4: struct.pack("<H", 0x037F)},
+            watch={0x006E5BC4: 2})
+    assert h.emu.read(0x006E5BC4, 2) == struct.pack("<H", 0x0F7F)

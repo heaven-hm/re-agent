@@ -455,6 +455,34 @@ Not promoted, with the precise evidence:
   control-word global. A faithful implementation needs the live guest x87
   control word, which source natives cannot read.
 
+## x87 continuation: FPU_SetTruncate from the AppMain_WinMain chain (2026-12-20, `appmain-winmain-native`, Refs #21)
+
+`FPU_SetTruncate @ 0x00498460` is a direct callee of `AppMain_WinMain` on the boot
+path (right after window creation). Its retail body is
+`fnstcw [0x006E5BC4]; or word [0x006E5BC4], 0xC00; fldcw [0x006E5BC4]`, so its x87
+stack effect is 0 and proven. The recovered C read an uninitialized local; it now
+calls the new `igi_x87_control`/`igi_x87_set_control` runtime service and keeps the
+saved control word global in sync.
+
+```text
+Address: 0x00498460
+Function: FPU_SetTruncate
+Implementation source: src/misc/FPU_SetTruncate.c
+Dedicated test file: tests/test_x87_native_batch.py
+Differential result: PASS (C11 src vs US retail x86 through Unicorn; saved control word 0x037F -> 0x0F7F)
+ABI verification: PASS (cdecl-clean apart from the waived uses-x87 reason; proven balanced x87 stack)
+Registration status: active native (build/gen/active_src_files.txt; listed in tools/x87_verified_functions.txt)
+US verification status: PASS (US retail IGI.EXE differential test)
+Remaining issues: none for this function
+```
+
+The Unicorn oracle now starts with the hardware x87 reset state (control word
+0x037F, clear status word), matching the igi1 side's `rt_fninit`; it previously
+started with an all-zero FPU that no real process runs with.
+
+`AppMain_WinMain @ 0x0048F530` is still blocked (x87 stack unproven, function
+pointer edges, blocked callees); see `docs/CRT_STARTUP_DEPENDENCY_MAP.md`.
+
 ## Manifest hygiene
 
 `tools/us_verified_native_batch.txt` has 114 active verified entries and matches the active native table (`tests/test_us_native_batch.py` passes for every entry). Functions that need custom guest-memory fixtures are verified by their dedicated test file and pass the safety/ABI gate directly, so they do not need a relaxed manifest entry.

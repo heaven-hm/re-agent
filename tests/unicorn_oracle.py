@@ -9,7 +9,8 @@ from pathlib import Path
 import pefile
 from unicorn import (UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_MEM_UNMAPPED, UC_MODE_32, Uc, UcError)
 from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_EDI,
-                               UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP)
+                               UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
+                               UC_X86_REG_FPCW, UC_X86_REG_FPSW)
 
 PAGE = 0x1000
 STACK_TOP = 0x7F000000
@@ -114,6 +115,12 @@ class UnicornOracle:
         # unresolved thunk RVA string, so execution lands outside the image.
         uc.hook_add(UC_HOOK_CODE, on_code)
 
+        # Same x87 entry state as the igi1 side (runtime/src/difftest.c calls
+        # rt_fninit): the hardware reset control word 0x037F and a clear status
+        # word. Unicorn otherwise starts with an all-zero FPU, which no real
+        # process ever runs with.
+        uc.reg_write(UC_X86_REG_FPCW, 0x037F)
+        uc.reg_write(UC_X86_REG_FPSW, 0)
         esp = STACK_TOP - 0x1000
         for a in reversed(args):
             esp -= 4
