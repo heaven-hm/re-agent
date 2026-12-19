@@ -16,15 +16,21 @@
 #include "ai.h"
 #include "../us_guest_types.h"
 
+#define CELL_SHIFT_MASK 0x1Fu
+#define CELL_X_ALIGN_MASK 0xFFFFFFF8u
+#define CELL_BIT_SHIFT 3
+
 int CellMask_Test(CellMask * mask, int intValue, int intValue2)
 {
   rt_native_method_enter(0x004E5580u, "CellMask_Test", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(mask)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
-  GuestCellMask *self = (GuestCellMask *)igi_ptr((uintptr_t)(mask));
+  const GuestCellMask *self = (const GuestCellMask *)igi_ptr((uintptr_t)(mask));
   uint32_t coordX = (uint32_t)(intValue);
   int32_t coordY = (int32_t)(intValue2);
-  uint32_t shift = (uint32_t)(self->shift & 0x1f);
-  uint32_t byteOffset = (uint32_t)(((uint32_t)(coordY << shift) + (coordX & 0xfffffff8u)) >> 3);
+  uint32_t shift = (uint32_t)(self->shift & CELL_SHIFT_MASK);
+
+  /* Bit index is (y << shift) + (x & ~7), addressed byte-wise; the bit inside
+   * the byte is x & 7. */
+  uint32_t byteOffset = (uint32_t)((coordY << shift) + (coordX & CELL_X_ALIGN_MASK)) >> CELL_BIT_SHIFT;
   uint8_t byteValue = self->bits[byteOffset];
   return (int)((byteValue >> (coordX & 7u)) & 1u);
-
 }
