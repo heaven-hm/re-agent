@@ -18,14 +18,11 @@
 int32_t Level_CountTaskIds(void)
 {
   rt_native_method_enter(0x004F1240u, "Level_CountTaskIds", 0u);
-  int32_t byId;
-  int32_t intValue2;
+  int32_t count = 0;
 
-  intValue2 = 0;
-  byId = Task_FindById((int)(0));
-  while (byId != 0) {
-    intValue2 = intValue2 + 1;
-    byId = Task_FindById((int)(intValue2));
+  /* Task ids are dense from 0: stop at the first id without a task. */
+  while (Task_FindById(count) != 0) {
+    count++;
   }
-  return intValue2;
+  return count;
 }
