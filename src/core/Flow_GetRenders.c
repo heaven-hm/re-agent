@@ -19,7 +19,7 @@
 int Flow_GetRenders(void)
 {
   rt_native_method_enter(0x004028C0u, "Flow_GetRenders", 0u);
-  GuestFlow *flow = (GuestFlow *)igi_ptr((uintptr_t)globalData_00567c8c);
+  GuestFlow *flow = (GuestFlow *)igi_ptr((uintptr_t)us_guest_read_u32_global(US_FLOW_PTR_ADDR));
   return flow->renders;
 
 }

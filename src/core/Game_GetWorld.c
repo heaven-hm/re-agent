@@ -19,6 +19,6 @@
 uint32_t Game_GetWorld(void)
 {
   rt_native_method_enter(0x00416920u, "Game_GetWorld", 0u);
-  GuestGame *game = (GuestGame *)igi_ptr((uintptr_t)globalData_0057babc);
+  GuestGame *game = (GuestGame *)igi_ptr((uintptr_t)us_guest_read_u32_global(US_GAME_PTR_ADDR));
   return game->world;
 }

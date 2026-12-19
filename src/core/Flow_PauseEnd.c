@@ -14,20 +14,20 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 void Flow_PauseEnd(void)
 {
   rt_native_method_enter(0x004028F0u, "Flow_PauseEnd", 0u);
-  int32_t * ptrVal1;
-  int32_t intValue2;
+  int32_t *pauseCount = (int32_t *)igi_ptr((uintptr_t)US_FLOW_PAUSE_COUNT_ADDR);
+  int32_t *pauseStart = (int32_t *)igi_ptr((uintptr_t)US_FLOW_PAUSE_START_ADDR);
+  GuestFlow *flow = (GuestFlow *)igi_ptr((uintptr_t)us_guest_read_u32_global(US_FLOW_PTR_ADDR));
 
-  globalData_00567c80 = globalData_00567c80 + -1;
-  if (globalData_00567c80 == 0) {
-    ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)((globalData_00567c8c + 0x50))));
-    intValue2 = Timer_GetMs();
-    *ptrVal1 = *ptrVal1 + (intValue2 - globalData_00567c78);
-    globalData_00567c78 = 0;
+  *pauseCount = *pauseCount - 1;
+  if (*pauseCount == 0) {
+    int32_t now = Timer_GetMs();
+    flow->pauseAccum = flow->pauseAccum + (now - *pauseStart);
+    *pauseStart = 0;
   }
   return;
-
 }

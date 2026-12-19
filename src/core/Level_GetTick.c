@@ -19,6 +19,6 @@
 int Level_GetTick(void)
 {
   rt_native_method_enter(0x004F1080u, "Level_GetTick", 0u);
-  GuestLevel *level = (GuestLevel *)igi_ptr((uintptr_t)globalData_00a758a4);
+  GuestLevel *level = (GuestLevel *)igi_ptr((uintptr_t)us_guest_read_u32_global(US_LEVEL_PTR_ADDR));
   return level->tick;
 }
