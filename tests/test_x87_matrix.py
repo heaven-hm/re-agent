@@ -100,3 +100,48 @@ def test_promoted_x87_functions_have_proven_balanced_stacks(matrix) -> None:
         "promoted x87 functions are not clean promotion candidates "
         "(unsupported instruction, unproven or unbalanced x87 stack): " + ", ".join(missing)
     )
+
+
+def test_opcode_index_strips_legacy_prefixes() -> None:
+    """Prefixed x87 forms must be recognised exactly like emit_x87 does."""
+    m = _matrix_module()
+    idx = m.x87_opcode_index
+    assert idx(bytes.fromhex("d9e8")) == 0                      # fld1
+    assert idx(bytes.fromhex("66d9e8")) == 1                    # operand-size prefix
+    assert idx(bytes.fromhex("f3d9e8")) == 1                    # rep prefix
+    assert idx(bytes.fromhex("2ed905")) == 1                    # segment prefix
+    assert idx(bytes.fromhex("9bd97d24")) == 1                  # wait-prefixed fstcw
+    assert idx(bytes.fromhex("6766d9e8")) == 2                  # several prefixes
+    assert idx(bytes.fromhex("9b")) is None                     # wait alone
+    assert idx(bytes.fromhex("8b0dccdf5300")) is None           # not x87
+    assert idx(bytes.fromhex("668b0dccdf5300")) is None         # prefixed, not x87
+
+
+def test_matrix_matches_independent_capstone_enumeration(matrix) -> None:
+    """The matrix total must equal a Capstone-driven opcode enumeration.
+
+    Capstone's own prefix slots are used instead of the generator's prefix list,
+    so a prefix the generator forgets shows up as a mismatch. Standalone `wait`
+    is in Capstone's FPU group but has no x87 opcode (it is emitted as a no-op),
+    so it is not counted.
+    """
+    from analyze import Analyzer
+    from tests.emu import find_retail_exe
+
+    an = Analyzer(str(find_retail_exe()))
+    funcs, _ = an.run()
+    count = waits = 0
+    for fn in funcs.values():
+        if fn.bad:
+            continue
+        for ins in fn.insns.values():
+            raw = bytes(ins.raw.bytes)
+            if ins.mnem == "wait":
+                waits += 1
+                continue
+            off = sum(1 for p in ins.prefix if p)
+            op = raw[off] if off < len(raw) else None
+            if op is not None and 0xD8 <= op <= 0xDF:
+                count += 1
+    assert count == matrix["instructions_total"]
+    assert waits > 0, "the executable is expected to contain standalone wait instructions"

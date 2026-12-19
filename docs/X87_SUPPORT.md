@@ -73,6 +73,15 @@ runtime `helper`. `delta` is the net stack-depth change (`+` push, `-` pop).
 
 Every x87 instruction in the executable has a translation.
 
+## Scope
+
+**Partial x87 translation.** The matrix proves that every x87 instruction in
+the executable has a C11 translation and reports the tracked stack effect. It
+does not prove 80-bit precision, the full exception model or tag-word
+equivalence. Promotion is per function: a promoted function is only verified
+for the x87 semantics its differential test exercises, and never implies
+general x87 support.
+
 ## Limits
 
 - Registers are `double` (`x87_t`): this is not a full 80-bit x87 register
