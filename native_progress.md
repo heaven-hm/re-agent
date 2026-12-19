@@ -1232,3 +1232,84 @@ tests/native/test_Human_GetType.py .. tests/native/test_Graph_GetType.py
 
 Active count unchanged (1,665); behavior-preserving Workstream-C refactor plus
 new Workstream-B differential tests, not a promotion.
+
+## Runtime differential coverage ledger + Flow/GameScreen/Level fixtures (2026-12-19, `develop`, Refs #19)
+
+Added a runtime per-function differential coverage ledger (no promotion, no ABI
+or gate changes):
+
+- `tests/coverage_registry.py` records every `Emu.diff` / `Emu.call_src`
+  outcome and every Unicorn oracle result observed by `Harness.check`;
+  `tests/emu.py`, `tests/harness.py`, `tests/unicorn_oracle.py`, and
+  `tests/conftest.py` feed it. `tests/conftest.py` writes the ledger to
+  `build/reports/diff_function_coverage.json` and includes its totals in
+  `build/reports/test_report.json`.
+- `tests/test_coverage_registry.py` unit-tests the classification/merge rules
+  (6 passed); `tools/diff_coverage_report.py` summarizes or lists
+  `not_tested` / `faults` / `mismatches` / `blocked_oracle` / `partial`.
+  `IGI_DIFF_COVERAGE_MERGE=1` merges split pytest sessions.
+- Status separation stays honest: `oracle_verified` requires a real US retail
+  Unicorn comparison; `harness_identical` means src == recompiled guest without
+  an external oracle result; a src runtime fault is recorded as `fault`, not as
+  a behavioral mismatch.
+
+Full native sweep plus focused fixture verification:
+
+```text
+IGI_DIFF_COVERAGE_MERGE=1 pytest tests/native/ -q
+→ 1326 passed, 412 skipped (before the new fixture files)
+pytest tests/native/ -q   # after the 11 new fixture files below
+→ 1337 passed, 412 skipped in 114.83s
+pytest tests/test_active_catalog_parity.py tests/test_unicorn_parity.py tests/test_coverage_registry.py -q
+→ 9 passed in 80.26s
+python3 tools/diff_coverage_report.py
+→ active_functions 1665; oracle_verified 1283; harness_identical 137;
+  fault 243; mismatch 0; blocked_oracle 0; not_tested 2;
+  with_dedicated_tests 83; with_generated_fixtures_only 1580
+```
+
+The two `not_tested` entries are `core/LevelLoad` and
+`graphstream/GraphStream_ReadBlob` (engine resource/file fixtures still
+missing, matching the existing `tests/test_new_active_functions.py` gap list).
+The 243 `fault` entries are functions where every attempted synthetic case
+faulted before a comparable differential result (mostly the generated
+zero/ones/rand default cases); they are not claimed as verified. No
+(functional) mismatch was found in this sweep.
+
+Eleven new dedicated fixture tests (each its own `tests/native/test_*.py`,
+one function per file, added to the CI py_compile list) close synthetic-state
+gaps for simple accessors by constructing valid guest globals/objects:
+
+- `Flow_GetFps`, `Flow_GetRenders`, `Flow_GetScreen`, `Flow_SetRequest`,
+  `Flow_PauseBegin` (nested count>0 path), `Flow_PauseEnd` (nested count>1
+  path), `Game_GetWorld`, `Game_IsPaused`, `GameScreen_GetView`,
+  `Level_GetTick`, `LevelFlow_IsComplete`.
+- Reads/writes are checked against US retail through `h.check` (eax plus
+  watched guest memory); each file passes individually (`1 passed` each).
+  `Flow_PauseBegin`/`Flow_PauseEnd` still document the Timer_GetMs ->
+  Win32 GetTickCount branch as oracle-blocked because the Unicorn oracle does
+  not model that import.
+
+Accompanying behavior-preserving readability refactor in the same slice:
+
+- `src/us_guest_types.h`: added `us_guest_read_u32_global()` helper, typed
+  `GuestFlow.pauseAccum` at offset `0x50`, and named US global-slot constants
+  (`US_FLOW_PTR_ADDR`, `US_FLOW_PAUSE_START_ADDR`, `US_FLOW_PAUSE_COUNT_ADDR`,
+  `US_GAME_PTR_ADDR`, `US_LEVEL_PTR_ADDR`, `US_LEVEL_FLOW_PTR_ADDR`).
+- `Flow_GetFps/Renders/Screen/SetRequest/PauseBegin/PauseEnd`,
+  `Game_GetWorld`, `Game_IsPaused`, `Level_GetTick`,
+  `LevelFlow_IsComplete`: replaced raw `globalData_*`/pointer arithmetic with
+  typed guest views/global reads. Signatures, addresses, and behavior are
+  unchanged.
+
+```text
+tools/check_compile.sh <11 changed sources>
+→ 11 files checked, 0 failed
+python3 tools/verify_sources.py
+→ all gates ok
+cmake --build build --target igi1
+→ exit 0
+pytest tests/native/test_Flow_GetFps.py .. tests/native/test_LevelFlow_IsComplete.py \
+  tests/modules/test_flow.py tests/modules/test_core_state.py -q
+→ 15 passed in 1.05s
+```
