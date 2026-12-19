@@ -9,45 +9,6 @@ uint8_t *g_mem;
 
 /* ---- x87 --------------------------------------------------------------- */
 
-double rt_ld80(uint32_t a)
-{
-    uint64_t mant = RD64(a);
-    uint32_t se = RD16(a + 8u);
-    int sign = (se >> 15) & 1;
-    int exp = (int)(se & 0x7FFFu);
-    double v;
-    if (exp == 0 && mant == 0)
-        v = 0.0;
-    else if (exp == 0x7FFF)
-        v = (mant << 1) ? NAN : INFINITY;
-    else
-        v = ldexp((double)mant, exp - 16383 - 63);
-    return sign ? -v : v;
-}
-
-void rt_st80(uint32_t a, double v)
-{
-    uint64_t mant = 0;
-    uint32_t se = 0;
-    if (signbit(v))
-        se = 0x8000u;
-    v = fabs(v);
-    if (isnan(v)) {
-        se |= 0x7FFFu;
-        mant = 0xC000000000000000ull;
-    } else if (isinf(v)) {
-        se |= 0x7FFFu;
-        mant = 0x8000000000000000ull;
-    } else if (v != 0.0) {
-        int e;
-        double m = frexp(v, &e);    /* v = m * 2^e, 0.5 <= m < 1 */
-        mant = (uint64_t)ldexp(m, 64);
-        se |= (uint32_t)(e - 1 + 16383) & 0x7FFFu;
-    }
-    WR64(a, mant);
-    WR16(a + 8u, se);
-}
-
 uint32_t rt_fxam(uint32_t sw, double v)
 {
     uint32_t cc;

@@ -367,8 +367,48 @@ static inline int16_t rt_fist16(Ctx *c, double v)
     return rt_fist16_slow(c, v);
 }
 
-double rt_ld80(uint32_t a);
-void rt_st80(uint32_t a, double v);
+/* 80-bit extended load/store between guest memory and the double register
+ * model. The model keeps 53 significand bits, so an extended value is rounded
+ * to the nearest double on load and stored back with a 64-bit significand. */
+static inline double rt_ld80(uint32_t a)
+{
+    uint64_t mant = RD64(a);
+    uint32_t se = RD16(a + 8u);
+    int sign = (se >> 15) & 1;
+    int exp = (int)(se & 0x7FFFu);
+    double v;
+    if (exp == 0 && mant == 0)
+        v = 0.0;
+    else if (exp == 0x7FFF)
+        v = (mant << 1) ? NAN : INFINITY;
+    else
+        v = ldexp((double)mant, exp - 16383 - 63);
+    return sign ? -v : v;
+}
+
+static inline void rt_st80(uint32_t a, double v)
+{
+    uint64_t mant = 0;
+    uint32_t se = 0;
+    if (signbit(v))
+        se = 0x8000u;
+    v = fabs(v);
+    if (isnan(v)) {
+        se |= 0x7FFFu;
+        mant = 0xC000000000000000ull;
+    } else if (isinf(v)) {
+        se |= 0x7FFFu;
+        mant = 0x8000000000000000ull;
+    } else if (v != 0.0) {
+        int e;
+        double m = frexp(v, &e);    /* v = m * 2^e, 0.5 <= m < 1 */
+        mant = (uint64_t)ldexp(m, 64);
+        se |= (uint32_t)(e - 1 + 16383) & 0x7FFFu;
+    }
+    WR64(a, mant);
+    WR16(a + 8u, se);
+}
+
 void rt_fninit(Ctx *c);
 void rt_fnstenv(Ctx *c, uint32_t a);
 void rt_fldenv(Ctx *c, uint32_t a);
