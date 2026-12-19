@@ -20,8 +20,8 @@ uint32_t Vec3d_IsZero(double * vector)
   rt_native_method_enter(0x004B3320u, "Vec3d_IsZero", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vector)));
   /* Retail compares each component against the 0.0 global at 0x005333B0 with
    * `fcomp` and tests C3 (AH & 0x40), so an unordered (NaN) comparison counts as
-   * zero: igi_x87_equal reproduces it. */
-  if ((igi_x87_equal(*vector, 0.0) && igi_x87_equal(vector[1], 0.0)) &&
+   * zero: igi_x87_equal reproduces it. Keep the short-circuit order. */
+  if (igi_x87_equal(vector[0], 0.0) && igi_x87_equal(vector[1], 0.0) &&
       igi_x87_equal(vector[2], 0.0)) {
     return 1;
   }
