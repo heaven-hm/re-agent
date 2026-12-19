@@ -14,9 +14,10 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "script.h"
+#include "../us_guest_types.h"
 
 uint32_t Param_Real32(void)
 {
   rt_native_method_enter(0x004F0F50u, "Param_Real32", 0u);
-  return globalData_00a71870;
+  return *(uint32_t *)igi_ptr((uintptr_t)US_PARAM_TYPE_REAL32_ADDR);
 }
