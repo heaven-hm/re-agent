@@ -15,34 +15,35 @@
  */
 #include "qtask.h"
 
+#define HEX_DIGIT_0 0x30
+#define HEX_DIGIT_9 0x39
+#define HEX_UPPER_A 0x41
+#define HEX_UPPER_F 0x46
+#define HEX_UPPER_BIAS 0x37
+#define HEX_OTHER_BIAS 0x57
+
 uint32_t QvmAsm_ParseHex(char * text)
 {
   rt_native_method_enter(0x004C08C0u, "QvmAsm_ParseHex", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
-  char * charPtr1;
-  char charValue2;
-  uint32_t uintValue3;
-  int32_t intValue4;
-  uint32_t uintValue5;
+  uint32_t value = 0;
 
-  uintValue3 = 0;
-  charValue2 = *text;
-  while (charValue2 != '\0') {
-    intValue4 = (int32_t)charValue2;
-    if ((intValue4 < 0x30) || (0x39 < intValue4)) {
-      if ((intValue4 < 0x41) || (0x46 < intValue4)) {
-        uintValue5 = intValue4 - 0x57;
-      }
-      else {
-        uintValue5 = intValue4 - 0x37;
-      }
+  /* Retail does not validate hex strictly: '0'-'9' and 'A'-'F' get their
+   * usual bias, every other byte falls into the 0x57 branch (which is the
+   * correct bias for 'a'-'f'). */
+  for (char ch = *text; ch != '\0'; ch = *text) {
+    int32_t digit = (int32_t)ch;
+    uint32_t nibble;
+    if (HEX_DIGIT_0 <= digit && digit <= HEX_DIGIT_9) {
+      nibble = (uint32_t)(digit - HEX_DIGIT_0);
+    }
+    else if (HEX_UPPER_A <= digit && digit <= HEX_UPPER_F) {
+      nibble = (uint32_t)(digit - HEX_UPPER_BIAS);
     }
     else {
-      uintValue5 = intValue4 - 0x30;
+      nibble = (uint32_t)(digit - HEX_OTHER_BIAS);
     }
-    uintValue3 = uintValue3 << 4 | uintValue5;
-    charPtr1 = text + 1;
-    text = text + 1;
-    charValue2 = *charPtr1;
+    value = value << 4 | nibble;
+    text++;
   }
-  return uintValue3;
+  return value;
 }
