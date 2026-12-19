@@ -18,10 +18,8 @@
 void Sky_SetTint(const uint32_t * uintPtr)
 {
   rt_native_method_enter(0x0052D400u, "Sky_SetTint", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(uintPtr)));
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(uintPtr));
-  _globalData_0054f720 = *vector;
-  _globalData_0054f724 = vector[1];
-  _globalData_0054f728 = vector[2];
-  return;
-
+  const uint32_t *tint = (const uint32_t *)igi_ptr((uintptr_t)(uintPtr));
+  _globalData_0054f720 = tint[0];
+  _globalData_0054f724 = tint[1];
+  _globalData_0054f728 = tint[2];
 }
