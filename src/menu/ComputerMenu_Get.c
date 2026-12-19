@@ -15,9 +15,13 @@
  */
 #include "menu.h"
 
+/* Guest-pointer slot resolved by ComputerMenu_Get. */
+#define US_COMPUTERMENU_GET_ADDR 0x005BE2B0u
+#define US_COMPUTERMENU_GET_OFFSET 0x0u
+
 ComputerMenu * ComputerMenu_Get(void)
 {
   rt_native_method_enter(0x0046B030u, "ComputerMenu_Get", 0u);
-  return ((ComputerMenu *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005be2b0)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return (ComputerMenu *)igi_ptr((uintptr_t)(globalData_005be2b0 + US_COMPUTERMENU_GET_OFFSET));
 }
