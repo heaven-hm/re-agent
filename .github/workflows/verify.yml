@@ -132,6 +132,7 @@ jobs:
             tests/native/test_Anim_GetPosKey.py \
             tests/native/test_QCube_Clear.py \
             tests/native/test_QCube_Reset.py \
+            tests/native/test_Human_ParamChangedHandler.py \
             tests/test_native_method_logging.py
 
       - name: Check the reconstructed tree
