@@ -18,9 +18,8 @@
 void ParamInt16_Size(int16_t * field, int * size)
 {
   rt_native_method_enter(0x004F01B0u, "ParamInt16_Size", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(field)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(size)));
-  int32_t *out = (int32_t *)igi_ptr((uintptr_t)(size));
+  /* The field itself is not inspected: an int16 parameter always occupies 2
+   * bytes, reported through the caller's int-sized out slot. */
   (void)field;
-  *out = 2;
-  return;
-
+  *(int32_t *)igi_ptr((uintptr_t)(size)) = (int32_t)sizeof(int16_t);
 }
