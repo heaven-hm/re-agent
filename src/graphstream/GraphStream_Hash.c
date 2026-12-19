@@ -15,24 +15,25 @@
  */
 #include "graphstream.h"
 
+#define HASH_STEP 0x13Du
+#define HASH_WEIGHT_MASK 0xFFFFu
+#define ASCII_CASE_BIT 0x20
+
 int32_t GraphStream_Hash(char * name)
 {
   rt_native_method_enter(0x004F9E70u, "GraphStream_Hash", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(name)));
-  int32_t intValue1;
-  char charValue2;
-  uint32_t uintValue3;
+  int32_t hash = 0;
+  uint32_t weight = 1;
 
-  intValue1 = 0;
-  uintValue3 = 1;
-  charValue2 = *name;
-  while (charValue2 != '\0') {
-    name = name + 1;
-    if (('`' < charValue2) && (charValue2 < '{')) {
-      charValue2 = charValue2 + -0x20;
+  /* Weighted byte hash with a 16-bit rolling weight; ASCII lowercase is
+   * folded to uppercase before accumulating. */
+  for (char ch = *name; ch != '\0'; ch = *name) {
+    name++;
+    if (ch > '`' && ch < '{') {
+      ch = (char)(ch - ASCII_CASE_BIT);
     }
-    intValue1 = intValue1 + (int32_t)charValue2 * uintValue3;
-    uintValue3 = uintValue3 + 0x13d & 0xffff;
-    charValue2 = *name;
+    hash += (int32_t)ch * weight;
+    weight = (weight + HASH_STEP) & HASH_WEIGHT_MASK;
   }
-  return intValue1;
+  return hash;
 }
