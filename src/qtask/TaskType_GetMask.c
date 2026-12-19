@@ -15,20 +15,30 @@
  */
 #include "qtask.h"
 
+#define TASK_TYPE_SLOTS 0x10
+#define TASK_TYPE_SLOT_UNUSED 0xFFu
+#define TASK_TYPE_HANDLER_STRIDE 0x180u
+#define TASK_TYPE_HANDLER_TABLE 0x00A96AE0u
+#define TASK_TYPE_VALID_BIT 0x8000u
+
 uint16_t TaskType_GetMask(uint16_t uint16Value)
 {
   rt_native_method_enter(0x004014E0u, "TaskType_GetMask", 1u, (uint64_t)(uint32_t)(uint16Value));
   uint32_t type = (uint32_t)(uint16Value);
   uint32_t mask = 0;
 
-  for (int32_t i = 0; i < 0x10; i++) {
+  /* One bit per type slot that has a registered handler for this type. */
+  for (int32_t i = 0; i < TASK_TYPE_SLOTS; i++) {
     uint8_t slot = ((const uint8_t *)&globalData_0054ff24)[i];
-    if (slot == 0xff)
+    if (slot == TASK_TYPE_SLOT_UNUSED) {
       continue;
-    uint32_t index = (uint32_t)slot * 0x180u + (type & 0xffffu);
-    uint32_t handler = *((uint32_t *)igi_ptr((uintptr_t)((g_mem + 0x00A96AE0u + index * 4u))));
-    if (handler != 0)
+    }
+    uint32_t index = (uint32_t)slot * TASK_TYPE_HANDLER_STRIDE + (type & 0xFFFFu);
+    const uint32_t *handler =
+        (const uint32_t *)igi_ptr((uintptr_t)(TASK_TYPE_HANDLER_TABLE + index * 4u));
+    if (*handler != 0) {
       mask |= 1u << i;
+    }
   }
-  return (uint16_t)(mask | 0x8000u);
+  return (uint16_t)(mask | TASK_TYPE_VALID_BIT);
 }
