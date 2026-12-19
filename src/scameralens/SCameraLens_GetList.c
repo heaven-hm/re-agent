@@ -15,9 +15,13 @@
  */
 #include "scameralens.h"
 
+/* Guest-pointer slot resolved by SCameraLens_GetList. */
+#define US_SCAMERALENS_GETLIST_ADDR 0x0057C18Cu
+#define US_SCAMERALENS_GETLIST_OFFSET 0x0u
+
 void * SCameraLens_GetList(void)
 {
   rt_native_method_enter(0x00443660u, "SCameraLens_GetList", 0u);
-  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057c18c)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return (void *)igi_ptr((uintptr_t)(globalData_0057c18c + US_SCAMERALENS_GETLIST_OFFSET));
 }
