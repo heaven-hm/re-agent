@@ -18,6 +18,6 @@
 void * Human_GetList(void)
 {
   rt_native_method_enter(0x00460C60u, "Human_GetList", 0u);
-  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005bdc24)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return (void *)igi_ptr((uintptr_t)globalData_005bdc24);
 }
