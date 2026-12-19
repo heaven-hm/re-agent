@@ -18,13 +18,17 @@
 
 #define RENDER_MODES_BASE 0x00A950A0u
 #define RENDER_MODE_STRIDE 0x208u
+#define RENDER_MODE_METHODS 4u
 
 uint32_t RenderMode_SetMethod(int32_t modeArg, int32_t methodArg, uint32_t callback)
 {
   rt_native_method_enter(0x004B0EC0u, "RenderMode_SetMethod", 3u, (uint64_t)(uint32_t)(modeArg), (uint64_t)(uint32_t)(methodArg), (uint64_t)(uint32_t)(callback));
+  /* Each mode owns a 0x208-byte record: a 4-byte id followed by a method
+   * table of 32-bit callbacks. */
   uint32_t methodAddress = RENDER_MODES_BASE + (uint32_t)modeArg * RENDER_MODE_STRIDE
-                         + 4u + (uint32_t)methodArg * 4u;
+                         + RENDER_MODE_METHODS + (uint32_t)methodArg * 4u;
   uint32_t *method = (uint32_t *)igi_ptr((uintptr_t)methodAddress);
+
   *method = callback;
   return 0;
 }
