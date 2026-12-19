@@ -1165,3 +1165,37 @@ pytest tests/native/test_Game_GetEvent0.py tests/native/test_Game_GetEvent1.py \
   tests/native/test_Game_GetEvent14.py -q
 → 13 passed
 ```
+
+## Workstream C+B: Param_* type-code getters named constants + differential tests (2026-12-19, `develop`, Refs #19)
+
+Bounded evidence-backed readability refactor of nine active, manifest-verified
+script type-code leaf getters with new dedicated eax/memory differential
+coverage. No promotion, no ABI or guest/host pointer-semantics change.
+
+- Added named US address constants in `src/us_guest_types.h`
+  (`US_PARAM_TYPE_INT16_ADDR 0x00A70C78`, `INT32 0x00A70C7C`, `ANGLE 0x00A70C84`,
+  `BOOL8 0x00A70C90`, `GRAPH 0x00A70CA0`, `DEGREES 0x00A70CA4`,
+  `REAL32 0x00A71870`, `REAL64 0x00A71874`, `RGB 0x00A71880`).
+- Replaced the raw `globalData_*` reads in
+  `src/script/Param_{RGB,Angle,Bool8,Graph,Int16,Int32,Real32,Real64,Degrees}.c`
+  with typed 32-bit guest reads through `igi_ptr()`. Signatures and
+  `rt_native_method_enter` calls are unchanged.
+- New dedicated differential tests `tests/native/test_Param_RGB.py` ..
+  `test_Param_Degrees.py` (added to the CI `py_compile` list): each plants a
+  nonzero 32-bit value at its fixed global address and compares eax + the
+  watched 4-byte global against US retail through `h.check` (igi1 DIFF +
+  Unicorn oracle). The default batch only exercised zeroed state.
+
+Build: `cmake -S . -B build` exit 0 (`gen_src_bridge` kept active=1665,
+catalog=4059, total=5724); `cmake --build build --target igi1` exit 0.
+
+```text
+# each test run one by one:
+tests/native/test_Param_RGB.py .. tests/native/test_Param_Degrees.py
+→ 1 passed each (9 total)
+pytest tests/native/test_script.py tests/test_us_native_batch.py -q
+→ 186 passed, 46 skipped
+```
+
+Active count unchanged (1,665); behavior-preserving Workstream-C refactor plus
+new Workstream-B differential tests, not a promotion.
