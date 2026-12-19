@@ -15,36 +15,59 @@
  */
 #include "graphstream.h"
 
+/* US guest globals: the registered-handler list head and the spare handler
+ * node reused by the next registration. */
+#define US_GRAPHSTREAM_HANDLER_LIST 0x00A774A0u
+#define US_GRAPHSTREAM_FREE_HANDLER 0x00A76D18u
+/* "GraphStream: collision in hash function" message text. */
+#define US_GRAPHSTREAM_HASH_COLLISION 0x0054E3E8u
+
+/* GraphStreamHandler guest layout (graphnode/graphnodetypes.h:20): a List
+ * Node followed by the hash, the value type and the reader function. */
+typedef struct GuestGraphStreamHandler {
+    uint32_t next;      /* 0x00 */
+    uint32_t prev;      /* 0x04 */
+    int32_t hash;       /* 0x08 */
+    int32_t type;       /* 0x0C */
+    uint32_t fn;        /* 0x10 */
+} GuestGraphStreamHandler;
+
+_Static_assert(sizeof(GuestGraphStreamHandler) == 0x14, "GuestGraphStreamHandler");
+_Static_assert(offsetof(GuestGraphStreamHandler, hash) == 0x08, "GuestGraphStreamHandler.hash");
+_Static_assert(offsetof(GuestGraphStreamHandler, type) == 0x0C, "GuestGraphStreamHandler.type");
+_Static_assert(offsetof(GuestGraphStreamHandler, fn) == 0x10, "GuestGraphStreamHandler.fn");
+
 uint32_t GraphStream_AddHandler(uint32_t param1, int32_t param2, int32_t param3)
 {
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
-  int32_t * ptrVal3;
-  uint32_t * uintPtr4;
-  int32_t intValue5;
+  rt_native_method_enter(0x004F9DF0u, "GraphStream_AddHandler", 3u, (uint64_t)(uint32_t)(param1), (uint64_t)(uint32_t)(param2), (uint64_t)(uint32_t)(param3));
+  int32_t hashValue = GraphStream_Hash(((void *)igi_ptr((uintptr_t)(param1))));
+  GuestGraphStreamHandler *freeHandler =
+      (GuestGraphStreamHandler *)igi_ptr((uintptr_t)(*(uint32_t *)igi_ptr((uintptr_t)(US_GRAPHSTREAM_FREE_HANDLER))));
+  GuestGraphStreamHandler *entry =
+      (GuestGraphStreamHandler *)igi_ptr((uintptr_t)(*(uint32_t *)igi_ptr((uintptr_t)(US_GRAPHSTREAM_HANDLER_LIST))));
+  GuestGraphStreamHandler *head =
+      (GuestGraphStreamHandler *)igi_ptr((uintptr_t)(US_GRAPHSTREAM_HANDLER_LIST));
 
-  intValue5 = GraphStream_Hash(param1);
-  ptrVal3 = globalData_00a76d18;
-  uintPtr4 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a774a0));
-  uintPtr2 = globalData_00a774a0;
-  while( true ) {
-    uintPtr1 = uintPtr4;
-    if (uintPtr1 == (uint32_t *)0x0) {
-      if ((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a76d18)) != 0) {
-        ((uint32_t *)igi_ptr((uintptr_t)globalData_00a76d18))[2] = intValue5;
-        ptrVal3[3] = param2;
-        ptrVal3[4] = param3;
-        List_Remove((Node *)(uintptr_t)(ptrVal3));
-        ptrVal3[1] = 0;
-        *ptrVal3 = 0;
-        List_AddTail((List *)(uintptr_t)(&globalData_00a774a0), (Node *)(uintptr_t)(ptrVal3));
+  while (true) {
+    if (entry == NULL) {
+      if (freeHandler->next != 0) {
+        freeHandler->hash = hashValue;
+        freeHandler->type = param2;
+        freeHandler->fn = (uint32_t)param3;
+        List_Remove((Node *)igi_ptr((uintptr_t)(freeHandler)));
+        freeHandler->prev = 0;
+        freeHandler->next = 0;
+        List_AddTail((List *)igi_ptr((uintptr_t)(US_GRAPHSTREAM_HANDLER_LIST)),
+                     (Node *)igi_ptr((uintptr_t)(freeHandler)));
       }
       return 0;
     }
-    if (uintPtr2[2] == intValue5) break;
-    uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
-    uintPtr2 = uintPtr1;
+    if (head->hash == hashValue) {
+      break;
+    }
+    head = entry;
+    entry = (GuestGraphStreamHandler *)igi_ptr((uintptr_t)(entry->next));
   }
-  Warning_Show((const char *)(uintptr_t)(string_GraphStream_collision_in_hash_f_0054e3e8), param1);
+  Warning_Show((const char *)igi_ptr((uintptr_t)(US_GRAPHSTREAM_HASH_COLLISION)), param1);
   return 0;
 }
