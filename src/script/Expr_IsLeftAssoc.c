@@ -19,16 +19,19 @@ int Expr_IsLeftAssoc(int intValue)
 {
   rt_native_method_enter(0x004BA380u, "Expr_IsLeftAssoc", 1u, (uint64_t)(uint32_t)(intValue));
   uint32_t opcode = (uint32_t)(intValue);
-  switch(opcode) {
+
+  /* Non-associative expression opcodes recovered from retail: assignment(3),
+   * comparison(4), and four others (0xD, 0x14, 0x19, 0x1D). Every remaining
+   * opcode associates left. */
+  switch (opcode) {
   case 3:
   case 4:
   case 0xd:
   case 0x14:
   case 0x19:
   case 0x1d:
-    return (int)(0);
+    return 0;
   default:
-    return (int)(1);
+    return 1;
   }
-
 }
