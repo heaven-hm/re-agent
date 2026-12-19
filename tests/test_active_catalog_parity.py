@@ -36,10 +36,11 @@ class TestActiveCatalogParity(unittest.TestCase):
 
         for fn in funcs:
             self.emu.reset()
-            # Vector 1: 4 KiB zeroed guest heap blocks for pointer/untyped params;
-            # 0 for scalar indices when the function already distinguishes pointer params.
+            # Vector 1: 4 KiB zeroed guest heap blocks for pointer params;
+            # 0 for scalar indices (pure-scalar functions get scalar args here,
+            # not heap buffers; vector 2 covers varied scalars).
             ptr_args = [
-                0 if (fn.arg_is_ptr != 0 and not (fn.arg_is_ptr & (1 << i))) else self.emu.alloc(4096)
+                self.emu.alloc(4096) if (fn.arg_is_ptr & (1 << i)) else 0
                 for i in range(fn.nargs)
             ]
             res = self.emu.diff(fn, *ptr_args)
