@@ -15,24 +15,23 @@
  */
 #include "misc.h"
 
+#define MISSION_TABLE 0x005C1590u
+#define MISSION_COUNT 0x005C89FCu
+#define MISSION_ENTRY_STRIDE 0x4A8u
+
 Mission * Mission_Find(int intValue)
 {
   rt_native_method_enter(0x00485170u, "Mission_Find", 1u, (uint64_t)(uint32_t)(intValue));
   int32_t itemId = (int32_t)(intValue);
-  int32_t intValue1;
-  int32_t * ptrVal2;
+  uint8_t *table = &globalData_005c1590;
 
-  intValue1 = 0;
-  if (0 < globalData_005c89fc) {
-    ptrVal2 = &globalData_005c1590;
-    do {
-      if (*ptrVal2 == itemId) {
-        return ((Mission *)igi_ptr((uintptr_t)(&globalData_005c1590 + intValue1 * 0x4a8)));
-      }
-      intValue1 = intValue1 + 1;
-      ptrVal2 = ptrVal2 + 0x12a;
-    } while (intValue1 < globalData_005c89fc);
+  /* Linear scan of the mission table: the first entry whose id matches is
+   * returned, otherwise NULL. */
+  for (int32_t index = 0; index < globalData_005c89fc; index++) {
+    int32_t *entry = (int32_t *)(table + index * MISSION_ENTRY_STRIDE);
+    if (*entry == itemId) {
+      return (Mission *)igi_ptr((uintptr_t)(table + index * MISSION_ENTRY_STRIDE));
+    }
   }
-  return (Mission *)((uint32_t *)0x0);
-
+  return (Mission *)igi_ptr((uintptr_t)0);
 }
