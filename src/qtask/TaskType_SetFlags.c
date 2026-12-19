@@ -17,11 +17,13 @@
 #include "../us_guest_types.h"
 
 #define TASK_TYPE_BASE 0x00AF5EE0u
+#define TASK_TYPE_FLAG_OWNED 0x20000000u
 
 void TaskType_SetFlags(uint16_t type, uint32_t flags)
 {
   rt_native_method_enter(0x00401FA0u, "TaskType_SetFlags", 2u, (uint64_t)(uint32_t)(type), (uint64_t)(uint32_t)(flags));
-  GuestTaskTypeEntry *entry = (GuestTaskTypeEntry *)igi_ptr((uintptr_t)(TASK_TYPE_BASE + (uint32_t)(type & 0xffffu) * sizeof(GuestTaskTypeEntry)));
-  entry->flags = flags | 0x20000000u;
-  return;
+  GuestTaskTypeEntry *entry = (GuestTaskTypeEntry *)igi_ptr(
+      (uintptr_t)(TASK_TYPE_BASE + (uint32_t)(type & 0xFFFFu) * sizeof(GuestTaskTypeEntry)));
+
+  entry->flags = flags | TASK_TYPE_FLAG_OWNED;
 }
