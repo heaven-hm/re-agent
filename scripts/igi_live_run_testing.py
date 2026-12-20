@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Advanced scratch harness: all levels, all execution modes, scripted input.
+"""IGI live-run testing harness: all levels, all execution modes, scripted input.
 
 Fully modular: every setting can come from an INI file, the command line, or
-both (the command line wins). See ``scratch/config.ini`` for the documented
+both (the command line wins). See ``scripts/config.ini`` for the documented
 sections ``[paths]``, ``[run]``, ``[input]``, ``[hold]`` and ``[mouse]``.
 
-    # everything from the config file
-    scratch/.venv/bin/python scratch/advanced_lldb_test.py --config scratch/config.ini
+    # everything from scripts/config.ini
+    python3 scripts/igi_live_run_testing.py
 
     # override pieces on the command line
-    scratch/.venv/bin/python scratch/advanced_lldb_test.py --config scratch/config.ini \
-        --levels 5 --modes hybrid --seconds 30 --stop-on-crash
+    python3 scripts/igi_live_run_testing.py --levels 5 --modes hybrid --seconds 30 --stop-on-crash
 
     # print the merged plan without launching anything
-    scratch/.venv/bin/python scratch/advanced_lldb_test.py --config scratch/config.ini --dry-run
+    python3 scripts/igi_live_run_testing.py --dry-run
 """
 from __future__ import annotations
 
