@@ -24,6 +24,7 @@ import re
 import signal
 import subprocess
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
 import time
 from datetime import datetime
@@ -52,6 +53,7 @@ DEFAULT_PLAN = [
 ]
 KEY_CODES = {"escape": 53, "up": 126, "down": 125, "left": 123, "right": 124,
              "space": 49, "return": 36, "tab": 48, "shift": 56}
+_INPUT_LOCK = threading.Lock()
 MOUSE_EVENTS = {"lmb": ("kCGEventLeftMouseDown", "kCGEventLeftMouseUp", "kCGMouseButtonLeft"),
                 "rmb": ("kCGEventRightMouseDown", "kCGEventRightMouseUp", "kCGMouseButtonRight")}
 
@@ -114,7 +116,10 @@ def osascript(script: str) -> bool:
     return True
 
 
-def activate_game() -> bool:
+def activate_game(pid: int | None = None) -> bool:
+    if pid:
+        return osascript('tell application "System Events" to set frontmost of '
+                         f'(first process whose unix id is {pid}) to true')
     return osascript('tell application "System Events" to set frontmost of '
                      '(first process whose name is "igi1") to true')
 
@@ -201,11 +206,34 @@ def terminate_tree(proc: subprocess.Popen, game_pid: int | None) -> None:
     proc.wait()
 
 
+def deliver(action: dict, target_pid: int | None) -> str:
+    """Focus the owning instance, then send one action; serialized so parallel
+    instances each get their turn at the keyboard/mouse."""
+    kind = action["type"]
+    with _INPUT_LOCK:
+        if target_pid:
+            activate_game(target_pid)
+        if kind == "key":
+            hold = float(action.get("hold", 0))
+            if target_pid and send_key_to_pid(target_pid, action["key"], hold):
+                return f"key:{action['key']}:pid-ok"
+            ok = send_key(action["key"], hold)
+            return f"key:{action['key']}:{'ok' if ok else 'fail'}"
+        if kind == "text":
+            ok = osascript(f'tell application "System Events" to keystroke "{action["value"]}"')
+            return f"text:{action['value']}:{'ok' if ok else 'fail'}"
+        if kind == "mouse":
+            ok = send_mouse(action["button"], int(action.get("x", 640)),
+                            int(action.get("y", 360)), int(action.get("clicks", 1)))
+            return f"mouse:{action['button']}:{'ok' if ok else 'fail'}"
+    return ""
+
+
 # ---- one run -------------------------------------------------------------------
 def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
              level: int | None, level_arg: str, game_args: list[str], seconds: int,
              lldb_cmds: list[str], plan: list[dict], out_dir: Path,
-             run_dir: Path | None = None) -> dict:
+             run_dir: Path | None = None, hang_after: int = 10) -> dict:
     original = ini.read_text()
     log_path = out_dir / f"{datetime.now():%Y%m%d-%H%M%S}-{mode}-L{level or 0}.log"
     gargs = ([level_arg.format(level=level)] if level is not None else []) + game_args
@@ -221,6 +249,8 @@ def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
                                     cwd=str(run_dir) if run_dir else None)
             timeline, fired, target_pid = 0.0, False, None
             for action in plan:
+                if time.time() - started >= seconds:
+                    break
                 if action["type"] == "wait":
                     timeline += float(action.get("seconds", 0))
                     continue
@@ -234,21 +264,7 @@ def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
                     target_pid = child_pid(proc.pid)
                     sent.append(f"focus:{'ok' if focused else 'fail'}/pid:{target_pid or '-'}")
                     fired = True
-                kind = action["type"]
-                if kind == "key":
-                    hold = float(action.get("hold", 0))
-                    if target_pid and send_key_to_pid(target_pid, action["key"], hold):
-                        sent.append(f"key:{action['key']}:pid-ok")
-                    else:
-                        ok = send_key(action["key"], hold)
-                        sent.append(f"key:{action['key']}:{'ok' if ok else 'fail'}")
-                elif kind == "text":
-                    ok = osascript(f'tell application "System Events" to keystroke "{action["value"]}"')
-                    sent.append(f"text:{action['value']}:{'ok' if ok else 'fail'}")
-                elif kind == "mouse":
-                    ok = send_mouse(action["button"], int(action.get("x", 640)),
-                                    int(action.get("y", 360)), int(action.get("clicks", 1)))
-                    sent.append(f"mouse:{action['button']}:{'ok' if ok else 'fail'}")
+                sent.append(deliver(action, target_pid))
             deadline = started + seconds
             timed_out = False
             while proc.poll() is None and time.time() < deadline:
@@ -256,6 +272,12 @@ def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
             if proc.poll() is None:
                 timed_out = True
                 terminate_tree(proc, target_pid)
+                idle = started + seconds - log_path.stat().st_mtime
+                if idle >= hang_after:
+                    return {"mode": mode, "level": level, "status": "hang",
+                            "detail": f"no log output for {idle:.0f}s before the deadline",
+                            "log": str(log_path), "seconds": round(time.time() - started, 1),
+                            "input": sent}
         status, detail = base.classify(log_path.read_text(errors="replace"), timed_out)
         return {"mode": mode, "level": level, "status": status, "detail": detail,
                 "log": str(log_path), "seconds": round(time.time() - started, 1), "input": sent}
@@ -274,6 +296,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--game-arg", action="append", default=[])
     ap.add_argument("--modes", nargs="+", default=None,
                     help="original, hybrid, native; comma or space separated")
+    ap.add_argument("--hang-after", type=int, default=None,
+                    help="flag a run as hang when the log is silent this many seconds (default 10)")
     ap.add_argument("--jobs", type=int, default=None,
                     help="how many modes run in parallel at once (max 3)")
     ap.add_argument("--seconds", type=int, default=None)
@@ -310,6 +334,7 @@ def main(argv: list[str] | None = None) -> int:
     if bad:
         ap.error(f"invalid mode(s): {', '.join(bad)} (choose from original, hybrid, native)")
     jobs = min(3, args.jobs if args.jobs is not None else int(get("run", "jobs", 1)))
+    hang_after = args.hang_after if args.hang_after is not None else int(get("run", "hang_after", 10))
     args.level_arg = args.level_arg or get("run", "level_arg", "Level{level}")
     levels_spec = args.levels or split_list(get("run", "levels", ""))
     args.stop_on_crash = args.stop_on_crash or str(get("run", "stop_on_crash", "false")).lower() in ("1", "true", "yes", "on")
@@ -361,7 +386,7 @@ def main(argv: list[str] | None = None) -> int:
             ini_copy.write_text(ini.read_text())
             return run_once(lldb, args.binary, args.game_dir, ini_copy, mode, level,
                             args.level_arg, args.game_arg, args.seconds, lldb_cmds, plan,
-                            args.out_dir, run_dir)
+                            args.out_dir, run_dir, hang_after)
         print(f"== level {level or '-'} run {rep + 1}: {', '.join(args.modes)} "
               f"({'parallel x' + str(jobs) if jobs > 1 else 'sequential'}) ...", flush=True)
         with ThreadPoolExecutor(max_workers=max(1, min(jobs, len(args.modes)))) as ex:
