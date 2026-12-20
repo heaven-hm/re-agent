@@ -13,12 +13,19 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+
+/* US retail 0x00A5E36C: 16-bit shadow task-type id registered by Shadow_Open.
+ * Retail 0x004E0CB0 reads it with `mov ax, word [0xA5E36C]`. */
+#define SHADOW_TASK_TYPE_ADDR 0x00A5E36Cu
+
 #include "misc.h"
 
 void Shadow_Close(void)
 {
   rt_native_method_enter(0x004E0CB0u, "Shadow_Close", 0u);
-  TaskType_Free((uint16_t)(globalData_00a5e36c));
+  const uint16_t taskType =
+      *(const uint16_t *)igi_ptr((uintptr_t)(g_mem + SHADOW_TASK_TYPE_ADDR));
+  TaskType_Free(taskType);
   return;
 
 }
