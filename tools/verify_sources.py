@@ -23,7 +23,7 @@ CALL = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 KEYWORDS = {
     "if", "for", "while", "switch", "return", "sizeof", "do", "else",
     "case", "break", "continue", "goto", "default", "defined",
-    "__typeof__", "typeof",
+    "__typeof__", "typeof", "_Static_assert",
 }
 
 # Type spellings that appear inside cast expressions such as
@@ -122,6 +122,13 @@ def main() -> int:
         shared = (root / "src" / shared_name).read_text()
         declared |= set(re.findall(r"static inline [^(\n]*?\b([A-Za-z_]\w*)\s*\(", shared))
 
+    project_macros = set()
+    for source_file in (root / "src").rglob("*.[ch]"):
+        project_macros |= set(
+            re.findall(r"^\s*#\s*define\s+([A-Za-z_]\w*)", source_file.read_text(errors="replace"), re.M)
+        )
+    declared |= project_macros
+
     failures = []
     seen_addresses = Counter()
     seen_names = Counter()
@@ -193,6 +200,8 @@ def main() -> int:
         text = path.read_text()
         inc = text.find("#include ")
         code = text[inc:].split("\n", 1)[1] if inc >= 0 else text
+        fname_match = NAME.search(text)
+        fname = fname_match.group(1) if fname_match else ""
         hdr = code.split("{", 1)[0]
         pm = re.search(r"\(([^)]*)\)", hdr)
         if pm:
@@ -201,7 +210,34 @@ def main() -> int:
                 if tok and tok != "void" and len(tok) <= 2:
                     short_var_count += 1
                     failures.append(f"{path}: short parameter name '{tok}'")
-        body = code.split("{", 1)[1] if "{" in code else ""
+        body = ""
+        sig = re.search(r"\b" + re.escape(fname) + r"\s*\(", code) if fname else None
+        if sig:
+            paren_depth = 0
+            scan = code.find("(", sig.start())
+            while scan < len(code):
+                if code[scan] == "(":
+                    paren_depth += 1
+                elif code[scan] == ")":
+                    paren_depth -= 1
+                    if paren_depth == 0:
+                        break
+                scan += 1
+            open_brace = code.find("{", scan + 1)
+            if open_brace != -1:
+                brace_depth = 0
+                close_brace = open_brace
+                while close_brace < len(code):
+                    if code[close_brace] == "{":
+                        brace_depth += 1
+                    elif code[close_brace] == "}":
+                        brace_depth -= 1
+                        if brace_depth == 0:
+                            body = code[open_brace + 1:close_brace]
+                            break
+                    close_brace += 1
+        if not body and "{" in code:
+            body = code.split("{", 1)[1]
         for line in body.splitlines():
             dm = re.match(r"^\s+(?:[A-Za-z_]\w*[\s*]+)+([A-Za-z_]\w*)\s*(?:\[\s*\d+\s*\])?\s*;", line)
             if dm and len(dm.group(1)) <= 2:

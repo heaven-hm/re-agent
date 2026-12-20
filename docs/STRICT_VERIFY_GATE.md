@@ -106,36 +106,52 @@ Base: `develop` `e3f700903f1489c65aef3cfd024cc4ff88fed634` (worktree
   unavailable exe/igi1 → exit 2 `BLOCKED` distinct from pass.
 - Live real run (`IGI_EXE=~/Downloads/IGI/IGI.EXE`,
   `IGI1_BIN=<main-worktree>/build/igi1`, target `tests/test_us_native_batch.py`):
+  **final result `VERDICT: PASS (exit 0)`, 6/6 core checks green**:
   - exe identity `PASS` — real exe SHA-256 `dea34892…915a01` matches the pin.
-  - igi1 `PASS`; manifests `PASS` — **184 unique** entries (68 catalog + 113
-    native batch + 3 x87), sources present, no duplicates.
+  - igi1 `PASS`; `tree_sources` `PASS` (`verify_sources.py` rc=0).
+  - manifests `PASS` — **184 unique** entries (68 catalog + 113 native batch +
+    3 x87), sources present, no duplicates.
   - registration `PASS` — **184/184** (55 dedicated test files on this develop
     snapshot; all 184 batch-loader covered).
   - differential `PASS` — **114 passed, 0 failed, 0 skipped** (113 retail-x86
     Unicorn-vs-C11 cases + the active-count test).
-  - QVM `INTEGRATED`; ILFF `UNSUPPORTED` (reported, not passed).
-  - `tree_sources` **`FAIL` → gate exit 1** (see baseline note).
+  - QVM `INTEGRATED`; ILFF `UNSUPPORTED` (reported distinctly, never passed).
 
-### Pre-existing baseline failure the gate caught (not introduced here)
+### Tree debt the gate caught and this branch resolved (without weakening)
 
-`tools/verify_sources.py` is red on the committed develop snapshot
-(`e3f700903`, unchanged through `30f569517`; no uncommitted edits to these
-paths in the main checkout):
+The first live gate run correctly fail-closed with `tree_sources` `FAIL`
+(exit 1) on a pre-existing committed develop condition (`e3f700903`, unchanged
+through `30f569517`; no uncommitted edits in the main checkout). The gate
+caught real checker/source debt rather than a game-code mismatch, and it was
+fixed on this isolated branch so the strict gate is genuinely green:
 
-- unresolved calls: `_Static_assert` (77), `US_LIST_INIT` (10),
-  `US_PROFILE_KEYS_BASE` (1) — new C11 keyword / project macros the shared
-  checker does not yet classify;
-- short local names: `src/device/Device_New.c` (`id`),
-  `src/graphstream/GraphStream_AddHandler.c` (`fn`),
-  `src/script/ParamString_Size.c` (`ch`).
+- `_Static_assert` (77 uses) is a C11 declaration keyword, not an external
+  call — added to the checker's `KEYWORDS`.
+- `US_LIST_INIT` and `US_PROFILE_KEYS_BASE` are project preprocessor macros
+  (defined in `src/human/HumanAI_Init.c` and `src/core/Profile_GetKeys.c`);
+  the checker now scans real `#define` names under `src/**/*.[ch]` and resolves
+  them instead of reporting them as unresolved externals. No internal name was
+  added to the `EXTERNAL_CALLS` allowlist.
+- Two genuine 2-char locals were renamed, behavior-preserving:
+  `Device_New.c` `id`→`deviceId`, `ParamString_Size.c` `ch`→`cursorChar`.
+- `GraphStream_AddHandler.c`'s `fn` is **not** a local: it is the recovered
+  guest struct field at offset `0x10` (with an `offsetof` ABI assertion). The
+  checker's body extraction previously split at the first `{`, which for files
+  with a preceding `typedef struct` scanned guest struct members as if they
+  were function locals. The checker now locates the recovered function
+  signature and brace-balances to its real body, so struct/union members are no
+  longer mis-classified; the guest ABI field and its layout were left untouched.
 
-This is the active typed-view/naming refactor workstream plus shared
-verify_sources policy (AGENTS.md §10). It was **not modified, reverted or
-weakened** on this branch; the gate correctly fail-closes (`--strict` exit 1)
-rather than hiding it. It should be resolved by that workstream / the
-integration coordinator (teach verify_sources the project macros/keyword and
-finish the renames), after which the full gate is green. The x86-vs-C11
-differential mandate itself is green (114/114).
+Non-weakening proof: with the two renames temporarily reverted (`git stash` of
+only those working-tree edits in this isolated worktree), the corrected
+checker still exits 1 and reports `short local name 'id'` and `'ch'`, while
+`fn`/`_Static_assert`/`US_LIST_INIT`/`US_PROFILE_KEYS_BASE` no longer
+false-positive. Restoring the renames returns `verify_sources.py` to rc=0 and
+the live gate to exit 0. The short-name regex, thresholds and external
+allowlist were not relaxed; the checker was made more accurate.
+`tools/verify_sources.py` is shared verification infrastructure (AGENTS.md
+§10); this change lives only on `feat/strict-verification-gate` and should be
+coordinated at PR/integration.
 
 Separately, `.github/workflows/verify.yml` on develop contained committed
 unresolved `git stash pop` conflict markers (`<<<<<<< Updated upstream` /
