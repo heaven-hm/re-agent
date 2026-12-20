@@ -3743,5 +3743,820 @@
       "verified_names_any": [],
       "verified_names_direct": []
     }
-  ]
+  ],
+  "dedicated_us_native_tests": {
+    "branch_before_expansion": {
+      "files": 31,
+      "test_functions": 32,
+      "parametrized_cases": 160
+    },
+    "uncovered_manifest_expansion": {
+      "target_names_without_dedicated_file": 110,
+      "covered_names": 94,
+      "remaining_uncovered_names": 16,
+      "files_added": 94,
+      "test_functions_added": 96,
+      "parametrized_cases_added": 549,
+      "classifications": {
+        "ADAPTED": 90,
+        "INDEPENDENT_IMPLEMENTATION": 3,
+        "ORIGINAL": 1
+      },
+      "remaining_names": [
+        "AnimTask_Seek",
+        "BoneObj_Free",
+        "BoneObj_FreeSkeleton",
+        "BoneObj_GetEvents",
+        "CutScene_Cleanup",
+        "Direct3DRender_InitModels",
+        "DynCube_UpdateSlotCounts",
+        "Game_FreeSprites",
+        "Game_FreeTextures",
+        "MenuLoader_Changed",
+        "NodeCriteria_Unregister",
+        "RainObj_AllocDrops",
+        "SectorObject_Create",
+        "TerrainLightMap_Delete",
+        "TextureModifier_Enter",
+        "TextureModifier_Leave"
+      ],
+      "remaining_reasons": {
+        "AnimTask_Seek": "Needs a full animation-task/handler graph and AnimTask_Step side effects; not yet ported to a valid US fixture.",
+        "BoneObj_Free": "Needs real BoneObj/skeleton pool allocations and adapter state.",
+        "BoneObj_FreeSkeleton": "Needs real BoneObj/skeleton pool allocations and adapter state.",
+        "BoneObj_GetEvents": "Needs real BoneObj skeleton/event data and animation pools.",
+        "CutScene_Cleanup": "Calls inactive Task_Delete on four optional task pointers; only the all-zero early path is trivial and no portable fixture exists.",
+        "Direct3DRender_InitModels": "Nonzero mesh batches invoke MeshBatch_Flush, which faults in baseline synthetic state; zero-count state is only a no-op.",
+        "DynCube_UpdateSlotCounts": "Needs a populated DynCube tree and handler-change version state.",
+        "Game_FreeSprites": "Needs real sprite allocations/list entries so Sprite_Free receives valid objects.",
+        "Game_FreeTextures": "Needs real texture allocations/list entries so Texture_Free receives valid objects.",
+        "MenuLoader_Changed": "Calls Game_Get/Device_Find/MenuManager_New/Task_Delete and needs full menu/device state.",
+        "NodeCriteria_Unregister": "Nonzero masks call Script_UnregisterSymbol -> inactive Script_DeleteSymbol and fault with signal_10; mask 0 alone is not meaningful coverage, so the file was removed.",
+        "RainObj_AllocDrops": "Calls Mem_GetMode/Mem_Alloc and needs a real allocator-mode setup.",
+        "SectorObject_Create": "Grouped baseline setup causes an invalid memory read/signal_10; needs rigid/collision initialization.",
+        "TerrainLightMap_Delete": "Needs full terrain lightmap/task ownership state and delete callbacks.",
+        "TextureModifier_Enter": "Needs edit-camera texture modifier and render target state.",
+        "TextureModifier_Leave": "Needs edit-camera texture modifier and render target state."
+      },
+      "mappings": [
+        {
+          "name": "AmbientArea_Create",
+          "file": "tests/native/test_AmbientArea_Create.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_aiaction_area.py :: test_create",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "AnimTask_GetList",
+          "file": "tests/native/test_AnimTask_GetList.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_vehbase_animtask.py :: test_getters",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "AnimTrigger_Shutdown",
+          "file": "tests/native/test_AnimTrigger_Shutdown.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_animtrig.py :: test_shutdown",
+          "test_functions": 1,
+          "parametrized_cases": 2
+        },
+        {
+          "name": "Anim_Exists",
+          "file": "tests/native/test_Anim_Exists.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_haze_anim.py :: test_exists",
+          "test_functions": 1,
+          "parametrized_cases": 8
+        },
+        {
+          "name": "AppContext_GetCountry",
+          "file": "tests/native/test_AppContext_GetCountry.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_win_app.py :: test_appcontext_country",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "ComputerLog_Add",
+          "file": "tests/native/test_ComputerLog_Add.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_compmap_log.py :: test_add",
+          "test_functions": 1,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "ComputerRes_Get",
+          "file": "tests/native/test_ComputerRes_Get.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_compmap_item.py :: test_small",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "Config_GetAction",
+          "file": "tests/native/test_Config_GetAction.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_profile.py :: test_get_named",
+          "test_functions": 1,
+          "parametrized_cases": 16
+        },
+        {
+          "name": "Config_GetDifficultyName",
+          "file": "tests/native/test_Config_GetDifficultyName.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_config.py :: test_difficulty_names",
+          "test_functions": 1,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "Config_GetKey",
+          "file": "tests/native/test_Config_GetKey.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_profile.py :: test_get_named",
+          "test_functions": 1,
+          "parametrized_cases": 16
+        },
+        {
+          "name": "Cursor_CreateHandler",
+          "file": "tests/native/test_Cursor_CreateHandler.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_widget_misc.py :: test_cursor_create",
+          "test_functions": 1,
+          "parametrized_cases": 3
+        },
+        {
+          "name": "Device_GetName",
+          "file": "tests/native/test_Device_GetName.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_device.py :: test_get_name",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "Direct3D_AddCallback",
+          "file": "tests/native/test_Direct3D_AddCallback.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_d3d.py :: test_add_callback_full",
+          "test_functions": 1,
+          "parametrized_cases": 6
+        },
+        {
+          "name": "Direct3D_RemoveCallback",
+          "file": "tests/native/test_Direct3D_RemoveCallback.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_d3d.py :: test_remove_callback",
+          "test_functions": 1,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "Display_AddCallback",
+          "file": "tests/native/test_Display_AddCallback.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_win_display.py :: test_add_callback",
+          "test_functions": 1,
+          "parametrized_cases": 8
+        },
+        {
+          "name": "Display_ClearCallbacks",
+          "file": "tests/native/test_Display_ClearCallbacks.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_win_display.py :: test_clear_callbacks",
+          "test_functions": 1,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "DynCube_GetTree",
+          "file": "tests/native/test_DynCube_GetTree.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_terrain_dyncube.py :: test_get_tree",
+          "test_functions": 1,
+          "parametrized_cases": 88
+        },
+        {
+          "name": "EditCamera_GetFilterEnum",
+          "file": "tests/native/test_EditCamera_GetFilterEnum.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_editcam_camera.py :: test_get_params_shutdown_type",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "File_GetExpandedPath",
+          "file": "tests/native/test_File_GetExpandedPath.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_file.py :: test_get_expanded_path",
+          "test_functions": 1,
+          "parametrized_cases": 3
+        },
+        {
+          "name": "GameMaterial_Attach",
+          "file": "tests/native/test_GameMaterial_Attach.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_material.py :: test_attach",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "GameMaterial_Close",
+          "file": "tests/native/test_GameMaterial_Close.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_material.py :: test_close",
+          "test_functions": 1,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "GlobalLightKeyframe_Create",
+          "file": "tests/native/test_GlobalLightKeyframe_Create.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_animcam_globallight.py :: test_keyframe_create",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "GraphNode_AddLink",
+          "file": "tests/native/test_GraphNode_AddLink.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_graphnode_graph.py :: test_node_add_link",
+          "test_functions": 1,
+          "parametrized_cases": 3
+        },
+        {
+          "name": "GraphNode_Delete",
+          "file": "tests/native/test_GraphNode_Delete.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_nodereg_graphnode.py :: test_delete",
+          "test_functions": 1,
+          "parametrized_cases": 3
+        },
+        {
+          "name": "GraphNode_RemoveLink",
+          "file": "tests/native/test_GraphNode_RemoveLink.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_graphnode_graph.py :: test_node_remove_link",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "Graph_GetNodeSize",
+          "file": "tests/native/test_Graph_GetNodeSize.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_graphnode_graph.py :: test_get_node_size",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "GunShot_UpdateTrails",
+          "file": "tests/native/test_GunShot_UpdateTrails.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_ammotype_gunshot.py :: test_update_trails",
+          "test_functions": 1,
+          "parametrized_cases": 7
+        },
+        {
+          "name": "HazeLayer_Enter",
+          "file": "tests/native/test_HazeLayer_Enter.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_haze_fog.py :: test_open_close",
+          "test_functions": 1,
+          "parametrized_cases": 9
+        },
+        {
+          "name": "HazeLayer_Push",
+          "file": "tests/native/test_HazeLayer_Push.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_haze_fog.py :: test_open_close",
+          "test_functions": 1,
+          "parametrized_cases": 9
+        },
+        {
+          "name": "HeightMap_Collect",
+          "file": "tests/native/test_HeightMap_Collect.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_editcam_heightmap.py :: test_enter_leave",
+          "test_functions": 1,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "HeightMap_Create",
+          "file": "tests/native/test_HeightMap_Create.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_editcam_heightmap.py :: test_create",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "HeightMap_Leave",
+          "file": "tests/native/test_HeightMap_Leave.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_editcam_heightmap.py :: test_enter_leave",
+          "test_functions": 1,
+          "parametrized_cases": 9
+        },
+        {
+          "name": "HumanAIConfigItem_Create",
+          "file": "tests/native/test_HumanAIConfigItem_Create.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_profile_humanai.py :: test_item_create",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "HumanCamera_CleanupList",
+          "file": "tests/native/test_HumanCamera_CleanupList.py",
+          "classification": "ORIGINAL",
+          "upstream_fixture": "none (original US differential test)",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "InputBox_DeleteChar",
+          "file": "tests/native/test_InputBox_DeleteChar.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_menu.py :: test_inputbox_delete_char",
+          "test_functions": 1,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "Joystick_InitInput",
+          "file": "tests/native/test_Joystick_InitInput.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_sysmisc_joystick.py :: test_init_input",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "LensflareItem_Changed",
+          "file": "tests/native/test_LensflareItem_Changed.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_litmap_lensflare.py :: test_item_changed",
+          "test_functions": 1,
+          "parametrized_cases": 21
+        },
+        {
+          "name": "Lightmap_GetDir",
+          "file": "tests/native/test_Lightmap_GetDir.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_litmap_lightmap.py :: test_get_dir",
+          "test_functions": 1,
+          "parametrized_cases": 3
+        },
+        {
+          "name": "ListBox_Clear",
+          "file": "tests/native/test_ListBox_Clear.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_menu.py :: test_listbox_clear",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "Lzss_Register",
+          "file": "tests/native/test_Lzss_Register.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_freecam_lzss.py :: test_codec_register",
+          "test_functions": 1,
+          "parametrized_cases": 2
+        },
+        {
+          "name": "MenuManager_FindFont",
+          "file": "tests/native/test_MenuManager_FindFont.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_menu_manager.py :: test_find",
+          "test_functions": 1,
+          "parametrized_cases": 8
+        },
+        {
+          "name": "MenuManager_FocusItem",
+          "file": "tests/native/test_MenuManager_FocusItem.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_menu_manager.py :: test_focus_item",
+          "test_functions": 1,
+          "parametrized_cases": 7
+        },
+        {
+          "name": "MeshBatch_Add",
+          "file": "tests/native/test_MeshBatch_Add.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_dxinit_mesh.py :: test_mesh_batch_add",
+          "test_functions": 1,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "MipMapControl_Create",
+          "file": "tests/native/test_MipMapControl_Create.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_flatwater_water.py :: test_mipmap_create",
+          "test_functions": 1,
+          "parametrized_cases": 3
+        },
+        {
+          "name": "Mixer_Shutdown",
+          "file": "tests/native/test_Mixer_Shutdown.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_sound.py :: test_mixer_shutdown",
+          "test_functions": 1,
+          "parametrized_cases": 3
+        },
+        {
+          "name": "NodeGrid_Release",
+          "file": "tests/native/test_NodeGrid_Release.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_patrol_grid.py :: test_release",
+          "test_functions": 1,
+          "parametrized_cases": 6
+        },
+        {
+          "name": "ParamGraphEnvelope_Copy",
+          "file": "tests/native/test_ParamGraphEnvelope_Copy.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_physobj_paramops.py :: test_copy_paste",
+          "test_functions": 1,
+          "parametrized_cases": 2
+        },
+        {
+          "name": "ParamGraphEnvelope_Paste",
+          "file": "tests/native/test_ParamGraphEnvelope_Paste.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_physobj_paramops.py :: test_copy_paste",
+          "test_functions": 1,
+          "parametrized_cases": 2
+        },
+        {
+          "name": "ParamQuat32_Copy",
+          "file": "tests/native/test_ParamQuat32_Copy.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_physobj_paramops.py :: test_copy_paste",
+          "test_functions": 1,
+          "parametrized_cases": 2
+        },
+        {
+          "name": "ParamQuat32_Paste",
+          "file": "tests/native/test_ParamQuat32_Paste.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_physobj_paramops.py :: test_copy_paste",
+          "test_functions": 1,
+          "parametrized_cases": 2
+        },
+        {
+          "name": "ParamReal32x9_Copy",
+          "file": "tests/native/test_ParamReal32x9_Copy.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_physobj_paramops.py :: test_copy_paste",
+          "test_functions": 1,
+          "parametrized_cases": 2
+        },
+        {
+          "name": "ParamReal32x9_Paste",
+          "file": "tests/native/test_ParamReal32x9_Paste.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_physobj_paramops.py :: test_copy_paste",
+          "test_functions": 1,
+          "parametrized_cases": 2
+        },
+        {
+          "name": "ParamReal64x3_Copy",
+          "file": "tests/native/test_ParamReal64x3_Copy.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_physobj_paramops.py :: test_copy_paste",
+          "test_functions": 1,
+          "parametrized_cases": 2
+        },
+        {
+          "name": "ParamReal64x3_Paste",
+          "file": "tests/native/test_ParamReal64x3_Paste.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_physobj_paramops.py :: test_copy_paste",
+          "test_functions": 1,
+          "parametrized_cases": 2
+        },
+        {
+          "name": "ParamString_Paste",
+          "file": "tests/native/test_ParamString_Paste.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_level_param.py :: test_string_ops",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "ParamType_Free",
+          "file": "tests/native/test_ParamType_Free.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_param_param.py :: test_type_free",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "ParamVarString_Copy",
+          "file": "tests/native/test_ParamVarString_Copy.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_level_param.py :: test_var_string_copy_size",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "ParamVarString_Paste",
+          "file": "tests/native/test_ParamVarString_Paste.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_level_param.py :: test_var_string_paste",
+          "test_functions": 1,
+          "parametrized_cases": 6
+        },
+        {
+          "name": "ParamVarString_Size",
+          "file": "tests/native/test_ParamVarString_Size.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_level_param.py :: test_var_string_copy_size",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "Param_Init",
+          "file": "tests/native/test_Param_Init.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_param_param.py :: test_param_init",
+          "test_functions": 1,
+          "parametrized_cases": 2
+        },
+        {
+          "name": "PhysicsObjType_Get",
+          "file": "tests/native/test_PhysicsObjType_Get.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_physobj_type.py :: test_get",
+          "test_functions": 1,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "Profile_GetKeys",
+          "file": "tests/native/test_Profile_GetKeys.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_profile.py :: test_getters",
+          "test_functions": 1,
+          "parametrized_cases": 3
+        },
+        {
+          "name": "QCube_AddCallback",
+          "file": "tests/native/test_QCube_AddCallback.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_lod_qcube.py :: test_add_callback",
+          "test_functions": 1,
+          "parametrized_cases": 6
+        },
+        {
+          "name": "QCube_FlushCache",
+          "file": "tests/native/test_QCube_FlushCache.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_lod_qcube.py :: test_flush_cache",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "RainDynCubeObj_GetHits",
+          "file": "tests/native/test_RainDynCubeObj_GetHits.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_graphnode_rain.py :: test_get_hits",
+          "test_functions": 1,
+          "parametrized_cases": 6
+        },
+        {
+          "name": "Script_PopWarningLevel",
+          "file": "tests/native/test_Script_PopWarningLevel.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_script.py :: test_pop_warning_level",
+          "test_functions": 1,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "ScrollListBox_Clear",
+          "file": "tests/native/test_ScrollListBox_Clear.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_menu.py :: test_scroll_listbox_clear",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "SkyDome_InitIndices",
+          "file": "tests/native/test_SkyDome_InitIndices.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_terredit_sky.py :: test_init_indices",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "Smoke_Create",
+          "file": "tests/native/test_Smoke_Create.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_fxobj_smoke.py :: test_create",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "SoundDefGraph_Find",
+          "file": "tests/native/test_SoundDefGraph_Find.py",
+          "classification": "INDEPENDENT_IMPLEMENTATION",
+          "upstream_fixture": "tests/test_animtrig_sound.py :: find",
+          "test_functions": 1,
+          "parametrized_cases": 6
+        },
+        {
+          "name": "SoundDefGroup_Create",
+          "file": "tests/native/test_SoundDefGroup_Create.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_animtrig_sound.py :: test_create",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "SoundDefGroup_SetPos",
+          "file": "tests/native/test_SoundDefGroup_SetPos.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_animtrig_sound.py :: test_set_pos",
+          "test_functions": 1,
+          "parametrized_cases": 3
+        },
+        {
+          "name": "SoundDefSound_Find",
+          "file": "tests/native/test_SoundDefSound_Find.py",
+          "classification": "INDEPENDENT_IMPLEMENTATION",
+          "upstream_fixture": "tests/test_animtrig_sound.py :: find",
+          "test_functions": 1,
+          "parametrized_cases": 6
+        },
+        {
+          "name": "SoundDefTriggerOnce_Find",
+          "file": "tests/native/test_SoundDefTriggerOnce_Find.py",
+          "classification": "INDEPENDENT_IMPLEMENTATION",
+          "upstream_fixture": "tests/test_animtrig_sound.py :: find",
+          "test_functions": 1,
+          "parametrized_cases": 6
+        },
+        {
+          "name": "SoundDef_SetPos",
+          "file": "tests/native/test_SoundDef_SetPos.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_define.py :: test_setters",
+          "test_functions": 1,
+          "parametrized_cases": 3
+        },
+        {
+          "name": "Sound_InitLists",
+          "file": "tests/native/test_Sound_InitLists.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_sound.py :: test_init_lists",
+          "test_functions": 1,
+          "parametrized_cases": 3
+        },
+        {
+          "name": "Sound_Shutdown",
+          "file": "tests/native/test_Sound_Shutdown.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_sound.py :: test_shutdown",
+          "test_functions": 1,
+          "parametrized_cases": 2
+        },
+        {
+          "name": "SplineCache_Remove",
+          "file": "tests/native/test_SplineCache_Remove.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_spline.py :: test_cache_remove",
+          "test_functions": 1,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "SplinePath_Create",
+          "file": "tests/native/test_SplinePath_Create.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_spline.py :: test_create",
+          "test_functions": 1,
+          "parametrized_cases": 3
+        },
+        {
+          "name": "SplinePath_RemoveNode",
+          "file": "tests/native/test_SplinePath_RemoveNode.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_nodereg_spline.py :: test_remove",
+          "test_functions": 1,
+          "parametrized_cases": 7
+        },
+        {
+          "name": "StatusMessageScreen_Clear",
+          "file": "tests/native/test_StatusMessageScreen_Clear.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_menu.py :: test_status_message_screen",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "StatusMessageScreen_Create",
+          "file": "tests/native/test_StatusMessageScreen_Create.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_menu.py :: test_status_message_screen",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "TaskType_Free",
+          "file": "tests/native/test_TaskType_Free.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_task.py :: test_type_free",
+          "test_functions": 3,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "TaskType_WarnLeaks",
+          "file": "tests/native/test_TaskType_WarnLeaks.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_task.py :: test_warn_leaks",
+          "test_functions": 1,
+          "parametrized_cases": 2
+        },
+        {
+          "name": "Task_GetId",
+          "file": "tests/native/test_Task_GetId.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_level_level.py :: test_get_id",
+          "test_functions": 1,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "TerrainLightMap_Create",
+          "file": "tests/native/test_TerrainLightMap_Create.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_graphnode_lightmap.py :: test_create",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "TerrainLightMap_Show",
+          "file": "tests/native/test_TerrainLightMap_Show.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_graphnode_lightmap.py :: test_show",
+          "test_functions": 1,
+          "parametrized_cases": 6
+        },
+        {
+          "name": "TextureModifier_Collect",
+          "file": "tests/native/test_TextureModifier_Collect.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_editcam_texmod.py :: test_enter_leave",
+          "test_functions": 1,
+          "parametrized_cases": 5
+        },
+        {
+          "name": "TextureModifier_Create",
+          "file": "tests/native/test_TextureModifier_Create.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_editcam_texmod.py :: test_create",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "VarString_ParseId",
+          "file": "tests/native/test_VarString_ParseId.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_param_varstring.py :: test_parse_id",
+          "test_functions": 1,
+          "parametrized_cases": 22
+        },
+        {
+          "name": "ViewSlot_Free",
+          "file": "tests/native/test_ViewSlot_Free.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_viewslot.py :: test_free",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "WeaponType_GetAmmoEnum",
+          "file": "tests/native/test_WeaponType_GetAmmoEnum.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_weapon_type.py :: test_event_getters",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "WeaponType_GetIdEnum",
+          "file": "tests/native/test_WeaponType_GetIdEnum.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_weapon_type.py :: test_event_getters",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        },
+        {
+          "name": "WeaponType_GetSightEnum",
+          "file": "tests/native/test_WeaponType_GetSightEnum.py",
+          "classification": "ADAPTED",
+          "upstream_fixture": "tests/test_weapon_type.py :: test_event_getters",
+          "test_functions": 1,
+          "parametrized_cases": 4
+        }
+      ]
+    },
+    "branch_totals_after_expansion": {
+      "files": 125,
+      "test_functions": 128,
+      "parametrized_cases": 709
+    }
+  }
 }

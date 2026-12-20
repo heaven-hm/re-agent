@@ -1,11 +1,11 @@
 """Dedicated differential test for ComputerHilight_ParseIds (US retail VA 0x00468690).
 
-ADAPTED from neonixmoddingteam/IGI-RE (GPL-2.0-or-later):
+ADAPTED from third-party differential fixtures (GPL-2.0-or-later):
   tests/test_computer_map.py :: test_hilight_parse (IDS)
   commit 088950a517a18bfbb15c7dc6b28b09564f85c7d4
   Classification: ADAPTED
 Modifications: EU call address replaced by the US active-table function name,
-and the IGI-RE fixture was translated to US globals/offsets. The US retail
+and the fixture was translated to US globals/offsets. The US retail
 IGI.EXE v1.0 (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01)
 remains the oracle.
 """
@@ -30,5 +30,5 @@ def _hilight(ids: bytes) -> bytes:
 
 @pytest.mark.parametrize("ids", IDS)
 def test_ComputerHilight_ParseIds(h, ids: bytes) -> None:
-    # IGI-RE test_computer_map.py::test_hilight_parse.
+    # Upstream test_computer_map.py::test_hilight_parse.
     h.check("ComputerHilight_ParseIds", setup=lambda e: (e.alloc(_hilight(ids)),))

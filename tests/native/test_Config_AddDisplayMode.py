@@ -1,11 +1,11 @@
 """Dedicated differential test for Config_AddDisplayMode (US retail VA 0x00404390).
 
-ADAPTED from neonixmoddingteam/IGI-RE (GPL-2.0-or-later):
+ADAPTED from third-party differential fixtures (GPL-2.0-or-later):
   tests/test_config.py :: test_add_display_mode / test_add_display_mode_null_name
   commit 088950a517a18bfbb15c7dc6b28b09564f85c7d4
   Classification: ADAPTED
 Modifications: EU call address replaced by the US active-table function name,
-and the IGI-RE fixture was translated to US globals/offsets. The US retail
+and the fixture was translated to US globals/offsets. The US retail
 IGI.EXE v1.0 (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01)
 remains the oracle.
 """
@@ -41,7 +41,7 @@ def _mode(size, name: bytes) -> bytes:
 @pytest.mark.parametrize("ndev", [0, 1, 3])
 @pytest.mark.parametrize("name", [b"dev1", b"dev4", b"Dev1", b"dev", b"dev10"])
 def test_Config_AddDisplayMode(h, name: bytes, ndev: int, size) -> None:
-    # IGI-RE test_config.py::test_add_display_mode.
+    # Upstream test_config.py::test_add_display_mode.
     h.check("Config_AddDisplayMode",
             mem={DEV_COUNT: _fill_devices(ndev)[:4], DEVICES: _fill_devices(ndev)[4:]},
             watch={DEVICES: DSIZE * 5},
@@ -49,7 +49,7 @@ def test_Config_AddDisplayMode(h, name: bytes, ndev: int, size) -> None:
 
 
 def test_Config_AddDisplayMode_null_name(h) -> None:
-    # IGI-RE test_config.py::test_add_display_mode_null_name.
+    # Upstream test_config.py::test_add_display_mode_null_name.
     tbl = _fill_devices(3)
     h.check("Config_AddDisplayMode", args=(0xFFFFFFE4,),
             mem={DEV_COUNT: tbl[:4], DEVICES: tbl[4:]},
