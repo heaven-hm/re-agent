@@ -21,7 +21,7 @@
 #define US_VIRMODEL_COUNT       0x00A4EDECu
 #define US_VIRMODEL_LIMIT       600
 #define US_VIRMODEL_NAME_STRIDE 0x48u
-#define US_VIRMODEL_RECORD_STRIDE 0x12u
+#define US_VIRMODEL_RECORD_STRIDE 0x48u
 #define US_STRING_VIRMODEL_LIMIT 0x00548210u
 
 VirModel * VirModel_Get(const char * text)
