@@ -15,14 +15,16 @@
  */
 #include "render.h"
 
+#define US_SPRITE3D_PARENT_TYPE_ADDR 0x0054875Cu
+#define US_SPRITE3D_TYPE_ADDR 0x00C28F98u
+#define US_SPRITE3D_POOL_ADDR 0x00C28FA0u
+
 void Sprite3D_Init(void)
 {
-  uint32_t uintValue1;
+  uint32_t type = TaskType_New(string_Sprite3D_0054f874, 0x88,
+                              *(uint16_t *)igi_ptr((uintptr_t)US_SPRITE3D_PARENT_TYPE_ADDR), 0, 0);
 
-  uintValue1 = TaskType_New(string_Sprite3D_0054f874,0x88,globalData_0054875c,0,0);
-  globalData_00c28f98 = (uint16_t)uintValue1;
-  TaskType_SetHandler(uintValue1,4,Sprite3D_Draw);
-  Pool_Init(&globalData_00c28fa0,0x88,100,4);
-  return;
-
+  *(uint16_t *)igi_ptr((uintptr_t)US_SPRITE3D_TYPE_ADDR) = (uint16_t)type;
+  TaskType_SetHandler(type, 4, (uint32_t)Sprite3D_Draw);
+  Pool_Init((int32_t *)igi_ptr((uintptr_t)US_SPRITE3D_POOL_ADDR), 0x88, 100, 4);
 }
