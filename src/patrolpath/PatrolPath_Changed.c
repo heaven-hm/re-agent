@@ -15,8 +15,11 @@
  */
 #include "patrolpath.h"
 
+#define US_PATROL_TASK_LIST 0x005BDA70u
+
 void PatrolPath_Changed(PatrolPath * patrolPath)
 {
+  rt_native_method_enter(0x00453680u, "PatrolPath_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(patrolPath)));
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((patrolPath)))));
   int32_t intValue1;
   uint32_t uintValue2;
@@ -31,7 +34,7 @@ void PatrolPath_Changed(PatrolPath * patrolPath)
       *((uint32_t *)igi_ptr((uintptr_t)((param + 0x24)))) = 0;
     }
     *((int32_t *)igi_ptr((uintptr_t)((param + 0x28)))) = intValue1;
-    List_AddTail(((List *)igi_ptr((uintptr_t)((&globalData_005bda70)))), ((Node *)igi_ptr((uintptr_t)((param + 0x20)))));
+    List_AddTail(((List *)igi_ptr((uintptr_t)((US_PATROL_TASK_LIST)))), ((Node *)igi_ptr((uintptr_t)((param + 0x20)))));
     *((uint8_t *)igi_ptr((uintptr_t)((param + 0x30)))) = 1;
   }
   return;
