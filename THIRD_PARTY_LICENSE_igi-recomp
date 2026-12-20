@@ -5,8 +5,8 @@ This file records the third-party components adapted into this repository.
 
 The project's own source and tools are licensed under the GNU General Public
 License, version 2 only (GPL-2.0-only), as distributed in the top-level
-LICENSE file. They are not licensed "or later". The full GPL version 2 text
-is in LICENSE.
+LICENSE file. They are released as version 2 only. The full GPL version 2 text is in
+LICENSE.
 
 --------------------------------------------------------------------------
 1. igi-recomp - Copyright (c) 2026 HenryKun55 - MIT License
@@ -45,6 +45,6 @@ SOFTWARE.
 Attribution: reference material for function names, signatures and typed
 globals from https://github.com/neonixmoddingteam/IGI-RE (see
 docs/IGI_RE_SIGNATURE_AUDIT.md). IGI-RE is distributed under the GNU General
-Public License, version 2 or later; its LICENSE and GPL notices are retained
-on the integration branch and are not removed by this project's GPL-2.0-only
+Public License, version 2; its LICENSE and GPL notices are retained on the
+integration branch and are not removed by this project's GPL-2.0-only
 licensing of its own source.
