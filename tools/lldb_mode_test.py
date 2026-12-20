@@ -71,6 +71,8 @@ def classify(log: str, timed_out: bool) -> tuple[str, str]:
     m = re.search(r"stop reason = ([^\n]+)", log)
     if m:
         reason = m.group(1).strip()
+        if timed_out and reason in ("signal SIGTERM", "signal SIGKILL"):
+            return ("ran", "still running when the timeout expired")
         return ("crash", reason)
     if timed_out:
         return ("ran", "still running when the timeout expired")
@@ -82,13 +84,13 @@ def classify(log: str, timed_out: bool) -> tuple[str, str]:
 
 
 def run_mode(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
-             seconds: int, extra: list[str]) -> dict:
+             seconds: int, extra: list[str], game_args: list[str]) -> dict:
     original = ini.read_text()
     log_path = OUT_DIR / f"{datetime.now():%Y%m%d-%H%M%S}-{mode}.log"
     try:
         set_ini_mode(ini, mode)
         cmd = [lldb, "-b",
-               "-o", "settings set target.run-args " + str(game_dir),
+               "-o", "settings set target.run-args " + " ".join([str(game_dir), *game_args]),
                "-o", "run"]
         for c in extra:
             cmd += ["-o", c]
@@ -123,6 +125,8 @@ def main() -> int:
     ap.add_argument("--ini", type=Path, default=None, help="defaults to <game-dir>/igi.ini")
     ap.add_argument("--modes", nargs="+", default=["original", "hybrid", "native"])
     ap.add_argument("--seconds", type=int, default=20)
+    ap.add_argument("--game-arg", action="append", default=[],
+                    help="extra argument forwarded to the game (e.g. --game-arg level5)")
     ap.add_argument("--lldb", default=None)
     ap.add_argument("-o", "--lldb-command", action="append", default=[],
                     help="extra lldb command to run after the stop (repeatable)")
@@ -142,7 +146,8 @@ def main() -> int:
     results = []
     for mode in args.modes:
         print(f"== {mode}: running up to {args.seconds}s ...", flush=True)
-        res = run_mode(lldb, args.binary, args.game_dir, ini, mode, args.seconds, args.lldb_command)
+        res = run_mode(lldb, args.binary, args.game_dir, ini, mode, args.seconds,
+                       args.lldb_command, args.game_arg)
         results.append(res)
         print(f"   {res['status']}: {res['detail']}  ({res['seconds']}s, log {res['log']})")
 
