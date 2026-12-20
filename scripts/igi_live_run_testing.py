@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import configparser
+import importlib
 import json
 import os
 import re
@@ -32,7 +33,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
-import lldb_mode_test as base  # noqa: E402
+base = importlib.import_module("lldb_mode_test")
 
 DEFAULT_CONFIG = REPO / "scripts" / "config.ini"
 DEFAULT_PLAN = [
@@ -197,8 +198,31 @@ def _alive(pid: int | None) -> bool:
         return False
 
 
+def descendant_pids(root: int) -> set[int]:
+    """All descendants of root via PPID.  The inferior puts itself in its own
+    process group, so it escapes killpg; walking PPIDs while the tree is alive
+    still finds its PID for the final reap."""
+    seen: set[int] = set()
+    frontier = [root]
+    while frontier:
+        parent = frontier.pop()
+        try:
+            children = [int(p) for p in subprocess.check_output(
+                ["pgrep", "-P", str(parent)], text=True).split()]
+        except (subprocess.CalledProcessError, ValueError):
+            children = []
+        for c in children:
+            if c not in seen:
+                seen.add(c)
+                frontier.append(c)
+    return seen
+
+
 def terminate_tree(proc: subprocess.Popen, game_pid: int | None) -> None:
     """Ask the game to exit first, then stop lldb, and only kill as a last resort."""
+    tree = descendant_pids(proc.pid)
+    if game_pid:
+        tree.add(game_pid)
     if _alive(game_pid):
         try:
             os.kill(game_pid, signal.SIGTERM)
@@ -227,6 +251,17 @@ def terminate_tree(proc: subprocess.Popen, game_pid: int | None) -> None:
             break
         except subprocess.TimeoutExpired:
             continue
+    # The detached/stopped inferior survives lldb's process group; reap it by PID.
+    for pid in tree:
+        if _alive(pid):
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
+    for _ in range(50):                # up to 5 s to reap the survivors
+        if not any(_alive(pid) for pid in tree):
+            break
+        time.sleep(0.1)
     proc.wait()
 
 
@@ -301,10 +336,17 @@ def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
     gargs = ([level_arg.format(level=level)] if level is not None else []) + game_args
     try:
         base.set_ini_mode(ini, mode)
-        inject = (["-o", f"settings set target.env-vars IGI_INPUT={plan_to_input(plan)}"]
-                  if plan and input_method == "sdl" else [])
+        ini_path = ini.resolve()
+        env_pairs = [f"IGI_CONFIG={ini_path}"]
+        if plan and input_method == "sdl":
+            env_pairs.append(f"IGI_INPUT={plan_to_input(plan)}")
+        inject = ["-o", "settings set target.env-vars " + " ".join(env_pairs)]
+        diag_cmds = list(lldb_cmds) + ["thread backtrace all", "quit"]
+        crash_file = ((run_dir or out_dir) / "crash.lldb").resolve()
+        crash_file.write_text("\n".join(diag_cmds) + "\n")
         cmd = [lldb, "-b", "-o", "settings set target.run-args " + " ".join([str(game_dir), *gargs]),
-               *inject, "-o", "run", *sum((["-o", c] for c in lldb_cmds), []),
+               *inject, "-K", str(crash_file), "-o", "run",
+               *sum((["-o", c] for c in lldb_cmds), []),
                "-o", "thread backtrace all", "-o", "quit", "--", str(binary)]
         started = time.time()
         sent: list[str] = []
@@ -489,8 +531,9 @@ def main(argv: list[str] | None = None) -> int:
                           for m in args.modes if m in modes_res)
         print(f"  L{level or 0:<3} {cells}")
     crashes = sum(r["status"] == "crash" for r in results)
-    print(f"\n{len(results)} runs, {crashes} crash(es)")
-    return 1 if crashes else 0
+    not_ok = [r for r in results if r["status"] not in ("ran", "ok")]
+    print(f"\n{len(results)} runs, {crashes} crash(es), {len(not_ok)} did not pass (pass = ran/ok)")
+    return 1 if not_ok else 0
 
 
 if __name__ == "__main__":
