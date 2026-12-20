@@ -15,26 +15,25 @@
  */
 #include "script.h"
 
+#define US_SCRIPT_REF_LIST      0x00A43EA0u /* live reference list head */
+#define US_SCRIPT_REF_FREE_LIST 0x00A43EB0u /* free reference block list head */
+
 void Script_AllocRefs(int intValue)
 {
+  rt_native_method_enter(0x004BAC30u, "Script_AllocRefs", 1u, (uint64_t)(uint32_t)(intValue));
   int32_t count = (int32_t)(intValue);
   uint32_t * alloc;
-  uint32_t * uintPtr2;
 
   alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc((count * 3 + 3) * 4,4))));
   alloc[1] = 0;
   *alloc = 0;
-  List_AddTail(((List *)igi_ptr((uintptr_t)((&globalData_00a43ea0)))), ((Node *)igi_ptr((uintptr_t)((alloc)))));
-  uintPtr2 = alloc + 3;
-  alloc[2] = uintPtr2;
-  if (0 < count) {
-    do {
-      uintPtr2[1] = 0;
-      *uintPtr2 = 0;
-      List_AddTail(((List *)igi_ptr((uintptr_t)((&globalData_00a43eb0)))), ((Node *)igi_ptr((uintptr_t)((uintPtr2)))));
-      uintPtr2 = uintPtr2 + 3;
-      count = count + -1;
-    } while (count != 0);
+  List_AddTail(((List *)igi_ptr((uintptr_t)((US_SCRIPT_REF_LIST)))), ((Node *)igi_ptr((uintptr_t)((alloc)))));
+  alloc[2] = igi_guest_addr(alloc + 3);
+  for (int32_t index = 0; index < count; index++) {
+    uint32_t * entry = alloc + 3 + index * 3;
+    entry[1] = 0;
+    *entry = 0;
+    List_AddTail(((List *)igi_ptr((uintptr_t)((US_SCRIPT_REF_FREE_LIST)))), ((Node *)igi_ptr((uintptr_t)((entry)))));
   }
   return;
 
