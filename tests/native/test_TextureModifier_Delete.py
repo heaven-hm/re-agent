@@ -8,12 +8,9 @@ finally it unlinks the task from its DynCube node. The cases cover swap,
 last-slot, index -1 and busy task, with a synthetic but consistent DynCube node
 so the retail unlink/prune path stays deterministic.
 
-Known discrepancy: the recovered C scales the list read by 8 bytes per count
-(``&globalData_00a7a8f0 + count * 2`` on a uint32_t) and the slot write by 16
-bytes per index, while retail uses 4-byte scales (``[ecx*4 + 0xa7a8f0]``,
-``[eax*4 + 0xa7a8f4]``). The swap case therefore uses index 0 and seeds both
-candidate list words with the same entry, so the divergence is not observable
-and the refactor stays behaviour-preserving.
+The 4-byte list/slot scales are verified against retail disassembly
+(00506268: ``[ecx*4 + 0xa7a8f0]``, 0050626F: ``[eax*4 + 0xa7a8f4]``); the swap
+case uses a nonzero index so a wrong scale is observable.
 """
 from __future__ import annotations
 
@@ -51,9 +48,9 @@ def _run(h, index: int, count: int, ready: bool) -> None:
         h.write(node + 0x2C, u32(tm))
         h.write(node + 0x38, struct.pack("<H", 0))
         h.write(COUNT, u32(count))
-        # Retail reads list[count] at a 4-byte scale, the recovered C at 8.
+        # Retail reads list[count] and writes slot[index] at a 4-byte scale
+        # (00506268: [ecx*4 + 0xa7a8f0], 0050626F: [eax*4 + 0xa7a8f4]).
         h.write(LIST + count * 4, u32(other))
-        h.write(LIST + count * 8, u32(other))
         bufs.update(tm=tm, other=other, terrain=terrain, node=node)
         return [tm]
 
@@ -73,7 +70,7 @@ def _run(h, index: int, count: int, ready: bool) -> None:
 
 
 def test_TextureModifier_Delete_Swap(h) -> None:
-    _run(h, index=0, count=3, ready=True)
+    _run(h, index=1, count=3, ready=True)
 
 
 def test_TextureModifier_Delete_LastSlot(h) -> None:
