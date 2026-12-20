@@ -24,6 +24,7 @@ import re
 import signal
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 import time
 from datetime import datetime
 from pathlib import Path
@@ -203,7 +204,8 @@ def terminate_tree(proc: subprocess.Popen, game_pid: int | None) -> None:
 # ---- one run -------------------------------------------------------------------
 def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
              level: int | None, level_arg: str, game_args: list[str], seconds: int,
-             lldb_cmds: list[str], plan: list[dict], out_dir: Path) -> dict:
+             lldb_cmds: list[str], plan: list[dict], out_dir: Path,
+             run_dir: Path | None = None) -> dict:
     original = ini.read_text()
     log_path = out_dir / f"{datetime.now():%Y%m%d-%H%M%S}-{mode}-L{level or 0}.log"
     gargs = ([level_arg.format(level=level)] if level is not None else []) + game_args
@@ -215,7 +217,8 @@ def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
         started = time.time()
         sent: list[str] = []
         with log_path.open("w") as log:
-            proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
+                                    cwd=str(run_dir) if run_dir else None)
             timeline, fired, target_pid = 0.0, False, None
             for action in plan:
                 if action["type"] == "wait":
@@ -270,7 +273,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--level-arg", default=None, help="token template (default Level{level})")
     ap.add_argument("--game-arg", action="append", default=[])
     ap.add_argument("--modes", nargs="+", default=None,
-                    choices=["original", "hybrid", "native"])
+                    help="original, hybrid, native; comma or space separated")
+    ap.add_argument("--jobs", type=int, default=None,
+                    help="how many modes run in parallel at once (max 3)")
     ap.add_argument("--seconds", type=int, default=None)
     ap.add_argument("--plan", type=Path, default=None, help="JSON input plan")
     ap.add_argument("--input-ini", type=Path, default=None, help="INI input plan only")
@@ -292,12 +297,19 @@ def main(argv: list[str] | None = None) -> int:
 
     args.game_dir = args.game_dir or Path(get("paths", "game_dir", str(base.DEFAULT_GAME))).expanduser()
     args.binary = args.binary or Path(get("paths", "binary", str(base.DEFAULT_BINARY)))
+    if not args.binary.is_absolute():
+        args.binary = (REPO / args.binary).resolve()
     args.ini = args.ini or (Path(get("paths", "ini")).expanduser() if get("paths", "ini") else None)
     args.lldb = args.lldb or get("paths", "lldb")
     args.out_dir = args.out_dir or Path(get("run", "out_dir", str(REPO / "scratch" / "reports")))
     args.seconds = args.seconds if args.seconds is not None else int(get("run", "seconds", 20))
     args.repeat = args.repeat if args.repeat is not None else int(get("run", "repeat", 1))
-    args.modes = args.modes or split_list(get("run", "modes", "original hybrid native"))
+    raw_modes = args.modes or split_list(get("run", "modes", "original hybrid native"))
+    args.modes = [m for item in raw_modes for m in split_list(item)]
+    bad = [m for m in args.modes if m not in ("original", "hybrid", "native")]
+    if bad:
+        ap.error(f"invalid mode(s): {', '.join(bad)} (choose from original, hybrid, native)")
+    jobs = min(3, args.jobs if args.jobs is not None else int(get("run", "jobs", 1)))
     args.level_arg = args.level_arg or get("run", "level_arg", "Level{level}")
     levels_spec = args.levels or split_list(get("run", "levels", ""))
     args.stop_on_crash = args.stop_on_crash or str(get("run", "stop_on_crash", "false")).lower() in ("1", "true", "yes", "on")
@@ -340,14 +352,28 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     results = []
-    for mode, level in runs:
-        print(f"== {mode} level {level or '-'} ...", flush=True)
-        res = run_once(lldb, args.binary, args.game_dir, ini, mode, level, args.level_arg,
-                       args.game_arg, args.seconds, lldb_cmds, plan, args.out_dir)
-        results.append(res)
-        print(f"   {res['status']}: {res['detail']} ({res['seconds']}s) input={' '.join(res['input']) or 'none'}")
-        if args.stop_on_crash and res["status"] == "crash":
-            break
+    groups = [(lv, rep) for lv in levels for rep in range(max(args.repeat, 1))]
+    for level, rep in groups:
+        def one(mode: str) -> dict:
+            run_dir = args.out_dir / f"{mode}-L{level or 0}-{rep + 1}"
+            run_dir.mkdir(parents=True, exist_ok=True)
+            ini_copy = run_dir / "igi.ini"
+            ini_copy.write_text(ini.read_text())
+            return run_once(lldb, args.binary, args.game_dir, ini_copy, mode, level,
+                            args.level_arg, args.game_arg, args.seconds, lldb_cmds, plan,
+                            args.out_dir, run_dir)
+        print(f"== level {level or '-'} run {rep + 1}: {', '.join(args.modes)} "
+              f"({'parallel x' + str(jobs) if jobs > 1 else 'sequential'}) ...", flush=True)
+        with ThreadPoolExecutor(max_workers=max(1, min(jobs, len(args.modes)))) as ex:
+            futures = [ex.submit(one, m) for m in args.modes]
+            for fut in futures:
+                res = fut.result()
+                results.append(res)
+                print(f"   {res['mode']:<8} {res['status']}: {res['detail']} ({res['seconds']}s)",
+                      flush=True)
+                if args.stop_on_crash and res["status"] == "crash":
+                    for other in futures:
+                        other.cancel()
 
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
@@ -355,6 +381,14 @@ def main(argv: list[str] | None = None) -> int:
     print("\n== summary")
     for r in results:
         print(f"  {r['mode']:<8} L{r['level'] or 0:<3} {r['status']:<7} {r['detail']}")
+    print("\n== comparison")
+    by_level: dict[int | None, dict[str, dict]] = {}
+    for r in results:
+        by_level.setdefault(r["level"], {})[r["mode"]] = r
+    for level, modes_res in by_level.items():
+        cells = "  ".join(f"{m}={modes_res[m]['status']}({modes_res[m]['seconds']}s)"
+                          for m in args.modes if m in modes_res)
+        print(f"  L{level or 0:<3} {cells}")
     crashes = sum(r["status"] == "crash" for r in results)
     print(f"\n{len(results)} runs, {crashes} crash(es)")
     return 1 if crashes else 0
