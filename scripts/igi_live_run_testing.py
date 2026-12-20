@@ -107,19 +107,22 @@ def load_plan(path: Path | None) -> list[dict]:
 
 
 # ---- input injection ----------------------------------------------------------
-def osascript(script: str) -> bool:
+def osascript(script: str, quiet: bool = False) -> bool:
     p = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
     if p.returncode != 0:
-        msg = p.stderr.strip().splitlines()[-1] if p.stderr.strip() else "osascript failed"
-        print(f"   input warning: {msg}", file=sys.stderr)
+        if not quiet:
+            msg = p.stderr.strip().splitlines()[-1] if p.stderr.strip() else "osascript failed"
+            print(f"   input warning: {msg}", file=sys.stderr)
         return False
     return True
 
 
 def activate_game(pid: int | None = None) -> bool:
     if pid:
+        # The bare game process is often invisible to System Events, so this
+        # lookup can fail; it is an expected fallback, not a user-facing error.
         if osascript('tell application "System Events" to set frontmost of '
-                     f'(first process whose unix id is {pid}) to true'):
+                     f'(first process whose unix id is {pid}) to true', quiet=True):
             return True
     return osascript('tell application "System Events" to set frontmost of '
                      '(first process whose name is "igi1") to true')
