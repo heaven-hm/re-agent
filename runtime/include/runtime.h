@@ -136,5 +136,7 @@ int src_is_active_addr(uint32_t addr);
 
 /* Game data directory (contains IGI.exe and the game folders). */
 extern char g_game_dir[1024];
+/* Extra positional arguments forwarded to the guest command line (e.g. Level5). */
+extern char g_guest_cmdline_args[512];
 
 #endif
