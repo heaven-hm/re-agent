@@ -17,18 +17,18 @@
 
 uint32_t Str_ToUpper(char *text)
 {
-    rt_native_method_enter(0x00517580u, "Str_ToUpper", 1u, (uint64_t)(uint32_t)igi_guest_addr(text));
+  rt_native_method_enter(0x00517580u, "Str_ToUpper", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
 
-    char *current = text;
-    int8_t character = (int8_t)*current;
+  char *current = text;
+  int8_t character = (int8_t)*current;
 
-    while (character != '\0') {
-        if (character >= 'a' && character <= 'z') {
-            *current = (char)(character - 0x20);
-        }
-
-        character = (int8_t)*++current;
+  while (character != '\0') {
+    if (character >= 'a' && (character <= 'z')) {
+      *current = (char)(character - 0x20);
     }
 
-    return (uint32_t)character;
+    character = (int8_t)*++current;
+  }
+
+  return (uint32_t)character;
 }
