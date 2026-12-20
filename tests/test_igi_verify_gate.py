@@ -1,0 +1,259 @@
+"""Tests for the strict centralized verification gate (tools/igi_verify.py).
+
+These are hermetic and deterministic: they build minimal temporary roots and
+invoke the real gate CLI as a subprocess (or call its validators in-process).
+They do NOT require the retail IGI.EXE or a built igi1; the wrong-hash and
+blocked-exe cases use temporary files / nonexistent paths.  The real US-retail
+differential leg is exercised separately against the genuine exe + igi1.
+
+They prove the gate fails closed:
+  * a mismatched executable hash -> exit 1 / FAIL
+  * missing/invalid evidence     -> exit 1 / FAIL
+  * an unregistered test         -> exit 1 / FAIL
+  * a failed differential test   -> exit 1 / FAIL
+  * unavailable exe/igi1         -> exit 2 / BLOCKED, distinct and never passed
+and that valid records + registration validate cleanly.
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+GATE = ROOT / "tools" / "igi_verify.py"
+
+MANIFEST_NAME = "us_verified_native_batch.txt"
+DEFAULT_ROW = "0x004014E0 TaskType_GetMask src/qtask/TaskType_GetMask.c"
+DEFAULT_SOURCE = "src/qtask/TaskType_GetMask.c"
+LOADER_REL = "tests/test_us_native_batch.py"
+
+
+def _load_gate_module():
+    spec = importlib.util.spec_from_file_location("igi_verify_gate", GATE)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+igi = _load_gate_module()
+
+
+# --------------------------------------------------------------------------- #
+# Fixtures
+# --------------------------------------------------------------------------- #
+
+def build_root(tmp: Path, *, row: str = DEFAULT_ROW, source_rel: str = DEFAULT_SOURCE,
+               create_source: bool = True, with_loader: bool = True,
+               manifest_name: str = MANIFEST_NAME) -> Path:
+    tools = tmp / "tools"
+    tools.mkdir(parents=True, exist_ok=True)
+    manifest = tools / manifest_name
+    manifest.write_text(f"# hermetic test manifest\n{row}\n")
+
+    if create_source:
+        src = tmp / source_rel
+        src.parent.mkdir(parents=True, exist_ok=True)
+        src.write_text(
+            "/* decompiled function 004014E0 */\n"
+            "int TaskType_GetMask(void) { return 0; }\n"
+        )
+
+    if with_loader:
+        loader = tmp / LOADER_REL
+        loader.parent.mkdir(parents=True, exist_ok=True)
+        loader.write_text(f'MANIFEST = "tools/{manifest_name}"\n')
+
+    return manifest
+
+
+def run_cli(tmp: Path, *args: str, timeout: int = 300):
+    report = tmp / "cli_report.json"
+    cmd = [sys.executable, str(GATE), "--root", str(tmp), "--report", str(report), *args]
+    proc = subprocess.run(
+        cmd, capture_output=True, text=True, timeout=timeout, cwd=str(ROOT),
+    )
+    data = None
+    if report.exists():
+        try:
+            data = json.loads(report.read_text())
+        except json.JSONDecodeError:
+            data = None
+    return proc, data
+
+
+def find_check(data: dict, check_id: str) -> dict:
+    assert data is not None, "gate did not write a JSON report"
+    for check in data["checks"]:
+        if check["id"] == check_id:
+            return check
+    raise AssertionError(f"check {check_id!r} not in report: {[c['id'] for c in data['checks']]}")
+
+
+# --------------------------------------------------------------------------- #
+# In-process validator unit tests
+# --------------------------------------------------------------------------- #
+
+def test_parse_manifest_accepts_good_row_and_rejects_bad(tmp_path):
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    man = tools / MANIFEST_NAME
+    man.write_text(
+        "# comment\n"
+        "0x004014E0 TaskType_GetMask src/qtask/TaskType_GetMask.c\n"
+        "0x004014E0 OnlyTwo\n"
+        "0xZZ BadName src/x.c\n"
+    )
+    entries, errors = igi.parse_manifest(man)
+    assert len(entries) == 1
+    assert entries[0][1] == "TaskType_GetMask"
+    assert len(errors) >= 2
+
+
+def test_duplicate_address_is_rejected(tmp_path):
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    man = tools / MANIFEST_NAME
+    man.write_text(
+        "0x004014E0 Foo src/a.c\n"
+        "0x004014E0 Bar src/b.c\n"
+    )
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "a.c").write_text("x")
+    (tmp_path / "src" / "b.c").write_text("x")
+
+    check, rows = igi.check_manifests(tmp_path, [man])
+    assert len(rows) == 2
+    assert check["status"] == igi.FAIL
+    assert check["evidence"]["duplicates"] >= 1 or "duplicate" in check["detail"].lower()
+
+
+def test_valid_manifest_source_and_batch_registration_pass(tmp_path):
+    man = build_root(tmp_path)
+    check, rows = igi.check_manifests(tmp_path, [man])
+    assert check["status"] == igi.PASS, check["detail"]
+    assert len(rows) == 1
+
+    reg = igi.check_registration(tmp_path, rows)
+    assert reg["status"] == igi.PASS, reg["detail"]
+    assert reg["evidence"]["registered"] == 1
+
+
+def test_registration_fails_without_loader_or_dedicated_test(tmp_path):
+    man = build_root(tmp_path, with_loader=False)
+    check, rows = igi.check_manifests(tmp_path, [man])
+    assert check["status"] == igi.PASS, check["detail"]
+
+    reg = igi.check_registration(tmp_path, rows)
+    assert reg["status"] == igi.FAIL
+    assert reg["evidence"]["unregistered"]
+    assert "TaskType_GetMask" in reg["evidence"]["unregistered"][0]
+
+
+# --------------------------------------------------------------------------- #
+# End-to-end CLI negative / blocked tests (real subprocess, fail-closed)
+# --------------------------------------------------------------------------- #
+
+def test_cli_wrong_executable_hash_fails_closed(tmp_path):
+    man = build_root(tmp_path)
+    fake_exe = tmp_path / "wrong.exe"
+    fake_exe.write_bytes(b"this is definitely not the US retail IGI.EXE bytes")
+
+    proc, data = run_cli(
+        tmp_path, "--exe", str(fake_exe), "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    assert data["overall_status"] == "FAIL"
+    exe = find_check(data, "exe_identity")
+    assert exe["status"] == "FAIL"
+    assert exe["evidence"]["actual_sha256"] != exe["evidence"]["expected_sha256"]
+
+
+def test_cli_missing_evidence_file_fails(tmp_path):
+    row = "0x004014E0 TaskType_GetMask src/qtask/Missing.c"
+    man = build_root(
+        tmp_path, row=row, source_rel="src/qtask/Missing.c", create_source=False,
+    )
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    assert data["overall_status"] == "FAIL"
+    manifests = find_check(data, "manifests")
+    assert manifests["status"] == "FAIL"
+    assert manifests["evidence"]["error_count"] >= 1
+    assert "missing" in manifests["detail"].lower() or "Missing.c" in manifests["detail"]
+
+
+def test_cli_unregistered_test_fails(tmp_path):
+    man = build_root(tmp_path, with_loader=False)
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    assert data["overall_status"] == "FAIL"
+    reg = find_check(data, "registration")
+    assert reg["status"] == "FAIL"
+    assert reg["evidence"]["unregistered"]
+
+
+def test_cli_failed_differential_test_fails(tmp_path):
+    man = build_root(tmp_path)
+    fail_test = tmp_path / "tests" / "test_deliberate_gate_failure.py"
+    fail_test.parent.mkdir(parents=True, exist_ok=True)
+    fail_test.write_text(
+        "def test_deliberate_gate_failure():\n"
+        "    assert 1 == 2, 'deliberate negative control: this test must fail'\n"
+    )
+
+    proc, data = run_cli(
+        tmp_path, "--pytest-targets", str(fail_test),
+        "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    diff = find_check(data, "differential")
+    assert diff["status"] == "FAIL"
+    assert diff["evidence"]["failed"] >= 1
+    assert any("deliberate" in item["message"] for item in diff["evidence"]["failed_items"])
+
+
+def test_cli_unavailable_exe_is_blocked_and_never_passes(tmp_path):
+    man = build_root(tmp_path)
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    # No hard failure, but required live-differential verification is blocked:
+    # fail-closed exit 2, distinct from both pass (0) and product failure (1).
+    assert proc.returncode == 2, proc.stdout + proc.stderr
+    assert data["overall_status"] == "BLOCKED"
+    assert data["counts"]["failed"] == 0
+
+    assert find_check(data, "manifests")["status"] == "PASS"
+    assert find_check(data, "registration")["status"] == "PASS"
+    assert find_check(data, "exe_identity")["status"] == "BLOCKED"
+    assert find_check(data, "igi1_build")["status"] == "BLOCKED"
+    assert find_check(data, "differential")["status"] == "BLOCKED"
+
+    # Blocked/skipped checks are never counted among the passed checks.
+    passed = {c["id"] for c in data["checks"] if c["status"] == "PASS"}
+    non_pass = {c["id"] for c in data["checks"] if c["status"] != "PASS"}
+    assert passed.isdisjoint(non_pass)
+    assert data["counts"]["passed"] == len(passed)
+
+    for check in data["checks"]:
+        if check["status"] in ("BLOCKED", "UNSUPPORTED"):
+            assert check.get("needed_input"), f"{check['id']} must state the required input"
+
+    assert "never counted as passed" in data["note"].lower() or "not counted as passed" in data["note"].lower()
