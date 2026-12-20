@@ -14,33 +14,41 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "world.h"
+#include "../us_guest_types.h"
+
+#define US_HEIGHTMAP_SLOT_OWNERS 0x00A7AD0Cu /* parallel owner/link tables, free-slot index */
+#define US_HEIGHTMAP_SLOT_LINKS  0x00A7AD10u
+#define US_HEIGHTMAP_FREE_INDEX  0x00A7B250u
+#define US_HEIGHTMAP_PRESENT     0x00B81920u /* per-.hmp present flags */
 
 void HeightMap_Delete(HeightMap * heightMap)
 {
+  rt_native_method_enter(0x00507340u, "HeightMap_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heightMap)));
   int32_t hitMask = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heightMap)))));
+  GuestHeightMap * map = (GuestHeightMap *)igi_ptr((uintptr_t)(hitMask));
+  uint8_t * present = (uint8_t *)igi_ptr((uintptr_t)US_HEIGHTMAP_PRESENT);
   int32_t intValue1;
-  int32_t intValue2;
 
-  if (*((char *)igi_ptr((uintptr_t)((hitMask + 0xe0)))) == '\0') {
-    intValue1 = *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xc0))));
-    if ((intValue1 != -1) && ((&globalData_00b81920)[intValue1] == '\0')) {
-      Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((hitMask + 0x68)))) + 0xdd0)))) + intValue1 * 0xc)))))))));
-      *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((hitMask + 0x68)))) + 0xdd0)))) + *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xc0)))) * 0xc)))) =
-           0;
-      *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((hitMask + 0x68)))) + 0xdd0)))) + *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xc0)))) * 0xc)))) =
-           0;
+  if (map->isChild == '\0') {
+    intValue1 = map->lastHmp;
+    if ((intValue1 != -1) && (present[intValue1] == '\0')) {
+      int32_t terrain = *((int32_t *)igi_ptr((uintptr_t)((map->world + 0xdd0))));
+      uint32_t * hmp = (uint32_t *)igi_ptr((uintptr_t)((terrain + intValue1 * 0xc)));
+      Mem_Free(((void *)igi_ptr((uintptr_t)((*hmp)))));
+      *hmp = 0;
+      *hmp = 0;
     }
-    intValue1 = *((int32_t *)igi_ptr((uintptr_t)((hitMask + 0xf8))));
+    intValue1 = map->slot;
     if (intValue1 != -1) {
       if (intValue1 != globalData_00a7b250 + -1) {
-        intValue2 = *((int32_t *)igi_ptr((uintptr_t)((&globalData_00a7ad0c + globalData_00a7b250 * 4))));
-        *((int32_t *)igi_ptr((uintptr_t)((&globalData_00a7ad10 + intValue1 * 4)))) = intValue2;
+        int32_t intValue2 = ((int32_t *)igi_ptr((uintptr_t)US_HEIGHTMAP_SLOT_OWNERS))[globalData_00a7b250];
+        ((int32_t *)igi_ptr((uintptr_t)US_HEIGHTMAP_SLOT_LINKS))[intValue1] = intValue2;
         *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0xf8)))) = intValue1;
       }
       globalData_00a7b250 = globalData_00a7b250 + -1;
     }
   }
-  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((hitMask + 0x68)))),hitMask);
+  DynCube_Remove(((int32_t)map->world),hitMask);
   return;
 
 }
