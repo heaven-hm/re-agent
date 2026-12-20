@@ -30,8 +30,8 @@ void TextureModifier_Delete(TextureModifier * textureModifier)
     if (index != *(int32_t *)igi_ptr((uintptr_t)US_TEXTURE_MODIFIER_COUNT_ADDR) - 1) {
       int32_t entry = *(int32_t *)igi_ptr((uintptr_t)(
           US_TEXTURE_MODIFIER_LIST_BASE +
-          (uint32_t)*(int32_t *)igi_ptr((uintptr_t)US_TEXTURE_MODIFIER_COUNT_ADDR) * 8));
-      *(int32_t *)igi_ptr((uintptr_t)(US_TEXTURE_MODIFIER_SLOT_BASE + (uint32_t)index * 16)) = entry;
+          (uint32_t)*(int32_t *)igi_ptr((uintptr_t)US_TEXTURE_MODIFIER_COUNT_ADDR) * 4));
+      *(int32_t *)igi_ptr((uintptr_t)(US_TEXTURE_MODIFIER_SLOT_BASE + (uint32_t)index * 4)) = entry;
       *(int32_t *)igi_ptr((uintptr_t)((uint32_t)entry + 0xe4)) = index;
     }
     *(int32_t *)igi_ptr((uintptr_t)US_TEXTURE_MODIFIER_COUNT_ADDR) =
