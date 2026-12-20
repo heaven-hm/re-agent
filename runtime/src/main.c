@@ -114,6 +114,16 @@ void rt_log_cat(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
     va_end(ap);
 }
 
+void rt_log_cat_now(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
+{
+    if (!rt_config_log_enabled(cat, sev))
+        return;
+    va_list ap;
+    va_start(ap, fmt);
+    log_emit_line(cat, sev, fmt, ap, 1);
+    va_end(ap);
+}
+
 void rt_log(const char *fmt, ...)
 {
     va_list ap;
