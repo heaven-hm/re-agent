@@ -15,27 +15,40 @@
  */
 #include "world.h"
 
+/* 31-entry AreaActivate criteria table and the full-table error string. */
+#define US_AREA_CRITERIA_BASE  0x00A7A640u
+#define US_AREA_CRITERIA_COUNT 31
+#define US_STRING_AREA_CRITERIA_FULL 0x0054E6BCu
+
+typedef struct GuestAreaCriterion {
+  uint8_t used;       /* 0x00: non-zero once the slot is taken */
+  uint8_t pad[3];
+  uint32_t param1;    /* 0x04 */
+  uint32_t param2;    /* 0x08 */
+} GuestAreaCriterion;
+_Static_assert(sizeof(GuestAreaCriterion) == 0xC, "GuestAreaCriterion");
+_Static_assert(offsetof(GuestAreaCriterion, used) == 0x0, "GuestAreaCriterion.used");
+_Static_assert(offsetof(GuestAreaCriterion, param1) == 0x4, "GuestAreaCriterion.param1");
+_Static_assert(offsetof(GuestAreaCriterion, param2) == 0x8, "GuestAreaCriterion.param2");
+
 int32_t AreaActivate_AddCriteria(uint32_t param1, uint32_t param2)
 {
-  char * charPtr1;
-  int32_t intValue2;
+  rt_native_method_enter(0x00504A30u, "AreaActivate_AddCriteria", 2u, (uint64_t)(uint32_t)(param1), (uint64_t)(uint32_t)(param2));
+  GuestAreaCriterion *criteria =
+      (GuestAreaCriterion *)igi_ptr((uintptr_t)US_AREA_CRITERIA_BASE);
 
-  intValue2 = 0;
-  charPtr1 = &globalData_00a7a640;
-  do {
-    if (*charPtr1 == '\0') {
-      (&globalData_00a7a640)[intValue2 * 0xc] = 1;
-      (&globalData_00a7a644)[intValue2 * 3] = param1;
-      (&globalData_00a7a648)[intValue2 * 3] = param2;
-      intValue2 = 1 << ((uint8_t)intValue2 & 0x1f);
-      Script_RegisterConstant(((const char *)igi_ptr((uintptr_t)((param1)))), (int)(intValue2));
-      return intValue2;
+  for (int32_t index = 0; index < US_AREA_CRITERIA_COUNT; index++) {
+    if (criteria[index].used == '\0') {
+      criteria[index].used = 1;
+      criteria[index].param1 = param1;
+      criteria[index].param2 = param2;
+      int32_t bit = 1 << ((uint8_t)index & 0x1f);
+      Script_RegisterConstant(((const char *)igi_ptr((uintptr_t)((param1)))), (int)(bit));
+      return bit;
     }
-    charPtr1 = charPtr1 + 0xc;
-    intValue2 = intValue2 + 1;
-  } while ((int32_t)charPtr1 < 0xa7a7b4);
-  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Unable_to_register_AreaActivate_c_0054e6bc)))));
-  do {
-                    // WARNING: Do nothing block with infinite loop
-  } while( true );
+  }
+  Error_Show(((const char *)igi_ptr((uintptr_t)((US_STRING_AREA_CRITERIA_FULL)))));
+  for (;;) {
+    /* retail: unreachable, the error is fatal */
+  }
 }
