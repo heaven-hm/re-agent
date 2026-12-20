@@ -13,10 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "anim.h"
-
 /* Byte size of the serialized animation data payload. */
 #define ANIM_DATA_PAYLOAD_SIZE 0x2008c
+
+#include "anim.h"
 
 void AnimData_GetSize(void * dataPtr, int * intPtr)
 {

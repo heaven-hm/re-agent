@@ -13,10 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "scameralens.h"
-
 /* SCameraLens.camera: the SCamera pointer the text words are compared against. */
 #define SCAMERA_LENS_CAMERA_OFFSET 0x25D0
+
+#include "scameralens.h"
 
 void SCameraLens_IsOther(SCameraLens * sCameraLens, char * text)
 {
