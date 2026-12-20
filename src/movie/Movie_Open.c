@@ -15,43 +15,51 @@
  */
 #include "movie.h"
 
+#define US_MOVIE_STATE_ADDR 0x005C8E48u /* Movie task */
+#define US_MOVIE_STATE_DWORDS 0x454u
+#define US_MOVIE_SIZE_ADDR 0x005C8E40u
+#define US_MOVIE_CHANNEL_ADDR 0x005C8E60u
+#define US_MOVIE_FLAG70_ADDR 0x005C8E70u
+#define US_MOVIE_FLAG72_ADDR 0x005C8E72u
+
 uint32_t * Movie_Open(uint32_t param1, int32_t param2, uint32_t param3)
 {
+  uint32_t *state = (uint32_t *)igi_ptr((uintptr_t)US_MOVIE_STATE_ADDR);
   char openFile;
-  int32_t intValue2;
-  uint32_t * uintPtr3;
+  uint32_t index;
 
-  uintPtr3 = &globalData_005c8e48;
-  for (intValue2 = 0x454; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr3 = 0;
-    uintPtr3 = uintPtr3 + 1;
+  for (index = 0; index < US_MOVIE_STATE_DWORDS; index++) {
+    state[index] = 0;
   }
-  _globalData_005c8e60 = param3;
-  globalData_005c8e40 = 0;
-  openFile = Movie_OpenFile(((Movie *)igi_ptr((uintptr_t)((&globalData_005c8e48)))), ((const char *)igi_ptr((uintptr_t)((param1)))));
+  *(uint32_t *)igi_ptr((uintptr_t)US_MOVIE_CHANNEL_ADDR) = param3;
+  *(int32_t *)igi_ptr((uintptr_t)US_MOVIE_SIZE_ADDR) = 0;
+  openFile = Movie_OpenFile((Movie *)igi_ptr((uintptr_t)US_MOVIE_STATE_ADDR),
+                            (const char *)igi_ptr((uintptr_t)param1));
   if (openFile == '\0') {
-    Movie_Close(((Movie *)igi_ptr((uintptr_t)(((Movie *)0)))));
+    Movie_Close((Movie *)0);
     return (uint32_t *)0x0;
   }
-  openFile = Movie_InitVideo(((Movie *)igi_ptr((uintptr_t)((&globalData_005c8e48)))));
+  openFile = Movie_InitVideo((Movie *)igi_ptr((uintptr_t)US_MOVIE_STATE_ADDR));
   if (openFile == '\0') {
-    Movie_Close(((Movie *)igi_ptr((uintptr_t)((&globalData_005c8e48)))));
+    Movie_Close((Movie *)igi_ptr((uintptr_t)US_MOVIE_STATE_ADDR));
     return (uint32_t *)0x0;
   }
   if (param2 != 0) {
-    openFile = Movie_LoadSubtitles(&globalData_005c8e48,param1,((void *)igi_ptr((uintptr_t)(param2))));
+    openFile = Movie_LoadSubtitles((int32_t)US_MOVIE_STATE_ADDR, param1,
+                                  (void *)igi_ptr((uintptr_t)param2));
     if (openFile == '\0') {
-      Movie_Close(((Movie *)igi_ptr((uintptr_t)((&globalData_005c8e48)))));
+      Movie_Close((Movie *)igi_ptr((uintptr_t)US_MOVIE_STATE_ADDR));
       return (uint32_t *)0x0;
     }
   }
-  openFile = Movie_OpenSound(((Movie *)igi_ptr((uintptr_t)((&globalData_005c8e48)))), ((const char *)igi_ptr((uintptr_t)((param1)))));
+  openFile = Movie_OpenSound((Movie *)igi_ptr((uintptr_t)US_MOVIE_STATE_ADDR),
+                             (const char *)igi_ptr((uintptr_t)param1));
   if (openFile == '\0') {
-    Movie_Close(((Movie *)igi_ptr((uintptr_t)((&globalData_005c8e48)))));
+    Movie_Close((Movie *)igi_ptr((uintptr_t)US_MOVIE_STATE_ADDR));
     return (uint32_t *)0x0;
   }
-  AppMain_AddWinProcCallback(Movie_WinProcCB);
-  globalData_005c8e72 = 1;
-  globalData_005c8e70 = 1;
-  return &globalData_005c8e48;
+  AppMain_AddWinProcCallback((uint32_t)Movie_WinProcCB);
+  *(uint8_t *)igi_ptr((uintptr_t)US_MOVIE_FLAG72_ADDR) = 1;
+  *(uint8_t *)igi_ptr((uintptr_t)US_MOVIE_FLAG70_ADDR) = 1;
+  return (uint32_t *)igi_ptr((uintptr_t)US_MOVIE_STATE_ADDR);
 }
