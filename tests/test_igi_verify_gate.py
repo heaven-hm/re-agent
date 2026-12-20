@@ -68,7 +68,30 @@ def build_root(tmp: Path, *, row: str = DEFAULT_ROW, source_rel: str = DEFAULT_S
         loader.parent.mkdir(parents=True, exist_ok=True)
         loader.write_text(f'MANIFEST = "tools/{manifest_name}"\n')
 
+    # Satisfy the gate's required-regression registry for hermetic temp roots.
+    reg_stub = tmp / "tests" / "native" / "test_VirModel_StrideRegression.py"
+    reg_stub.parent.mkdir(parents=True, exist_ok=True)
+    reg_stub.write_text(
+        '"""hermetic required-regression stub."""\nVirModel_Get RECORD_STRIDE\n'
+    )
+
     return manifest
+
+
+def test_cli_missing_required_regression_test_fails_strict(tmp_path):
+    man = build_root(tmp_path)
+    reg_file = tmp_path / "tests" / "native" / "test_VirModel_StrideRegression.py"
+    assert reg_file.is_file()
+    reg_file.unlink()
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    reg_check = find_check(data, "registration")
+    assert reg_check["status"] == "FAIL"
+    assert "VirModel_StrideRegression" in reg_check["detail"] or "regression" in reg_check["detail"].lower()
 
 
 def run_cli(tmp: Path, *args: str, timeout: int = 300):
