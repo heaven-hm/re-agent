@@ -15,58 +15,41 @@
  */
 #include "modelfile.h"
 
+#define US_MODELFILE_SYMBOL_BUF 0x00A4EC6Cu /* data-symbol scratch buffer */
+#define US_MODELFILE_TEXTURE_CHUNK 0x54455846u /* "TEXF" */
+
 void ModelFile_LoadTextures(ModelFile * modelFile)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(modelFile));
-  int32_t intValue1;
-  int32_t intValue2;
-  int32_t * ptrVal3;
-  uint32_t alloc;
-  uint32_t uintValue5;
-  int32_t intValue6;
-  int32_t * ptrVal7;
-  int32_t localVar_4;
+  rt_native_method_enter(0x004CF790u, "ModelFile_LoadTextures", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(modelFile)));
+  uint8_t *file = (uint8_t *)igi_ptr((uintptr_t)modelFile);
+  uint32_t chunk = (uint32_t)Mtp_FindChunk((const void *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((file + 8)))))),
+                                          US_MODELFILE_TEXTURE_CHUNK, (unsigned int *)0);
+  int32_t count = *(int32_t *)igi_ptr((uintptr_t)chunk);
+  uint32_t nameCursor = chunk + 4;
+  int32_t entryIndex;
+  uint32_t textureOffset = 0;
 
-  intValue2 = filePtr;
-  intValue6 = 0;
-  ptrVal3 = (int32_t *)Mtp_FindChunk((const void *)(uintptr_t)(*(uint32_t *)(filePtr + 8)), (unsigned int)(0x54455846), (unsigned int *)(uintptr_t)(0));
-  localVar_4 = *ptrVal3;
-  *(int32_t *)(filePtr + 0x40) = localVar_4;
-  if (localVar_4 < 1) {
-    *(uint32_t *)(filePtr + 0x34) = 0;
-    *(uint32_t *)(filePtr + 0x38) = 0;
+  *((int32_t *)igi_ptr((uintptr_t)((file + 0x40)))) = count;
+  if (count < 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)((file + 0x34)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((file + 0x38)))) = 0;
+    return;
   }
-  else {
-    alloc = Mem_Alloc(localVar_4 * 0x24,4);
-    *(uint32_t *)(filePtr + 0x34) = alloc;
-    alloc = Mem_Alloc(localVar_4 * 0xc,4);
-    ptrVal3 = ptrVal3 + 1;
-    *(uint32_t *)(filePtr + 0x38) = alloc;
-    if (0 < localVar_4) {
-      filePtr = 0;
-      do {
-        *(uint32_t *)(*(int32_t *)(intValue2 + 0x38) + 4 + intValue6) = 0;
-        Game_DataSymbolLoad(&globalData_00a4ec6c,string_LOCAL_textures_s_tex_00548320,ptrVal3);
-        Texture_LoadFile
-                  (*(int32_t *)(intValue2 + 0x34) + filePtr,intValue6 + *(int32_t *)(intValue2 + 0x38),&globalData_00a4ec6c);
-        uintValue5 = 0xffffffff;
-        ptrVal7 = ptrVal3;
-        do {
-          if (uintValue5 == 0) break;
-          uintValue5 = uintValue5 - 1;
-          intValue1 = *ptrVal7;
-          ptrVal7 = (int32_t *)((int32_t)ptrVal7 + 1);
-        } while ((char)intValue1 != '\0');
-        intValue6 = intValue6 + 0xc;
-        ptrVal3 = (int32_t *)((int32_t)ptrVal3 + ~uintValue5);
-        filePtr = filePtr + 0x24;
-        localVar_4 = localVar_4 + -1;
-        if (localVar_4 == 0) {
-          return;
-        }
-      } while( true );
+  *((uint32_t *)igi_ptr((uintptr_t)((file + 0x34)))) = Mem_Alloc(count * 0x24, 4);
+  *((uint32_t *)igi_ptr((uintptr_t)((file + 0x38)))) = Mem_Alloc(count * 0xc, 4);
+  for (entryIndex = 0; entryIndex < count; entryIndex++) {
+    char *name = (char *)igi_ptr((uintptr_t)nameCursor);
+    uint32_t nameLength = 0;
+
+    *(uint32_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((file + 0x38)))) + 4 + entryIndex * 0xc)) = 0;
+    Game_DataSymbolLoad((void *)igi_ptr((uintptr_t)US_MODELFILE_SYMBOL_BUF),
+                        string_LOCAL_textures_s_tex_00548320, name);
+    Texture_LoadFile(*((uint32_t *)igi_ptr((uintptr_t)((file + 0x34)))) + textureOffset,
+                     entryIndex * 0xc + *((uint32_t *)igi_ptr((uintptr_t)((file + 0x38)))), US_MODELFILE_SYMBOL_BUF);
+    while (name[nameLength] != '\0') {
+      nameLength++;
     }
+    nameCursor += nameLength + 1;
+    textureOffset += 0x24;
   }
-  return;
-
 }
