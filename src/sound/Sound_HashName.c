@@ -15,12 +15,12 @@
  */
 #include "sound.h"
 
-/* Case-insensitive-ish rolling hash: lower-case letters are folded to upper
- * case in place, then each byte (sign-extended char) is weighted by a running
- * 16-bit multiplier. */
 int32_t Sound_HashName(char * key)
 {
   rt_native_method_enter(0x00497410u, "Sound_HashName", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(key)));
+  /* Case-insensitive-ish rolling hash: lower-case letters are folded to upper
+   * case in place, then each byte (sign-extended char) is weighted by a running
+   * 16-bit multiplier. */
   char *cursor = (char *)igi_ptr((uintptr_t)(key));
   int32_t hash = 0;
   uint32_t weight = 1;

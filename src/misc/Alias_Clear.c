@@ -22,11 +22,11 @@
 void Alias_Clear(void)
 {
   rt_native_method_enter(0x004B12D0u, "Alias_Clear", 0u);
-  uint8_t *entry = (uint8_t *)igi_ptr((uintptr_t)(ALIAS_TABLE));
+  uint32_t address = ALIAS_TABLE;
 
   /* Zero the first word of every fixed-size entry until the table end. */
-  while ((uint32_t)(uintptr_t)entry < ALIAS_TABLE_END) {
-    *(uint32_t *)entry = 0;
-    entry += ALIAS_ENTRY_BYTES;
+  while (address < ALIAS_TABLE_END) {
+    *(uint32_t *)igi_ptr(address) = 0;
+    address += ALIAS_ENTRY_BYTES;
   }
 }
