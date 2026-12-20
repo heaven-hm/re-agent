@@ -311,18 +311,190 @@ def plan_to_input(plan: list[dict]) -> str:
     return ",".join(out)
 
 
-def crash_details(text: str) -> dict:
-    """Everything lldb printed after the stop: reason, frames, registers, raw tail."""
-    m = re.search(r"stop reason = ([^\n]+)", text)
-    if not m:
-        return {}
-    tail = text[m.start():]
-    return {
-        "stop_reason": m.group(1).strip(),
-        "frames": re.findall(r"(?m)^\s*frame #\d+: .*$", tail)[:20],
-        "registers": re.findall(r"(?m)^\s+(?:pc|sp|fp|lr|x\d+) = 0x[0-9a-f]+.*$", tail)[:48],
-        "raw_tail": tail[-4000:],
+# Extra post-stop diagnostics run in batch mode after any stop (crash,
+# breakpoint, assertion, etc.).  On a timeout lldb is killed before these run.
+_ADV_DIAG_COMMANDS = [
+    "thread list",
+    "frame info",
+    "disassemble --frame --count 16",
+    "image lookup --address $pc",
+]
+# Runtime abort paths worth stopping on before the process disappears.
+_FATAL_BREAKPOINT_SYMBOLS = ["abort", "__assert_rtn", "__stack_chk_fail"]
+_LLDB_ERROR_RE = re.compile(r"(?m)^(?:\(lldb\)\s*)?error:\s*(.+)$")
+# First line emitted by the runtime main loop; used to anchor the run deadline
+# to actual game execution instead of lldb startup/breakpoint resolution time.
+_RUNTIME_LOG_LINE_RE = re.compile(r"(?m)^\[\s*\d+\.\d+\]\s+")
+_RUNTIME_ERROR_RES = [
+    ("fatal", re.compile(r"(?m)^\[\s*[0-9.]+\]\s+FATAL:\s*(.+)$")),
+    ("config", re.compile(r"(?m)^\[config\]\s+ERROR:\s*(.+)$")),
+    ("input", re.compile(r"(?m)^\[[^\]]+\]\s+\[input-error\]\s+(.+)$")),
+    ("assert", re.compile(
+        r"(?im)^(?:\[\s*[0-9.]+\]\s*)?.*?"
+        r"(Assertion failed|assertion failed|__assert_rtn failed|"
+        r"terminating with uncaught exception|libc\+\+abi:.*terminating|"
+        r"Abort trap|Segmentation fault|Bus error|Illegal instruction|"
+        r"Trace/BPT trap|stack smashing detected|std::terminate)")),
+]
+
+
+def _short(text: str, limit: int = 240) -> str:
+    text = " ".join(text.split())
+    return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
+def analyze_log(text: str, expected_mode: str | None = None) -> dict:
+    """Deep inspection of an lldb batch log.
+
+    Captures debugger stop details (exception/signal/breakpoint), the complete
+    stop backtrace, lldb's own errors, runtime FATAL/assert/abort diagnostics,
+    process exit status, mode-isolation mismatches, and gameplay progress
+    markers.  All fields are serialisable for result.json.
+    """
+    frame_match = re.search(r"stop reason = ([^\n]+)", text)
+    reason = frame_match.group(1).strip() if frame_match else None
+    crash: dict = {}
+    if frame_match:
+        tail = text[frame_match.start():]
+        crash = {
+            "stop_reason": reason,
+            "frames": re.findall(r"(?m)^\s*\*?\s*frame #\d+: .*$", tail)[:40],
+            "registers": re.findall(
+                r"(?m)^\s+[a-z][a-z0-9]{0,3}\s*=\s*0x[0-9a-f]+.*$", tail)[:64],
+            "raw_tail": tail[-4000:],
+        }
+        exc = re.match(
+            r"(EXC_\w+)\s*\(code=([^,]+),\s*address=(0x[0-9a-fA-F]+)\)", reason)
+        if exc:
+            crash["exception"] = exc.group(1)
+            crash["exception_code"] = exc.group(2).strip()
+            crash["fault_address"] = exc.group(3)
+        sig = re.match(r"signal (SIG\w+)", reason)
+        if sig:
+            crash["signal"] = sig.group(1)
+        bp = re.match(r"breakpoint (\d+\.\d+)", reason)
+        if bp:
+            crash["breakpoint"] = bp.group(1)
+
+    lldb_errors = [_short(m.group(1)) for m in _LLDB_ERROR_RE.finditer(text)]
+    runtime_errors: list[dict] = []
+    for kind, rx in _RUNTIME_ERROR_RES:
+        for m in rx.finditer(text):
+            line_no = text.count("\n", 0, m.start()) + 1
+            msg = _short(m.group(1) if kind != "assert" else m.group(0))
+            item = {"kind": kind, "message": msg, "line": line_no}
+            if item not in runtime_errors:
+                runtime_errors.append(item)
+    runtime_errors = runtime_errors[:12]
+
+    exit_match = re.search(
+        r"Process \d+ exited with status\s*=?\s*(-?\d+)", text)
+    exit_status = int(exit_match.group(1)) if exit_match else None
+
+    mode_match = re.search(r"execution\.mode=(\w+)", text)
+    config_mode = mode_match.group(1) if mode_match else None
+    mode_mismatch = bool(
+        config_mode and expected_mode and config_mode != expected_mode)
+
+    markers = {
+        "loading_screen_events": len(re.findall(r"loading screen: (?:up|down)", text)),
+        "player_created": len(re.findall(r"player: created entity=", text)),
+        "player_samples": len(re.findall(r"player: sample ", text)),
+        "movement_events": len(re.findall(r"movement: ", text)),
+        "input_events": len(re.findall(
+            r"(?m)^\[[^\]]+\]\s+\[input\]\s+t=\d+\s+", text)),
+        "input_releases": len(re.findall(
+            r"(?m)^\[[^\]]+\]\s+\[input-release\]\s+", text)),
+        "c11_traces": len(re.findall(r"(?m)^\[[^\]]+\]\s+C11:\s+", text)),
     }
+    markers["level_loaded"] = bool(
+        markers["loading_screen_events"] or markers["player_created"])
+    markers["gameplay_started"] = bool(
+        markers["player_created"] or markers["player_samples"] or markers["movement_events"])
+
+    return {
+        "stop_reason": reason,
+        "lldb_errors": lldb_errors[:12],
+        "runtime_errors": runtime_errors,
+        "exit_status": exit_status,
+        "config_mode": config_mode,
+        "expected_mode": expected_mode,
+        "mode_mismatch": mode_mismatch,
+        "mode_verified": bool(config_mode and expected_mode and not mode_mismatch),
+        "markers": markers,
+        "crash": crash,
+    }
+
+
+def classify_run(text: str, timed_out: bool, expected_mode: str | None = None,
+                 require_gameplay: bool = False,
+                 expected_inputs: int | None = None) -> tuple[str, str, dict]:
+    """Classify a run beyond crashes: fatal/assert exits, lldb errors, mode
+    mismatches, nonzero exits, hangs, input delivery, and gameplay progress."""
+    info = analyze_log(text, expected_mode)
+    info["expected_input_events"] = expected_inputs
+    if expected_inputs is not None:
+        info["missing_input_events"] = max(
+            0, expected_inputs - info["markers"]["input_events"])
+    reason = info["stop_reason"]
+    runtime_errors = info["runtime_errors"]
+    lldb_errors = info["lldb_errors"]
+    exit_status = info["exit_status"]
+
+    if reason:
+        if (timed_out and reason in ("signal SIGTERM", "signal SIGKILL")
+                and not runtime_errors):
+            status, detail = "ran", "still running when the timeout expired"
+        else:
+            detail = reason
+            if runtime_errors:
+                detail += f" ({runtime_errors[0]['kind']}: {runtime_errors[0]['message']})"
+            status = "crash"
+    elif info["mode_mismatch"]:
+        status = "error"
+        detail = (f"mode mismatch: requested {info['expected_mode']}, "
+                  f"game ran {info['config_mode']}")
+    elif runtime_errors:
+        first = runtime_errors[0]
+        status = "fatal" if first["kind"] in ("fatal", "config", "assert") else "error"
+        detail = f"{first['kind']}: {first['message']}"
+        if exit_status is not None:
+            detail += f" (exit status {exit_status})"
+    elif exit_status is not None and exit_status != 0:
+        status = "fatal"
+        detail = f"process exited with status {exit_status}"
+    elif lldb_errors:
+        status = "error"
+        detail = f"lldb error: {lldb_errors[0]}"
+    elif timed_out:
+        status = "ran"
+        detail = "still running when the timeout expired"
+    elif exit_status == 0:
+        status, detail = "ok", "process exited cleanly"
+    else:
+        status, detail = "unknown", "no stop reason, runtime failure, or exit record"
+
+    if (status in ("ran", "ok") and expected_inputs is not None
+            and info["missing_input_events"] > 0):
+        got = info["markers"]["input_events"]
+        status = "incomplete"
+        detail = (f"configured input incomplete: {got}/{expected_inputs} "
+                  f"actions delivered")
+    elif (require_gameplay and status in ("ran", "ok")
+            and not info["markers"]["gameplay_started"]):
+        status = "incomplete"
+        detail = "no gameplay progress marker observed"
+    return status, detail, info
+
+
+def crash_details(text: str) -> dict:
+    """Backward-compatible crash-only view (reason, frames, registers, raw tail)."""
+    return analyze_log(text)["crash"]
+
+
+def log_has_game_start(text: str) -> bool:
+    """True once the lldb log contains a timestamped runtime line."""
+    return bool(_RUNTIME_LOG_LINE_RE.search(text))
 
 
 # ---- one run -------------------------------------------------------------------
@@ -330,7 +502,9 @@ def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
              level: int | None, level_arg: str, game_args: list[str], seconds: int,
              lldb_cmds: list[str], plan: list[dict], out_dir: Path,
              run_dir: Path | None = None, hang_after: int = 10,
-             input_method: str = "sdl") -> dict:
+             input_method: str = "sdl", require_gameplay: bool = False,
+             breakpoints: list[str] | None = None,
+             fatal_breakpoints: bool = True) -> dict:
     original = ini.read_text()
     log_path = out_dir / f"{datetime.now():%Y%m%d-%H%M%S}-{mode}-L{level or 0}.log"
     gargs = ([level_arg.format(level=level)] if level is not None else []) + game_args
@@ -338,21 +512,63 @@ def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
         base.set_ini_mode(ini, mode)
         ini_path = ini.resolve()
         env_pairs = [f"IGI_CONFIG={ini_path}"]
-        if plan and input_method == "sdl":
-            env_pairs.append(f"IGI_INPUT={plan_to_input(plan)}")
+        input_script = plan_to_input(plan) if plan and input_method == "sdl" else ""
+        if input_script:
+            env_pairs.append(f"IGI_INPUT={input_script}")
+        expected_inputs = (len([e for e in input_script.split(",") if e])
+                           if input_script else None)
         inject = ["-o", "settings set target.env-vars " + " ".join(env_pairs)]
-        diag_cmds = list(lldb_cmds) + ["thread backtrace all", "quit"]
+        diag_cmds = list(lldb_cmds)
+        for c in _ADV_DIAG_COMMANDS:
+            if c not in diag_cmds:
+                diag_cmds.append(c)
+        crash_commands = diag_cmds + ["thread backtrace all", "quit"]
         crash_file = ((run_dir or out_dir) / "crash.lldb").resolve()
-        crash_file.write_text("\n".join(diag_cmds) + "\n")
+        crash_file.write_text("\n".join(crash_commands) + "\n")
+        bp_symbols: list[str] = []
+        if fatal_breakpoints:
+            bp_symbols.extend(_FATAL_BREAKPOINT_SYMBOLS)
+        for sym in (breakpoints or []):
+            if sym not in bp_symbols:
+                bp_symbols.append(sym)
+        bp_args = [arg for sym in bp_symbols
+                   for arg in ("-o", f"breakpoint set -n {sym}")]
         cmd = [lldb, "-b", "-o", "settings set target.run-args " + " ".join([str(game_dir), *gargs]),
-               *inject, "-K", str(crash_file), "-o", "run",
-               *sum((["-o", c] for c in lldb_cmds), []),
+               *inject, "-K", str(crash_file), *bp_args, "-o", "run",
+               *sum((["-o", c] for c in diag_cmds), []),
                "-o", "thread backtrace all", "-o", "quit", "--", str(binary)]
-        started = time.time()
+        launch_started = time.time()
         sent: list[str] = []
         with log_path.open("w") as log:
             proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
                                     cwd=str(run_dir) if run_dir else None)
+            # lldb target creation and breakpoint resolution can take many
+            # seconds on macOS.  Anchor `seconds` to actual game execution so
+            # startup overhead cannot eat the scripted-input timeline.
+            startup_timeout = max(60.0, float(seconds))
+            startup_deadline = time.time() + startup_timeout
+            game_started = False
+            while proc.poll() is None and time.time() < startup_deadline:
+                try:
+                    text = log_path.read_text(errors="replace")
+                except OSError:
+                    text = ""
+                if log_has_game_start(text):
+                    game_started = True
+                    break
+                time.sleep(0.05)
+            if proc.poll() is None and not game_started:
+                terminate_tree(proc, None)
+                text = log_path.read_text(errors="replace")
+                info = analyze_log(text, expected_mode=mode)
+                crash = info.pop("crash")
+                return {"mode": mode, "level": level, "status": "hang",
+                        "detail": f"no game startup log within {startup_timeout:.0f}s",
+                        "log": str(log_path), "seconds": round(time.time() - launch_started, 1),
+                        "startup_seconds": round(startup_timeout, 1),
+                        "input": sent, "crash": crash, "diagnostics": info}
+            started = time.time()
+            startup_seconds = round(started - launch_started, 1)
             timeline, fired, target_pid = 0.0, False, None
             for action in (plan if input_method != "sdl" else []):
                 if time.time() - started >= seconds:
@@ -380,15 +596,32 @@ def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
                 terminate_tree(proc, target_pid)
                 idle = started + seconds - log_path.stat().st_mtime
                 if idle >= hang_after:
-                    return {"mode": mode, "level": level, "status": "hang",
-                            "detail": f"no log output for {idle:.0f}s before the deadline",
-                            "log": str(log_path), "seconds": round(time.time() - started, 1),
-                            "input": sent}
+                    text = log_path.read_text(errors="replace")
+                    info = analyze_log(text, expected_mode=mode)
+                    markers = info["markers"]
+                    inputs_done = (expected_inputs is None
+                                   or markers["input_events"] >= expected_inputs)
+                    gameplay_done = (not require_gameplay
+                                     or markers["gameplay_started"])
+                    # Original mode has no C11 trace stream, so a silent log
+                    # after the complete scripted-input timeline is expected.
+                    if not (inputs_done and gameplay_done):
+                        crash = info.pop("crash")
+                        return {"mode": mode, "level": level, "status": "hang",
+                                "detail": f"no log output for {idle:.0f}s before the deadline",
+                                "log": str(log_path), "seconds": round(time.time() - launch_started, 1),
+                                "startup_seconds": startup_seconds,
+                                "input": sent, "crash": crash, "diagnostics": info}
         text = log_path.read_text(errors="replace")
-        status, detail = base.classify(text, timed_out)
+        status, detail, info = classify_run(
+            text, timed_out, expected_mode=mode,
+            require_gameplay=require_gameplay,
+            expected_inputs=expected_inputs)
+        crash = info.pop("crash")
         return {"mode": mode, "level": level, "status": status, "detail": detail,
-                "log": str(log_path), "seconds": round(time.time() - started, 1),
-                "input": sent, "crash": crash_details(text)}
+                "log": str(log_path), "seconds": round(time.time() - launch_started, 1),
+                "startup_seconds": startup_seconds,
+                "input": sent, "crash": crash, "diagnostics": info}
     finally:
         ini.write_text(original)
 
@@ -421,7 +654,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--lldb", default=None)
     ap.add_argument("-o", "--lldb-command", action="append", default=[])
     ap.add_argument("--out-dir", type=Path, default=None)
-    ap.add_argument("--stop-on-crash", action="store_true")
+    ap.add_argument("--stop-on-crash", action="store_true",
+                    help="stop the sweep on the first failure (crash, fatal, lldb error, hang, ...)")
+    ap.add_argument("--breakpoint", action="append", default=[],
+                    help="extra lldb symbol breakpoint set before run (repeatable)")
+    ap.add_argument("--no-fatal-breakpoints", action="store_true",
+                    help="disable default breakpoints on abort/__assert_rtn/__stack_chk_fail")
+    ap.add_argument("--require-gameplay", action="store_true",
+                    help="treat a running run without a gameplay/progress marker as incomplete")
     ap.add_argument("--json", type=Path, default=None)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
@@ -449,6 +689,14 @@ def main(argv: list[str] | None = None) -> int:
     args.level_arg = args.level_arg or get("run", "level_arg", "Level{level}")
     levels_spec = args.levels or split_list(get("run", "levels", ""))
     args.stop_on_crash = args.stop_on_crash or str(get("run", "stop_on_crash", "false")).lower() in ("1", "true", "yes", "on")
+    args.require_gameplay = args.require_gameplay or str(get("run", "require_gameplay", "false")).lower() in ("1", "true", "yes", "on")
+    fatal_breakpoints = (not args.no_fatal_breakpoints
+                         and str(get("run", "fatal_breakpoints", "true")).lower()
+                         in ("1", "true", "yes", "on"))
+    breakpoints: list[str] = split_list(get("run", "breakpoints", ""))
+    for sym in args.breakpoint:
+        if sym not in breakpoints:
+            breakpoints.append(sym)
     args.json = args.json or (Path(get("run", "json")).expanduser() if get("run", "json") else None)
     lldb_cmds = list(args.lldb_command)
     if cp and cp.has_option("run", "lldb_command"):
@@ -474,7 +722,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"config={args.config if cp else '(none)'}\nlldb={lldb}\nbinary={args.binary}\ngame={args.game_dir}\nini={ini}")
     print(f"levels={levels}\nmodes={args.modes}\nruns={len(runs)} x {args.seconds}s")
     print(f"plan actions={len(plan)} ({' '.join(a['type'] + ':' + str(a.get('key', a.get('button', ''))) for a in plan) or 'none'})")
-    print(f"lldb commands={lldb_cmds or '(none)'}\n")
+    print(f"lldb commands={lldb_cmds or '(none)'}")
+    print(f"breakpoints={breakpoints or ('default fatal' if fatal_breakpoints else '(none)')}\n")
 
     if args.dry_run:
         for mode, level in runs[:6]:
@@ -489,6 +738,7 @@ def main(argv: list[str] | None = None) -> int:
 
     results = []
     groups = [(lv, rep) for lv in levels for rep in range(max(args.repeat, 1))]
+    stop_sweep = False
     for level, rep in groups:
         def one(mode: str) -> dict:
             run_dir = args.out_dir / f"{mode}-L{level or 0}-{rep + 1}"
@@ -497,7 +747,10 @@ def main(argv: list[str] | None = None) -> int:
             ini_copy.write_text(ini.read_text())
             res = run_once(lldb, args.binary, args.game_dir, ini_copy, mode, level,
                            args.level_arg, args.game_arg, args.seconds, lldb_cmds, plan,
-                           args.out_dir, run_dir, hang_after, input_method)
+                           args.out_dir, run_dir, hang_after, input_method,
+                           require_gameplay=args.require_gameplay,
+                           breakpoints=breakpoints,
+                           fatal_breakpoints=fatal_breakpoints)
             (run_dir / "result.json").write_text(json.dumps(res, indent=2) + "\n")
             return res
         print(f"== level {level or '-'} run {rep + 1}: {', '.join(args.modes)} "
@@ -512,9 +765,14 @@ def main(argv: list[str] | None = None) -> int:
                     args.json.write_text(json.dumps(results, indent=2) + "\n")
                 print(f"   {res['mode']:<8} {res['status']}: {res['detail']} ({res['seconds']}s)",
                       flush=True)
-                if args.stop_on_crash and res["status"] == "crash":
+                if args.stop_on_crash and res["status"] not in ("ran", "ok"):
+                    stop_sweep = True
                     for other in futures:
                         other.cancel()
+                    break
+        if stop_sweep:
+            print("== stop-on-crash: stopping sweep after failure", flush=True)
+            break
 
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
@@ -530,10 +788,28 @@ def main(argv: list[str] | None = None) -> int:
         cells = "  ".join(f"{m}={modes_res[m]['status']}({modes_res[m]['seconds']}s)"
                           for m in args.modes if m in modes_res)
         print(f"  L{level or 0:<3} {cells}")
+    failures = [r for r in results if r["status"] not in ("ran", "ok")]
+    for r in failures:
+        d = r.get("diagnostics") or {}
+        bits = []
+        if d.get("mode_mismatch"):
+            bits.append(f"mode requested={d.get('expected_mode')} actual={d.get('config_mode')}")
+        for err in (d.get("lldb_errors") or [])[:2]:
+            bits.append(f"lldb_error={err}")
+        for err in (d.get("runtime_errors") or [])[:2]:
+            bits.append(f"{err['kind']}={err['message']}")
+        if d.get("exit_status") is not None:
+            bits.append(f"exit_status={d['exit_status']}")
+        if bits:
+            print(f"  diagnostics {r['mode']} L{r['level'] or 0}: {'; '.join(bits)}")
     crashes = sum(r["status"] == "crash" for r in results)
-    not_ok = [r for r in results if r["status"] not in ("ran", "ok")]
-    print(f"\n{len(results)} runs, {crashes} crash(es), {len(not_ok)} did not pass (pass = ran/ok)")
-    return 1 if not_ok else 0
+    status_summary = ", ".join(
+        f"{sum(x['status'] == s for x in results)} {s}"
+        for s in ("fatal", "error", "hang", "unknown", "incomplete")
+        if any(x["status"] == s for x in results))
+    print(f"\n{len(results)} runs, {crashes} crash(es), {len(failures)} did not pass "
+          f"(pass = ran/ok)" + (f"; {status_summary}" if status_summary else ""))
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
