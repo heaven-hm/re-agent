@@ -19,5 +19,5 @@
 char Mem_GetMode(void)
 {
   rt_native_method_enter(0x004B0DB0u, "Mem_GetMode", 0u);
-  return (char)(*(const uint8_t *)(g_mem + US_MEM_MODE_ADDR));
+  return (char)(*((const uint8_t *)igi_ptr((uintptr_t)((g_mem + US_MEM_MODE_ADDR)))));
 }
