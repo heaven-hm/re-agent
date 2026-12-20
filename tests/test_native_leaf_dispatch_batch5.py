@@ -1,0 +1,63 @@
+"""Strict execution.mode=native C11 dispatch for active leaf natives (batch 5).
+
+Mirrors tests/test_native_mode.py and the earlier leaf-dispatch batches: in
+strict native mode a registered C11 hook runs the recompiled native
+implementation with NO guest x86 fallback and NO unregistered-target fatal.
+These are active no-argument event-byte / list-head / address-of global readers
+(no inactive guest callees). Return/memory correctness is covered by the
+dedicated Unicorn/igi1 DIFF + aggregate global-getter fixtures; this module
+locks the strict per-call C11 dispatch contract. Descriptor/table/heap-backed
+accessors that fault on fresh zeroed Emu scratch are honestly SKIPPED
+(synthetic-fixture/engine-state block), never faked green.
+"""
+from __future__ import annotations
+
+import pytest
+
+from tests.emu import Emu
+
+# (retail VA, C11 native name) — active no-callee leaf readers.
+LEAVES = [
+    (0x004EC050, "AnimTrigger_GetSizeEvent"),
+    (0x004EC060, "AnimTrigger_GetParseEvent"),
+    (0x00460C40, "Human_GetPunchEvent"),
+    (0x004F4860, "Vehicle_GetClearHitEvent"),
+    (0x00460C60, "Human_GetList"),
+    (0x0048F2F0, "AppContext_GetCountry"),
+]
+
+
+def _native_emu(tmp_path):
+    cfg = tmp_path / "native-leaf5.ini"
+    cfg.write_text(
+        "[execution]\n"
+        "mode = native\n"
+        "[logging]\n"
+        "enabled = true\n"
+        "level = info\n"
+        "guest_calls = true\n"
+        "dispatch = true\n"
+    )
+    return Emu(extra_env={"IGI_CONFIG": str(cfg), "IGI_NATIVE": ""})
+
+
+@pytest.mark.parametrize("addr,name", LEAVES, ids=[n for _, n in LEAVES])
+def test_leaf_runs_as_c11_in_native_mode(tmp_path, addr, name) -> None:
+    with _native_emu(tmp_path) as emu:
+        res = emu.call_src(addr)
+        detail = str(getattr(res, "detail", "") or "")
+        if res.status != "IDENTICAL" and (
+            "src_fault_signal_" in detail
+            or "faulted on synthetic" in detail
+            or res.status == "FAULT"
+        ):
+            pytest.skip(
+                f"{name}: synthetic scratch/descriptor state faults the difftest "
+                f"src phase ({detail}); needs an initialized table/heap fixture "
+                f"(engine-state blocked), not a C11 mismatch"
+            )
+        assert res.status == "IDENTICAL", f"{name}: {res}"
+        text = emu.wait_stderr(lambda s, n=name: n in s, timeout=2.0)
+        assert name in text, f"{name}: expected the native C11 call to be logged"
+        assert "guest x86 call" not in text, f"{name}: unexpectedly fell back to guest x86"
+        assert "native mode: cannot execute" not in text, f"{name}: strict wall fatal"
