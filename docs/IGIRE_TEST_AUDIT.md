@@ -55,9 +55,11 @@ Priority order audited: QVM, script execution, memory, lists, resources, AI, wea
 4. No EU expected values were accepted without US differential validation.
 5. The adapted IGI-RE cases found a real US C11 bug: `Config_GetGraphicOptions` used byte stride `0x159`; US retail disassembly at `0x00404590` computes `base + active * 0x564`. The native source was corrected and the active-1/active-2 cases now pass.
 
-## Adapted tests in this branch
+## Dedicated tests in this branch
 
-All new test files are classified **ADAPTED** and carry an attribution header. IGI-RE source test functions adapted: 15. Resulting US test functions: 32. Parametrized pytest cases: 160. All 160 passed; 0 failed; 0 skipped. Test files copied unchanged: 0. Newly written tests from scratch: 0.
+### Initial 31-file batch
+
+The initial branch batch classified all files as **ADAPTED** with a neutral attribution header. IGI-RE source test functions adapted: 15. Resulting US test files: 31. US test functions: 32. Parametrized pytest cases: 160. All 160 passed; 0 failed; 0 skipped. Test files copied unchanged: 0. Newly written tests from scratch in this initial batch: 0.
 
 | US dedicated test file | IGI-RE source |
 |---|---|
@@ -77,6 +79,132 @@ All new test files are classified **ADAPTED** and carry an attribution header. I
 | test_RenderMode_Push.py | test_core_rendermode.py::test_push_pop |
 | test_RenderMode_Pop.py | test_core_rendermode.py::test_push_pop |
 | test_TaskType_GetName.py | test_task.py::test_type_free_find_name |
+
+### Expansion for the 110 uncovered manifest names
+- Manifest names covered by dedicated files in this expansion: **94 / 110**.
+- Dedicated test files added: **94**; test functions: **96**; parametrized cases: **549**.
+- Classifications: ADAPTED **90**, INDEPENDENT_IMPLEMENTATION **3**, ORIGINAL **1**.
+- Result for the expansion files: **549 passed, 0 failed, 0 skipped**.
+- Branch totals after expansion: **125 files, 128 test functions, 709 parametrized cases**.
+- Every new test runs US retail `IGI.EXE` in Unicorn against the active C11 `igi1` function with the same state and compares return values, watched memory regions, and faked-call logs.
+
+| US dedicated test file | Test functions | Parameterized cases | Classification | Upstream fixture / basis |
+|---|---:|---:|---|---|
+| `test_AmbientArea_Create.py` | 1 | 4 | ADAPTED | tests/test_aiaction_area.py :: test_create |
+| `test_AnimTask_GetList.py` | 1 | 4 | ADAPTED | tests/test_vehbase_animtask.py :: test_getters |
+| `test_AnimTrigger_Shutdown.py` | 1 | 2 | ADAPTED | tests/test_animtrig.py :: test_shutdown |
+| `test_Anim_Exists.py` | 1 | 8 | ADAPTED | tests/test_haze_anim.py :: test_exists |
+| `test_AppContext_GetCountry.py` | 1 | 4 | ADAPTED | tests/test_win_app.py :: test_appcontext_country |
+| `test_ComputerLog_Add.py` | 1 | 5 | ADAPTED | tests/test_compmap_log.py :: test_add |
+| `test_ComputerRes_Get.py` | 1 | 4 | ADAPTED | tests/test_compmap_item.py :: test_small |
+| `test_Config_GetAction.py` | 1 | 16 | ADAPTED | tests/test_profile.py :: test_get_named |
+| `test_Config_GetDifficultyName.py` | 1 | 5 | ADAPTED | tests/test_config.py :: test_difficulty_names |
+| `test_Config_GetKey.py` | 1 | 16 | ADAPTED | tests/test_profile.py :: test_get_named |
+| `test_Cursor_CreateHandler.py` | 1 | 3 | ADAPTED | tests/test_widget_misc.py :: test_cursor_create |
+| `test_Device_GetName.py` | 1 | 4 | ADAPTED | tests/test_device.py :: test_get_name |
+| `test_Direct3D_AddCallback.py` | 1 | 6 | ADAPTED | tests/test_d3d.py :: test_add_callback_full |
+| `test_Direct3D_RemoveCallback.py` | 1 | 5 | ADAPTED | tests/test_d3d.py :: test_remove_callback |
+| `test_Display_AddCallback.py` | 1 | 8 | ADAPTED | tests/test_win_display.py :: test_add_callback |
+| `test_Display_ClearCallbacks.py` | 1 | 5 | ADAPTED | tests/test_win_display.py :: test_clear_callbacks |
+| `test_DynCube_GetTree.py` | 1 | 88 | ADAPTED | tests/test_terrain_dyncube.py :: test_get_tree |
+| `test_EditCamera_GetFilterEnum.py` | 1 | 4 | ADAPTED | tests/test_editcam_camera.py :: test_get_params_shutdown_type |
+| `test_File_GetExpandedPath.py` | 1 | 3 | ADAPTED | tests/test_file.py :: test_get_expanded_path |
+| `test_GameMaterial_Attach.py` | 1 | 4 | ADAPTED | tests/test_material.py :: test_attach |
+| `test_GameMaterial_Close.py` | 1 | 5 | ADAPTED | tests/test_material.py :: test_close |
+| `test_GlobalLightKeyframe_Create.py` | 1 | 4 | ADAPTED | tests/test_animcam_globallight.py :: test_keyframe_create |
+| `test_GraphNode_AddLink.py` | 1 | 3 | ADAPTED | tests/test_graphnode_graph.py :: test_node_add_link |
+| `test_GraphNode_Delete.py` | 1 | 3 | ADAPTED | tests/test_nodereg_graphnode.py :: test_delete |
+| `test_GraphNode_RemoveLink.py` | 1 | 4 | ADAPTED | tests/test_graphnode_graph.py :: test_node_remove_link |
+| `test_Graph_GetNodeSize.py` | 1 | 4 | ADAPTED | tests/test_graphnode_graph.py :: test_get_node_size |
+| `test_GunShot_UpdateTrails.py` | 1 | 7 | ADAPTED | tests/test_ammotype_gunshot.py :: test_update_trails |
+| `test_HazeLayer_Enter.py` | 1 | 9 | ADAPTED | tests/test_haze_fog.py :: test_open_close |
+| `test_HazeLayer_Push.py` | 1 | 9 | ADAPTED | tests/test_haze_fog.py :: test_open_close |
+| `test_HeightMap_Collect.py` | 1 | 5 | ADAPTED | tests/test_editcam_heightmap.py :: test_enter_leave |
+| `test_HeightMap_Create.py` | 1 | 4 | ADAPTED | tests/test_editcam_heightmap.py :: test_create |
+| `test_HeightMap_Leave.py` | 1 | 9 | ADAPTED | tests/test_editcam_heightmap.py :: test_enter_leave |
+| `test_HumanAIConfigItem_Create.py` | 1 | 4 | ADAPTED | tests/test_profile_humanai.py :: test_item_create |
+| `test_HumanCamera_CleanupList.py` | 1 | 4 | ORIGINAL | none (original US differential test) |
+| `test_InputBox_DeleteChar.py` | 1 | 5 | ADAPTED | tests/test_menu.py :: test_inputbox_delete_char |
+| `test_Joystick_InitInput.py` | 1 | 4 | ADAPTED | tests/test_sysmisc_joystick.py :: test_init_input |
+| `test_LensflareItem_Changed.py` | 1 | 21 | ADAPTED | tests/test_litmap_lensflare.py :: test_item_changed |
+| `test_Lightmap_GetDir.py` | 1 | 3 | ADAPTED | tests/test_litmap_lightmap.py :: test_get_dir |
+| `test_ListBox_Clear.py` | 1 | 4 | ADAPTED | tests/test_menu.py :: test_listbox_clear |
+| `test_Lzss_Register.py` | 1 | 2 | ADAPTED | tests/test_freecam_lzss.py :: test_codec_register |
+| `test_MenuManager_FindFont.py` | 1 | 8 | ADAPTED | tests/test_menu_manager.py :: test_find |
+| `test_MenuManager_FocusItem.py` | 1 | 7 | ADAPTED | tests/test_menu_manager.py :: test_focus_item |
+| `test_MeshBatch_Add.py` | 1 | 5 | ADAPTED | tests/test_dxinit_mesh.py :: test_mesh_batch_add |
+| `test_MipMapControl_Create.py` | 1 | 3 | ADAPTED | tests/test_flatwater_water.py :: test_mipmap_create |
+| `test_Mixer_Shutdown.py` | 1 | 3 | ADAPTED | tests/test_sound.py :: test_mixer_shutdown |
+| `test_NodeGrid_Release.py` | 1 | 6 | ADAPTED | tests/test_patrol_grid.py :: test_release |
+| `test_ParamGraphEnvelope_Copy.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
+| `test_ParamGraphEnvelope_Paste.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
+| `test_ParamQuat32_Copy.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
+| `test_ParamQuat32_Paste.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
+| `test_ParamReal32x9_Copy.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
+| `test_ParamReal32x9_Paste.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
+| `test_ParamReal64x3_Copy.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
+| `test_ParamReal64x3_Paste.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
+| `test_ParamString_Paste.py` | 1 | 4 | ADAPTED | tests/test_level_param.py :: test_string_ops |
+| `test_ParamType_Free.py` | 1 | 4 | ADAPTED | tests/test_param_param.py :: test_type_free |
+| `test_ParamVarString_Copy.py` | 1 | 4 | ADAPTED | tests/test_level_param.py :: test_var_string_copy_size |
+| `test_ParamVarString_Paste.py` | 1 | 6 | ADAPTED | tests/test_level_param.py :: test_var_string_paste |
+| `test_ParamVarString_Size.py` | 1 | 4 | ADAPTED | tests/test_level_param.py :: test_var_string_copy_size |
+| `test_Param_Init.py` | 1 | 2 | ADAPTED | tests/test_param_param.py :: test_param_init |
+| `test_PhysicsObjType_Get.py` | 1 | 5 | ADAPTED | tests/test_physobj_type.py :: test_get |
+| `test_Profile_GetKeys.py` | 1 | 3 | ADAPTED | tests/test_profile.py :: test_getters |
+| `test_QCube_AddCallback.py` | 1 | 6 | ADAPTED | tests/test_lod_qcube.py :: test_add_callback |
+| `test_QCube_FlushCache.py` | 1 | 4 | ADAPTED | tests/test_lod_qcube.py :: test_flush_cache |
+| `test_RainDynCubeObj_GetHits.py` | 1 | 6 | ADAPTED | tests/test_graphnode_rain.py :: test_get_hits |
+| `test_Script_PopWarningLevel.py` | 1 | 5 | ADAPTED | tests/test_script.py :: test_pop_warning_level |
+| `test_ScrollListBox_Clear.py` | 1 | 4 | ADAPTED | tests/test_menu.py :: test_scroll_listbox_clear |
+| `test_SkyDome_InitIndices.py` | 1 | 4 | ADAPTED | tests/test_terredit_sky.py :: test_init_indices |
+| `test_Smoke_Create.py` | 1 | 4 | ADAPTED | tests/test_fxobj_smoke.py :: test_create |
+| `test_SoundDefGraph_Find.py` | 1 | 6 | INDEPENDENT_IMPLEMENTATION | tests/test_animtrig_sound.py :: find |
+| `test_SoundDefGroup_Create.py` | 1 | 4 | ADAPTED | tests/test_animtrig_sound.py :: test_create |
+| `test_SoundDefGroup_SetPos.py` | 1 | 3 | ADAPTED | tests/test_animtrig_sound.py :: test_set_pos |
+| `test_SoundDefSound_Find.py` | 1 | 6 | INDEPENDENT_IMPLEMENTATION | tests/test_animtrig_sound.py :: find |
+| `test_SoundDefTriggerOnce_Find.py` | 1 | 6 | INDEPENDENT_IMPLEMENTATION | tests/test_animtrig_sound.py :: find |
+| `test_SoundDef_SetPos.py` | 1 | 3 | ADAPTED | tests/test_define.py :: test_setters |
+| `test_Sound_InitLists.py` | 1 | 3 | ADAPTED | tests/test_sound.py :: test_init_lists |
+| `test_Sound_Shutdown.py` | 1 | 2 | ADAPTED | tests/test_sound.py :: test_shutdown |
+| `test_SplineCache_Remove.py` | 1 | 5 | ADAPTED | tests/test_spline.py :: test_cache_remove |
+| `test_SplinePath_Create.py` | 1 | 3 | ADAPTED | tests/test_spline.py :: test_create |
+| `test_SplinePath_RemoveNode.py` | 1 | 7 | ADAPTED | tests/test_nodereg_spline.py :: test_remove |
+| `test_StatusMessageScreen_Clear.py` | 1 | 4 | ADAPTED | tests/test_menu.py :: test_status_message_screen |
+| `test_StatusMessageScreen_Create.py` | 1 | 4 | ADAPTED | tests/test_menu.py :: test_status_message_screen |
+| `test_TaskType_Free.py` | 3 | 5 | ADAPTED | tests/test_task.py :: test_type_free |
+| `test_TaskType_WarnLeaks.py` | 1 | 2 | ADAPTED | tests/test_task.py :: test_warn_leaks |
+| `test_Task_GetId.py` | 1 | 5 | ADAPTED | tests/test_level_level.py :: test_get_id |
+| `test_TerrainLightMap_Create.py` | 1 | 4 | ADAPTED | tests/test_graphnode_lightmap.py :: test_create |
+| `test_TerrainLightMap_Show.py` | 1 | 6 | ADAPTED | tests/test_graphnode_lightmap.py :: test_show |
+| `test_TextureModifier_Collect.py` | 1 | 5 | ADAPTED | tests/test_editcam_texmod.py :: test_enter_leave |
+| `test_TextureModifier_Create.py` | 1 | 4 | ADAPTED | tests/test_editcam_texmod.py :: test_create |
+| `test_VarString_ParseId.py` | 1 | 22 | ADAPTED | tests/test_param_varstring.py :: test_parse_id |
+| `test_ViewSlot_Free.py` | 1 | 4 | ADAPTED | tests/test_viewslot.py :: test_free |
+| `test_WeaponType_GetAmmoEnum.py` | 1 | 4 | ADAPTED | tests/test_weapon_type.py :: test_event_getters |
+| `test_WeaponType_GetIdEnum.py` | 1 | 4 | ADAPTED | tests/test_weapon_type.py :: test_event_getters |
+| `test_WeaponType_GetSightEnum.py` | 1 | 4 | ADAPTED | tests/test_weapon_type.py :: test_event_getters |
+
+#### Remaining uncovered manifest names (16)
+
+These names were not given new dedicated files because reliable US oracle state could not be built for their meaningful paths without additional fixtures or active source: 
+- `AnimTask_Seek`: Needs a full animation-task/handler graph and AnimTask_Step side effects; not yet ported to a valid US fixture.
+- `BoneObj_Free`: Needs real BoneObj/skeleton pool allocations and adapter state.
+- `BoneObj_FreeSkeleton`: Needs real BoneObj/skeleton pool allocations and adapter state.
+- `BoneObj_GetEvents`: Needs real BoneObj skeleton/event data and animation pools.
+- `CutScene_Cleanup`: Calls inactive Task_Delete on four optional task pointers; only the all-zero early path is trivial and no portable fixture exists.
+- `Direct3DRender_InitModels`: Nonzero mesh batches invoke MeshBatch_Flush, which faults in baseline synthetic state; zero-count state is only a no-op.
+- `DynCube_UpdateSlotCounts`: Needs a populated DynCube tree and handler-change version state.
+- `Game_FreeSprites`: Needs real sprite allocations/list entries so Sprite_Free receives valid objects.
+- `Game_FreeTextures`: Needs real texture allocations/list entries so Texture_Free receives valid objects.
+- `MenuLoader_Changed`: Calls Game_Get/Device_Find/MenuManager_New/Task_Delete and needs full menu/device state.
+- `NodeCriteria_Unregister`: Nonzero masks call Script_UnregisterSymbol -> inactive Script_DeleteSymbol and fault with signal_10; mask 0 alone is not meaningful coverage, so the file was removed.
+- `RainObj_AllocDrops`: Calls Mem_GetMode/Mem_Alloc and needs a real allocator-mode setup.
+- `SectorObject_Create`: Grouped baseline setup causes an invalid memory read/signal_10; needs rigid/collision initialization.
+- `TerrainLightMap_Delete`: Needs full terrain lightmap/task ownership state and delete callbacks.
+- `TextureModifier_Enter`: Needs edit-camera texture modifier and render target state.
+- `TextureModifier_Leave`: Needs edit-camera texture modifier and render target state.
+
 
 ## Full module table
 
