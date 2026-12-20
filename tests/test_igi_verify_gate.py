@@ -227,6 +227,34 @@ def test_cli_failed_differential_test_fails(tmp_path):
     assert any("deliberate" in item["message"] for item in diff["evidence"]["failed_items"])
 
 
+def test_cli_inactive_host_function_is_blocked_not_pass(tmp_path):
+    man = build_root(tmp_path)
+    inactive_test = tmp_path / "tests" / "test_inactive_active_table.py"
+    inactive_test.parent.mkdir(parents=True, exist_ok=True)
+    inactive_test.write_text(
+        "def test_missing_from_active_table():\n"
+        "    raise KeyError(\"'Alias_Clear is not in the active src/ C11 table'\")\n"
+    )
+
+    proc, data = run_cli(
+        tmp_path, "--pytest-targets", str(inactive_test),
+        "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    # Build/active-table inconsistency is BLOCKED-incomplete (exit 2): never a
+    # pass (0), and distinct from a real behavior-mismatch FAIL (exit 1).
+    assert proc.returncode == 2, proc.stdout + proc.stderr
+    assert data["overall_status"] == "BLOCKED"
+    diff = find_check(data, "differential")
+    assert diff["status"] == "BLOCKED"
+    # The pytest error is still counted/visible, not erased or called a pass.
+    assert diff["evidence"]["failed"] >= 1
+    assert "Alias_Clear" in diff["evidence"].get("missing_active_functions", [])
+    assert diff.get("needed_input")
+    passed_ids = {c["id"] for c in data["checks"] if c["status"] == "PASS"}
+    assert "differential" not in passed_ids
+
+
 def test_cli_unavailable_exe_is_blocked_and_never_passes(tmp_path):
     man = build_root(tmp_path)
 
