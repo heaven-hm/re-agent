@@ -276,6 +276,20 @@ def plan_to_input(plan: list[dict]) -> str:
     return ",".join(out)
 
 
+def crash_details(text: str) -> dict:
+    """Everything lldb printed after the stop: reason, frames, registers, raw tail."""
+    m = re.search(r"stop reason = ([^\n]+)", text)
+    if not m:
+        return {}
+    tail = text[m.start():]
+    return {
+        "stop_reason": m.group(1).strip(),
+        "frames": re.findall(r"(?m)^\s*frame #\d+: .*$", tail)[:20],
+        "registers": re.findall(r"(?m)^\s+(?:pc|sp|fp|lr|x\d+) = 0x[0-9a-f]+.*$", tail)[:48],
+        "raw_tail": tail[-4000:],
+    }
+
+
 # ---- one run -------------------------------------------------------------------
 def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
              level: int | None, level_arg: str, game_args: list[str], seconds: int,
@@ -328,9 +342,11 @@ def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
                             "detail": f"no log output for {idle:.0f}s before the deadline",
                             "log": str(log_path), "seconds": round(time.time() - started, 1),
                             "input": sent}
-        status, detail = base.classify(log_path.read_text(errors="replace"), timed_out)
+        text = log_path.read_text(errors="replace")
+        status, detail = base.classify(text, timed_out)
         return {"mode": mode, "level": level, "status": status, "detail": detail,
-                "log": str(log_path), "seconds": round(time.time() - started, 1), "input": sent}
+                "log": str(log_path), "seconds": round(time.time() - started, 1),
+                "input": sent, "crash": crash_details(text)}
     finally:
         ini.write_text(original)
 
@@ -437,9 +453,11 @@ def main(argv: list[str] | None = None) -> int:
             run_dir.mkdir(parents=True, exist_ok=True)
             ini_copy = run_dir / "igi.ini"
             ini_copy.write_text(ini.read_text())
-            return run_once(lldb, args.binary, args.game_dir, ini_copy, mode, level,
-                            args.level_arg, args.game_arg, args.seconds, lldb_cmds, plan,
-                            args.out_dir, run_dir, hang_after, input_method)
+            res = run_once(lldb, args.binary, args.game_dir, ini_copy, mode, level,
+                           args.level_arg, args.game_arg, args.seconds, lldb_cmds, plan,
+                           args.out_dir, run_dir, hang_after, input_method)
+            (run_dir / "result.json").write_text(json.dumps(res, indent=2) + "\n")
+            return res
         print(f"== level {level or '-'} run {rep + 1}: {', '.join(args.modes)} "
               f"({'parallel x' + str(jobs) if jobs > 1 else 'sequential'}) ...", flush=True)
         with ThreadPoolExecutor(max_workers=max(1, min(jobs, len(args.modes)))) as ex:
@@ -447,6 +465,9 @@ def main(argv: list[str] | None = None) -> int:
             for fut in futures:
                 res = fut.result()
                 results.append(res)
+                if args.json:
+                    args.json.parent.mkdir(parents=True, exist_ok=True)
+                    args.json.write_text(json.dumps(results, indent=2) + "\n")
                 print(f"   {res['mode']:<8} {res['status']}: {res['detail']} ({res['seconds']}s)",
                       flush=True)
                 if args.stop_on_crash and res["status"] == "crash":
