@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Advanced scratch harness: all levels, all execution modes, scripted input.
+
+Fully modular: every setting can come from an INI file, the command line, or
+both (the command line wins). See ``scratch/config.ini`` for the documented
+sections ``[paths]``, ``[run]``, ``[input]``, ``[hold]`` and ``[mouse]``.
+
+    # everything from the config file
+    scratch/.venv/bin/python scratch/advanced_lldb_test.py --config scratch/config.ini
+
+    # override pieces on the command line
+    scratch/.venv/bin/python scratch/advanced_lldb_test.py --config scratch/config.ini \
+        --levels 5 --modes hybrid --seconds 30 --stop-on-crash
+
+    # print the merged plan without launching anything
+    scratch/.venv/bin/python scratch/advanced_lldb_test.py --config scratch/config.ini --dry-run
+"""
+from __future__ import annotations
+
+import argparse
+import configparser
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "tools"))
+import lldb_mode_test as base  # noqa: E402
+
+DEFAULT_CONFIG = REPO / "scratch" / "config.ini"
+DEFAULT_PLAN = [
+    {"type": "wait", "seconds": 6},
+    {"type": "key", "key": "escape", "hold": 0.1},
+    {"type": "wait", "seconds": 1},
+    {"type": "key", "key": "w", "hold": 0.5},
+    {"type": "key", "key": "a", "hold": 0.5},
+    {"type": "key", "key": "s", "hold": 0.5},
+    {"type": "key", "key": "d", "hold": 0.5},
+    {"type": "key", "key": "up", "hold": 0.3},
+    {"type": "key", "key": "left", "hold": 0.3},
+    {"type": "key", "key": "down", "hold": 0.3},
+    {"type": "key", "key": "right", "hold": 0.3},
+    {"type": "key", "key": "e", "hold": 0.2},
+    {"type": "mouse", "button": "lmb", "x": 640, "y": 360, "clicks": 1},
+    {"type": "mouse", "button": "rmb", "x": 640, "y": 360, "clicks": 1},
+]
+KEY_CODES = {"escape": 53, "up": 126, "down": 125, "left": 123, "right": 124,
+             "space": 49, "return": 36, "tab": 48, "shift": 56}
+MOUSE_EVENTS = {"lmb": ("kCGEventLeftMouseDown", "kCGEventLeftMouseUp", "kCGMouseButtonLeft"),
+                "rmb": ("kCGEventRightMouseDown", "kCGEventRightMouseUp", "kCGMouseButtonRight")}
+
+
+# ---- config -----------------------------------------------------------------
+def load_config(path: Path | None) -> configparser.ConfigParser | None:
+    if path is None or not path.is_file():
+        return None
+    cp = configparser.ConfigParser(inline_comment_prefixes=("#", ";"), interpolation=None)
+    cp.read(path)
+    return cp
+
+
+def split_list(value: str | None) -> list[str]:
+    return [v for v in re.split(r"[,\s]+", value or "") if v]
+
+
+def split_lines(value: str | None) -> list[str]:
+    return [v.strip() for v in (value or "").splitlines() if v.strip()]
+
+
+def parse_levels(spec: list[str]) -> list[int]:
+    out: list[int] = []
+    for item in spec:
+        if "-" in item:
+            lo, hi = item.split("-", 1)
+            out.extend(range(int(lo), int(hi) + 1))
+        else:
+            out.append(int(item))
+    return out
+
+
+def plan_from_config(cp: configparser.ConfigParser) -> list[dict]:
+    settle = cp.getfloat("input", "settle", fallback=6.0)
+    order = split_list(cp.get("input", "order", fallback=""))
+    holds = cp["hold"] if cp.has_section("hold") else {}
+    mouse = cp["mouse"] if cp.has_section("mouse") else {}
+    plan: list[dict] = [{"type": "wait", "seconds": settle}]
+    for item in order:
+        if item in mouse:
+            x, y, clicks = (int(v) for v in mouse[item].split(","))
+            plan.append({"type": "mouse", "button": item, "x": x, "y": y, "clicks": clicks})
+        else:
+            plan.append({"type": "key", "key": item, "hold": float(holds.get(item, 0.2))})
+            plan.append({"type": "wait", "seconds": 0.2})
+    return plan
+
+
+def load_plan(path: Path | None) -> list[dict]:
+    return list(DEFAULT_PLAN) if path is None else json.loads(path.read_text())
+
+
+# ---- input injection ----------------------------------------------------------
+def osascript(script: str) -> bool:
+    p = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
+    if p.returncode != 0:
+        msg = p.stderr.strip().splitlines()[-1] if p.stderr.strip() else "osascript failed"
+        print(f"   input warning: {msg}", file=sys.stderr)
+        return False
+    return True
+
+
+def activate_game() -> bool:
+    return osascript('tell application "System Events" to set frontmost of '
+                     '(first process whose name is "igi1") to true')
+
+
+def send_key(key: str, hold: float) -> bool:
+    if key.lower() in KEY_CODES:
+        return osascript(f'tell application "System Events" to key code {KEY_CODES[key.lower()]}')
+    if hold > 0:
+        ok = osascript(f'tell application "System Events" to key down "{key}"')
+        time.sleep(hold)
+        return osascript(f'tell application "System Events" to key up "{key}"') and ok
+    return osascript(f'tell application "System Events" to keystroke "{key}"')
+
+
+def send_mouse(button: str, x: int, y: int, clicks: int) -> bool:
+    down, up, btn = MOUSE_EVENTS[button.lower()]
+    code = (
+        "import time, Quartz\n"
+        f"for _ in range({clicks}):\n"
+        f"    Quartz.CGEventPost(Quartz.kCGHIDEventTap, Quartz.CGEventCreateMouseEvent(None, Quartz.{down}, ({x}, {y}), Quartz.{btn}))\n"
+        "    time.sleep(0.05)\n"
+        f"    Quartz.CGEventPost(Quartz.kCGHIDEventTap, Quartz.CGEventCreateMouseEvent(None, Quartz.{up}, ({x}, {y}), Quartz.{btn}))\n"
+        "    time.sleep(0.1)\n"
+    )
+    p = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+    if p.returncode != 0:
+        print("   input warning: mouse events need pyobjc Quartz "
+              "(use scratch/.venv/bin/python)", file=sys.stderr)
+        return False
+    return True
+
+
+KEY_QUARTZ = {"escape": 53, "w": 13, "a": 0, "s": 1, "d": 2, "e": 14,
+              "up": 126, "down": 125, "left": 123, "right": 124,
+              "space": 49, "return": 36, "tab": 48, "shift": 56}
+
+
+def child_pid(parent: int) -> int | None:
+    """The game process is the child lldb spawned."""
+    try:
+        out = subprocess.check_output(["pgrep", "-P", str(parent)], text=True).split()
+        return int(out[0]) if out else None
+    except (subprocess.CalledProcessError, ValueError):
+        return None
+
+
+def send_key_to_pid(pid: int, key: str, hold: float) -> bool:
+    """Post the key straight to the game process (no focus needed) via Quartz."""
+    code = KEY_QUARTZ.get(key.lower())
+    if code is None:
+        return False
+    helper = (
+        "import time, Quartz\n"
+        f"pid, code, hold = {pid}, {code}, {hold or 0.05}\n"
+        "ev = Quartz.CGEventCreateKeyboardEvent(None, code, True)\n"
+        "Quartz.CGEventPostToPid(pid, ev); Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)\n"
+        "time.sleep(hold)\n"
+        "ev = Quartz.CGEventCreateKeyboardEvent(None, code, False)\n"
+        "Quartz.CGEventPostToPid(pid, ev); Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)\n"
+    )
+    return subprocess.run([sys.executable, "-c", helper], capture_output=True).returncode == 0
+
+
+def terminate_tree(proc: subprocess.Popen, game_pid: int | None) -> None:
+    """Gracefully stop lldb and the game it spawned (TERM, then KILL)."""
+    try:
+        pgid = os.getpgid(proc.pid)
+    except ProcessLookupError:
+        pgid = None
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        for killer in ((lambda: os.killpg(pgid, sig)) if pgid is not None else None,
+                       (lambda: os.kill(game_pid, sig)) if game_pid else None):
+            if killer is None:
+                continue
+            try:
+                killer()
+            except ProcessLookupError:
+                pass
+        try:
+            proc.wait(timeout=3)
+            break
+        except subprocess.TimeoutExpired:
+            continue
+    proc.wait()
+
+
+# ---- one run -------------------------------------------------------------------
+def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
+             level: int | None, level_arg: str, game_args: list[str], seconds: int,
+             lldb_cmds: list[str], plan: list[dict], out_dir: Path) -> dict:
+    original = ini.read_text()
+    log_path = out_dir / f"{datetime.now():%Y%m%d-%H%M%S}-{mode}-L{level or 0}.log"
+    gargs = ([level_arg.format(level=level)] if level is not None else []) + game_args
+    try:
+        base.set_ini_mode(ini, mode)
+        cmd = [lldb, "-b", "-o", "settings set target.run-args " + " ".join([str(game_dir), *gargs]),
+               "-o", "run", *sum((["-o", c] for c in lldb_cmds), []),
+               "-o", "thread backtrace all", "-o", "quit", "--", str(binary)]
+        started = time.time()
+        sent: list[str] = []
+        with log_path.open("w") as log:
+            proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            timeline, fired, target_pid = 0.0, False, None
+            for action in plan:
+                if action["type"] == "wait":
+                    timeline += float(action.get("seconds", 0))
+                    continue
+                remain = timeline - (time.time() - started)
+                if remain > 0:
+                    time.sleep(remain)
+                if proc.poll() is not None:
+                    break
+                if not fired:
+                    focused = activate_game()
+                    target_pid = child_pid(proc.pid)
+                    sent.append(f"focus:{'ok' if focused else 'fail'}/pid:{target_pid or '-'}")
+                    fired = True
+                kind = action["type"]
+                if kind == "key":
+                    hold = float(action.get("hold", 0))
+                    if target_pid and send_key_to_pid(target_pid, action["key"], hold):
+                        sent.append(f"key:{action['key']}:pid-ok")
+                    else:
+                        ok = send_key(action["key"], hold)
+                        sent.append(f"key:{action['key']}:{'ok' if ok else 'fail'}")
+                elif kind == "text":
+                    ok = osascript(f'tell application "System Events" to keystroke "{action["value"]}"')
+                    sent.append(f"text:{action['value']}:{'ok' if ok else 'fail'}")
+                elif kind == "mouse":
+                    ok = send_mouse(action["button"], int(action.get("x", 640)),
+                                    int(action.get("y", 360)), int(action.get("clicks", 1)))
+                    sent.append(f"mouse:{action['button']}:{'ok' if ok else 'fail'}")
+            deadline = started + seconds
+            timed_out = False
+            while proc.poll() is None and time.time() < deadline:
+                time.sleep(0.2)
+            if proc.poll() is None:
+                timed_out = True
+                terminate_tree(proc, target_pid)
+        status, detail = base.classify(log_path.read_text(errors="replace"), timed_out)
+        return {"mode": mode, "level": level, "status": status, "detail": detail,
+                "log": str(log_path), "seconds": round(time.time() - started, 1), "input": sent}
+    finally:
+        ini.write_text(original)
+
+
+# ---- CLI ------------------------------------------------------------------------
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config", type=Path, default=DEFAULT_CONFIG,
+                    help=f"INI config (default: {DEFAULT_CONFIG})")
+    ap.add_argument("--levels", nargs="+", default=None, help="e.g. 5, 1-14, or several")
+    ap.add_argument("--level-arg", default=None, help="token template (default Level{level})")
+    ap.add_argument("--game-arg", action="append", default=[])
+    ap.add_argument("--modes", nargs="+", default=None,
+                    choices=["original", "hybrid", "native"])
+    ap.add_argument("--seconds", type=int, default=None)
+    ap.add_argument("--plan", type=Path, default=None, help="JSON input plan")
+    ap.add_argument("--input-ini", type=Path, default=None, help="INI input plan only")
+    ap.add_argument("--no-input", action="store_true")
+    ap.add_argument("--repeat", type=int, default=None)
+    ap.add_argument("--game-dir", type=Path, default=None)
+    ap.add_argument("--binary", type=Path, default=None)
+    ap.add_argument("--ini", type=Path, default=None)
+    ap.add_argument("--lldb", default=None)
+    ap.add_argument("-o", "--lldb-command", action="append", default=[])
+    ap.add_argument("--out-dir", type=Path, default=None)
+    ap.add_argument("--stop-on-crash", action="store_true")
+    ap.add_argument("--json", type=Path, default=None)
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args(argv)
+
+    cp = load_config(args.config)
+    get = (lambda s, k, d=None: cp.get(s, k) if cp and cp.has_option(s, k) else d)
+
+    args.game_dir = args.game_dir or Path(get("paths", "game_dir", str(base.DEFAULT_GAME))).expanduser()
+    args.binary = args.binary or Path(get("paths", "binary", str(base.DEFAULT_BINARY)))
+    args.ini = args.ini or (Path(get("paths", "ini")).expanduser() if get("paths", "ini") else None)
+    args.lldb = args.lldb or get("paths", "lldb")
+    args.out_dir = args.out_dir or Path(get("run", "out_dir", str(REPO / "scratch" / "reports")))
+    args.seconds = args.seconds if args.seconds is not None else int(get("run", "seconds", 20))
+    args.repeat = args.repeat if args.repeat is not None else int(get("run", "repeat", 1))
+    args.modes = args.modes or split_list(get("run", "modes", "original hybrid native"))
+    args.level_arg = args.level_arg or get("run", "level_arg", "Level{level}")
+    levels_spec = args.levels or split_list(get("run", "levels", ""))
+    args.stop_on_crash = args.stop_on_crash or str(get("run", "stop_on_crash", "false")).lower() in ("1", "true", "yes", "on")
+    args.json = args.json or (Path(get("run", "json")).expanduser() if get("run", "json") else None)
+    lldb_cmds = list(args.lldb_command)
+    if cp and cp.has_option("run", "lldb_command"):
+        lldb_cmds = split_lines(cp.get("run", "lldb_command")) + lldb_cmds
+
+    if args.no_input:
+        plan: list[dict] = []
+    elif args.plan:
+        plan = load_plan(args.plan)
+    elif cp and cp.has_section("input"):
+        plan = plan_from_config(cp)
+    elif args.input_ini:
+        plan = plan_from_config(load_config(args.input_ini))
+    else:
+        plan = load_plan(None)
+
+    ini = args.ini or args.game_dir / "igi.ini"
+    lldb = base.find_lldb(args.lldb)
+    levels: list[int | None] = parse_levels(levels_spec) if levels_spec else [None]
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    runs = [(m, lv) for lv in levels for m in args.modes for _ in range(max(args.repeat, 1))]
+
+    print(f"config={args.config if cp else '(none)'}\nlldb={lldb}\nbinary={args.binary}\ngame={args.game_dir}\nini={ini}")
+    print(f"levels={levels}\nmodes={args.modes}\nruns={len(runs)} x {args.seconds}s")
+    print(f"plan actions={len(plan)} ({' '.join(a['type'] + ':' + str(a.get('key', a.get('button', ''))) for a in plan) or 'none'})")
+    print(f"lldb commands={lldb_cmds or '(none)'}\n")
+
+    if args.dry_run:
+        for mode, level in runs[:6]:
+            gargs = ([args.level_arg.format(level=level)] if level is not None else []) + args.game_arg
+            print(f"  {mode:<8} L{level or 0:<3} lldb -b -o 'settings set target.run-args {args.game_dir} {' '.join(gargs)}' -o run ...")
+        print(f"  ... {len(runs)} runs total")
+        return 0
+
+    if not ini.is_file() or not args.binary.is_file():
+        print(f"error: missing {ini if not ini.is_file() else args.binary}", file=sys.stderr)
+        return 2
+
+    results = []
+    for mode, level in runs:
+        print(f"== {mode} level {level or '-'} ...", flush=True)
+        res = run_once(lldb, args.binary, args.game_dir, ini, mode, level, args.level_arg,
+                       args.game_arg, args.seconds, lldb_cmds, plan, args.out_dir)
+        results.append(res)
+        print(f"   {res['status']}: {res['detail']} ({res['seconds']}s) input={' '.join(res['input']) or 'none'}")
+        if args.stop_on_crash and res["status"] == "crash":
+            break
+
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps(results, indent=2) + "\n")
+    print("\n== summary")
+    for r in results:
+        print(f"  {r['mode']:<8} L{r['level'] or 0:<3} {r['status']:<7} {r['detail']}")
+    crashes = sum(r["status"] == "crash" for r in results)
+    print(f"\n{len(results)} runs, {crashes} crash(es)")
+    return 1 if crashes else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
