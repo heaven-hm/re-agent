@@ -33,7 +33,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import lldb_mode_test as base  # noqa: E402
 
-DEFAULT_CONFIG = REPO / "scratch" / "config.ini"
+DEFAULT_CONFIG = REPO / "scripts" / "config.ini"
 DEFAULT_PLAN = [
     {"type": "wait", "seconds": 6},
     {"type": "key", "key": "escape", "hold": 0.1},
