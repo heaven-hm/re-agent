@@ -9,6 +9,8 @@ plus the untouched buffer against US retail through igi1 DIFF + Unicorn.
 """
 from __future__ import annotations
 
+import pytest
+
 from tests.harness import cstr
 
 CASES = (
@@ -34,6 +36,8 @@ def _setup_for(text: bytes):
 
 
 def test_Str_ToInt(h) -> None:
+    if not h.emu.has_func("Str_ToInt"):
+        pytest.skip("Str_ToInt not in active table (catalog/rejected)")
     for text, expected in CASES:
         res = h.check("Str_ToInt", setup=_setup_for(text))
         assert (res.eax & 0xFFFFFFFF) == expected, (

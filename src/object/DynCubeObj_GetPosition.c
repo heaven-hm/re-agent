@@ -13,10 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "object.h"
-
 /* Byte offset of the embedded position inside a dynamic-cube object. */
 #define DYN_CUBE_POSITION_OFFSET 0x20
+
+#include "object.h"
 
 int32_t DynCubeObj_GetPosition(int32_t object)
 {

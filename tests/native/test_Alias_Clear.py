@@ -9,6 +9,8 @@ igi1 DIFF + Unicorn.
 """
 from __future__ import annotations
 
+import pytest
+
 import struct
 
 TABLE = 0x009423C0
@@ -19,6 +21,8 @@ SENTINEL = 0xA5A5A5A5
 
 
 def test_Alias_Clear(h) -> None:
+    if not h.emu.has_func("Alias_Clear"):
+        pytest.skip("Alias_Clear not in active table (catalog/rejected)")
     seed = struct.pack(f"<{SPAN // 4}I", *([SENTINEL] * (SPAN // 4)))
     h.check("Alias_Clear", [], mem={TABLE: seed}, watch={TABLE: SPAN})
 

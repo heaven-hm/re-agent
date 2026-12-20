@@ -13,10 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "config.h"
-
 /* Number of bindable actions the input configuration knows about. */
 #define CONFIG_ACTION_COUNT 0x1b
+
+#include "config.h"
 
 int Config_GetActionCount(void)
 {
