@@ -98,11 +98,15 @@ jobs:
           fi
 
           if [ "$rc" = "2" ]; then
+            if [ "${{ steps.exe.outputs.found }}" = "true" ]; then
+              echo "::error::Strict gate incomplete (rc=2) on an exe/igi1-present runner. Report-only leniency applies ONLY to a missing proprietary IGI.EXE (exe found != true); an inactive-table/skipped/blocked leg with a built host must fail (AGENTS.md section 14)."
+              exit 2
+            fi
             echo "::warning::Strict differential gate BLOCKED in public CI: US retail IGI.EXE and/or built igi1 unavailable. Portable static gates and the gate self-tests passed; the original-x86-vs-C11 differential leg did NOT run and is NOT a pass. Provide IGI_EXE plus a built igi1 on a protected runner for full fail-closed enforcement (issue #39). Branch protection is not enabled until that runner exists."
-            # Issue #39 explicitly allows report-only/non-blocking CI initially for
-            # the missing-proprietary-exe environmental case. The gate itself stays
-            # fail-closed (it exits 2 and reports BLOCKED); this CI handler is the
-            # only leniency and never applies to a real failure (rc=1).
+            # Issue #39 allows report-only/non-blocking CI initially ONLY for the
+            # missing-proprietary-exe environmental case (steps.exe found != true).
+            # The gate itself stays fail-closed (rc=2/BLOCKED); this handler never
+            # masks a real failure (rc=1) nor an incomplete run on an exe-present runner.
             exit 0
           fi
 
