@@ -20,7 +20,16 @@ int ModelLod_GetAttachCount(ModelLod * lod)
 {
   rt_native_method_enter(0x004D0D10u, "ModelLod_GetAttachCount", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lod)));
   GuestModelLod *self = (GuestModelLod *)igi_ptr((uintptr_t)(lod));
+  if (self == NULL || self->mesh == 0) {
+    /* Crash hardening, not retail behaviour: retail dereferences the chain
+     * unconditionally and faults when a lod has no mesh. A lod without a mesh
+     * has no attachment points, so report zero instead of aborting the load. */
+    return 0;
+  }
   GuestMesh *mesh = (GuestMesh *)igi_ptr(self->mesh);
+  if (mesh->header == 0) {
+    return 0;
+  }
   GuestMeshHeader *header = (GuestMeshHeader *)igi_ptr(mesh->header);
   return (int)header->attachCount;
 
