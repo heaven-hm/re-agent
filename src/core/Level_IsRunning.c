@@ -20,7 +20,7 @@ uint32_t Level_IsRunning(void)
 {
   rt_native_method_enter(0x004F1160u, "Level_IsRunning", 0u);
   const GuestLevelRunFlags *flags =
-      (const GuestLevelRunFlags *)(g_mem + US_LEVEL_RUN_FLAGS_ADDR);
+      ((const GuestLevelRunFlags *)igi_ptr((uintptr_t)((g_mem + US_LEVEL_RUN_FLAGS_ADDR))));
   if (flags->flagBE == 0 && flags->flagBD != 0) {
     return 0;
   }

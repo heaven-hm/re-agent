@@ -19,6 +19,6 @@
 void Level_Delete(void)
 {
   rt_native_method_enter(0x004F0610u, "Level_Delete", 0u);
-  *(uint32_t *)(g_mem + US_LEVEL_HANDLE_ADDR) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((g_mem + US_LEVEL_HANDLE_ADDR)))) = 0;
   return;
 }

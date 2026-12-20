@@ -20,7 +20,7 @@ uint32_t Movie_IsPlaying(void)
 {
   rt_native_method_enter(0x00491220u, "Movie_IsPlaying", 0u);
   const GuestMoviePlayFlags *flags =
-      (const GuestMoviePlayFlags *)(g_mem + US_MOVIE_PLAY_FLAGS_ADDR);
+      ((const GuestMoviePlayFlags *)igi_ptr((uintptr_t)((g_mem + US_MOVIE_PLAY_FLAGS_ADDR))));
   if (flags->flag71 == 0 && flags->flag70 == 0) {
     return 0;
   }
