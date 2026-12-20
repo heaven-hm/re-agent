@@ -15,11 +15,18 @@
  */
 #include "script.h"
 
+#define US_QSC_OPCODE_TABLE 0x00A43EE0u /* 5 uint32 fields per opcode record */
+#define US_QSC_OPCODE_STRIDE 0x14
+#define US_QSC_OPCODE_SIZE   0x13
+
 void QscGen_WriteOpcode(int intValue, void * dataPtr)
 {
+  rt_native_method_enter(0x004BBF40u, "QscGen_WriteOpcode", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   int32_t opcode = (int32_t)(intValue);
   uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
-  File_Write(((void *)igi_ptr((uintptr_t)(filePtr))),&globalData_00a43ee0 + opcode * 5,0x13);
+  File_Write(((void *)igi_ptr((uintptr_t)(filePtr))),
+             ((void *)igi_ptr((uintptr_t)(US_QSC_OPCODE_TABLE + opcode * US_QSC_OPCODE_STRIDE))),
+             US_QSC_OPCODE_SIZE);
   return;
 
 }
