@@ -118,8 +118,9 @@ def osascript(script: str) -> bool:
 
 def activate_game(pid: int | None = None) -> bool:
     if pid:
-        return osascript('tell application "System Events" to set frontmost of '
-                         f'(first process whose unix id is {pid}) to true')
+        if osascript('tell application "System Events" to set frontmost of '
+                     f'(first process whose unix id is {pid}) to true'):
+            return True
     return osascript('tell application "System Events" to set frontmost of '
                      '(first process whose name is "igi1") to true')
 
