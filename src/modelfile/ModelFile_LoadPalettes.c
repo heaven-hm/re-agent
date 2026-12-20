@@ -15,51 +15,39 @@
  */
 #include "modelfile.h"
 
+#define US_MODELFILE_SYMBOL_BUF 0x00A4EC6Cu /* data-symbol scratch buffer */
+#define US_MODELFILE_PALETTE_ARG_ADDR 0x00A4ED6Cu /* second formatter buffer */
+#define US_MODELFILE_PALETTE_CHUNK 0x50414C46u /* "FLAP" */
+
 void ModelFile_LoadPalettes(ModelFile * modelFile)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(modelFile));
-  int32_t intValue1;
-  int32_t intValue2;
-  int32_t * ptrVal3;
-  uint32_t alloc;
-  uint32_t uintValue5;
-  int32_t intValue6;
-  int32_t * ptrVal7;
+  uint8_t *file = (uint8_t *)igi_ptr((uintptr_t)modelFile);
+  uint32_t chunk = (uint32_t)Mtp_FindChunk((const void *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((file + 8)))))),
+                                          US_MODELFILE_PALETTE_CHUNK, (unsigned int *)0);
+  int32_t count = *(int32_t *)igi_ptr((uintptr_t)chunk);
+  uint32_t nameCursor = chunk + 4;
+  int32_t entryIndex;
+  uint32_t paletteOffset = 0;
 
-  intValue2 = filePtr;
-  intValue6 = 0;
-  ptrVal3 = (int32_t *)Mtp_FindChunk((const void *)(uintptr_t)(*(uint32_t *)(filePtr + 8)), (unsigned int)(0x50414c46), (unsigned int *)(uintptr_t)(0));
-  intValue1 = *ptrVal3;
-  *(int32_t *)(filePtr + 0x44) = intValue1;
-  if (intValue1 < 1) {
-    *(uint32_t *)(filePtr + 0x3c) = 0;
+  *((int32_t *)igi_ptr((uintptr_t)((file + 0x44)))) = count;
+  if (count < 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)((file + 0x3c)))) = 0;
+    return;
   }
-  else {
-    alloc = Mem_Alloc(intValue1 * 0xc,4);
-    ptrVal3 = ptrVal3 + 1;
-    *(uint32_t *)(filePtr + 0x3c) = alloc;
-    if (0 < intValue1) {
-      filePtr = intValue1;
-      do {
-        Game_DataSymbolLoad(&globalData_00a4ec6c,string_spalettes_s_pal_00548338,&globalData_00a4ed6c,ptrVal3);
-        Palette_Load((Palette *)(uintptr_t)(*(int32_t *)(intValue2 + 0x3c) + intValue6), (const char *)(uintptr_t)(&globalData_00a4ec6c));
-        uintValue5 = 0xffffffff;
-        ptrVal7 = ptrVal3;
-        do {
-          if (uintValue5 == 0) break;
-          uintValue5 = uintValue5 - 1;
-          intValue1 = *ptrVal7;
-          ptrVal7 = (int32_t *)((int32_t)ptrVal7 + 1);
-        } while ((char)intValue1 != '\0');
-        intValue6 = intValue6 + 0xc;
-        filePtr = filePtr + -1;
-        ptrVal3 = (int32_t *)((int32_t)ptrVal3 + ~uintValue5);
-        if (filePtr == 0) {
-          return;
-        }
-      } while( true );
+  *((uint32_t *)igi_ptr((uintptr_t)((file + 0x3c)))) = Mem_Alloc(count * 0xc, 4);
+  for (entryIndex = 0; entryIndex < count; entryIndex++) {
+    char *name = (char *)igi_ptr((uintptr_t)nameCursor);
+    uint32_t nameLength = 0;
+
+    Game_DataSymbolLoad((void *)igi_ptr((uintptr_t)US_MODELFILE_SYMBOL_BUF),
+                        string_spalettes_s_pal_00548338,
+                        (void *)igi_ptr((uintptr_t)US_MODELFILE_PALETTE_ARG_ADDR), name);
+    Palette_Load((Palette *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((file + 0x3c)))) + paletteOffset)),
+                 (const char *)igi_ptr((uintptr_t)US_MODELFILE_SYMBOL_BUF));
+    while (name[nameLength] != '\0') {
+      nameLength++;
     }
+    paletteOffset += 0xc;
+    nameCursor += nameLength + 1;
   }
-  return;
-
 }
