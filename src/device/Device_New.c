@@ -22,12 +22,12 @@
 int32_t Device_New(void)
 {
   rt_native_method_enter(0x004B1180u, "Device_New", 0u);
-  int32_t id = globalData_0094396c;
+  int32_t deviceId = globalData_0094396c;
   int32_t *entry = (int32_t *)igi_ptr(
-      (uintptr_t)(DEVICE_TABLE + (uint32_t)id * DEVICE_ENTRY_STRIDE));
+      (uintptr_t)(DEVICE_TABLE + (uint32_t)deviceId * DEVICE_ENTRY_STRIDE));
 
   /* Stamp the new id into its table entry and advance the counter. */
-  *entry = id;
-  globalData_0094396c = id + 1;
-  return id;
+  *entry = deviceId;
+  globalData_0094396c = deviceId + 1;
+  return deviceId;
 }
