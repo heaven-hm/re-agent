@@ -187,19 +187,39 @@ def send_key_to_pid(pid: int, key: str, hold: float) -> bool:
     return subprocess.run([sys.executable, "-c", helper], capture_output=True).returncode == 0
 
 
+def _alive(pid: int | None) -> bool:
+    if not pid:
+        return False
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+
+
 def terminate_tree(proc: subprocess.Popen, game_pid: int | None) -> None:
-    """Gracefully stop lldb and the game it spawned (TERM, then KILL)."""
+    """Ask the game to exit first, then stop lldb, and only kill as a last resort."""
+    if _alive(game_pid):
+        try:
+            os.kill(game_pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        for _ in range(30):            # up to 3 s for the game's own shutdown
+            if not _alive(game_pid):
+                break
+            time.sleep(0.1)
+    try:
+        proc.wait(timeout=0.5 if not _alive(game_pid) else 0)
+    except subprocess.TimeoutExpired:
+        pass
     try:
         pgid = os.getpgid(proc.pid)
     except ProcessLookupError:
         pgid = None
     for sig in (signal.SIGTERM, signal.SIGKILL):
-        for killer in ((lambda: os.killpg(pgid, sig)) if pgid is not None else None,
-                       (lambda: os.kill(game_pid, sig)) if game_pid else None):
-            if killer is None:
-                continue
+        if pgid is not None:
             try:
-                killer()
+                os.killpg(pgid, sig)
             except ProcessLookupError:
                 pass
         try:
@@ -233,18 +253,44 @@ def deliver(action: dict, target_pid: int | None) -> str:
     return ""
 
 
+DIK = {"escape": "01", "w": "11", "a": "1E", "s": "1F", "d": "20", "e": "12",
+       "up": "C8", "down": "D0", "left": "CB", "right": "CD", "space": "39", "return": "1C"}
+
+
+def plan_to_input(plan: list[dict]) -> str:
+    """Convert the plan to IGI_INPUT="ms:action,..." consumed by the runtime."""
+    t, out = 0, []
+    for a in plan:
+        if a["type"] == "wait":
+            t += int(float(a.get("seconds", 0)) * 1000)
+        elif a["type"] == "key":
+            code = DIK.get(a["key"].lower())
+            if not code:
+                continue
+            hold = max(int(float(a.get("hold", 0)) * 1000), 50)
+            out += [f"{t}:key+{code}", f"{t + hold}:key-{code}"]
+            t += hold + 30
+        elif a["type"] == "mouse" and a.get("button") in ("lmb", "rmb"):
+            out.append(f"{t}:{a['button']}")
+            t += 150
+    return ",".join(out)
+
+
 # ---- one run -------------------------------------------------------------------
 def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
              level: int | None, level_arg: str, game_args: list[str], seconds: int,
              lldb_cmds: list[str], plan: list[dict], out_dir: Path,
-             run_dir: Path | None = None, hang_after: int = 10) -> dict:
+             run_dir: Path | None = None, hang_after: int = 10,
+             input_method: str = "sdl") -> dict:
     original = ini.read_text()
     log_path = out_dir / f"{datetime.now():%Y%m%d-%H%M%S}-{mode}-L{level or 0}.log"
     gargs = ([level_arg.format(level=level)] if level is not None else []) + game_args
     try:
         base.set_ini_mode(ini, mode)
+        inject = (["-o", f"settings set target.env-vars IGI_INPUT={plan_to_input(plan)}"]
+                  if plan and input_method == "sdl" else [])
         cmd = [lldb, "-b", "-o", "settings set target.run-args " + " ".join([str(game_dir), *gargs]),
-               "-o", "run", *sum((["-o", c] for c in lldb_cmds), []),
+               *inject, "-o", "run", *sum((["-o", c] for c in lldb_cmds), []),
                "-o", "thread backtrace all", "-o", "quit", "--", str(binary)]
         started = time.time()
         sent: list[str] = []
@@ -252,7 +298,7 @@ def run_once(lldb: str, binary: Path, game_dir: Path, ini: Path, mode: str,
             proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
                                     cwd=str(run_dir) if run_dir else None)
             timeline, fired, target_pid = 0.0, False, None
-            for action in plan:
+            for action in (plan if input_method != "sdl" else []):
                 if time.time() - started >= seconds:
                     break
                 if action["type"] == "wait":
@@ -300,6 +346,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--game-arg", action="append", default=[])
     ap.add_argument("--modes", nargs="+", default=None,
                     help="original, hybrid, native; comma or space separated")
+    ap.add_argument("--input-method", choices=["sdl", "osascript"], default=None,
+                    help="sdl = inject via IGI_INPUT in the runtime (reliable); osascript = OS events")
     ap.add_argument("--hang-after", type=int, default=None,
                     help="flag a run as hang when the log is silent this many seconds (default 10)")
     ap.add_argument("--jobs", type=int, default=None,
@@ -339,6 +387,7 @@ def main(argv: list[str] | None = None) -> int:
         ap.error(f"invalid mode(s): {', '.join(bad)} (choose from original, hybrid, native)")
     jobs = min(3, args.jobs if args.jobs is not None else int(get("run", "jobs", 1)))
     hang_after = args.hang_after if args.hang_after is not None else int(get("run", "hang_after", 10))
+    input_method = args.input_method or get("run", "input_method", "sdl")
     args.level_arg = args.level_arg or get("run", "level_arg", "Level{level}")
     levels_spec = args.levels or split_list(get("run", "levels", ""))
     args.stop_on_crash = args.stop_on_crash or str(get("run", "stop_on_crash", "false")).lower() in ("1", "true", "yes", "on")
@@ -390,7 +439,7 @@ def main(argv: list[str] | None = None) -> int:
             ini_copy.write_text(ini.read_text())
             return run_once(lldb, args.binary, args.game_dir, ini_copy, mode, level,
                             args.level_arg, args.game_arg, args.seconds, lldb_cmds, plan,
-                            args.out_dir, run_dir, hang_after)
+                            args.out_dir, run_dir, hang_after, input_method)
         print(f"== level {level or '-'} run {rep + 1}: {', '.join(args.modes)} "
               f"({'parallel x' + str(jobs) if jobs > 1 else 'sequential'}) ...", flush=True)
         with ThreadPoolExecutor(max_workers=max(1, min(jobs, len(args.modes)))) as ex:
