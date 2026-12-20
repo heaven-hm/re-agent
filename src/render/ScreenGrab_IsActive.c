@@ -20,7 +20,7 @@ uint32_t ScreenGrab_IsActive(void)
 {
   rt_native_method_enter(0x004EE940u, "ScreenGrab_IsActive", 0u);
   const GuestScreenGrabFlags *flags =
-      (const GuestScreenGrabFlags *)(g_mem + US_SCREENGRAB_FLAGS_ADDR);
+      ((const GuestScreenGrabFlags *)igi_ptr((uintptr_t)((g_mem + US_SCREENGRAB_FLAGS_ADDR))));
   if (flags->flag5B == 0 && flags->flag5A == 0) {
     return 0;
   }

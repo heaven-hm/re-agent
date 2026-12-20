@@ -18,5 +18,8 @@
 uint32_t Task_Nothing(void)
 {
   rt_native_method_enter(0x004D3710u, "Task_Nothing", 0u);
+  /* US retail 0x004D3710 is a bare `ret` (C3): the placeholder handler has no
+   * body and leaves EAX untouched. The dispatch return mask is 0x00000000, so
+   * the return value is not part of its contract. */
   return 0;
 }
