@@ -57,7 +57,7 @@ Priority order audited: QVM, script execution, memory, lists, resources, AI, wea
 
 ## Adapted tests in this branch
 
-All new test files are classified **ADAPTED** and carry an attribution header. Source functions adapted: 15 IGI-RE test functions. Resulting US test functions: 32. Parametrized pytest cases: 160. All 160 passed; 0 failed; 0 skipped. No IGI-RE fixture was reused unchanged (0), and no test was newly written from scratch (0).
+All new test files are classified **ADAPTED** and carry an attribution header. IGI-RE source test functions adapted: 15. Resulting US test functions: 32. Parametrized pytest cases: 160. All 160 passed; 0 failed; 0 skipped. Test files copied unchanged: 0. Newly written tests from scratch: 0.
 
 | US dedicated test file | IGI-RE source |
 |---|---|
