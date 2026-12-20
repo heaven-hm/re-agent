@@ -13,12 +13,19 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+
+/* US retail 0x0057BD74: 16-bit rudder task-type id registered by Rudder_Init.
+ * Retail 0x00436770 reads it with `mov ax, word [0x57BD74]`. */
+#define RUDDER_TASK_TYPE_ADDR 0x0057BD74u
+
 #include "misc.h"
 
 void Rudder_Close(void)
 {
   rt_native_method_enter(0x00436770u, "Rudder_Close", 0u);
-  TaskType_Free((uint16_t)(globalData_0057bd74));
+  const uint16_t taskType =
+      *(const uint16_t *)igi_ptr((uintptr_t)(g_mem + RUDDER_TASK_TYPE_ADDR));
+  TaskType_Free(taskType);
   return;
 
 }
