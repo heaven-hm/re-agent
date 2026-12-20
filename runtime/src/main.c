@@ -15,6 +15,7 @@
 #endif
 
 char g_game_dir[1024];
+char g_guest_cmdline_args[512];
 
 static Ctx g_ctx;
 
@@ -774,6 +775,10 @@ int main(int argc, char **argv)
         if (!have_dir_arg) {
             dir = a;
             have_dir_arg = 1;
+        } else {
+            size_t used = strlen(g_guest_cmdline_args);
+            snprintf(g_guest_cmdline_args + used, sizeof(g_guest_cmdline_args) - used,
+                     "%s%s", used ? " " : "", a);
         }
     }
     if (!dir)
