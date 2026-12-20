@@ -638,13 +638,61 @@ def _differential_status_from_parsed(parsed: dict, *, live: bool, targets, root:
             evidence=evidence,
         )
 
+    failed_items = parsed.get("failed_items", [])
+    active_sig = "is not in the active src/ C11 table"
+
+    def _item_message(item: dict) -> str:
+        return item.get("message") or ""
+
+    inactive_items = [it for it in failed_items if active_sig in _item_message(it)]
+    behavior_items = [it for it in failed_items if active_sig not in _item_message(it)]
+
+    if behavior_items:
+        return make_check(
+            "differential", "Original x86 vs actual C11 differential / ABI / x87 tests", FAIL,
+            detail=(
+                f"{parsed['failed']} differential/test failure(s), "
+                f"{parsed.get('errors', 0)} error(s); first: "
+                + "; ".join(f"{i['test']}: {i['message']}" for i in behavior_items[:5])
+            )[-1800:],
+            evidence={**evidence, "failure_class": "behavior_mismatch",
+                      "behavior_items": behavior_items, "inactive_items": inactive_items},
+        )
+
+    if inactive_items:
+        missing = []
+        for it in inactive_items:
+            m = re.search(r"([A-Za-z_]\w*)\s+is not in the active src/ C11 table", _item_message(it))
+            if m and m.group(1) not in missing:
+                missing.append(m.group(1))
+        return make_check(
+            "differential", "Original x86 vs actual C11 differential / ABI / x87 tests", BLOCKED,
+            detail=(
+                f"{parsed.get('passed', 0)} pytest passed; {len(inactive_items)} pytest error(s) are "
+                "host/active-table build-consistency (the built igi1 C11 host does not expose these "
+                f"manifest function(s)); 0 x86-vs-C11 behavior mismatches; {parsed.get('skipped', 0)} skipped. "
+                f"pytest still reports {parsed['failed']} failed/error test(s), which are NOT counted as passed. "
+                f"Missing from the active src/ table: {', '.join(missing) or '(see failed_items)'}."
+            ),
+            evidence={**evidence, "failure_class": "build_active_table_inactive",
+                      "inactive_items": inactive_items, "behavior_items": [],
+                      "missing_active_functions": missing},
+            needed_input=(
+                "Rebuild igi1 from a source revision whose bridge activates the missing verified manifest "
+                "functions (the generated build/gen/active_src_files.txt and the difftest LIST table exclude "
+                "them). Reconfigure and build against the retail exe, then point IGI1_BIN at the fresh binary: "
+                "cmake -S . -B build -G Ninja -DIGI_EXE=\"$IGI_EXE\" && cmake --build build --parallel. "
+                "AGENTS.md section 9 BLOCKED: required C11 host/build input is inconsistent/unavailable; not a pass."
+            ),
+        )
+
     if parsed["failed"] > 0 or parsed.get("errors", 0) > 0:
         return make_check(
             "differential", "Original x86 vs actual C11 differential / ABI / x87 tests", FAIL,
             detail=(
                 f"{parsed['failed']} differential/test failure(s), "
                 f"{parsed.get('errors', 0)} error(s); first: "
-                + "; ".join(f"{i['test']}: {i['message']}" for i in parsed.get("failed_items", [])[:5])
+                + "; ".join(f"{i['test']}: {i['message']}" for i in failed_items[:5])
             )[-1800:],
             evidence=evidence,
         )
