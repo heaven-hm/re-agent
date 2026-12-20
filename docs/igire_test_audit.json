@@ -1,0 +1,3747 @@
+{
+  "igi_re": {
+    "repository": "https://github.com/neonixmoddingteam/IGI-RE",
+    "commit": "088950a517a18bfbb15c7dc6b28b09564f85c7d4",
+    "license": "GPL-2.0-or-later",
+    "test_modules": 425,
+    "test_functions": 4208,
+    "emu_py_lines": 431
+  },
+  "us_verified_manifest_names": 184,
+  "verified_names_found_in_igire": 179,
+  "verified_names_missing_from_igire": [
+    "CutScene_Cleanup",
+    "HumanCamera_CleanupList",
+    "SoundDefGraph_Find",
+    "SoundDefSound_Find",
+    "SoundDefTriggerOnce_Find"
+  ],
+  "modules_with_any_verified_ref": 147,
+  "modules_with_direct_verified_ref": 84,
+  "primary_category_counts": {
+    "ai": 15,
+    "animation": 37,
+    "audio": 6,
+    "engine": 123,
+    "lists": 3,
+    "memory": 3,
+    "physics": 12,
+    "qvm": 13,
+    "rendering": 132,
+    "resources": 13,
+    "script": 22,
+    "weapons": 46
+  },
+  "modules": [
+    {
+      "file": "test_aiaction.py",
+      "test_functions": 30,
+      "category": "ai",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_aiaction_area.py",
+      "test_functions": 9,
+      "category": "ai",
+      "verified_names_any": [
+        "AmbientArea_Create"
+      ],
+      "verified_names_direct": [
+        "AmbientArea_Create"
+      ]
+    },
+    {
+      "file": "test_aiaction_shatter.py",
+      "test_functions": 1,
+      "category": "ai",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_aiaction_util.py",
+      "test_functions": 0,
+      "category": "ai",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_aitask.py",
+      "test_functions": 37,
+      "category": "ai",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_ammotype.py",
+      "test_functions": 21,
+      "category": "weapons",
+      "verified_names_any": [
+        "AmmoType_Get",
+        "AmmoType_GetEnum",
+        "Mem_PopMode",
+        "TaskEvent_Free"
+      ],
+      "verified_names_direct": [
+        "AmmoType_Get",
+        "AmmoType_GetEnum"
+      ]
+    },
+    {
+      "file": "test_ammotype_branches.py",
+      "test_functions": 1,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_ammotype_bullets.py",
+      "test_functions": 5,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_ammotype_gun.py",
+      "test_functions": 18,
+      "category": "weapons",
+      "verified_names_any": [
+        "TaskEvent_Free",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_ammotype_gunshot.py",
+      "test_functions": 19,
+      "category": "weapons",
+      "verified_names_any": [
+        "GunShot_UpdateTrails",
+        "Mem_PopMode",
+        "TaskEvent_Free",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": [
+        "GunShot_UpdateTrails"
+      ]
+    },
+    {
+      "file": "test_animcam_aim.py",
+      "test_functions": 1,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_animcam_camera.py",
+      "test_functions": 17,
+      "category": "animation",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_animcam_control.py",
+      "test_functions": 1,
+      "category": "animation",
+      "verified_names_any": [
+        "Task_FindById"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_animcam_dirlight.py",
+      "test_functions": 5,
+      "category": "animation",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_animcam_globallight.py",
+      "test_functions": 11,
+      "category": "animation",
+      "verified_names_any": [
+        "GlobalLightKeyframe_Create",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": [
+        "GlobalLightKeyframe_Create"
+      ]
+    },
+    {
+      "file": "test_animcam_objects.py",
+      "test_functions": 10,
+      "category": "animation",
+      "verified_names_any": [
+        "AnimTask_Seek",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_animcam_util.py",
+      "test_functions": 0,
+      "category": "animation",
+      "verified_names_any": [
+        "Task_FindById"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_animtrig.py",
+      "test_functions": 13,
+      "category": "animation",
+      "verified_names_any": [
+        "AnimTrigger_Shutdown"
+      ],
+      "verified_names_direct": [
+        "AnimTrigger_Shutdown"
+      ]
+    },
+    {
+      "file": "test_animtrig_body.py",
+      "test_functions": 12,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_animtrig_input.py",
+      "test_functions": 17,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_animtrig_sound.py",
+      "test_functions": 22,
+      "category": "animation",
+      "verified_names_any": [
+        "SoundDefGroup_Create",
+        "SoundDefGroup_SetPos"
+      ],
+      "verified_names_direct": [
+        "SoundDefGroup_Create",
+        "SoundDefGroup_SetPos"
+      ]
+    },
+    {
+      "file": "test_animtrig_util.py",
+      "test_functions": 0,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_binocular_gun.py",
+      "test_functions": 14,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_binocular_overlay.py",
+      "test_functions": 13,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_binocular_util.py",
+      "test_functions": 0,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_binocular_weapon.py",
+      "test_functions": 15,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_bonemesh_branches.py",
+      "test_functions": 2,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_bonemesh_camfilter.py",
+      "test_functions": 16,
+      "category": "animation",
+      "verified_names_any": [
+        "RenderMode_SetMethod"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_bonemesh_render.py",
+      "test_functions": 18,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_bonemesh_util.py",
+      "test_functions": 0,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_boneobj.py",
+      "test_functions": 6,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_boneobj_anim.py",
+      "test_functions": 13,
+      "category": "animation",
+      "verified_names_any": [
+        "BoneObj_FreeSkeleton"
+      ],
+      "verified_names_direct": [
+        "BoneObj_FreeSkeleton"
+      ]
+    },
+    {
+      "file": "test_boneobj_stub.py",
+      "test_functions": 1,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_boneobj_tree.py",
+      "test_functions": 22,
+      "category": "animation",
+      "verified_names_any": [
+        "BoneObj_GetEvents"
+      ],
+      "verified_names_direct": [
+        "BoneObj_GetEvents"
+      ]
+    },
+    {
+      "file": "test_boneobj_util.py",
+      "test_functions": 0,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_camera_explodeobject.py",
+      "test_functions": 15,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_camera_explosion.py",
+      "test_functions": 6,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_camera_human.py",
+      "test_functions": 20,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_camera_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [
+        "Game_CheatKeyDown",
+        "Game_CheatKeyPressed",
+        "Profile_GetActive",
+        "TaskType_Free",
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_camfeed.py",
+      "test_functions": 16,
+      "category": "engine",
+      "verified_names_any": [
+        "RenderMode_DeleteMethod",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_coll.py",
+      "test_functions": 15,
+      "category": "physics",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_compmap_item.py",
+      "test_functions": 9,
+      "category": "engine",
+      "verified_names_any": [
+        "ComputerRes_Get",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": [
+        "ComputerRes_Get"
+      ]
+    },
+    {
+      "file": "test_compmap_log.py",
+      "test_functions": 6,
+      "category": "engine",
+      "verified_names_any": [
+        "ComputerLog_Add",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": [
+        "ComputerLog_Add"
+      ]
+    },
+    {
+      "file": "test_compmap_map.py",
+      "test_functions": 21,
+      "category": "engine",
+      "verified_names_any": [
+        "Profile_GetActive",
+        "TaskEvent_Free",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_compmap_menu.py",
+      "test_functions": 8,
+      "category": "rendering",
+      "verified_names_any": [
+        "Alias_Remove",
+        "Profile_GetActive",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_compmap_objectives.py",
+      "test_functions": 7,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_compmap_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_comprun_computer.py",
+      "test_functions": 9,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_comprun_misc.py",
+      "test_functions": 14,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_comprun_pickup.py",
+      "test_functions": 21,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskEvent_Free",
+        "TaskType_Free",
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_comprun_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_computer_attach.py",
+      "test_functions": 12,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskEvent_Free",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_computer_map.py",
+      "test_functions": 21,
+      "category": "engine",
+      "verified_names_any": [
+        "ComputerHilight_ParseIds",
+        "Mem_PopMode",
+        "MenuManager_FindFont",
+        "Task_FindById"
+      ],
+      "verified_names_direct": [
+        "ComputerHilight_ParseIds"
+      ]
+    },
+    {
+      "file": "test_computer_objective.py",
+      "test_functions": 10,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_computer_open.py",
+      "test_functions": 2,
+      "category": "engine",
+      "verified_names_any": [
+        "RenderMode_DeleteMethod",
+        "TaskEvent_Free",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_computer_startup.py",
+      "test_functions": 8,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_computer_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_computer_view.py",
+      "test_functions": 6,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_config.py",
+      "test_functions": 20,
+      "category": "engine",
+      "verified_names_any": [
+        "Config_AddDisplayMode",
+        "Config_GetGraphicOptions",
+        "Config_GetSoundOptions"
+      ],
+      "verified_names_direct": [
+        "Config_AddDisplayMode",
+        "Config_GetGraphicOptions",
+        "Config_GetSoundOptions"
+      ]
+    },
+    {
+      "file": "test_core.py",
+      "test_functions": 8,
+      "category": "memory",
+      "verified_names_any": [
+        "Mem_PopMode"
+      ],
+      "verified_names_direct": [
+        "Mem_PopMode"
+      ]
+    },
+    {
+      "file": "test_core_error.py",
+      "test_functions": 4,
+      "category": "memory",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_core_file.py",
+      "test_functions": 12,
+      "category": "resources",
+      "verified_names_any": [
+        "Alias_Clear",
+        "Alias_Remove",
+        "Device_New"
+      ],
+      "verified_names_direct": [
+        "Alias_Clear",
+        "Alias_Remove",
+        "Device_New"
+      ]
+    },
+    {
+      "file": "test_core_misc.py",
+      "test_functions": 8,
+      "category": "memory",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_core_regex.py",
+      "test_functions": 20,
+      "category": "script",
+      "verified_names_any": [
+        "Regex_Find",
+        "Regex_Match"
+      ],
+      "verified_names_direct": [
+        "Regex_Find",
+        "Regex_Match"
+      ]
+    },
+    {
+      "file": "test_core_rendermode.py",
+      "test_functions": 13,
+      "category": "rendering",
+      "verified_names_any": [
+        "RenderMode_Create",
+        "RenderMode_CreateMethod",
+        "RenderMode_Delete",
+        "RenderMode_DeleteMethod",
+        "RenderMode_Pop",
+        "RenderMode_Push",
+        "RenderMode_SetMethod"
+      ],
+      "verified_names_direct": [
+        "RenderMode_Create",
+        "RenderMode_CreateMethod",
+        "RenderMode_Delete",
+        "RenderMode_DeleteMethod",
+        "RenderMode_Pop",
+        "RenderMode_Push",
+        "RenderMode_SetMethod"
+      ]
+    },
+    {
+      "file": "test_cutscene.py",
+      "test_functions": 14,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_cutscene_branches.py",
+      "test_functions": 1,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_cutscene_rain.py",
+      "test_functions": 21,
+      "category": "rendering",
+      "verified_names_any": [
+        "RainObj_AllocDrops"
+      ],
+      "verified_names_direct": [
+        "RainObj_AllocDrops"
+      ]
+    },
+    {
+      "file": "test_cutscene_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [
+        "Display_GetMode",
+        "Sound_HashName"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_d3d.py",
+      "test_functions": 41,
+      "category": "rendering",
+      "verified_names_any": [
+        "Direct3D_AddCallback",
+        "Direct3D_RemoveCallback"
+      ],
+      "verified_names_direct": [
+        "Direct3D_AddCallback",
+        "Direct3D_RemoveCallback"
+      ]
+    },
+    {
+      "file": "test_d3d_sound.py",
+      "test_functions": 22,
+      "category": "rendering",
+      "verified_names_any": [
+        "Mixer_Shutdown",
+        "Sound_HashName",
+        "Sound_InitLists",
+        "Sound_Shutdown"
+      ],
+      "verified_names_direct": [
+        "Mixer_Shutdown",
+        "Sound_InitLists",
+        "Sound_Shutdown"
+      ]
+    },
+    {
+      "file": "test_d3d_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_define.py",
+      "test_functions": 17,
+      "category": "script",
+      "verified_names_any": [
+        "SoundDef_SetPos"
+      ],
+      "verified_names_direct": [
+        "SoundDef_SetPos"
+      ]
+    },
+    {
+      "file": "test_define_fade.py",
+      "test_functions": 4,
+      "category": "script",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_define_util.py",
+      "test_functions": 0,
+      "category": "script",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_dirlight.py",
+      "test_functions": 11,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_dirlight_branches.py",
+      "test_functions": 3,
+      "category": "rendering",
+      "verified_names_any": [
+        "Mem_PopMode"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_dirlight_lightmap.py",
+      "test_functions": 15,
+      "category": "rendering",
+      "verified_names_any": [
+        "Mem_PopMode"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_dirlight_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_door_cabinet.py",
+      "test_functions": 12,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_door_door.py",
+      "test_functions": 24,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_door_switch.py",
+      "test_functions": 17,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_door_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskType_Free",
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_dxinit.py",
+      "test_functions": 9,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_dxinit_mesh.py",
+      "test_functions": 12,
+      "category": "rendering",
+      "verified_names_any": [
+        "MeshBatch_Add",
+        "RenderMode_SetMethod",
+        "SplineCache_Remove"
+      ],
+      "verified_names_direct": [
+        "MeshBatch_Add",
+        "SplineCache_Remove"
+      ]
+    },
+    {
+      "file": "test_dxinit_polylist.py",
+      "test_functions": 12,
+      "category": "lists",
+      "verified_names_any": [
+        "RenderMode_SetMethod",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_dxinit_rain.py",
+      "test_functions": 16,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_dxinit_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_editcam_camera.py",
+      "test_functions": 8,
+      "category": "rendering",
+      "verified_names_any": [
+        "EditCamera_GetFilterEnum"
+      ],
+      "verified_names_direct": [
+        "EditCamera_GetFilterEnum"
+      ]
+    },
+    {
+      "file": "test_editcam_heightmap.py",
+      "test_functions": 8,
+      "category": "engine",
+      "verified_names_any": [
+        "HeightMap_Collect",
+        "HeightMap_Create",
+        "HeightMap_Leave"
+      ],
+      "verified_names_direct": [
+        "HeightMap_Collect",
+        "HeightMap_Create",
+        "HeightMap_Leave"
+      ]
+    },
+    {
+      "file": "test_editcam_menuitem.py",
+      "test_functions": 18,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_editcam_sync.py",
+      "test_functions": 6,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_editcam_texmod.py",
+      "test_functions": 11,
+      "category": "engine",
+      "verified_names_any": [
+        "TextureModifier_Collect",
+        "TextureModifier_Create",
+        "TextureModifier_Enter",
+        "TextureModifier_Leave"
+      ],
+      "verified_names_direct": [
+        "TextureModifier_Collect",
+        "TextureModifier_Create",
+        "TextureModifier_Enter",
+        "TextureModifier_Leave"
+      ]
+    },
+    {
+      "file": "test_editcam_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_editobj_area.py",
+      "test_functions": 17,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskEvent_Free",
+        "TaskType_Free",
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_editobj_menu.py",
+      "test_functions": 14,
+      "category": "rendering",
+      "verified_names_any": [
+        "TaskEvent_Free",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_editobj_simpoint.py",
+      "test_functions": 13,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_editobj_spline.py",
+      "test_functions": 14,
+      "category": "animation",
+      "verified_names_any": [
+        "TaskType_Free",
+        "Task_FindById"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_editobj_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_elevator_alarmlight.py",
+      "test_functions": 9,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_elevator_elevator.py",
+      "test_functions": 11,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_elevator_magic.py",
+      "test_functions": 13,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_elevator_minefield.py",
+      "test_functions": 7,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_elevator_radio.py",
+      "test_functions": 13,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_elevator_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskType_Free",
+        "Task_FindById",
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_explosion_branches.py",
+      "test_functions": 1,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_explosion_burst.py",
+      "test_functions": 14,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_explosion_flash.py",
+      "test_functions": 6,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_explosion_hole.py",
+      "test_functions": 6,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_explosion_util.py",
+      "test_functions": 0,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_file.py",
+      "test_functions": 34,
+      "category": "resources",
+      "verified_names_any": [
+        "Device_GetName",
+        "Device_SetClose",
+        "Device_SetControl",
+        "Device_SetDelete",
+        "Device_SetEnumDir",
+        "Device_SetEof",
+        "Device_SetError",
+        "Device_SetGetTime",
+        "Device_SetInit",
+        "Device_SetOpen",
+        "Device_SetRead",
+        "Device_SetSeek",
+        "Device_SetShutdown",
+        "Device_SetSize",
+        "Device_SetTell",
+        "Device_SetUnused",
+        "Device_SetWrite",
+        "File_GetExpandedPath",
+        "Path_GetDir"
+      ],
+      "verified_names_direct": [
+        "Device_GetName",
+        "Device_SetClose",
+        "Device_SetControl",
+        "Device_SetDelete",
+        "Device_SetEnumDir",
+        "Device_SetEof",
+        "Device_SetError",
+        "Device_SetGetTime",
+        "Device_SetInit",
+        "Device_SetOpen",
+        "Device_SetRead",
+        "Device_SetSeek",
+        "Device_SetShutdown",
+        "Device_SetSize",
+        "Device_SetTell",
+        "Device_SetUnused",
+        "Device_SetWrite",
+        "File_GetExpandedPath",
+        "Path_GetDir"
+      ]
+    },
+    {
+      "file": "test_file_texture.py",
+      "test_functions": 15,
+      "category": "resources",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_file_vec.py",
+      "test_functions": 9,
+      "category": "resources",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_flatwater_branches.py",
+      "test_functions": 3,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_flatwater_move.py",
+      "test_functions": 12,
+      "category": "rendering",
+      "verified_names_any": [
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_flatwater_open.py",
+      "test_functions": 3,
+      "category": "rendering",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_flatwater_render.py",
+      "test_functions": 3,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_flatwater_sky.py",
+      "test_functions": 4,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_flatwater_sound.py",
+      "test_functions": 4,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_flatwater_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_flatwater_water.py",
+      "test_functions": 14,
+      "category": "rendering",
+      "verified_names_any": [
+        "MipMapControl_Create"
+      ],
+      "verified_names_direct": [
+        "MipMapControl_Create"
+      ]
+    },
+    {
+      "file": "test_flow.py",
+      "test_functions": 10,
+      "category": "script",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_flow_jump.py",
+      "test_functions": 4,
+      "category": "script",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_flow_modules.py",
+      "test_functions": 4,
+      "category": "script",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_freecam_bonemagic.py",
+      "test_functions": 9,
+      "category": "animation",
+      "verified_names_any": [
+        "BoneObj_GetEvents",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_freecam_lzss.py",
+      "test_functions": 13,
+      "category": "resources",
+      "verified_names_any": [
+        "Codec_Register",
+        "Lzss_Register"
+      ],
+      "verified_names_direct": [
+        "Codec_Register",
+        "Lzss_Register"
+      ]
+    },
+    {
+      "file": "test_freecam_modules.py",
+      "test_functions": 1,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_freecam_qsort.py",
+      "test_functions": 4,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_freecam_tasks.py",
+      "test_functions": 17,
+      "category": "engine",
+      "verified_names_any": [
+        "RenderMode_SetMethod",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": [
+        "RenderMode_SetMethod"
+      ]
+    },
+    {
+      "file": "test_freecam_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_freecam_water.py",
+      "test_functions": 8,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_fxobj_alarm.py",
+      "test_functions": 5,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_fxobj_envsound.py",
+      "test_functions": 8,
+      "category": "audio",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_fxobj_gunshot.py",
+      "test_functions": 8,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_fxobj_init.py",
+      "test_functions": 2,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_fxobj_rain.py",
+      "test_functions": 6,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_fxobj_rotating.py",
+      "test_functions": 7,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_fxobj_smoke.py",
+      "test_functions": 8,
+      "category": "engine",
+      "verified_names_any": [
+        "Smoke_Create"
+      ],
+      "verified_names_direct": [
+        "Smoke_Create"
+      ]
+    },
+    {
+      "file": "test_fxobj_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_game.py",
+      "test_functions": 30,
+      "category": "engine",
+      "verified_names_any": [
+        "Game_FreeSprites",
+        "Game_FreeTextures"
+      ],
+      "verified_names_direct": [
+        "Game_FreeSprites",
+        "Game_FreeTextures"
+      ]
+    },
+    {
+      "file": "test_game_intro.py",
+      "test_functions": 10,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_game_menu.py",
+      "test_functions": 6,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_game_misc.py",
+      "test_functions": 7,
+      "category": "engine",
+      "verified_names_any": [
+        "Game_CheatKeyDown",
+        "Game_CheatKeyPressed"
+      ],
+      "verified_names_direct": [
+        "Game_CheatKeyDown",
+        "Game_CheatKeyPressed"
+      ]
+    },
+    {
+      "file": "test_game_stubs.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_glass_addtri.py",
+      "test_functions": 4,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_glass_branches.py",
+      "test_functions": 5,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_glass_building.py",
+      "test_functions": 6,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_glass_fakes.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_glass_glass.py",
+      "test_functions": 8,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_glass_radardish.py",
+      "test_functions": 7,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_glass_shatter.py",
+      "test_functions": 5,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_glass_siren.py",
+      "test_functions": 5,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_glass_tba.py",
+      "test_functions": 9,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_glowmesh.py",
+      "test_functions": 29,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_glowmesh_branches.py",
+      "test_functions": 2,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_glowmesh_d3d.py",
+      "test_functions": 4,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_graphnode_changed.py",
+      "test_functions": 9,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_graphnode_graph.py",
+      "test_functions": 22,
+      "category": "rendering",
+      "verified_names_any": [
+        "GraphNode_AddLink",
+        "GraphNode_RemoveLink",
+        "Graph_GetNodeSize",
+        "Mem_PopMode"
+      ],
+      "verified_names_direct": [
+        "GraphNode_AddLink",
+        "GraphNode_RemoveLink",
+        "Graph_GetNodeSize"
+      ]
+    },
+    {
+      "file": "test_graphnode_lightmap.py",
+      "test_functions": 10,
+      "category": "rendering",
+      "verified_names_any": [
+        "TaskType_Free",
+        "TerrainLightMap_Create",
+        "TerrainLightMap_Delete",
+        "TerrainLightMap_Show"
+      ],
+      "verified_names_direct": [
+        "TerrainLightMap_Create",
+        "TerrainLightMap_Delete",
+        "TerrainLightMap_Show"
+      ]
+    },
+    {
+      "file": "test_graphnode_rain.py",
+      "test_functions": 4,
+      "category": "rendering",
+      "verified_names_any": [
+        "RainDynCubeObj_GetHits",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": [
+        "RainDynCubeObj_GetHits"
+      ]
+    },
+    {
+      "file": "test_graphnode_stream.py",
+      "test_functions": 16,
+      "category": "rendering",
+      "verified_names_any": [
+        "Mem_PopMode"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_graphnode_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_graphtask_graph.py",
+      "test_functions": 8,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_graphtask_particle.py",
+      "test_functions": 12,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_graphtask_physobj.py",
+      "test_functions": 15,
+      "category": "physics",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_graphtask_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_guncasing_branches.py",
+      "test_functions": 1,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_guncasing_fire.py",
+      "test_functions": 4,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_guncasing_grenade.py",
+      "test_functions": 14,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_guncasing_gun.py",
+      "test_functions": 15,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_guncasing_m203.py",
+      "test_functions": 5,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_guncasing_mine.py",
+      "test_functions": 7,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_guncasing_parts.py",
+      "test_functions": 7,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_guncasing_util.py",
+      "test_functions": 0,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_haze_anim.py",
+      "test_functions": 8,
+      "category": "animation",
+      "verified_names_any": [
+        "Anim_Exists"
+      ],
+      "verified_names_direct": [
+        "Anim_Exists"
+      ]
+    },
+    {
+      "file": "test_haze_coll.py",
+      "test_functions": 8,
+      "category": "physics",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_haze_fog.py",
+      "test_functions": 9,
+      "category": "rendering",
+      "verified_names_any": [
+        "HazeLayer_Enter",
+        "HazeLayer_Push"
+      ],
+      "verified_names_direct": [
+        "HazeLayer_Enter",
+        "HazeLayer_Push"
+      ]
+    },
+    {
+      "file": "test_haze_obj.py",
+      "test_functions": 23,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_haze_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_heli_car.py",
+      "test_functions": 18,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_heli_carwheel.py",
+      "test_functions": 3,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_heli_heli.py",
+      "test_functions": 17,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_heli_util.py",
+      "test_functions": 0,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_heli_wheel.py",
+      "test_functions": 13,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_hook.py",
+      "test_functions": 8,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_hooked.py",
+      "test_functions": 1,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_humanai.py",
+      "test_functions": 24,
+      "category": "ai",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_humanai_move.py",
+      "test_functions": 15,
+      "category": "ai",
+      "verified_names_any": [
+        "AITarget_CountState",
+        "AITarget_GetState",
+        "AITarget_SetState"
+      ],
+      "verified_names_direct": [
+        "AITarget_CountState",
+        "AITarget_GetState",
+        "AITarget_SetState"
+      ]
+    },
+    {
+      "file": "test_humanai_update.py",
+      "test_functions": 9,
+      "category": "ai",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_humanbase.py",
+      "test_functions": 41,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_humanbase_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_humanplayer.py",
+      "test_functions": 44,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_humanstate.py",
+      "test_functions": 22,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_level_hooked.py",
+      "test_functions": 1,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_level_level.py",
+      "test_functions": 22,
+      "category": "engine",
+      "verified_names_any": [
+        "ParamType_Free",
+        "TaskEvent_Free",
+        "TaskType_Free",
+        "Task_FindById",
+        "Task_GetId"
+      ],
+      "verified_names_direct": [
+        "Task_FindById",
+        "Task_GetId"
+      ]
+    },
+    {
+      "file": "test_level_param.py",
+      "test_functions": 10,
+      "category": "script",
+      "verified_names_any": [
+        "ParamString_Paste",
+        "ParamVarString_Copy",
+        "ParamVarString_Paste",
+        "ParamVarString_Size"
+      ],
+      "verified_names_direct": [
+        "ParamString_Paste",
+        "ParamVarString_Copy",
+        "ParamVarString_Paste",
+        "ParamVarString_Size"
+      ]
+    },
+    {
+      "file": "test_levelflow_aidetect.py",
+      "test_functions": 12,
+      "category": "script",
+      "verified_names_any": [
+        "TaskEvent_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_levelflow_flow.py",
+      "test_functions": 17,
+      "category": "script",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_levelflow_guard.py",
+      "test_functions": 24,
+      "category": "script",
+      "verified_names_any": [
+        "Mem_PopMode"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_levelflow_misc.py",
+      "test_functions": 12,
+      "category": "script",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_levelflow_util.py",
+      "test_functions": 0,
+      "category": "script",
+      "verified_names_any": [
+        "Param_Range0100",
+        "TaskType_Free",
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_litmap_hemicube.py",
+      "test_functions": 2,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_litmap_lensflare.py",
+      "test_functions": 10,
+      "category": "rendering",
+      "verified_names_any": [
+        "LensflareItem_Changed",
+        "ParamType_Free",
+        "TaskType_Free",
+        "Task_FindById"
+      ],
+      "verified_names_direct": [
+        "LensflareItem_Changed"
+      ]
+    },
+    {
+      "file": "test_litmap_lightmap.py",
+      "test_functions": 11,
+      "category": "rendering",
+      "verified_names_any": [
+        "Lightmap_GetDir",
+        "Mem_PopMode"
+      ],
+      "verified_names_direct": [
+        "Lightmap_GetDir"
+      ]
+    },
+    {
+      "file": "test_litmap_moverigid.py",
+      "test_functions": 2,
+      "category": "rendering",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_litmap_noise.py",
+      "test_functions": 9,
+      "category": "rendering",
+      "verified_names_any": [
+        "TaskType_Free",
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_litmap_origo.py",
+      "test_functions": 7,
+      "category": "rendering",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_litmap_render.py",
+      "test_functions": 7,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_litmap_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_loadscreen_aicombat.py",
+      "test_functions": 15,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_loadscreen_human.py",
+      "test_functions": 13,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_loadscreen_loadscreen.py",
+      "test_functions": 8,
+      "category": "rendering",
+      "verified_names_any": [
+        "Keys_Pop",
+        "Keys_Push"
+      ],
+      "verified_names_direct": [
+        "Keys_Pop",
+        "Keys_Push"
+      ]
+    },
+    {
+      "file": "test_loadscreen_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_lod_boneobj.py",
+      "test_functions": 10,
+      "category": "animation",
+      "verified_names_any": [
+        "BoneObj_Free"
+      ],
+      "verified_names_direct": [
+        "BoneObj_Free"
+      ]
+    },
+    {
+      "file": "test_lod_branches.py",
+      "test_functions": 1,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_lod_mesh3d.py",
+      "test_functions": 24,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_lod_modelfile.py",
+      "test_functions": 6,
+      "category": "resources",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_lod_qcube.py",
+      "test_functions": 18,
+      "category": "engine",
+      "verified_names_any": [
+        "QCube_AddCallback",
+        "QCube_FlushCache"
+      ],
+      "verified_names_direct": [
+        "QCube_AddCallback",
+        "QCube_FlushCache"
+      ]
+    },
+    {
+      "file": "test_lod_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_lod_walk.py",
+      "test_functions": 3,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_magicobj.py",
+      "test_functions": 18,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_magicobj_big.py",
+      "test_functions": 6,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_magicobj_world.py",
+      "test_functions": 10,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_material.py",
+      "test_functions": 17,
+      "category": "rendering",
+      "verified_names_any": [
+        "GameMaterial_Attach",
+        "GameMaterial_Close",
+        "TaskEvent_Free"
+      ],
+      "verified_names_direct": [
+        "GameMaterial_Attach",
+        "GameMaterial_Close"
+      ]
+    },
+    {
+      "file": "test_math.py",
+      "test_functions": 29,
+      "category": "engine",
+      "verified_names_any": [
+        "Vec3d_Equal",
+        "Vec3d_IsZero"
+      ],
+      "verified_names_direct": [
+        "Vec3d_Equal",
+        "Vec3d_IsZero"
+      ]
+    },
+    {
+      "file": "test_menu_bgfx.py",
+      "test_functions": 10,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_menu_dialog.py",
+      "test_functions": 7,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_menu_init.py",
+      "test_functions": 2,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_menu_manager.py",
+      "test_functions": 32,
+      "category": "rendering",
+      "verified_names_any": [
+        "MenuLoader_Changed",
+        "MenuManager_FindFont",
+        "MenuManager_FocusItem",
+        "Profile_GetActive",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": [
+        "MenuLoader_Changed",
+        "MenuManager_FindFont",
+        "MenuManager_FocusItem"
+      ]
+    },
+    {
+      "file": "test_menu_typewriter.py",
+      "test_functions": 9,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_menu_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_menuscreen_init.py",
+      "test_functions": 3,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_menuscreen_listbox.py",
+      "test_functions": 14,
+      "category": "lists",
+      "verified_names_any": [
+        "ListBox_Clear"
+      ],
+      "verified_names_direct": [
+        "ListBox_Clear"
+      ]
+    },
+    {
+      "file": "test_menuscreen_menutext.py",
+      "test_functions": 15,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_menuscreen_screen.py",
+      "test_functions": 11,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_menuscreen_slidebar.py",
+      "test_functions": 14,
+      "category": "physics",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_menuscreen_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [
+        "MenuManager_FindFont",
+        "MenuManager_FocusItem",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_missile.py",
+      "test_functions": 24,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_missile_stubs.py",
+      "test_functions": 0,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_missile_train.py",
+      "test_functions": 13,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_mission_camera.py",
+      "test_functions": 10,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_mission_container.py",
+      "test_functions": 7,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_mission_message.py",
+      "test_functions": 24,
+      "category": "engine",
+      "verified_names_any": [
+        "StatusMessageScreen_Clear",
+        "StatusMessageScreen_Create"
+      ],
+      "verified_names_direct": [
+        "StatusMessageScreen_Clear",
+        "StatusMessageScreen_Create"
+      ]
+    },
+    {
+      "file": "test_mission_mission.py",
+      "test_functions": 7,
+      "category": "engine",
+      "verified_names_any": [
+        "Mission_Find"
+      ],
+      "verified_names_direct": [
+        "Mission_Find"
+      ]
+    },
+    {
+      "file": "test_mission_screen.py",
+      "test_functions": 11,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_mission_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [
+        "Alias_Remove",
+        "ComputerLog_Add",
+        "ComputerRes_Get",
+        "Mem_PopMode",
+        "TaskEvent_Free",
+        "TaskType_Free",
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_model.py",
+      "test_functions": 21,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_model_coll.py",
+      "test_functions": 9,
+      "category": "physics",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_model_dyncube.py",
+      "test_functions": 13,
+      "category": "engine",
+      "verified_names_any": [
+        "DynCube_UpdateSlotCounts"
+      ],
+      "verified_names_direct": [
+        "DynCube_UpdateSlotCounts"
+      ]
+    },
+    {
+      "file": "test_nodereg_graphnode.py",
+      "test_functions": 8,
+      "category": "rendering",
+      "verified_names_any": [
+        "GraphNode_Delete",
+        "NodeCriteria_Unregister"
+      ],
+      "verified_names_direct": [
+        "GraphNode_Delete",
+        "NodeCriteria_Unregister"
+      ]
+    },
+    {
+      "file": "test_nodereg_guide.py",
+      "test_functions": 5,
+      "category": "engine",
+      "verified_names_any": [
+        "Task_FindById"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_nodereg_misc.py",
+      "test_functions": 17,
+      "category": "engine",
+      "verified_names_any": [
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_nodereg_open.py",
+      "test_functions": 2,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_nodereg_spline.py",
+      "test_functions": 13,
+      "category": "animation",
+      "verified_names_any": [
+        "SplinePath_Create",
+        "SplinePath_RemoveNode"
+      ],
+      "verified_names_direct": [
+        "SplinePath_Create",
+        "SplinePath_RemoveNode"
+      ]
+    },
+    {
+      "file": "test_nodereg_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [
+        "ParamType_Free",
+        "TaskEvent_Free",
+        "TaskType_Free",
+        "TaskType_SetFlags"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_nodereg_water.py",
+      "test_functions": 12,
+      "category": "rendering",
+      "verified_names_any": [
+        "Water_FindById"
+      ],
+      "verified_names_direct": [
+        "Water_FindById"
+      ]
+    },
+    {
+      "file": "test_param_param.py",
+      "test_functions": 27,
+      "category": "script",
+      "verified_names_any": [
+        "ParamEvent_Alloc",
+        "ParamType_Free",
+        "Param_Init",
+        "Param_Range01",
+        "Param_Range0100",
+        "Param_Range02"
+      ],
+      "verified_names_direct": [
+        "ParamEvent_Alloc",
+        "ParamType_Free",
+        "Param_Init",
+        "Param_Range01",
+        "Param_Range0100",
+        "Param_Range02"
+      ]
+    },
+    {
+      "file": "test_param_task.py",
+      "test_functions": 7,
+      "category": "script",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_param_varstring.py",
+      "test_functions": 9,
+      "category": "script",
+      "verified_names_any": [
+        "Param_Init",
+        "VarString_ParseId"
+      ],
+      "verified_names_direct": [
+        "VarString_ParseId"
+      ]
+    },
+    {
+      "file": "test_param_weapon.py",
+      "test_functions": 8,
+      "category": "script",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_patrol_female.py",
+      "test_functions": 17,
+      "category": "ai",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_patrol_grid.py",
+      "test_functions": 17,
+      "category": "ai",
+      "verified_names_any": [
+        "NodeGrid_Release"
+      ],
+      "verified_names_direct": [
+        "NodeGrid_Release"
+      ]
+    },
+    {
+      "file": "test_patrol_path.py",
+      "test_functions": 13,
+      "category": "ai",
+      "verified_names_any": [
+        "TaskType_Free",
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_patrol_util.py",
+      "test_functions": 0,
+      "category": "ai",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_physobj_paramops.py",
+      "test_functions": 9,
+      "category": "script",
+      "verified_names_any": [
+        "ParamGraphEnvelope_Copy",
+        "ParamGraphEnvelope_Paste",
+        "ParamQuat32_Copy",
+        "ParamQuat32_Paste",
+        "ParamReal32x9_Copy",
+        "ParamReal32x9_Paste",
+        "ParamReal64x3_Copy",
+        "ParamReal64x3_Paste"
+      ],
+      "verified_names_direct": [
+        "ParamGraphEnvelope_Copy",
+        "ParamGraphEnvelope_Paste",
+        "ParamQuat32_Copy",
+        "ParamQuat32_Paste",
+        "ParamReal32x9_Copy",
+        "ParamReal32x9_Paste",
+        "ParamReal64x3_Copy",
+        "ParamReal64x3_Paste"
+      ]
+    },
+    {
+      "file": "test_physobj_screengrab.py",
+      "test_functions": 11,
+      "category": "physics",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_physobj_type.py",
+      "test_functions": 16,
+      "category": "physics",
+      "verified_names_any": [
+        "PhysicsObjType_Get",
+        "TaskEvent_Free"
+      ],
+      "verified_names_direct": [
+        "PhysicsObjType_Get"
+      ]
+    },
+    {
+      "file": "test_physobj_util.py",
+      "test_functions": 0,
+      "category": "physics",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_pistol.py",
+      "test_functions": 13,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_pistol_task.py",
+      "test_functions": 13,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_plane.py",
+      "test_functions": 19,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_plane_heli.py",
+      "test_functions": 8,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_plane_parts.py",
+      "test_functions": 13,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_plane_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_profile.py",
+      "test_functions": 14,
+      "category": "resources",
+      "verified_names_any": [
+        "Config_GetAction",
+        "Config_GetDefaultKeys",
+        "Config_GetDifficultyName",
+        "Config_GetKey",
+        "Profile_GetActive",
+        "Profile_GetKeyCount",
+        "Profile_GetKeys",
+        "Profile_SetKeyCount"
+      ],
+      "verified_names_direct": [
+        "Config_GetAction",
+        "Config_GetDefaultKeys",
+        "Config_GetDifficultyName",
+        "Config_GetKey",
+        "Profile_GetActive",
+        "Profile_GetKeyCount",
+        "Profile_GetKeys",
+        "Profile_SetKeyCount"
+      ]
+    },
+    {
+      "file": "test_profile_humanai.py",
+      "test_functions": 10,
+      "category": "ai",
+      "verified_names_any": [
+        "HumanAIConfigItem_Create"
+      ],
+      "verified_names_direct": [
+        "HumanAIConfigItem_Create"
+      ]
+    },
+    {
+      "file": "test_profile_util.py",
+      "test_functions": 0,
+      "category": "resources",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_profile_weapon.py",
+      "test_functions": 10,
+      "category": "weapons",
+      "verified_names_any": [
+        "TaskType_IsUsed"
+      ],
+      "verified_names_direct": [
+        "TaskType_IsUsed"
+      ]
+    },
+    {
+      "file": "test_props_alarm.py",
+      "test_functions": 10,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_props_elevator.py",
+      "test_functions": 11,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_props_fence.py",
+      "test_functions": 10,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_props_ladder.py",
+      "test_functions": 10,
+      "category": "engine",
+      "verified_names_any": [
+        "Display_GetMode"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_props_physobj.py",
+      "test_functions": 15,
+      "category": "physics",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_props_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskType_Free",
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_props_wire.py",
+      "test_functions": 15,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_qasm.py",
+      "test_functions": 34,
+      "category": "qvm",
+      "verified_names_any": [
+        "QvmAsm_ParseHex"
+      ],
+      "verified_names_direct": [
+        "QvmAsm_ParseHex"
+      ]
+    },
+    {
+      "file": "test_qasm_big.py",
+      "test_functions": 4,
+      "category": "qvm",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_qasm_branches.py",
+      "test_functions": 1,
+      "category": "qvm",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_qasm_stub.py",
+      "test_functions": 1,
+      "category": "qvm",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_qsc.py",
+      "test_functions": 38,
+      "category": "qvm",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_qvertex_branches.py",
+      "test_functions": 2,
+      "category": "qvm",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_qvertex_clip.py",
+      "test_functions": 3,
+      "category": "qvm",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_qvertex_d3d.py",
+      "test_functions": 8,
+      "category": "qvm",
+      "verified_names_any": [
+        "RenderMode_SetMethod"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_qvertex_offscreen.py",
+      "test_functions": 12,
+      "category": "qvm",
+      "verified_names_any": [
+        "RenderMode_SetMethod"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_qvm.py",
+      "test_functions": 39,
+      "category": "qvm",
+      "verified_names_any": [
+        "Qvm_SetHandler"
+      ],
+      "verified_names_direct": [
+        "Qvm_SetHandler"
+      ]
+    },
+    {
+      "file": "test_qvm_asm.py",
+      "test_functions": 9,
+      "category": "qvm",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_qvm_gen.py",
+      "test_functions": 19,
+      "category": "qvm",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_qvm_stub.py",
+      "test_functions": 1,
+      "category": "qvm",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_render.py",
+      "test_functions": 14,
+      "category": "rendering",
+      "verified_names_any": [
+        "Direct3DRender_InitModels"
+      ],
+      "verified_names_direct": [
+        "Direct3DRender_InitModels"
+      ]
+    },
+    {
+      "file": "test_render_branches.py",
+      "test_functions": 1,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_render_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_res_chunk.py",
+      "test_functions": 6,
+      "category": "resources",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_res_misc.py",
+      "test_functions": 10,
+      "category": "resources",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_res_resource.py",
+      "test_functions": 21,
+      "category": "resources",
+      "verified_names_any": [
+        "Resource_Hash"
+      ],
+      "verified_names_direct": [
+        "Resource_Hash"
+      ]
+    },
+    {
+      "file": "test_res_sprite.py",
+      "test_functions": 33,
+      "category": "resources",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_res_util.py",
+      "test_functions": 0,
+      "category": "resources",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_rotor.py",
+      "test_functions": 16,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_rotor_car.py",
+      "test_functions": 14,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_rpg.py",
+      "test_functions": 6,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_rpg_soldier.py",
+      "test_functions": 10,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_rpg_states.py",
+      "test_functions": 11,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_scamera_fakes.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_scamera_lens.py",
+      "test_functions": 25,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_scamera_terminal.py",
+      "test_functions": 22,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_script.py",
+      "test_functions": 48,
+      "category": "script",
+      "verified_names_any": [
+        "Script_PopWarningLevel"
+      ],
+      "verified_names_direct": [
+        "Script_PopWarningLevel"
+      ]
+    },
+    {
+      "file": "test_script_asm.py",
+      "test_functions": 11,
+      "category": "script",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_script_load.py",
+      "test_functions": 4,
+      "category": "script",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_script_symbol.py",
+      "test_functions": 7,
+      "category": "script",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sector_branches.py",
+      "test_functions": 1,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sector_clip.py",
+      "test_functions": 1,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sector_light.py",
+      "test_functions": 9,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sector_portal.py",
+      "test_functions": 5,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sector_sector.py",
+      "test_functions": 13,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sector_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_shadow_branches.py",
+      "test_functions": 5,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_shadow_build.py",
+      "test_functions": 6,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_shadow_fakes.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_shadow_line.py",
+      "test_functions": 2,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_shadow_ray.py",
+      "test_functions": 5,
+      "category": "physics",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_shadow_sector.py",
+      "test_functions": 17,
+      "category": "rendering",
+      "verified_names_any": [
+        "SectorObject_Create"
+      ],
+      "verified_names_direct": [
+        "SectorObject_Create"
+      ]
+    },
+    {
+      "file": "test_shadow_shadow.py",
+      "test_functions": 7,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_soldier_human.py",
+      "test_functions": 9,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_soldier_input.py",
+      "test_functions": 8,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_soldier_slide.py",
+      "test_functions": 1,
+      "category": "physics",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_soldier_states.py",
+      "test_functions": 6,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_soldier_stub.py",
+      "test_functions": 1,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_soldier_type.py",
+      "test_functions": 12,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_soldier_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sound.py",
+      "test_functions": 17,
+      "category": "audio",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sound_branches.py",
+      "test_functions": 1,
+      "category": "audio",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sound_cellmask.py",
+      "test_functions": 9,
+      "category": "ai",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sound_init.py",
+      "test_functions": 2,
+      "category": "audio",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sound_segsetup.py",
+      "test_functions": 5,
+      "category": "audio",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sound_spline.py",
+      "test_functions": 6,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_statgun_binocular.py",
+      "test_functions": 4,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_statgun_dragunov.py",
+      "test_functions": 6,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_statgun_fakes.py",
+      "test_functions": 0,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_statgun_gunca.py",
+      "test_functions": 5,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_statgun_m16a2.py",
+      "test_functions": 6,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_statgun_mine.py",
+      "test_functions": 2,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_statgun_mp5sd.py",
+      "test_functions": 4,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_statgun_proxmine.py",
+      "test_functions": 6,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_statgun_spas12.py",
+      "test_functions": 3,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_statgun_statgun.py",
+      "test_functions": 15,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sysmisc_aigraph.py",
+      "test_functions": 21,
+      "category": "ai",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sysmisc_d3dtex.py",
+      "test_functions": 19,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sysmisc_d3dupload.py",
+      "test_functions": 4,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sysmisc_joystick.py",
+      "test_functions": 8,
+      "category": "engine",
+      "verified_names_any": [
+        "Joystick_InitInput"
+      ],
+      "verified_names_direct": [
+        "Joystick_InitInput"
+      ]
+    },
+    {
+      "file": "test_sysmisc_localdev.py",
+      "test_functions": 15,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_sysmisc_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_tagitem.py",
+      "test_functions": 13,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskEvent_Free",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_tagitem_branches.py",
+      "test_functions": 2,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_tagitem_points.py",
+      "test_functions": 13,
+      "category": "engine",
+      "verified_names_any": [
+        "Task_FindById"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_tagitem_spline.py",
+      "test_functions": 7,
+      "category": "animation",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_task.py",
+      "test_functions": 19,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskEvent_Free",
+        "TaskEvent_ResetAll",
+        "TaskType_Free",
+        "TaskType_GetMask",
+        "TaskType_GetName",
+        "TaskType_SetFlags",
+        "TaskType_WarnLeaks"
+      ],
+      "verified_names_direct": [
+        "TaskEvent_Free",
+        "TaskEvent_ResetAll",
+        "TaskType_Free",
+        "TaskType_GetMask",
+        "TaskType_GetName",
+        "TaskType_SetFlags",
+        "TaskType_WarnLeaks"
+      ]
+    },
+    {
+      "file": "test_terrain_branches.py",
+      "test_functions": 1,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terrain_coll.py",
+      "test_functions": 4,
+      "category": "physics",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terrain_dyncube.py",
+      "test_functions": 18,
+      "category": "rendering",
+      "verified_names_any": [
+        "DynCube_GetTree"
+      ],
+      "verified_names_direct": [
+        "DynCube_GetTree"
+      ]
+    },
+    {
+      "file": "test_terrain_load.py",
+      "test_functions": 5,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terrain_query.py",
+      "test_functions": 7,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terrdraw.py",
+      "test_functions": 10,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terrdraw_clip.py",
+      "test_functions": 4,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terrdraw_crt.py",
+      "test_functions": 11,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terrdraw_flare.py",
+      "test_functions": 8,
+      "category": "rendering",
+      "verified_names_any": [
+        "ViewSlot_Alloc",
+        "ViewSlot_Free"
+      ],
+      "verified_names_direct": [
+        "ViewSlot_Alloc",
+        "ViewSlot_Free"
+      ]
+    },
+    {
+      "file": "test_terrdraw_iff.py",
+      "test_functions": 8,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terrdraw_lexer.py",
+      "test_functions": 4,
+      "category": "rendering",
+      "verified_names_any": [
+        "Str_ToUpper"
+      ],
+      "verified_names_direct": [
+        "Str_ToUpper"
+      ]
+    },
+    {
+      "file": "test_terrdraw_pixel.py",
+      "test_functions": 4,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terrdraw_texset.py",
+      "test_functions": 3,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terredit_branches.py",
+      "test_functions": 1,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terredit_cubemod.py",
+      "test_functions": 6,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terredit_datetime.py",
+      "test_functions": 4,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terredit_discard.py",
+      "test_functions": 20,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terredit_hazelayer.py",
+      "test_functions": 4,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terredit_sky.py",
+      "test_functions": 9,
+      "category": "rendering",
+      "verified_names_any": [
+        "SkyDome_InitIndices"
+      ],
+      "verified_names_direct": [
+        "SkyDome_InitIndices"
+      ]
+    },
+    {
+      "file": "test_terredit_tasks.py",
+      "test_functions": 8,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terredit_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_terredit_water.py",
+      "test_functions": 9,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_transctx.py",
+      "test_functions": 16,
+      "category": "rendering",
+      "verified_names_any": [
+        "Offscreen_Open"
+      ],
+      "verified_names_direct": [
+        "Offscreen_Open"
+      ]
+    },
+    {
+      "file": "test_transctx_scene.py",
+      "test_functions": 14,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_transctx_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_transctx_voice.py",
+      "test_functions": 27,
+      "category": "rendering",
+      "verified_names_any": [
+        "Sound_HashName"
+      ],
+      "verified_names_direct": [
+        "Sound_HashName"
+      ]
+    },
+    {
+      "file": "test_ui_asciibox.py",
+      "test_functions": 11,
+      "category": "rendering",
+      "verified_names_any": [
+        "Mem_PopMode"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_ui_init.py",
+      "test_functions": 1,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_ui_inputbox.py",
+      "test_functions": 12,
+      "category": "rendering",
+      "verified_names_any": [
+        "InputBox_DeleteChar"
+      ],
+      "verified_names_direct": [
+        "InputBox_DeleteChar"
+      ]
+    },
+    {
+      "file": "test_ui_listbox.py",
+      "test_functions": 12,
+      "category": "lists",
+      "verified_names_any": [
+        "ScrollListBox_Clear"
+      ],
+      "verified_names_direct": [
+        "ScrollListBox_Clear"
+      ]
+    },
+    {
+      "file": "test_ui_picturebox.py",
+      "test_functions": 9,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_ui_textbox.py",
+      "test_functions": 10,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_ui_togglebox.py",
+      "test_functions": 7,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_ui_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [
+        "MenuManager_FindFont",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_vehbase_animtask.py",
+      "test_functions": 19,
+      "category": "animation",
+      "verified_names_any": [
+        "AnimTask_GetList",
+        "AnimTask_Seek"
+      ],
+      "verified_names_direct": [
+        "AnimTask_GetList",
+        "AnimTask_Seek"
+      ]
+    },
+    {
+      "file": "test_vehbase_editrigidobj.py",
+      "test_functions": 12,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_vehbase_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [
+        "ParamType_Free",
+        "TaskEvent_Free",
+        "TaskType_Free",
+        "Task_FindById",
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_vehbase_vehicle.py",
+      "test_functions": 23,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_vehicle_carai.py",
+      "test_functions": 18,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_vehicle_condsound.py",
+      "test_functions": 13,
+      "category": "audio",
+      "verified_names_any": [
+        "TaskType_Free",
+        "Task_GetId"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_vehicle_cursor.py",
+      "test_functions": 6,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_vehicle_parts.py",
+      "test_functions": 18,
+      "category": "engine",
+      "verified_names_any": [
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_vehicle_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_viewcam_human.py",
+      "test_functions": 23,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_viewcam_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_viewcam_view.py",
+      "test_functions": 24,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_viewport.py",
+      "test_functions": 37,
+      "category": "rendering",
+      "verified_names_any": [
+        "Viewport_AddCallback"
+      ],
+      "verified_names_direct": [
+        "Viewport_AddCallback"
+      ]
+    },
+    {
+      "file": "test_weapon_humanplayer.py",
+      "test_functions": 27,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_weapon_stubs.py",
+      "test_functions": 0,
+      "category": "weapons",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_weapon_type.py",
+      "test_functions": 13,
+      "category": "weapons",
+      "verified_names_any": [
+        "WeaponType_Get",
+        "WeaponType_GetAmmoEnum",
+        "WeaponType_GetCategoryEnum",
+        "WeaponType_GetIdEnum",
+        "WeaponType_GetSightEnum"
+      ],
+      "verified_names_direct": [
+        "WeaponType_Get",
+        "WeaponType_GetAmmoEnum",
+        "WeaponType_GetCategoryEnum",
+        "WeaponType_GetIdEnum",
+        "WeaponType_GetSightEnum"
+      ]
+    },
+    {
+      "file": "test_widget_controls.py",
+      "test_functions": 18,
+      "category": "rendering",
+      "verified_names_any": [
+        "Profile_GetKeyCount",
+        "Profile_GetKeys"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_widget_misc.py",
+      "test_functions": 22,
+      "category": "rendering",
+      "verified_names_any": [
+        "Cursor_CreateHandler"
+      ],
+      "verified_names_direct": [
+        "Cursor_CreateHandler"
+      ]
+    },
+    {
+      "file": "test_widget_util.py",
+      "test_functions": 0,
+      "category": "rendering",
+      "verified_names_any": [
+        "MenuManager_FindFont",
+        "MenuManager_FocusItem",
+        "TaskType_Free"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_widget_window.py",
+      "test_functions": 15,
+      "category": "rendering",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_win_app.py",
+      "test_functions": 8,
+      "category": "engine",
+      "verified_names_any": [
+        "AppContext_GetCountry"
+      ],
+      "verified_names_direct": [
+        "AppContext_GetCountry"
+      ]
+    },
+    {
+      "file": "test_win_display.py",
+      "test_functions": 24,
+      "category": "rendering",
+      "verified_names_any": [
+        "Display_AddCallback",
+        "Display_ClearCallbacks",
+        "Display_GetMode"
+      ],
+      "verified_names_direct": [
+        "Display_AddCallback",
+        "Display_ClearCallbacks",
+        "Display_GetMode"
+      ]
+    },
+    {
+      "file": "test_win_input.py",
+      "test_functions": 12,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_win_main.py",
+      "test_functions": 10,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_win_movie.py",
+      "test_functions": 22,
+      "category": "rendering",
+      "verified_names_any": [
+        "Sound_HashName"
+      ],
+      "verified_names_direct": []
+    },
+    {
+      "file": "test_win_util.py",
+      "test_functions": 0,
+      "category": "engine",
+      "verified_names_any": [],
+      "verified_names_direct": []
+    }
+  ]
+}
