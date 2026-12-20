@@ -742,7 +742,8 @@ def compute_verdict(checks: list[dict]):
         return 1, "FAIL"
     incomplete = [
         c for c in checks
-        if c.get("required", True) and c["status"] in (BLOCKED, NOT_IMPLEMENTED, SKIPPED)
+        if c.get("required", True)
+        and c["status"] in (BLOCKED, NOT_IMPLEMENTED, SKIPPED, UNSUPPORTED)
     ]
     if incomplete:
         return 2, "BLOCKED"
