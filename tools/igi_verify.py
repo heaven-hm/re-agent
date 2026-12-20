@@ -266,23 +266,67 @@ def check_registration(root: Path, rows: list[dict]):
                 f"parametric batch loader ({loader_rel or 'no loader mapped'})"
             )
 
+    # Explicit regression tests that strict verification requires to exist and
+    # cover their function. These guard concrete fixed bugs (e.g. the VirModel
+    # 0x12 -> 0x48 record-stride regression, 9ffc4001 -> d43a120). A missing or
+    # token-incomplete file is a hard strict failure, not a skip.
+    required_regression_tests = [
+        {
+            "id": "virmodel-record-stride-0x48",
+            "function": "VirModel_Get",
+            "address": "0x004CEC40",
+            "test_file": "tests/native/test_VirModel_StrideRegression.py",
+            "must_contain": ["VirModel_Get", "RECORD_STRIDE"],
+        },
+    ]
+    required_missing: list[str] = []
+    required_present: list[str] = []
+    for entry in required_regression_tests:
+        rel = entry["test_file"]
+        test_path = root / rel
+        if not test_path.is_file():
+            required_missing.append(
+                f"{entry['id']}: required regression test missing: {rel}"
+            )
+            continue
+        file_text = test_path.read_text(errors="replace")
+        absent_tokens = [tok for tok in entry.get("must_contain", []) if tok not in file_text]
+        if absent_tokens:
+            required_missing.append(
+                f"{entry['id']}: {rel} missing coverage tokens {absent_tokens}"
+            )
+        else:
+            required_present.append(entry["id"])
+
     evidence = {
         "registered": len(rows) - len(unregistered),
         "total": len(rows),
         "dedicated_test_files_detected": dedicated,
         "batch_loader_covered": batch_covered,
         "unregistered": unregistered[:50],
+        "required_regression_present": required_present,
+        "required_regression_missing": required_missing,
     }
-    if unregistered:
+    if unregistered or required_missing:
+        problems: list[str] = []
+        if unregistered:
+            problems.append(
+                f"{len(unregistered)} manifest entr(ies) have no registered dedicated or batch test"
+            )
+        if required_missing:
+            problems.append(
+                "required regression test missing/unregistered: " + "; ".join(required_missing)
+            )
         return make_check(
             "registration", "Test registration for every verified function", FAIL,
-            detail=f"{len(unregistered)} manifest entr(ies) have no registered dedicated or batch test",
+            detail="; ".join(problems),
             evidence=evidence,
         )
     return make_check(
         "registration", "Test registration for every verified function", PASS,
         detail=f"{len(rows)}/{len(rows)} entries registered "
-               f"({dedicated} with a dedicated test file, {batch_covered} batch-loader covered)",
+               f"({dedicated} dedicated, {batch_covered} batch-loader); "
+               f"{len(required_present)} required regression test(s) present",
         evidence=evidence,
     )
 
