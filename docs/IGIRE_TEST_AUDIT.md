@@ -185,6 +185,14 @@ The initial branch batch classified all files as **ADAPTED** with a neutral attr
 | `test_WeaponType_GetIdEnum.py` | 1 | 4 | ADAPTED | tests/test_weapon_type.py :: test_event_getters |
 | `test_WeaponType_GetSightEnum.py` | 1 | 4 | ADAPTED | tests/test_weapon_type.py :: test_event_getters |
 
+### Additional dedicated coverage for remaining active natives
+
+- Active C11 natives without a dedicated test file: **1,102**.
+- Dedicated test files added in this batch: **736**; test functions: **736**; test cases: **736**.
+- Result: **736 passed, 0 failed, 0 skipped**.
+- Remaining without a passing dedicated test: **366** (288 C11 `igi1` fault `signal_10`, 22 Unicorn oracle invalid memory read, 22 C11 `igi1` fault `signal_14`, 16 Unicorn oracle unsupported unmodelled memory, 11 C11 `igi1` fault `signal_6`, 7 Unicorn invalid instruction). Each needs a function-specific fixture; the per-name list and reason are recorded in `docs/igire_test_audit.json` under `dedicated_us_native_tests.additional_progress.remaining_names`.
+- Total `tests/native/test_*.py` files after this batch: **1,401**.
+
 #### Remaining uncovered manifest names (16)
 
 These names were not given new dedicated files because reliable US oracle state could not be built for their meaningful paths without additional fixtures or active source: 
