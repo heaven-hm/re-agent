@@ -118852,6 +118852,7 @@
    "address": "0x00401000",
    "module": "core",
    "source": "src/core/Game_Start.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_core.py::test_src_core_Game_Start",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -118884,6 +118885,7 @@
    "address": "0x00401B20",
    "module": "qtask",
    "source": "src/qtask/TaskRef_Remove.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_qtask.py::test_src_qtask_TaskRef_Remove",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -118916,6 +118918,7 @@
    "address": "0x00402740",
    "module": "core",
    "source": "src/core/Flow_DeleteHandler.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_core.py::test_src_core_Flow_DeleteHandler",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -118948,6 +118951,7 @@
    "address": "0x00405850",
    "module": "config",
    "source": "src/config/Config_Read.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_config.py::test_src_config_Config_Read",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -118980,6 +118984,7 @@
    "address": "0x00405BD0",
    "module": "config",
    "source": "src/config/Config_Write.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_config.py::test_src_config_Config_Write",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119012,6 +119017,7 @@
    "address": "0x00408350",
    "module": "core",
    "source": "src/core/GameMaterial_LoadParameters.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_core.py::test_src_core_GameMaterial_LoadParameters",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119044,6 +119050,7 @@
    "address": "0x004137A0",
    "module": "human",
    "source": "src/human/HumanPlayer_LoadParameters.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_human.py::test_src_human_HumanPlayer_LoadParameters",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119076,6 +119083,7 @@
    "address": "0x00418D70",
    "module": "menu",
    "source": "src/menu/MenuManager_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_MenuManager_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119109,6 +119117,7 @@
    "address": "0x004253A0",
    "module": "sound",
    "source": "src/sound/ConditionalSound_Changed.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_ConditionalSound_Changed",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119141,6 +119150,7 @@
    "address": "0x00425580",
    "module": "sound",
    "source": "src/sound/ConditionalSound_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_ConditionalSound_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119173,6 +119183,7 @@
    "address": "0x0042BC00",
    "module": "vehicle",
    "source": "src/vehicle/Train_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_vehicle.py::test_src_vehicle_Train_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119205,6 +119216,7 @@
    "address": "0x0042E160",
    "module": "vehicle",
    "source": "src/vehicle/Car_Create.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_vehicle.py::test_src_vehicle_Car_Create",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119237,6 +119249,7 @@
    "address": "0x00430170",
    "module": "vehicle",
    "source": "src/vehicle/Wheel_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_vehicle.py::test_src_vehicle_Wheel_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119269,6 +119282,7 @@
    "address": "0x00431540",
    "module": "vehicle",
    "source": "src/vehicle/Heli_Create.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_vehicle.py::test_src_vehicle_Heli_Create",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119301,6 +119315,7 @@
    "address": "0x00440250",
    "module": "world",
    "source": "src/world/Fence_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_world.py::test_src_world_Fence_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119335,6 +119350,7 @@
    "address": "0x004403C0",
    "module": "ladder",
    "source": "src/ladder/Ladder_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_ladder.py::test_src_ladder_Ladder_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119367,6 +119383,7 @@
    "address": "0x004497D0",
    "module": "world",
    "source": "src/world/Siren_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_world.py::test_src_world_Siren_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119400,6 +119417,7 @@
    "address": "0x00449950",
    "module": "glass",
    "source": "src/glass/Glass_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_glass.py::test_src_glass_Glass_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119432,6 +119450,7 @@
    "address": "0x004508E0",
    "module": "human",
    "source": "src/human/HumanAI_UnregisterFunctions.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_human.py::test_src_human_HumanAI_UnregisterFunctions",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119464,6 +119483,7 @@
    "address": "0x00450E10",
    "module": "human",
    "source": "src/human/HumanAI_PushAction.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_human.py::test_src_human_HumanAI_PushAction",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119496,6 +119516,7 @@
    "address": "0x00451050",
    "module": "human",
    "source": "src/human/HumanAI_FreeParam.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_human.py::test_src_human_HumanAI_FreeParam",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119528,6 +119549,7 @@
    "address": "0x00453520",
    "module": "patrolpathcommand",
    "source": "src/patrolpathcommand/PatrolPathCommand_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_patrolpathcommand.py::test_src_patrolpathcommand_PatrolPathCommand_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119560,6 +119582,7 @@
    "address": "0x00466F40",
    "module": "menu",
    "source": "src/menu/ComputerLimit_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_ComputerLimit_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119593,6 +119616,7 @@
    "address": "0x00467530",
    "module": "menu",
    "source": "src/menu/ComputerObjective_Changed.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_ComputerObjective_Changed",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119626,6 +119650,7 @@
    "address": "0x00467570",
    "module": "menu",
    "source": "src/menu/ComputerObjective_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_ComputerObjective_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119659,6 +119684,7 @@
    "address": "0x00468570",
    "module": "menu",
    "source": "src/menu/ComputerHilight_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_ComputerHilight_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119692,6 +119718,7 @@
    "address": "0x0046DC40",
    "module": "addammo",
    "source": "src/addammo/AddAmmo_Run.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_addammo.py::test_src_addammo_AddAmmo_Run",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119724,6 +119751,7 @@
    "address": "0x004713C0",
    "module": "camera",
    "source": "src/camera/BinocularOverlay_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_camera.py::test_src_camera_BinocularOverlay_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119757,6 +119785,7 @@
    "address": "0x004776A0",
    "module": "weapon",
    "source": "src/weapon/GunFlame_DeleteHandler.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_weapon.py::test_src_weapon_GunFlame_DeleteHandler",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119790,6 +119819,7 @@
    "address": "0x0047D320",
    "module": "fx",
    "source": "src/fx/BulletHole_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_fx.py::test_src_fx_BulletHole_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119822,6 +119852,7 @@
    "address": "0x00485750",
    "module": "menu",
    "source": "src/menu/StatusMessage_Changed.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_StatusMessage_Changed",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119855,6 +119886,7 @@
    "address": "0x00485FB0",
    "module": "menu",
    "source": "src/menu/StatusMessageScreen_GetFont.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_StatusMessageScreen_GetFont",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119888,6 +119920,7 @@
    "address": "0x004868A0",
    "module": "menu",
    "source": "src/menu/StatusMessages_Load.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_StatusMessages_Load",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119921,6 +119954,7 @@
    "address": "0x004868C0",
    "module": "menu",
    "source": "src/menu/StatusMessages_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_StatusMessages_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119954,6 +119988,7 @@
    "address": "0x004877A0",
    "module": "sound",
    "source": "src/sound/ConditionalContainer_Changed.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_ConditionalContainer_Changed",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -119986,6 +120021,7 @@
    "address": "0x00487BC0",
    "module": "sound",
    "source": "src/sound/ConditionalContainer_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_ConditionalContainer_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120018,6 +120054,7 @@
    "address": "0x004885F0",
    "module": "ai",
    "source": "src/ai/GuardGenerator_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_ai.py::test_src_ai_GuardGenerator_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120051,6 +120088,7 @@
    "address": "0x004887E0",
    "module": "sublevel",
    "source": "src/sublevel/SubLevel_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sublevel.py::test_src_sublevel_SubLevel_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120083,6 +120121,7 @@
    "address": "0x00488AA0",
    "module": "editvariable",
    "source": "src/editvariable/EditVariable_Changed.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_editvariable.py::test_src_editvariable_EditVariable_Changed",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120115,6 +120154,7 @@
    "address": "0x00489400",
    "module": "core",
    "source": "src/core/LevelFlow_Changed.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_core.py::test_src_core_LevelFlow_Changed",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120147,6 +120187,7 @@
    "address": "0x004895D0",
    "module": "ai",
    "source": "src/ai/AIDetection_Shutdown.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_ai.py::test_src_ai_AIDetection_Shutdown",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120180,6 +120221,7 @@
    "address": "0x00489680",
    "module": "ai",
    "source": "src/ai/AIDetection_Add.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_ai.py::test_src_ai_AIDetection_Add",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120213,6 +120255,7 @@
    "address": "0x004896A0",
    "module": "ai",
    "source": "src/ai/AIDetection_Remove.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_ai.py::test_src_ai_AIDetection_Remove",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120246,6 +120289,7 @@
    "address": "0x00491910",
    "module": "display",
    "source": "src/display/Display_CallMethodCB.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_display.py::test_src_display_Display_CallMethodCB",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120278,6 +120322,7 @@
    "address": "0x00491D20",
    "module": "display",
    "source": "src/display/Display_EndFrame.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_display.py::test_src_display_Display_EndFrame",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120310,6 +120355,7 @@
    "address": "0x00491D70",
    "module": "display",
    "source": "src/display/Display_DrawPrimitive.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_display.py::test_src_display_Display_DrawPrimitive",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120342,6 +120388,7 @@
    "address": "0x004975F0",
    "module": "render",
    "source": "src/render/Scene_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_render.py::test_src_render_Scene_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120374,6 +120421,7 @@
    "address": "0x004978B0",
    "module": "render",
    "source": "src/render/RenderQueue_Add.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_render.py::test_src_render_RenderQueue_Add",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120406,6 +120454,7 @@
    "address": "0x004983D0",
    "module": "render",
    "source": "src/render/OffscreenBuffer_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_render.py::test_src_render_OffscreenBuffer_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120438,6 +120487,7 @@
    "address": "0x004A0110",
    "module": "d3d",
    "source": "src/d3d/Direct3DRender_Shutdown.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_d3d.py::test_src_d3d_Direct3DRender_Shutdown",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120470,6 +120520,7 @@
    "address": "0x004B0B70",
    "module": "misc",
    "source": "src/misc/Pool_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_Pool_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120502,6 +120553,7 @@
    "address": "0x004B0D10",
    "module": "mem",
    "source": "src/mem/Mem_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_mem.py::test_src_mem_Mem_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120534,6 +120586,7 @@
    "address": "0x004B1FC0",
    "module": "core",
    "source": "src/core/File_Exists.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_core.py::test_src_core_File_Exists",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120566,6 +120619,7 @@
    "address": "0x004B22F0",
    "module": "render",
    "source": "src/render/Texture_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_render.py::test_src_render_Texture_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120598,6 +120652,7 @@
    "address": "0x004B5EC0",
    "module": "core",
    "source": "src/core/Resource_Shutdown.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_Resource_Shutdown.py::test_Resource_Shutdown",
     "tests/native/test_core.py::test_src_core_Resource_Shutdown",
@@ -120631,6 +120686,7 @@
    "address": "0x004B6420",
    "module": "core",
    "source": "src/core/Resource_Register.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_core.py::test_src_core_Resource_Register",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120663,6 +120719,7 @@
    "address": "0x004B66A0",
    "module": "render",
    "source": "src/render/Sprite_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/modules/test_sprite_viewport.py::test_sprite_free_empty",
     "tests/native/test_render.py::test_src_render_Sprite_Free",
@@ -120696,6 +120753,7 @@
    "address": "0x004B6DB0",
    "module": "menu",
    "source": "src/menu/Text_Load.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_Text_Load",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120729,6 +120787,7 @@
    "address": "0x004B6E30",
    "module": "menu",
    "source": "src/menu/Text_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_Text_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120762,6 +120821,7 @@
    "address": "0x004B6E60",
    "module": "menu",
    "source": "src/menu/Text_Draw.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_Text_Draw",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120795,6 +120855,7 @@
    "address": "0x004B6E90",
    "module": "menu",
    "source": "src/menu/Text_SetString.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_Text_SetString",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120828,6 +120889,7 @@
    "address": "0x004B6F30",
    "module": "menu",
    "source": "src/menu/Text_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_Text_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120861,6 +120923,7 @@
    "address": "0x004B7000",
    "module": "render",
    "source": "src/render/Sprite_New.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_render.py::test_src_render_Sprite_New",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120893,6 +120956,7 @@
    "address": "0x004B7030",
    "module": "render",
    "source": "src/render/Sprite_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_render.py::test_src_render_Sprite_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120925,6 +120989,7 @@
    "address": "0x004B7360",
    "module": "sortrender",
    "source": "src/sortrender/SortRender_Submit.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sortrender.py::test_src_sortrender_SortRender_Submit",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120957,6 +121022,7 @@
    "address": "0x004B7D30",
    "module": "misc",
    "source": "src/misc/Palette_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_Palette_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -120989,6 +121055,7 @@
    "address": "0x004B80A0",
    "module": "script",
    "source": "src/script/Script_RemoveSymbol.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_Script_RemoveSymbol",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121022,6 +121089,7 @@
    "address": "0x004B83D0",
    "module": "script",
    "source": "src/script/Script_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_Script_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121055,6 +121123,7 @@
    "address": "0x004B8890",
    "module": "script",
    "source": "src/script/Script_RegisterFunction.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_Script_RegisterFunction",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121088,6 +121157,7 @@
    "address": "0x004B88C0",
    "module": "script",
    "source": "src/script/Script_RegisterIntFunction.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_Script_RegisterIntFunction",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121121,6 +121191,7 @@
    "address": "0x004B88F0",
    "module": "script",
    "source": "src/script/Script_RegisterFunctionEx.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_Script_RegisterFunctionEx",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121154,6 +121225,7 @@
    "address": "0x004B8920",
    "module": "script",
    "source": "src/script/Script_UnregisterSymbol.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_Script_UnregisterSymbol",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121187,6 +121259,7 @@
    "address": "0x004BADA0",
    "module": "script",
    "source": "src/script/Script_FreeRefBlock.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_Script_FreeRefBlock",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121220,6 +121293,7 @@
    "address": "0x004BAFD0",
    "module": "asm",
    "source": "src/asm/Asm_AddLabelRef.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_asm.py::test_src_asm_Asm_AddLabelRef",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121252,6 +121326,7 @@
    "address": "0x004BB240",
    "module": "asm",
    "source": "src/asm/Asm_NextToken.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_asm.py::test_src_asm_Asm_NextToken",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121284,6 +121359,7 @@
    "address": "0x004BBF60",
    "module": "script",
    "source": "src/script/QscGen_WriteNewline.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_QscGen_WriteNewline",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121317,6 +121393,7 @@
    "address": "0x004BD040",
    "module": "qtask",
    "source": "src/qtask/Qvm_GetStringArg.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_qtask.py::test_src_qtask_Qvm_GetStringArg",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121349,6 +121426,7 @@
    "address": "0x004BEFC0",
    "module": "misc",
    "source": "src/misc/Reader_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_Reader_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121374,8 +121452,9 @@
    "category": "src_fault_all_strategies",
    "reason": "Root cause of the synthetic fault: the zeroed Reader makes Mem_Free dereference a null block header. The smallest valid retail-derived fixture is one real Mem block linked into the list.",
    "manual_review": {
+    "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
+    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
     "reviewed_at": "2026-12-22",
-    "status": "VERIFIED",
     "test_node": "tests/native/test_Reader_Free.py::test_Reader_Free_real_block",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -121402,6 +121481,7 @@
    "address": "0x004C1830",
    "module": "qtask",
    "source": "src/qtask/QTaskList_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_qtask.py::test_src_qtask_QTaskList_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121434,6 +121514,7 @@
    "address": "0x004C48E0",
    "module": "anim",
    "source": "src/anim/RigidDynCubeObj_ParseConfigFile.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_anim.py::test_src_anim_RigidDynCubeObj_ParseConfigFile",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121466,6 +121547,7 @@
    "address": "0x004CE390",
    "module": "physics",
    "source": "src/physics/Coll_SendEventAll.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_physics.py::test_src_physics_Coll_SendEventAll",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121498,6 +121580,7 @@
    "address": "0x004CEC10",
    "module": "virmodel",
    "source": "src/virmodel/VirModel_Find.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_virmodel.py::test_src_virmodel_VirModel_Find",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121530,6 +121613,7 @@
    "address": "0x004CEF40",
    "module": "model",
    "source": "src/model/Model_Shutdown.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_model.py::test_src_model_Model_Shutdown",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121562,6 +121646,7 @@
    "address": "0x004CF9D0",
    "module": "modelfile",
    "source": "src/modelfile/ModelFile_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_modelfile.py::test_src_modelfile_ModelFile_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121594,6 +121679,7 @@
    "address": "0x004D1220",
    "module": "object",
    "source": "src/object/QCube_Clear.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_QCube_Clear.py::test_QCube_Clear",
     "tests/native/test_object.py::test_src_object_QCube_Clear",
@@ -121627,6 +121713,7 @@
    "address": "0x004D2CF0",
    "module": "anim",
    "source": "src/anim/BoneObj_Shutdown.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_BoneObj_Shutdown.py::test_BoneObj_Shutdown",
     "tests/native/test_anim.py::test_src_anim_BoneObj_Shutdown",
@@ -121660,6 +121747,7 @@
    "address": "0x004D3440",
    "module": "anim",
    "source": "src/anim/BoneObj_DeleteBlendNodeBranch.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_anim.py::test_src_anim_BoneObj_DeleteBlendNodeBranch",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121692,6 +121780,7 @@
    "address": "0x004D34A0",
    "module": "anim",
    "source": "src/anim/BoneObj_DeleteBlendNode.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_anim.py::test_src_anim_BoneObj_DeleteBlendNode",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121724,6 +121813,7 @@
    "address": "0x004D47D0",
    "module": "anim",
    "source": "src/anim/BoneObj_NewAnimSource.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_BoneObj_NewAnimSource.py::test_BoneObj_NewAnimSource",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121756,6 +121846,7 @@
    "address": "0x004D5080",
    "module": "anim",
    "source": "src/anim/BoneObj_AnimFreeCB.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_anim.py::test_src_anim_BoneObj_AnimFreeCB",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121788,6 +121879,7 @@
    "address": "0x004D57C0",
    "module": "anim",
    "source": "src/anim/BoneObj_FreeOrientation.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_anim.py::test_src_anim_BoneObj_FreeOrientation",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121820,6 +121912,7 @@
    "address": "0x004D63F0",
    "module": "anim",
    "source": "src/anim/BoneObj_FadeFreeCB.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_anim.py::test_src_anim_BoneObj_FadeFreeCB",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121852,6 +121945,7 @@
    "address": "0x004D64C0",
    "module": "anim",
    "source": "src/anim/Anim_GetId.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_anim.py::test_src_anim_Anim_GetId",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121884,6 +121978,7 @@
    "address": "0x004D9830",
    "module": "camera",
    "source": "src/camera/Camera_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_camera.py::test_src_camera_Camera_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121917,6 +122012,7 @@
    "address": "0x004DA8A0",
    "module": "light",
    "source": "src/light/Light_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_Light_Close.py::test_Light_Close",
     "tests/native/test_light.py::test_src_light_Light_Close",
@@ -121950,6 +122046,7 @@
    "address": "0x004DCF00",
    "module": "world",
    "source": "src/world/Sector_MoveObject.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_world.py::test_src_world_Sector_MoveObject",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -121983,6 +122080,7 @@
    "address": "0x004DDFF0",
    "module": "object",
    "source": "src/object/SectorObject_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_object.py::test_src_object_SectorObject_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122015,6 +122113,7 @@
    "address": "0x004DE740",
    "module": "world",
    "source": "src/world/Sector_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_world.py::test_src_world_Sector_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122048,6 +122147,7 @@
    "address": "0x004DEE90",
    "module": "object",
    "source": "src/object/SectorObject_SetModel.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_object.py::test_src_object_SectorObject_SetModel",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122080,6 +122180,7 @@
    "address": "0x004E09C0",
    "module": "misc",
    "source": "src/misc/Shadow_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_Shadow_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122112,6 +122213,7 @@
    "address": "0x004E55F0",
    "module": "ai",
    "source": "src/ai/CellMask_Shutdown.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_CellMask_Shutdown.py::test_CellMask_Shutdown",
     "tests/native/test_ai.py::test_src_ai_CellMask_Shutdown",
@@ -122146,6 +122248,7 @@
    "address": "0x004E5F50",
    "module": "sound",
    "source": "src/sound/SoundSysDef_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_SoundSysDef_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122178,6 +122281,7 @@
    "address": "0x004E6D20",
    "module": "sound",
    "source": "src/sound/Sound_AddTask.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_Sound_AddTask",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122210,6 +122314,7 @@
    "address": "0x004E7660",
    "module": "menu",
    "source": "src/menu/TextWin_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_TextWin_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122243,6 +122348,7 @@
    "address": "0x004E8090",
    "module": "camera",
    "source": "src/camera/Viewport_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_camera.py::test_src_camera_Viewport_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122276,6 +122382,7 @@
    "address": "0x004E8310",
    "module": "misc",
    "source": "src/misc/TerraDraw_Draw.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_TerraDraw_Draw",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122308,6 +122415,7 @@
    "address": "0x004E93A0",
    "module": "misc",
    "source": "src/misc/FadeOutStart_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_FadeOutStart_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122340,6 +122448,7 @@
    "address": "0x004E93B0",
    "module": "misc",
    "source": "src/misc/FadeOutEnd_Draw.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_FadeOutEnd_Draw",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122372,6 +122481,7 @@
    "address": "0x004EA880",
    "module": "sound",
    "source": "src/sound/SoundDefGraph_Run.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_SoundDefGraph_Run",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122404,6 +122514,7 @@
    "address": "0x004EC070",
    "module": "anim",
    "source": "src/anim/AnimTrigger_ParseConfigFile.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_anim.py::test_src_anim_AnimTrigger_ParseConfigFile",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122436,6 +122547,7 @@
    "address": "0x004EDBD0",
    "module": "render",
    "source": "src/render/ModelLODSettings_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_render.py::test_src_render_ModelLODSettings_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122468,6 +122580,7 @@
    "address": "0x004EDC00",
    "module": "render",
    "source": "src/render/ModelLODSettingsContainer_Create.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_render.py::test_src_render_ModelLODSettingsContainer_Create",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122500,6 +122613,7 @@
    "address": "0x004EDFE0",
    "module": "physics",
    "source": "src/physics/PhysicsObjType_ParseConfigFile.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_physics.py::test_src_physics_PhysicsObjType_ParseConfigFile",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122532,6 +122646,7 @@
    "address": "0x004F00B0",
    "module": "script",
    "source": "src/script/ParamInt32_Parse.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_ParamInt32_Parse",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122565,6 +122680,7 @@
    "address": "0x004F0110",
    "module": "script",
    "source": "src/script/ParamInt16_Parse.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_ParamInt16_Parse",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122598,6 +122714,7 @@
    "address": "0x004F0350",
    "module": "script",
    "source": "src/script/ParamString16_Parse.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_ParamString16_Parse",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122631,6 +122748,7 @@
    "address": "0x004F03A0",
    "module": "script",
    "source": "src/script/ParamString32_Parse.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_ParamString32_Parse",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122664,6 +122782,7 @@
    "address": "0x004F0400",
    "module": "script",
    "source": "src/script/ParamString256_Parse.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_ParamString256_Parse",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122697,6 +122816,7 @@
    "address": "0x004F0500",
    "module": "script",
    "source": "src/script/ParamBool8_Parse.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_ParamBool8_Parse",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122730,6 +122850,7 @@
    "address": "0x004F0CD0",
    "module": "core",
    "source": "src/core/Level_FreeModels.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_core.py::test_src_core_Level_FreeModels",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122762,6 +122883,7 @@
    "address": "0x004F0CF0",
    "module": "qtask",
    "source": "src/qtask/Task_RunScript.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_qtask.py::test_src_qtask_Task_RunScript",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122794,6 +122916,7 @@
    "address": "0x004F0E10",
    "module": "core",
    "source": "src/core/LevelLoad.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/LevelLoad-1]",
@@ -122825,6 +122948,7 @@
    "address": "0x004F2B50",
    "module": "editrigidobj",
    "source": "src/editrigidobj/EditRigidObj_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_editrigidobj.py::test_src_editrigidobj_EditRigidObj_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122857,6 +122981,7 @@
    "address": "0x004F3E40",
    "module": "anim",
    "source": "src/anim/AnimTask_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_anim.py::test_src_anim_AnimTask_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122889,6 +123014,7 @@
    "address": "0x004F45B0",
    "module": "vehicle",
    "source": "src/vehicle/Vehicle_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_vehicle.py::test_src_vehicle_Vehicle_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122921,6 +123047,7 @@
    "address": "0x004FA9D0",
    "module": "graphstream",
    "source": "src/graphstream/GraphStream_ReadBlob.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[graphstream/GraphStream_ReadBlob-1]",
@@ -122952,6 +123079,7 @@
    "address": "0x004FDD70",
    "module": "fx",
    "source": "src/fx/Particle2D_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_fx.py::test_src_fx_Particle2D_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -122984,6 +123112,7 @@
    "address": "0x00503B60",
    "module": "simpointobj",
    "source": "src/simpointobj/SimpointObj_Create.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_simpointobj.py::test_src_simpointobj_SimpointObj_Create",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123016,6 +123145,7 @@
    "address": "0x00504D90",
    "module": "editrigidobjattachedtobone",
    "source": "src/editrigidobjattachedtobone/EditRigidObjAttachedToBone_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_editrigidobjattachedtobone.py::test_src_editrigidobjattachedtobone_EditRigidObjAttachedToBone_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123048,6 +123178,7 @@
    "address": "0x005098D0",
    "module": "localdevice",
    "source": "src/localdevice/LocalDevice_Unregister.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_localdevice.py::test_src_localdevice_LocalDevice_Unregister",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123080,6 +123211,7 @@
    "address": "0x0050A6A0",
    "module": "core",
    "source": "src/core/D3DTex_DeAllocPalette.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_core.py::test_src_core_D3DTex_DeAllocPalette",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123112,6 +123244,7 @@
    "address": "0x0050BD70",
    "module": "core",
    "source": "src/core/D3DTex_Shutdown.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_D3DTex_Shutdown.py::test_D3DTex_Shutdown",
     "tests/native/test_core.py::test_src_core_D3DTex_Shutdown",
@@ -123145,6 +123278,7 @@
    "address": "0x0050BE70",
    "module": "render",
    "source": "src/render/OffscreenBuffer_DeAllocTexture.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_render.py::test_src_render_OffscreenBuffer_DeAllocTexture",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123177,6 +123311,7 @@
    "address": "0x005177F0",
    "module": "misc",
    "source": "src/misc/TexSet_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_TexSet_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123209,6 +123344,7 @@
    "address": "0x00518290",
    "module": "camera",
    "source": "src/camera/LensFlare_Shutdown.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_LensFlare_Shutdown.py::test_LensFlare_Shutdown",
     "tests/native/test_camera.py::test_src_camera_LensFlare_Shutdown",
@@ -123243,6 +123379,7 @@
    "address": "0x0051C290",
    "module": "sound",
    "source": "src/sound/SoundManager_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_SoundManager_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123275,6 +123412,7 @@
    "address": "0x0051EA10",
    "module": "flatsky",
    "source": "src/flatsky/FlatSky_Create.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_flatsky.py::test_src_flatsky_FlatSky_Create",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123307,6 +123445,7 @@
    "address": "0x0051EB00",
    "module": "flatsky",
    "source": "src/flatsky/FlatSky_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_flatsky.py::test_src_flatsky_FlatSky_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123339,6 +123478,7 @@
    "address": "0x00523900",
    "module": "fx",
    "source": "src/fx/LightmapTex_Free.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_fx.py::test_src_fx_LightmapTex_Free",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123371,6 +123511,7 @@
    "address": "0x0052D2B0",
    "module": "fx",
    "source": "src/fx/SkyDome_SetColors.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_fx.py::test_src_fx_SkyDome_SetColors",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123405,6 +123546,7 @@
    "address": "0x00406D10",
    "module": "human",
    "source": "src/human/HumanAIConfigItem_Update.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_human.py::test_src_human_HumanAIConfigItem_Update",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123437,6 +123579,7 @@
    "address": "0x00416900",
    "module": "core",
    "source": "src/core/Game_New.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/modules/test_core_accessors.py::test_global_accessor[Game_New-0]",
     "tests/modules/test_core_accessors.py::test_global_accessor[Game_New-127]",
@@ -123473,6 +123616,7 @@
    "address": "0x00418520",
    "module": "menu",
    "source": "src/menu/MenuManager_PlayMusic.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_MenuManager_PlayMusic",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123499,8 +123643,9 @@
    "category": "no_retail_oracle",
    "reason": "A genuine retail differential needs the oracle to stub the Win32 import region; a per-function fixture alone cannot fix an unmapped import call.",
    "manual_review": {
+    "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
+    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
     "reviewed_at": "2026-12-22",
-    "status": "INSUFFICIENT_EVIDENCE",
     "test_node": "tests/native/test_menu.py::test_src_menu_MenuManager_PlayMusic",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -123526,6 +123671,7 @@
    "address": "0x00418580",
    "module": "menu",
    "source": "src/menu/MenuManager_ReadInput.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_MenuManager_ReadInput",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123559,6 +123705,7 @@
    "address": "0x004187F0",
    "module": "menu",
    "source": "src/menu/MenuManager_CollectItems.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_MenuManager_CollectItems",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123592,6 +123739,7 @@
    "address": "0x00418E40",
    "module": "menu",
    "source": "src/menu/MenuManager_FindFont.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_MenuManager_FindFont",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123627,6 +123775,7 @@
    "address": "0x0041AD20",
    "module": "menu",
    "source": "src/menu/TextBox_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_TextBox_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123660,6 +123809,7 @@
    "address": "0x0041BBD0",
    "module": "menu",
    "source": "src/menu/ScrollListBox_Clear.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_ScrollListBox_Clear",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123695,6 +123845,7 @@
    "address": "0x00426860",
    "module": "vehicle",
    "source": "src/vehicle/VehiclePart_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_vehicle.py::test_src_vehicle_VehiclePart_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123727,6 +123878,7 @@
    "address": "0x00427D40",
    "module": "weapon",
    "source": "src/weapon/RocketPod_ParseArgs.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_weapon.py::test_src_weapon_RocketPod_ParseArgs",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123760,6 +123912,7 @@
    "address": "0x004298E0",
    "module": "vehicle",
    "source": "src/vehicle/Missile_ReadModelArg.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_vehicle.py::test_src_vehicle_Missile_ReadModelArg",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123792,6 +123945,7 @@
    "address": "0x0042DA70",
    "module": "vehicle",
    "source": "src/vehicle/Rotor_FreeDef.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_vehicle.py::test_src_vehicle_Rotor_FreeDef",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123824,6 +123978,7 @@
    "address": "0x00432F60",
    "module": "vehicle",
    "source": "src/vehicle/Heli_ParseArgs.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_vehicle.py::test_src_vehicle_Heli_ParseArgs",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123856,6 +124011,7 @@
    "address": "0x00451320",
    "module": "human",
    "source": "src/human/HumanAI_PopRoute.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_human.py::test_src_human_HumanAI_PopRoute",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123888,6 +124044,7 @@
    "address": "0x00453760",
    "module": "misc",
    "source": "src/misc/PatrolRoute_Advance.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_PatrolRoute_Advance",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123920,6 +124077,7 @@
    "address": "0x0046DCB0",
    "module": "addammo",
    "source": "src/addammo/AddAmmo_Changed.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_addammo.py::test_src_addammo_AddAmmo_Changed",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123962,6 +124120,7 @@
    "address": "0x0047CF20",
    "module": "weapon",
    "source": "src/weapon/Ammo_Init.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_Ammo_Init.py::test_Ammo_Init",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -123995,6 +124154,7 @@
    "address": "0x00485B20",
    "module": "menu",
    "source": "src/menu/StatusMessageScreen_Create.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_StatusMessageScreen_Create",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124029,6 +124189,7 @@
    "address": "0x00486010",
    "module": "menu",
    "source": "src/menu/StatusMessageScreen_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_StatusMessageScreen_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124062,6 +124223,7 @@
    "address": "0x004868D0",
    "module": "menu",
    "source": "src/menu/StatusMessageScreen_Clear.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_StatusMessageScreen_Clear",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124097,6 +124259,7 @@
    "address": "0x0048EFE0",
    "module": "human",
    "source": "src/human/HumanAI_InPose.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_human.py::test_src_human_HumanAI_InPose",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124129,6 +124292,7 @@
    "address": "0x0048F020",
    "module": "core",
    "source": "src/core/AppContext_Open.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_core.py::test_src_core_AppContext_Open",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124161,6 +124325,7 @@
    "address": "0x00490360",
    "module": "qtask",
    "source": "src/qtask/Timer_Open.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_qtask.py::test_src_qtask_Timer_Open",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124193,6 +124358,7 @@
    "address": "0x00490370",
    "module": "qtask",
    "source": "src/qtask/Timer_GetMs.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_qtask.py::test_src_qtask_Timer_GetMs",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124225,6 +124391,7 @@
    "address": "0x004946D0",
    "module": "d3d",
    "source": "src/d3d/Direct3D_ResetLists.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_d3d.py::test_src_d3d_Direct3D_ResetLists",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124258,6 +124425,7 @@
    "address": "0x00496250",
    "module": "sound",
    "source": "src/sound/SoundList_Add.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_SoundList_Add",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124290,6 +124458,7 @@
    "address": "0x00496640",
    "module": "sound",
    "source": "src/sound/SoundList_Remove.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_SoundList_Remove",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124322,6 +124491,7 @@
    "address": "0x004B0B00",
    "module": "misc",
    "source": "src/misc/Pool_Init.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_Pool_Init",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124354,6 +124524,7 @@
    "address": "0x004B5E70",
    "module": "core",
    "source": "src/core/Resource_Init.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_Resource_Init.py::test_Resource_Init",
     "tests/native/test_core.py::test_src_core_Resource_Init",
@@ -124387,6 +124558,7 @@
    "address": "0x004B73F0",
    "module": "misc",
    "source": "src/misc/PtrList_New.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_PtrList_New",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124419,6 +124591,7 @@
    "address": "0x004BACD0",
    "module": "script",
    "source": "src/script/Script_InitSymbols.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_Script_InitSymbols",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124452,6 +124625,7 @@
    "address": "0x004BADC0",
    "module": "asm",
    "source": "src/asm/Asm_AddArgCountFixup.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_asm.py::test_src_asm_Asm_AddArgCountFixup",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124484,6 +124658,7 @@
    "address": "0x004C0360",
    "module": "script",
    "source": "src/script/SymbolTable_Create.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_SymbolTable_Create",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124517,6 +124692,7 @@
    "address": "0x004C03C0",
    "module": "script",
    "source": "src/script/SymbolTable_Destroy.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_SymbolTable_Destroy",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124551,6 +124727,7 @@
    "address": "0x004C1800",
    "module": "qtask",
    "source": "src/qtask/QTaskList_New.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_qtask.py::test_src_qtask_QTaskList_New",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124583,6 +124760,7 @@
    "address": "0x004D0E60",
    "module": "render",
    "source": "src/render/ModelLod_SaveTexAnimState.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_render.py::test_src_render_ModelLod_SaveTexAnimState",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124615,6 +124793,7 @@
    "address": "0x004D0EA0",
    "module": "render",
    "source": "src/render/ModelLod_LoadTexAnimState.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_render.py::test_src_render_ModelLod_LoadTexAnimState",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124647,6 +124826,7 @@
    "address": "0x004D11C0",
    "module": "object",
    "source": "src/object/QCube_Reset.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_QCube_Reset.py::test_QCube_Reset",
     "tests/native/test_object.py::test_src_object_QCube_Reset",
@@ -124680,6 +124860,7 @@
    "address": "0x004D2C30",
    "module": "anim",
    "source": "src/anim/BoneObj_Init.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_BoneObj_Init.py::test_BoneObj_Init",
     "tests/native/test_anim.py::test_src_anim_BoneObj_Init",
@@ -124713,6 +124894,7 @@
    "address": "0x004D6460",
    "module": "anim",
    "source": "src/anim/Anim_GetInst.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_anim.py::test_src_anim_Anim_GetInst",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124745,6 +124927,7 @@
    "address": "0x004D9810",
    "module": "camera",
    "source": "src/camera/Camera_Open.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_camera.py::test_src_camera_Camera_Open",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124778,6 +124961,7 @@
    "address": "0x004DDF60",
    "module": "object",
    "source": "src/object/SectorObject_Create.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_object.py::test_src_object_SectorObject_Create",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124812,6 +124996,7 @@
    "address": "0x004E6530",
    "module": "sound",
    "source": "src/sound/SoundSys_NewController.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_SoundSys_NewController",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124844,6 +125029,7 @@
    "address": "0x004E65D0",
    "module": "sound",
    "source": "src/sound/SoundSys_NewDef.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_SoundSys_NewDef",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124876,6 +125062,7 @@
    "address": "0x004E6AB0",
    "module": "sound",
    "source": "src/sound/SoundParams_New.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_SoundParams_New",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124908,6 +125095,7 @@
    "address": "0x004E7600",
    "module": "menu",
    "source": "src/menu/TextWin_New.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_TextWin_New",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124941,6 +125129,7 @@
    "address": "0x004E7D70",
    "module": "camera",
    "source": "src/camera/CameraControl_AddListener.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_camera.py::test_src_camera_CameraControl_AddListener",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -124974,6 +125163,7 @@
    "address": "0x004E8370",
    "module": "misc",
    "source": "src/misc/TerraDrawTask_New.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_TerraDrawTask_New",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125006,6 +125196,7 @@
    "address": "0x004E9430",
    "module": "misc",
    "source": "src/misc/FadeOutStart_New.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_FadeOutStart_New",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125038,6 +125229,7 @@
    "address": "0x004E9460",
    "module": "misc",
    "source": "src/misc/FadeOutEnd_New.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_FadeOutEnd_New",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125070,6 +125262,7 @@
    "address": "0x004E9500",
    "module": "fx",
    "source": "src/fx/GlowTask_New.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_fx.py::test_src_fx_GlowTask_New",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125102,6 +125295,7 @@
    "address": "0x004F1DB0",
    "module": "script",
    "source": "src/script/ParamEnum_AddConstants.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_script.py::test_src_script_ParamEnum_AddConstants",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125135,6 +125329,7 @@
    "address": "0x004F43B0",
    "module": "vehicle",
    "source": "src/vehicle/Vehicle_ParseArgs.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_vehicle.py::test_src_vehicle_Vehicle_ParseArgs",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125167,6 +125362,7 @@
    "address": "0x004F4680",
    "module": "vehicle",
    "source": "src/vehicle/Vehicle_Init.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_vehicle.py::test_src_vehicle_Vehicle_Init",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125199,6 +125395,7 @@
    "address": "0x004F4800",
    "module": "vehicle",
    "source": "src/vehicle/Vehicle_NewParts.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_vehicle.py::test_src_vehicle_Vehicle_NewParts",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125231,6 +125428,7 @@
    "address": "0x004FB0D0",
    "module": "graph",
    "source": "src/graph/Graph_ReadLinkType.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_Graph_ReadLinkType.py::test_Graph_ReadLinkType",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125263,6 +125461,7 @@
    "address": "0x00503B90",
    "module": "simpointobj",
    "source": "src/simpointobj/SimpointObj_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_simpointobj.py::test_src_simpointobj_SimpointObj_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125295,6 +125494,7 @@
    "address": "0x0050A040",
    "module": "localdevice",
    "source": "src/localdevice/LocalDevice_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_localdevice.py::test_src_localdevice_LocalDevice_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125327,6 +125527,7 @@
    "address": "0x0050A430",
    "module": "localdevice",
    "source": "src/localdevice/LocalDevice_Close.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_localdevice.py::test_src_localdevice_LocalDevice_Close",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125359,6 +125560,7 @@
    "address": "0x0050A510",
    "module": "localdevice",
    "source": "src/localdevice/LocalDevice_Size.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_localdevice.py::test_src_localdevice_LocalDevice_Size",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125391,6 +125593,7 @@
    "address": "0x0050A570",
    "module": "localdevice",
    "source": "src/localdevice/LocalDevice_Eof.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_localdevice.py::test_src_localdevice_LocalDevice_Eof",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125423,6 +125626,7 @@
    "address": "0x0051B4B0",
    "module": "anim",
    "source": "src/anim/AnimSound_Parse.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_anim.py::test_src_anim_AnimSound_Parse",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125455,6 +125659,7 @@
    "address": "0x0051B940",
    "module": "editormagicobj",
    "source": "src/editormagicobj/EditorMagicObj_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_editormagicobj.py::test_src_editormagicobj_EditorMagicObj_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125487,6 +125692,7 @@
    "address": "0x00525380",
    "module": "fx",
    "source": "src/fx/Lightmap_UploadObject.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_fx.py::test_src_fx_Lightmap_UploadObject",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
@@ -125519,6 +125725,7 @@
    "address": "0x00528400",
    "module": "misc",
    "source": "src/misc/GlobalLightKeyframe_Delete.c",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_misc.py::test_src_misc_GlobalLightKeyframe_Delete",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_retail_igi_exe",
