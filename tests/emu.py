@@ -279,6 +279,13 @@ class Emu:
         if resp != "OK":
             raise RuntimeError(f"RESET failed: {resp}")
 
+    def watchdog_ms(self) -> int:
+        """Configured wall-clock budget per differential call (IGI_DIFFTEST_WATCHDOG_MS)."""
+        resp = self._cmd("WATCHDOG")
+        if not resp.startswith("WATCHDOG "):
+            raise RuntimeError(f"WATCHDOG failed: {resp}")
+        return int(resp.split()[1])
+
     def alloc(self, size: int = 256) -> int:
         resp = self._cmd(f"ALLOC {size}")
         if not resp.startswith("PTR "):
