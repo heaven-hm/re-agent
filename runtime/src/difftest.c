@@ -119,16 +119,21 @@ static void arm_watchdog_ms(unsigned ms)
 /* Wall-clock budget for one oracle+src differential call. The timer is a
  * liveness guard against runaway recovered functions, not a performance
  * assertion: ITIMER_REAL keeps counting while the process is descheduled, so a
- * loaded host can trip a tight budget. Override with IGI_DIFFTEST_WATCHDOG_MS. */
+ * loaded host can trip a tight budget. IGI_DIFFTEST_WATCHDOG_MS is a signed
+ * decimal in 1..600000 ms; negative, zero, non-numeric or absurdly large values
+ * fall back to the 1000 ms default. */
+#define WATCHDOG_DEFAULT_MS 1000u
+#define WATCHDOG_MAX_MS 600000u
 static unsigned watchdog_budget_ms(void)
 {
     static int have;
-    static unsigned ms = 1000;
+    static unsigned ms = WATCHDOG_DEFAULT_MS;
     if (!have) {
         const char *env = getenv("IGI_DIFFTEST_WATCHDOG_MS");
         if (env && *env) {
-            unsigned long v = strtoul(env, NULL, 10);
-            if (v > 0)
+            char *end = NULL;
+            long v = strtol(env, &end, 10);
+            if (end != env && end && *end == '\0' && v > 0 && (unsigned long)v <= WATCHDOG_MAX_MS)
                 ms = (unsigned)v;
         }
         have = 1;
@@ -417,6 +422,10 @@ static int stdio_loop(Ctx *c)
         if (strcmp(line, "QUIT") == 0) {
             printf("BYE\n");
             return 0;
+        }
+        if (strcmp(line, "WATCHDOG") == 0) {
+            printf("WATCHDOG %u\n", watchdog_budget_ms());
+            continue;
         }
         if (strcmp(line, "LIST") == 0) {
             printf("COUNT %u\n", g_src_active_meta_count);

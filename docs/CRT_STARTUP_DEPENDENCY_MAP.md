@@ -146,7 +146,7 @@ Direct callees ("active native" = registered C11 native):
 | `0x00498480` | DirectX_GetVersion | stack-frame-pseudo-locals |
 | `0x004A53B3` | Game_DataSymbolLoad | crt-or-reserved |
 | `0x004A5AD5` | Crt_ProcessExit | crt-or-reserved |
-| `0x004AF7B0` | Error_Show | not in src catalog (hand-native layer) |
+| `0x004AF7B0` | Error_Show | `src/error/Error_Show.c` exists but is unparsed-source (not addressable) |
 
 Function-pointer edges: `AppMain_WinProc` (stdcall, `ret 16`) is installed as
 `WNDCLASSA.lpfnWndProc`, and `Main_ParseWindowCB`, `Main_ParseWinInputCB`,
