@@ -308,3 +308,191 @@ def test_cli_unavailable_exe_is_blocked_and_never_passes(tmp_path):
             assert check.get("needed_input"), f"{check['id']} must state the required input"
 
     assert "never counted as passed" in data["note"].lower() or "not counted as passed" in data["note"].lower()
+
+
+# --------------------------------------------------------------------------- #
+# Kuna static-evidence gate (tools/kuna_evidence.json) hermetic tests
+#
+# The raw multi-GB Kuna export / retail exe byte-reverification is an optional
+# owner/local depth (--kuna-export-dir) and is UNSUPPORTED in public CI; these
+# tests cover the committed deterministic index integrity and fail-closed
+# evidence rules using synthetic fixtures only.  Kuna is STATIC evidence and can
+# never be promoted to differential/runtime verification.
+# --------------------------------------------------------------------------- #
+
+KUNA_INDEX_REL = Path("tools") / "kuna_evidence.json"
+KUNA_PIN = "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01"
+KUNA_ADDR = "0x004014e0"
+KUNA_HASH = "a" * 64
+
+
+def _kuna_record(addr=KUNA_ADDR, status="decompiled", name="TaskType_GetMask",
+                 block=KUNA_HASH, error=None):
+    return {"seq": 0, "name": name, "addr": addr, "size": 10, "c_offset": 0,
+            "c_len": 10, "kuna_status": status, "error": error,
+            "block_sha256": block, "header_verified": True}
+
+
+def _kuna_mapping(addr=KUNA_ADDR, status="decompiled", evidence="VERIFIED_STATIC",
+                  name="TaskType_GetMask", src="src/qtask/TaskType_GetMask.c"):
+    return {"addr": addr, "manifest_name": name, "manifest_src": src,
+            "manifest_file": "us_verified_native_batch.txt", "mapped": True,
+            "kuna_name": name, "kuna_status": status, "kuna_error": None,
+            "evidence_status": evidence, "evidence_class": "STATIC",
+            "block_sha256": KUNA_HASH}
+
+
+def _valid_kuna_obj():
+    return {
+        "schema": "igi.kuna_evidence/1",
+        "generated_at": "2026-12-21T00:00:00Z",
+        "export_index_mtime_utc": "2026-12-21T00:00:00Z",
+        "retail_binary": "IGI.EXE",
+        "exe_sha256": KUNA_PIN,
+        "exe_bytes": 1384448,
+        "kuna_version": "1.1023",
+        "source_revision": "test-rev",
+        "export_dir_name": "igi-kuna-retail-test",
+        "denominators": {"kuna_enumerated_functions": 5848, "kuna_streamed_functions": 1,
+                         "kuna_decompiled_ok": 1, "kuna_failed": 0,
+                         "recovered_source_files": 5724, "recovered_symbols": 5734,
+                         "bridge_active_source_files": 1693,
+                         "us_differential_verified_manifests": 1},
+        "counts": {"retail_records": 1, "duplicate_addresses": 0, "invalid_slices": 0,
+                   "header_mismatches": 0, "manifest_rows": 1, "c11_mapped": 1,
+                   "mapped_decompiled": 1, "mapped_kuna_failed": 0, "mapped_kuna_missing": 0},
+        "export_artifacts": {},
+        "failures": [],
+        "retail_functions": [_kuna_record()],
+        "c11_verified_mappings": [_kuna_mapping()],
+    }
+
+
+def _write_kuna(tmp: Path, obj) -> Path:
+    p = tmp / KUNA_INDEX_REL
+    p.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(obj, str):
+        p.write_text(obj)
+    else:
+        p.write_text(json.dumps(obj))
+    return p
+
+
+def _kuna_cli(tmp: Path, man: Path):
+    return run_cli(tmp, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+                   "--manifests", str(man))
+
+
+def test_kuna_valid_index_passes(tmp_path):
+    man = build_root(tmp_path)
+    _write_kuna(tmp_path, _valid_kuna_obj())
+    proc, data = _kuna_cli(tmp_path, man)
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "PASS", k.get("detail")
+    assert proc.returncode in (1, 2)  # exe/igi1/differential are blocked in hermetic root
+
+
+def test_kuna_malformed_json_fails(tmp_path):
+    man = build_root(tmp_path)
+    _write_kuna(tmp_path, "{ this is not valid json")
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "FAIL"
+    assert "malformed" in k["detail"].lower()
+
+
+def test_kuna_wrong_exe_sha_fails(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["exe_sha256"] = "0" * 64
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "FAIL"
+    assert "sha-256" in k["detail"].lower() or "pinned" in k["detail"].lower()
+
+
+def test_kuna_schema_mismatch_fails(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["schema"] = "wrong/0"
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    assert find_check(data, "kuna_evidence")["status"] == "FAIL"
+
+
+def test_kuna_duplicate_addresses_fail(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["retail_functions"] = [_kuna_record(), _kuna_record()]
+    obj["denominators"]["kuna_streamed_functions"] = 2
+    obj["counts"]["retail_records"] = 2
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "FAIL"
+    assert "duplicate" in k["detail"].lower()
+
+
+def test_kuna_missing_block_hash_fails(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["retail_functions"][0]["block_sha256"] = ""
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "FAIL"
+    assert "block hash" in k["detail"].lower()
+
+
+def test_kuna_failure_not_preserved_fails(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["retail_functions"] = [_kuna_record(addr="0x004af9d0", status="failed",
+                                           name="sub_4af9d0", block="",
+                                           error="Jumptable destination not linked")]
+    obj["failures"] = []  # failed record but no preserved failure entry
+    obj["denominators"]["kuna_streamed_functions"] = 1
+    obj["denominators"]["kuna_failed"] = 0
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "FAIL"
+    assert "not preserved" in k["detail"].lower()
+
+
+def test_kuna_illegal_runtime_promotion_fails(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["c11_verified_mappings"][0]["evidence_status"] = "VERIFIED_RUNTIME"
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "FAIL"
+    assert "promotion" in k["detail"].lower()
+
+
+def test_kuna_invalid_mapping_status_fails(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["c11_verified_mappings"][0]["evidence_status"] = "BOGUS_STATUS"
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    assert find_check(data, "kuna_evidence")["status"] == "FAIL"
+
+
+def test_kuna_missing_index_is_unsupported_not_pass(tmp_path):
+    man = build_root(tmp_path)  # no tools/kuna_evidence.json written
+    proc, data = _kuna_cli(tmp_path, man)
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "UNSUPPORTED"
+    assert proc.returncode == 2
+    assert data["counts"]["failed"] == 0

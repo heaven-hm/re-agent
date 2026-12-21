@@ -331,6 +331,172 @@ def check_registration(root: Path, rows: list[dict]):
     )
 
 
+KUNA_INDEX_REL = Path("tools") / "kuna_evidence.json"
+KUNA_SCHEMA = "igi.kuna_evidence/1"
+_KUNA_STATIC = "VERIFIED_STATIC"
+_KUNA_INCONCLUSIVE = "INCONCLUSIVE"
+_KUNA_NOT_ANALYSED = "NOT_ANALYSED"
+_KUNA_OK = "decompiled"
+_KUNA_FAILED = "failed"
+_KUNA_ALLOWED_EVIDENCE = {_KUNA_STATIC, _KUNA_INCONCLUSIVE, _KUNA_NOT_ANALYSED}
+_KUNA_FORBIDDEN_PROMOTION = {"VERIFIED_DIFFERENTIAL", "VERIFIED_RUNTIME"}
+
+
+def check_kuna_evidence(root: Path, export_dir: str | None = None):
+    """Validate the committed Kuna static-evidence index (tools/kuna_evidence.json).
+
+    The deterministic index is the preserved evidence artifact and is validated
+    in every environment, including public CI (no retail exe / raw export).  Byte
+    re-hashing of the large raw Kuna export is an optional owner/local depth
+    (--kuna-export-dir); when that tree is absent it is reported UNSUPPORTED and
+    is never silently claimed as byte-verified.  Kuna is STATIC evidence only and
+    can never promote a mapping to differential or runtime verification.
+    """
+    index_path = root / KUNA_INDEX_REL
+    if not index_path.is_file():
+        return make_check(
+            "kuna_evidence", "Kuna static decompilation evidence index", UNSUPPORTED,
+            detail=f"{KUNA_INDEX_REL} not present in this root; Kuna evidence validation unavailable.",
+            needed_input=("Run tools/import_kuna_evidence.py on a completed Kuna project export and commit "
+                          "tools/kuna_evidence.json (owner/local long export; public CI has no exe/raw export)."),
+            evidence={"index_present": False, "raw_export_verification": "UNSUPPORTED"},
+        )
+
+    try:
+        data = json.loads(index_path.read_text(errors="replace"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return make_check(
+            "kuna_evidence", "Kuna static decompilation evidence index", FAIL,
+            detail=f"Kuna evidence index missing or malformed: {exc}",
+            evidence={"index_present": True, "parse_error": repr(exc)},
+        )
+
+    reasons: list[str] = []
+    if data.get("schema") != KUNA_SCHEMA:
+        reasons.append(f"schema {data.get('schema')!r} != {KUNA_SCHEMA!r}")
+    if data.get("exe_sha256") != RETAIL_US_SHA256:
+        reasons.append("exe_sha256 is not the pinned US retail IGI.EXE SHA-256")
+    if not str(data.get("kuna_version") or "").strip():
+        reasons.append("kuna_version missing")
+    if not str(data.get("source_revision") or "").strip():
+        reasons.append("source_revision missing")
+
+    den = data.get("denominators") or {}
+    counts = data.get("counts") or {}
+    records = data.get("retail_functions") or []
+    failures = data.get("failures") or []
+    mappings = data.get("c11_verified_mappings") or []
+    artifacts = data.get("export_artifacts") or {}
+
+    if not isinstance(records, list) or not records:
+        reasons.append("retail_functions inventory empty or malformed")
+    if not isinstance(mappings, list):
+        reasons.append("c11_verified_mappings malformed")
+        mappings = []
+
+    if isinstance(records, list) and records:
+        if den.get("kuna_streamed_functions") not in (None, len(records)):
+            reasons.append("denominator streamed count != retail_functions length")
+        if counts.get("retail_records") not in (None, len(records)):
+            reasons.append("counts.retail_records != retail_functions length")
+        if counts.get("duplicate_addresses") not in (None, 0):
+            reasons.append("index reports duplicate retail addresses")
+        if counts.get("invalid_slices") not in (None, 0):
+            reasons.append("index reports invalid C output slices")
+        if den.get("kuna_failed") not in (None, len(failures)):
+            reasons.append("denominator failed count != preserved failures length")
+
+    addrs = [str(r.get("addr", "")).lower() for r in records if isinstance(r, dict)]
+    if len(addrs) != len(set(addrs)):
+        reasons.append("duplicate retail addresses in retail_functions")
+
+    for r in records:
+        if not isinstance(r, dict) or not r.get("addr") or not r.get("kuna_status"):
+            reasons.append("retail record missing addr/kuna_status")
+            break
+        if not r.get("block_sha256") and r.get("kuna_status") == _KUNA_OK:
+            reasons.append(f"{r.get('addr')}: decompiled record missing block hash")
+            break
+
+    failed_addrs = {str(f.get("addr", "")).lower() for f in failures if isinstance(f, dict)}
+    for f in failures:
+        if not isinstance(f, dict) or not f.get("addr") or not f.get("error"):
+            reasons.append("failure record missing addr/error")
+            break
+    for r in records:
+        if isinstance(r, dict) and r.get("kuna_status") == _KUNA_FAILED:
+            if str(r.get("addr", "")).lower() not in failed_addrs:
+                reasons.append(f"failed function {r.get('addr')} not preserved in failures list")
+                break
+
+    for m in mappings:
+        if not isinstance(m, dict):
+            reasons.append("mapping entry malformed")
+            break
+        ev = m.get("evidence_status")
+        if ev in _KUNA_FORBIDDEN_PROMOTION:
+            reasons.append(f"{m.get('addr')}: illegal promotion of Kuna static evidence to {ev}")
+            break
+        if ev not in _KUNA_ALLOWED_EVIDENCE:
+            reasons.append(f"{m.get('addr')}: invalid evidence_status {ev!r}")
+            break
+        ks = m.get("kuna_status")
+        if ev == _KUNA_STATIC and ks != _KUNA_OK:
+            reasons.append(f"{m.get('addr')}: static evidence without successful Kuna decompile")
+            break
+        if ev == _KUNA_INCONCLUSIVE and ks != _KUNA_FAILED:
+            reasons.append(f"{m.get('addr')}: INCONCLUSIVE mapping without a Kuna failure")
+            break
+
+    raw_status = "UNSUPPORTED"
+    raw_detail = ("raw Kuna export directory / retail exe not provided to gate; committed block hashes are the "
+                  "preserved evidence and were not byte-rehashed in this environment.")
+    if export_dir:
+        exp = Path(export_dir)
+        if exp.is_dir() and (exp / "IGI.EXE.c").is_file():
+            mismatches = []
+            for fn, meta in artifacts.items():
+                p = exp / fn
+                if not p.is_file():
+                    mismatches.append(f"{fn}: missing in export dir")
+                    continue
+                if isinstance(meta, dict) and meta.get("sha256") and hashlib_sha256(p) != meta["sha256"]:
+                    mismatches.append(f"{fn}: hash mismatch")
+            if mismatches:
+                raw_status = "FAIL"
+                reasons.append("raw export verification failed: " + "; ".join(mismatches)[:600])
+            else:
+                raw_status = "PASS"
+                raw_detail = "raw Kuna export artifacts re-hashed and match the committed index."
+        else:
+            raw_detail = f"--kuna-export-dir {export_dir!r} not a completed export; raw byte reverify unavailable."
+
+    evidence = {
+        "index_present": True, "schema": data.get("schema"), "exe_sha256": data.get("exe_sha256"),
+        "kuna_version": data.get("kuna_version"), "source_revision": data.get("source_revision"),
+        "denominators": den, "counts": counts, "failures_preserved": len(failures),
+        "mappings": len(mappings), "raw_export_verification": raw_status, "evidence_class": "STATIC",
+    }
+
+    if reasons:
+        return make_check(
+            "kuna_evidence", "Kuna static decompilation evidence index", FAIL,
+            detail="Kuna evidence invalid/stale/inconsistent: " + "; ".join(reasons)[:1400],
+            evidence=evidence,
+        )
+
+    ms = sum(1 for m in mappings if m.get("evidence_status") == _KUNA_STATIC)
+    mi = sum(1 for m in mappings if m.get("evidence_status") == _KUNA_INCONCLUSIVE)
+    mn = sum(1 for m in mappings if m.get("evidence_status") == _KUNA_NOT_ANALYSED)
+    return make_check(
+        "kuna_evidence", "Kuna static decompilation evidence index", PASS,
+        detail=(f"Kuna index valid: {len(records)} retail funcs, {den.get('kuna_decompiled_ok')} decompiled, "
+                f"{len(failures)} failures preserved; {len(mappings)} C11 mappings ({ms} static, {mi} inconclusive, "
+                f"{mn} no Kuna record). STATIC only - not differential/runtime. Raw export reverify: {raw_status}."),
+        evidence={**evidence, "raw_export_detail": raw_detail},
+    )
+
+
 def check_tree(root: Path):
     script = root / "tools" / "verify_sources.py"
     if not script.is_file():
@@ -796,7 +962,7 @@ def compute_verdict(checks: list[dict]):
 
 def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
              manifest_paths: list[Path] | None, pytest_targets: list[str] | None,
-             report_path: Path | None):
+             report_path: Path | None, kuna_export_dir: str | None = None):
     root = root.resolve()
     report_dir = (report_path.parent if report_path else root / "build" / "reports")
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -821,6 +987,9 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
     igi1_ok = igi1_check["status"] == PASS
     diff_check = check_differential(root, exe_ok, igi1_ok, pytest_targets, report_dir)
     checks.append(diff_check)
+
+    kuna_check = check_kuna_evidence(root, kuna_export_dir)
+    checks.append(kuna_check)
 
     specialists = specialist_status(root)
 
@@ -919,6 +1088,8 @@ def main(argv=None) -> int:
     parser.add_argument("--pytest-targets", nargs="+", default=None,
                         help="Override pytest targets (focused/hermetic runs); default: the full tests/ suite when live.")
     parser.add_argument("--report", default=None, help="Write the JSON evidence report to this path.")
+    parser.add_argument("--kuna-export-dir", default=None,
+                        help="Optional owner/local completed Kuna project export directory for raw artifact byte reverification; UNSUPPORTED depth when absent.")
     args = parser.parse_args(argv)
 
     try:
@@ -929,7 +1100,7 @@ def main(argv=None) -> int:
         exit_code, _ = run_gate(
             root, strict=args.strict, exe=args.exe, igi1=args.igi1,
             manifest_paths=manifest_paths, pytest_targets=targets,
-            report_path=report_path,
+            report_path=report_path, kuna_export_dir=args.kuna_export_dir,
         )
         return exit_code
     except SystemExit:
