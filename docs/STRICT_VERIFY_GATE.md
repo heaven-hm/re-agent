@@ -198,3 +198,123 @@ handler, then (4) mark `strict-verify / strict-gate` a required status check.
   (report-only) there; portable static legs and gate self-tests still run.
 - ILFF specialist verification is `UNSUPPORTED` until tooling/fixtures exist.
 - `docs/` is gitignored; this note is force-added (`git add -f`).
+
+## 8. Kuna static evidence index (independent decompiler cross-check)
+
+`tools/import_kuna_evidence.py` imports a completed
+[Kuna](https://github.com/) `kuna decompile-project` export of the pinned retail
+`IGI.EXE` into the deterministic, committed index `tools/kuna_evidence.json`.
+This is an **independent static decompilation** cross-check alongside the
+Ghidra/Binary Ninja provenance, the Unicorn+x86/`igi1` differential suite, and
+the live/runtime campaigns. It does not replace any of them.
+
+### Verified export (real run, retail `IGI.EXE`)
+
+- Executable SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`,
+  1,384,448 bytes, PE `x86:LE:32:windows`, entry `0x4a50f5`, `WinMain 0x48f530`.
+- Kuna CLI `1.1023` (`/Users/haseeb-mir/.local/bin/kuna`, native Mach-O; no
+  supported Python module/SDK — automation is the CLI JSON/project export).
+- `kuna functions --summary --json`: **5848** enumerated functions.
+- `kuna decompile-project IGI.EXE --stream --jobs auto -o <dir>`:
+  **5720** code functions streamed — **5713 decompiled, 7 failed**; code
+  95.6% lifted / 95.6% decompiled of 1,246,006 bytes; exit 0.
+- Export layout (single-file): `IGI.EXE.c` (`// Function: <name> @ <addr>`
+  blocks; failures as `(error: ...)` header comments), `IGI.EXE.h`,
+  `IGI.EXE.asm`, `index.jsonl` (`{seq,name,addr,size,c_offset,c_len,error}`),
+  `README.md`. `index.jsonl` is the address→block-offset index; `c_offset/c_len`
+  slice `IGI.EXE.c` exactly. This Kuna version records failures in the `error`
+  field / `(error: ...)` comment, not the older `// $VF: Couldn't be decompiled`
+  token.
+
+**The 7 preserved failures are all `Jumptable destination not linked`**
+(unresolved jump-table / indirect-dispatch functions), with valid error blocks:
+`0x4af9d0 sub_4af9d0`, `0x517260 sub_517260`, `0x4afab1`, `0x4afb04`,
+`0x4afc02`, `0x4afc16`, `0x4afdaa`. They are recorded as Kuna `failed` /
+evidence `INCONCLUSIVE` — never dropped, never counted as decompiled success.
+
+### Denominators are intentionally different
+
+Do **not** equate these counts: Kuna enumerated **5848** (incl. library/thunks),
+project code set **5720**, Ghidra/Binary Ninja symbols **5734** / recovered
+source files **5724** (`verify_sources.py`: 5459 named, 275 unresolved, 102
+modules), bridge-active source list **1693**, and US differential-verified
+manifests **184** (`us_verified_catalog.txt` 68 + `us_verified_native_batch.txt`
+113 + `x87_verified_functions.txt` 3). Decompiled-function count is not verified-C11 count.
+
+### Evidence status semantics (no promotion)
+
+Each established retail→C11 manifest mapping gets one evidence status in
+`kuna_evidence.json`:
+
+- `VERIFIED_STATIC` — Kuna produced a decompiled body for the exact retail
+  address and the index/block hashes validate. **Static only.**
+- `INCONCLUSIVE` — Kuna analysis failed/partial for that function (e.g. the 7
+  jumptable failures); no successful static body.
+- `NOT_ANALYSED` — no exact Kuna function-start record / mapping established;
+  no source path or mapping is invented.
+
+`VERIFIED_STATIC` can **never** be promoted to `VERIFIED_DIFFERENTIAL`
+(observed Unicorn x86-vs-`igi1` C11 execution) or `VERIFIED_RUNTIME`
+(live/boot; hybrid ≠ strict-native). Those require their own real evidence.
+The importer joins the 184 verified manifests to Kuna records by normalized
+retail address only; on the completed export it found **158 `VERIFIED_STATIC`**
+and **26 `NOT_ANALYSED`**, with 0 duplicate addresses, 0 invalid slices and 0
+header mismatches.
+
+### Gate enforcement (`tools/igi_verify.py`)
+
+`check_kuna_evidence` validates the committed deterministic index
+`tools/kuna_evidence.json` in every environment (public CI has no exe/raw
+export): schema `igi.kuna_evidence/1`, pinned exe SHA-256, non-empty Kuna
+version/source revision, streamed/failed count consistency, duplicate
+addresses, decompiled-block hashes, preserved failures, mapping-status
+legality, and illegal static→differential/runtime promotion. Present-but-invalid
+or stale evidence is a hard `FAIL` (exit 1). The raw multi-GB export / retail
+exe byte re-hash is an optional owner/local depth via `--kuna-export-dir`; when
+that tree is absent the raw reverification sub-result is explicitly
+`UNSUPPORTED`/`BLOCKED` (needed input reported) — the committed index hashes are
+the preserved evidence, and raw bytes are not silently claimed as re-verified.
+Absent index file → `UNSUPPORTED` (never a silent PASS). Hermetic synthetic
+tests in `tests/test_igi_verify_gate.py` cover valid PASS plus malformed JSON,
+wrong exe SHA, schema mismatch, duplicate addresses, missing block hash,
+failure not preserved, illegal runtime promotion, invalid mapping status, and
+absent-index `UNSUPPORTED` — no Kuna install, exe, or network.
+
+### Regenerate (owner/local long export; not public CI)
+
+```
+kuna decompile-project "$HOME/Downloads/IGI/IGI.EXE" --stream --jobs auto \
+  -o /Users/haseeb-mir/Documents/Code/igi-kuna-retail-f3a50cdd1
+python3 tools/import_kuna_evidence.py \
+  --export-dir /Users/haseeb-mir/Documents/Code/igi-kuna-retail-f3a50cdd1 \
+  --exe "$HOME/Downloads/IGI/IGI.EXE" \
+  --manifests tools/us_verified_catalog.txt tools/us_verified_native_batch.txt tools/x87_verified_functions.txt \
+  --output tools/kuna_evidence.json \
+  --source-revision "$(git rev-parse HEAD)" --kuna-version 1.1023
+```
+
+Do not hand-edit `tools/kuna_evidence.json`; it is generated and deterministic
+(sorted keys). Commit the regenerated index + importer together. The raw export
+directory is large and lives outside every git worktree; only the hashed,
+address-indexed JSON is tracked.
+
+### Remaining Kuna/verification limitations
+
+- The 7 `Jumptable destination not linked` functions are preserved failures,
+  not resolved; jump-table/indirect-dispatch recovery is an upstream Kuna/RE
+  limitation. The 26 manifest addresses with no exact Kuna function-start
+  record are `NOT_ANALYSED` (thunks/naming/jumptable/merge differences) — no
+  mapping is fabricated.
+- Kuna is an independent decompiler cross-check, **not** proof of semantic
+  equivalence; differential (`VERIFIED_DIFFERENTIAL`) and live/runtime
+  (`VERIFIED_RUNTIME`, strict-native `Crt_WinMainStartup`/`AppMain_WinMain`)
+  evidence remain the Unicorn+`igi1`, live-harness, boot/mission/parity and
+  native-promotion campaigns. `VirModel_Add` (`0x004CEBA0`) has no executed
+  Add-specific oracle/RED-GREEN yet; the `0x12`→`0x48` stride mutation proof is
+  for `VirModel_Get`. The `Str_ToUpper` bridge `takes-func-ptr`/trampoline
+  dependency and the Alias_Clear guest-adapter + scanner `&&` fixes are
+  isolated develop/PR #37 integration work, not landed from this branch.
+- Human/authority `VERIFIED` approval, AGENTS.md §8 reviewer/approval record,
+  and repository-admin branch protection remain external/pending; AI
+  sub-review and green portable CI are not human approval, and report-only
+  public CI is not a retail differential or strict-native pass.
