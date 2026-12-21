@@ -188,10 +188,11 @@ The initial branch batch classified all files as **ADAPTED** with a neutral attr
 ### Additional dedicated coverage for remaining active natives
 
 - Active C11 natives without a dedicated test file: **1,102**.
-- Dedicated test files added in this batch: **736**; test functions: **736**; test cases: **736**.
-- Result: **736 passed, 0 failed, 0 skipped**.
-- Remaining without a passing dedicated test: **366** (288 C11 `igi1` fault `signal_10`, 22 Unicorn oracle invalid memory read, 22 C11 `igi1` fault `signal_14`, 16 Unicorn oracle unsupported unmodelled memory, 11 C11 `igi1` fault `signal_6`, 7 Unicorn invalid instruction). Each needs a function-specific fixture; the per-name list and reason are recorded in `docs/igire_test_audit.json` under `dedicated_us_native_tests.additional_progress.remaining_names`.
-- Total `tests/native/test_*.py` files after this batch: **1,401**.
+- Dedicated test files added: **804** (736 zeroed-argument tests plus 68 tests with seeded self-pointer arguments/globals).
+- Result: **804 passed, 0 failed, 0 skipped**.
+- Remaining without a passing dedicated test: **298** (141 signal_10, 52 signal_14, 33 unsupported_unmodelled_memory, 27 signal_6, 26 invalid_memory_read, 11 other, 7 invalid_instruction, 1 memory_mismatch). The per-name list and reason are recorded in `docs/igire_test_audit.json` under `dedicated_us_native_tests.additional_progress.remaining_names`.
+- One mismatch was observed with synthetic fixtures on `TextWin_Scroll`; it is not committed as a passing test and needs a valid TextWin object fixture.
+- Total `tests/native/test_*.py` files after this batch: **1,469**.
 
 #### Remaining uncovered manifest names (16)
 
