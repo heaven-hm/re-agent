@@ -1,0 +1,194 @@
+{
+ "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
+ "reviewed_at": "2026-12-22",
+ "functions": {
+  "Mission_GetFirst": {
+   "reviewed_at": "2026-12-22",
+   "test_node": "tests/native/test_Mission_GetFirst.py::test_Mission_GetFirst",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00417090 with the same arguments, buffers and fakes; the retail code is MOV EAX,1; RET.",
+   "fixture_provenance": "No fixture needed: no arguments, no memory access. The dedicated test calls h.check with no args and asserts both the C11 eax and the oracle eax.",
+   "observables": [
+    "eax vs retail (ret_mask 0xFFFFFFFF)"
+   ],
+   "side_effects": [
+    "none: no memory writes, no callees"
+   ],
+   "test_result": "passed (ledger oracle_ok=5, diff_identical=6)",
+   "limitations": [
+    "EFLAGS are not compared; irrelevant here because the function has no flag-dependent observable."
+   ],
+   "notes": "Retail disassembly at the symbol address is a single constant return, matching the C11 body exactly.",
+   "accepted": true
+  },
+  "Flow_GetFps": {
+   "reviewed_at": "2026-12-22",
+   "test_node": "tests/native/test_Flow_GetFps.py::test_Flow_GetFps",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00402870 (MOV EAX,[0x567c8c]; MOV EAX,[EAX+0x3c]; RET) with the same seeded memory.",
+   "fixture_provenance": "tests/native/test_Flow_GetFps.py seeds the guest Flow global 0x00567C8C with an allocated GuestFlow and writes the 0x3C fps field; both offsets match src/us_guest_types.h and the retail instructions. tests/modules/test_flow.py adds the zero-state variant.",
+   "observables": [
+    "eax vs retail for 0, 1, 0x7FFFFFFF, 0xFFFFFFFF",
+    "watched Flow object and global memory vs retail"
+   ],
+   "side_effects": [
+    "none: read-only function"
+   ],
+   "test_result": "passed (ledger oracle_ok=5, diff_identical=5, diff_fault=4 from the synthetic parity sweep)",
+   "limitations": [
+    "The generated parity sweep faults on unseeded state; it is not the evidence used here."
+   ],
+   "notes": "Global address and field offset independently confirmed against the retail instructions.",
+   "accepted": true
+  },
+  "Param_RGB": {
+   "reviewed_at": "2026-12-22",
+   "test_node": "tests/native/test_Param_RGB.py::test_Param_RGB",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0F40 (MOV EAX,[0xa71880]; RET) with the same global value.",
+   "fixture_provenance": "tests/native/test_Param_RGB.py plants 0x11223344 at 0x00A71880 and watches it; tests/modules/test_script_accessors.py covers edge values 0, 1, 0x7F and 0xFFFFFFFF. The address matches src/us_guest_types.h US_PARAM_TYPE_RGB_ADDR and the retail instruction.",
+   "observables": [
+    "eax vs retail",
+    "global word at 0x00A71880 vs retail"
+   ],
+   "side_effects": [
+    "none: read-only function"
+   ],
+   "test_result": "passed (ledger oracle_ok=9, diff_identical=10, src_identical=1)",
+   "limitations": [],
+   "notes": "Simple global getter with boundary values covered.",
+   "accepted": true
+  },
+  "Vec3d_Equal": {
+   "reviewed_at": "2026-12-22",
+   "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B3360; retail loads the two pointers from the stack and compares +0, +8, +0x10 with FLD/FCOMP + FNSTSW/TEST AH,0x40, matching igi_x87_equal.",
+   "fixture_provenance": "tests/native/test_Vec3d_Equal.py packs two 3-double vectors into one allocated buffer and points the second argument at +24; cases cover equality, per-component differences, signed zero, NaN and infinities. tests/test_x87_native_batch.py repeats selected cases with separately allocated vectors.",
+   "observables": [
+    "eax vs retail for 13 cases",
+    "guest memory vs retail"
+   ],
+   "side_effects": [
+    "x87 stack is consumed internally; the observable return is eax"
+   ],
+   "test_result": "passed (ledger oracle_ok=22, diff_identical=20, src_identical=3)",
+   "limitations": [
+    "ST values are not compared by the harness, but the function returns its result in EAX, which is compared."
+   ],
+   "notes": "The NaN-as-equal behaviour is derived from the retail C3 test and is exercised by the NaN cases.",
+   "accepted": true
+  },
+  "HeightMap_Delete": {
+   "reviewed_at": "2026-12-22",
+   "test_node": "tests/native/test_HeightMap_Delete.py::test_HeightMap_Delete",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00507340 with DynCube_Remove (0x004C7560) faked on both sides; the retail call sequence and runtime offsets were checked instruction by instruction.",
+   "fixture_provenance": "The test builds GuestHeightMap objects with world@0x68, lastHmp@0xC0, isChild@0xE0, slot@0xF8 and seeds the present flags, owner/link tables and free index; all of these appear at the same offsets in the retail disassembly.",
+   "observables": [
+    "eax vs retail",
+    "allocated buffers and seeded globals vs retail",
+    "faked DynCube_Remove call log vs retail"
+   ],
+   "side_effects": [
+    "slot table unlink, owner back-pointer write, free-index decrement, faked cube removal"
+   ],
+   "test_result": "passed (ledger oracle_ok=3, src_identical=3; diff_fault=5 comes from the synthetic parity sweep)",
+   "limitations": [
+    "The generated parity sweep faults; the three fixture cases are the evidence."
+   ],
+   "notes": "Offsets, tables and the cdecl faked callee were confirmed against the retail instructions.",
+   "accepted": true
+  },
+  "String_ToUpper": {
+   "reviewed_at": "2026-12-22",
+   "test_node": "tests/test_new_active_functions.py::test_string_toupper",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B5AF0; retail copies the source to the destination calling 0x004AD73D for each character, NUL-terminates, and writes 0 for an empty source.",
+   "fixture_provenance": "tests/test_new_active_functions.py allocates dst/src buffers, writes 'Hello, IGI! 123', compares against retail and asserts the uppercased destination. tests/native/test_misc.py adds the generated sweep.",
+   "observables": [
+    "destination buffer contents vs retail",
+    "memory regions vs retail"
+   ],
+   "side_effects": [
+    "writes the uppercased string plus terminator to dst"
+   ],
+   "test_result": "passed (ledger oracle_ok=6, diff_identical=5, src_identical=3)",
+   "limitations": [
+    "void return: eax is not meaningful, the memory comparison is the evidence."
+   ],
+   "notes": "Retail loop structure and empty-string early exit match the C11 implementation.",
+   "accepted": true
+  },
+  "Reader_Free": {
+   "reviewed_at": "2026-12-22",
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_Reader_Free.py::test_Reader_Free_real_block",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BEFC0 (reads [ESI+4], pushes it to Mem_Free 0x004B0D10, then zeroes [ESI+4]); the test fakes crt_free (0x004A6A50) on both sides.",
+   "fixture_provenance": "tests/fixtures/mem_block.py replays the real Mem_Alloc layout (base at user-4, List node header, list at 0x00A960F0, count 0x00942300) and tests/native/test_Reader_Free.py points Reader+4 at the block user pointer.",
+   "observables": [
+    "faked crt_free base pointer vs retail",
+    "allocator count and list head/prev/tail",
+    "guest memory vs retail"
+   ],
+   "side_effects": [
+    "block unlinked from the allocator list",
+    "Reader+4 cleared"
+   ],
+   "test_result": "passed (1 passed)",
+   "limitations": [],
+   "notes": "Root cause of the synthetic fault: the zeroed Reader makes Mem_Free dereference a null block header. The smallest valid retail-derived fixture is one real Mem block linked into the list.",
+   "accepted": true
+  },
+  "MenuManager_PlayMusic": {
+   "reviewed_at": "2026-12-22",
+   "status": "INSUFFICIENT_EVIDENCE",
+   "test_node": "tests/native/test_menu.py::test_src_menu_MenuManager_PlayMusic",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle at 0x00418520 reaches an unmapped address in the Win32 bridge region (0x02002848); the oracle reports UNSUPPORTED.",
+   "fixture_provenance": "Generated synthetic sweep plus aggregate menu fixtures; no fixture models the Win32 import the retail path calls.",
+   "observables": [
+    "none against retail: oracle cannot complete"
+   ],
+   "side_effects": [
+    "unknown"
+   ],
+   "test_result": "harness-identical only (C11 vs recompiled guest)",
+   "limitations": [
+    "The retail path calls an imported Win32 service that the Unicorn oracle does not model."
+   ],
+   "notes": "A genuine retail differential needs the oracle to stub the Win32 import region; a per-function fixture alone cannot fix an unmapped import call.",
+   "accepted": false
+  },
+  "Random_Int": {
+   "reviewed_at": "2026-12-22",
+   "test_node": "tests/native/test_misc.py::test_src_misc_Random_Int",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle at 0x004B47C0: calls Random_Next(0x004B4740) with the state pointer, then DIV by the second argument and returns EDX (remainder); the oracle succeeded on 5 cases.",
+   "fixture_provenance": "Generated synthetic sweep only: the pointer argument is a zero-filled scratch buffer, not a real Random object, and num can be 0.",
+   "observables": [
+    "eax vs retail for the synthetic cases that completed"
+   ],
+   "side_effects": [
+    "Random state mutated by Random_Next"
+   ],
+   "test_result": "mixed: diff_identical=3, src_identical=3, oracle_ok=5, diff_fault=1, oracle_fault=1",
+   "limitations": [
+    "No retail-derived Random object fixture.",
+    "The num=0 case faults (DIV by zero) on both sides and is skipped, not compared."
+   ],
+   "notes": "The C11 matches retail semantics for the completing cases, but the synthetic fixture and the skipped division-by-zero case leave this short of a verified review. Recommended: build a real Random object and compare a nonzero num, plus an explicit division-by-zero expectation.",
+   "accepted": false
+  }
+ }
+}
