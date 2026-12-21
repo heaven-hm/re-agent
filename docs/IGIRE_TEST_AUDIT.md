@@ -645,3 +645,23 @@ These names were not given new dedicated files because reliable US oracle state 
 | `test_win_movie.py` | 22 | rendering | — |
 | `test_win_util.py` | 0 | engine | — |
 
+## IGI-RE reuse audit (1,102 target US natives)
+
+`tools/audit_igire_reuse.py` inventories, without executing anything, how each of the
+1,102 target US natives maps to IGI-RE by exact function name.
+
+- IGI-RE test modules scanned: **425**
+- Targets: **1102**
+- Targets with an IGI-RE direct differential test: **507**
+- Targets referenced by IGI-RE tests (direct or mention): **1039 / 1102**
+- Targets with a dedicated US test file now: **805 / 1102**
+- Remaining gaps (no dedicated US test file): **297**
+- IGI-RE-direct targets with a US test file: **358**; direct gaps: **149**
+
+Per-target detail: `docs/igire_reuse_audit.json` (full target table) and
+`docs/IGIRE_REUSE_AUDIT.md` (human summary). The target inventory is
+`docs/igire_target_functions.json` (804 batch + 298 remaining).
+
+The audit is a name-based inventory: IGI-RE EU addresses or expectations are not
+treated as US evidence. Every dedicated test still executes retail US
+`IGI.EXE` in Unicorn against the active C11 implementation.
