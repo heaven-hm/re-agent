@@ -20,10 +20,13 @@ ADDRESS = re.compile(r"decompiled function ([0-9A-F]{8})")
 NAME = re.compile(r"^\s\*\sName\s+:\s(\S+)$", re.M)
 MODULE = re.compile(r"^\s\*\sModule\s+:\s(\S+)$", re.M)
 CALL = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
+MACRO_DEFINE = re.compile(r"^\s*#\s*define\s+([A-Za-z_]\w*)", re.M)
 KEYWORDS = {
     "if", "for", "while", "switch", "return", "sizeof", "do", "else",
     "case", "break", "continue", "goto", "default", "defined",
     "__typeof__", "typeof",
+    # C11 declaration specifier, not a function call.
+    "_Static_assert",
 }
 
 # Type spellings that appear inside cast expressions such as
@@ -98,6 +101,26 @@ EXTERNAL_CALLS = {
 }
 
 
+def _split_params(params: str) -> list[str]:
+    """Split a C parameter list on top-level commas."""
+    parts: list[str] = []
+    depth = 0
+    current = ""
+    for ch in params:
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth -= 1
+        if ch == "," and depth == 0:
+            parts.append(current)
+            current = ""
+        else:
+            current += ch
+    if current.strip():
+        parts.append(current)
+    return parts
+
+
 def load_symbols(path: Path):
     symbols = {}
     with path.open() as handle:
@@ -118,6 +141,9 @@ def main() -> int:
     symbols = load_symbols(root / "symbols" / "symbols.tsv")
     declarations = (root / "src" / "natives.h").read_text()
     declared = set(CALL.findall(declarations))
+    header_macros = set()
+    for header in sorted((root / "src").rglob("*.h")):
+        header_macros |= set(MACRO_DEFINE.findall(header.read_text(errors="replace")))
     for shared_name in ("igi.h", "win32.h"):
         shared = (root / "src" / shared_name).read_text()
         declared |= set(re.findall(r"static inline [^(\n]*?\b([A-Za-z_]\w*)\s*\(", shared))
@@ -160,11 +186,17 @@ def main() -> int:
             failures.append(f"{path}: missing declaration in src/natives.h")
 
         # Every call must resolve to a recovered function or a known external.
+        # Calls to macros are resolved by the preprocessor: collect the
+        # #define names visible in this file (its own defines plus every
+        # header under src/).
+        file_macros = header_macros | set(MACRO_DEFINE.findall(text))
         body = text.split("#include", 1)[-1]
         body = re.sub(r"/\*.*?\*/", " ", body, flags=re.S)
         for match in CALL.finditer(body):
             called = match.group(1)
             if called in declared or called in KEYWORDS or called in TYPE_NAMES or called in EXTERNAL_CALLS:
+                continue
+            if called in file_macros:
                 continue
             if called == function or path.stem.startswith(called + "_") or called.startswith(path.stem + "_"):
                 continue
@@ -193,15 +225,25 @@ def main() -> int:
         text = path.read_text()
         inc = text.find("#include ")
         code = text[inc:].split("\n", 1)[1] if inc >= 0 else text
-        hdr = code.split("{", 1)[0]
-        pm = re.search(r"\(([^)]*)\)", hdr)
-        if pm:
-            for param in pm.group(1).split(","):
-                tok = param.strip().split()[-1].lstrip("*") if param.strip() else ""
-                if tok and tok != "void" and len(tok) <= 2:
-                    short_var_count += 1
-                    failures.append(f"{path}: short parameter name '{tok}'")
-        body = code.split("{", 1)[1] if "{" in code else ""
+        name = NAME.search(text)
+        function = name.group(1) if name else ""
+        # Scope the name checks to the function definition itself.  Splitting
+        # at the first brace would treat file-scope struct members (layout
+        # mirrors with offsetof assertions) as local variables.
+        fn_match = re.search(
+            r"\b" + re.escape(function) + r"\s*\(([^{;]*)\)\s*\{", code, re.S
+        ) if function else None
+        if fn_match:
+            params = fn_match.group(1)
+            body = code[fn_match.end():]
+        else:
+            params = ""
+            body = code.split("{", 1)[1] if "{" in code else ""
+        for param in _split_params(params):
+            tok = param.strip().split()[-1].lstrip("*") if param.strip() else ""
+            if tok and tok != "void" and len(tok) <= 2:
+                short_var_count += 1
+                failures.append(f"{path}: short parameter name '{tok}'")
         for line in body.splitlines():
             dm = re.match(r"^\s+(?:[A-Za-z_]\w*[\s*]+)+([A-Za-z_]\w*)\s*(?:\[\s*\d+\s*\])?\s*;", line)
             if dm and len(dm.group(1)) <= 2:
