@@ -665,3 +665,6 @@ Per-target detail: `docs/igire_reuse_audit.json` (full target table) and
 The audit is a name-based inventory: IGI-RE EU addresses or expectations are not
 treated as US evidence. Every dedicated test still executes retail US
 `IGI.EXE` in Unicorn against the active C11 implementation.
+Kuna decompilation evidence for the same 1,102 targets is recorded in
+`docs/igire_kuna_targets.json` and `docs/KUNA_REUSE_EVIDENCE.md` (1101 decompiled,
+1 unresolved: `Lex_ReadToken`).

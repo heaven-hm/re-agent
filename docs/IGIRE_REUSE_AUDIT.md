@@ -1455,3 +1455,11 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `Wire_SetInUse` | IGIRE_DIRECT_TEST | tests/test_props_wire.py::test_set_in_use | `tests/native/test_Wire_SetInUse.py` | GENERIC_ARGUMENT_SWEEP |
 | `crt_remove` | IGIRE_MENTION | — | — | GAP |
 | `crt_swap` | IGIRE_DIRECT_TEST | tests/test_freecam_qsort.py::test_swap | `tests/native/test_crt_swap.py` | GENERIC_ARGUMENT_SWEEP |
+
+## Kuna decompilation evidence
+
+The US retail `IGI.EXE` was also decompiled with Kuna for all 1,102 target
+addresses (see `docs/igire_kuna_targets.json`). Result: **1101 decompiled**,
+**1 decompile error** (`Lex_ReadToken`, `Jumptable destination not linked`).
+
+Kuna records: `docs/igire_kuna_targets.json`.
