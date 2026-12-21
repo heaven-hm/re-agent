@@ -25,12 +25,16 @@ def test_Reader_Free_real_block(h) -> None:
         state["base"] = base
         reader = hs.alloc(8)
         hs.write(reader + 4, struct.pack("<I", user))
+        state["reader"] = reader
         return [reader]
 
     h.check("Reader_Free", setup=setup, fakes={CRT_FREE: (1, 0, 0)})
 
-    # Mem_Free removed the block from the list and crt_free got the base.
+    # Mem_Free removed the block from the list, crt_free got the base once,
+    # and Reader_Free cleared the owning field so the block cannot be freed
+    # twice through this Reader.
     assert h.emu.calls(1) == [(CRT_FREE, [state["base"]])]
+    assert h.emu.read(state["reader"] + 4, 4) == struct.pack("<I", 0)
     assert h.emu.read(MEM_COUNT, 4) == struct.pack("<i", 0)
     l0, l1, l2 = struct.unpack("<III", h.emu.read(MEM_LIST, 12))
     assert (l0, l1, l2) == (MEM_LIST + 4, 0, MEM_LIST)
