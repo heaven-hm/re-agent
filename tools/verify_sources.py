@@ -51,6 +51,8 @@ EXTERNAL_CALLS = {
     # (runtime/src/main.c).
     "src_guest_stack_alloc", "src_guest_stack_free",
     "rt_native_method_enter",
+    # Guest x87 control-word accessors (runtime/src/main.c, declared in win32.h).
+    "igi_x87_control", "igi_x87_set_control",
     # x87 pseudo-intrinsics and floating-point flags printed by Ghidra.
     "ABS", "CARRY4", "NAN", "ROUND", "SQRT", "f2xm1", "fcos", "fpatan",
     "fptan", "fscale", "fsin", "log2",
