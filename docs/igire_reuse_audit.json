@@ -11,15 +11,16 @@
    "IGIRE_MENTION": 532,
    "IGIRE_SOURCE_ONLY": 63
   },
-  "us_native_test_files": 805,
+  "us_native_test_files": 809,
   "us_test_classification": {
    "ADAPTED_FIXTURE_OR_DEDICATED_FIXTURE": 1,
-   "GAP": 297,
+   "DEDICATED_US_TEST": 4,
+   "GAP": 293,
    "GENERIC_ARGUMENT_SWEEP": 804
   },
-  "gaps": 297,
+  "gaps": 293,
   "igire_direct_or_mention_targets": 1039,
-  "igire_direct_targets_with_us_test": 358,
+  "igire_direct_targets_with_us_test": 362,
   "igire_direct_gap_names": [
    "AIActivate_End",
    "AIClaim_Release",
@@ -99,7 +100,6 @@
    "MenuManager_PlayMusic",
    "MenuManager_ReadInput",
    "OffscreenBuffer_DeAllocTexture",
-   "OffscreenBuffer_Free",
    "Origo_Delete",
    "Palette_Free",
    "Palette_Load",
@@ -114,7 +114,6 @@
    "Profile_AdvanceMission",
    "PtrList_New",
    "QTaskList_Add",
-   "QTaskList_Free",
    "QTaskList_New",
    "QscGen_WriteIndent",
    "QscGen_WriteNewline",
@@ -127,11 +126,9 @@
    "RainObj_QueueDraw",
    "RainObj_RemoveDrop",
    "Random_Int",
-   "Reader_Free",
    "Resource_FreeAll",
    "Resource_Register",
    "RigidDynCubeObj_ParseConfigFile",
-   "Scene_Free",
    "Script_EvalConst",
    "Script_FreeRefBlock",
    "Script_InitSymbols",
@@ -16309,10 +16306,12 @@
     "src/dxinit/dxinit.c",
     "src/loadscreen/loadscreen.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_OffscreenBuffer_Free.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 32
   },
   {
    "name": "Offscreen_Shutdown",
@@ -18727,10 +18726,12 @@
     "src/widget/modelviewbox.c",
     "src/widget/widget.h"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_QTaskList_Free.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 30
   },
   {
    "name": "QTaskList_New",
@@ -19787,10 +19788,12 @@
     "src/qvm/qvmasm.c",
     "src/script/script.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_Reader_Free.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 32
   },
   {
    "name": "Regex_ClassHas",
@@ -20449,10 +20452,12 @@
     "src/viewport/viewport.c",
     "src/win/movie.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_Scene_Free.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 37
   },
   {
    "name": "Scene_SetBounds",

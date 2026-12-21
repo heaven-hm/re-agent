@@ -25,9 +25,9 @@ No IGI-RE EU address or expected value is treated as US evidence: every US test 
 - Target functions: **1102**
 - Targets referenced by IGI-RE tests (direct or mention): **1039 / 1102**
 - Targets with an IGI-RE direct differential test: **507 / 1102**
-- Targets with a dedicated US test file now: **805 / 1102**
-- Remaining gaps (no dedicated US test file): **297**
-- IGI-RE-direct targets with a US test file: **358**; direct gaps: **149**
+- Targets with a dedicated US test file now: **809 / 1102**
+- Remaining gaps (no dedicated US test file): **293**
+- IGI-RE-direct targets with a US test file: **362**; direct gaps: **145**
 
 ### IGI-RE reference classification
 
@@ -42,7 +42,8 @@ No IGI-RE EU address or expected value is treated as US evidence: every US test 
 | Classification | Targets |
 |---|---:|
 | ADAPTED_FIXTURE_OR_DEDICATED_FIXTURE | 1 |
-| GAP | 297 |
+| DEDICATED_US_TEST | 4 |
+| GAP | 293 |
 | GENERIC_ARGUMENT_SWEEP | 804 |
 
 ## Reuse gaps by target
@@ -213,7 +214,6 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `ModelLod_SaveTexAnimState` | IGIRE_MENTION | — | src/lod/mesh3d.c<br>src/render/render.c |
 | `Model_Shutdown` | IGIRE_MENTION | — | src/freecam/modules.c<br>src/model/model.c<br>src/model/model.h |
 | `OffscreenBuffer_DeAllocTexture` | IGIRE_DIRECT_TEST | tests/test_qvertex_offscreen.py::test_alloc_texture | src/qvertex/offscreen.c |
-| `OffscreenBuffer_Free` | IGIRE_DIRECT_TEST | tests/test_dxinit.py::test_offscreen_free | src/dxinit/dxinit.c<br>src/loadscreen/loadscreen.c |
 | `Origo_Delete` | IGIRE_DIRECT_TEST | tests/test_litmap_origo.py::test_delete | src/litmap/origo.c |
 | `Palette_Free` | IGIRE_DIRECT_TEST | tests/test_res_sprite.py::test_palette_create_free | src/glowmesh/terrainmesh.c<br>src/lod/modelfile.c<br>src/magicobj/world.c |
 | `Palette_Load` | IGIRE_DIRECT_TEST | tests/test_res_sprite.py::test_palette_load | src/lod/modelfile.c<br>src/res/palette.c |
@@ -238,7 +238,6 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `Profile_AdvanceMission` | IGIRE_DIRECT_TEST | tests/test_profile.py::test_advance_mission | src/game/game.c<br>src/profile/profile.c |
 | `PtrList_New` | IGIRE_DIRECT_TEST | tests/test_res_misc.py::test_ptr_list | src/d3d/direct3d.c<br>src/res/ptrlist.c |
 | `QTaskList_Add` | IGIRE_DIRECT_TEST | tests/test_qasm.py::test_tasklist_add | src/camera/explodeobject.c<br>src/comprun/pickup.c<br>src/computer/hilight.c |
-| `QTaskList_Free` | IGIRE_DIRECT_TEST | tests/test_qasm.py::test_tasklist_free | src/aiaction/aiaction.h<br>src/aiaction/ambientarea.c<br>src/ammotype/gun.c |
 | `QTaskList_New` | IGIRE_DIRECT_TEST | tests/test_qasm.py::test_tasklist_new | src/comprun/gunholder.c<br>src/computer/hilight.c<br>src/game/game.c |
 | `QscGen_WriteIndent` | IGIRE_DIRECT_TEST | tests/test_qvm_gen.py::test_qscgen_write_newline_indent | src/qvm/qscgen.c |
 | `QscGen_WriteNewline` | IGIRE_DIRECT_TEST | tests/test_qvm_gen.py::test_qscgen_write_newline_indent | src/qvm/qscgen.c |
@@ -259,13 +258,11 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `RainObj_QueueDraw` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_queue_draw | src/cutscene/rain.c |
 | `RainObj_RemoveDrop` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_remove_drop | src/cutscene/rain.c |
 | `Random_Int` | IGIRE_DIRECT_TEST | tests/test_math.py::test_random_int | src/aiaction/aiaction.c<br>src/aiaction/aiaction.h<br>src/ammotype/bullets.c |
-| `Reader_Free` | IGIRE_DIRECT_TEST | tests/test_qsc.py::test_reader_free | src/qsc/qsc.h<br>src/qsc/reader.c<br>src/qvm/qscgen.c |
 | `Resource_FreeAll` | IGIRE_DIRECT_TEST | tests/test_res_resource.py::test_resource_free_all_and_shutdown | src/res/resource.c |
 | `Resource_Register` | IGIRE_DIRECT_TEST | tests/test_res_resource.py::test_resource_register | src/res/resource.c<br>src/viewport/debugtext.c |
 | `RigidDynCubeObj_ParseConfigFile` | IGIRE_DIRECT_TEST | tests/test_magicobj.py::test_parse_config_file | src/magicobj/magicobj.c<br>src/magicobj/magicobj.h<br>src/qasm/qvmdir.c |
 | `RocketPod_ParseArgs` | IGIRE_MENTION | — | src/vehicle/parts.c |
 | `SCameraLens_IsOther` | IGIRE_MENTION | — | src/scamera/scamera.c<br>src/scamera/scameralens.c |
-| `Scene_Free` | IGIRE_DIRECT_TEST | tests/test_transctx_scene.py::test_scene_free | src/define/fadeout.c<br>src/dirlight/lightmapinfo.c<br>src/menu/menumanager.c |
 | `Script_EvalConst` | IGIRE_DIRECT_TEST | tests/test_ammotype.py::test_eval_const | src/ammotype/ammotype.c<br>src/game/game.c<br>src/humanplayer/humanplayer.c |
 | `Script_Free` | IGIRE_MENTION | — | src/ammotype/ammotype.c<br>src/animtrig/animtrig.c<br>src/animtrig/animtrig.h |
 | `Script_FreeRefBlock` | IGIRE_DIRECT_TEST | tests/test_script.py::test_free_ref_block | src/core/file.c<br>src/file/file.c<br>src/script/symbol.c |
@@ -1018,7 +1015,7 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `NoiseQTask_GetParams` | IGIRE_DIRECT_TEST | tests/test_litmap_noise.py::test_get_params | `tests/native/test_NoiseQTask_GetParams.py` | GENERIC_ARGUMENT_SWEEP |
 | `OffscreenBufferSprite_Draw` | IGIRE_MENTION | — | `tests/native/test_OffscreenBufferSprite_Draw.py` | GENERIC_ARGUMENT_SWEEP |
 | `OffscreenBuffer_DeAllocTexture` | IGIRE_DIRECT_TEST | tests/test_qvertex_offscreen.py::test_alloc_texture | — | GAP |
-| `OffscreenBuffer_Free` | IGIRE_DIRECT_TEST | tests/test_dxinit.py::test_offscreen_free | — | GAP |
+| `OffscreenBuffer_Free` | IGIRE_DIRECT_TEST | tests/test_dxinit.py::test_offscreen_free | `tests/native/test_OffscreenBuffer_Free.py` | DEDICATED_US_TEST |
 | `Offscreen_Shutdown` | IGIRE_DIRECT_TEST | tests/test_transctx.py::test_offscreen_init | `tests/native/test_Offscreen_Shutdown.py` | GENERIC_ARGUMENT_SWEEP |
 | `Origo_Delete` | IGIRE_DIRECT_TEST | tests/test_litmap_origo.py::test_delete | — | GAP |
 | `Origo_GetParams` | IGIRE_DIRECT_TEST | tests/test_litmap_origo.py::test_get_params | `tests/native/test_Origo_GetParams.py` | GENERIC_ARGUMENT_SWEEP |
@@ -1106,7 +1103,7 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `QObj_GetRenderData` | IGIRE_MENTION | — | `tests/native/test_QObj_GetRenderData.py` | GENERIC_ARGUMENT_SWEEP |
 | `QObj_SetRenderData` | IGIRE_MENTION | — | `tests/native/test_QObj_SetRenderData.py` | GENERIC_ARGUMENT_SWEEP |
 | `QTaskList_Add` | IGIRE_DIRECT_TEST | tests/test_qasm.py::test_tasklist_add | — | GAP |
-| `QTaskList_Free` | IGIRE_DIRECT_TEST | tests/test_qasm.py::test_tasklist_free | — | GAP |
+| `QTaskList_Free` | IGIRE_DIRECT_TEST | tests/test_qasm.py::test_tasklist_free | `tests/native/test_QTaskList_Free.py` | DEDICATED_US_TEST |
 | `QTaskList_New` | IGIRE_DIRECT_TEST | tests/test_qasm.py::test_tasklist_new | — | GAP |
 | `QscGen_WriteIndent` | IGIRE_DIRECT_TEST | tests/test_qvm_gen.py::test_qscgen_write_newline_indent | — | GAP |
 | `QscGen_WriteNewline` | IGIRE_DIRECT_TEST | tests/test_qvm_gen.py::test_qscgen_write_newline_indent | — | GAP |
@@ -1150,7 +1147,7 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `Random_Init` | IGIRE_DIRECT_TEST | tests/test_math.py::test_random_init | `tests/native/test_Random_Init.py` | GENERIC_ARGUMENT_SWEEP |
 | `Random_Int` | IGIRE_DIRECT_TEST | tests/test_math.py::test_random_int | — | GAP |
 | `Random_Seed` | IGIRE_DIRECT_TEST | tests/test_math.py::test_random_seed | `tests/native/test_Random_Seed.py` | GENERIC_ARGUMENT_SWEEP |
-| `Reader_Free` | IGIRE_DIRECT_TEST | tests/test_qsc.py::test_reader_free | — | GAP |
+| `Reader_Free` | IGIRE_DIRECT_TEST | tests/test_qsc.py::test_reader_free | `tests/native/test_Reader_Free.py` | DEDICATED_US_TEST |
 | `Regex_ClassHas` | IGIRE_DIRECT_TEST | tests/test_core_regex.py::test_class_has | `tests/native/test_Regex_ClassHas.py` | GENERIC_ARGUMENT_SWEEP |
 | `Regex_Pop` | IGIRE_DIRECT_TEST | tests/test_core_regex.py::test_pop | `tests/native/test_Regex_Pop.py` | GENERIC_ARGUMENT_SWEEP |
 | `Regex_Push` | IGIRE_DIRECT_TEST | tests/test_core_regex.py::test_push | `tests/native/test_Regex_Push.py` | GENERIC_ARGUMENT_SWEEP |
@@ -1175,7 +1172,7 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `SCameraLens_GetList` | IGIRE_DIRECT_TEST | tests/test_scamera_lens.py::test_camera_small | `tests/native/test_SCameraLens_GetList.py` | GENERIC_ARGUMENT_SWEEP |
 | `SCameraLens_IsOther` | IGIRE_MENTION | — | — | GAP |
 | `SCamera_GetParams` | IGIRE_MENTION | — | `tests/native/test_SCamera_GetParams.py` | GENERIC_ARGUMENT_SWEEP |
-| `Scene_Free` | IGIRE_DIRECT_TEST | tests/test_transctx_scene.py::test_scene_free | — | GAP |
+| `Scene_Free` | IGIRE_DIRECT_TEST | tests/test_transctx_scene.py::test_scene_free | `tests/native/test_Scene_Free.py` | DEDICATED_US_TEST |
 | `Scene_SetBounds` | IGIRE_DIRECT_TEST | tests/test_transctx_scene.py::test_set_bounds | `tests/native/test_Scene_SetBounds.py` | GENERIC_ARGUMENT_SWEEP |
 | `ScreenGrab_Create` | IGIRE_MENTION | — | `tests/native/test_ScreenGrab_Create.py` | GENERIC_ARGUMENT_SWEEP |
 | `ScreenGrab_Draw` | IGIRE_MENTION | — | `tests/native/test_ScreenGrab_Draw.py` | GENERIC_ARGUMENT_SWEEP |
@@ -1455,11 +1452,3 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `Wire_SetInUse` | IGIRE_DIRECT_TEST | tests/test_props_wire.py::test_set_in_use | `tests/native/test_Wire_SetInUse.py` | GENERIC_ARGUMENT_SWEEP |
 | `crt_remove` | IGIRE_MENTION | — | — | GAP |
 | `crt_swap` | IGIRE_DIRECT_TEST | tests/test_freecam_qsort.py::test_swap | `tests/native/test_crt_swap.py` | GENERIC_ARGUMENT_SWEEP |
-
-## Kuna decompilation evidence
-
-The US retail `IGI.EXE` was also decompiled with Kuna for all 1,102 target
-addresses (see `docs/igire_kuna_targets.json`). Result: **1101 decompiled**,
-**1 decompile error** (`Lex_ReadToken`, `Jumptable destination not linked`).
-
-Kuna records: `docs/igire_kuna_targets.json`.
