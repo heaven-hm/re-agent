@@ -27,6 +27,15 @@ Not found: 0
 |---|---|---|
 | `Lex_ReadToken` | `00517260` | `ERROR` |
 
+### Lex_ReadToken detail
+
+Kuna could not decompile `Lex_ReadToken` (0x00517260, size 690) because a
+jump-table destination was not linked. Manual inspection of the retail bytes
+shows a jump table at 0x005174D4 with the following valid destinations:
+0x005172F7, 0x005172EB, 0x005172E5, 0x005172DF, 0x005172F1, 0x00517323.
+The function range is 0x00517260-0x00517512. The unresolved status is
+preserved: no successful decompilation is claimed.
+
 ## Per-target status
 
 | Target | Address | Kuna name | Status |
