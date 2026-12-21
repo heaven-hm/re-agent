@@ -654,9 +654,9 @@ These names were not given new dedicated files because reliable US oracle state 
 - Targets: **1102**
 - Targets with an IGI-RE direct differential test: **507**
 - Targets referenced by IGI-RE tests (direct or mention): **1039 / 1102**
-- Targets with a dedicated US test file now: **805 / 1102**
-- Remaining gaps (no dedicated US test file): **297**
-- IGI-RE-direct targets with a US test file: **358**; direct gaps: **149**
+- Targets with a dedicated US test file now: **809 / 1102**
+- Remaining gaps (no dedicated US test file): **293**
+- IGI-RE-direct targets with a US test file: **362**; direct gaps: **145**
 
 Per-target detail: `docs/igire_reuse_audit.json` (full target table) and
 `docs/IGIRE_REUSE_AUDIT.md` (human summary). The target inventory is
