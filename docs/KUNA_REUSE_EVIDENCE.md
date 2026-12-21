@@ -7,7 +7,7 @@
 ## Command
 
 ```sh
-kuna decompile-all /Users/haseeb-mir/Downloads/IGI/IGI.EXE --addr @/tmp/kuna_target_addrs.txt --jobs 8 --json > docs/igire_kuna_targets.json
+kuna decompile-all /Users/haseeb-mir/Downloads/IGI/IGI.EXE --addr @docs/igire_target_addresses.txt --jobs 8 --json > docs/igire_kuna_targets.json
 ```
 
 ## Method
