@@ -13,14 +13,15 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "object.h"
-
 /* Smallest/largest cell the dynamic cube quadtree may use. */
 #define DYN_CUBE_MIN_CELL_SIZE 0x2000u
 #define DYN_CUBE_MAX_CELL_SIZE 0x40000000u
 
 /* Cell size for the box spanned by two opposite corners: a power of two that
  * covers the highest differing coordinate bit, clamped to the allowed range. */
+
+#include "object.h"
+
 unsigned int DynCube_CellSize(int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6)
 {
   rt_native_method_enter(0x004C67E0u, "DynCube_CellSize", 6u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2), (uint64_t)(uint32_t)(intValue3), (uint64_t)(uint32_t)(intValue4), (uint64_t)(uint32_t)(intValue5), (uint64_t)(uint32_t)(intValue6));

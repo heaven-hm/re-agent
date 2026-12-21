@@ -13,8 +13,6 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "keyboard.h"
-
 #define VK_CONTROL 0x11u
 #define VK_MENU 0x12u
 #define VK_PRIOR 0x21u
@@ -28,6 +26,8 @@
 #define LPARAM_SCAN_CODE_MASK 0x007F0000u
 #define LPARAM_EXTENDED_FLAG 0x01000000u
 #define DIK_EXTENDED 0x80u
+
+#include "keyboard.h"
 
 int Keyboard_VKToDIK(WPARAM wparamValue, LPARAM lparamValue)
 {
