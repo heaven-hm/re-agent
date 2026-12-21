@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 
+import pytest
+
 from tests import coverage_registry as cov
 
 
@@ -16,8 +18,17 @@ class _Fn:
         self.arg_is_ptr = 0
 
 
-def setup_function() -> None:
+@pytest.fixture(autouse=True)
+def _isolated_registry():
+    """Run each unit test on a clean registry without discarding the session.
+
+    The registry is process-global, so a plain reset() here would erase the
+    coverage recorded by the rest of the pytest session.
+    """
+    saved = cov.save_state()
     cov.reset()
+    yield
+    cov.restore_state(saved)
 
 
 def test_not_tested_and_oracle_verified() -> None:
