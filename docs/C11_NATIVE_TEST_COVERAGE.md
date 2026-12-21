@@ -143,6 +143,7 @@ fixed derivation rules. In short:
 - `retail_oracle_execution` is true only for `oracle_verified` records.
 - `return_checked`, `registers_checked` and `memory_checked` are true when at least one compared case exists.
 - `stack_checked`, `flags_checked`, `x87_checked` and `side_effects_checked` are false; no recorded evidence says the differential comparison covers them.
+- `FAILED` covers ledger `fault` records: the C11 implementation faulted on every synthetic attempt. It does not prove a behavioural mismatch, but it does prove the function is not covered; a dedicated fixture (or a fix) is required.
 - `independent_review` is `pending` for every record.
 
 ## Records
