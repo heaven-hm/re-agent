@@ -11,6 +11,8 @@
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
+ * Cross-check: Kuna 1.1023 disassembly agrees (signed JL/JG guard skips 0x80..0xFF,
+ * SUB AL,0x20 fold, AL-only return). See docs/EVIDENCE.md section 9.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "misc.h"

@@ -121,3 +121,63 @@ These artifacts are visible in the sources and are expected:
 
 Every table above is derived from files that the tools regenerate. See
 [VERIFY.md](VERIFY.md) for commands and expected output.
+
+## 9. Independent decompiler cross-check
+
+A second decompiler is used as a spot check on the recovered C, so a single tool's
+modelling choice cannot silently become the source of truth. The check is static: it
+compares the retail instruction stream with the `src/` body and does not replace the
+Unicorn differential run.
+
+| Property | Value |
+| --- | --- |
+| Tool | Kuna 1.1023 |
+| Target | `IGI.EXE`, US retail v1.0 |
+| SHA-256 | `dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01` |
+| Function | `Str_ToUpper` @ `0x00517580` |
+| Extent | 32 bytes, 16 instructions (`0x00517580..0x005175A0`) |
+| Result | Source matches retail semantics |
+
+Retail disassembly:
+
+```asm
+0x517580  8b4c2404   MOV  ECX, dword ptr [ESP + 0x4]
+0x517584  8a01       MOV  AL, byte ptr [ECX]
+0x517586  84c0       TEST AL, AL
+0x517588  7414       JZ   0x51759e
+0x51758a  3c61       CMP  AL, 0x61
+0x51758c  7c08       JL   0x517596
+0x51758e  3c7a       CMP  AL, 0x7a
+0x517590  7f04       JG   0x517596
+0x517592  2c20       SUB  AL, 0x20
+0x517594  8801       MOV  byte ptr [ECX], AL
+0x517596  8a4101     MOV  AL, byte ptr [ECX + 0x1]
+0x517599  41         INC  ECX
+0x51759a  84c0       TEST AL, AL
+0x51759c  75ec       JNZ  0x51758a
+0x51759e  c3         RET
+0x51759f  90         NOP
+```
+
+What this fixes about the recovered behaviour:
+
+- `JL`/`JG` are **signed** compares, so bytes `0x80..0xFF` (negative as `int8_t`) are
+  never folded. `src/misc/Str_ToUpper.c` uses `int8_t character`, which matches.
+- The fold is `SUB AL, 0x20` (`+0xE0` mod 256), not a table lookup or `toupper()`.
+- Only `AL` is written on return; the terminating NUL is in `AL`, and the upper 24 bits
+  of `EAX` stay caller-owned. The dedicated test passes `ret_mask=0xFF` for this reason.
+- The `NOP` after `RET` is padding and belongs to no call path.
+
+Reproduce:
+
+```sh
+kuna decompile IGI.EXE 0x00517580 --addr
+kuna disassemble IGI.EXE 0x00517580 --addr
+```
+
+Status: static cross-check **agrees**. The dedicated differential test
+`tests/native/test_Str_ToUpper.py` is present, but it currently reports **SKIPPED**
+because `Str_ToUpper` is in `tools/us_verified_catalog.txt` and not in the active
+`tools/us_verified_native_batch.txt` table. Static agreement is not runtime verification;
+the entry stays out of active coverage until it is registered and the differential run
+executes.
