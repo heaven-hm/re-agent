@@ -89,6 +89,32 @@ static void restore_snap(const MemRegionSnap *s)
     mem_state_restore(s->mem_state);
 }
 
+/* Wall-clock budget for one oracle+src differential call. The timer is a
+ * liveness guard against runaway recovered functions, not a performance
+ * assertion: ITIMER_REAL keeps counting while the process is descheduled, so a
+ * loaded host can trip a tight budget. IGI_DIFFTEST_WATCHDOG_MS is a signed
+ * decimal in 1..600000 ms; negative, zero, non-numeric or absurdly large values
+ * fall back to the 1000 ms default. Kept outside the POSIX fault-handler block
+ * so the WATCHDOG query still compiles where the timer is a no-op. */
+#define WATCHDOG_DEFAULT_MS 1000u
+#define WATCHDOG_MAX_MS 600000u
+static unsigned watchdog_budget_ms(void)
+{
+    static int have;
+    static unsigned ms = WATCHDOG_DEFAULT_MS;
+    if (!have) {
+        const char *env = getenv("IGI_DIFFTEST_WATCHDOG_MS");
+        if (env && *env) {
+            char *end = NULL;
+            long v = strtol(env, &end, 10);
+            if (end != env && end && *end == '\0' && v > 0 && (unsigned long)v <= WATCHDOG_MAX_MS)
+                ms = (unsigned)v;
+        }
+        have = 1;
+    }
+    return ms;
+}
+
 #if !defined(_WIN32)
 static sigjmp_buf fault_jmp;
 static volatile sig_atomic_t fault_armed;
@@ -114,31 +140,6 @@ static void arm_watchdog_ms(unsigned ms)
 #else
     (void)ms;
 #endif
-}
-
-/* Wall-clock budget for one oracle+src differential call. The timer is a
- * liveness guard against runaway recovered functions, not a performance
- * assertion: ITIMER_REAL keeps counting while the process is descheduled, so a
- * loaded host can trip a tight budget. IGI_DIFFTEST_WATCHDOG_MS is a signed
- * decimal in 1..600000 ms; negative, zero, non-numeric or absurdly large values
- * fall back to the 1000 ms default. */
-#define WATCHDOG_DEFAULT_MS 1000u
-#define WATCHDOG_MAX_MS 600000u
-static unsigned watchdog_budget_ms(void)
-{
-    static int have;
-    static unsigned ms = WATCHDOG_DEFAULT_MS;
-    if (!have) {
-        const char *env = getenv("IGI_DIFFTEST_WATCHDOG_MS");
-        if (env && *env) {
-            char *end = NULL;
-            long v = strtol(env, &end, 10);
-            if (end != env && end && *end == '\0' && v > 0 && (unsigned long)v <= WATCHDOG_MAX_MS)
-                ms = (unsigned)v;
-        }
-        have = 1;
-    }
-    return ms;
 }
 
 static void install_fault_handlers(void)
