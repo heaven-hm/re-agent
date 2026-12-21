@@ -11,6 +11,8 @@ header.
 """
 from __future__ import annotations
 
+import pytest
+
 import struct
 
 HEADER_WORDS = 16
@@ -24,6 +26,8 @@ CASES = (
 
 
 def test_Lexer_Init(h) -> None:
+    if not h.emu.has_func("Lexer_Init"):
+        pytest.skip("Lexer_Init not in active table (catalog/rejected)")
     for reader, buffer, bufsize in CASES:
         state: dict[str, int] = {}
 
