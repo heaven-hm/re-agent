@@ -320,6 +320,7 @@ def build_other_record(rec: dict, led: dict, kind: str) -> dict:
         "address": rec["address"],
         "module": rec.get("module", ""),
         "source": rec.get("source", ""),
+        "retail_sha256": RETAIL_SHA256,
         "test_nodes": led.get("tests", []),
         "ledger": {"status": led.get("status"), "counts": counts, "detail": led.get("detail", "")},
         "category": category,
@@ -576,10 +577,26 @@ def main() -> int:
     for group in (faults, harness):
         for entry in group:
             m = manual_entry(manual, entry["symbol"])
-            if m:
-                entry["manual_review"] = m
-                entry["status"] = m.get("status", entry["status"])
-                entry["reason"] = m.get("notes", entry["reason"])
+            if not m:
+                continue
+            entry["manual_review"] = {
+                "reviewer": m.get("reviewer", args.reviewer),
+                "review_commit": args.review_base_commit,
+                "reviewed_at": m.get("reviewed_at", ""),
+                "test_node": m.get("test_node", ""),
+                "source_inspected": bool(m.get("source_inspected")),
+                "retail_disassembly_inspected": bool(m.get("retail_disassembly_inspected")),
+                "oracle_provenance": m.get("oracle_provenance", ""),
+                "fixture_provenance": m.get("fixture_provenance", ""),
+                "observables": m.get("observables", []),
+                "side_effects": m.get("side_effects", []),
+                "test_result": m.get("test_result", ""),
+                "limitations": m.get("limitations", []),
+                "notes": m.get("notes", ""),
+                "accepted": bool(m.get("accepted")),
+            }
+            entry["status"] = m.get("status", entry["status"])
+            entry["reason"] = m.get("notes", entry["reason"])
 
     findings = {
         "review candidates (retail oracle evidence)": len(functions),
