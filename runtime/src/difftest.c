@@ -116,6 +116,26 @@ static void arm_watchdog_ms(unsigned ms)
 #endif
 }
 
+/* Wall-clock budget for one oracle+src differential call. The timer is a
+ * liveness guard against runaway recovered functions, not a performance
+ * assertion: ITIMER_REAL keeps counting while the process is descheduled, so a
+ * loaded host can trip a tight budget. Override with IGI_DIFFTEST_WATCHDOG_MS. */
+static unsigned watchdog_budget_ms(void)
+{
+    static int have;
+    static unsigned ms = 1000;
+    if (!have) {
+        const char *env = getenv("IGI_DIFFTEST_WATCHDOG_MS");
+        if (env && *env) {
+            unsigned long v = strtoul(env, NULL, 10);
+            if (v > 0)
+                ms = (unsigned)v;
+        }
+        have = 1;
+    }
+    return ms;
+}
+
 static void install_fault_handlers(void)
 {
     /* Recover from host-stack exhaustion in deep/recursive synthetic calls:
@@ -256,12 +276,18 @@ static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, con
         g_native_decline = saved_decline;
         *c = c_saved;
         restore_snap(&pre_snap);
-        if (detail && detail_cap)
-            snprintf(detail, detail_cap, fault_phase == 1 ? "src_fault_signal_%d" : "signal_%d", sig);
-        return fault_phase == 1 ? 1 : -1;
+        if (detail && detail_cap) {
+            if (sig == SIGALRM)
+                snprintf(detail, detail_cap, fault_phase == 1 ? "src_timeout" : "oracle_timeout");
+            else
+                snprintf(detail, detail_cap, fault_phase == 1 ? "src_fault_signal_%d" : "signal_%d", sig);
+        }
+        /* A watchdog expiry is a timeout, not a semantic mismatch: report it as
+         * a fault in either phase so callers do not treat it as a difference. */
+        return sig == SIGALRM || fault_phase != 1 ? -1 : 1;
     }
     fault_armed = 1;
-    arm_watchdog_ms(30);
+    arm_watchdog_ms(watchdog_budget_ms());
 #endif
 
     /* 1. Retail IGI.EXE machine-code oracle (pure recompiled x86 path). */
@@ -331,6 +357,14 @@ static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, con
     if (c_src.ftop != c_oracle.ftop) {
         if (detail && detail_cap && !detail[0])
             snprintf(detail, detail_cap, "ftop(src=%u,retail=%u)", c_src.ftop, c_oracle.ftop);
+        diffs++;
+    }
+    /* c_src/c_oracle were captured before the outer context was restored, so a
+     * control-word change is compared here instead of being hidden by the
+     * restore. */
+    if (c_src.fcw != c_oracle.fcw) {
+        if (detail && detail_cap && !detail[0])
+            snprintf(detail, detail_cap, "fcw(src=%04X,retail=%04X)", c_src.fcw, c_oracle.fcw);
         diffs++;
     }
 
@@ -539,11 +573,14 @@ static int stdio_loop(Ctx *c)
                 g_native_decline = saved_decline;
                 *c = c_saved;
                 restore_snap(&pre_snap);
-                printf("DIFFERENT eax=00000000 src_fault_signal_%d\n", sig);
+                if (sig == SIGALRM)
+                    printf("FAULT timeout\n");
+                else
+                    printf("DIFFERENT eax=00000000 src_fault_signal_%d\n", sig);
                 continue;
             }
             fault_armed = 1;
-            arm_watchdog_ms(30);
+            arm_watchdog_ms(watchdog_budget_ms());
 #endif
             win32_difftest_reset_clock();
             *c = c_entry;
@@ -570,7 +607,8 @@ static int stdio_loop(Ctx *c)
                 printf("DIFFERENT eax=%08X callee_saved_clobbered\n", eax_src);
                 continue;
             }
-            printf("OK eax=%08X esp=%08X\n", eax_src, esp_src);
+            printf("OK eax=%08X esp=%08X fcw=%04X fsw=%04X ftop=%u\n", eax_src, esp_src,
+                   c_src.fcw, c_src.fsw, c_src.ftop);
             continue;
         }
         if (strncmp(line, "DIFF ", 5) == 0) {

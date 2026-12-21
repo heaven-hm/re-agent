@@ -134,6 +134,8 @@ class Harness:
             assert res.eax == ref.eax, (
                 f"eax src={res.eax:08X} x86={ref.eax:08X} mask={mask:08X}"
             )
+        if res.fcw is not None and ref.fcw is not None:
+            assert res.fcw == ref.fcw, f"fpcw src={res.fcw:04X} x86={ref.fcw:04X}"
         for a in regions:
             assert src_mem[a] == ref_mem[a], f"memory @{a:08X} differs\\n src={src_mem[a].hex()}\\n x86={ref_mem[a].hex()}"
         assert src_calls == ref.calls, f"faked-call log differs\\n src={src_calls}\\n x86={ref.calls}"

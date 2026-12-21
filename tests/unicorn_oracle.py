@@ -30,6 +30,7 @@ class OracleResult:
     esp: int = 0
     detail: str = ""
     calls: list = dataclasses.field(default_factory=list)   # (addr, [args]) of faked callees
+    fcw: int | None = None   # live x87 control word after execution
 
 
 class UnicornOracle:
@@ -145,6 +146,6 @@ class UnicornOracle:
             "OK", eax=uc.reg_read(UC_X86_REG_EAX) & ret_mask,
             ebx=uc.reg_read(UC_X86_REG_EBX), ebp=uc.reg_read(UC_X86_REG_EBP),
             esi=uc.reg_read(UC_X86_REG_ESI), edi=uc.reg_read(UC_X86_REG_EDI),
-            esp=uc.reg_read(UC_X86_REG_ESP), calls=calls)
+            esp=uc.reg_read(UC_X86_REG_ESP), fcw=uc.reg_read(UC_X86_REG_FPCW), calls=calls)
         out = {a: bytes(uc.mem_read(a, len(d))) for a, d in buffers.items()}
         return res, out

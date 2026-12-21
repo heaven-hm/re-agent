@@ -44,6 +44,7 @@ class DiffResult:
     retail_eax: int = 0
     writes: int = 0
     detail: str = ""
+    fcw: int | None = None   # live x87 control word after the C11 call (CALL_SRC only)
 
 
 def find_igi1_binary() -> Path:
@@ -412,7 +413,8 @@ class Emu:
         if resp.startswith("OK "):
             kv = dict(tok.split("=", 1) for tok in resp.split()[1:])
             eax = int(kv["eax"], 16)
-            return DiffResult("IDENTICAL", eax=eax, retail_eax=eax, writes=0)
+            fcw = int(kv["fcw"], 16) if "fcw" in kv else None
+            return DiffResult("IDENTICAL", eax=eax, retail_eax=eax, writes=0, fcw=fcw)
         if resp.startswith("FAULT "):
             return DiffResult("FAULT", detail=resp[6:])
         if resp.startswith("DIFFERENT "):
