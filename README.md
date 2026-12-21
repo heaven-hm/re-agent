@@ -35,7 +35,7 @@
 | 📄 **Reconstructed C Catalog** | `src/`                               | 5,724 C11 files — one per recovered function, fully named & verified     |
 | ⚙️ **Portable Runtime**        | `runtime/`, `shim/`, `tools/recomp/` | Builds all C11 functions, recompiles `IGI.EXE` to C, runs on SDL2/OpenGL |
 
-> Adapted from [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) (MIT) — see [THIRD_PARTY_LICENSE](THIRD_PARTY_LICENSE_igi-recomp).
+> Adapted from [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) (MIT) — see [THIRD_PARTY_LICENSE](THIRD_PARTY_LICENSE).
 
 Both parts target the **US retail v1.0** `IGI.EXE`. ABI-verified functions (1,665 active hooks) execute directly in `build/igi1` on a 4 GiB-aligned guest memory image.
 
