@@ -71,7 +71,6 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `HumanPlayer_UpdateFenceTimer` | `0x004113C0` | `src/human/HumanPlayer_UpdateFenceTimer.c` | `rt_src_004113C0` |
 | `HumanPlayer_LoadParameters` | `0x004137A0` | `src/human/HumanPlayer_LoadParameters.c` | `rt_src_004137A0` |
 | `HumanPlayer_RequestWeaponAnim` | `0x00413A60` | `src/human/HumanPlayer_RequestWeaponAnim.c` | `rt_src_00413A60` |
-| `HumanPlayer_GetType` | `0x00413A70` | `src/human/HumanPlayer_GetType.c` | `rt_src_00413A70` |
 | `WeaponType_GetSizeEvent` | `0x00413B00` | `src/weapon/WeaponType_GetSizeEvent.c` | `rt_src_00413B00` |
 | `WeaponType_GetInitEvent2` | `0x00413B40` | `src/weapon/WeaponType_GetInitEvent2.c` | `rt_src_00413B40` |
 | `WeaponType_GetMaxId` | `0x00413BC0` | `src/weapon/WeaponType_GetMaxId.c` | `rt_src_00413BC0` |
@@ -105,11 +104,10 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `Game_GetTaskList4` | `0x004168E0` | `src/core/Game_GetTaskList4.c` | `rt_src_004168E0` |
 | `Game_New` | `0x00416900` | `src/core/Game_New.c` | `rt_src_00416900` |
 | `Game_GetWorld` | `0x00416920` | `src/core/Game_GetWorld.c` | `rt_src_00416920` |
+| `Game_CollFilterSkip` | `0x00416AB0` | `src/core/Game_CollFilterSkip.c` | `rt_src_00416AB0` |
 | `Game_GetRandom` | `0x00416D20` | `src/core/Game_GetRandom.c` | `rt_src_00416D20` |
-| `Game_GetRandom2` | `0x00416D30` | `src/core/Game_GetRandom2.c` | `rt_src_00416D30` |
 | `Game_Get` | `0x00416D40` | `src/core/Game_Get.c` | `rt_src_00416D40` |
 | `Game_IsPaused` | `0x00416D50` | `src/core/Game_IsPaused.c` | `rt_src_00416D50` |
-| `PlayerXPHit` | `0x00416D80` | `src/human/PlayerXPHit.c` | `rt_src_00416D80` |
 | `Game_IsRaining` | `0x00416FB0` | `src/core/Game_IsRaining.c` | `rt_src_00416FB0` |
 | `Mission_GetFirst` | `0x00417090` | `src/misc/Mission_GetFirst.c` | `rt_src_00417090` |
 | `MenuManager_GetParams` | `0x00418070` | `src/menu/MenuManager_GetParams.c` | `rt_src_00418070` |
@@ -165,12 +163,12 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `Cursor_Close` | `0x00424E10` | `src/cursor/Cursor_Close.c` | `rt_src_00424E10` |
 | `Cursor_SetSprite` | `0x00424E40` | `src/cursor/Cursor_SetSprite.c` | `rt_src_00424E40` |
 | `Cursor_GetState` | `0x00424E50` | `src/cursor/Cursor_GetState.c` | `rt_src_00424E50` |
+| `ConditionalSound_Play` | `0x00425200` | `src/sound/ConditionalSound_Play.c` | `rt_src_00425200` |
 | `ConditionalSound_GetParams` | `0x00425390` | `src/sound/ConditionalSound_GetParams.c` | `rt_src_00425390` |
 | `ConditionalSound_Changed` | `0x004253A0` | `src/sound/ConditionalSound_Changed.c` | `rt_src_004253A0` |
 | `ConditionalSound_Reset` | `0x00425560` | `src/sound/ConditionalSound_Reset.c` | `rt_src_00425560` |
 | `ConditionalSound_Close` | `0x00425580` | `src/sound/ConditionalSound_Close.c` | `rt_src_00425580` |
 | `VehiclePart_Delete` | `0x00426860` | `src/vehicle/VehiclePart_Delete.c` | `rt_src_00426860` |
-| `VehiclePart_CollFilter` | `0x00426D30` | `src/vehicle/VehiclePart_CollFilter.c` | `rt_src_00426D30` |
 | `CarDoor_Close` | `0x00426D60` | `src/vehicle/CarDoor_Close.c` | `rt_src_00426D60` |
 | `HeliWheel_Close` | `0x00427280` | `src/vehicle/HeliWheel_Close.c` | `rt_src_00427280` |
 | `HeliWheel_GetType` | `0x00427290` | `src/vehicle/HeliWheel_GetType.c` | `rt_src_00427290` |
@@ -183,12 +181,18 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `Missile_GetSize` | `0x00429720` | `src/vehicle/Missile_GetSize.c` | `rt_src_00429720` |
 | `Missile_ReadModelArg` | `0x004298E0` | `src/vehicle/Missile_ReadModelArg.c` | `rt_src_004298E0` |
 | `Missile_GetModelSize` | `0x00429910` | `src/vehicle/Missile_GetModelSize.c` | `rt_src_00429910` |
+| `Train_GetParams` | `0x0042B030` | `src/vehicle/Train_GetParams.c` | `rt_src_0042B030` |
+| `Train_GetSoundSource` | `0x0042B220` | `src/vehicle/Train_GetSoundSource.c` | `rt_src_0042B220` |
 | `Train_Close` | `0x0042BC00` | `src/vehicle/Train_Close.c` | `rt_src_0042BC00` |
+| `Train_GetType` | `0x0042BC20` | `src/vehicle/Train_GetType.c` | `rt_src_0042BC20` |
 | `Afterburner_Close` | `0x0042C4E0` | `src/afterburner/Afterburner_Close.c` | `rt_src_0042C4E0` |
 | `Rotor_GetDefSize` | `0x0042DA60` | `src/vehicle/Rotor_GetDefSize.c` | `rt_src_0042DA60` |
 | `Rotor_FreeDef` | `0x0042DA70` | `src/vehicle/Rotor_FreeDef.c` | `rt_src_0042DA70` |
 | `Rotor_Close` | `0x0042DAA0` | `src/vehicle/Rotor_Close.c` | `rt_src_0042DAA0` |
 | `Car_GetDefSize` | `0x0042DCE0` | `src/vehicle/Car_GetDefSize.c` | `rt_src_0042DCE0` |
+| `Car_Create` | `0x0042E160` | `src/vehicle/Car_Create.c` | `rt_src_0042E160` |
+| `Car_GetParamTable` | `0x0042EA00` | `src/vehicle/Car_GetParamTable.c` | `rt_src_0042EA00` |
+| `Car_GetSoundParams` | `0x0042F850` | `src/vehicle/Car_GetSoundParams.c` | `rt_src_0042F850` |
 | `Car_CollFilter` | `0x0042FC50` | `src/vehicle/Car_CollFilter.c` | `rt_src_0042FC50` |
 | `Car_GetType` | `0x0042FDC0` | `src/vehicle/Car_GetType.c` | `rt_src_0042FDC0` |
 | `Wheel_GetDefSize` | `0x0042FEF0` | `src/vehicle/Wheel_GetDefSize.c` | `rt_src_0042FEF0` |
@@ -204,20 +208,33 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `Gear_Close` | `0x00435C30` | `src/gear/Gear_Close.c` | `rt_src_00435C30` |
 | `Hatch_Close` | `0x004360B0` | `src/hatch/Hatch_Close.c` | `rt_src_004360B0` |
 | `Rudder_Close` | `0x00436770` | `src/misc/Rudder_Close.c` | `rt_src_00436770` |
-| `RainEffect_Create` | `0x00436950` | `src/fx/RainEffect_Create.c` | `rt_src_00436950` |
-| `RainEffect_GetParams` | `0x00436A40` | `src/fx/RainEffect_GetParams.c` | `rt_src_00436A40` |
 | `EnvironmentSound_SetListener` | `0x00437500` | `src/sound/EnvironmentSound_SetListener.c` | `rt_src_00437500` |
+| `Smoke_Create` | `0x00437B90` | `src/fx/Smoke_Create.c` | `rt_src_00437B90` |
+| `Smoke_GetParams` | `0x00437DA0` | `src/fx/Smoke_GetParams.c` | `rt_src_00437DA0` |
 | `GunShotEffect_Close` | `0x00438890` | `src/weapon/GunShotEffect_Close.c` | `rt_src_00438890` |
 | `ExplodeMagicObj_GetArgSize` | `0x0043C2A0` | `src/fx/ExplodeMagicObj_GetArgSize.c` | `rt_src_0043C2A0` |
 | `ExplodeMagicObj_Close` | `0x0043C380` | `src/fx/ExplodeMagicObj_Close.c` | `rt_src_0043C380` |
+| `Elevator_GetType` | `0x0043E4E0` | `src/world/Elevator_GetType.c` | `rt_src_0043E4E0` |
 | `GenericPhysicsMagicObj_Close` | `0x0043E8C0` | `src/misc/GenericPhysicsMagicObj_Close.c` | `rt_src_0043E8C0` |
+| `Wire_Run` | `0x0043F340` | `src/render/Wire_Run.c` | `rt_src_0043F340` |
+| `Wire_GetParams` | `0x0043F3C0` | `src/render/Wire_GetParams.c` | `rt_src_0043F3C0` |
+| `Fence_GetParams` | `0x0043FE90` | `src/world/Fence_GetParams.c` | `rt_src_0043FE90` |
 | `Fence_Close` | `0x00440250` | `src/world/Fence_Close.c` | `rt_src_00440250` |
 | `Ladder_Delete` | `0x004403C0` | `src/ladder/Ladder_Delete.c` | `rt_src_004403C0` |
 | `Ladder_Close` | `0x00440700` | `src/ladder/Ladder_Close.c` | `rt_src_00440700` |
+| `AlarmControl_GetParams` | `0x004409E0` | `src/world/AlarmControl_GetParams.c` | `rt_src_004409E0` |
+| `AlarmControl_IsAlarm` | `0x00440C00` | `src/world/AlarmControl_IsAlarm.c` | `rt_src_00440C00` |
+| `AlarmControl_IsLastAlarm` | `0x00440C10` | `src/world/AlarmControl_IsLastAlarm.c` | `rt_src_00440C10` |
+| `SCameraControl_GetParams` | `0x00440E40` | `src/scameracontrol/SCameraControl_GetParams.c` | `rt_src_00440E40` |
+| `SCamera_GetParams` | `0x00442730` | `src/scamera/SCamera_GetParams.c` | `rt_src_00442730` |
+| `SCamera_GetDetectMask` | `0x00443670` | `src/scamera/SCamera_GetDetectMask.c` | `rt_src_00443670` |
+| `Terminal_GetParamsHandler` | `0x00443A00` | `src/terminal/Terminal_GetParamsHandler.c` | `rt_src_00443A00` |
 | `Terminal_GetType` | `0x00443E80` | `src/terminal/Terminal_GetType.c` | `rt_src_00443E80` |
 | `Terminal_GetParams` | `0x00443E90` | `src/terminal/Terminal_GetParams.c` | `rt_src_00443E90` |
+| `Switch_GetParams` | `0x004452E0` | `src/world/Switch_GetParams.c` | `rt_src_004452E0` |
 | `Door_GetParams` | `0x00447A80` | `src/world/Door_GetParams.c` | `rt_src_00447A80` |
 | `Door_IsLocked` | `0x00447D40` | `src/world/Door_IsLocked.c` | `rt_src_00447D40` |
+| `Door_IsPickable` | `0x00447D50` | `src/world/Door_IsPickable.c` | `rt_src_00447D50` |
 | `GenericTBA_GetType` | `0x00448550` | `src/object/GenericTBA_GetType.c` | `rt_src_00448550` |
 | `GenericTBA_GetParams` | `0x00448560` | `src/object/GenericTBA_GetParams.c` | `rt_src_00448560` |
 | `Building_GetParamsHandler` | `0x00448880` | `src/world/Building_GetParamsHandler.c` | `rt_src_00448880` |
@@ -225,23 +242,17 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `Siren_Close` | `0x004497D0` | `src/world/Siren_Close.c` | `rt_src_004497D0` |
 | `Glass_Delete` | `0x00449950` | `src/glass/Glass_Delete.c` | `rt_src_00449950` |
 | `Glass_Close` | `0x00449D10` | `src/glass/Glass_Close.c` | `rt_src_00449D10` |
-| `GlassShatter_Delete` | `0x0044A1A0` | `src/glassshatter/GlassShatter_Delete.c` | `rt_src_0044A1A0` |
 | `GlassShatter_Close` | `0x0044A1C0` | `src/glassshatter/GlassShatter_Close.c` | `rt_src_0044A1C0` |
 | `AmbientArea_Create` | `0x0044C2C0` | `src/ambientarea/AmbientArea_Create.c` | `rt_src_0044C2C0` |
 | `AmbientArea_GetParams` | `0x0044C730` | `src/ambientarea/AmbientArea_GetParams.c` | `rt_src_0044C730` |
-| `AIEvent_GetCurrent` | `0x0044C8C0` | `src/ai/AIEvent_GetCurrent.c` | `rt_src_0044C8C0` |
 | `HumanAI_GetParams` | `0x004505C0` | `src/human/HumanAI_GetParams.c` | `rt_src_004505C0` |
 | `HumanAI_UnregisterFunctions` | `0x004508E0` | `src/human/HumanAI_UnregisterFunctions.c` | `rt_src_004508E0` |
 | `HumanAI_PushAction` | `0x00450E10` | `src/human/HumanAI_PushAction.c` | `rt_src_00450E10` |
 | `HumanAI_FreeParam` | `0x00451050` | `src/human/HumanAI_FreeParam.c` | `rt_src_00451050` |
-| `AITarget_Add` | `0x00451080` | `src/ai/AITarget_Add.c` | `rt_src_00451080` |
-| `AITarget_SetState` | `0x004511F0` | `src/ai/AITarget_SetState.c` | `rt_src_004511F0` |
-| `AITarget_CountState` | `0x00451270` | `src/ai/AITarget_CountState.c` | `rt_src_00451270` |
 | `HumanAI_PopRoute` | `0x00451320` | `src/human/HumanAI_PopRoute.c` | `rt_src_00451320` |
 | `AIType_GetName` | `0x00452910` | `src/ai/AIType_GetName.c` | `rt_src_00452910` |
 | `MoveItem_GetPos` | `0x00452920` | `src/physics/MoveItem_GetPos.c` | `rt_src_00452920` |
 | `NodeGrid_Release` | `0x00452C10` | `src/nodegrid/NodeGrid_Release.c` | `rt_src_00452C10` |
-| `HumanMonitor_FindTargetNode` | `0x00453200` | `src/human/HumanMonitor_FindTargetNode.c` | `rt_src_00453200` |
 | `PatrolPathCommand_Create` | `0x00453470` | `src/patrolpathcommand/PatrolPathCommand_Create.c` | `rt_src_00453470` |
 | `PatrolPathCommand_GetParams` | `0x00453480` | `src/patrolpathcommand/PatrolPathCommand_GetParams.c` | `rt_src_00453480` |
 | `PatrolPathCommand_Changed` | `0x00453490` | `src/patrolpathcommand/PatrolPathCommand_Changed.c` | `rt_src_00453490` |
@@ -255,17 +266,14 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `PatrolRoute_Current` | `0x00453720` | `src/misc/PatrolRoute_Current.c` | `rt_src_00453720` |
 | `PatrolRoute_Advance` | `0x00453760` | `src/misc/PatrolRoute_Advance.c` | `rt_src_00453760` |
 | `PatrolPath_FromNode` | `0x00453870` | `src/patrolpath/PatrolPath_FromNode.c` | `rt_src_00453870` |
-| `Human_DeadRun` | `0x0045C740` | `src/human/Human_DeadRun.c` | `rt_src_0045C740` |
 | `Soldier_GetParams` | `0x0045D030` | `src/human/Soldier_GetParams.c` | `rt_src_0045D030` |
 | `Soldier_GetType` | `0x0045D5A0` | `src/human/Soldier_GetType.c` | `rt_src_0045D5A0` |
 | `HumanPlayerInput_CreateHandler` | `0x0045DCB0` | `src/human/HumanPlayerInput_CreateHandler.c` | `rt_src_0045DCB0` |
 | `HumanPlayerInput_GetParams` | `0x0045DF40` | `src/human/HumanPlayerInput_GetParams.c` | `rt_src_0045DF40` |
 | `HumanPlayerInput_GetWeaponSelect` | `0x0045E3C0` | `src/human/HumanPlayerInput_GetWeaponSelect.c` | `rt_src_0045E3C0` |
-| `Human_ClearResult` | `0x0045E3D0` | `src/human/Human_ClearResult.c` | `rt_src_0045E3D0` |
 | `Human_GetAmmoHandler` | `0x0045F910` | `src/human/Human_GetAmmoHandler.c` | `rt_src_0045F910` |
 | `Task_FalseHandler` | `0x0045F920` | `src/qtask/Task_FalseHandler.c` | `rt_src_0045F920` |
 | `Human_FirstPersonHandler` | `0x00460090` | `src/human/Human_FirstPersonHandler.c` | `rt_src_00460090` |
-| `Human_GetSoundInfoHandler` | `0x004606D0` | `src/human/Human_GetSoundInfoHandler.c` | `rt_src_004606D0` |
 | `Human_GetType` | `0x00460BE0` | `src/human/Human_GetType.c` | `rt_src_00460BE0` |
 | `Human_GetGunshotEvent` | `0x00460C30` | `src/human/Human_GetGunshotEvent.c` | `rt_src_00460C30` |
 | `Human_GetPunchEvent` | `0x00460C40` | `src/human/Human_GetPunchEvent.c` | `rt_src_00460C40` |
@@ -280,17 +288,13 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `Human_LeaveGround` | `0x004632D0` | `src/human/Human_LeaveGround.c` | `rt_src_004632D0` |
 | `Human_ClearPlatform` | `0x00463550` | `src/human/Human_ClearPlatform.c` | `rt_src_00463550` |
 | `Human_EnableCollision` | `0x00463580` | `src/human/Human_EnableCollision.c` | `rt_src_00463580` |
-| `Human_FreezeView` | `0x004635F0` | `src/human/Human_FreezeView.c` | `rt_src_004635F0` |
-| `HumanViewCam` | `0x00463760` | `src/human/HumanViewCam.c` | `rt_src_00463760` |
 | `Human_GetMaskType` | `0x00464250` | `src/human/Human_GetMaskType.c` | `rt_src_00464250` |
 | `HumanView_LeaveWorldHandler` | `0x00464580` | `src/human/HumanView_LeaveWorldHandler.c` | `rt_src_00464580` |
 | `HumanView_JoinWorldHandler` | `0x004645B0` | `src/human/HumanView_JoinWorldHandler.c` | `rt_src_004645B0` |
 | `HumanView_SoundInfoHandler` | `0x004645D0` | `src/human/HumanView_SoundInfoHandler.c` | `rt_src_004645D0` |
 | `HumanView_Free` | `0x00464600` | `src/human/HumanView_Free.c` | `rt_src_00464600` |
-| `HumanView_LockPitch` | `0x00464700` | `src/human/HumanView_LockPitch.c` | `rt_src_00464700` |
 | `HumanView_ClearWeaponAngles` | `0x00464750` | `src/human/HumanView_ClearWeaponAngles.c` | `rt_src_00464750` |
 | `HumanView_ApplyRot` | `0x00465700` | `src/human/HumanView_ApplyRot.c` | `rt_src_00465700` |
-| `HumanView_SetZoomed` | `0x004659D0` | `src/human/HumanView_SetZoomed.c` | `rt_src_004659D0` |
 | `HumanAttach_Detect` | `0x00465B80` | `src/human/HumanAttach_Detect.c` | `rt_src_00465B80` |
 | `HumanAttach_Close` | `0x00465BB0` | `src/human/HumanAttach_Close.c` | `rt_src_00465BB0` |
 | `DeathZone_Close` | `0x00466210` | `src/deathzone/DeathZone_Close.c` | `rt_src_00466210` |
@@ -305,7 +309,6 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `ComputerHilight_GetParams` | `0x004685B0` | `src/menu/ComputerHilight_GetParams.c` | `rt_src_004685B0` |
 | `ComputerHilight_ParseIds` | `0x00468690` | `src/menu/ComputerHilight_ParseIds.c` | `rt_src_00468690` |
 | `ComputerLog_Shutdown` | `0x00468DA0` | `src/menu/ComputerLog_Shutdown.c` | `rt_src_00468DA0` |
-| `ComputerLog_Add` | `0x00468DE0` | `src/menu/ComputerLog_Add.c` | `rt_src_00468DE0` |
 | `ComputerObjectives_Shutdown` | `0x00469420` | `src/menu/ComputerObjectives_Shutdown.c` | `rt_src_00469420` |
 | `ComputerMap_Shutdown` | `0x0046AAD0` | `src/menu/ComputerMap_Shutdown.c` | `rt_src_0046AAD0` |
 | `ComputerMap_GetSelectEvent` | `0x0046AB20` | `src/menu/ComputerMap_GetSelectEvent.c` | `rt_src_0046AB20` |
@@ -317,7 +320,10 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `Computer_Get` | `0x0046C060` | `src/menu/Computer_Get.c` | `rt_src_0046C060` |
 | `Computer_SetMapEnabled` | `0x0046C0A0` | `src/menu/Computer_SetMapEnabled.c` | `rt_src_0046C0A0` |
 | `GunPickup_GetEvent` | `0x0046C970` | `src/weapon/GunPickup_GetEvent.c` | `rt_src_0046C970` |
+| `GunPickup_GetParams` | `0x0046D040` | `src/weapon/GunPickup_GetParams.c` | `rt_src_0046D040` |
 | `AmmoPickup_GetEvent` | `0x0046D410` | `src/weapon/AmmoPickup_GetEvent.c` | `rt_src_0046D410` |
+| `AmmoPickup_Run` | `0x0046D740` | `src/weapon/AmmoPickup_Run.c` | `rt_src_0046D740` |
+| `AmmoPickup_GetParams` | `0x0046D7C0` | `src/weapon/AmmoPickup_GetParams.c` | `rt_src_0046D7C0` |
 | `AddAmmo_Create` | `0x0046DC20` | `src/addammo/AddAmmo_Create.c` | `rt_src_0046DC20` |
 | `AddAmmo_Run` | `0x0046DC40` | `src/addammo/AddAmmo_Run.c` | `rt_src_0046DC40` |
 | `AddAmmo_GetParams` | `0x0046DCA0` | `src/addammo/AddAmmo_GetParams.c` | `rt_src_0046DCA0` |
@@ -326,6 +332,7 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `KnifeStab_Close` | `0x0046E200` | `src/weapon/KnifeStab_Close.c` | `rt_src_0046E200` |
 | `AIStationaryGun_GetDefSize` | `0x0046FB50` | `src/ai/AIStationaryGun_GetDefSize.c` | `rt_src_0046FB50` |
 | `AIStationaryGun_Close` | `0x004703F0` | `src/ai/AIStationaryGun_Close.c` | `rt_src_004703F0` |
+| `AIStationaryGun_GetType` | `0x00470400` | `src/ai/AIStationaryGun_GetType.c` | `rt_src_00470400` |
 | `Medipack_Close` | `0x00470600` | `src/misc/Medipack_Close.c` | `rt_src_00470600` |
 | `Binocular_Close` | `0x00470EB0` | `src/camera/Binocular_Close.c` | `rt_src_00470EB0` |
 | `BinocularOverlay_Delete` | `0x004713C0` | `src/camera/BinocularOverlay_Delete.c` | `rt_src_004713C0` |
@@ -334,8 +341,6 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `M16A2_GetDataSize` | `0x004737E0` | `src/core/M16A2_GetDataSize.c` | `rt_src_004737E0` |
 | `M16A2_Close` | `0x00473980` | `src/core/M16A2_Close.c` | `rt_src_00473980` |
 | `Mp5sd_Close` | `0x00473D20` | `src/mp/Mp5sd_Close.c` | `rt_src_00473D20` |
-| `StationaryGun_DeleteHandler` | `0x00474960` | `src/world/StationaryGun_DeleteHandler.c` | `rt_src_00474960` |
-| `StationaryGun_GetParams` | `0x00474F50` | `src/world/StationaryGun_GetParams.c` | `rt_src_00474F50` |
 | `ProxMine_Close` | `0x00475AB0` | `src/proxmine/ProxMine_Close.c` | `rt_src_00475AB0` |
 | `M203_Close` | `0x00476660` | `src/core/M203_Close.c` | `rt_src_00476660` |
 | `Grenade_GetEvent` | `0x00477030` | `src/weapon/Grenade_GetEvent.c` | `rt_src_00477030` |
@@ -351,11 +356,10 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `Gun_RemoveFromWorldHandler` | `0x00479C10` | `src/weapon/Gun_RemoveFromWorldHandler.c` | `rt_src_00479C10` |
 | `Gun_GetTypeHandler` | `0x00479C80` | `src/weapon/Gun_GetTypeHandler.c` | `rt_src_00479C80` |
 | `GunShot_GetEvent` | `0x0047B100` | `src/weapon/GunShot_GetEvent.c` | `rt_src_0047B100` |
-| `GunShot_Release` | `0x0047B170` | `src/weapon/GunShot_Release.c` | `rt_src_0047B170` |
 | `GunShot_UpdateTrails` | `0x0047C560` | `src/weapon/GunShot_UpdateTrails.c` | `rt_src_0047C560` |
 | `AmmoType_Close` | `0x0047CCE0` | `src/weapon/AmmoType_Close.c` | `rt_src_0047CCE0` |
+| `AmmoType_Find` | `0x0047CD40` | `src/weapon/AmmoType_Find.c` | `rt_src_0047CD40` |
 | `AmmoType_FindByCaliber` | `0x0047CD70` | `src/weapon/AmmoType_FindByCaliber.c` | `rt_src_0047CD70` |
-| `Script_EvalConst` | `0x0047CDA0` | `src/script/Script_EvalConst.c` | `rt_src_0047CDA0` |
 | `AmmoList_GetEvent` | `0x0047CDC0` | `src/weapon/AmmoList_GetEvent.c` | `rt_src_0047CDC0` |
 | `AmmoList_Init` | `0x0047CDD0` | `src/weapon/AmmoList_Init.c` | `rt_src_0047CDD0` |
 | `AmmoType_GetEnum` | `0x0047CF10` | `src/weapon/AmmoType_GetEnum.c` | `rt_src_0047CF10` |
@@ -367,6 +371,7 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `Explosion_CreateHandler` | `0x00480F30` | `src/fx/Explosion_CreateHandler.c` | `rt_src_00480F30` |
 | `ExplodeObject_GetType` | `0x00481340` | `src/fx/ExplodeObject_GetType.c` | `rt_src_00481340` |
 | `ExplodeObject_GetParams` | `0x00481350` | `src/fx/ExplodeObject_GetParams.c` | `rt_src_00481350` |
+| `ExplodeObject_GetParamTableHandler` | `0x00481C30` | `src/fx/ExplodeObject_GetParamTableHandler.c` | `rt_src_00481C30` |
 | `HumanCamera_ControlListInput` | `0x004828D0` | `src/human/HumanCamera_ControlListInput.c` | `rt_src_004828D0` |
 | `HumanCamera_FirstPersonEnter` | `0x00482A30` | `src/human/HumanCamera_FirstPersonEnter.c` | `rt_src_00482A30` |
 | `HumanCamera_CleanupList` | `0x00484CE0` | `src/human/HumanCamera_CleanupList.c` | `rt_src_00484CE0` |
@@ -392,13 +397,7 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `ConditionalContainer_GetParams` | `0x00487790` | `src/sound/ConditionalContainer_GetParams.c` | `rt_src_00487790` |
 | `ConditionalContainer_Changed` | `0x004877A0` | `src/sound/ConditionalContainer_Changed.c` | `rt_src_004877A0` |
 | `ConditionalContainer_Close` | `0x00487BC0` | `src/sound/ConditionalContainer_Close.c` | `rt_src_00487BC0` |
-| `GuardGenerator_Create` | `0x00487EB0` | `src/ai/GuardGenerator_Create.c` | `rt_src_00487EB0` |
-| `GuardGenerator_FreeTree` | `0x00488140` | `src/ai/GuardGenerator_FreeTree.c` | `rt_src_00488140` |
-| `GuardGenerator_GetParams` | `0x004881F0` | `src/ai/GuardGenerator_GetParams.c` | `rt_src_004881F0` |
-| `GuardGenerator_Changed` | `0x00488200` | `src/ai/GuardGenerator_Changed.c` | `rt_src_00488200` |
-| `GuardTemplate_New` | `0x004883C0` | `src/ai/GuardTemplate_New.c` | `rt_src_004883C0` |
 | `GuardGenerator_Close` | `0x004885F0` | `src/ai/GuardGenerator_Close.c` | `rt_src_004885F0` |
-| `GuardGenerator_GetType` | `0x00488610` | `src/ai/GuardGenerator_GetType.c` | `rt_src_00488610` |
 | `SubLevel_Create` | `0x004886F0` | `src/sublevel/SubLevel_Create.c` | `rt_src_004886F0` |
 | `SubLevel_Close` | `0x004887E0` | `src/sublevel/SubLevel_Close.c` | `rt_src_004887E0` |
 | `EditVariable_Create` | `0x00488980` | `src/editvariable/EditVariable_Create.c` | `rt_src_00488980` |
@@ -415,8 +414,6 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `AIDetection_Add` | `0x00489680` | `src/ai/AIDetection_Add.c` | `rt_src_00489680` |
 | `AIDetection_Remove` | `0x004896A0` | `src/ai/AIDetection_Remove.c` | `rt_src_004896A0` |
 | `HumanDamage_GetZone` | `0x00489E10` | `src/human/HumanDamage_GetZone.c` | `rt_src_00489E10` |
-| `HumanPlayer_AnimDone` | `0x00489F50` | `src/human/HumanPlayer_AnimDone.c` | `rt_src_00489F50` |
-| `Human_EnableLook` | `0x0048A320` | `src/human/Human_EnableLook.c` | `rt_src_0048A320` |
 | `Human_DisableLook` | `0x0048A330` | `src/human/Human_DisableLook.c` | `rt_src_0048A330` |
 | `Keys_WndProc` | `0x0048A730` | `src/keys/Keys_WndProc.c` | `rt_src_0048A730` |
 | `Keys_Clear` | `0x0048A8C0` | `src/keys/Keys_Clear.c` | `rt_src_0048A8C0` |
@@ -498,6 +495,7 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `SoundList_Add` | `0x00496250` | `src/sound/SoundList_Add.c` | `rt_src_00496250` |
 | `SoundList_Remove` | `0x00496640` | `src/sound/SoundList_Remove.c` | `rt_src_00496640` |
 | `Voice_Unlink` | `0x004966B0` | `src/sound/Voice_Unlink.c` | `rt_src_004966B0` |
+| `Voice_ReadPcm` | `0x00496D80` | `src/sound/Voice_ReadPcm.c` | `rt_src_00496D80` |
 | `Sound_HashName` | `0x00497410` | `src/sound/Sound_HashName.c` | `rt_src_00497410` |
 | `SoundParams_InitBasic` | `0x004974E0` | `src/sound/SoundParams_InitBasic.c` | `rt_src_004974E0` |
 | `Sound_GetVoiceCount` | `0x00497510` | `src/sound/Sound_GetVoiceCount.c` | `rt_src_00497510` |
@@ -523,6 +521,7 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `Rain_Close` | `0x00499CE0` | `src/fx/Rain_Close.c` | `rt_src_00499CE0` |
 | `Rain_Enable` | `0x00499FD0` | `src/fx/Rain_Enable.c` | `rt_src_00499FD0` |
 | `Float_Log2` | `0x00499FF0` | `src/misc/Float_Log2.c` | `rt_src_00499FF0` |
+| `SplineCache_Remove` | `0x0049A010` | `src/anim/SplineCache_Remove.c` | `rt_src_0049A010` |
 | `SplineCache_Reset` | `0x0049A340` | `src/anim/SplineCache_Reset.c` | `rt_src_0049A340` |
 | `PolyList_SetUnusedMode` | `0x0049A510` | `src/render/PolyList_SetUnusedMode.c` | `rt_src_0049A510` |
 | `MeshBatch_Add` | `0x0049B430` | `src/render/MeshBatch_Add.c` | `rt_src_0049B430` |
@@ -744,7 +743,6 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `Task_Nothing` | `0x004D3710` | `src/qtask/Task_Nothing.c` | `rt_src_004D3710` |
 | `BoneObj_GetBlendBranch` | `0x004D3720` | `src/anim/BoneObj_GetBlendBranch.c` | `rt_src_004D3720` |
 | `BoneObj_SetRoot` | `0x004D38A0` | `src/anim/BoneObj_SetRoot.c` | `rt_src_004D38A0` |
-| `BoneObj_GetRoot` | `0x004D4190` | `src/anim/BoneObj_GetRoot.c` | `rt_src_004D4190` |
 | `BoneObj_SetBlendSource` | `0x004D4750` | `src/anim/BoneObj_SetBlendSource.c` | `rt_src_004D4750` |
 | `BoneObj_NewAnimSource` | `0x004D47D0` | `src/anim/BoneObj_NewAnimSource.c` | `rt_src_004D47D0` |
 | `BoneObj_AnimFreeCB` | `0x004D5080` | `src/anim/BoneObj_AnimFreeCB.c` | `rt_src_004D5080` |
@@ -753,7 +751,6 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `Anim_GetInst` | `0x004D6460` | `src/anim/Anim_GetInst.c` | `rt_src_004D6460` |
 | `Anim_GetId` | `0x004D64C0` | `src/anim/Anim_GetId.c` | `rt_src_004D64C0` |
 | `BoneObj_FreeAll` | `0x004D65D0` | `src/anim/BoneObj_FreeAll.c` | `rt_src_004D65D0` |
-| `Anim_GetPosKey` | `0x004D6FC0` | `src/anim/Anim_GetPosKey.c` | `rt_src_004D6FC0` |
 | `Anim_Exists` | `0x004D74F0` | `src/anim/Anim_Exists.c` | `rt_src_004D74F0` |
 | `BoneDynCubeObj_GetType` | `0x004D9610` | `src/anim/BoneDynCubeObj_GetType.c` | `rt_src_004D9610` |
 | `BoneDynCubeObj_Deinit` | `0x004D96F0` | `src/anim/BoneDynCubeObj_Deinit.c` | `rt_src_004D96F0` |
@@ -784,6 +781,7 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `SplineObjSegment_GetType` | `0x004E5350` | `src/anim/SplineObjSegment_GetType.c` | `rt_src_004E5350` |
 | `DynCubeObj_GetMaskVisibleEvent` | `0x004E5360` | `src/object/DynCubeObj_GetMaskVisibleEvent.c` | `rt_src_004E5360` |
 | `CellMask_Set` | `0x004E5550` | `src/ai/CellMask_Set.c` | `rt_src_004E5550` |
+| `CellMask_Test` | `0x004E5580` | `src/ai/CellMask_Test.c` | `rt_src_004E5580` |
 | `CellMask_GetDrawEvent` | `0x004E55B0` | `src/ai/CellMask_GetDrawEvent.c` | `rt_src_004E55B0` |
 | `CellMask_Shutdown` | `0x004E55F0` | `src/ai/CellMask_Shutdown.c` | `rt_src_004E55F0` |
 | `CellMask_Enable` | `0x004E5C90` | `src/ai/CellMask_Enable.c` | `rt_src_004E5C90` |
@@ -850,16 +848,15 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `SoundDefTriggerOnce_Delete` | `0x004E9B60` | `src/sound/SoundDefTriggerOnce_Delete.c` | `rt_src_004E9B60` |
 | `SoundDefTriggerOnce_Find` | `0x004E9D30` | `src/sound/SoundDefTriggerOnce_Find.c` | `rt_src_004E9D30` |
 | `SoundDefTriggerOnce_Shutdown` | `0x004E9E80` | `src/sound/SoundDefTriggerOnce_Shutdown.c` | `rt_src_004E9E80` |
-| `SoundDefTriggerOnce_GetType` | `0x004E9EB0` | `src/sound/SoundDefTriggerOnce_GetType.c` | `rt_src_004E9EB0` |
 | `SoundDefGraph_Run` | `0x004EA880` | `src/sound/SoundDefGraph_Run.c` | `rt_src_004EA880` |
 | `SoundDefGraph_Delete` | `0x004EA8A0` | `src/sound/SoundDefGraph_Delete.c` | `rt_src_004EA8A0` |
 | `SoundDefGraph_Find` | `0x004EAB30` | `src/sound/SoundDefGraph_Find.c` | `rt_src_004EAB30` |
 | `SoundDef_SetPos` | `0x004EABB0` | `src/sound/SoundDef_SetPos.c` | `rt_src_004EABB0` |
+| `SoundDef_SetGlobal` | `0x004EAC20` | `src/sound/SoundDef_SetGlobal.c` | `rt_src_004EAC20` |
 | `SoundDefGraph_Shutdown` | `0x004EACE0` | `src/sound/SoundDefGraph_Shutdown.c` | `rt_src_004EACE0` |
-| `SoundDefGraph_GetType` | `0x004EAD10` | `src/sound/SoundDefGraph_GetType.c` | `rt_src_004EAD10` |
 | `SoundDefGroup_Create` | `0x004EB360` | `src/sound/SoundDefGroup_Create.c` | `rt_src_004EB360` |
+| `SoundDefGroup_Stop` | `0x004EB460` | `src/sound/SoundDefGroup_Stop.c` | `rt_src_004EB460` |
 | `SoundDefGroup_Shutdown` | `0x004EBA50` | `src/sound/SoundDefGroup_Shutdown.c` | `rt_src_004EBA50` |
-| `SoundDefGroup_GetType` | `0x004EBA80` | `src/sound/SoundDefGroup_GetType.c` | `rt_src_004EBA80` |
 | `SoundSysMicrophone_GetPlayEvent` | `0x004EBDD0` | `src/sound/SoundSysMicrophone_GetPlayEvent.c` | `rt_src_004EBDD0` |
 | `AnimTrigger_Shutdown` | `0x004EBFC0` | `src/anim/AnimTrigger_Shutdown.c` | `rt_src_004EBFC0` |
 | `AnimTrigger_GetFireEvent` | `0x004EC040` | `src/anim/AnimTrigger_GetFireEvent.c` | `rt_src_004EC040` |
@@ -886,17 +883,11 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `PhysicsObjType_Get` | `0x004EE120` | `src/physics/PhysicsObjType_Get.c` | `rt_src_004EE120` |
 | `ScreenGrab_IsActive` | `0x004EE940` | `src/render/ScreenGrab_IsActive.c` | `rt_src_004EE940` |
 | `Param_One` | `0x004EFA10` | `src/script/Param_One.c` | `rt_src_004EFA10` |
-| `Param32_Copy` | `0x004EFA90` | `src/script/Param32_Copy.c` | `rt_src_004EFA90` |
 | `ParamReal32x9_Size` | `0x004EFCD0` | `src/script/ParamReal32x9_Size.c` | `rt_src_004EFCD0` |
 | `ParamQuat32_Size` | `0x004EFF20` | `src/script/ParamQuat32_Size.c` | `rt_src_004EFF20` |
-| `ParamReal64x3_Copy` | `0x004F0060` | `src/script/ParamReal64x3_Copy.c` | `rt_src_004F0060` |
-| `ParamReal64x3_Size` | `0x004F00A0` | `src/script/ParamReal64x3_Size.c` | `rt_src_004F00A0` |
 | `ParamInt32_Parse` | `0x004F00B0` | `src/script/ParamInt32_Parse.c` | `rt_src_004F00B0` |
 | `ParamInt16_Parse` | `0x004F0110` | `src/script/ParamInt16_Parse.c` | `rt_src_004F0110` |
-| `ParamInt16_Copy` | `0x004F0170` | `src/script/ParamInt16_Copy.c` | `rt_src_004F0170` |
-| `ParamInt16_Size` | `0x004F01B0` | `src/script/ParamInt16_Size.c` | `rt_src_004F01B0` |
 | `ParamString16_Parse` | `0x004F0350` | `src/script/ParamString16_Parse.c` | `rt_src_004F0350` |
-| `ParamString_Size` | `0x004F0380` | `src/script/ParamString_Size.c` | `rt_src_004F0380` |
 | `ParamString32_Parse` | `0x004F03A0` | `src/script/ParamString32_Parse.c` | `rt_src_004F03A0` |
 | `ParamString256_Parse` | `0x004F0400` | `src/script/ParamString256_Parse.c` | `rt_src_004F0400` |
 | `ParamBool8_Parse` | `0x004F0500` | `src/script/ParamBool8_Parse.c` | `rt_src_004F0500` |
@@ -1050,6 +1041,9 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `TagItemReal32_GetParams` | `0x004FEB10` | `src/misc/TagItemReal32_GetParams.c` | `rt_src_004FEB10` |
 | `TagItemString16_Create` | `0x004FEB20` | `src/misc/TagItemString16_Create.c` | `rt_src_004FEB20` |
 | `TagItemString16_GetParams` | `0x004FEB40` | `src/misc/TagItemString16_GetParams.c` | `rt_src_004FEB40` |
+| `SplineObj_Create` | `0x005026E0` | `src/anim/SplineObj_Create.c` | `rt_src_005026E0` |
+| `SplineObj_GetParams` | `0x00502E80` | `src/anim/SplineObj_GetParams.c` | `rt_src_00502E80` |
+| `SplineObjWaypoint_GetParams` | `0x00502F90` | `src/anim/SplineObjWaypoint_GetParams.c` | `rt_src_00502F90` |
 | `EditorRigidObj_Close` | `0x005034C0` | `src/misc/EditorRigidObj_Close.c` | `rt_src_005034C0` |
 | `EditorRigidObj_GetType` | `0x005034D0` | `src/misc/EditorRigidObj_GetType.c` | `rt_src_005034D0` |
 | `SimpointObj_Create` | `0x00503B60` | `src/simpointobj/SimpointObj_Create.c` | `rt_src_00503B60` |
@@ -1079,6 +1073,11 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `TextureModifier_Delete` | `0x00506240` | `src/render/TextureModifier_Delete.c` | `rt_src_00506240` |
 | `TextureModifier_GetParams` | `0x00506290` | `src/render/TextureModifier_GetParams.c` | `rt_src_00506290` |
 | `TextureModifier_RoundSize` | `0x00506C60` | `src/render/TextureModifier_RoundSize.c` | `rt_src_00506C60` |
+| `HeightMap_Create` | `0x00506DE0` | `src/world/HeightMap_Create.c` | `rt_src_00506DE0` |
+| `HeightMap_Enter` | `0x00506F00` | `src/world/HeightMap_Enter.c` | `rt_src_00506F00` |
+| `HeightMap_Leave` | `0x00506F60` | `src/world/HeightMap_Leave.c` | `rt_src_00506F60` |
+| `HeightMap_Delete` | `0x00507340` | `src/world/HeightMap_Delete.c` | `rt_src_00507340` |
+| `HeightMap_GetParams` | `0x00507400` | `src/world/HeightMap_GetParams.c` | `rt_src_00507400` |
 | `Controller_Init` | `0x00507E70` | `src/misc/Controller_Init.c` | `rt_src_00507E70` |
 | `Controller_Shutdown` | `0x00507E80` | `src/misc/Controller_Shutdown.c` | `rt_src_00507E80` |
 | `EditCamera_GetParams` | `0x00508400` | `src/editcamera/EditCamera_GetParams.c` | `rt_src_00508400` |
@@ -1127,7 +1126,6 @@ Only registered C11 functions with actual runtime hook entry are included.
 | `SplinePath_Close` | `0x0051A260` | `src/anim/SplinePath_Close.c` | `rt_src_0051A260` |
 | `AnimSound_Parse` | `0x0051B4B0` | `src/anim/AnimSound_Parse.c` | `rt_src_0051B4B0` |
 | `AnimSound_GetSize` | `0x0051B4E0` | `src/anim/AnimSound_GetSize.c` | `rt_src_0051B4E0` |
-| `AnimSound_Fire` | `0x0051B4F0` | `src/anim/AnimSound_Fire.c` | `rt_src_0051B4F0` |
 | `AnimSound_Close` | `0x0051B530` | `src/anim/AnimSound_Close.c` | `rt_src_0051B530` |
 | `EditorMagicObj_Delete` | `0x0051B940` | `src/editormagicobj/EditorMagicObj_Delete.c` | `rt_src_0051B940` |
 | `EditorMagicObj_GetArgSize` | `0x0051BAA0` | `src/editormagicobj/EditorMagicObj_GetArgSize.c` | `rt_src_0051BAA0` |
@@ -1184,15 +1182,15 @@ Only registered C11 functions with actual runtime hook entry are included.
 
 ## Total C11 verified natives executed
 
-**1169**
+**1167**
 
 This is the unique function count after filtering for `hook_registered = true`, `hook_entered > 0`, and a matching active C11 source file.
 
 ### Runtime counters
 
-- Active functions executed (runtime): 1169
-- Hook entries: 1270707061
-- Successful native returns: 1270707061
+- Active functions executed (runtime): 1167
+- Hook entries: 884937747
+- Successful native returns: 884937747
 - Guest fallbacks: 0
 - Native failures: 0
 - Differential mismatches: 0
