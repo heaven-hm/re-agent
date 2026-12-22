@@ -89,6 +89,22 @@
         "activation_hold_rejections": 29,
         "note": "releasing one hold activates exactly one native; the rule set is unchanged"
       }
+    },
+    {
+      "activating": true,
+      "branch": "feat/wave2-human-setattached",
+      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop df7d6efd4 and at this branch after merging it",
+      "result": {
+        "baseline_develop_commit": "df7d6efd4",
+        "baseline_active_on_develop": 1698,
+        "active_after": 1699,
+        "newly_active": [
+          "Human_SetAttached"
+        ],
+        "newly_rejected": [],
+        "activation_hold_rejections": 28,
+        "note": "releasing one hold activates exactly one native; the rule set is unchanged; this completes the four fixtures picked from the held 32"
+      }
     }
   ],
   "records": {},

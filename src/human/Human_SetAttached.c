@@ -17,14 +17,15 @@
 
 uint32_t Human_SetAttached(int32_t human, int32_t task)
 {
+  rt_native_method_enter(0x00463700u, "Human_SetAttached", 2u, (uint64_t)(uint32_t)(human), (uint64_t)(uint32_t)(task));
   uint32_t uintValue1;
 
   if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b0)))) != 0) {
-    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b0))))));
+    TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b0)))))))));
     *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7b0)))) = 0;
   }
   if (task != 0) {
-    uintValue1 = TaskRef_Add((Task *)(uintptr_t)(task));
+    uintValue1 = TaskRef_Add(((Task *)igi_ptr((uintptr_t)((task)))));
     *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7b0)))) = uintValue1;
   }
   return 0;
