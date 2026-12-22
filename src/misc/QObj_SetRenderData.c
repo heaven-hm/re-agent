@@ -18,6 +18,8 @@
 uint32_t QObj_SetRenderData(int32_t object, uint32_t data)
 {
   rt_native_method_enter(0x004D97F0u, "QObj_SetRenderData", 2u, (uint64_t)(uint32_t)(object), (uint64_t)(uint32_t)(data));
-  *((uint32_t *)igi_ptr((uintptr_t)((object + 0x48)))) = data;
-  return 0;
+  /* Retail: mov ecx,[esp+4]; mov eax,[esp+8]; mov [ecx+0x48],eax; ret -- the store is
+   * at +0x48 and eax is the value that was stored. */
+  *((uint32_t *)igi_ptr((uintptr_t)(object + 0x48))) = data;
+  return data;
 }
