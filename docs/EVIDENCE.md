@@ -175,9 +175,37 @@ kuna decompile IGI.EXE 0x00517580 --addr
 kuna disassemble IGI.EXE 0x00517580 --addr
 ```
 
-Status: static cross-check **agrees**. The dedicated differential test
-`tests/native/test_Str_ToUpper.py` is present, but it currently reports **SKIPPED**
-because `Str_ToUpper` is in `tools/us_verified_catalog.txt` and not in the active
-`tools/us_verified_native_batch.txt` table. Static agreement is not runtime verification;
-the entry stays out of active coverage until it is registered and the differential run
-executes.
+Status: static cross-check **agrees**, and the runtime differential confirms it.
+
+`Str_ToUpper` is an active native hook. `build/gen/active_src_files.txt` lists
+`src/misc/Str_ToUpper.c`, and a headless instrumented engine run
+(`IGI_HEADLESS=1 IGI_NO_HOST_INPUT=1 IGI_NATIVE_STATS=1 build/igi1 <game-dir>`)
+reports `hook_registered=true, hook_entered=28, returned_ok=28, native_failed=0`
+for `0x00517580`. `tests/native/test_Str_ToUpper.py` therefore executes rather than
+skipping: 20 cases, each compared with the retail x86 in the Unicorn oracle
+(`oracle_ok=20`), covering empty input, single bytes, mixed case, both case
+alphabets, the ASCII guard's neighbours, high bytes `0x80..0xFF`, UTF-8, embedded
+NUL and every non-NUL byte value.
+
+An earlier revision of this section said the test reported **SKIPPED** because
+`Str_ToUpper` was "in `tools/us_verified_catalog.txt` and not in the active
+`tools/us_verified_native_batch.txt` table". Both halves of that were wrong:
+`us_verified_native_batch.txt` does not define the runtime table (the generated
+`build/gen/active_src_files.txt` does), and `gen_src_bridge.py` reads the catalog
+and the batch manifest as one verified set, so a catalog entry is activated like a
+batch entry. Both manifest labels are provenance, not activation state.
+
+`Alias_Clear @ 0x004B12D0` (`src/misc/Alias_Clear.c`) is in the same position:
+active, `hook_registered=true, hook_entered=1, returned_ok=1`, and
+`tests/native/test_Alias_Clear.py` seeds the whole `0x1280`-byte alias table with a
+sentinel, compares it with retail through the Unicorn oracle (`oracle_ok=1`) and
+additionally asserts that exactly one word per `0x94`-byte entry was cleared.
+
+Neither address is blocked by the source gate: `symbols/symbols.tsv` records
+`gate=PASS, confidence=5/6, verification=callgraph` for both, which is what
+`tools/gen_src_bridge.py` requires for activation. Their `origin` column is
+`reference-placeholder-resolution`, which labels how the name was resolved, not
+whether the function was accepted. The `gate` column is itself an external
+build-time artifact that this repository cannot recompute (see §3a of
+`docs/STRICT_VERIFY_GATE.md`); the retail evidence for these two entries comes from
+the differential tests above, not from that column.
