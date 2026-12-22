@@ -22,6 +22,11 @@ import struct
 import sys
 from pathlib import Path
 
+try:  # run as a script (tools/ on sys.path)
+    from retail_identity import RETAIL_US_SHA256
+except ImportError:  # imported as tools.generate_sources
+    from tools.retail_identity import RETAIL_US_SHA256
+
 # --------------------------------------------------------------------------
 # Types
 # --------------------------------------------------------------------------
@@ -222,7 +227,7 @@ PROVENANCE = """/*
  * Evidence  : CFG gate {gate}, structural score {score}, confidence {confidence}
  * Naming    : {origin} ({verification})
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 {sha}
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -1459,6 +1464,7 @@ def main() -> int:
         module = derive_module(verified_name, prefix_counts)
         module_of[symbol["entry"]] = module
         header = PROVENANCE.format(
+            sha=RETAIL_US_SHA256,
             entry=symbol["entry"],
             name=verified_name,
             module=module,
