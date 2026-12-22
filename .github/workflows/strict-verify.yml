@@ -19,6 +19,14 @@ name: strict-verify
 #    Providing IGI_EXE on a protected runner turns it into full fail-closed
 #    enforcement.
 #
+# Both jobs run the gate from the **base branch's** tree (`git worktree add` of
+# origin/<base>, with --root pointing at the pull request checkout). A change
+# must not be able to weaken the rules that judge it: before this, the required
+# job executed the pull request's own tools/igi_verify.py, so a branch forked
+# before a guard landed -- or one that edited the gate in passing -- was judged
+# by weaker or modified rules. A pull request that improves the gate is judged
+# by the old gate, which is the correct direction and needs no exception.
+#
 # No step here converts a failure, a skip or a blocked leg into a pass.
 
 on:
@@ -45,10 +53,8 @@ jobs:
       - name: Install Python test dependencies
         run: python3 -m pip install -r requirements.txt
 
-      - name: Gate self-tests (positive, negative, blocked-evidence, native guard)
-        run: python3 -m pytest tests/test_igi_verify_gate.py -q
-
-      - name: Deterministic strict gate (no retail binary required)
+      - name: Resolve the gate tree (the base branch's rules)
+        id: gate_tree
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -56,43 +62,98 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          mkdir -p build/reports
-          # The diff base is required: without it the diff-scoped native guard
-          # cannot run, and an unprovable state must never produce a pass. Try
-          # the event's base, then a deterministic fallback to origin/develop,
-          # and fail the job if neither resolves.
+          # The gate that judges a change must not come from the change. A pull
+          # request that edits tools/igi_verify.py, the gate self-tests, or the
+          # helper scripts would otherwise be judged by its own weaker rules.
+          # Materialise the base branch's tree and run the gate from there, with
+          # --root pointing at the tree under review.
+          gate_commit=""
           diff_args=()
-          base_reason=""
+          gate_reason=""
           if [ "$EVENT_NAME" = "pull_request" ] && [ -n "${BASE_REF:-}" ]; then
             if git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"; then
+              gate_commit="origin/${BASE_REF}"
               diff_args=(--base-ref "origin/${BASE_REF}")
-              base_reason="pull_request base ${BASE_REF}"
-            else
-              base_reason="pull_request base ${BASE_REF} could not be fetched"
+              gate_reason="pull_request base ${BASE_REF}"
             fi
           fi
-          if [ "${#diff_args[@]}" -eq 0 ] \
+          if [ -z "$gate_commit" ] \
              && [ -n "${BEFORE_SHA:-}" ] \
-             && [ "${BEFORE_SHA}" != "0000000000000000000000000000000000000000" ] \
+             && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] \
              && git rev-parse --verify --quiet "${BEFORE_SHA}^{commit}" >/dev/null; then
+            gate_commit="$BEFORE_SHA"
             diff_args=(--base-ref "${BEFORE_SHA}")
-            base_reason="previous head ${BEFORE_SHA}"
+            gate_reason="previous head ${BEFORE_SHA}"
           fi
-          if [ "${#diff_args[@]}" -eq 0 ]; then
+          if [ -z "$gate_commit" ]; then
             if git fetch --no-tags origin "+refs/heads/develop:refs/remotes/origin/develop" \
                && git rev-parse --verify --quiet "origin/develop^{commit}" >/dev/null; then
+              gate_commit="origin/develop"
               diff_args=(--base-ref "origin/develop")
-              base_reason="deterministic fallback origin/develop${base_reason:+ (${base_reason})}"
+              gate_reason="deterministic fallback origin/develop"
             else
-              echo "::error::No diff base could be resolved (event ${EVENT_NAME}, base ref '${BASE_REF:-none}', before '${BEFORE_SHA:-none}', and origin/develop unfetchable). The diff-scoped native guard cannot run, so this required check fails closed instead of passing unverified. Re-run with a full checkout (fetch-depth: 0) or set the branch's base branch."
+              echo "::error::No gate tree could be resolved (event ${EVENT_NAME}, base ref '${BASE_REF:-none}', before '${BEFORE_SHA:-none}', and origin/develop unfetchable). The gate cannot be taken from an untrusted tree and there is no base to take it from, so this required check fails closed."
               exit 1
             fi
           fi
-          echo "diff base for the native guard: ${base_reason}"
+          gate_tree="${RUNNER_TEMP}/gate-tree"
+          rm -rf "$gate_tree"
+          git worktree add --detach --quiet "$gate_tree" "$gate_commit"
+          echo "gate tree: ${gate_commit} -> ${gate_tree}"
+          echo "gate_tree=${gate_tree}" >> "$GITHUB_OUTPUT"
+          echo "gate_commit=${gate_commit}" >> "$GITHUB_OUTPUT"
+          {
+            echo "Gate rules taken from \`${gate_commit}\` (${gate_reason}); the tree under review is the pull request checkout."
+            echo
+            echo "diff base for the native guard: ${gate_reason}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "${#diff_args[@]}" -gt 0 ]; then
+            printf '%s\n' "${diff_args[@]}" > "${RUNNER_TEMP}/diff_args.txt"
+          else
+            : > "${RUNNER_TEMP}/diff_args.txt"
+          fi
 
+      - name: Gate self-tests (from the base tree)
+        env:
+          GATE_TREE: ${{ steps.gate_tree.outputs.gate_tree }}
+        run: |
+          set -euo pipefail
+          # Run the base tree's own gate tests, so a pull request cannot pass by
+          # weakening the tests that guard the gate. The `pytest` job still runs
+          # the pull request's full suite, including any tests it adds.
+          cd "$GATE_TREE"
+          python3 -m pytest tests/test_igi_verify_gate.py -q
+
+      - name: Deterministic strict gate (base-branch gate, pull-request tree under review)
+        shell: bash
+        env:
+          GATE_TREE: ${{ steps.gate_tree.outputs.gate_tree }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/reports
+          diff_args=()
+          while IFS= read -r line; do
+            [ -n "$line" ] && diff_args+=("$line")
+          done < "${RUNNER_TEMP}/diff_args.txt"
+
+          # The gate executable and its helper scripts come from the base tree;
+          # --root points at the pull request checkout, so the pull request's
+          # sources, manifests and tests are what gets judged. A base gate that
+          # predates --tools-root still runs correctly: it resolves helper
+          # scripts from the tree under review, which is weaker but never
+          # stronger, so the probe keeps old bases working without pretending.
+          gate_args=()
+          if python3 "${GATE_TREE}/tools/igi_verify.py" --help 2>&1 | grep -q -- "--tools-root"; then
+            gate_args=(--tools-root "${GATE_TREE}")
+          else
+            echo "::warning::the base gate has no --tools-root; helper scripts for this run come from the tree under review"
+          fi
           set +e
-          python3 tools/igi_verify.py --strict --scope static "${diff_args[@]}" \
-            --report build/reports/igi_verify_static.json
+          python3 "${GATE_TREE}/tools/igi_verify.py" \
+            --root "$GITHUB_WORKSPACE" \
+            "${gate_args[@]}" \
+            --strict --scope static "${diff_args[@]}" \
+            --report "$GITHUB_WORKSPACE/build/reports/igi_verify_static.json"
           rc=$?
           set -e
 
@@ -125,6 +186,33 @@ jobs:
 
       - name: Install Python test dependencies
         run: python3 -m pip install -r requirements.txt
+
+      - name: Resolve the gate tree (the base branch's rules)
+        id: gate_tree
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          # Same rule as the required job: the gate that judges a change never
+          # comes from the change itself.
+          gate_commit=""
+          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "${BASE_REF:-}" ] \
+             && git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"; then
+            gate_commit="origin/${BASE_REF}"
+          elif git fetch --no-tags origin "+refs/heads/develop:refs/remotes/origin/develop"; then
+            gate_commit="origin/develop"
+          fi
+          if [ -z "$gate_commit" ]; then
+            echo "::error::No gate tree could be resolved; refusing to run the gate from the pull request's own tree."
+            exit 1
+          fi
+          gate_tree="${RUNNER_TEMP}/gate-tree"
+          rm -rf "$gate_tree"
+          git worktree add --detach --quiet "$gate_tree" "$gate_commit"
+          echo "gate_tree=${gate_tree}" >> "$GITHUB_OUTPUT"
+          echo "gate_commit=${gate_commit}" >> "$GITHUB_OUTPUT"
 
       - name: Locate retail IGI.EXE
         id: exe
@@ -165,15 +253,24 @@ jobs:
           cmake -S . -B build -G Ninja -DIGI_EXE="$EXE"
           cmake --build build --parallel
 
-      - name: Live strict gate (retail exe + built igi1)
+      - name: Live strict gate (retail exe + built igi1, base-branch gate)
         if: steps.exe.outputs.found == 'true'
         env:
+          GATE_TREE: ${{ steps.gate_tree.outputs.gate_tree }}
           IGI_EXE: ${{ steps.exe.outputs.exe }}
         run: |
           set -euo pipefail
           set +e
-          python3 tools/igi_verify.py --strict --scope all \
-            --report build/reports/igi_verify_live.json
+          gate_args=()
+          if python3 "${GATE_TREE}/tools/igi_verify.py" --help 2>&1 | grep -q -- "--tools-root"; then
+            gate_args=(--tools-root "${GATE_TREE}")
+          fi
+          python3 "${GATE_TREE}/tools/igi_verify.py" \
+            --root "$GITHUB_WORKSPACE" \
+            "${gate_args[@]}" \
+            --igi1 "$GITHUB_WORKSPACE/build/igi1" \
+            --strict --scope all \
+            --report "$GITHUB_WORKSPACE/build/reports/igi_verify_live.json"
           rc=$?
           set -e
           {
