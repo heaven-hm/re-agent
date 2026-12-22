@@ -470,9 +470,10 @@ def wrap_guest_pointer_casts(body: str, callee_sigs: dict | None = None, own_par
     return body
 
 
-POINTER_TO_POINTER_STORE = re.compile(
-    r"\*\s*\(\s*\(\s*(?:const\s+)?[A-Za-z_]\w*\s*\*\s*\*\s*\)"
+STORE_TARGET_POINTER_TO_POINTER = re.compile(
+    r"^\*{1,2}\s*\(\s*\(\s*(?:const\s+)?[A-Za-z_]\w*\s*\*\s*\*\s*\)"
 )
+PLAIN_ASSIGNMENT = re.compile(r"(?<![=!<>+\-*/%&|^])=(?![=])")
 
 
 def body_stores_through_pointer_cast(body: str) -> str | None:
@@ -480,22 +481,24 @@ def body_stores_through_pointer_cast(body: str) -> str | None:
 
     ``*((int32_t **)igi_ptr(x)) = node;`` assigns through a cast whose pointed-to
     type is itself a pointer, so the store is a host pointer wide (8 bytes) while
-    the guest slot it lands in is 4 bytes: it overwrites the neighbouring word
-    with the top half of the host address, which is run-dependent garbage. The
-    retail code stores the 32-bit guest address and leaves that word alone.
+    the guest slot is 4: it overwrites the neighbouring word with the top half of
+    the host address, which is run-dependent garbage. The retail code stores the
+    32-bit guest address and leaves that word alone.
 
-    Only the assignment *target* counts. A 4-byte store through a single-pointer
-    cast (``*((int32_t *)igi_ptr(x)) = v;``) and a genuine 8-byte scalar store
-    (``*((int64_t *)igi_ptr(x)) = v;``) are correct and must pass.
+    The check deliberately looks only at statement *targets* -- a line that begins
+    with the dereference-cast -- so a comparison (``if (*((int32_t **)igi_ptr(x)))
+    != 0``) and a read into an integer (``v = **((int32_t **)igi_ptr(x))``) are not
+    over-reached into: neither stores a host pointer. A 4-byte store through a
+    single-pointer cast and a genuine 8-byte scalar store both pass.
     """
-    clean = re.sub(r"/\*.*?\*/|//[^\n]*|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'", " ", body, flags=re.S)
-    for statement in clean.split(";"):
-        if "=" not in statement:
+    for line in body.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("*"):
             continue
-        lhs = statement.split("=", 1)[0]
-        match = POINTER_TO_POINTER_STORE.search(lhs)
-        if match:
-            return statement.strip()[:160]
+        if not STORE_TARGET_POINTER_TO_POINTER.match(stripped):
+            continue
+        if PLAIN_ASSIGNMENT.search(stripped):
+            return stripped[:160]
     return None
 
 
