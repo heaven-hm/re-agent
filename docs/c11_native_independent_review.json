@@ -69550,6 +69550,65 @@
    "status": "INSUFFICIENT_EVIDENCE"
   },
   {
+   "symbol": "StatusScreen_GetPortraitNames",
+   "address": "0x004871A0",
+   "module": "menu",
+   "source": "src/menu/StatusScreen_GetPortraitNames.c",
+   "signature": "const char ** StatusScreen_GetPortraitNames(void)",
+   "return_type": "const char **",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_StatusScreen_GetPortraitNames.py::test_StatusScreen_GetPortraitNames"
+   ],
+   "test_files": [
+    "tests/native/test_StatusScreen_GetPortraitNames.py"
+   ],
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "eflags": false
+   },
+   "mutations": [
+    {
+     "body": "return (const char **)0;",
+     "observed": "eax mask=FFFFFFFF src=00000000 retail=00540B60",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "return (const char **)(&globalPointer_string_STATUSSCREEN_anya_spr_00540b60) + 1;",
+     "observed": "eax mask=FFFFFFFF src=00540B68 retail=00540B60",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "f3ae2b8ab",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_StatusScreen_GetPortraitNames.py::test_StatusScreen_GetPortraitNames",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004871A0. The complete body is b8600b5400 mov eax,0x540B60; c3 ret: no reads, no writes, no callees, one constant return.",
+    "fixture_provenance": "tests/native/test_StatusScreen_GetPortraitNames.py calls h.check with no arguments, so there is no fixture to construct; the harness compares the returned eax (mask 0xffffffff) against the retail x86.",
+    "observables": [
+     "eax versus retail (ret_mask 0xffffffff)"
+    ],
+    "side_effects": [
+     "none: no memory writes and no callees"
+    ],
+    "test_result": "passed on f3ae2b8ab (1 case); the body replaced with `return 0;` fails the same test, so the comparison is not vacuous",
+    "limitations": [
+     "Only the returned address is compared; the contents of the table at 0x00540B60 are not part of this native and are not verified here.",
+     "The committed body is the generator's output, including the rt_native_method_enter(0x004871A0u, ...) line the bridge emits; it is what tests/test_source_bridge.py and the generated-sources gate compare against."
+    ],
+    "notes": "The whole body is the differential: a constant return, nothing to randomise.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "ConditionalContainer_Create",
    "address": "0x004874A0",
    "module": "sound",

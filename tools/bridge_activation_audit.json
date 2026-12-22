@@ -25,6 +25,22 @@
         "note": "this change alters only whether a pruned file keeps a rewrite it was already given; it moves no native into or out of the active set"
       },
       "rule": "rejected files are restored, not rewritten"
+    },
+    {
+      "activating": true,
+      "branch": "feat/wave1-status-screen-portrait-names",
+      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in a throwaway worktree at this branch, against origin/develop as the baseline",
+      "result": {
+        "baseline_active_on_develop": 1694,
+        "baseline_develop_commit": "111003c8e",
+        "active_after": 1695,
+        "newly_active": [
+          "StatusScreen_GetPortraitNames"
+        ],
+        "newly_rejected": [],
+        "activation_hold_rejections": 32,
+        "note": "the cast rule alone would activate 33 natives; the 32 without an independent evidence record are held by tools/activation_holds.txt and rejected as activation-hold, so this PR activates exactly one function and its evidence record ships in the same commit"
+      }
     }
   ],
   "records": {},
