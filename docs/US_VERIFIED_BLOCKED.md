@@ -1761,8 +1761,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -1784,8 +1785,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -1807,8 +1809,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -1830,8 +1833,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -1853,8 +1857,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -1876,8 +1881,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -1899,8 +1905,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -1922,8 +1929,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -1945,8 +1953,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -1968,8 +1977,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -1991,8 +2001,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -2014,8 +2025,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -2037,8 +2049,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -2060,8 +2073,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -2083,8 +2097,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -2106,8 +2121,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
@@ -2129,8 +2145,9 @@ zero passing retail evidence:
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
   comparison cannot complete and the function is unverified *on that input*. The side
-  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
-  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  that stops is the recompiled retail x86 execution (DIFF protocol phase 0, reported as
+  `phase=oracle` and measured for all 36 calls), so the C11 body is never reached and
+  nothing is claimed about it.
   Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by

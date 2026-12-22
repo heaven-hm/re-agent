@@ -115,8 +115,10 @@ as blocked, because they already carry real differential evidence:
 What is established, and what is not: the call does not terminate on this input, so the
 comparison cannot complete (re-proven live at a 1 s CPU budget every run by
 `tests/test_nonterminating_generic_sweep.py`). **Which side stops is measured, not
-assumed: all 36 calls trip in `phase=oracle`, i.e. the retail x86 bytes inside the
-Unicorn oracle are the side that fails to return, and the C11 body is never reached.**
+assumed: all 36 calls trip in `phase=oracle`. In the DIFF protocol `g_phase` 0 is the pure
+recompiled retail x86 path and `g_phase` 1 is the C11 body, so the side that fails to
+return is the recompiled retail x86 and the C11 body is never reached. The Unicorn oracle
+in `tests/harness.py` is a separate harness and is not the side that trips.**
 A claim that "the C11 body spins" would be wrong here, and this document previously made
 that claim; the recorded phase is now part of the data file and the proof module fails if
 it changes. What is not established is why the input is not a valid call shape — it is
