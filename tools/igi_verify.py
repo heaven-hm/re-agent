@@ -673,16 +673,11 @@ def activation_state(root: Path, base: str) -> dict:
     base_audit = _audit_at(root, base)
     bridge_diff = _git(root, "diff", "--name-only", base, "HEAD", "--", str(BRIDGE_SCRIPT_REL))
     bridge_changed = bridge_diff.returncode == 0 and bool(bridge_diff.stdout.strip())
-    # A rule that only rejects still has to *record* its measurement. Editing the
-    # audit without adding records is a valid outcome ("this rule activates
-    # nothing"), so a touched file counts, not only new record keys.
-    audit_diff = _git(root, "diff", "--name-only", base, "HEAD", "--", str(ACTIVATION_AUDIT_REL))
-    audit_touched = audit_diff.returncode == 0 and bool(audit_diff.stdout.strip())
     return {
         "hooks": sorted(head_hooks - base_hooks),
         "audit": sorted(set(head_audit) - set(base_audit)),
         "bridge_changed": bridge_changed,
-        "audit_updated": audit_touched or set(head_audit) != set(base_audit),
+        "audit_updated": set(head_audit) != set(base_audit),
         "audited_before": sorted(set(base_audit)),
     }
 
