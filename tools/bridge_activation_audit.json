@@ -32,6 +32,7 @@
       "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in a throwaway worktree at this branch, against origin/develop as the baseline",
       "result": {
         "baseline_active_on_develop": 1694,
+        "baseline_develop_commit": "111003c8e",
         "active_after": 1695,
         "newly_active": [
           "StatusScreen_GetPortraitNames"
