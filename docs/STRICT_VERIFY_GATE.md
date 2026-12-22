@@ -503,6 +503,26 @@ which one you have before a single test run.
 a field or an address. A `signal_10` with every named field seeded means one of those two
 mistakes, not a misdecompiled function.**
 
+### A returning native needs the predicate's operand seeded, not just the pointer chain
+
+`AIEvent_GetCurrent` compares `IDENTICAL` on eax **0** with the event pointer seeded non-zero,
+because the mask it applies collapses to `0xffffffff` only when the *event's own first dword*
+is non-zero:
+
+```c
+return -(uint32_t)(*(int32_t *)igi_ptr(loaded) != 0) & loaded;   /* loaded = the event */
+```
+
+Seeded as `base -> event` with the event's body left at zero, both executions return 0 and the
+case is green for the same reason `GenericTBA_Use` was: nothing about the value is under test.
+Seeding `event+0x00 = 0x12345678` makes the body return `0xC2E500`, the seeded pointer, and a
+body that returns the base, or zero, now fails on eax.
+
+So the readback for a native that *returns* something is: assert the returned value equals the
+seeded operand, not that the two sides agree. Agreement on zero is the failure mode this kit
+keeps rediscovering -- it is the docs' own trap #4 arriving through the return register instead
+of through memory.
+
 ### Four measured ways a second mutation fails to mean anything
 
 The second mutation (branch vs address) is only evidence when it can *distinguish* the
