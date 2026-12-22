@@ -367,6 +367,33 @@ A missing item fails the gate and names the exact function and what is absent.
 fails closed with an actionable message. An unprovable state never produces a
 pass.
 
+### One vocabulary for declared hangs
+
+A case whose retail body never returns cannot be compared, so it is skipped. That
+skip is an accounting decision, not evidence, and the gate treats it as one:
+
+- **One registry.** `tests/data/nonterminating_generic_sweep.json` is the only
+  place a non-terminating case is declared. The sweep
+  (`tests/test_all_active_functions.py`), the harness pre-skip
+  (`tests/harness.py`, `tests/native_case_runner.py`) and the gate all read it, so a
+  function cannot be declared non-terminating in one place and be swept in another.
+- **One marker.** Every such skip reports `declared-non-terminating` and is counted
+  apart from every other skip. Before this rule there were two markers
+  (`BLOCKED_NONTERMINATION` and `BLOCKED_INPUT_ALREADY_VERIFIED`) in one file and a
+  third vocabulary in another, so the same 19 functions were counted three ways and
+  nothing forced the three lists to agree.
+- **Each record carries its own evidence.** `waits_on` is the retail instruction the
+  body waits on, read mechanically out of the executable by
+  `tools/gen_declared_non_terminating.py` (`--check` fails when the committed
+  annotations drift); `repro` is the command that reproduces the hang; and the record
+  must be backed by a `BLOCKED` entry with `Phase:` and `Repro:` when it claims one,
+  or by a verified-manifest row when the function's own targeted differential test
+  already covers it. Either way the gate fails closed if the backing is absent.
+- **The list cannot rot.** `tests/test_nonterminating_generic_sweep.py` re-proves
+  every recorded call non-terminating on each run, so a function that starts
+  terminating fails the suite and its record must be deleted rather than left hiding
+  a comparable call.
+
 ### Branch protection
 
 Branch protection with **`enforce_admins: true`** is live on `develop` and

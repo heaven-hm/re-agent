@@ -3,9 +3,9 @@ so `pytest -k weapon` or `pytest -k Human_` selects a module like IGI-RE's per-m
 Pointer arguments get seeded random buffers; scalar arguments a few small values.
 
 Calls whose generic input is not a terminating input are skipped here under the
-`declared-non-terminating` vocabulary of tests/declared_non_terminating.txt, the same
-one the harness uses, so a skip of this kind is counted in one bucket wherever it
-happens. Every such call is re-proven non-terminating by
+`declared-non-terminating` vocabulary of tests/data/nonterminating_generic_sweep.json --
+the same registry and the same marker the harness uses, so a skip of this kind is
+counted in one bucket wherever it happens. Every such call is re-proven non-terminating by
 tests/test_nonterminating_generic_sweep.py; see tests/generic_sweep.py."""
 import random
 
@@ -97,19 +97,13 @@ def test_function_matches_retail_x86(h, fn_ref, seed):
 
     blocked = blocked_pairs().get(name)
     if blocked and seed in blocked:
-        if name in recorded_blocked_pairs():
-            pytest.skip(
-                f"{declared_non_terminating.SKIP_PREFIX}: {name} seed {seed} does not return on "
-                f"this generic input, so nothing was compared and it is NOT verified here "
-                f"(declared in tests/declared_non_terminating.txt, measured in "
-                f"tests/data/nonterminating_generic_sweep.json, re-proven live by "
-                f"tests/test_nonterminating_generic_sweep.py)"
-            )
+        backed = ("a BLOCKED record covers it" if name in recorded_blocked_pairs()
+                  else "its own targeted differential test backs it")
         pytest.skip(
-            f"{declared_non_terminating.SKIP_PREFIX}: {name} seed {seed} does not return on "
-            f"this generic input; the function is differential-verified by its own targeted "
-            f"test, so the blanket sweep is not what backs it "
-            f"(tests/data/nonterminating_generic_sweep.json)"
+            f"{declared_non_terminating.SKIP_PREFIX}: {name} seed {seed} does not return on this "
+            f"generic input, so nothing was compared here and the case is NOT verified by the "
+            f"sweep; {backed}. Record: tests/data/nonterminating_generic_sweep.json, proven live "
+            f"by tests/test_nonterminating_generic_sweep.py"
         )
 
     # seed_arguments builds the same vector the non-termination proof uses, so the two
