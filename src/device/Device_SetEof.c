@@ -13,10 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "device.h"
-
 /* Device slots are 0x8C bytes apart; the EOF callback sits at slot offset 0. */
 #define DEVICE_ENTRY_SIZE 0x8C
+
+#include "device.h"
 
 void Device_SetEof(int intValue, void * dataPtr)
 {

@@ -13,11 +13,12 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "sound.h"
-
 /* Case-insensitive-ish rolling hash: lower-case letters are folded to upper
  * case in place, then each byte (sign-extended char) is weighted by a running
  * 16-bit multiplier. */
+
+#include "sound.h"
+
 int32_t Sound_HashName(char * key)
 {
   rt_native_method_enter(0x00497410u, "Sound_HashName", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(key)));

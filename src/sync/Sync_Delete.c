@@ -13,11 +13,15 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* US retail 0x00508E30: mov dword ptr [00A7B2A0h], 0 - drop the Sync task.
+ * The store leaves EAX untouched; the dispatch ABI mask is 0x00000000. */
+#define US_SYNC_TASK_SLOT 0x00A7B2A0u /* single Sync task instance */
+
 #include "sync.h"
 
 uint32_t Sync_Delete(void)
 {
   rt_native_method_enter(0x00508E30u, "Sync_Delete", 0u);
-  _globalData_00a7b2a0 = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)US_SYNC_TASK_SLOT) = 0;
   return 0;
 }

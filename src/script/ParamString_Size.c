@@ -21,7 +21,7 @@ void ParamString_Size(char * text, int * intPtr)
   char *cursor = (char *)igi_ptr((uintptr_t)(text));
   uint32_t *size = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   uint32_t remaining = 0xFFFFFFFFu;
-  char cursorChar;
+  char character;
 
   /* Bounded strlen: counts the terminating NUL too, and stops after 4 GiB. */
   do {
@@ -29,8 +29,8 @@ void ParamString_Size(char * text, int * intPtr)
       break;
     }
     remaining--;
-    cursorChar = *cursor;
+    character = *cursor;
     cursor++;
-  } while (cursorChar != '\0');
+  } while (character != '\0');
   *size = ~remaining;
 }

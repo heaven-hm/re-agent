@@ -13,12 +13,24 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* US retail 0x004DA2E0:
+ *   movw 0xA5E304,%ax
+ *   push %eax
+ *   call TaskType_Free
+ *   pop  %ecx
+ *   ret
+ * 0xA5E304 is the 16-bit HazeLayer task type id registered by HazeLayer_Open;
+ * only the low word is read, and TaskType_Free takes it as a uint16_t. */
+#define US_HAZELAYER_TASK_TYPE 0x00A5E304u
+
 #include "fx.h"
+
+/* 16-bit task type id slot, matching the retail `movw` access width. */
+typedef uint16_t UsTaskTypeId;
+_Static_assert(sizeof(UsTaskTypeId) == 2, "US task type id is 16-bit");
 
 void HazeLayer_Close(void)
 {
   rt_native_method_enter(0x004DA2E0u, "HazeLayer_Close", 0u);
-  TaskType_Free((uint16_t)(globalData_00a5e304));
-  return;
-
+  TaskType_Free(*(const UsTaskTypeId *)igi_ptr((uintptr_t)(US_HAZELAYER_TASK_TYPE)));
 }

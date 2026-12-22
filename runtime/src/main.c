@@ -15,6 +15,7 @@
 #endif
 
 char g_game_dir[1024];
+char g_guest_cmdline_args[512];
 
 static Ctx g_ctx;
 
@@ -110,6 +111,16 @@ void rt_log_cat(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
     va_list ap;
     va_start(ap, fmt);
     log_emit_line(cat, sev, fmt, ap, 0);
+    va_end(ap);
+}
+
+void rt_log_cat_now(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
+{
+    if (!rt_config_log_enabled(cat, sev))
+        return;
+    va_list ap;
+    va_start(ap, fmt);
+    log_emit_line(cat, sev, fmt, ap, 1);
     va_end(ap);
 }
 
@@ -774,6 +785,10 @@ int main(int argc, char **argv)
         if (!have_dir_arg) {
             dir = a;
             have_dir_arg = 1;
+        } else {
+            size_t used = strlen(g_guest_cmdline_args);
+            snprintf(g_guest_cmdline_args + used, sizeof(g_guest_cmdline_args) - used,
+                     "%s%s", used ? " " : "", a);
         }
     }
     if (!dir)

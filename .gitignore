@@ -66,3 +66,5 @@ dist
 /logs
 docs/
 .openqodex
+# local experimental harnesses and reports
+scratch/

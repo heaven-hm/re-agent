@@ -13,12 +13,16 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+#define US_RAIN_TASK_TYPE 0x00C311C0u /* 16-bit Rain task type id */
+
 #include "fx.h"
 
 void Rain_Close(void)
 {
   rt_native_method_enter(0x00499CE0u, "Rain_Close", 0u);
-  TaskType_Free((uint16_t)(globalData_00c311c0));
-  return;
-
+  /* US retail: mov ax, word [00C311C0h]; push eax; call 00401A20; pop ecx; ret.
+   * The load only writes AX, and the callee masks its argument with 0xFFFF, so
+   * the uint16_t value below is observationally equivalent. */
+  uint16_t rainType = *(uint16_t *)igi_ptr((uintptr_t)US_RAIN_TASK_TYPE);
+  TaskType_Free(rainType);
 }
