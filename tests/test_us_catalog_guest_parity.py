@@ -1,9 +1,23 @@
-"""US retail IGI.EXE differential tests for newly activated catalog natives.
+"""Guest-vs-C11 parity for the functions named in ``tools/us_verified_catalog.txt``.
 
-These tests follow the IGI-RE test style: build realistic guest buffers and call
-the native src/ C11 function and the retail US executable side by side from
-identical state. Only functions covered here are added to
-``tools/us_verified_catalog.txt`` and activated by the bridge generator.
+Honest scope: every comparison here goes through ``Emu.diff``, which runs the
+src/ C11 function and **this project's own recompiled guest translation** from
+identical state (``runtime/src/difftest.c::run_one_diff``). The retail US
+``IGI.EXE`` machine code is not executed by this module.
+
+What that means for the evidence:
+
+* a pass here proves the C11 body agrees with the recompiled guest, which is a
+  useful regression signal (a diverged C11 or a broken guest translation shows
+  up immediately);
+* a pass here does **not** prove the native matches retail, and must never be
+  counted as retail-differential evidence. The retail comparison for these names
+  is ``tests/test_us_verified_igire.py``, which runs US `IGI.EXE` in the Unicorn
+  oracle through ``tests.harness.Harness.check``.
+
+This module was previously named ``test_us_verified_catalog.py`` and described
+itself as a "US retail IGI.EXE differential"; it never executed retail code.
+The authoritative US evidence is the Unicorn path only.
 """
 from __future__ import annotations
 
@@ -17,7 +31,7 @@ from tests.emu import Emu
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "tools" / "us_verified_catalog.txt"
 
-# Functions verified with zeroed 4 KiB argument buffers (or no arguments).
+# Functions compared with zeroed 4 KiB argument buffers (or no arguments).
 DEFAULT_SCRATCH = [
     "AITarget_CountState",
     "AITarget_GetState",
@@ -56,7 +70,6 @@ DEFAULT_SCRATCH = [
     "Path_GetDir",
     "Str_ToUpper",
     "QCube_FlushCache",
-    "SectorObject_Create",
     "Offscreen_Open",
     "QvmAsm_ParseHex",
     "TaskEvent_ResetAll",
@@ -89,7 +102,7 @@ SOUND_FINDS = [
     "SoundDefTriggerOnce_Find",
 ]
 
-VERIFIED_NAMES = (
+GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
     | {name for name, _ in COPY_PASTE}
     | {
@@ -102,6 +115,10 @@ VERIFIED_NAMES = (
         *SOUND_FINDS,
     }
 )
+
+# SectorObject_Create is not covered here: with no retail comparison possible it
+# was removed from the verified manifest and is therefore no longer an active
+# native. See docs/US_VERIFIED_BLOCKED.md.
 
 
 @pytest.fixture(scope="module")
@@ -119,36 +136,36 @@ def _scratch_args(e: Emu, fn) -> list[int]:
     ]
 
 
-def _assert_identical(e: Emu, name: str, args: list[int]) -> None:
+def _assert_guest_identical(e: Emu, name: str, args: list[int]) -> None:
     fn = e.by_name(name)
     res = e.diff(fn, *args)
     assert res.status == "IDENTICAL", (
-        f"{name} diverged: status={res.status} "
-        f"src=0x{res.eax:08X} retail=0x{res.retail_eax:08X} {res.detail}"
+        f"{name} C11 diverged from the recompiled guest: status={res.status} "
+        f"src=0x{res.eax:08X} guest=0x{res.guest_eax:08X} {res.detail}"
     )
 
 
-def test_manifest_matches_verified_suite(emu: Emu) -> None:
+def test_manifest_matches_guest_parity_suite(emu: Emu) -> None:
     manifest_addresses = set()
     for raw in MANIFEST.read_text().splitlines():
         raw = raw.split("#", 1)[0].strip().split()
         if raw:
             manifest_addresses.add(int(raw[0], 16))
-    tested_addresses = {emu.by_name(name).addr for name in VERIFIED_NAMES}
-    assert manifest_addresses == tested_addresses
+    compared_addresses = {emu.by_name(name).addr for name in GUEST_COMPARED_NAMES}
+    assert manifest_addresses == compared_addresses
     active_addresses = {fn.addr for fn in emu.list_active()}
-    assert tested_addresses <= active_addresses
+    assert compared_addresses <= active_addresses
 
 
 @pytest.mark.parametrize("name", DEFAULT_SCRATCH)
-def test_default_scratch_parity(emu: Emu, name: str) -> None:
+def test_default_scratch_guest_parity(emu: Emu, name: str) -> None:
     fn = emu.by_name(name)
     emu.reset()
-    _assert_identical(emu, name, _scratch_args(emu, fn))
+    _assert_guest_identical(emu, name, _scratch_args(emu, fn))
 
 
 @pytest.mark.parametrize("name,words", COPY_PASTE)
-def test_param_copy_paste_parity(emu: Emu, name: str, words: int) -> None:
+def test_param_copy_paste_guest_parity(emu: Emu, name: str, words: int) -> None:
     emu.reset()
     src = emu.alloc(0x100)
     out = emu.alloc(0x100)
@@ -156,22 +173,22 @@ def test_param_copy_paste_parity(emu: Emu, name: str, words: int) -> None:
     emu.write(src, struct.pack(f"<{words}I", *range(1, words + 1)))
     emu.write(out, b"\xAA" * (words * 4))
     emu.u32(slot, out)
-    _assert_identical(emu, name, [src, slot])
+    _assert_guest_identical(emu, name, [src, slot])
 
 
 @pytest.mark.parametrize("text", [b"", b"abc", b"z" * 20])
-def test_param_string_paste_parity(emu: Emu, text: bytes) -> None:
+def test_param_string_paste_guest_parity(emu: Emu, text: bytes) -> None:
     emu.reset()
     field = emu.alloc(0x100)
     buf = emu.alloc(0x80)
     emu.write(buf, text + b"\0")
     slot = emu.alloc(4)
     emu.u32(slot, buf)
-    _assert_identical(emu, "ParamString_Paste", [field, slot])
+    _assert_guest_identical(emu, "ParamString_Paste", [field, slot])
 
 
 @pytest.mark.parametrize("text", [None, b"", b"hello"])
-def test_param_var_string_copy_parity(emu: Emu, text: bytes | None) -> None:
+def test_param_var_string_copy_guest_parity(emu: Emu, text: bytes | None) -> None:
     emu.reset()
     value = emu.alloc(0x50)
     buf = emu.alloc(0x40)
@@ -181,11 +198,11 @@ def test_param_var_string_copy_parity(emu: Emu, text: bytes | None) -> None:
         emu.write(buf, text + b"\0")
         emu.u32(value, buf)
     emu.u32(slot, out)
-    _assert_identical(emu, "ParamVarString_Copy", [value, slot])
+    _assert_guest_identical(emu, "ParamVarString_Copy", [value, slot])
 
 
 @pytest.mark.parametrize("text", [b"", b"abc"])
-def test_param_var_string_paste_parity(emu: Emu, text: bytes) -> None:
+def test_param_var_string_paste_guest_parity(emu: Emu, text: bytes) -> None:
     emu.reset()
     value = emu.alloc(0x50)
     emu.u32(value, 0)
@@ -193,10 +210,10 @@ def test_param_var_string_paste_parity(emu: Emu, text: bytes) -> None:
     emu.write(buf, text + b"\0")
     slot = emu.alloc(4)
     emu.u32(slot, buf)
-    _assert_identical(emu, "ParamVarString_Paste", [value, slot])
+    _assert_guest_identical(emu, "ParamVarString_Paste", [value, slot])
 
 
-def test_human_ai_config_item_create_parity(emu: Emu) -> None:
+def test_human_ai_config_item_create_guest_parity(emu: Emu) -> None:
     for with_names in (False, True):
         emu.reset()
         item = emu.alloc(0x200)
@@ -212,17 +229,17 @@ def test_human_ai_config_item_create_parity(emu: Emu) -> None:
             emu.u32(names + 4, a)
             emu.u32(names + 8, b)
             args = [item, names]
-        _assert_identical(emu, "HumanAIConfigItem_Create", args)
+        _assert_guest_identical(emu, "HumanAIConfigItem_Create", args)
 
 
-def test_sound_def_group_create_null_arg_parity(emu: Emu) -> None:
+def test_sound_def_group_create_null_arg_guest_parity(emu: Emu) -> None:
     emu.reset()
     group = emu.alloc(0x400)
-    _assert_identical(emu, "SoundDefGroup_Create", [group, 0])
+    _assert_guest_identical(emu, "SoundDefGroup_Create", [group, 0])
 
 
 @pytest.mark.parametrize("name", SOUND_FINDS)
-def test_sound_def_find_parity(emu: Emu, name: str) -> None:
+def test_sound_def_find_guest_parity(emu: Emu, name: str) -> None:
     emu.reset()
     sound = emu.alloc(0x400)
     arg = emu.alloc(16)
@@ -230,11 +247,11 @@ def test_sound_def_find_parity(emu: Emu, name: str) -> None:
     emu.write(text, b"abc\0")
     emu.u32(arg, text)
     emu.u32(arg + 4, 0)
-    _assert_identical(emu, name, [sound, arg])
+    _assert_guest_identical(emu, name, [sound, arg])
 
 
-def test_dyn_cube_update_slot_counts_parity(emu: Emu) -> None:
+def test_dyn_cube_update_slot_counts_guest_parity(emu: Emu) -> None:
     emu.reset()
     terrain = emu.alloc(0x400)
     emu.u32(0x00536148, 0)
-    _assert_identical(emu, "DynCube_UpdateSlotCounts", [terrain, 0])
+    _assert_guest_identical(emu, "DynCube_UpdateSlotCounts", [terrain, 0])
