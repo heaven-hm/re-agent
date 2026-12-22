@@ -1264,3 +1264,56 @@ def test_a_measured_deactivation_is_accepted(tmp_path):
 
     check = igi.check_native_safety(tmp_path, base)
     assert check["status"] == igi.PASS, check["detail"]
+
+
+# --------------------------------------------------------------------------- #
+# The two declaration mechanisms must fail independently, never together silently
+# --------------------------------------------------------------------------- #
+
+NT_REGISTRY = "tests/declared_non_terminating.txt"
+NT_ENTRY = (
+    "Thing_New | 0x004014E0 | loops on `cmp dword ptr [0x567C40], eax` (reads [+0x567c40])"
+    ' | Repro: python3 -m pytest "tests/x.py::test_y" -q | docs/US_VERIFIED_BLOCKED.md#Thing_New\n'
+)
+
+
+def _coexistence_root(tmp_path: Path, stamps: dict) -> str:
+    base = _git_repo(tmp_path, {
+        "src/thing/Thing_New.c": NATIVE_BASE,
+        "tools/gen_src_bridge.py": BRIDGE_STUB,
+    })
+    (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
+        NATIVE_BASE.replace("return 1;", "return 2;")
+    )
+    test = tmp_path / "tests" / "native" / "test_Thing_New.py"
+    test.parent.mkdir(parents=True, exist_ok=True)
+    test.write_text(PIN_TEST)
+    (tmp_path / NT_REGISTRY).write_text(NT_ENTRY)
+    _blocked(tmp_path, "Thing_New", stamps)
+    _commit(tmp_path, "declared hang and an inactive native")
+    return base
+
+
+def test_a_declared_hang_and_an_inactive_native_each_fail_on_their_own_rule(tmp_path):
+    """Neither mechanism may swallow the other's finding for the same native."""
+    base = _coexistence_root(tmp_path, {"Why": "hangs", "Repro": "python3 -m pytest x"})
+
+    native = igi.check_native_safety(tmp_path, base)
+    declared = igi.check_declared_non_terminating(tmp_path)
+    assert native["status"] == igi.FAIL
+    assert declared["status"] == igi.FAIL
+    # Both name the same native, from different rules.
+    assert "Thing_New" in native["detail"]
+    assert "Thing_New" in declared["detail"]
+    assert "left the active set" not in native["detail"]
+
+
+def test_a_fully_stamped_declared_hang_passes_both_rules(tmp_path):
+    stamps = {"Why": "hangs", "Phase": "native",
+              "Repro": "python3 -m pytest x", "Reviewed-by": "reviewer", "Stage": "multi-level-ptr"}
+    base = _coexistence_root(tmp_path, stamps)
+
+    native = igi.check_native_safety(tmp_path, base)
+    declared = igi.check_declared_non_terminating(tmp_path)
+    assert native["status"] == igi.PASS, native["detail"]
+    assert declared["status"] == igi.PASS, declared["detail"]
