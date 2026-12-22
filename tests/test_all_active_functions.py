@@ -1,11 +1,16 @@
 """One parametrized Unicorn-vs-src case per active src/ function (module/name ids),
 so `pytest -k weapon` or `pytest -k Human_` selects a module like IGI-RE's per-module files.
-Pointer arguments get seeded random buffers; scalar arguments a few small values."""
+Pointer arguments get seeded random buffers; scalar arguments a few small values.
+
+Calls whose generic input is not a terminating input are skipped here with a loud
+BLOCKED reason and proven non-terminating by
+tests/test_nonterminating_generic_sweep.py; see tests/generic_sweep.py."""
 import random
 
 import pytest
 
 from tests.emu import Emu
+from tests.generic_sweep import blocked_pairs, recorded_blocked_pairs, seed_arguments
 
 _names = None
 
@@ -87,22 +92,25 @@ def test_function_matches_retail_x86(h, fn_ref, seed):
         h.check(name, list(args), mem=mem, watch=watch)
         return
 
-    def setup(hh):
-        out = []
-        for i in range(fn.nargs):
-            if fn.arg_is_ptr & (1 << i):
-                # Size by rule, not by this one function: 0x3d38 is the largest
-                # struct offset any active native indexes (src/human/HumanAI_InPose.c),
-                # so a 256-byte buffer leaves the scanned window outside the seeded
-                # region and the two runs read different garbage (GraphNode_AddLink
-                # stores at +0x13c over a 0x40-dword stride). The first 256 bytes keep
-                # the original random pattern; the 16 KiB tail is explicitly zeroed so
-                # the memory past the old buffer end is identical on both sides and a
-                # scan over it finds the same zero slot in both runs.
-                body = bytes(rng.getrandbits(8) if j % 4 else 0 for j in range(256))
-                out.append(hh.alloc(body + bytes(0x4000 - 256)))
-            else:
-                out.append(rng.randrange(0, 8))
-        return out
+    blocked = blocked_pairs().get(name)
+    if blocked and seed in blocked:
+        if name in recorded_blocked_pairs():
+            pytest.skip(
+                f"BLOCKED_NONTERMINATION: {name} seed {seed} does not return on this generic "
+                f"input, so nothing was compared and it is NOT verified here "
+                f"(tests/data/nonterminating_generic_sweep.json; "
+                f"proven live by tests/test_nonterminating_generic_sweep.py)"
+            )
+        pytest.skip(
+            f"BLOCKED_INPUT_ALREADY_VERIFIED: {name} seed {seed} does not return on this "
+            f"generic input; the function is differential-verified by its own targeted "
+            f"test, so the blanket sweep is not what backs it "
+            f"(tests/data/nonterminating_generic_sweep.json)"
+        )
 
-    h.check(name, setup=setup)
+    # seed_arguments builds the same vector the non-termination proof uses, so the two
+    # cannot disagree about which input is meant. Sizing by rule rather than per
+    # function is deliberate: 0x3d38 is the largest struct offset any active native
+    # indexes (src/human/HumanAI_InPose.c), and the zeroed tail keeps the scanned
+    # window past the old 256-byte seed identical on both sides.
+    h.check(name, setup=lambda hh: seed_arguments(fn, seed, hh.alloc))

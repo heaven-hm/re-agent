@@ -65,6 +65,18 @@ void src_guest_stack_free(uint32_t size)
     c->r[4] += size;
 }
 
+/* Guest x87 control word, for recovered C11 natives that read or change it
+ * (declared to src/ in win32.h). */
+uint32_t igi_x87_control(void)
+{
+    return rt_current_ctx()->fcw;
+}
+
+void igi_x87_set_control(uint32_t control)
+{
+    rt_current_ctx()->fcw = control & 0xFFFFu;
+}
+
 /* ---- logging ------------------------------------------------------------ */
 
 static FILE *log_file;

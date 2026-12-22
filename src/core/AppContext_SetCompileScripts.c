@@ -17,6 +17,7 @@
 
 void AppContext_SetCompileScripts(char character)
 {
+  rt_native_method_enter(0x0048F1C0u, "AppContext_SetCompileScripts", 1u, (uint64_t)(uint32_t)(character));
   int32_t enabled = (int32_t)(character);
   globalData_005c8bec = (int32_t)enabled;
   return;

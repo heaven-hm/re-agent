@@ -39,7 +39,9 @@ uint32_t AppMain_ParseCmdLineArgs(char * param1, CodePointer * param2)
     cmdLine = charPtr7;
   } while (charValue2 != '\0');
   uintValue5 = ~uintValue5;
-  cmdLine = charPtr7 + -uintValue5;
+  /* Retail: not ecx; sub edi, ecx (0x0048F37D). uintValue5 is unsigned, so
+   * `+ -uintValue5` becomes a huge positive offset on a 64-bit host. */
+  cmdLine = charPtr7 - uintValue5;
   charPtr7 = localVar_200;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr7 = *(uint32_t *)cmdLine;

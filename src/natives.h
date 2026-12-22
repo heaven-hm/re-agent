@@ -5738,6 +5738,10 @@ void crt_splitpath(const char * text, char * text2, char * dir, char * text3, ch
 char * crt_strlwr();
 char * crt_strncat();
 void crt_swap(char * text, char * text2, unsigned uintValue);
+/* Guest x87 control-word accessors (runtime/src/main.c). */
+uint32_t igi_x87_control(void);
+void igi_x87_set_control(uint32_t control);
+
 #ifdef __cplusplus
 }
 #endif

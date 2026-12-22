@@ -89,6 +89,39 @@ def window_pages(regions: dict[int, bytes], *, page_size: int = PAGE,
 
 
 
+class WatchdogTripped(RuntimeError):
+    """A differential call exceeded the wall-clock budget.
+
+    Distinct from a src fault (which means "this synthetic input cannot be
+    compared") and from a mismatch (which means the two sides disagreed): the
+    comparison simply never finished, so the function is unverified in this
+    run. It is reported as its own failing outcome with the budget, elapsed
+    time and host load, never folded into a skip.
+    """
+
+
+_WATCHDOG_TRIPS: list[str] = []
+
+
+def watchdog_trips() -> list[str]:
+    """Every watchdog trip this session saw, so a run reports them apart."""
+    return list(_WATCHDOG_TRIPS)
+
+
+def _reject_watchdog_trip(emu, name: str, res) -> None:
+    if getattr(res, "status", None) != "WATCHDOG_TRIPPED":
+        return
+    stats = emu.watchdog_stats()
+    _WATCHDOG_TRIPS.append(res.detail)
+    raise WatchdogTripped(
+        f"WATCHDOG_TRIPPED: {name} did not finish inside the "
+        f"IGI_DIFFTEST_WATCHDOG_MS budget, so nothing was compared and the "
+        f"function is unverified in this run: {res.detail} "
+        f"(trips={stats['trips']}, host load1={stats['load1']})"
+    )
+
+
+
 def resolve_ret_mask(name: str, table_mask: int, override: int | None) -> int:
     """Return the ABI return mask to compare, honouring an explicit override.
 
@@ -198,11 +231,13 @@ class Harness:
         src_before_pages = {p: emu.read(p, PAGE) for p in window}
         if all_fakes_active:
             res = emu.diff(fn, *args, ret_mask=mask)
+            _reject_watchdog_trip(emu, fn.name, res)
             if res.status == "FAULT":
                 pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")
             assert res.status == "IDENTICAL", f"src vs recompiled: {res}"
         else:
             res = emu.call_src(fn, *args, ret_mask=mask)
+            _reject_watchdog_trip(emu, fn.name, res)
             if res.status == "FAULT":
                 pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")
             assert res.status == "IDENTICAL", f"src execution failed: {res}"
@@ -219,6 +254,8 @@ class Harness:
             assert res.eax == ref.eax, (
                 f"eax src={res.eax:08X} x86={ref.eax:08X} mask={mask:08X}"
             )
+        if res.fcw is not None and ref.fcw is not None:
+            assert res.fcw == ref.fcw, f"fpcw src={res.fcw:04X} x86={ref.fcw:04X}"
         for a in regions:
             assert src_mem[a] == ref_mem[a], f"memory @{a:08X} differs\\n src={src_mem[a].hex()}\\n x86={ref_mem[a].hex()}"
         assert src_calls == ref.calls, f"faked-call log differs\\n src={src_calls}\\n x86={ref.calls}"
