@@ -25,6 +25,6 @@ int BoneMagicObj_IsOther(BoneMagicObj * boneMagicObj, BoneIgnoreArgs * boneIgnor
     return (int)(0);
   }
   *valueA = 1;
-  return (int)(0);
+  return (int)(1);
 
 }
