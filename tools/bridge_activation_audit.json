@@ -1,237 +1,252 @@
 {
-  "activating": true,
-  "branch": "fix/bridge-guest-store-width",
-  "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in a throwaway worktree, at origin/develop and again with PR #60's cast rule applied on top",
-  "measurement": {
+ "activating": true,
+ "branch": "fix/bridge-guest-store-width",
+ "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in a throwaway worktree, at origin/develop and again with PR #60's cast rule applied on top",
+ "measurement": {
+  "develop_tree_active_after": 1694,
+  "develop_tree_active_before": 1694,
+  "newly_rejected_under_pr60": [
+   "List_AddHead",
+   "List_RemHead",
+   "Sound_ListPush"
+  ],
+  "note": "this rule only rejects; on the develop tree the 19 affected files were already rejected by multi-level-ptr and are now rejected earlier with the accurate reason",
+  "with_pr60_cast_rule_active_after": 1727,
+  "with_pr60_cast_rule_active_before": 1730
+ },
+ "measurements": [
+  {
+   "activating": false,
+   "branch": "fix/generated-sources-untouched",
+   "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop and at #60's head with and without the fix",
+   "result": {
     "develop_tree_active_after": 1694,
     "develop_tree_active_before": 1694,
-    "newly_rejected_under_pr60": [
-      "List_AddHead",
-      "List_RemHead",
-      "Sound_ListPush"
+    "note": "this change alters only whether a pruned file keeps a rewrite it was already given; it moves no native into or out of the active set"
+   },
+   "rule": "rejected files are restored, not rewritten"
+  },
+  {
+   "activating": true,
+   "branch": "feat/wave1-status-screen-portrait-names",
+   "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in a throwaway worktree at this branch, against origin/develop as the baseline",
+   "result": {
+    "baseline_active_on_develop": 1694,
+    "baseline_develop_commit": "111003c8e",
+    "active_after": 1695,
+    "newly_active": [
+     "StatusScreen_GetPortraitNames"
     ],
-    "note": "this rule only rejects; on the develop tree the 19 affected files were already rejected by multi-level-ptr and are now rejected earlier with the accurate reason",
-    "with_pr60_cast_rule_active_after": 1727,
-    "with_pr60_cast_rule_active_before": 1730
+    "newly_rejected": [],
+    "activation_hold_rejections": 32,
+    "note": "the cast rule alone would activate 33 natives; the 32 without an independent evidence record are held by tools/activation_holds.txt and rejected as activation-hold, so this PR activates exactly one function and its evidence record ships in the same commit"
+   }
   },
-  "measurements": [
-    {
-      "activating": false,
-      "branch": "fix/generated-sources-untouched",
-      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop and at #60's head with and without the fix",
-      "result": {
-        "develop_tree_active_after": 1694,
-        "develop_tree_active_before": 1694,
-        "note": "this change alters only whether a pruned file keeps a rewrite it was already given; it moves no native into or out of the active set"
-      },
-      "rule": "rejected files are restored, not rewritten"
-    },
-    {
-      "activating": true,
-      "branch": "feat/wave1-status-screen-portrait-names",
-      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in a throwaway worktree at this branch, against origin/develop as the baseline",
-      "result": {
-        "baseline_active_on_develop": 1694,
-        "baseline_develop_commit": "111003c8e",
-        "active_after": 1695,
-        "newly_active": [
-          "StatusScreen_GetPortraitNames"
-        ],
-        "newly_rejected": [],
-        "activation_hold_rejections": 32,
-        "note": "the cast rule alone would activate 33 natives; the 32 without an independent evidence record are held by tools/activation_holds.txt and rejected as activation-hold, so this PR activates exactly one function and its evidence record ships in the same commit"
-      }
-    },
-    {
-      "activating": true,
-      "branch": "feat/wave2-list-count",
-      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop a6727c622 and at this branch",
-      "result": {
-        "baseline_develop_commit": "a6727c622",
-        "baseline_active_on_develop": 1695,
-        "active_after": 1696,
-        "newly_active": [
-          "List_Count"
-        ],
-        "newly_rejected": [],
-        "activation_hold_rejections": 31,
-        "note": "releasing one hold activates exactly one native; the rule set is unchanged, so nothing else moves"
-      }
-    },
-    {
-      "activating": true,
-      "branch": "feat/wave2-human-setground",
-      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop 9eaebd658 and at this branch after merging it",
-      "result": {
-        "baseline_develop_commit": "9eaebd658",
-        "baseline_active_on_develop": 1696,
-        "active_after": 1697,
-        "newly_active": [
-          "Human_SetGround"
-        ],
-        "newly_rejected": [],
-        "activation_hold_rejections": 30,
-        "note": "releasing one hold activates exactly one native; the rule set is unchanged"
-      }
-    },
-    {
-      "activating": true,
-      "branch": "feat/wave2-tasknote-free",
-      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop 208494b73 and at this branch after merging it",
-      "result": {
-        "baseline_develop_commit": "208494b73",
-        "baseline_active_on_develop": 1697,
-        "active_after": 1698,
-        "newly_active": [
-          "TaskNote_Free"
-        ],
-        "newly_rejected": [],
-        "activation_hold_rejections": 29,
-        "note": "releasing one hold activates exactly one native; the rule set is unchanged"
-      }
-    },
-    {
-      "activating": true,
-      "branch": "feat/wave2-human-setattached",
-      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop df7d6efd4 and at this branch after merging it",
-      "result": {
-        "baseline_develop_commit": "df7d6efd4",
-        "baseline_active_on_develop": 1698,
-        "active_after": 1699,
-        "newly_active": [
-          "Human_SetAttached"
-        ],
-        "newly_rejected": [],
-        "activation_hold_rejections": 28,
-        "note": "releasing one hold activates exactly one native; the rule set is unchanged; this completes the four fixtures picked from the held 32"
-      }
-    },
-    {
-      "activating": true,
-      "branch": "appmain-winmain-native",
-      "rule": "narrow-parameter types: _NARROW_PARAM_KINDS lets a body through when its C signature declares exactly the (width, signedness) the callee reads, instead of rejecting every narrower-than-slot parameter",
-      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in a throwaway worktree at 1581ac82c (/tmp/audit-wt, removed afterwards), once as committed and once with _NARROW_PARAM_KINDS forced empty. The disabled run's rewrites were thrown away with the worktree; nothing was measured in the PR worktree.",
-      "measurement": {
-        "rule_on_active": 1702,
-        "rule_off_active": 1696,
-        "newly_active": [
-          {
-            "name": "AppContext_SetCompileScripts",
-            "address": "0x0048F1C0",
-            "reason": "narrow-stack-param"
-          },
-          {
-            "name": "AppContext_SetDebugText",
-            "address": "0x0048F1E0",
-            "reason": "narrow-stack-param"
-          },
-          {
-            "name": "AppContext_SetDebugged",
-            "address": "0x0048F1A0",
-            "reason": "narrow-stack-param"
-          },
-          {
-            "name": "AppContext_SetFullscreen",
-            "address": "0x0048F120",
-            "reason": "narrow-stack-param"
-          },
-          {
-            "name": "AppContext_SetLightmapsUsed",
-            "address": "0x0048F240",
-            "reason": "narrow-stack-param"
-          },
-          {
-            "name": "AppContext_SetTerrainLightmapsUsed",
-            "address": "0x0048F260",
-            "reason": "narrow-stack-param"
-          }
-        ],
-        "note": "each of the six takes one narrow integer parameter (movsx eax, byte [esp+4] / movzx eax, word [esp+4]) and stores it to its own global; every one has a dedicated retail differential test in tests/native/ that sweeps values whose low byte differs from the full 32-bit value"
-      }
-    },
-    {
-      "activating": true,
-      "branch": "feat/wave3-polylist-delete",
-      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop 838ed12fc and at this branch after merging it",
-      "result": {
-        "baseline_develop_commit": "1c421a70b",
-        "baseline_active_on_develop": 1706,
-        "active_after": 1707,
-        "newly_active": [
-          "PolyList_Delete"
-        ],
-        "newly_rejected": [],
-        "activation_hold_rejections": 27,
-        "note": "releasing one hold activates exactly one native; the rule set is unchanged",
-        "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop 1c421a70b and at this branch after merging it"
-      }
-    }
-  ],
-  "records": {
-    "AppContext_SetCompileScripts": {
+  {
+   "activating": true,
+   "branch": "feat/wave2-list-count",
+   "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop a6727c622 and at this branch",
+   "result": {
+    "baseline_develop_commit": "a6727c622",
+    "baseline_active_on_develop": 1695,
+    "active_after": 1696,
+    "newly_active": [
+     "List_Count"
+    ],
+    "newly_rejected": [],
+    "activation_hold_rejections": 31,
+    "note": "releasing one hold activates exactly one native; the rule set is unchanged, so nothing else moves"
+   }
+  },
+  {
+   "activating": true,
+   "branch": "feat/wave2-human-setground",
+   "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop 9eaebd658 and at this branch after merging it",
+   "result": {
+    "baseline_develop_commit": "9eaebd658",
+    "baseline_active_on_develop": 1696,
+    "active_after": 1697,
+    "newly_active": [
+     "Human_SetGround"
+    ],
+    "newly_rejected": [],
+    "activation_hold_rejections": 30,
+    "note": "releasing one hold activates exactly one native; the rule set is unchanged"
+   }
+  },
+  {
+   "activating": true,
+   "branch": "feat/wave2-tasknote-free",
+   "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop 208494b73 and at this branch after merging it",
+   "result": {
+    "baseline_develop_commit": "208494b73",
+    "baseline_active_on_develop": 1697,
+    "active_after": 1698,
+    "newly_active": [
+     "TaskNote_Free"
+    ],
+    "newly_rejected": [],
+    "activation_hold_rejections": 29,
+    "note": "releasing one hold activates exactly one native; the rule set is unchanged"
+   }
+  },
+  {
+   "activating": true,
+   "branch": "feat/wave2-human-setattached",
+   "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop df7d6efd4 and at this branch after merging it",
+   "result": {
+    "baseline_develop_commit": "df7d6efd4",
+    "baseline_active_on_develop": 1698,
+    "active_after": 1699,
+    "newly_active": [
+     "Human_SetAttached"
+    ],
+    "newly_rejected": [],
+    "activation_hold_rejections": 28,
+    "note": "releasing one hold activates exactly one native; the rule set is unchanged; this completes the four fixtures picked from the held 32"
+   }
+  },
+  {
+   "activating": true,
+   "branch": "appmain-winmain-native",
+   "rule": "narrow-parameter types: _NARROW_PARAM_KINDS lets a body through when its C signature declares exactly the (width, signedness) the callee reads, instead of rejecting every narrower-than-slot parameter",
+   "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in a throwaway worktree at 1581ac82c (/tmp/audit-wt, removed afterwards), once as committed and once with _NARROW_PARAM_KINDS forced empty. The disabled run's rewrites were thrown away with the worktree; nothing was measured in the PR worktree.",
+   "measurement": {
+    "rule_on_active": 1702,
+    "rule_off_active": 1696,
+    "newly_active": [
+     {
+      "name": "AppContext_SetCompileScripts",
       "address": "0x0048F1C0",
-      "reason": "narrow-stack-param",
-      "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
-      "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
-      "test": "tests/native/test_AppContext_SetCompileScripts.py"
-    },
-    "AppContext_SetDebugText": {
+      "reason": "narrow-stack-param"
+     },
+     {
+      "name": "AppContext_SetDebugText",
       "address": "0x0048F1E0",
-      "reason": "narrow-stack-param",
-      "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
-      "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
-      "test": "tests/native/test_AppContext_SetDebugText.py"
-    },
-    "AppContext_SetDebugged": {
+      "reason": "narrow-stack-param"
+     },
+     {
+      "name": "AppContext_SetDebugged",
       "address": "0x0048F1A0",
-      "reason": "narrow-stack-param",
-      "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
-      "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
-      "test": "tests/native/test_AppContext_SetDebugged.py"
-    },
-    "AppContext_SetFullscreen": {
+      "reason": "narrow-stack-param"
+     },
+     {
+      "name": "AppContext_SetFullscreen",
       "address": "0x0048F120",
-      "reason": "narrow-stack-param",
-      "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
-      "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
-      "test": "tests/native/test_AppContext_SetFullscreen.py"
-    },
-    "AppContext_SetLightmapsUsed": {
+      "reason": "narrow-stack-param"
+     },
+     {
+      "name": "AppContext_SetLightmapsUsed",
       "address": "0x0048F240",
-      "reason": "narrow-stack-param",
-      "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
-      "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
-      "test": "tests/native/test_AppContext_SetLightmapsUsed.py"
-    },
-    "AppContext_SetTerrainLightmapsUsed": {
+      "reason": "narrow-stack-param"
+     },
+     {
+      "name": "AppContext_SetTerrainLightmapsUsed",
       "address": "0x0048F260",
-      "reason": "narrow-stack-param",
-      "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
-      "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
-      "test": "tests/native/test_AppContext_SetTerrainLightmapsUsed.py"
-    }
+      "reason": "narrow-stack-param"
+     }
+    ],
+    "note": "each of the six takes one narrow integer parameter (movsx eax, byte [esp+4] / movzx eax, word [esp+4]) and stores it to its own global; every one has a dedicated retail differential test in tests/native/ that sweeps values whose low byte differs from the full 32-bit value"
+   }
   },
-  "rejected_by_this_rule": [
-    "BoneObj_Load",
-    "Dirlight_Create",
-    "FlatWater_Create",
-    "Graph_Create",
-    "HumanAI_InitEvents",
-    "HumanCamera_FindHuman",
-    "HumanCamera_NextHuman",
-    "HumanCamera_PrevHuman",
-    "IntroScreen_Create",
-    "LightmapInfo_Create",
-    "List_AddHead",
-    "List_AddTail",
-    "List_InsertBefore",
-    "List_RemHead",
-    "Mem_Alloc",
-    "OffscreenBuffer_AllocPalette",
-    "SectorObject_FillMagicRefs",
-    "Sound_ListPush",
-    "SplinePath_CollectNodes"
-  ],
-  "rule": "guest-store-width",
-  "schema": 1
+  {
+   "activating": true,
+   "branch": "feat/wave3-polylist-delete",
+   "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop 838ed12fc and at this branch after merging it",
+   "result": {
+    "baseline_develop_commit": "1c421a70b",
+    "baseline_active_on_develop": 1706,
+    "active_after": 1707,
+    "newly_active": [
+     "PolyList_Delete"
+    ],
+    "newly_rejected": [],
+    "activation_hold_rejections": 27,
+    "note": "releasing one hold activates exactly one native; the rule set is unchanged",
+    "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop 1c421a70b and at this branch after merging it"
+   }
+  },
+  {
+   "activating": false,
+   "branch": "feat/ret-mask-holds",
+   "measured_with": "cmake configure (which runs tools/gen_src_bridge.py) at origin/develop 041a4a6c5 and again on this branch, then the generated build/gen/src_dispatch.c compared entry by entry",
+   "result": {
+    "baseline_develop_commit": "041a4a6c5",
+    "baseline_active_on_develop": 1707,
+    "active_after": 1707,
+    "newly_active": [],
+    "newly_rejected": [],
+    "ret_mask_zero_before": 1156,
+    "ret_mask_zero_after": 1156,
+    "note": "this rule changes what the return-value mask may be inferred from, not which bodies compile: all 85 body-inferred natives keep their mask through tools/ret_mask_holds.txt, so the active set and every mask are unchanged. The misdecompiled-ret-eax rejection is untouched, which is why turning the inference off did not activate the 50 bodies it was holding back."
+   }
+  }
+ ],
+ "records": {
+  "AppContext_SetCompileScripts": {
+   "address": "0x0048F1C0",
+   "reason": "narrow-stack-param",
+   "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
+   "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
+   "test": "tests/native/test_AppContext_SetCompileScripts.py"
+  },
+  "AppContext_SetDebugText": {
+   "address": "0x0048F1E0",
+   "reason": "narrow-stack-param",
+   "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
+   "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
+   "test": "tests/native/test_AppContext_SetDebugText.py"
+  },
+  "AppContext_SetDebugged": {
+   "address": "0x0048F1A0",
+   "reason": "narrow-stack-param",
+   "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
+   "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
+   "test": "tests/native/test_AppContext_SetDebugged.py"
+  },
+  "AppContext_SetFullscreen": {
+   "address": "0x0048F120",
+   "reason": "narrow-stack-param",
+   "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
+   "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
+   "test": "tests/native/test_AppContext_SetFullscreen.py"
+  },
+  "AppContext_SetLightmapsUsed": {
+   "address": "0x0048F240",
+   "reason": "narrow-stack-param",
+   "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
+   "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
+   "test": "tests/native/test_AppContext_SetLightmapsUsed.py"
+  },
+  "AppContext_SetTerrainLightmapsUsed": {
+   "address": "0x0048F260",
+   "reason": "narrow-stack-param",
+   "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
+   "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
+   "test": "tests/native/test_AppContext_SetTerrainLightmapsUsed.py"
+  }
+ },
+ "rejected_by_this_rule": [
+  "BoneObj_Load",
+  "Dirlight_Create",
+  "FlatWater_Create",
+  "Graph_Create",
+  "HumanAI_InitEvents",
+  "HumanCamera_FindHuman",
+  "HumanCamera_NextHuman",
+  "HumanCamera_PrevHuman",
+  "IntroScreen_Create",
+  "LightmapInfo_Create",
+  "List_AddHead",
+  "List_AddTail",
+  "List_InsertBefore",
+  "List_RemHead",
+  "Mem_Alloc",
+  "OffscreenBuffer_AllocPalette",
+  "SectorObject_FillMagicRefs",
+  "Sound_ListPush",
+  "SplinePath_CollectNodes"
+ ],
+ "rule": "guest-store-width",
+ "schema": 1
 }
