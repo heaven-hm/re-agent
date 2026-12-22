@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
- "reviewed_pr_commit": "b7cd77155",
- "review_base_commit": "03a353f4f",
+ "reviewed_pr_commit": "2347bba0b",
+ "review_base_commit": "b2f7ebe39",
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "scope": {
   "inventory": 1692,
@@ -2094,18 +2094,18 @@
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 35,
+     "diff_identical": 21,
      "diff_different": 0,
-     "diff_fault": 0,
+     "diff_fault": 1,
      "src_identical": 3,
      "src_different": 0,
      "src_fault": 0,
-     "oracle_ok": 36,
+     "oracle_ok": 22,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "",
-    "verified_cases": 38
+    "detail": "signal_14",
+    "verified_cases": 24
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -2136,12 +2136,12 @@
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 38"
+     "detail": "src cases: 25"
     },
     {
      "check": "retail_oracle_executed",
      "ok": true,
-     "detail": "oracle_ok: 36"
+     "detail": "oracle_ok: 22"
     },
     {
      "check": "ledger_status_matches",
@@ -2690,7 +2690,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
-    "review_commit": "03a353f4f",
+    "review_commit": "b2f7ebe39",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Flow_GetFps.py::test_Flow_GetFps",
     "source_inspected": true,
@@ -15161,7 +15161,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
-    "review_commit": "03a353f4f",
+    "review_commit": "b2f7ebe39",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Mission_GetFirst.py::test_Mission_GetFirst",
     "source_inspected": true,
@@ -77111,18 +77111,18 @@
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 10,
+     "diff_identical": 11,
      "diff_different": 0,
-     "diff_fault": 1,
+     "diff_fault": 0,
      "src_identical": 1,
      "src_different": 0,
      "src_fault": 0,
-     "oracle_ok": 10,
+     "oracle_ok": 11,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "signal_14",
-    "verified_cases": 11
+    "detail": "",
+    "verified_cases": 12
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -77158,7 +77158,7 @@
     {
      "check": "retail_oracle_executed",
      "ok": true,
-     "detail": "oracle_ok: 10"
+     "detail": "oracle_ok: 11"
     },
     {
      "check": "ledger_status_matches",
@@ -81391,18 +81391,18 @@
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 9,
+     "diff_identical": 8,
      "diff_different": 0,
-     "diff_fault": 0,
+     "diff_fault": 1,
      "src_identical": 3,
      "src_different": 0,
      "src_fault": 0,
-     "oracle_ok": 10,
+     "oracle_ok": 9,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "",
-    "verified_cases": 12
+    "detail": "signal_14",
+    "verified_cases": 11
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -81438,7 +81438,7 @@
     {
      "check": "retail_oracle_executed",
      "ok": true,
-     "detail": "oracle_ok: 10"
+     "detail": "oracle_ok: 9"
     },
     {
      "check": "ledger_status_matches",
@@ -85742,18 +85742,18 @@
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 11,
+     "diff_identical": 10,
      "diff_different": 0,
-     "diff_fault": 0,
+     "diff_fault": 1,
      "src_identical": 6,
      "src_different": 0,
      "src_fault": 0,
-     "oracle_ok": 16,
+     "oracle_ok": 15,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "",
-    "verified_cases": 17
+    "detail": "signal_14",
+    "verified_cases": 16
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -85789,7 +85789,7 @@
     {
      "check": "retail_oracle_executed",
      "ok": true,
-     "detail": "oracle_ok: 16"
+     "detail": "oracle_ok: 15"
     },
     {
      "check": "ledger_status_matches",
@@ -95213,7 +95213,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
-    "review_commit": "03a353f4f",
+    "review_commit": "b2f7ebe39",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal",
     "source_inspected": true,
@@ -95587,7 +95587,7 @@
    ],
    "manual_review": {
     "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
-    "review_commit": "03a353f4f",
+    "review_commit": "b2f7ebe39",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_misc.py::test_src_misc_Random_Int",
     "source_inspected": true,
@@ -95973,7 +95973,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
-    "review_commit": "03a353f4f",
+    "review_commit": "b2f7ebe39",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/test_new_active_functions.py::test_string_toupper",
     "source_inspected": true,
@@ -102705,7 +102705,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
-    "review_commit": "03a353f4f",
+    "review_commit": "b2f7ebe39",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Reader_Free.py::test_Reader_Free_real_block",
     "source_inspected": true,
@@ -107750,6 +107750,9 @@
     "tests/native/test_VirModel_Get.py::test_VirModel_Get_finds_third_model_at_0x48_stride",
     "tests/native/test_VirModel_Get.py::test_VirModel_Get_inserts_new_model_at_0x48_stride",
     "tests/native/test_VirModel_Get.py::test_VirModel_Get_uses_0x48_byte_record_stride",
+    "tests/native/test_VirModel_StrideRegression.py::test_VirModel_Get_lookup_uses_0x48_record_stride[index0]",
+    "tests/native/test_VirModel_StrideRegression.py::test_VirModel_Get_lookup_uses_0x48_record_stride[index1]",
+    "tests/native/test_VirModel_StrideRegression.py::test_VirModel_Get_lookup_uses_0x48_record_stride[index2]",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[virmodel/VirModel_Get-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[virmodel/VirModel_Get-2]",
@@ -107757,6 +107760,7 @@
    ],
    "test_files": [
     "tests/native/test_VirModel_Get.py",
+    "tests/native/test_VirModel_StrideRegression.py",
     "tests/test_active_catalog_parity.py",
     "tests/test_all_active_functions.py",
     "tests/test_unicorn_parity.py"
@@ -107766,6 +107770,9 @@
     "tests/native/test_VirModel_Get.py::test_VirModel_Get_finds_third_model_at_0x48_stride": "handwritten",
     "tests/native/test_VirModel_Get.py::test_VirModel_Get_inserts_new_model_at_0x48_stride": "handwritten",
     "tests/native/test_VirModel_Get.py::test_VirModel_Get_uses_0x48_byte_record_stride": "handwritten",
+    "tests/native/test_VirModel_StrideRegression.py::test_VirModel_Get_lookup_uses_0x48_record_stride[index0]": "handwritten",
+    "tests/native/test_VirModel_StrideRegression.py::test_VirModel_Get_lookup_uses_0x48_record_stride[index1]": "handwritten",
+    "tests/native/test_VirModel_StrideRegression.py::test_VirModel_Get_lookup_uses_0x48_record_stride[index2]": "handwritten",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[virmodel/VirModel_Get-1]": "generic_sweep",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[virmodel/VirModel_Get-2]": "generic_sweep",
@@ -107774,19 +107781,23 @@
    "fixture_markers": {
     "setup": [
      "tests/native/test_VirModel_Get.py",
+     "tests/native/test_VirModel_StrideRegression.py",
      "tests/test_all_active_functions.py"
     ],
     "mem": [
-     "tests/native/test_VirModel_Get.py"
+     "tests/native/test_VirModel_Get.py",
+     "tests/native/test_VirModel_StrideRegression.py"
     ],
     "watch": [
      "tests/native/test_VirModel_Get.py"
     ],
     "fakes": [
-     "tests/native/test_VirModel_Get.py"
+     "tests/native/test_VirModel_Get.py",
+     "tests/native/test_VirModel_StrideRegression.py"
     ],
     "direct_check": [
      "tests/native/test_VirModel_Get.py",
+     "tests/native/test_VirModel_StrideRegression.py",
      "tests/test_all_active_functions.py"
     ],
     "memory_assert": [
@@ -107807,15 +107818,15 @@
      "diff_identical": 0,
      "diff_different": 0,
      "diff_fault": 4,
-     "src_identical": 4,
+     "src_identical": 7,
      "src_different": 0,
      "src_fault": 0,
-     "oracle_ok": 4,
+     "oracle_ok": 7,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
     "detail": "signal_10",
-    "verified_cases": 4
+    "verified_cases": 7
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -107841,17 +107852,17 @@
     {
      "check": "test_nodes_exist",
      "ok": true,
-     "detail": "8 nodes in 4 files (4 existing)"
+     "detail": "11 nodes in 5 files (5 existing)"
     },
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 8"
+     "detail": "src cases: 11"
     },
     {
      "check": "retail_oracle_executed",
      "ok": true,
-     "detail": "oracle_ok: 4"
+     "detail": "oracle_ok: 7"
     },
     {
      "check": "ledger_status_matches",
@@ -122521,18 +122532,18 @@
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 13,
+     "diff_identical": 12,
      "diff_different": 0,
-     "diff_fault": 1,
+     "diff_fault": 2,
      "src_identical": 2,
      "src_different": 0,
      "src_fault": 1,
-     "oracle_ok": 14,
+     "oracle_ok": 13,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_10",
-    "verified_cases": 15
+    "detail": "signal_14",
+    "verified_cases": 14
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -122568,7 +122579,7 @@
     {
      "check": "retail_oracle_executed",
      "ok": true,
-     "detail": "oracle_ok: 14"
+     "detail": "oracle_ok: 13"
     },
     {
      "check": "ledger_status_matches",
@@ -136128,7 +136139,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
-    "review_commit": "03a353f4f",
+    "review_commit": "b2f7ebe39",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Param_RGB.py::test_Param_RGB",
     "source_inspected": true,
@@ -160777,7 +160788,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
-    "review_commit": "03a353f4f",
+    "review_commit": "b2f7ebe39",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_HeightMap_Delete.py::test_HeightMap_Delete",
     "source_inspected": true,
@@ -168711,18 +168722,18 @@
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 13,
+     "diff_identical": 12,
      "diff_different": 0,
-     "diff_fault": 3,
+     "diff_fault": 4,
      "src_identical": 3,
      "src_different": 0,
      "src_fault": 0,
-     "oracle_ok": 14,
+     "oracle_ok": 13,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
     "detail": "signal_14",
-    "verified_cases": 16
+    "verified_cases": 15
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -168758,7 +168769,7 @@
     {
      "check": "retail_oracle_executed",
      "ok": true,
-     "detail": "oracle_ok: 14"
+     "detail": "oracle_ok: 13"
     },
     {
      "check": "ledger_status_matches",
@@ -175768,18 +175779,18 @@
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 6,
+     "diff_identical": 5,
      "diff_different": 0,
-     "diff_fault": 0,
+     "diff_fault": 1,
      "src_identical": 0,
      "src_different": 0,
      "src_fault": 0,
-     "oracle_ok": 5,
+     "oracle_ok": 4,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "",
-    "verified_cases": 6
+    "detail": "signal_14",
+    "verified_cases": 5
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -175815,7 +175826,7 @@
     {
      "check": "retail_oracle_executed",
      "ok": true,
-     "detail": "oracle_ok: 5"
+     "detail": "oracle_ok: 4"
     },
     {
      "check": "ledger_status_matches",
@@ -179324,18 +179335,18 @@
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 9,
+     "diff_identical": 8,
      "diff_different": 0,
-     "diff_fault": 0,
+     "diff_fault": 1,
      "src_identical": 1,
      "src_different": 0,
      "src_fault": 0,
-     "oracle_ok": 9,
+     "oracle_ok": 8,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "",
-    "verified_cases": 10
+    "detail": "signal_14",
+    "verified_cases": 9
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -179371,7 +179382,7 @@
     {
      "check": "retail_oracle_executed",
      "ok": true,
-     "detail": "oracle_ok: 9"
+     "detail": "oracle_ok: 8"
     },
     {
      "check": "ledger_status_matches",
@@ -186871,7 +186882,7 @@
    "reason": "A genuine retail differential needs the oracle to stub the Win32 import region; a per-function fixture alone cannot fix an unmapped import call.",
    "manual_review": {
     "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
-    "review_commit": "03a353f4f",
+    "review_commit": "b2f7ebe39",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_menu.py::test_src_menu_MenuManager_PlayMusic",
     "source_inspected": true,

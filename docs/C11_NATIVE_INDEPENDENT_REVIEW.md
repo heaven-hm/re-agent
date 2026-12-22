@@ -5,8 +5,8 @@ runtime-executed functions in the 1692-function active native
 inventory (1425 carry retail oracle evidence).
 
 - Reviewer: SubQ Savant 1.4 Free (AI agent, OpenCode)
-- Reviewed PR commit: `b7cd77155`
-- Review base commit: `03a353f4f`
+- Reviewed PR commit: `2347bba0b`
+- Review base commit: `b2f7ebe39`
 - Retail executable SHA-256: `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 
 ## Scope
