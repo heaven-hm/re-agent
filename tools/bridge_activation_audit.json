@@ -1,0 +1,41 @@
+{
+  "activating": false,
+  "branch": "fix/bridge-guest-store-width",
+  "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in a throwaway worktree, at origin/develop and again with PR #60's cast rule applied on top",
+  "measurement": {
+    "develop_tree_active_after": 1694,
+    "develop_tree_active_before": 1694,
+    "newly_rejected_under_pr60": [
+      "List_AddHead",
+      "List_RemHead",
+      "Sound_ListPush"
+    ],
+    "note": "this rule only rejects; on the develop tree the 19 affected files were already rejected by multi-level-ptr and are now rejected earlier with the accurate reason",
+    "with_pr60_cast_rule_active_after": 1727,
+    "with_pr60_cast_rule_active_before": 1730
+  },
+  "records": {},
+  "rejected_by_this_rule": [
+    "BoneObj_Load",
+    "Dirlight_Create",
+    "FlatWater_Create",
+    "Graph_Create",
+    "HumanAI_InitEvents",
+    "HumanCamera_FindHuman",
+    "HumanCamera_NextHuman",
+    "HumanCamera_PrevHuman",
+    "IntroScreen_Create",
+    "LightmapInfo_Create",
+    "List_AddHead",
+    "List_AddTail",
+    "List_InsertBefore",
+    "List_RemHead",
+    "Mem_Alloc",
+    "OffscreenBuffer_AllocPalette",
+    "SectorObject_FillMagicRefs",
+    "Sound_ListPush",
+    "SplinePath_CollectNodes"
+  ],
+  "rule": "guest-store-width",
+  "schema": 1
+}
