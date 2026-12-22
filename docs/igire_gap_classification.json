@@ -1,8 +1,8 @@
 {
  "summary": {
-  "count": 275,
-  "no_test": 201,
-  "partially_tested": 66,
+  "count": 272,
+  "no_test": 199,
+  "partially_tested": 65,
   "differentially_tested": 8
  },
  "targets": [
@@ -140,12 +140,6 @@
   },
   {
    "name": "BinocularHolder_Changed",
-   "classification": "NO_TEST",
-   "ledger_status": "fault",
-   "igire_classification": "IGIRE_MENTION"
-  },
-  {
-   "name": "BinocularOverlay_Delete",
    "classification": "NO_TEST",
    "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
@@ -338,12 +332,6 @@
   },
   {
    "name": "ComputerObjectives_OnTab",
-   "classification": "NO_TEST",
-   "ledger_status": "fault",
-   "igire_classification": "IGIRE_MENTION"
-  },
-  {
-   "name": "ComputerTextItem_Delete",
    "classification": "NO_TEST",
    "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
@@ -1114,12 +1102,6 @@
    "name": "Qvm_OpPushB",
    "classification": "NO_TEST",
    "ledger_status": "fault",
-   "igire_classification": "IGIRE_MENTION"
-  },
-  {
-   "name": "Qvm_OpPushM",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {

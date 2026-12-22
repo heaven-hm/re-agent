@@ -25,8 +25,8 @@ No IGI-RE EU address or expected value is treated as US evidence: every US test 
 - Target functions: **1102**
 - Targets referenced by IGI-RE tests (direct or mention): **1039 / 1102**
 - Targets with an IGI-RE direct differential test: **507 / 1102**
-- Targets with a dedicated US test file now: **827 / 1102**
-- Remaining gaps (no dedicated US test file): **275**
+- Targets with a dedicated US test file now: **830 / 1102**
+- Remaining gaps (no dedicated US test file): **272**
 - IGI-RE-direct targets with a US test file: **368**; direct gaps: **139**
 
 ### IGI-RE reference classification
@@ -42,8 +42,8 @@ No IGI-RE EU address or expected value is treated as US evidence: every US test 
 | Classification | Targets |
 |---|---:|
 | ADAPTED_FIXTURE_OR_DEDICATED_FIXTURE | 1 |
-| DEDICATED_US_TEST | 22 |
-| GAP | 275 |
+| DEDICATED_US_TEST | 25 |
+| GAP | 272 |
 | GENERIC_ARGUMENT_SWEEP | 804 |
 
 ## Reuse gaps by target
@@ -75,7 +75,6 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `Asm_NextToken` | IGIRE_MENTION | — | src/qasm/asm.c<br>src/qvm/qvmasm.c<br>src/script/asm.c |
 | `BandFilter_Delete` | IGIRE_DIRECT_TEST | tests/test_bonemesh_camfilter.py::test_band_delete | src/bonemesh/camfilter.c |
 | `BinocularHolder_Changed` | IGIRE_MENTION | — | src/binocular/overlay.c<br>src/statgun/binocular.c |
-| `BinocularOverlay_Delete` | IGIRE_MENTION | — | src/binocular/overlay.c |
 | `BoneMagicObj_Delete` | IGIRE_DIRECT_TEST | tests/test_freecam_bonemagic.py::test_delete | src/freecam/bonemagic.c |
 | `BoneMagicObj_ReadArgs` | IGIRE_DIRECT_TEST | tests/test_freecam_bonemagic.py::test_read_args | src/freecam/bonemagic.c |
 | `BoneObj_AnimFreeCB` | IGIRE_MENTION | — | src/boneobj/boneobj.c |
@@ -108,7 +107,6 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `ComputerObjective_Close` | IGIRE_MENTION | — | src/computer/objective.c<br>src/flow/modules.c |
 | `ComputerObjectives_New` | IGIRE_MENTION | — | src/compmap/compmap.h<br>src/compmap/menu.c<br>src/compmap/objectives.c |
 | `ComputerObjectives_OnTab` | IGIRE_MENTION | — | src/compmap/objectives.c |
-| `ComputerTextItem_Delete` | IGIRE_MENTION | — | src/compmap/item.c |
 | `Computer_Delete` | IGIRE_DIRECT_TEST | tests/test_comprun_computer.py::test_delete | src/comprun/computer.c<br>src/humanplayer/humanplayer.c |
 | `ConditionalContainer_Changed` | IGIRE_DIRECT_TEST | tests/test_mission_container.py::test_changed | src/mission/conditionalcontainer.c |
 | `ConditionalContainer_Close` | IGIRE_MENTION | — | src/flow/modules.c<br>src/levelflow/condcontainer.c |
@@ -237,7 +235,6 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `Qvm_Free` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_free | src/qvm/qvm.c<br>src/script/script.c |
 | `Qvm_OpNotImplemented` | IGIRE_MENTION | — | src/qasm/dis.c<br>src/qvm/qvm.c |
 | `Qvm_OpPushB` | IGIRE_MENTION | — | src/qsc/qvmop.c<br>src/qvm/qvm.c |
-| `Qvm_OpPushM` | IGIRE_MENTION | — | src/qsc/qvmop.c<br>src/qvm/qvm.c |
 | `Qvm_OpPushW` | IGIRE_MENTION | — | src/qsc/qvmop.c<br>src/qvm/qvm.c |
 | `RainObj_AllocDrops` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_param_changed | src/cutscene/rain.c |
 | `RainObj_QueueDraw` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_queue_draw | src/cutscene/rain.c |
@@ -418,7 +415,7 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `BinocularHolder_Changed` | IGIRE_MENTION | — | — | GAP |
 | `BinocularHolder_Create` | IGIRE_MENTION | — | `tests/native/test_BinocularHolder_Create.py` | GENERIC_ARGUMENT_SWEEP |
 | `BinocularHolder_GetParams` | IGIRE_MENTION | — | `tests/native/test_BinocularHolder_GetParams.py` | GENERIC_ARGUMENT_SWEEP |
-| `BinocularOverlay_Delete` | IGIRE_MENTION | — | — | GAP |
+| `BinocularOverlay_Delete` | IGIRE_MENTION | — | `tests/native/test_BinocularOverlay_Delete.py` | DEDICATED_US_TEST |
 | `BinocularOverlay_SetDir` | IGIRE_MENTION | — | `tests/native/test_BinocularOverlay_SetDir.py` | GENERIC_ARGUMENT_SWEEP |
 | `Binocular_Close` | IGIRE_MENTION | — | `tests/native/test_Binocular_Close.py` | GENERIC_ARGUMENT_SWEEP |
 | `Body_AllocForces` | IGIRE_MENTION | — | `tests/native/test_Body_AllocForces.py` | GENERIC_ARGUMENT_SWEEP |
@@ -519,7 +516,7 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `ComputerObjectives_Shutdown` | IGIRE_MENTION | — | `tests/native/test_ComputerObjectives_Shutdown.py` | GENERIC_ARGUMENT_SWEEP |
 | `ComputerStartup_SetCallback` | IGIRE_DIRECT_TEST | tests/test_computer_startup.py::test_set_callback | `tests/native/test_ComputerStartup_SetCallback.py` | GENERIC_ARGUMENT_SWEEP |
 | `ComputerStartup_Start` | IGIRE_DIRECT_TEST | tests/test_computer_startup.py::test_start | `tests/native/test_ComputerStartup_Start.py` | GENERIC_ARGUMENT_SWEEP |
-| `ComputerTextItem_Delete` | IGIRE_MENTION | — | — | GAP |
+| `ComputerTextItem_Delete` | IGIRE_MENTION | — | `tests/native/test_ComputerTextItem_Delete.py` | DEDICATED_US_TEST |
 | `ComputerTextItem_Shutdown` | IGIRE_MENTION | — | `tests/native/test_ComputerTextItem_Shutdown.py` | GENERIC_ARGUMENT_SWEEP |
 | `Computer_Close` | IGIRE_DIRECT_TEST | tests/test_comprun_computer.py::test_close | `tests/native/test_Computer_Close.py` | GENERIC_ARGUMENT_SWEEP |
 | `Computer_Delete` | IGIRE_DIRECT_TEST | tests/test_comprun_computer.py::test_delete | — | GAP |
@@ -1105,7 +1102,7 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `Qvm_OpPush0` | IGIRE_MENTION | — | `tests/native/test_Qvm_OpPush0.py` | DEDICATED_US_TEST |
 | `Qvm_OpPush1` | IGIRE_MENTION | — | `tests/native/test_Qvm_OpPush1.py` | DEDICATED_US_TEST |
 | `Qvm_OpPushB` | IGIRE_MENTION | — | — | GAP |
-| `Qvm_OpPushM` | IGIRE_MENTION | — | — | GAP |
+| `Qvm_OpPushM` | IGIRE_MENTION | — | `tests/native/test_Qvm_OpPushM.py` | DEDICATED_US_TEST |
 | `Qvm_OpPushW` | IGIRE_MENTION | — | — | GAP |
 | `Qvm_Pop` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_pop<br>tests/test_qvm.py::test_qvm_pop_word_types | `tests/native/test_Qvm_Pop.py` | DEDICATED_US_TEST |
 | `Qvm_PushAddress` | IGIRE_MENTION | — | `tests/native/test_Qvm_PushAddress.py` | DEDICATED_US_TEST |

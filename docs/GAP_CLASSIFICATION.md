@@ -1,6 +1,6 @@
-# IGI gap classification (275 remaining target functions)
+# IGI gap classification (272 remaining target functions)
 
-Summary: **275** targets; **8** DIFFERENTIALLY_TESTED (retail oracle reached via aggregate tests); **66** PARTIALLY_TESTED (recompiled guest only); **201** NO_TEST.
+Summary: **272** targets; **8** DIFFERENTIALLY_TESTED (retail oracle reached via aggregate tests); **65** PARTIALLY_TESTED (recompiled guest only); **199** NO_TEST.
 
 ## DIFFERENTIALLY_TESTED
 
@@ -58,7 +58,6 @@ Summary: **275** targets; **8** DIFFERENTIALLY_TESTED (retail oracle reached via
 - `Pool_Init`
 - `PtrList_New`
 - `QTaskList_New`
-- `Qvm_OpPushM`
 - `RainObj_AllocDrops`
 - `RocketPod_ParseArgs`
 - `Script_EvalConst`
@@ -100,7 +99,6 @@ Summary: **275** targets; **8** DIFFERENTIALLY_TESTED (retail oracle reached via
 - `Asm_NextToken`
 - `BandFilter_Delete`
 - `BinocularHolder_Changed`
-- `BinocularOverlay_Delete`
 - `BoneMagicObj_Delete`
 - `BoneObj_AnimFreeCB`
 - `BoneObj_DeleteBlendNode`
@@ -127,7 +125,6 @@ Summary: **275** targets; **8** DIFFERENTIALLY_TESTED (retail oracle reached via
 - `ComputerObjective_Changed`
 - `ComputerObjective_Close`
 - `ComputerObjectives_OnTab`
-- `ComputerTextItem_Delete`
 - `Computer_Delete`
 - `ConditionalContainer_Changed`
 - `ConditionalContainer_Close`
