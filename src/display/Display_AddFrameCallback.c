@@ -18,6 +18,7 @@
 uint32_t Display_AddFrameCallback(uint32_t callback)
 {
   rt_native_method_enter(0x004916C0u, "Display_AddFrameCallback", 1u, (uint64_t)(uint32_t)(callback));
-  Display_AddCallback(callback, ((void *)igi_ptr((uintptr_t)((int32_t *)&globalData_00bcae00))));
-  return 0;
+  /* Retail pushes the table head and this argument, calls <callee> and returns, so
+   * eax is the pool slot the callee handed back -- not a value of this body's own. */
+  return Display_AddCallback(callback, ((void *)igi_ptr((uintptr_t)((int32_t *)&globalData_00bcae00))));
 }
