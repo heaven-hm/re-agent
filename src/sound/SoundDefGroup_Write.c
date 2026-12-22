@@ -55,7 +55,7 @@ void SoundDefGroup_Write(SoundDefGroup * soundDefGroup, SoundWriteArg * soundWri
         charValue1 = *charPtr8;
         charPtr8 = charPtr9;
       } while (charValue1 != '\0');
-      charPtr8 = charPtr10 - listEvent;
+      charPtr8 = charPtr10 + -listEvent;
       charPtr10 = charPtr9 + -1;
       for (uintValue5 = listEvent >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
         *(uint32_t *)charPtr10 = *(uint32_t *)charPtr8;
@@ -92,7 +92,7 @@ void SoundDefGroup_Write(SoundDefGroup * soundDefGroup, SoundWriteArg * soundWri
     charValue1 = *charPtr8;
     charPtr8 = charPtr9;
   } while (charValue1 != '\0');
-  charPtr8 = charPtr10 - listEvent;
+  charPtr8 = charPtr10 + -listEvent;
   charPtr10 = charPtr9 + -1;
   for (uintValue5 = listEvent >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)charPtr10 = *(uint32_t *)charPtr8;
@@ -127,7 +127,7 @@ void SoundDefGroup_Write(SoundDefGroup * soundDefGroup, SoundWriteArg * soundWri
       charValue1 = *charPtr8;
       charPtr8 = charPtr9;
     } while (charValue1 != '\0');
-    charPtr8 = charPtr10 - listEvent;
+    charPtr8 = charPtr10 + -listEvent;
     charPtr10 = charPtr9 + -1;
     for (uintValue5 = listEvent >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
       *(uint32_t *)charPtr10 = *(uint32_t *)charPtr8;
@@ -196,7 +196,7 @@ void SoundDefGroup_Write(SoundDefGroup * soundDefGroup, SoundWriteArg * soundWri
     charValue1 = *charPtr8;
     charPtr8 = charPtr9;
   } while (charValue1 != '\0');
-  charPtr8 = charPtr10 - listEvent;
+  charPtr8 = charPtr10 + -listEvent;
   charPtr10 = charPtr9 + -1;
   for (uintValue5 = listEvent >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)charPtr10 = *(uint32_t *)charPtr8;

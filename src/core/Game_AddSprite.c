@@ -68,7 +68,7 @@ label_00416a14:
     name = bytePtr8;
   } while (byteValue1 != 0);
   uintValue4 = ~uintValue4;
-  bytePtr8 = bytePtr8 - uintValue4;
+  bytePtr8 = bytePtr8 + -uintValue4;
   bytePtr2 = (uint8_t *)(&globalData_0057b1a8 + intValue6 * 0xc);
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)bytePtr2 = *(uint32_t *)bytePtr8;

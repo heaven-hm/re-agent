@@ -90,7 +90,7 @@ void VarString_Bind(VarString * varString, Task * task2)
           charPtr7 = charPtr9;
         } while (mode != '\0');
         uintValue3 = ~uintValue3;
-        charPtr7 = charPtr9 - uintValue3;
+        charPtr7 = charPtr9 + -uintValue3;
         charPtr9 = localVar_500;
         for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
           *(uint32_t *)charPtr9 = *(uint32_t *)charPtr7;
@@ -120,7 +120,7 @@ void VarString_Bind(VarString * varString, Task * task2)
         charPtr7 = charPtr9;
       } while (mode != '\0');
       uintValue3 = ~uintValue3;
-      charPtr7 = charPtr9 - uintValue3;
+      charPtr7 = charPtr9 + -uintValue3;
       charPtr9 = charPtr5;
       for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
         *(uint32_t *)charPtr9 = *(uint32_t *)charPtr7;
@@ -195,7 +195,7 @@ void VarString_Bind(VarString * varString, Task * task2)
     charPtr5 = charPtr7;
   } while (mode != '\0');
   uintValue3 = ~uintValue3;
-  charPtr5 = charPtr7 - uintValue3;
+  charPtr5 = charPtr7 + -uintValue3;
   charPtr7 = (char *)vector[1];
   for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr7 = *(uint32_t *)charPtr5;

@@ -43,7 +43,7 @@ uint32_t Direct3D_ListDeviceCB(char * desc, uint32_t name, uint32_t * dev, int32
       desc = charPtr8;
     } while (charValue2 != '\0');
     uintValue4 = ~uintValue4;
-    ptrVal7 = (int32_t *)(charPtr8 - uintValue4);
+    ptrVal7 = (int32_t *)(charPtr8 + -uintValue4);
     ptrVal10 = ptrVal1 + 0x13e;
     for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
       *ptrVal10 = *ptrVal7;

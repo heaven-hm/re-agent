@@ -47,7 +47,7 @@ VirModel * VirModel_Add(const char * text)
     name = charPtr5;
   } while (charValue1 != '\0');
   uintValue3 = ~uintValue3;
-  charPtr5 = charPtr5 - uintValue3;
+  charPtr5 = charPtr5 + -uintValue3;
   entryOffset2 = &globalData_00a443b4 + globalData_00a4edec * 0x48;
   for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)entryOffset2 = *(uint32_t *)charPtr5;

@@ -54,7 +54,7 @@ void ScrollListBox_AddItem(const char * text2, int intValue)
     text = charPtr8;
   } while (charValue2 != '\0');
   uintValue5 = ~uintValue5;
-  ptrVal7 = (int32_t *)(charPtr8 - uintValue5);
+  ptrVal7 = (int32_t *)(charPtr8 + -uintValue5);
   for (uintValue6 = uintValue5 >> 2; ptrVal9 = ptrVal9 + 1, uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *ptrVal9 = *ptrVal7;
     ptrVal7 = ptrVal7 + 1;

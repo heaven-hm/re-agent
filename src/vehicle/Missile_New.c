@@ -94,7 +94,7 @@ int32_t Missile_New(uint32_t parent, int32_t owner, int32_t target, double * pos
     model = charPtr12;
   } while (mode != '\0');
   uintValue9 = ~uintValue9;
-  charPtr12 = charPtr12 - uintValue9;
+  charPtr12 = charPtr12 + -uintValue9;
   charPtr14 = (char *)(intValue7 + 0x154);
   for (uintValue10 = uintValue9 >> 2; uintValue10 != 0; uintValue10 = uintValue10 - 1) {
     *(uint32_t *)charPtr14 = *(uint32_t *)charPtr12;

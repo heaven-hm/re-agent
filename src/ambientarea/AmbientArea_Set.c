@@ -58,7 +58,7 @@ void AmbientArea_Set(AmbientArea * ambientArea, const Vec3d * pos, const Matrix 
     sounds = charPtr5;
   } while (charValue1 != '\0');
   uintValue3 = ~uintValue3;
-  charPtr5 = charPtr5 - uintValue3;
+  charPtr5 = charPtr5 + -uintValue3;
   charPtr7 = (char *)(valueA + 0x94);
   for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr7 = *(uint32_t *)charPtr5;

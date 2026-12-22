@@ -57,7 +57,7 @@ uint32_t Display_InitDirectDraw(void)
         charPtr8 = charPtr9;
       } while (charValue1 != '\0');
       uintValue4 = ~uintValue4;
-      charPtr8 = charPtr9 - uintValue4;
+      charPtr8 = charPtr9 + -uintValue4;
       charPtr9 = (char *)(intValue7 + intValue3) + 0x80;
       for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
         *(uint32_t *)charPtr9 = *(uint32_t *)charPtr8;
@@ -80,7 +80,7 @@ uint32_t Display_InitDirectDraw(void)
         charPtr8 = charPtr9;
       } while (charValue1 != '\0');
       uintValue4 = ~uintValue4;
-      charPtr8 = charPtr9 - uintValue4;
+      charPtr8 = charPtr9 + -uintValue4;
       charPtr9 = (char *)(intValue7 + intValue3);
       for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
         *(uint32_t *)charPtr9 = *(uint32_t *)charPtr8;

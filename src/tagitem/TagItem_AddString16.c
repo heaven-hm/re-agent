@@ -39,7 +39,7 @@ TagItem * TagItem_AddString16(Task * task, const char * text, const char * text2
     charPtr5 = charPtr6;
   } while (charValue1 != '\0');
   uintValue3 = ~uintValue3;
-  charPtr5 = charPtr6 - uintValue3;
+  charPtr5 = charPtr6 + -uintValue3;
   charPtr6 = (char *)(intValue2 + 0x20);
   for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr6 = *(uint32_t *)charPtr5;
@@ -61,7 +61,7 @@ TagItem * TagItem_AddString16(Task * task, const char * text, const char * text2
     value = charPtr5;
   } while (charValue1 != '\0');
   uintValue3 = ~uintValue3;
-  charPtr5 = charPtr5 - uintValue3;
+  charPtr5 = charPtr5 + -uintValue3;
   charPtr6 = (char *)(intValue2 + 0x124);
   for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr6 = *(uint32_t *)charPtr5;

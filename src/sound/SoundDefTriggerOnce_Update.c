@@ -145,7 +145,7 @@ label_004ea20d:
           bytePtr14 = bytePtr17;
         } while (byteValue6 != 0);
         infoEvent = ~infoEvent;
-        bytePtr14 = bytePtr17 - infoEvent;
+        bytePtr14 = bytePtr17 + -infoEvent;
         bytePtr17 = (uint8_t *)(text + 0x103);
         for (uintValue11 = infoEvent >> 2; uintValue11 != 0; uintValue11 = uintValue11 - 1) {
           *(uint32_t *)bytePtr17 = *(uint32_t *)bytePtr14;
