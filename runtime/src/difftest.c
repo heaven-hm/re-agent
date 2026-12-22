@@ -101,7 +101,9 @@ static void restore_snap(const MemRegionSnap *s)
  * fall back to the 10 s default, which is four orders of magnitude above a real
  * recovered function and therefore only reachable by a genuine runaway. Kept
  * outside the POSIX fault-handler block so the WATCHDOG query still compiles
- * where the timer is a no-op. */
+ * where the timer is a no-op. On such a host (mingw64) the guard cannot be
+ * armed at all, so WATCHDOG_STATS reports armed=0 and its trips=0 means "not
+ * enforced", never "nothing ran away". */
 #define WATCHDOG_DEFAULT_MS 10000u
 #define WATCHDOG_MAX_MS 600000u
 static unsigned watchdog_budget_ms(void)
@@ -155,17 +157,47 @@ static double host_load_1m(void)
 static void record_watchdog_trip(int phase, double started_ms, int sig)
 {
     double elapsed = monotonic_ms() - started_ms;
+    const char *clock = "wall";
     g_watchdog_trips++;
+#if defined(SIGPROF)
+    if (sig == SIGPROF)
+        clock = "cpu";
+#else
+    (void)sig;
+#endif
     snprintf(g_watchdog_last, sizeof(g_watchdog_last),
              "WATCHDOG_TRIPPED phase=%s clock=%s budget_ms=%u elapsed_ms=%.1f load1=%.2f",
-             phase == 1 ? "src" : "oracle", sig == SIGPROF ? "cpu" : "wall",
+             phase == 1 ? "src" : "oracle", clock,
              watchdog_budget_ms(), elapsed, host_load_1m());
 }
 
-/* SIGPROF = the CPU budget was consumed; SIGALRM = the wall-clock ceiling. */
+/* SIGPROF = the CPU budget was consumed; SIGALRM = the wall-clock ceiling. The
+ * names are guarded because a host without POSIX interval timers (mingw64)
+ * defines neither; it can never deliver one, hence watchdog_armed() below. */
 static int watchdog_signal(int sig)
 {
-    return sig == SIGPROF || sig == SIGALRM;
+    int hit = 0;
+#if defined(SIGPROF)
+    if (sig == SIGPROF)
+        hit = 1;
+#endif
+#if defined(SIGALRM)
+    if (sig == SIGALRM)
+        hit = 1;
+#endif
+    (void)sig;
+    return hit;
+}
+
+/* 0 where the guard cannot be installed, so a consumer never reads "trips=0" on
+ * such a host as "no call ran away": the budget was not enforced at all. */
+static unsigned watchdog_armed(void)
+{
+#if !defined(_WIN32)
+    return 1;
+#else
+    return 0;
+#endif
 }
 
 static unsigned watchdog_trips(void)
@@ -507,8 +539,8 @@ static int stdio_loop(Ctx *c)
             continue;
         }
         if (strcmp(line, "WATCHDOG_STATS") == 0) {
-            printf("WATCHDOG_STATS trips=%u load1=%.2f last=%s\n", watchdog_trips(),
-                   host_load_1m(), watchdog_last_trip());
+            printf("WATCHDOG_STATS trips=%u load1=%.2f armed=%u last=%s\n", watchdog_trips(),
+                   host_load_1m(), watchdog_armed(), watchdog_last_trip());
             continue;
         }
         if (strcmp(line, "LIST") == 0) {
