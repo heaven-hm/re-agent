@@ -523,6 +523,24 @@ seeded operand, not that the two sides agree. Agreement on zero is the failure m
 keeps rediscovering -- it is the docs' own trap #4 arriving through the return register instead
 of through memory.
 
+### Before calling a fault a body defect, seed every hop the body walks
+
+Four natives in this lane were recorded as body defects and were the fixture's:
+`Terminal_Use`, `Switch_Press` (batch 2, identical sentinels), `Sprite_SetFixed` (batch 5,
+watched offset four bytes short), `HitZone_ClearHit` (batch 5, second pointer hop left zero)
+and `Direct3D_ResetLists`/`RenderQueue_Add`/`TransparencyList_Start` (batch 8, a `globalData_`
+slot read as an address). The two signals are indistinguishable from the outside — a
+`signal_10` on a native whose *named* fields are all seeded — so the order of work is:
+
+1. List every load the body performs, in order, including the ones inside a `globalData_...`
+   macro or an `igi_guest_ptr(igi_ptr(...))` round trip.
+2. Seed each hop with a distinct, non-zero real address, and the fields it dereferences.
+3. Re-run. Only a fault that survives every hop seeded is evidence about the body.
+
+A fault on a fully-seeded input is a real finding and belongs in the verdict; a fault on a
+partially-seeded one is a fixture that has not been finished, and recording it as a body
+defect costs the next lane a wasted investigation.
+
 ### Four measured ways a second mutation fails to mean anything
 
 The second mutation (branch vs address) is only evidence when it can *distinguish* the
