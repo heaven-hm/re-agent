@@ -458,6 +458,109 @@ def body_returns_only_zero(text: str, name: str) -> bool:
     return all(_is_zero(expr) for expr in re.findall(r"\breturn\b([^;]*);", body))
 
 
+TOOLS_INPUT_LITERAL = re.compile(r'"tools/([A-Za-z0-9_./\-]+)"')
+TOOLS_INPUT_PATHJOIN = re.compile(r'Path\(\s*"tools"\s*\)\s*/\s*"([A-Za-z0-9_.\-]+)"')
+
+
+def declared_tool_inputs(root: Path) -> dict[str, list[str]]:
+    """Files under ``tools/`` that the tooling names in a string, and who names them.
+
+    Found by literal, which is the point: a gate that reads a file must name it somewhere,
+    and a name in the source that is not in the tree is the failure this check exists for.
+    """
+    found: dict[str, list[str]] = {}
+    tools_dir = root / "tools"
+    if not tools_dir.is_dir():
+        return found
+    for script in sorted(tools_dir.glob("*.py")):
+        text = script.read_text(errors="replace")
+        for path in TOOLS_INPUT_LITERAL.findall(text) + TOOLS_INPUT_PATHJOIN.findall(text):
+            rel = "tools/" + path
+            if "." not in Path(rel).name:
+                continue  # a directory, not an input file
+            found.setdefault(rel, []).append(script.name)
+    return found
+
+
+def check_declared_inputs(root: Path):
+    """Every file the tooling names under tools/ must exist in the tree, not just on disk.
+
+    This is the class fix for a mistake made three times: `.gitignore` carries a blanket
+    `*.txt`, so a data file a check reads can exist on the machine, be used by every local
+    run, and never be in the commit. `tools/zero_argument_held_natives.txt` landed alone
+    that way and turned develop red for everyone, and the red named a missing file rather
+    than the rule that hid it.
+
+    The check takes the file names from the tooling's own source, requires each on disk and
+    -- where the root is a git checkout -- in ``HEAD``, and reports the ignore rule that
+    hides it when there is one.
+    """
+    title = "Every file the tooling reads under tools/ exists in the tree"
+    inputs = declared_tool_inputs(root)
+    git_ok = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "--verify", "--quiet", "HEAD"],
+        capture_output=True, text=True,
+    ).returncode == 0
+    missing_disk, missing_head, hidden = [], [], []
+    for rel in sorted(inputs):
+        path = root / rel
+        if not path.is_file():
+            missing_disk.append(rel)
+            continue
+        if not git_ok:
+            continue
+        tracked = subprocess.run(
+            ["git", "-C", str(root), "cat-file", "-e", f"HEAD:{rel}"],
+            capture_output=True, text=True,
+        ).returncode == 0
+        if tracked:
+            continue
+        rule = subprocess.run(
+            ["git", "-C", str(root), "check-ignore", "-v", rel],
+            capture_output=True, text=True,
+        ).stdout.strip()
+        hidden.append(f"{rel} ({rule or 'untracked'})")
+        missing_head.append(rel)
+    evidence = {
+        "count_kind": "declared_tool_inputs",
+        "declared": sorted(inputs),
+        "named_by": {rel: sorted(set(names))[:4] for rel, names in sorted(inputs.items())},
+        "missing_on_disk": missing_disk[:20],
+        "in_the_tree": not git_ok,
+        "present_but_not_in_head": missing_head[:20],
+    }
+    if missing_disk:
+        return make_check(
+            "declared_tool_inputs", title, FAIL,
+            detail=(
+                "the tooling names file(s) that do not exist: " + ", ".join(missing_disk[:8])
+                + ". A gate cannot read a file that is not there; either add it or stop "
+                  "naming it"
+            ),
+            evidence=evidence,
+        )
+    if hidden:
+        return make_check(
+            "declared_tool_inputs", title, FAIL,
+            detail=(
+                "the tooling reads file(s) that exist on this machine but are not in HEAD: "
+                + ", ".join(hidden[:6])
+                + ". A file that is only on a developer's disk makes the gate green here and "
+                  "red on every branch; add it to the commit (git add -f for an ignored file) "
+                  "or except it in .gitignore"
+            ),
+            evidence=evidence,
+        )
+    return make_check(
+        "declared_tool_inputs", title, PASS,
+        detail=(
+            f"{len(inputs)} file(s) named under tools/ are present"
+            + (" and in HEAD" if git_ok else " (no git checkout here, so only disk was checked)")
+        ),
+        evidence=evidence,
+    )
+
+
 def check_ret_mask_holds(root: Path):
     """A body may not shrink its own return-value comparison.
 
@@ -2627,6 +2730,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         checks.append(check_declared_non_terminating(root, rows))
         checks.append(check_generated_markers(root))
         checks.append(check_ret_mask_holds(root))
+        checks.append(check_declared_inputs(root))
         checks.append(check_zero_argument_tests(root))
         # Always included: without a base reference this check FAILS rather than
         # silently disappearing from the verdict.
