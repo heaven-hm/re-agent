@@ -5,7 +5,7 @@ runtime-executed functions in the 1694-function active native
 inventory (1441 carry retail oracle evidence).
 
 - Reviewer: Particle-1 (AI agent, Capy) - independent review lane
-- Reviewed PR commit: `95c20cf2b`
+- Reviewed PR commit: `7edaf5bb4`
 - Review base commit: `d03c23603`
 - Retail executable SHA-256: `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 
@@ -38,11 +38,11 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 51 |
-| - oracle bucket | 51 |
+| VERIFIED (total) | 55 |
+| - oracle bucket | 55 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1478 |
-| - oracle bucket | 1411 |
+| INSUFFICIENT_EVIDENCE (total) | 1474 |
+| - oracle bucket | 1407 |
 | - harness bucket | 67 |
 | BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
@@ -52,9 +52,9 @@ Oracle bucket (1462 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 51 |
+| VERIFIED | 55 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1411 |
+| INSUFFICIENT_EVIDENCE | 1407 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 
@@ -207,6 +207,18 @@ Oracle bucket (1462 retail-evidenced functions):
 - Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
 - Notes: Retail `mov eax,[esp+4]; mov [0x5C8BC4],eax; ret` and the C11 body (store then `return hWnd;`) agree on both the stored slot and eax. The old test for this function passed hWnd=0, which the broken `return 0` matched; the new fixtures use non-zero, argument-following handles.
 
+### `BoneMagicObj_IsOther` @ `0x00531CA0`
+
+- Source: `src/anim/BoneMagicObj_IsOther.c`
+- Test: `tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/BoneMagicObj_IsOther-1]`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00531CA0, read from the binary: `mov ecx,[esp+8]; mov edx,[esp+4]; mov eax,[ecx+4]; cmp edx,eax; je 0x531cc3; mov esi,[edx+0x118]; cmp esi,eax; je 0x531cc3; mov eax,1; mov [ecx],al; ret`, with `xor eax,eax` on the equal paths. So the miss path returns 1 and writes 1 to the caller's byte; both equal paths return 0 and write 0.
+- Fixture provenance: Sweep fixture `_modelled_setup` with the seed choosing the path through the word at object+0x118, which is the word retail itself compares at 0x00531CB0: seed 1 seeds 0x9999 (miss), seed 2 seeds 0x1111 (equal). Reviewer forced ret_mask=0xFFFFFFFF.
+- Observables compared: eax vs retail under a full return mask (ret_mask 0xFFFFFFFF) on both exits, the caller's byte at args+0 in both writes, the dword at object+0x118
+- Side effects: writes the comparison result into the caller's byte and returns it
+- Test result: Reviewer-measured, full mask: seed 1 (miss path) OLD body -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00000001); NEW body -> IDENTICAL, eax 0x00000001. Seed 2 (equal path) -> IDENTICAL before and after, eax 0, which is the expected both-ways result and is why the old body's 0 looked correct at all. Of the reviewer's 8 full-mask probe cases, 7 failed on the old bodies and the single pass was exactly seed 2. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare — measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. Active in this branch's build.
+- Limitations: EFLAGS are not compared by the harness; neither body has a flag-dependent observable.; The remove callee runs as real C on our side and as real retail code in the oracle, and both return the same value here, which is what makes the wrapper's own return comparable at all.
+- Notes: The path split is genuine rather than hoped for: the failing case is seed 1, whose seeded +0x118 word differs from *(args+4), and the assertion lands on the miss path's 1. The hold `BoneMagicObj_IsOther	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001` is released here because the body now returns what that measurement demanded.
+
 ### `BoneObj_SetRoot` @ `0x004D38A0`
 
 - Source: `src/anim/BoneObj_SetRoot.c`
@@ -255,6 +267,18 @@ Oracle bucket (1462 retail-evidenced functions):
 - Limitations: EFLAGS are not compared by the harness; the loop bodies use only cmp/jl on eax against constants, and the compared observables are eax and the pool writes.; x87 state is not applicable: no floating-point instruction in the retail body.; The full-table path calls Error_Show and then spins forever on both sides; it is not exercised, and the Viewport full-table path is the only one of the four that returns instead of hanging.
 - Notes: The base-return mutation is the one that proves the pre-marking matters: with an empty pool a body returning the pool base is right, so only the slot-2 case discriminates.
 
+### `Direct3D_RemoveRestoreCallback` @ `0x00495260`
+
+- Source: `src/d3d/Direct3D_RemoveRestoreCallback.c`
+- Test: `tests/test_all_active_functions.py::test_function_matches_retail_x86[d3d/Direct3D_RemoveRestoreCallback-1]`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00495260, read from the binary: `mov eax,[esp+4]; push 0x5ca120; push eax; call 0x495220; add esp,8; ret`. Nothing between the call and the ret writes eax, so eax is Direct3D_RemoveCallback's return value and the wrapper must return the callee's result rather than a constant.
+- Fixture provenance: Sweep fixture `_modelled_setup` with the two-node modelled ring for this wrapper and no seeds that skip it; the reviewer additionally forced ret_mask=0xFFFFFFFF (widening, which the harness permits) so the return is compared in full. Ring key 0x1234.
+- Observables compared: eax vs retail under a full return mask (ret_mask 0xFFFFFFFF), guest memory at the ring head slot and both nodes, which the sweep watches
+- Side effects: the callee unlinks a node from the ring and advances the head
+- Test result: Reviewer-measured, full mask: OLD body `return 0;` -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30001). NEW body -> IDENTICAL, eax 0x00C30001 (the unlinked head 0x00C30000 | 1). The five committed sweep cases for the batch pass (5 passed) and the reviewer's own full-mask probe passes 8/8 across the four natives and both IsOther seeds. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare — measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. The native is active in this branch's build (source_file absent from src_native_rejections.json).
+- Limitations: EFLAGS are not compared by the harness; neither body has a flag-dependent observable.; The remove callee runs as real C on our side and as real retail code in the oracle, and both return the same value here, which is what makes the wrapper's own return comparable at all.
+- Notes: The hold `Direct3D_RemoveRestoreCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only` is released in this same change, which is correct: the old fixture's ring did not make the remover return a distinct value, so a body returning 0 matched it. The new modelled ring returns 0x00C30001, which is what makes the return falsifiable.
+
 ### `DiscardTerrain_MaskVisible` @ `0x0052BFE0`
 
 - Source: `src/discardterrain/DiscardTerrain_MaskVisible.c`
@@ -278,6 +302,30 @@ Oracle bucket (1462 retail-evidenced functions):
 - Test result: 8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the base 0xC28A40 instead of the slot): the seeded case is red — eax(src=00C28A40,retail=00C28A58) — and the empty-pool case passes because slot 0 is the base.
 - Limitations: EFLAGS are not compared by the harness; the loop bodies use only cmp/jl on eax against constants, and the compared observables are eax and the pool writes.; x87 state is not applicable: no floating-point instruction in the retail body.; The full-table path calls Error_Show and then spins forever on both sides; it is not exercised, and the Viewport full-table path is the only one of the four that returns instead of hanging.
 - Notes: Same base-return lesson as Direct3D: the seeded case carries the discrimination, the empty case documents the legitimate coincidence.
+
+### `Display_RemoveFrameCallback` @ `0x004916E0`
+
+- Source: `src/display/Display_RemoveFrameCallback.c`
+- Test: `tests/test_all_active_functions.py::test_function_matches_retail_x86[display/Display_RemoveFrameCallback-1]`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004916E0: `mov eax,[esp+4]; push 0xbcae00; push eax; call 0x495220; add esp,8; ret`. Nothing after the call writes eax. Note the callee is Direct3D_RemoveCallback (0x00495220), not a Display-named remover — the original really does share the remover between the two tables, and the body preserves that instead of substituting a Display function.
+- Fixture provenance: Sweep fixture `_modelled_setup`, ring 0x00BCAE00, key 0x2345 (distinct from the other wrappers' rings and keys, so no wrapper can be satisfied by another's ring). Reviewer forced ret_mask=0xFFFFFFFF.
+- Observables compared: eax vs retail under a full return mask (ret_mask 0xFFFFFFFF), guest memory at the ring head slot and both nodes, which the sweep watches
+- Side effects: the callee unlinks a node from the display frame ring
+- Test result: Reviewer-measured, full mask: OLD body -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30201). NEW body -> IDENTICAL, eax 0x00C30201. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare — measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. Active in this branch's build.
+- Limitations: EFLAGS are not compared by the harness; neither body has a flag-dependent observable.; The remove callee runs as real C on our side and as real retail code in the oracle, and both return the same value here, which is what makes the wrapper's own return comparable at all.
+- Notes: Same released hold as its siblings, and the same reason: the previous fixture did not distinguish a constant 0 from the callee's value. The shared Direct3D_RemoveCallback callee is the detail worth keeping — a reader who 'fixed' it to a Display-named remover would change behaviour.
+
+### `Display_RemoveSetModeCallback` @ `0x004916A0`
+
+- Source: `src/display/Display_RemoveSetModeCallback.c`
+- Test: `tests/test_all_active_functions.py::test_function_matches_retail_x86[display/Display_RemoveSetModeCallback-1]`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004916A0: `mov eax,[esp+4]; push 0xbcadec; push eax; call 0x495220; add esp,8; ret`. Nothing after the call writes eax; the callee is again Direct3D_RemoveCallback.
+- Fixture provenance: Sweep fixture `_modelled_setup`, ring 0x00BCADEC, key 0x3456 (distinct from the other two wrappers). Reviewer forced ret_mask=0xFFFFFFFF.
+- Observables compared: eax vs retail under a full return mask (ret_mask 0xFFFFFFFF), guest memory at the ring head slot and both nodes, which the sweep watches
+- Side effects: the callee unlinks a node from the display mode ring
+- Test result: Reviewer-measured, full mask: OLD body -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30401). NEW body -> IDENTICAL, eax 0x00C30401. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare — measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. Active in this branch's build.
+- Limitations: EFLAGS are not compared by the harness; neither body has a flag-dependent observable.; The remove callee runs as real C on our side and as real retail code in the oracle, and both return the same value here, which is what makes the wrapper's own return comparable at all.
+- Notes: Third of the three wrappers whose hold said IDENTICAL with a full mask; all three were only accidentally right on the old fixture, and all three now have a ring whose removal makes the callee return a distinct value.
 
 ### `Display_SetClearColor` @ `0x00491E70`
 
