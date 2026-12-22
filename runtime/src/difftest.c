@@ -115,6 +115,56 @@ static unsigned watchdog_budget_ms(void)
     return ms;
 }
 
+/* A watchdog expiry is its own outcome, not a semantic mismatch and not a
+ * skip. The differential comparison never completed, so the function is
+ * unverified for this run; callers must report it separately instead of
+ * folding it into the generic fault bucket that reads as "no comparison
+ * possible here". Each trip records the phase, the budget it blew, the elapsed
+ * wall time and the host load average at the moment it fired, so a trip can be
+ * told apart from a genuine runaway. */
+static unsigned g_watchdog_trips;
+static char g_watchdog_last[192] = "WATCHDOG_TRIPPED none";
+
+static double monotonic_ms(void)
+{
+#if !defined(_WIN32)
+    struct timeval tv;
+    gettimeofday(&tv, NULL);
+    return (double)tv.tv_sec * 1000.0 + (double)tv.tv_usec / 1000.0;
+#else
+    return 0.0;
+#endif
+}
+
+static double host_load_1m(void)
+{
+#if !defined(_WIN32)
+    double avg = -1.0;
+    if (getloadavg(&avg, 1) == 1)
+        return avg;
+#endif
+    return -1.0;
+}
+
+static void record_watchdog_trip(int phase, double started_ms)
+{
+    double elapsed = monotonic_ms() - started_ms;
+    g_watchdog_trips++;
+    snprintf(g_watchdog_last, sizeof(g_watchdog_last),
+             "WATCHDOG_TRIPPED phase=%s budget_ms=%u elapsed_ms=%.1f load1=%.2f",
+             phase == 1 ? "src" : "oracle", watchdog_budget_ms(), elapsed, host_load_1m());
+}
+
+static unsigned watchdog_trips(void)
+{
+    return g_watchdog_trips;
+}
+
+static const char *watchdog_last_trip(void)
+{
+    return g_watchdog_last;
+}
+
 #if !defined(_WIN32)
 static sigjmp_buf fault_jmp;
 static volatile sig_atomic_t fault_armed;
@@ -271,28 +321,32 @@ static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, con
     uint32_t saved_decline = g_native_decline;
 
 #if !defined(_WIN32)
+    volatile double phase_start_ms = 0.0;
     int sig = sigsetjmp(fault_jmp, 1);
     if (sig != 0) {
         int fault_phase = g_phase;
         fault_armed = 0;
         arm_watchdog_ms(0);
+        if (sig == SIGALRM) {
+            /* Distinct, loud, separately counted outcome: the comparison never
+             * finished, so this function is unverified for this run. */
+            record_watchdog_trip(fault_phase, phase_start_ms);
+            if (detail && detail_cap)
+                snprintf(detail, detail_cap, "%s", watchdog_last_trip());
+            return -2;
+        }
         if (fault_phase == 1)
             src_stats_record_failure(addr);
         g_igi_src_native = saved_src_native;
         g_native_decline = saved_decline;
         *c = c_saved;
         restore_snap(&pre_snap);
-        if (detail && detail_cap) {
-            if (sig == SIGALRM)
-                snprintf(detail, detail_cap, fault_phase == 1 ? "src_timeout" : "oracle_timeout");
-            else
-                snprintf(detail, detail_cap, fault_phase == 1 ? "src_fault_signal_%d" : "signal_%d", sig);
-        }
-        /* A watchdog expiry is a timeout, not a semantic mismatch: report it as
-         * a fault in either phase so callers do not treat it as a difference. */
-        return sig == SIGALRM || fault_phase != 1 ? -1 : 1;
+        if (detail && detail_cap)
+            snprintf(detail, detail_cap, fault_phase == 1 ? "src_fault_signal_%d" : "signal_%d", sig);
+        return fault_phase == 1 ? 1 : -1;
     }
     fault_armed = 1;
+    phase_start_ms = monotonic_ms();
     arm_watchdog_ms(watchdog_budget_ms());
 #endif
 
@@ -426,6 +480,11 @@ static int stdio_loop(Ctx *c)
         }
         if (strcmp(line, "WATCHDOG") == 0) {
             printf("WATCHDOG %u\n", watchdog_budget_ms());
+            continue;
+        }
+        if (strcmp(line, "WATCHDOG_STATS") == 0) {
+            printf("WATCHDOG_STATS trips=%u load1=%.2f last=%s\n", watchdog_trips(),
+                   host_load_1m(), watchdog_last_trip());
             continue;
         }
         if (strcmp(line, "LIST") == 0) {
@@ -573,6 +632,7 @@ static int stdio_loop(Ctx *c)
             int saved_src_native = g_igi_src_native;
             uint32_t saved_decline = g_native_decline;
             int sig = 0;
+            volatile double phase_start_ms = 0.0;
 #if !defined(_WIN32)
             sig = sigsetjmp(fault_jmp, 1);
             if (sig != 0) {
@@ -583,13 +643,16 @@ static int stdio_loop(Ctx *c)
                 g_native_decline = saved_decline;
                 *c = c_saved;
                 restore_snap(&pre_snap);
-                if (sig == SIGALRM)
-                    printf("FAULT timeout\n");
-                else
+                if (sig == SIGALRM) {
+                    record_watchdog_trip(g_phase, phase_start_ms);
+                    printf("WATCHDOG_TRIPPED %s\n", watchdog_last_trip());
+                } else {
                     printf("DIFFERENT eax=00000000 src_fault_signal_%d\n", sig);
+                }
                 continue;
             }
             fault_armed = 1;
+            phase_start_ms = monotonic_ms();
             arm_watchdog_ms(watchdog_budget_ms());
 #endif
             win32_difftest_reset_clock();
@@ -641,6 +704,8 @@ static int stdio_loop(Ctx *c)
             int rc = run_one_diff(c, fn, rmask, nargs, args, &seax, &reax, &writes, detail, sizeof(detail));
             if (rc == 0)
                 printf("IDENTICAL eax=%08X writes=%u\n", seax, writes);
+            else if (rc == -2)
+                printf("WATCHDOG_TRIPPED %s\n", detail);
             else if (rc < 0)
                 printf("FAULT %s\n", detail);
             else
@@ -680,7 +745,7 @@ int difftest_main(Ctx *c)
         return stdio_loop(c);
 
     /* IGI_DIFFTEST=sweep: test every active src/ function with scratch buffers. */
-    unsigned identical = 0, different = 0, skipped_fault = 0;
+    unsigned identical = 0, different = 0, skipped_fault = 0, watchdog_skipped = 0;
     for (uint32_t i = 0; i < g_src_active_meta_count; i++) {
         const SrcFuncMeta *m = &g_src_active_meta[i];
         restore_snap(&base_snap);
@@ -701,6 +766,9 @@ int difftest_main(Ctx *c)
                               &seax, &reax, &writes, detail, sizeof(detail));
         if (rc == 0) {
             identical++;
+        } else if (rc == -2) {
+            watchdog_skipped++;
+            printf("WATCHDOG_TRIPPED %08X %s/%s: %s\n", m->addr, m->module, m->name, detail);
         } else if (rc < 0) {
             skipped_fault++;
         } else {
@@ -708,7 +776,8 @@ int difftest_main(Ctx *c)
             printf("DIFFERENT %08X %s/%s: %s\n", m->addr, m->module, m->name, detail);
         }
     }
-    printf("difftest sweep: active=%u identical=%u different=%u skipped_needs_engine_state=%u\n",
-           g_src_active_meta_count, identical, different, skipped_fault);
+    printf("difftest sweep: active=%u identical=%u different=%u skipped_needs_engine_state=%u "
+           "watchdog_tripped=%u\n",
+           g_src_active_meta_count, identical, different, skipped_fault, watchdog_skipped);
     return different ? 1 : 0;
 }

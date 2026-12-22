@@ -49,6 +49,14 @@ def pytest_sessionfinish(session, exitstatus) -> None:
     if hm._shared is not None:
         hm._shared.close()
 
+    trips = hm.watchdog_trips()
+    if trips:
+        print(
+            f"\nWATCHDOG_TRIPPED (not compared, not verified): {len(trips)} differential call(s)"
+        )
+        for detail in trips:
+            print(f"  {detail}")
+
 
 def _category(nodeid: str) -> str:
     if nodeid.startswith("tests/native/"):
