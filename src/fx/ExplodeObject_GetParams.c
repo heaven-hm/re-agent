@@ -13,11 +13,15 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* Guest-pointer slot resolved by ExplodeObject_GetParams. */
+#define US_EXPLODEOBJECT_GETPARAMS_ADDR 0x005C1184u
+#define US_EXPLODEOBJECT_GETPARAMS_OFFSET 0x0u
+
 #include "fx.h"
 
 void * ExplodeObject_GetParams(void)
 {
   rt_native_method_enter(0x00481350u, "ExplodeObject_GetParams", 0u);
-  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005c1184)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return (void *)igi_ptr((uintptr_t)(globalData_005c1184 + US_EXPLODEOBJECT_GETPARAMS_OFFSET));
 }

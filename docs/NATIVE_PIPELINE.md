@@ -195,6 +195,7 @@ The test tree uses an IGI-RE-style layout:
 - `tests/helpers/` — shared assertions and memory helpers.
 - A full pytest run writes `build/reports/test_report.json`, summarizing active native functions, generated native tests, passed/failed/skipped counts, module tests, runtime tests, and the unverified test list.
 - The same session writes `build/reports/diff_function_coverage.json`, a runtime per-function ledger separating `oracle_verified` (US retail Unicorn compared), `harness_identical` (src vs recompiled guest only), `fault`, `blocked_oracle`, `mismatch`, and `not_tested`. Use `python3 tools/diff_coverage_report.py [--list ...]` to inspect it; `IGI_DIFF_COVERAGE_MERGE=1` merges split sessions.
+- `python3 tools/build_c11_native_coverage.py` reconciles a fresh runtime inventory (`scripts/c11-natives-list.sh --report --game`, i.e. `build/reports/native_runtime_coverage.json`) with the differential ledger and the test tree. It writes `build/reports/c11_native_test_coverage.json` (per-function record) and `docs/C11_NATIVE_TEST_COVERAGE.md` (summary, derivation rules, per-module coverage). A record is only `VERIFIED` after independent review; oracle-verified records pending review are reported as `TESTED_NOT_VERIFIED` and counted separately.
 - Top-level tests — runtime, ABI, instrumentation, catalog, and typed-global tests.
 
 - `tests/test_abi_analysis.py` - synthetic CFG/ABI cases: register inputs,

@@ -13,11 +13,15 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* Guest-pointer slot resolved by ComputerHilight_GetList. */
+#define US_COMPUTERHILIGHT_GETLIST_ADDR 0x005BDC80u
+#define US_COMPUTERHILIGHT_GETLIST_OFFSET 0x0u
+
 #include "menu.h"
 
 QTaskList * ComputerHilight_GetList(void)
 {
   rt_native_method_enter(0x004688A0u, "ComputerHilight_GetList", 0u);
-  return ((QTaskList *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005bdc80)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return (QTaskList *)igi_ptr((uintptr_t)(globalData_005bdc80 + US_COMPUTERHILIGHT_GETLIST_OFFSET));
 }

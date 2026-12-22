@@ -1,20 +1,28 @@
-"""Dedicated differential test for ViewSlot_SetCurrent (US retail VA 0x00518230).
+"""Dedicated differential test for ViewSlot_SetCurrent (retail VA 0x00518230).
 
-Original differential test comparing the US retail IGI.EXE v1.0
-(SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) against C11 igi1.
+Exactly one src function under test: ``ViewSlot_SetCurrent``
+(src/misc/ViewSlot_SetCurrent.c). It stores its int argument verbatim into the
+current-view-slot dword at 0x00A800BC. This case plants a nonzero sentinel in
+that global and sweeps boundary values (0, 1, sign bit, all-ones and mixed
+0xFF patterns) against US retail through igi1 DIFF + Unicorn, comparing the
+watched global after each call.
 """
-import pytest
+from __future__ import annotations
+
+import struct
+
+GLOBAL_ADDR = 0x00A800BC
+SENTINEL = 0xDEADBEEF
+VALUES = (0, 1, 0x80000000, 0x7FFFFFFF, 0xFFFFFFFF, 0xA5A5A5A5, 0x00FF00FF)
 
 
 def test_ViewSlot_SetCurrent(h) -> None:
-    # Input: zeroed argument buffers.
-    def setup(e):
-        out = []
-        for i in range(1):
-            if 0 & (1 << i):
-                out.append(e.alloc(bytes(0x100)))
-            else:
-                out.append(0)
-        return tuple(out)
-
-    h.check("ViewSlot_SetCurrent", setup=setup)
+    for value in VALUES:
+        h.check(
+            "ViewSlot_SetCurrent",
+            [value],
+            mem={GLOBAL_ADDR: struct.pack("<I", SENTINEL)},
+            watch={GLOBAL_ADDR: 4},
+        )
+        stored = struct.unpack("<I", h.emu.read(GLOBAL_ADDR, 4))[0]
+        assert stored == value, f"value={value:#x}: global={stored:#x}, expected {value:#x}"

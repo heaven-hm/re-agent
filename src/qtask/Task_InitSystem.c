@@ -15,31 +15,41 @@
  */
 #include "qtask.h"
 
+#define US_TASK_EVENT_TABLE   0x00AFA6E0u /* 0x40 uint32 slots */
+#define US_TASK_EVENT_COUNT   0x40
+#define US_TASK_EVENT_EXTRA   0x00AFA7E0u
+#define US_TASK_EVENT_GLOBAL  0x0054F92Cu
+#define US_TASK_TYPE_TABLE    0x00A969E0u /* 0x3F uint32 slots followed by one uint16 */
+#define US_TASK_TYPE_COUNT    0x3F
+#define US_TASK_TYPE_LAST     0x00A96ADCu
+#define US_TASK_HANDLER_TABLE 0x00A96AE0u /* 0x17D00 uint32 slots */
+#define US_TASK_HANDLER_COUNT 0x17D00
+#define US_TASK_TYPE_FLAGS    0x0054FF24u /* four uint32 validity masks */
+#define US_TASK_POOL          0x00567C38u
+#define US_STRING_QTASK_TYPE_UNDEFINED 0x0053614Cu
+
 void Task_InitSystem(void)
 {
   uint32_t rootType;
-  int32_t intValue2;
-  uint32_t * uintPtr3;
 
-  uintPtr3 = &globalData_00afa6e0;
-  for (intValue2 = 0x40; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr3 = 0;
-    uintPtr3 = uintPtr3 + 1;
+  uint32_t * eventTable = (uint32_t *)igi_ptr((uintptr_t)US_TASK_EVENT_TABLE);
+  for (int32_t index = 0; index < US_TASK_EVENT_COUNT; index++) {
+    eventTable[index] = 0;
   }
-  globalData_00afa7e0 = 0;
-  _globalData_0054f92c = 0;
+  *((int32_t *)igi_ptr((uintptr_t)US_TASK_EVENT_EXTRA)) = 0;
+  *((int32_t *)igi_ptr((uintptr_t)US_TASK_EVENT_GLOBAL)) = 0;
   TaskEvent_ResetAll();
   TaskType_ResetAll();
-  _globalData_0054ff24 = 0xffffffff;
-  _globalData_0054ff28 = 0xffffffff;
-  _globalData_0054ff2c = 0xffffffff;
-  _globalData_0054ff30 = 0xffffffff;
-  uintPtr3 = &globalData_00a969e0;
-  for (intValue2 = 0x3f; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr3 = 0xffffffff;
-    uintPtr3 = uintPtr3 + 1;
+  uint32_t * typeFlags = (uint32_t *)igi_ptr((uintptr_t)US_TASK_TYPE_FLAGS);
+  typeFlags[0] = 0xffffffff;
+  typeFlags[1] = 0xffffffff;
+  typeFlags[2] = 0xffffffff;
+  typeFlags[3] = 0xffffffff;
+  uint32_t * typeTable = (uint32_t *)igi_ptr((uintptr_t)US_TASK_TYPE_TABLE);
+  for (int32_t index = 0; index < US_TASK_TYPE_COUNT; index++) {
+    typeTable[index] = 0xffffffff;
   }
-  *((uint16_t *)igi_ptr((uintptr_t)(uintPtr3))) = 0xffff;
+  *((uint16_t *)igi_ptr((uintptr_t)US_TASK_TYPE_LAST)) = 0xffff;
   globalData_0054f928 = TaskType_New(string_QTask_00536164,0x20,0x181,0,0);
   rootType = Task_GetRootType(0);
   TaskEvent_Set((uint16_t)((uint16_t)(rootType)), (uint8_t)((uint8_t)0));
@@ -49,13 +59,12 @@ void Task_InitSystem(void)
   TaskEvent_Set2((uint16_t)((uint16_t)(rootType)), (int)((int)0));
   rootType = Task_GetRootType(3);
   TaskEvent_Set2((uint16_t)((uint16_t)(rootType)), (int)((int)0));
-  uintPtr3 = &globalData_00a96ae0;
-  for (intValue2 = 0x17d00; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr3 = 0;
-    uintPtr3 = uintPtr3 + 1;
+  uint32_t * handlerTable = (uint32_t *)igi_ptr((uintptr_t)US_TASK_HANDLER_TABLE);
+  for (int32_t index = 0; index < US_TASK_HANDLER_COUNT; index++) {
+    handlerTable[index] = 0;
   }
-  Pool_Init(&globalData_00567c38,4,0x17b0,0);
-  Script_RegisterConstant(((const char *)igi_ptr((uintptr_t)((string_QTASK_TYPE_UNDEFINED_0053614c)))), (int)(0x181));
+  Pool_Init((Pool *)igi_ptr((uintptr_t)US_TASK_POOL),4,0x17b0,0);
+  Script_RegisterConstant(((const char *)igi_ptr((uintptr_t)((US_STRING_QTASK_TYPE_UNDEFINED)))), (int)(0x181));
   return;
 
 }

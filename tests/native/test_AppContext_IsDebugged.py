@@ -1,20 +1,28 @@
-"""Dedicated differential test for AppContext_IsDebugged (US retail VA 0x0048F1B0).
+"""Dedicated differential test for AppContext_IsDebugged (retail VA 0x0048F1B0).
 
-Original differential test comparing the US retail IGI.EXE v1.0
-(SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) against C11 igi1.
+Exactly one src function under test: ``AppContext_IsDebugged``
+(src/core/AppContext_IsDebugged.c). It returns the 32-bit word at 0x005C8BF8
+as an int, without any transformation. This case seeds the global with zero,
+sign and pattern boundary values against US retail through igi1 DIFF + Unicorn
+and asserts the returned bit pattern plus that the slot is unchanged.
 """
-import pytest
+from __future__ import annotations
+
+import struct
+
+GLOBAL_ADDR = 0x005C8BF8
+VALUES = (0x00000000, 0x00000001, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF, 0xA5A5A5A5)
 
 
 def test_AppContext_IsDebugged(h) -> None:
-    # Input: zeroed argument buffers.
-    def setup(e):
-        out = []
-        for i in range(0):
-            if 0 & (1 << i):
-                out.append(e.alloc(bytes(0x100)))
-            else:
-                out.append(0)
-        return tuple(out)
-
-    h.check("AppContext_IsDebugged", setup=setup)
+    for value in VALUES:
+        res = h.check(
+            "AppContext_IsDebugged",
+            mem={GLOBAL_ADDR: struct.pack("<I", value)},
+            watch={GLOBAL_ADDR: 4},
+        )
+        assert (res.eax & 0xFFFFFFFF) == value, (
+            f"seed={value:#x}: eax={res.eax & 0xFFFFFFFF:#x}"
+        )
+        stored = struct.unpack("<I", h.emu.read(GLOBAL_ADDR, 4))[0]
+        assert stored == value, f"global clobbered: {stored:#x}, expected {value:#x}"

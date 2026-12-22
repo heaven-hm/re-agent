@@ -15,12 +15,17 @@
  */
 #include "fx.h"
 
+#define US_WATER_LIST_BASE 0x00A80200u /* Water task registry */
+#define US_WATER_COUNT_ADDR 0x00A8101Cu
+
 void Water_Delete(Water * water)
 {
-  int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((water)))));
-  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((weight + 0xf0)))),weight);
-  globalData_00a8101c = globalData_00a8101c + -1;
-  (&globalData_00a80200)[globalData_00a8101c] = 0;
-  return;
+  rt_native_method_enter(0x005191E0u, "Water_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(water)));
+  uint8_t *obj = (uint8_t *)igi_ptr((uintptr_t)water);
+  int32_t *count = (int32_t *)igi_ptr((uintptr_t)US_WATER_COUNT_ADDR);
+  uint32_t *entries = (uint32_t *)igi_ptr((uintptr_t)US_WATER_LIST_BASE);
 
+  DynCube_Remove(*((int32_t *)igi_ptr((uintptr_t)((obj + 0xf0)))), (int32_t)igi_guest_addr(water));
+  *count = *count - 1;
+  entries[*count] = 0;
 }

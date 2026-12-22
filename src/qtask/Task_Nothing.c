@@ -13,6 +13,10 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* US retail 0x004D3710 is a bare `ret` (C3): the placeholder task handler has
+ * no body and leaves EAX untouched. The dispatch ABI mask is 0x00000000, so
+ * the value in EAX is not part of its contract. */
+
 #include "qtask.h"
 
 uint32_t Task_Nothing(void)

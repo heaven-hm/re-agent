@@ -15,15 +15,79 @@
  */
 #include "human.h"
 
+#define US_HUMAN_TASK_TYPE      0x0053C920u /* global tables and list sentinels initialised here */
+#define US_HUMAN_PARAM_TABLE    0x0058A9D4u
+
+#define US_HUMAN_LIST_A_BASE    0x0058A9D8u
+#define US_HUMAN_LIST_A_TAIL    0x0058A9DCu
+#define US_HUMAN_LIST_A_PRED    0x0058A9E0u
+
+#define US_HUMAN_AI_SLOTS       0x0057D840u
+#define US_HUMAN_AI_SLOT_STRIDE 0x130 /* uint32 elements per record */
+#define US_HUMAN_AI_SLOT_COUNT  2
+
+#define US_HUMAN_LIST_B_BASE    0x0058A9C8u
+#define US_HUMAN_LIST_B_TAIL    0x0058A9CCu
+#define US_HUMAN_LIST_B_PRED    0x0058A9D0u
+
+#define US_HUMAN_QUEUE_B_BASE   0x0057E1C8u
+#define US_HUMAN_QUEUE_B_STRIDE 10 /* uint32 elements per record */
+#define US_HUMAN_QUEUE_B_COUNT  1280
+
+#define US_HUMAN_SCRIPTS        0x0058A9F4u
+#define US_HUMAN_SCRIPT_WORDS   9
+
+#define US_HUMAN_LIST_C_BASE    0x0057D768u
+#define US_HUMAN_LIST_C_TAIL    0x0057D76Cu
+#define US_HUMAN_LIST_C_PRED    0x0057D770u
+
+#define US_HUMAN_LIST_D_BASE    0x0058A9E8u
+#define US_HUMAN_LIST_D_TAIL    0x0058A9ECu
+#define US_HUMAN_LIST_D_PRED    0x0058A9F0u
+
+#define US_HUMAN_AI_ENTRIES      0x0058AA28u
+#define US_HUMAN_AI_ENTRY_WORDS  0x198 /* uint32 elements per record (0x660 bytes) */
+#define US_HUMAN_AI_ENTRY_COUNT  128
+#define US_HUMAN_AI_ENTRY_CLEAR  400
+
+#define US_HUMAN_LIST_E_BASE    0x005BDA28u
+#define US_HUMAN_LIST_E_TAIL    0x005BDA2Cu
+#define US_HUMAN_LIST_E_PRED    0x005BDA30u
+
+#define US_HUMAN_LIST_F_BASE    0x0057D758u
+#define US_HUMAN_LIST_F_TAIL    0x0057D75Cu
+#define US_HUMAN_LIST_F_PRED    0x0057D760u
+
+#define US_HUMAN_QUEUE_C_BASE   0x0057D778u
+#define US_HUMAN_QUEUE_C_STRIDE 3 /* uint32 elements per record */
+#define US_HUMAN_QUEUE_C_COUNT  16
+
+#define US_HUMAN_LIST_G_BASE    0x0058AA18u
+#define US_HUMAN_LIST_G_TAIL    0x0058AA1Cu
+#define US_HUMAN_LIST_G_PRED    0x0058AA20u
+
+#define US_HUMAN_LIST_H_BASE    0x0057C748u
+#define US_HUMAN_LIST_H_TAIL    0x0057C74Cu
+#define US_HUMAN_LIST_H_PRED    0x0057C750u
+
+#define US_HUMAN_LIST_I_BASE    0x0057E1B8u
+#define US_HUMAN_LIST_I_TAIL    0x0057E1BCu
+#define US_HUMAN_LIST_I_PRED    0x0057E1C0u
+
+#define US_HUMAN_FREE_NODES       0x0057C758u
+#define US_HUMAN_FREE_NODE_WORDS  6 /* 0x18 bytes */
+#define US_HUMAN_FREE_NODE_COUNT  64
+
+#define US_HUMAN_STATE_TABLE       0x0057CD58u
+#define US_HUMAN_STATE_WORDS       5 /* 0x14 bytes */
+#define US_HUMAN_STATE_COUNT       128
+
+#define US_HUMAN_STATE_38 0x005BDA38u
+
+#define US_LIST_INIT(base, tail, pred) do { *((uint32_t *)igi_ptr((uintptr_t)(base))) = (tail); *((uint32_t *)igi_ptr((uintptr_t)(pred))) = (base); *((uint32_t *)igi_ptr((uintptr_t)(tail))) = 0; } while (0) /* sentinel pair + empty tail */
+
 void HumanAI_Init(void)
 {
-  uint8_t * uintPtr1;
-  uint32_t uintValue2;
-  uint32_t * uintPtr3;
-  int32_t intValue4;
-  uint32_t * uintPtr5;
-  uint32_t * uintPtr6;
-
   Unresolved_004A54A0();
   Task_GetRootType();
   globalData_0053c920 = TaskType_New();
@@ -50,106 +114,81 @@ void HumanAI_Init(void)
   ParamTable_Add();
   HumanAI_RegisterFunctions();
   HumanAI_RegisterConstants();
-  globalData_0058a9d8 = &globalData_0058a9dc;
-  _globalData_0058a9e0 = &globalData_0058a9d8;
-  _globalData_0058a9dc = 0;
-  uintPtr1 = &globalData_0057d840;
-  do {
-    *uintPtr1 = 0;
-    uintPtr1 = uintPtr1 + 0x130;
-  } while ((int32_t)uintPtr1 < 0x57e1c0);
-  globalData_0058a9c8 = &globalData_0058a9cc;
-  _globalData_0058a9d0 = &globalData_0058a9c8;
-  _globalData_0058a9cc = 0;
-  uintPtr3 = &globalData_0057e1c8;
-  do {
-    uintPtr3[1] = 0;
-    *uintPtr3 = 0;
+  US_LIST_INIT(US_HUMAN_LIST_A_BASE, US_HUMAN_LIST_A_TAIL, US_HUMAN_LIST_A_PRED);
+  uint32_t * slot = (uint32_t *)igi_ptr((uintptr_t)US_HUMAN_AI_SLOTS);
+  for (int32_t index = 0; index < US_HUMAN_AI_SLOT_COUNT; index++) {
+    slot[index * US_HUMAN_AI_SLOT_STRIDE] = 0;
+  }
+  US_LIST_INIT(US_HUMAN_LIST_B_BASE, US_HUMAN_LIST_B_TAIL, US_HUMAN_LIST_B_PRED);
+  for (int32_t index = 0; index < US_HUMAN_QUEUE_B_COUNT; index++) {
+    uint32_t * entry = (uint32_t *)igi_ptr(
+        (uintptr_t)(US_HUMAN_QUEUE_B_BASE + (uint32_t)index * US_HUMAN_QUEUE_B_STRIDE * 4u));
+    entry[1] = 0;
+    entry[0] = 0;
     List_AddTail(((List *)igi_ptr((uintptr_t)(((List *)0)))), ((Node *)igi_ptr((uintptr_t)(((Node *)0)))));
-    uintPtr3 = uintPtr3 + 10;
-  } while ((int32_t)uintPtr3 < 0x58a9c8);
-  intValue4 = 0;
-  do {
-    uintValue2 = Script_Load(((const char *)igi_ptr((uintptr_t)(((const char *)0)))));
-    *(uint32_t *)((int32_t)&globalData_0058a9f4 + intValue4) = uintValue2;
-    intValue4 = intValue4 + 4;
-  } while (intValue4 < 0x24);
-  globalData_0057d768 = &globalData_0057d76c;
-  _globalData_0057d770 = &globalData_0057d768;
-  _globalData_0057d76c = 0;
-  globalData_0058a9e8 = &globalData_0058a9ec;
-  _globalData_0058a9f0 = &globalData_0058a9e8;
-  _globalData_0058a9ec = 0;
-  uintPtr3 = &globalData_0058aa28;
-  do {
-    uintPtr3[1] = 0;
-    *uintPtr3 = 0;
+  }
+  for (int32_t index = 0; index < US_HUMAN_SCRIPT_WORDS; index++) {
+    uint32_t script = Script_Load(((const char *)igi_ptr((uintptr_t)(((const char *)0)))));
+    *((uint32_t *)igi_ptr((uintptr_t)(US_HUMAN_SCRIPTS + (uint32_t)index * 4u))) = script;
+  }
+  US_LIST_INIT(US_HUMAN_LIST_C_BASE, US_HUMAN_LIST_C_TAIL, US_HUMAN_LIST_C_PRED);
+  US_LIST_INIT(US_HUMAN_LIST_D_BASE, US_HUMAN_LIST_D_TAIL, US_HUMAN_LIST_D_PRED);
+  uint32_t * aiEntry = (uint32_t *)igi_ptr((uintptr_t)US_HUMAN_AI_ENTRIES);
+  for (int32_t index = 0; index < US_HUMAN_AI_ENTRY_COUNT; index++) {
+    uint32_t * record = aiEntry + index * US_HUMAN_AI_ENTRY_WORDS;
+    record[1] = 0;
+    record[0] = 0;
     List_AddTail(((List *)igi_ptr((uintptr_t)(((List *)0)))), ((Node *)igi_ptr((uintptr_t)(((Node *)0)))));
-    uintPtr5 = uintPtr3 + 0x198;
-    uintPtr6 = uintPtr3 + 8;
-    for (intValue4 = 400; intValue4 != 0; intValue4 = intValue4 + -1) {
-      *uintPtr6 = 0;
-      uintPtr6 = uintPtr6 + 1;
+    for (int32_t word = 0; word < US_HUMAN_AI_ENTRY_CLEAR; word++) {
+      record[8 + word] = 0;
     }
-    uintPtr3[2] = 0xffffffff;
-    uintPtr3[3] = 0xffffffff;
-    uintPtr3[5] = 0;
-    uintPtr3[6] = 0;
-    uintPtr3[4] = 0;
-    uintPtr3 = uintPtr5;
-  } while ((int32_t)uintPtr5 < 0x5bda28);
-  globalData_005bda28 = &globalData_005bda2c;
-  _globalData_005bda30 = &globalData_005bda28;
-  _globalData_005bda2c = 0;
-  globalData_0057d758 = &globalData_0057d75c;
-  _globalData_0057d760 = &globalData_0057d758;
-  _globalData_0057d75c = 0;
-  uintPtr3 = &globalData_0057d778;
-  do {
-    uintPtr3[1] = 0;
-    *uintPtr3 = 0;
+    record[2] = 0xffffffff;
+    record[3] = 0xffffffff;
+    record[5] = 0;
+    record[6] = 0;
+    record[4] = 0;
+  }
+  US_LIST_INIT(US_HUMAN_LIST_E_BASE, US_HUMAN_LIST_E_TAIL, US_HUMAN_LIST_E_PRED);
+  US_LIST_INIT(US_HUMAN_LIST_F_BASE, US_HUMAN_LIST_F_TAIL, US_HUMAN_LIST_F_PRED);
+  for (int32_t index = 0; index < US_HUMAN_QUEUE_C_COUNT; index++) {
+    uint32_t * entry = (uint32_t *)igi_ptr(
+        (uintptr_t)(US_HUMAN_QUEUE_C_BASE + (uint32_t)index * US_HUMAN_QUEUE_C_STRIDE * 4u));
+    entry[1] = 0;
+    entry[0] = 0;
     List_AddTail(((List *)igi_ptr((uintptr_t)(((List *)0)))), ((Node *)igi_ptr((uintptr_t)(((Node *)0)))));
-    uintPtr3 = uintPtr3 + 3;
-  } while ((int32_t)uintPtr3 < 0x57d838);
-  globalData_0058aa18 = &globalData_0058aa1c;
-  _globalData_0058aa20 = &globalData_0058aa18;
-  _globalData_0058aa1c = 0;
-  globalData_0057c748 = &globalData_0057c74c;
-  _globalData_0057c750 = &globalData_0057c748;
-  _globalData_0057c74c = 0;
-  globalData_0057e1b8 = &globalData_0057e1bc;
-  _globalData_0057e1c0 = &globalData_0057e1b8;
-  _globalData_0057e1bc = 0;
-  uintPtr3 = &globalData_0057c758;
-  do {
-    uintPtr3[1] = 0;
-    *uintPtr3 = 0;
+  }
+  US_LIST_INIT(US_HUMAN_LIST_G_BASE, US_HUMAN_LIST_G_TAIL, US_HUMAN_LIST_G_PRED);
+  US_LIST_INIT(US_HUMAN_LIST_H_BASE, US_HUMAN_LIST_H_TAIL, US_HUMAN_LIST_H_PRED);
+  US_LIST_INIT(US_HUMAN_LIST_I_BASE, US_HUMAN_LIST_I_TAIL, US_HUMAN_LIST_I_PRED);
+  for (int32_t index = 0; index < US_HUMAN_FREE_NODE_COUNT; index++) {
+    uint32_t * record = (uint32_t *)igi_ptr(
+        (uintptr_t)(US_HUMAN_FREE_NODES + (uint32_t)index * US_HUMAN_FREE_NODE_WORDS * 4u));
+    record[1] = 0;
+    record[0] = 0;
     List_AddTail(((List *)igi_ptr((uintptr_t)(((List *)0)))), ((Node *)igi_ptr((uintptr_t)(((Node *)0)))));
-    uintPtr6 = uintPtr3 + 6;
-    uintPtr3[3] = uintPtr3 + 4;
-    uintPtr3[5] = uintPtr3 + 3;
-    uintPtr3[4] = 0;
-    uintPtr3[2] = 0;
-    uintPtr3 = uintPtr6;
-  } while ((int32_t)uintPtr6 < 0x57cd58);
-  uintPtr3 = &globalData_0057cd58;
-  do {
-    uintPtr3[1] = 0;
-    *uintPtr3 = 0;
+    record[3] = US_HUMAN_FREE_NODES + (uint32_t)index * US_HUMAN_FREE_NODE_WORDS * 4u + 16u;
+    record[5] = US_HUMAN_FREE_NODES + (uint32_t)index * US_HUMAN_FREE_NODE_WORDS * 4u + 12u;
+    record[4] = 0;
+    record[2] = 0;
+  }
+  for (int32_t index = 0; index < US_HUMAN_STATE_COUNT; index++) {
+    uint32_t * record = (uint32_t *)igi_ptr(
+        (uintptr_t)(US_HUMAN_STATE_TABLE + (uint32_t)index * US_HUMAN_STATE_WORDS * 4u));
+    record[1] = 0;
+    record[0] = 0;
     List_AddTail(((List *)igi_ptr((uintptr_t)(((List *)0)))), ((Node *)igi_ptr((uintptr_t)(((Node *)0)))));
-    uintPtr3[3] = 0xffffffff;
-    uintPtr3[2] = 0xffffffff;
-    uintPtr3[4] = 0;
-    uintPtr3 = uintPtr3 + 5;
-  } while ((int32_t)uintPtr3 < 0x57d758);
-  _globalData_005bda38 = 0;
-  _globalData_005bda3c = 0;
-  _globalData_005bda40 = 0;
-  _globalData_005bda44 = 0;
-  _globalData_005bda48 = 0;
-  _globalData_005bda4c = 0;
-  _globalData_005bda50 = 0;
-  _globalData_005bda54 = 0;
+    record[3] = 0xffffffff;
+    record[2] = 0xffffffff;
+    record[4] = 0;
+  }
+  *((int32_t *)igi_ptr((uintptr_t)(US_HUMAN_STATE_38 + 0x00))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(US_HUMAN_STATE_38 + 0x04))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(US_HUMAN_STATE_38 + 0x08))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(US_HUMAN_STATE_38 + 0x0C))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(US_HUMAN_STATE_38 + 0x10))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(US_HUMAN_STATE_38 + 0x14))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(US_HUMAN_STATE_38 + 0x18))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(US_HUMAN_STATE_38 + 0x1C))) = 0;
   return;
 
 }

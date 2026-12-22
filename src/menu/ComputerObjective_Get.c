@@ -5,7 +5,7 @@
  * Module    : menu
  * Signature : Objective * ComputerObjective_Get(int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph)
+ * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -13,15 +13,22 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* Computer objective table: a base-pointer slot whose object starts with a
+ * 0x70-byte header, followed by 0xCC-byte objective entries. Retail returns
+ * NULL when the base pointer is NULL. */
+#define US_COMPUTER_OBJECTIVE_BASE_ADDR 0x005BDC78u
+#define US_COMPUTER_OBJECTIVE_HEADER 0x70u
+#define US_COMPUTER_OBJECTIVE_SIZE 0xCCu
+
 #include "menu.h"
 
 Objective * ComputerObjective_Get(int intValue)
 {
   rt_native_method_enter(0x00467590u, "ComputerObjective_Get", 1u, (uint64_t)(uint32_t)(intValue));
-  int32_t index = (int32_t)(intValue);
-  if (globalData_005bdc78 == 0) {
-    return ((Objective *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  uint32_t base = globalData_005bdc78;
+  if (base == 0) {
+    return NULL;
   }
-  return ((Objective *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005bdc78 + 0x70 + index * 0xcc)))));
-
+  return (Objective *)igi_ptr(base + US_COMPUTER_OBJECTIVE_HEADER +
+                              (uint32_t)intValue * US_COMPUTER_OBJECTIVE_SIZE);
 }

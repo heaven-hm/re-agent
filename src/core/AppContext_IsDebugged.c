@@ -18,6 +18,5 @@
 int AppContext_IsDebugged(void)
 {
   rt_native_method_enter(0x0048F1B0u, "AppContext_IsDebugged", 0u);
-  return (int)(_globalData_005c8bf8);
-
+  return (int)_globalData_005c8bf8;
 }

@@ -15,19 +15,28 @@
  */
 #include "graph.h"
 
+/* Scratch node-ID record filled by GraphStream_ReadValue: 0x90 dwords at
+ * US_GRAPH_NODE_ID_SCRATCH_BASE. */
+#define US_GRAPH_NODE_ID_SCRATCH_BASE 0x00A77260u
+#define US_GRAPH_NODE_ID_SCRATCH_WORDS 0x90u
+
+typedef struct GuestGraphNodeIdScratch {
+    uint32_t words[US_GRAPH_NODE_ID_SCRATCH_WORDS];
+} GuestGraphNodeIdScratch;
+
+_Static_assert(sizeof(GuestGraphNodeIdScratch) == US_GRAPH_NODE_ID_SCRATCH_WORDS * 4u,
+               "node-ID scratch must cover 0x90 dwords");
+
 void Graph_ReadNodeID(GraphStreamValue * graphStreamValue)
 {
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStreamValue)))));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x004FAF50u, "Graph_ReadNodeID", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStreamValue)));
+    GuestGraphNodeIdScratch *scratch =
+        (GuestGraphNodeIdScratch *)igi_ptr(US_GRAPH_NODE_ID_SCRATCH_BASE);
+    GraphStreamValue *value = (GraphStreamValue *)igi_ptr((uintptr_t)graphStreamValue);
 
-  uintPtr2 = &globalData_00a77260;
-  for (intValue1 = 0x90; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = 0;
-    uintPtr2 = uintPtr2 + 1;
-  }
-  *((uint32_t *)igi_ptr((uintptr_t)((vector + 8)))) = 0;
-  GraphStream_ReadValue(((GraphStreamValue *)igi_ptr((uintptr_t)((vector)))), ((void *)igi_ptr((uintptr_t)((&globalData_00a77260)))), (int)(0));
-  return;
-
+    for (uint32_t i = 0; i < US_GRAPH_NODE_ID_SCRATCH_WORDS; i++) {
+        scratch->words[i] = 0;
+    }
+    (((uint32_t *)igi_ptr((uintptr_t)(value))))[2] = 0; /* node ID output slot at +0x8 */
+    GraphStream_ReadValue(((void *)igi_ptr((uintptr_t)(value))), ((void *)igi_ptr((uintptr_t)(scratch))), 0);
 }

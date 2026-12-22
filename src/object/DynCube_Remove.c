@@ -15,6 +15,8 @@
  */
 #include "object.h"
 
+#define US_DYN_CUBE_MASK_TABLE 0x00A96AE0u /* terrain occupancy mask table */
+
 uint32_t DynCube_Remove(int32_t task, int32_t object)
 {
   int16_t * shortPtr1;
@@ -22,6 +24,7 @@ uint32_t DynCube_Remove(int32_t task, int32_t object)
   int32_t intValue3;
   int32_t intValue4;
   int32_t intValue5;
+  uint8_t * maskTable = (uint8_t *)igi_ptr((uintptr_t)US_DYN_CUBE_MASK_TABLE);
 
   intValue3 = object;
   intValue2 = *((int32_t *)igi_ptr((uintptr_t)((object + 0x50))));
@@ -33,7 +36,7 @@ uint32_t DynCube_Remove(int32_t task, int32_t object)
   object = 0xfe;
   do {
     shortPtr1 = ((int16_t *)igi_ptr((uintptr_t)((task + 0x118 + (intValue4 + *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x34)))) * 0xfe) * 2))));
-    *shortPtr1 = *shortPtr1 - (uint16_t)((&globalData_00a96ae0)[(uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((intValue3 + 0x1c)))) + intValue5] != 0);
+    *shortPtr1 = *shortPtr1 - (uint16_t)(maskTable[(uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((intValue3 + 0x1c)))) + intValue5] != 0);
     intValue4 = intValue4 + 1;
     intValue5 = intValue5 + 0x180;
     object = object + -1;

@@ -15,21 +15,27 @@
  */
 #include "render.h"
 
+#define US_TEXTURE_MODIFIER_LIST_BASE 0x00A7A8F0u /* 8-byte-stride list */
+#define US_TEXTURE_MODIFIER_SLOT_BASE 0x00A7A8F4u /* 16-byte-stride slots */
+#define US_TEXTURE_MODIFIER_COUNT_ADDR 0x00A7AD08u /* registry count */
+
 void TextureModifier_Delete(TextureModifier * textureModifier)
 {
-  int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textureModifier)))));
-  int32_t intValue1;
-  int32_t intValue2;
+  rt_native_method_enter(0x00506240u, "TextureModifier_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textureModifier)));
+  uint8_t *obj = (uint8_t *)igi_ptr((uintptr_t)textureModifier);
+  int32_t index;
 
-  if ((*((char *)igi_ptr((uintptr_t)((timer + 0xd4)))) == '\0') && (intValue1 = *((int32_t *)igi_ptr((uintptr_t)((timer + 0xe4)))), intValue1 != -1)) {
-    if (intValue1 != globalData_00a7ad08 + -1) {
-      intValue2 = *((int32_t *)igi_ptr((uintptr_t)((&globalData_00a7a8f0 + globalData_00a7ad08 * 2))));
-      *((int32_t *)igi_ptr((uintptr_t)((&globalData_00a7a8f4 + intValue1 * 4)))) = intValue2;
-      *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0xe4)))) = intValue1;
+  if ((*((uint8_t *)igi_ptr((uintptr_t)((obj + 0xd4)))) == 0) &&
+      (index = *((int32_t *)igi_ptr((uintptr_t)((obj + 0xe4)))), index != -1)) {
+    if (index != *(int32_t *)igi_ptr((uintptr_t)US_TEXTURE_MODIFIER_COUNT_ADDR) - 1) {
+      int32_t entry = *(int32_t *)igi_ptr((uintptr_t)(
+          US_TEXTURE_MODIFIER_LIST_BASE +
+          (uint32_t)*(int32_t *)igi_ptr((uintptr_t)US_TEXTURE_MODIFIER_COUNT_ADDR) * 4));
+      *(int32_t *)igi_ptr((uintptr_t)(US_TEXTURE_MODIFIER_SLOT_BASE + (uint32_t)index * 4)) = entry;
+      *(int32_t *)igi_ptr((uintptr_t)((uint32_t)entry + 0xe4)) = index;
     }
-    globalData_00a7ad08 = globalData_00a7ad08 + -1;
+    *(int32_t *)igi_ptr((uintptr_t)US_TEXTURE_MODIFIER_COUNT_ADDR) =
+        *(int32_t *)igi_ptr((uintptr_t)US_TEXTURE_MODIFIER_COUNT_ADDR) - 1;
   }
-  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((timer + 0x68)))),timer);
-  return;
-
+  DynCube_Remove(*((int32_t *)igi_ptr((uintptr_t)((obj + 0x68)))), (int32_t)igi_guest_addr(textureModifier));
 }

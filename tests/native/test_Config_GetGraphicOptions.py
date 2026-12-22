@@ -1,20 +1,32 @@
-"""Dedicated differential test for Config_GetGraphicOptions (US retail VA 0x00404590).
+"""Dedicated differential test for Config_GetGraphicOptions (retail VA 0x00404590).
 
-ADAPTED from third-party differential fixtures (GPL-2.0-or-later):
-  tests/test_config.py :: test_getters
-  commit 088950a517a18bfbb15c7dc6b28b09564f85c7d4
-  Classification: ADAPTED
-Modifications: EU call address replaced by the US active-table function name,
-and the fixture was translated to US globals/offsets. The US retail
-IGI.EXE v1.0 (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01)
-remains the oracle.
+Exactly one src function under test: ``Config_GetGraphicOptions``
+(src/config/Config_GetGraphicOptions.c). It returns 0x00BC2394 + index*0x564,
+where index is read from 0x00BC2384.
+
+The index is seeded with several values because index 0 hides a wrong stride:
+retail scales by 0x564 bytes (ecx*0x159 dwords), and only a nonzero index
+distinguishes that from byte-scaled index*0x159 arithmetic.
 """
+from __future__ import annotations
 
-import pytest
 from tests.harness import u32
 
+INDEX_ADDR = 0x00BC2384
+OPTIONS_BASE = 0x00BC2394
+STRIDE = 0x564
+INDICES = (0, 1, 2, 7, 0x10)
 
-@pytest.mark.parametrize("active", [0, 1, 2])
-def test_Config_GetGraphicOptions(h, active: int) -> None:
-    # Upstream test_config.py::test_getters.
-    h.check("Config_GetGraphicOptions", mem={0x00BC2384: u32(active)})
+
+def test_Config_GetGraphicOptions(h) -> None:
+    for index in INDICES:
+        res = h.check(
+            "Config_GetGraphicOptions",
+            [],
+            mem={INDEX_ADDR: u32(index)},
+            watch={INDEX_ADDR: 4},
+        )
+        expected = OPTIONS_BASE + index * STRIDE
+        assert (res.eax & 0xFFFFFFFF) == expected, (
+            f"index={index}: eax={res.eax & 0xFFFFFFFF:#x}, expected {expected:#x}"
+        )

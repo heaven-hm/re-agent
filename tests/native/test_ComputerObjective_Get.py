@@ -1,20 +1,32 @@
-"""Dedicated differential test for ComputerObjective_Get (US retail VA 0x00467590).
+"""Dedicated differential test for ComputerObjective_Get (retail VA 0x00467590).
 
-Original differential test comparing the US retail IGI.EXE v1.0
-(SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) against C11 igi1.
+Exactly one src function under test: ``ComputerObjective_Get``
+(src/menu/ComputerObjective_Get.c). With a NULL base pointer retail returns
+NULL; otherwise it returns base + 0x70 + index*0xCC. Both branches and the
+entry stride are checked against US retail through igi1 DIFF + Unicorn.
 """
-import pytest
+from __future__ import annotations
+
+from tests.harness import u32
+
+BASE_ADDR = 0x005BDC78
+HEADER = 0x70
+SIZE = 0xCC
+BASES = (0, 0x00A00000, 0x005BDD00)
+INDICES = (0, 1, 2, 7)
 
 
 def test_ComputerObjective_Get(h) -> None:
-    # Input: zeroed argument buffers.
-    def setup(e):
-        out = []
-        for i in range(1):
-            if 0 & (1 << i):
-                out.append(e.alloc(bytes(0x100)))
-            else:
-                out.append(0)
-        return tuple(out)
-
-    h.check("ComputerObjective_Get", setup=setup)
+    for base in BASES:
+        for index in INDICES:
+            res = h.check(
+                "ComputerObjective_Get",
+                [index],
+                mem={BASE_ADDR: u32(base)},
+                watch={BASE_ADDR: 4},
+            )
+            expected = 0 if base == 0 else base + HEADER + index * SIZE
+            assert (res.eax & 0xFFFFFFFF) == expected, (
+                f"base={base:#x} index={index}: eax={res.eax & 0xFFFFFFFF:#x}, "
+                f"expected {expected:#x}"
+            )

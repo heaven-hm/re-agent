@@ -14,10 +14,12 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "weapon.h"
+#include "../us_guest_types.h"
 
 void Ammo_Close(void)
 {
-  ParamEnum_Free(((ParamEnum *)igi_ptr((uintptr_t)((&globalData_005c10f0)))));
+  rt_native_method_enter(0x0047CF50u, "Ammo_Close", 0u);
+  ParamEnum_Free((ParamEnum *)igi_ptr((uintptr_t)US_AMMO_ENUM_BASE));
   TaskEvent_Free(globalData_005c10e8);
   return;
 

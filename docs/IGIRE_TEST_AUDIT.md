@@ -2,7 +2,7 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** detached HEAD at `d4794d265` - d4794d265 docs(audit): generate the IGI-RE test audit and ledgers from the tree
+**Branch:** detached HEAD at `1f02e386a` - 1f02e386a docs(audit): regenerate against the final tree
 **Integration base:** `origin/develop` at `da468593c` (merge-base `176663e13`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
@@ -11,17 +11,17 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 1664 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 1692 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 183 (183 names, 183 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 1495 | tree |
+| `tests/native/test_*.py` files | 1535 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
-| `tests/test_*.py` files | 36 | tree |
-| Test modules reaching the retail oracle | 1573 of 1591 | static scan of oracle entry points |
+| `tests/test_*.py` files | 44 | tree |
+| Test modules reaching the retail oracle | 1608 of 1639 | static scan of oracle entry points |
 
 ### Last full-suite session
 
-- `8572` cases: **7174 passed**, 0 failed, 1398 skipped (1595 modules).
+- `8690` cases: **7214 passed**, 0 failed, 1476 skipped (1643 modules).
 - Source: `--junit-xml` report of the run recorded in `reports/PROJ-5.md`.
 
 ## Verified manifests: what actually backs each entry
@@ -41,8 +41,8 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 | Class | Count | Meaning |
 |---|---:|---|
-| DIFFERENTIALLY_TESTED | 848 | last session recorded a passing retail oracle comparison |
-| PARTIALLY_TESTED | 252 | a test references the native, but no passing retail comparison was recorded |
+| DIFFERENTIALLY_TESTED | 847 | last session recorded a passing retail oracle comparison |
+| PARTIALLY_TESTED | 253 | a test references the native, but no passing retail comparison was recorded |
 | NO_TEST | 2 | no dedicated file and no reference from an oracle-reaching module |
 | **Total** | **1102** | campaign list |
 
@@ -51,13 +51,13 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 - Targets with their own `tests/native/test_<Name>.py`: **830**; without: **272** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
 - Those 272 gap targets: DIFFERENTIALLY_TESTED 18, NO_TEST 2, PARTIALLY_TESTED 252; with a passing retail comparison anywhere: **18**.
 
-- Targets with a passing retail-verified execution anywhere: **848 / 1102**; without: **254** (named in the JSON ledger).
+- Targets with a passing retail-verified execution anywhere: **847 / 1102**; without: **255** (named in the JSON ledger).
 
 ## Documented limits (recorded, not fixed)
 
-1. **272 campaign targets have no dedicated test.** 254 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
+1. **272 campaign targets have no dedicated test.** 255 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **263 of 1664 active hooks have no passing retail comparison** in the last recorded session: 1401 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **267 of 1692 active hooks have no passing retail comparison** in the last recorded session: 1425 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -68,15 +68,22 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/test_coverage_registry.py` | 7 | 0 | 0 |
 | `tests/test_harness_ret_mask.py` | 7 | 0 | 0 |
 | `tests/native/test_ParamVarString_Paste.py` | 6 | 0 | 0 |
+| `tests/test_c11_native_coverage.py` | 6 | 0 | 0 |
+| `tests/test_live_run_harness.py` | 6 | 0 | 0 |
 | `tests/test_native_leaf_dispatch.py` | 6 | 0 | 0 |
 | `tests/test_native_leaf_dispatch_appcontext.py` | 6 | 0 | 0 |
 | `tests/test_native_leaf_dispatch_batch2.py` | 6 | 0 | 0 |
+| `tests/test_native_leaf_dispatch_batch3.py` | 6 | 0 | 0 |
+| `tests/test_native_leaf_dispatch_batch5.py` | 6 | 0 | 0 |
 | `tests/test_native_trace.py` | 6 | 0 | 0 |
 | `tests/test_native_instrumentation.py` | 4 | 0 | 0 |
 | `tests/test_boot_sentinels.py` | 3 | 0 | 0 |
 | `tests/test_native_inventory.py` | 3 | 0 | 0 |
 | `tests/test_verified_native_manifest_coverage.py` | 3 | 0 | 0 |
+| `tests/test_virmodel_stride.py` | 2 | 0 | 0 |
 | `tests/native/test_AppContext_IsActive_strict_native.py` | 1 | 0 | 0 |
+| `tests/test_native_leaf_dispatch_batch4.py` | 1 | 5 | 0 |
+| `tests/test_scripted_input.py` | 1 | 0 | 0 |
 
 4. **`src_fault_signal_14` flake.** `runtime/src/difftest.c:264` arms a 30 ms `arm_watchdog_ms(30)` watchdog around the differential pair. A slow host can trip it and surface as `src_fault_signal_14`, which the ledger classifies as a src fault. It is a harness timing artifact, not a native defect; the file belongs to the AppMain lane (#23) and is recorded here, not modified.
 
@@ -139,10 +146,10 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 | Directory | modules | with test functions | reaching retail oracle |
 |---|---:|---:|---:|
-| `(root)` | 36 | 36 | 20 |
+| `(root)` | 44 | 44 | 21 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 1495 | 1495 | 1493 |
-| **total** | **1591** | **1591** | **1573** |
+| `native` | 1535 | 1535 | 1527 |
+| **total** | **1639** | **1639** | **1608** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -226,11 +233,12 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_AIStationaryGun_Close.py` | 1 | 1 | yes |
 | `tests/native/test_AIStationaryGun_GetDefSize.py` | 1 | 1 | yes |
 | `tests/native/test_AIStationaryGun_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_AITarget_Add.py` | 1 | 1 | yes |
 | `tests/native/test_AITarget_CountState.py` | 1 | 4 | yes |
 | `tests/native/test_AITarget_GetState.py` | 1 | 1 | yes |
 | `tests/native/test_AITarget_SetState.py` | 1 | 1 | yes |
 | `tests/native/test_AIType_GetName.py` | 1 | 1 | yes |
-| `tests/native/test_AI_HasTarget.py` | 2 | 2 | yes |
+| `tests/native/test_AI_HasTarget.py` | 1 | 1 | yes |
 | `tests/native/test_AddAmmo_Create.py` | 1 | 1 | yes |
 | `tests/native/test_AddAmmo_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Afterburner_Close.py` | 1 | 1 | yes |
@@ -254,6 +262,8 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_AmmoType_Get.py` | 1 | 1 | yes |
 | `tests/native/test_AmmoType_GetCount.py` | 1 | 1 | yes |
 | `tests/native/test_AmmoType_GetEnum.py` | 1 | 1 | yes |
+| `tests/native/test_Ammo_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Ammo_Init.py` | 1 | 1 | yes |
 | `tests/native/test_AnimCam_Disable.py` | 1 | 1 | yes |
 | `tests/native/test_AnimCam_GetInputInfo.py` | 1 | 1 | yes |
 | `tests/native/test_AnimCam_GetParams.py` | 1 | 1 | yes |
@@ -265,6 +275,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_AnimObj_GetStateSize.py` | 1 | 1 | yes |
 | `tests/native/test_AnimSound_Close.py` | 1 | 1 | yes |
 | `tests/native/test_AnimSound_GetSize.py` | 1 | 1 | yes |
+| `tests/native/test_AnimTask_Create.py` | 1 | 1 | yes |
 | `tests/native/test_AnimTask_GetList.py` | 1 | 4 | yes |
 | `tests/native/test_AnimTask_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_AnimTask_GetType.py` | 1 | 1 | yes |
@@ -309,6 +320,8 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_AppContext_SetWinInput.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SethInstance.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SethWnd.py` | 1 | 1 | yes |
+| `tests/native/test_AppMain_AddWinProcCallback.py` | 1 | 1 | yes |
+| `tests/native/test_AreaActivate_AddCriteria.py` | 1 | 1 | yes |
 | `tests/native/test_AreaActivate_Create.py` | 1 | 1 | yes |
 | `tests/native/test_AreaActivate_GetMask.py` | 1 | 1 | yes |
 | `tests/native/test_AreaActivate_GetParams.py` | 1 | 1 | yes |
@@ -338,6 +351,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_BoneObj_GetEvents.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_GetRoot.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_Init.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_NewAnimSource.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_PruneBone.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_SetBlendSource.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_SetRoot.py` | 1 | 1 | yes |
@@ -438,13 +452,13 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Config_GetAction.py` | 1 | 16 | yes |
 | `tests/native/test_Config_GetActionCount.py` | 1 | 1 | yes |
 | `tests/native/test_Config_GetDefaultKeys.py` | 1 | 1 | yes |
-| `tests/native/test_Config_GetDifficultyName.py` | 1 | 5 | yes |
-| `tests/native/test_Config_GetGraphicOptions.py` | 1 | 3 | yes |
+| `tests/native/test_Config_GetDifficultyName.py` | 1 | 1 | yes |
+| `tests/native/test_Config_GetGraphicOptions.py` | 1 | 1 | yes |
 | `tests/native/test_Config_GetKey.py` | 1 | 16 | yes |
 | `tests/native/test_Config_GetKeyCount.py` | 1 | 1 | yes |
 | `tests/native/test_Config_GetLanguageCount.py` | 1 | 1 | yes |
 | `tests/native/test_Config_GetLanguageName.py` | 1 | 1 | yes |
-| `tests/native/test_Config_GetSoundOptions.py` | 1 | 3 | yes |
+| `tests/native/test_Config_GetSoundOptions.py` | 1 | 1 | yes |
 | `tests/native/test_Config_RemoveLanguageAlias.py` | 1 | 1 | yes |
 | `tests/native/test_Container_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Container_Shutdown.py` | 1 | 1 | yes |
@@ -452,6 +466,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Controller_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_ControlsMenu_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_ControlsMenu_LoadDefaults.py` | 1 | 1 | yes |
+| `tests/native/test_CubeModifier_Create.py` | 2 | 2 | yes |
 | `tests/native/test_CubeModifier_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_CubeModifier_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Cursor_Close.py` | 1 | 1 | yes |
@@ -485,7 +500,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_DebugText_SetCursor.py` | 1 | 1 | yes |
 | `tests/native/test_DebugText_VPrintf.py` | 1 | 1 | yes |
 | `tests/native/test_Debug_Log.py` | 1 | 1 | yes |
-| `tests/native/test_Device_GetName.py` | 1 | 4 | yes |
+| `tests/native/test_Device_GetName.py` | 1 | 1 | yes |
 | `tests/native/test_Device_New.py` | 1 | 1 | yes |
 | `tests/native/test_Device_SetClose.py` | 1 | 1 | yes |
 | `tests/native/test_Device_SetControl.py` | 1 | 1 | yes |
@@ -570,6 +585,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_DynCube_GetTree.py` | 1 | 8 | yes |
 | `tests/native/test_DynCube_ListAdd.py` | 1 | 1 | yes |
 | `tests/native/test_DynCube_ListRemove.py` | 1 | 1 | yes |
+| `tests/native/test_DynCube_Remove.py` | 1 | 1 | no |
 | `tests/native/test_Dynamic_Create.py` | 1 | 1 | yes |
 | `tests/native/test_Dynamic_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_EditCamera_GetFilterEnum.py` | 1 | 4 | yes |
@@ -698,6 +714,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_GraphNode_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_GraphNode_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_GraphNode_RemoveLink.py` | 1 | 1 | yes |
+| `tests/native/test_GraphStream_AddHandler.py` | 1 | 1 | yes |
 | `tests/native/test_GraphStream_Hash.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_ClearNodes.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_Delete.py` | 1 | 1 | yes |
@@ -713,6 +730,14 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Graph_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_GetUnusedEvent0.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_GetUnusedEvent1.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_ReadLinkID1.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_ReadLinkID2.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_ReadLinkType.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_ReadNodeCriteria.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_ReadNodeGamma.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_ReadNodeID.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_ReadNodePosition.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_ReadNodeRadius.py` | 1 | 1 | yes |
 | `tests/native/test_Grenade_GetEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Grenade_HitHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Grid_Get.py` | 1 | 1 | yes |
@@ -751,6 +776,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Haze_ResetFrame.py` | 1 | 1 | yes |
 | `tests/native/test_HeightMap_Collect.py` | 1 | 1 | yes |
 | `tests/native/test_HeightMap_Create.py` | 1 | 4 | yes |
+| `tests/native/test_HeightMap_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_HeightMap_Enter.py` | 1 | 1 | yes |
 | `tests/native/test_HeightMap_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_HeightMap_Leave.py` | 1 | 9 | yes |
@@ -774,6 +800,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_HumanAIConfig_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAIConfig_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAI_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAI_Init.py` | 1 | 1 | no |
 | `tests/native/test_HumanAI_PopRoute.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAI_PushAction.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAttach_Close.py` | 1 | 1 | yes |
@@ -787,6 +814,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_HumanCamera_MovementEnter.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_ThirdPersonEnter.py` | 1 | 1 | yes |
 | `tests/native/test_HumanDamage_GetZone.py` | 1 | 1 | yes |
+| `tests/native/test_HumanMonitor_FindTargetNode.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayerInput_CreateHandler.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayerInput_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayerInput_GetWeaponSelect.py` | 1 | 1 | yes |
@@ -866,7 +894,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Keys_GetCount.py` | 1 | 1 | yes |
 | `tests/native/test_Keys_Pop.py` | 1 | 1 | yes |
 | `tests/native/test_Keys_Push.py` | 1 | 1 | yes |
-| `tests/native/test_Keys_WndProc.py` | 1 | 1 | yes |
+| `tests/native/test_Keys_WndProc.py` | 3 | 3 | yes |
 | `tests/native/test_KnifeStab_Close.py` | 1 | 1 | yes |
 | `tests/native/test_LODSettings_Create.py` | 1 | 1 | yes |
 | `tests/native/test_LODSettings_GetParams.py` | 1 | 1 | yes |
@@ -913,6 +941,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_LightmapInfo_ScanFile.py` | 1 | 1 | yes |
 | `tests/native/test_Lightmap_FreeBuffers.py` | 1 | 1 | yes |
 | `tests/native/test_Lightmap_GetDir.py` | 1 | 3 | yes |
+| `tests/native/test_Lightmap_GetResPath.py` | 1 | 1 | yes |
 | `tests/native/test_Lightmap_UploadObject.py` | 1 | 1 | yes |
 | `tests/native/test_ListBox_Clear.py` | 1 | 4 | yes |
 | `tests/native/test_ListBox_GetParams.py` | 1 | 1 | yes |
@@ -1023,6 +1052,8 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Mission_Find.py` | 1 | 1 | yes |
 | `tests/native/test_Mission_GetFirst.py` | 1 | 1 | yes |
 | `tests/native/test_Mixer_Shutdown.py` | 1 | 3 | yes |
+| `tests/native/test_ModelFile_LoadPalettes.py` | 1 | 1 | yes |
+| `tests/native/test_ModelFile_LoadTextures.py` | 1 | 1 | yes |
 | `tests/native/test_ModelLODSettingsContainer_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_ModelLODSettingsContainer_PreDelete.py` | 1 | 1 | yes |
 | `tests/native/test_ModelLODSettings_GetParams.py` | 1 | 1 | yes |
@@ -1038,13 +1069,15 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Model_GetInitMethod.py` | 1 | 1 | yes |
 | `tests/native/test_Model_GetLoadMethod.py` | 1 | 1 | yes |
 | `tests/native/test_Model_GetUnloadMethod.py` | 1 | 1 | yes |
-| `tests/native/test_Mouse_WinProcCB.py` | 1 | 1 | yes |
+| `tests/native/test_Mouse_WinProcCB.py` | 3 | 3 | yes |
 | `tests/native/test_MoveItem_GetPos.py` | 1 | 1 | yes |
 | `tests/native/test_MoveRigidObj_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Movie_IsPlaying.py` | 1 | 1 | yes |
+| `tests/native/test_Movie_Open.py` | 1 | 1 | yes |
 | `tests/native/test_Movie_SetFont.py` | 1 | 1 | yes |
 | `tests/native/test_Movie_WinProcCB.py` | 1 | 1 | yes |
 | `tests/native/test_Mp5sd_Close.py` | 1 | 1 | yes |
+| `tests/native/test_NodeCriteria_Register.py` | 1 | 1 | yes |
 | `tests/native/test_NodeCriteria_Unregister.py` | 1 | 1 | yes |
 | `tests/native/test_NodeGrid_Release.py` | 1 | 1 | yes |
 | `tests/native/test_NoiseQTask_GetParams.py` | 1 | 1 | yes |
@@ -1142,6 +1175,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_PatrolPathCommand_Create.py` | 1 | 1 | yes |
 | `tests/native/test_PatrolPathCommand_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_PatrolPathCommand_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_PatrolPath_Changed.py` | 1 | 1 | yes |
 | `tests/native/test_PatrolPath_Close.py` | 1 | 1 | yes |
 | `tests/native/test_PatrolPath_Create.py` | 1 | 1 | yes |
 | `tests/native/test_PatrolPath_Delete.py` | 1 | 1 | yes |
@@ -1153,7 +1187,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_PhysicsMagicObj_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_PhysicsMagicObj_Slot12.py` | 1 | 1 | yes |
 | `tests/native/test_PhysicsObjType_Close.py` | 1 | 1 | yes |
-| `tests/native/test_PhysicsObjType_Get.py` | 1 | 5 | yes |
+| `tests/native/test_PhysicsObjType_Get.py` | 1 | 1 | yes |
 | `tests/native/test_PhysicsObjType_GetCount.py` | 1 | 1 | yes |
 | `tests/native/test_PhysicsObjType_GetFreeEvent.py` | 1 | 1 | yes |
 | `tests/native/test_PhysicsObjType_GetParseEvent.py` | 1 | 1 | yes |
@@ -1178,7 +1212,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Primitive_Unregister.py` | 1 | 1 | yes |
 | `tests/native/test_Profile_GetActive.py` | 1 | 1 | yes |
 | `tests/native/test_Profile_GetKeyCount.py` | 1 | 1 | yes |
-| `tests/native/test_Profile_GetKeys.py` | 1 | 3 | yes |
+| `tests/native/test_Profile_GetKeys.py` | 1 | 1 | yes |
 | `tests/native/test_Profile_GetLanguage.py` | 1 | 1 | yes |
 | `tests/native/test_Profile_SetKeyCount.py` | 1 | 1 | yes |
 | `tests/native/test_ProxMine_Close.py` | 1 | 1 | yes |
@@ -1196,10 +1230,12 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_QCube_SetDetail.py` | 1 | 1 | yes |
 | `tests/native/test_QObj_GetEvent.py` | 1 | 1 | yes |
 | `tests/native/test_QObj_GetRenderData.py` | 1 | 1 | yes |
+| `tests/native/test_QObj_Open.py` | 1 | 1 | no |
 | `tests/native/test_QObj_SetRenderData.py` | 1 | 1 | yes |
 | `tests/native/test_QTaskList_Free.py` | 1 | 1 | yes |
 | `tests/native/test_QVertex_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_QVertex_ShutdownDriver.py` | 1 | 1 | yes |
+| `tests/native/test_QscGen_WriteOpcode.py` | 1 | 1 | yes |
 | `tests/native/test_QvmAsm_ParseHex.py` | 1 | 1 | yes |
 | `tests/native/test_QvmDis_GetText.py` | 1 | 1 | yes |
 | `tests/native/test_QvmLex_Init.py` | 1 | 1 | yes |
@@ -1229,6 +1265,8 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_RainDynCubeObj_SetCallback.py` | 1 | 1 | yes |
 | `tests/native/test_RainEffect_Create.py` | 1 | 1 | yes |
 | `tests/native/test_RainEffect_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_RainObj_CreateHandler.py` | 2 | 2 | yes |
+| `tests/native/test_RainObj_DeleteHandler.py` | 1 | 1 | no |
 | `tests/native/test_RainObj_GetParamTableHandler.py` | 1 | 1 | yes |
 | `tests/native/test_RainObj_RemoveDrop.py` | 3 | 3 | yes |
 | `tests/native/test_Rain_Close.py` | 1 | 1 | yes |
@@ -1274,7 +1312,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Rudder_Close.py` | 1 | 1 | yes |
 | `tests/native/test_SCameraControl_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SCameraLens_GetList.py` | 1 | 1 | yes |
-| `tests/native/test_SCameraLens_IsOther.py` | 3 | 3 | yes |
+| `tests/native/test_SCameraLens_IsOther.py` | 1 | 1 | yes |
 | `tests/native/test_SCamera_GetDetectMask.py` | 1 | 1 | yes |
 | `tests/native/test_SCamera_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Scene_Free.py` | 1 | 1 | yes |
@@ -1289,6 +1327,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Screen_GetDrawEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Screen_GetFrame.py` | 1 | 1 | yes |
 | `tests/native/test_Screen_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Script_AllocRefs.py` | 1 | 1 | yes |
 | `tests/native/test_Script_GetSymbolTable.py` | 1 | 1 | yes |
 | `tests/native/test_Script_HasArg.py` | 1 | 1 | yes |
 | `tests/native/test_Script_PopWarningLevel.py` | 1 | 5 | yes |
@@ -1369,6 +1408,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_SoundManager_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SoundParams_InitBasic.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysMicrophone_GetPlayEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_Find.py` | 1 | 1 | no |
 | `tests/native/test_Sound_GetDurationEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_GetFindEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_GetInfoEvent.py` | 1 | 1 | yes |
@@ -1403,6 +1443,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_SplinePath_Create.py` | 1 | 3 | yes |
 | `tests/native/test_SplinePath_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePath_RemoveNode.py` | 1 | 1 | yes |
+| `tests/native/test_Sprite3D_Init.py` | 1 | 1 | yes |
 | `tests/native/test_SpriteParticleSystem_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Sprite_Advance.py` | 1 | 1 | yes |
 | `tests/native/test_Sprite_Height.py` | 1 | 1 | yes |
@@ -1464,6 +1505,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Task_GetCount.py` | 1 | 1 | yes |
 | `tests/native/test_Task_GetId.py` | 1 | 1 | yes |
 | `tests/native/test_Task_GetRootType.py` | 1 | 1 | yes |
+| `tests/native/test_Task_InitSystem.py` | 1 | 1 | no |
 | `tests/native/test_Task_MoveAfter.py` | 1 | 1 | yes |
 | `tests/native/test_Task_Nothing.py` | 1 | 1 | yes |
 | `tests/native/test_Task_ReturnZero.py` | 1 | 1 | yes |
@@ -1498,10 +1540,12 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_TextWin_Print.py` | 1 | 1 | yes |
 | `tests/native/test_TextWin_Scroll.py` | 1 | 1 | yes |
 | `tests/native/test_TextWin_SetCursor.py` | 1 | 1 | yes |
+| `tests/native/test_TextWin_VPrintf.py` | 1 | 1 | yes |
 | `tests/native/test_Text_Draw.py` | 1 | 1 | yes |
 | `tests/native/test_Text_Free.py` | 1 | 4 | yes |
 | `tests/native/test_TextureModifier_Collect.py` | 1 | 1 | yes |
 | `tests/native/test_TextureModifier_Create.py` | 1 | 4 | yes |
+| `tests/native/test_TextureModifier_Delete.py` | 4 | 4 | yes |
 | `tests/native/test_TextureModifier_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_TextureModifier_Leave.py` | 1 | 1 | yes |
 | `tests/native/test_TextureModifier_RoundSize.py` | 1 | 1 | yes |
@@ -1560,11 +1604,14 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Viewport_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Viewport_ResetFrame.py` | 1 | 1 | yes |
 | `tests/native/test_Viewport_SetFog.py` | 1 | 1 | yes |
+| `tests/native/test_VirModel_Get.py` | 4 | 4 | yes |
 | `tests/native/test_VirModel_RestoreCount.py` | 1 | 1 | yes |
 | `tests/native/test_Voice_ReadPcm.py` | 1 | 1 | yes |
 | `tests/native/test_Voice_Unlink.py` | 1 | 1 | yes |
 | `tests/native/test_Warning_SetHandler.py` | 1 | 1 | yes |
 | `tests/native/test_WaterMesh_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Water_Create.py` | 1 | 1 | yes |
+| `tests/native/test_Water_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_Water_FindById.py` | 1 | 1 | yes |
 | `tests/native/test_Water_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_Water_SetTint.py` | 1 | 1 | yes |
@@ -1576,7 +1623,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_WeaponSlots_Init.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponType_Find.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponType_Get.py` | 1 | 3 | yes |
-| `tests/native/test_WeaponType_GetAmmoEnum.py` | 1 | 4 | yes |
+| `tests/native/test_WeaponType_GetAmmoEnum.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponType_GetCategoryEnum.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponType_GetCount.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponType_GetIdEnum.py` | 1 | 4 | yes |
@@ -1708,16 +1755,21 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/test_all_active_functions.py` | 1 | 2 | yes |
 | `tests/test_all_missions.py` | 2 | 2 | no |
 | `tests/test_boot_sentinels.py` | 3 | 3 | no |
+| `tests/test_c11_native_coverage.py` | 6 | 6 | no |
 | `tests/test_coverage_registry.py` | 7 | 7 | no |
 | `tests/test_harness_ret_mask.py` | 5 | 7 | no |
 | `tests/test_igire_assist.py` | 2 | 2 | yes |
 | `tests/test_live_engine_boot.py` | 1 | 1 | yes |
+| `tests/test_live_run_harness.py` | 6 | 6 | no |
 | `tests/test_modules_igire_style.py` | 4 | 4 | yes |
 | `tests/test_native_instrumentation.py` | 4 | 4 | no |
 | `tests/test_native_inventory.py` | 3 | 3 | no |
 | `tests/test_native_leaf_dispatch.py` | 1 | 1 | no |
 | `tests/test_native_leaf_dispatch_appcontext.py` | 1 | 1 | no |
 | `tests/test_native_leaf_dispatch_batch2.py` | 1 | 1 | no |
+| `tests/test_native_leaf_dispatch_batch3.py` | 1 | 1 | no |
+| `tests/test_native_leaf_dispatch_batch4.py` | 1 | 1 | no |
+| `tests/test_native_leaf_dispatch_batch5.py` | 1 | 1 | no |
 | `tests/test_native_method_logging.py` | 12 | 12 | no |
 | `tests/test_native_mode.py` | 7 | 7 | yes |
 | `tests/test_native_trace.py` | 4 | 4 | no |
@@ -1727,6 +1779,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/test_player_diagnostics.py` | 8 | 8 | yes |
 | `tests/test_runtime_config.py` | 22 | 22 | yes |
 | `tests/test_script_symboltable.py` | 1 | 4 | yes |
+| `tests/test_scripted_input.py` | 1 | 1 | no |
 | `tests/test_source_bridge.py` | 17 | 17 | yes |
 | `tests/test_typed_globals.py` | 4 | 4 | no |
 | `tests/test_unicorn_parity.py` | 1 | 1 | yes |
@@ -1734,6 +1787,8 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/test_us_native_batch.py` | 2 | 2 | yes |
 | `tests/test_us_verified_igire.py` | 78 | 87 | yes |
 | `tests/test_verified_native_manifest_coverage.py` | 3 | 3 | no |
+| `tests/test_verify_sources.py` | 3 | 3 | yes |
+| `tests/test_virmodel_stride.py` | 2 | 2 | no |
 | `tests/test_x87_architecture.py` | 1 | 1 | yes |
 | `tests/test_x87_difftest.py` | 1 | 1 | yes |
 | `tests/test_x87_helpers.py` | 1 | 1 | yes |

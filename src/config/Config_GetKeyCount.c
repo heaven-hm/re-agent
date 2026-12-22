@@ -13,11 +13,13 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* Number of scancodes the key-binding table covers. */
+#define CONFIG_KEY_COUNT 0x7f
+
 #include "config.h"
 
 int Config_GetKeyCount(void)
 {
   rt_native_method_enter(0x00406270u, "Config_GetKeyCount", 0u);
-  return (int)(0x7f);
-
+  return CONFIG_KEY_COUNT;
 }

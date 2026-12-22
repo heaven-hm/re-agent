@@ -15,26 +15,47 @@
  */
 #include "core.h"
 
+/* US globals: the WinProc callback table (each entry is a List Node followed
+ * by its callback word), the list that owns the registered nodes, and the
+ * "Failed to register WinProc callback" message. */
+#define US_WINPROC_TABLE 0x005C8D28u
+#define US_WINPROC_LIST 0x005C8DF0u
+#define US_WINPROC_ERROR 0x00541D70u
+
+/* The retail scan stops when the callback word reaches US_WINPROC_LIST, i.e.
+ * after 16 twelve-byte entries. */
+#define WINPROC_ENTRY_COUNT 16u
+
+/* WinProc table entry guest layout: Node { next, prev } + callback. */
+typedef struct GuestWinProcEntry {
+    uint32_t next;      /* 0x00 */
+    uint32_t prev;      /* 0x04 */
+    uint32_t callback;  /* 0x08 */
+} GuestWinProcEntry;
+
+_Static_assert(sizeof(GuestWinProcEntry) == 0x0C, "GuestWinProcEntry");
+_Static_assert(offsetof(GuestWinProcEntry, callback) == 0x08, "GuestWinProcEntry.callback");
+_Static_assert(WINPROC_ENTRY_COUNT * sizeof(GuestWinProcEntry) <=
+               (US_WINPROC_LIST - US_WINPROC_TABLE), "WinProc entry count");
+_Static_assert((WINPROC_ENTRY_COUNT + 1) * sizeof(GuestWinProcEntry) >
+               (US_WINPROC_LIST - US_WINPROC_TABLE), "WinProc entry count bound");
+
 uint32_t AppMain_AddWinProcCallback(uint32_t callback)
 {
-  int32_t * ptrVal1;
-  int32_t intValue2;
+  rt_native_method_enter(0x0048F490u, "AppMain_AddWinProcCallback", 1u, (uint64_t)(uint32_t)(callback));
+  GuestWinProcEntry *entries = (GuestWinProcEntry *)igi_ptr((uintptr_t)(US_WINPROC_TABLE));
 
-  intValue2 = 0;
-  ptrVal1 = &globalData_005c8d30;
-  do {
-    if (*ptrVal1 == 0) {
-      (&globalData_005c8d30)[intValue2 * 3] = callback;
-      (&globalData_005c8d2c)[intValue2 * 3] = 0;
-      (&globalData_005c8d28)[intValue2 * 3] = 0;
-      List_AddTail(((List *)igi_ptr((uintptr_t)((&globalData_005c8df0)))), ((Node *)igi_ptr((uintptr_t)((&globalData_005c8d28 + intValue2 * 3)))));
+  for (uint32_t index = 0; index < WINPROC_ENTRY_COUNT; index++) {
+    if (entries[index].callback == 0) {
+      entries[index].callback = callback;
+      entries[index].prev = 0;
+      entries[index].next = 0;
+      List_AddTail((List *)igi_ptr((uintptr_t)(US_WINPROC_LIST)),
+                   (Node *)igi_ptr((uintptr_t)(US_WINPROC_TABLE + index * 0x0Cu)));
       return 0;
     }
-    ptrVal1 = ptrVal1 + 3;
-    intValue2 = intValue2 + 1;
-  } while ((int32_t)ptrVal1 < 0x5c8df0);
-  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Failed_to_register_WinProc_callb_00541d70)))));
-  do {
-                    // WARNING: Do nothing block with infinite loop
-  } while( true );
+  }
+  Error_Show((const char *)igi_ptr((uintptr_t)(US_WINPROC_ERROR)));
+  for (;;) {
+  }
 }

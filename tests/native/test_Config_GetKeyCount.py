@@ -1,20 +1,20 @@
-"""Dedicated differential test for Config_GetKeyCount (US retail VA 0x00406270).
+"""Dedicated differential test for Config_GetKeyCount (retail VA 0x00406270).
 
-Original differential test comparing the US retail IGI.EXE v1.0
-(SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) against C11 igi1.
+Exactly one src function under test: ``Config_GetKeyCount``
+(src/config/Config_GetKeyCount.c). It takes no arguments and returns the fixed
+key count 0x7f. This case compares the result against US retail through igi1
+DIFF + Unicorn and asserts the expected constant.
 """
-import pytest
+from __future__ import annotations
+
+EXPECTED_KEY_COUNT = 0x7F
 
 
 def test_Config_GetKeyCount(h) -> None:
-    # Input: zeroed argument buffers.
-    def setup(e):
-        out = []
-        for i in range(0):
-            if 0 & (1 << i):
-                out.append(e.alloc(bytes(0x100)))
-            else:
-                out.append(0)
-        return tuple(out)
-
-    h.check("Config_GetKeyCount", setup=setup)
+    res = h.check("Config_GetKeyCount")
+    assert (res.eax & 0xFFFFFFFF) == EXPECTED_KEY_COUNT, (
+        f"eax={res.eax & 0xFFFFFFFF:#x}, expected {EXPECTED_KEY_COUNT:#x}"
+    )
+    assert (res.oracle_eax & 0xFFFFFFFF) == EXPECTED_KEY_COUNT, (
+        f"retail eax={res.oracle_eax & 0xFFFFFFFF:#x}, expected {EXPECTED_KEY_COUNT:#x}"
+    )

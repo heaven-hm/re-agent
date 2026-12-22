@@ -45,7 +45,10 @@ jobs:
             tests/emu.py \
             tests/coverage_registry.py \
             tests/test_coverage_registry.py \
+            tests/test_c11_native_coverage.py \
+            tests/test_verify_sources.py \
             tools/diff_coverage_report.py \
+            tools/build_c11_native_coverage.py \
             tests/test_active_catalog_parity.py \
             tests/test_modules_igire_style.py \
             tests/test_x87_helpers.py \

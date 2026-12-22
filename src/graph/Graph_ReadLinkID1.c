@@ -15,13 +15,33 @@
  */
 #include "graph.h"
 
+/* US guest globals this handler reads or fills. */
+#define US_GRAPH_LINK_ID1 0x00A77258u
+#define US_GRAPH_LINK_ID2 0x00A77254u
+/* GraphStreamValue guest layout (graphnode/graphnodetypes.h:11). */
+typedef struct GuestGraphStreamValue {
+    uint32_t stream;    /* 0x00 */
+    uint32_t graph;     /* 0x04 */
+    uint32_t node;      /* 0x08 */
+    uint32_t link;      /* 0x0C */
+    int32_t type;       /* 0x10 */
+} GuestGraphStreamValue;
+
+_Static_assert(sizeof(GuestGraphStreamValue) == 0x14, "GuestGraphStreamValue");
+_Static_assert(offsetof(GuestGraphStreamValue, graph) == 0x04, "GuestGraphStreamValue.graph");
+_Static_assert(offsetof(GuestGraphStreamValue, node) == 0x08, "GuestGraphStreamValue.node");
+_Static_assert(offsetof(GuestGraphStreamValue, link) == 0x0C, "GuestGraphStreamValue.link");
+
+
 void Graph_ReadLinkID1(GraphStreamValue * graphStreamValue)
 {
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStreamValue)))));
-  globalData_00a77258 = 0xffffffff;
-  globalData_00a77254 = 0xffffffff;
-  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc)))) = 0;
-  GraphStream_ReadValue(((GraphStreamValue *)igi_ptr((uintptr_t)((vector)))), ((void *)igi_ptr((uintptr_t)((&globalData_00a77258)))), (int)(0));
+  rt_native_method_enter(0x004FB080u, "Graph_ReadLinkID1", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStreamValue)));
+  GuestGraphStreamValue *value = (GuestGraphStreamValue *)igi_ptr((uintptr_t)(graphStreamValue));
+
+  *(uint32_t *)igi_ptr((uintptr_t)(US_GRAPH_LINK_ID1)) = 0xffffffffu;
+  *(uint32_t *)igi_ptr((uintptr_t)(US_GRAPH_LINK_ID2)) = 0xffffffffu;
+  value->link = 0;
+  GraphStream_ReadValue((GraphStreamValue *)igi_ptr((uintptr_t)(value)), (void *)igi_ptr((uintptr_t)(US_GRAPH_LINK_ID1)), (int)(0));
   return;
 
 }

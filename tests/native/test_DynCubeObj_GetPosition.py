@@ -1,20 +1,32 @@
-"""Dedicated differential test for DynCubeObj_GetPosition (US retail VA 0x004C3440).
+"""Dedicated differential test for DynCubeObj_GetPosition (retail VA 0x004C3440).
 
-Original differential test comparing the US retail IGI.EXE v1.0
-(SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) against C11 igi1.
+Exactly one src function under test: ``DynCubeObj_GetPosition``
+(src/object/DynCubeObj_GetPosition.c). It takes an object address as a scalar
+int32 and returns ``object + 0x20``, the address of the embedded position.
+This case sweeps zero, alignment, sign and wraparound boundaries against US
+retail through igi1 DIFF + Unicorn and asserts the wrapped 32-bit sum.
 """
-import pytest
+from __future__ import annotations
+
+POSITION_OFFSET = 0x20
+VALUES = (
+    0x00000000,
+    0x00000004,
+    0x00000020,
+    0xFFFFFFE0,  # -0x20
+    0x7FFFFFE0,  # largest positive object whose sum stays positive
+    0x80000000,  # INT32_MIN
+    0xFFFFFFF0,
+    0xFFFFFFFF,  # -1 wraps to the offset itself
+    0x00684100,
+)
 
 
 def test_DynCubeObj_GetPosition(h) -> None:
-    # Input: zeroed argument buffers.
-    def setup(e):
-        out = []
-        for i in range(1):
-            if 0 & (1 << i):
-                out.append(e.alloc(bytes(0x100)))
-            else:
-                out.append(0)
-        return tuple(out)
-
-    h.check("DynCubeObj_GetPosition", setup=setup)
+    for value in VALUES:
+        res = h.check("DynCubeObj_GetPosition", [value])
+        expected = (value + POSITION_OFFSET) & 0xFFFFFFFF
+        assert (res.eax & 0xFFFFFFFF) == expected, (
+            f"object={value:#010x}: eax={res.eax & 0xFFFFFFFF:#010x}, "
+            f"expected {expected:#010x}"
+        )

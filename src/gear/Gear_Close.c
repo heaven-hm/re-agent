@@ -18,7 +18,5 @@
 void Gear_Close(void)
 {
   rt_native_method_enter(0x00435C30u, "Gear_Close", 0u);
-  TaskType_Free((uint16_t)(globalData_0057bd64));
-  return;
-
+  TaskType_Free(globalData_0057bd64);
 }
