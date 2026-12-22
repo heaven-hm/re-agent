@@ -16,7 +16,7 @@ parallel test harness. It reuses:
 | `tools/verify_sources.py` | Reconstructed source-tree / provenance / declaration consistency. |
 | `pytest` + `tests/harness.py` + `tests/unicorn_oracle.py` + `tests/emu.py` (`Emu`, `UnicornOracle`) | The real original-x86 (Unicorn retail oracle) vs actual C11 (`igi1`) differential, ABI, register, stack-cleanup, memory, call-log and x87 comparisons. `tests/conftest.py` writes `build/reports/test_report.json` and `diff_function_coverage.json`; the gate also records JUnit XML. |
 | `tools/us_verified_catalog.txt`, `tools/us_verified_native_batch.txt`, `tools/x87_verified_functions.txt` | The authoritative verified manifests (AGENTS.md §7). |
-| Existing batch/parity modules `tests/test_us_verified_catalog.py`, `tests/test_us_native_batch.py`, `tests/test_x87_native_batch.py`, `tests/test_active_catalog_parity.py`, `tests/coverage_registry.py` | Manifest loading, parametric differential coverage and registration/parity. |
+| Existing batch/parity modules `tests/test_us_catalog_guest_parity.py`, `tests/test_us_native_batch.py`, `tests/test_x87_native_batch.py`, `tests/test_active_catalog_parity.py`, `tests/coverage_registry.py` | Manifest loading, parametric differential coverage and registration/parity. |
 
 IGI-RE's `docs/VERIFY.md` / `tests/emu.py` were used as **methodology reference
 only**. No EU-specific addresses, offsets, fixtures or expected values were
@@ -321,7 +321,7 @@ address-indexed JSON is tracked.
   sub-review and green portable CI are not human approval, and report-only
   public CI is not a retail differential or strict-native pass.
 
-### 184-function retail differential campaign (US retail IGI.EXE)
+### 184-function campaign (US retail IGI.EXE oracle + guest-vs-C11 catalog parity)
 
 Command (retail exe pinned SHA-256
 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`;
@@ -330,8 +330,17 @@ Command (retail exe pinned SHA-256
 ```sh
 export IGI_EXE=/Users/haseeb-mir/Downloads/IGI/IGI.EXE
 export IGI1_BIN=/Users/haseeb-mir/Documents/Code/project-igi-reversed/build/igi1
-python3 -m pytest tests/test_us_native_batch.py tests/test_us_verified_catalog.py tests/test_x87_native_batch.py -q
+python3 -m pytest tests/test_us_native_batch.py tests/test_us_catalog_guest_parity.py tests/test_x87_native_batch.py -q
 ```
+
+Reference side per module (developed on PR #43, commit `7745c9d7f`):
+`tests/test_us_native_batch.py` (113 rows) and `tests/test_x87_native_batch.py`
+(3 rows) drive the original US retail x86 in the Unicorn oracle and are real
+retail-differential evidence; `tests/test_us_catalog_guest_parity.py` (68 rows,
+formerly `tests/test_us_verified_catalog.py`) compares the C11 body against this
+project's own recompiled guest translation and is **guest-vs-C11 parity, not
+retail-differential evidence**. The figures below are the pre-merge record and
+are left as observed.
 
 Inputs: `tools/us_verified_catalog.txt` (68), `tools/us_verified_native_batch.txt` (113),
 `tools/x87_verified_functions.txt` (3) → 184 manifest functions; 199 collected items
@@ -339,20 +348,56 @@ Inputs: `tools/us_verified_catalog.txt` (68), `tools/us_verified_native_batch.tx
 
 Observed result: **197 passed, 2 skipped, 0 failed** in 4.43s.
 
-Skips (both in `tests/test_us_verified_catalog.py`):
+Skips in the record above (both in the module now named
+`tests/test_us_catalog_guest_parity.py`; they no longer occur on the merged
+tree because develop activated both natives):
 - `test_default_scratch_parity[Alias_Clear]` — `Alias_Clear is inactive (not
   in the active src/ C11 table)` (`Alias_Clear` @ `0x004B12D0`).
 - `test_default_scratch_parity[Str_ToUpper]` — same reason
   (`Str_ToUpper` @ `0x00517580`).
 
-`test_manifest_matches_verified_suite` now tolerates inactive manifest
-entries (the manifest may contain entries that are not yet active; those are
-reported by the dedicated skips above).
+The two skips above are a pre-merge record: develop activated both natives
+(`dd200a87c`), so on the merged tree `tests/test_us_catalog_guest_parity.py`
+compares every manifest row, and its exact manifest-equals-compared assertion
+holds without the inactive-entry tolerance the branch once carried.
 
-Interpretation: 182 of the 184 manifest functions have executed retail
-differential evidence (pass). `Alias_Clear` (`0x004B12D0`) and
-`Str_ToUpper` (`0x00517580`) are inactive (not registered C11 natives), so
-no differential proof exists for them.
+### Merged-tree status (develop@`03a353f4f` + this branch)
+
+Measured after rebuilding the bridge from scratch (`gen_src_bridge:
+active=1692`) and `igi1` (5824/5824 steps), with the US retail exe pinned at
+SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`:
+
+```
+$ python3 -m pytest tests/ -q
+7237 passed, 1478 skipped, 17 subtests passed in 667.84s
+```
+
+No failures. The 1478 skips are fixture/engine-state blocks, not passes: 833
+`igi1 faulted on synthetic input: signal_10`, 85 other `signal_*` synthetic
+faults, 79 Unicorn `UC_ERR_READ_UNMAPPED` / `UC_ERR_INSN_INVALID` /
+`UNSUPPORTED touched unmodelled memory` blocks, 11 catalog-rejected
+`Qvm_Op*` entries, and the `SectorObject_Create` BLOCKED record below.
+
+Runtime ledger (`build/reports/diff_function_coverage.json`; single session
+with `tests/test_coverage_registry.py` excluded because that module still
+calls `cov.reset()` bare at two sites and truncates the session ledger when it
+runs last — a develop-side artifact bug, not a gate regression):
+
+```
+active 1692 | oracle_verified 1425 | harness_identical 68 | fault 199
+| mismatch 0 | not_tested 0
+```
+
+`tools/us_verified_catalog.txt` now holds 67 rows (68 minus
+`SectorObject_Create`); all 67 are `oracle_verified` through their dedicated
+Unicorn tests. The legacy parity module `tests/test_us_catalog_guest_parity.py`
+itself remains guest-vs-C11 only and is never retail evidence on its own.
+`SectorObject_Create` (0x004DDF60) stays out of every verified manifest and is
+recorded BLOCKED in `docs/US_VERIFIED_BLOCKED.md`; it appears in no verified
+count.
+
+`fault` (199) is a synthetic-input src-phase fault bucket, distinct from
+`mismatch` (0); it is not counted as verified anywhere.
 
 ### VirModel record-stride regression and VirModel_Add status
 

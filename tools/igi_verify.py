@@ -84,7 +84,7 @@ DEFAULT_MANIFESTS = [
 # manifest.  A manifest row is "registered" when it has either this batch
 # loader or a dedicated tests/native/test_<Name>.py file.
 MANIFEST_LOADERS = {
-    "us_verified_catalog.txt": "tests/test_us_verified_catalog.py",
+    "us_verified_catalog.txt": "tests/test_us_catalog_guest_parity.py",
     "us_verified_native_batch.txt": "tests/test_us_native_batch.py",
     "x87_verified_functions.txt": "tests/test_x87_native_batch.py",
 }
