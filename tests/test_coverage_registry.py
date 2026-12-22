@@ -39,7 +39,6 @@ def _isolated_registry():
     cov.restore_state(saved)
 
 
-
 @pytest.fixture(autouse=True)
 def _preserve_session_ledger():
     """Keep the session's recorded evidence across registry unit tests.
@@ -52,6 +51,7 @@ def _preserve_session_ledger():
     yield
     cov.reset()
     cov.restore_state(saved)
+
 
 def test_not_tested_and_oracle_verified() -> None:
     fns = [_Fn("Alpha", 0x401000), _Fn("Beta", 0x401010)]

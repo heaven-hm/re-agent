@@ -110,3 +110,24 @@ def test_dedicated_test_file_is_discovered(tmp_path):
     rec = cov.build_record(_inv(), SRC, {}, tests_dir)
     assert "tests/native/test_Game_Start.py::test_Game_Start" in rec["test_cases"]
     assert "tests/native/test_Game_Start.py" in rec["python_test_files"]
+
+def test_review_ledger_promotes_a_verified_symbol(tmp_path):
+    led = _ledger("oracle_verified", {"oracle_ok": 2}, [])
+    rec = cov.build_record(_inv(), SRC, led, tmp_path, {"Game_Start": "VERIFIED"})
+    assert rec["status"] == "VERIFIED"
+    assert rec["independent_review"] == "verified"
+    assert "oracle_verified_pending_review" not in rec
+
+
+def test_review_ledger_without_verified_does_not_promote(tmp_path):
+    led = _ledger("oracle_verified", {"oracle_ok": 2}, [])
+    rec = cov.build_record(
+        _inv(), SRC, led, tmp_path, {"Game_Start": "INSUFFICIENT_EVIDENCE"}
+    )
+    assert rec["status"] == "TESTED_NOT_VERIFIED"
+    assert rec["independent_review"] == "pending"
+    assert rec["oracle_verified_pending_review"] is True
+
+
+def test_missing_review_ledger_promotes_nothing(tmp_path):
+    assert cov.load_review_status(tmp_path / "absent.json") == {}
