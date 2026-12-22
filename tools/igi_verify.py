@@ -626,14 +626,19 @@ def check_native_safety(root: Path, base_ref: str | None):
     evidence = {"count_kind": "native_change_guard", "base_ref": base_ref,
                 "changed": [], "failures": []}
     if not base_ref:
+        # Fail closed: an unprovable state must never produce a pass. A missing
+        # diff base is a configuration error for this required check, not a
+        # reason to skip it.
         return make_check(
-            "native_safety", title, SKIPPED,
+            "native_safety", title, FAIL,
             detail=(
-                "no --base-ref supplied, so the diff-scoped native guard did not run "
-                "(it cannot know which natives this change touches)"
+                "no diff base was supplied, so the diff-scoped native guard cannot "
+                "determine which natives this change touches; pass --base-ref <base "
+                "branch or commit> (the CI job resolves it from the event and fails "
+                "when it cannot)"
             ),
             evidence=evidence,
-            needed_input="--base-ref <base commit or branch> for a diff-scoped run",
+            needed_input="--base-ref <base commit or branch>",
         )
 
     merge_base = _git(root, "merge-base", base_ref, "HEAD")
@@ -1511,8 +1516,9 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
     if scope in ("static", "all"):
         # Deterministic, no retail binary required.
         checks.append(check_manifest_evidence_index(root, rows))
-        if base_ref:
-            checks.append(check_native_safety(root, base_ref))
+        # Always included: without a base reference this check FAILS rather than
+        # silently disappearing from the verdict.
+        checks.append(check_native_safety(root, base_ref))
 
     if scope in ("live", "all"):
         exe_ok = exe_check["status"] == PASS
