@@ -121,6 +121,27 @@ class TestSourceBodySafetyRules(unittest.TestCase):
         ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
         self.assertTrue(ok, got)
 
+    def test_real_list_bodies_are_rejected_for_store_width(self) -> None:
+        """The recovered list bodies store 8 bytes where retail stores 4.
+
+        Retail (0x004AF910) uses `mov dword ptr [ecx+4], eax` / `mov dword ptr
+        [eax], ecx`; the C11 assigns through an `int32_t **` cast, which writes a
+        full host pointer over a 4-byte guest slot.
+        """
+        for rel in ("src/list/List_AddHead.c", "src/list/List_RemHead.c"):
+            text = (ROOT / rel).read_text()
+            hit = bridge.body_stores_through_pointer_cast(text)
+            self.assertIsNotNone(hit, rel)
+            self.assertIn("**", hit)
+
+    def test_correct_four_byte_store_forms_are_not_flagged(self) -> None:
+        for body in (
+            "  *((int32_t *)igi_ptr((uintptr_t)((position + 4)))) = (int32_t)node;\n",
+            "  *((uint32_t **)igi_ptr((uintptr_t)(x))) != 0;\n",
+            "  intValue1 = **((int32_t **)igi_ptr((uintptr_t)(x)));\n",
+        ):
+            self.assertIsNone(bridge.body_stores_through_pointer_cast(body), body)
+
     def test_host_width_type_is_rejected(self) -> None:
         ev = self.check("{\n  size_t n;\n  n = 4;\n  return (uint32_t)n;\n}", "host-width-type")
         self.assertEqual(ev.get("token"), "size_t")
