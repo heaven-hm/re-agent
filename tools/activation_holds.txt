@@ -23,7 +23,6 @@ Human_GetWeaponHandler dedicated test passes against retail but also passes for 
 Human_RemoveRefs dedicated test passes against retail but also passes for an empty body (vacuity proof in handoffs/PROJ-4); needs a fixture that reaches the code under test
 Human_SetAttached no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Human_SetClimbObject no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
-Human_SetGround no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 List_Count no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 ParamEnum_Free no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Parse_Statement no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
@@ -36,4 +35,4 @@ SCameraLens_Delete no fixture reaches the code under test: the body branches on 
 Soldier_EnsureWeapon dedicated test passes against retail but also passes for an empty body (vacuity proof in handoffs/PROJ-4); needs a fixture that reaches the code under test
 SoundManager_Delete dedicated test passes against retail but also passes for an empty body (vacuity proof in handoffs/PROJ-4); needs a fixture that reaches the code under test
 SymbolTable_Lookup no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
-TaskNote_Free no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+TaskNote_Free blocked on the allocator fixture: the free path needs Mem_Free's block flags seeded (mem@02000000 src=0x51 retail=0x50), which tests/fixtures/mem_block.py does not do yet

@@ -176,7 +176,15 @@ static unsigned diff_region(uint32_t base, uint32_t len, const uint8_t *oracle_b
  * FAKE <addr> <nargs> <pop_bytes> <ret> replaces an *active* src/ callee with a
  * stub that logs its arguments and returns <ret>. Faking only reaches functions
  * with an rt_src_ entry (they consult g_native_hook first). CALLS <phase> dumps
- * the log of the retail (0) or src (1) run of the last DIFF. */
+ * the log of the retail (0) or src (1) run of the last DIFF.
+ *
+ * A fake replaces a callee only where the call goes through guest dispatch, so
+ * on the guest side. Inside a C11 native a call is a plain C call that never
+ * reaches this hook: the real callee runs on our side, with its real state
+ * requirements. "Faked" therefore never means "isolated" -- a fixture must seed
+ * the state the callee reads (see tests/fixtures/guest_layout.py), and no
+ * C11-side hook may be added: comparing a stub against a stub is not a
+ * differential test. */
 #define MAX_FAKES 64
 #define MAX_CALLS 4096
 typedef struct { uint32_t addr, nargs, pop, ret; } FakeFn;
