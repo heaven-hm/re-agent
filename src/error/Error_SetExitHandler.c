@@ -19,5 +19,5 @@ uint32_t Error_SetExitHandler(uint32_t callback)
 {
   rt_native_method_enter(0x004AF8A0u, "Error_SetExitHandler", 1u, (uint64_t)(uint32_t)(callback));
   globalData_0093626c = callback;
-  return 0;
+  return callback;
 }
