@@ -1,0 +1,226 @@
+{
+ "schema": 1,
+ "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "fixture": "tests/test_all_active_functions.py::test_function_matches_retail_x86 generic input: each pointer argument is a 256-byte buffer from random.Random(f'{name}:{seed}') with every 4th byte forced to 0, each scalar argument is randrange(0, 8)",
+ "observed": "In the recorded full-suite run (pytest tests, 721.33 s, 8740 tests, host load1 3.5-16) these 36 calls never returned: they tripped the differential watchdog even at a 60 s CPU budget (IGI_DIFFTEST_WATCHDOG_MS=60000, e.g. core/Flow_DeleteHandler-1 tripped after 60.6 s of CPU), so nothing was compared and no status was produced.",
+ "status": "BLOCKED_NONTERMINATION",
+ "not_a_claim": "This is not a claim that the C11 body is wrong, and not a pass: it says the generic synthetic input cannot drive this function to a completed comparison. Each blocked function needs a targeted terminating fixture, after which it leaves this record.",
+ "manifests": {
+  "blocked_in_us_verified_blocked_md": [
+   "BoneObj_DeleteBlendNodeBranch",
+   "Config_Write",
+   "File_Exists",
+   "Flow_DeleteHandler",
+   "Graph_ClearNodes",
+   "MenuManager_CollectItems",
+   "PhysicsObj_CreateHandler",
+   "PhysicsObj_DeleteHandler",
+   "PhysicsObj_RunHandler",
+   "Qvm_OpNotImplemented",
+   "Qvm_OpPop",
+   "ParamString16_Parse",
+   "Script_PushWarningLevel",
+   "Vehicle_Close",
+   "Vehicle_CreateHandler",
+   "Vehicle_DeleteHandler",
+   "Vehicle_RunHandler"
+  ],
+  "excluded_but_already_verified": {
+   "functions": [
+    "DynCube_GetTree",
+    "Graph_GetNodeSize"
+   ],
+   "why": "both are rows of tools/us_verified_native_batch.txt with committed retail evidence, so they are differential-verified by their own targeted tests; the generic sweep is not allowed to re-test them generically, and they are NOT recorded as BLOCKED because that would withdraw real evidence from the verified manifest"
+  }
+ },
+ "records": [
+  {
+   "function": "BoneObj_DeleteBlendNodeBranch",
+   "module": "anim",
+   "address": "0x004D3440",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "Config_Write",
+   "module": "config",
+   "address": "0x00405BD0",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "File_Exists",
+   "module": "core",
+   "address": "0x004B1FC0",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "Flow_DeleteHandler",
+   "module": "core",
+   "address": "0x00402740",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "Graph_ClearNodes",
+   "module": "graph",
+   "address": "0x004F96E0",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "Graph_GetNodeSize",
+   "module": "graph",
+   "address": "0x004F94D0",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": false
+  },
+  {
+   "function": "MenuManager_CollectItems",
+   "module": "menu",
+   "address": "0x004187F0",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "DynCube_GetTree",
+   "module": "object",
+   "address": "0x004C7290",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": false
+  },
+  {
+   "function": "PhysicsObj_CreateHandler",
+   "module": "physics",
+   "address": "0x004FB290",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "PhysicsObj_DeleteHandler",
+   "module": "physics",
+   "address": "0x004FB2A0",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "PhysicsObj_RunHandler",
+   "module": "physics",
+   "address": "0x004FB2B0",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "Qvm_OpNotImplemented",
+   "module": "qtask",
+   "address": "0x004BC950",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "Qvm_OpPop",
+   "module": "qtask",
+   "address": "0x004BD860",
+   "seeds": [
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "ParamString16_Parse",
+   "module": "script",
+   "address": "0x004F0350",
+   "seeds": [
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "Script_PushWarningLevel",
+   "module": "script",
+   "address": "0x004B8980",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "Vehicle_Close",
+   "module": "vehicle",
+   "address": "0x004F45B0",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "Vehicle_CreateHandler",
+   "module": "vehicle",
+   "address": "0x004F4160",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "Vehicle_DeleteHandler",
+   "module": "vehicle",
+   "address": "0x004F4170",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  },
+  {
+   "function": "Vehicle_RunHandler",
+   "module": "vehicle",
+   "address": "0x004F4180",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true
+  }
+ ]
+}

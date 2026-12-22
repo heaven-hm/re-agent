@@ -1706,3 +1706,343 @@ zero passing retail evidence:
   function. Requested review of the seven `AppContext_Set*` functions is with the
   integration coordinator.
 - **Repro:** `python3 -m pytest tests/native/test_AppContext_SetTerrainLightmapsUsed.py -q`
+
+## BoneObj_DeleteBlendNodeBranch — 0x004D3440 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/anim/BoneObj_DeleteBlendNodeBranch.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/BoneObj_DeleteBlendNodeBranch-1]" -q`
+
+## Config_Write — 0x00405BD0 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/config/Config_Write.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[config/Config_Write-1]" -q`
+
+## File_Exists — 0x004B1FC0 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/core/File_Exists.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/File_Exists-1]" -q`
+
+## Flow_DeleteHandler — 0x00402740 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/core/Flow_DeleteHandler.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/Flow_DeleteHandler-1]" -q`
+
+## Graph_ClearNodes — 0x004F96E0 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/graph/Graph_ClearNodes.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_ClearNodes-1]" -q`
+
+## MenuManager_CollectItems — 0x004187F0 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/menu/MenuManager_CollectItems.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuManager_CollectItems-1]" -q`
+
+## PhysicsObj_CreateHandler — 0x004FB290 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/physics/PhysicsObj_CreateHandler.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_CreateHandler-1]" -q`
+
+## PhysicsObj_DeleteHandler — 0x004FB2A0 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/physics/PhysicsObj_DeleteHandler.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_DeleteHandler-1]" -q`
+
+## PhysicsObj_RunHandler — 0x004FB2B0 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/physics/PhysicsObj_RunHandler.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_RunHandler-1]" -q`
+
+## Qvm_OpNotImplemented — 0x004BC950 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/qtask/Qvm_OpNotImplemented.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpNotImplemented-1]" -q`
+
+## Qvm_OpPop — 0x004BD860 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/qtask/Qvm_OpPop.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpPop-2]" -q`
+
+## ParamString16_Parse — 0x004F0350 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/script/ParamString16_Parse.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamString16_Parse-2]" -q`
+
+## Script_PushWarningLevel — 0x004B8980 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/script/Script_PushWarningLevel.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Script_PushWarningLevel-1]" -q`
+
+## Vehicle_Close — 0x004F45B0 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/vehicle/Vehicle_Close.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_Close-1]" -q`
+
+## Vehicle_CreateHandler — 0x004F4160 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/vehicle/Vehicle_CreateHandler.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_CreateHandler-1]" -q`
+
+## Vehicle_DeleteHandler — 0x004F4170 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/vehicle/Vehicle_DeleteHandler.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_DeleteHandler-1]" -q`
+
+## Vehicle_RunHandler — 0x004F4180 — BLOCKED
+
+- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+  generic sweep's input. Not a pass and not a mismatch: the call never returned, so
+  nothing was compared.
+- **Source:** `src/vehicle/Vehicle_RunHandler.c` (active native).
+- **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
+  for every active function does not terminate in this one, so the differential
+  comparison cannot complete and the function is unverified *on that input*. Recorded
+  seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
+  and is re-proven live on every run by
+  `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
+  terminating. What this does **not** establish is where the non-termination lives:
+  it could be the recovered body or the input itself, so no claim about this body's
+  retail behaviour follows from it.
+- **Unblock:** a targeted terminating fixture for this function (a real call shape with
+  valid arguments). That is a separate piece of work per function, not a sweep tweak.
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
+  "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_RunHandler-1]" -q`
