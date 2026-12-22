@@ -93,6 +93,8 @@ MANIFEST_LOADERS = {
 # manifests are the verified claim; the ledger is the only record of an actual
 # US retail x86-vs-C11 comparison, so registration alone can never back a claim.
 RETAIL_LEDGER_REL = Path("build/reports/diff_function_coverage.json")
+EVIDENCE_INDEX_REL = Path("docs/c11_native_independent_review.json")
+NATIVE_TEST_DIR = Path("tests") / "native"
 BLOCKED_RECORDS_REL = Path("docs/US_VERIFIED_BLOCKED.md")
 BLOCKED_HEADING = re.compile(
     r"^##\s+([A-Za-z_]\w*)\s*[—–-]+\s*(0x[0-9A-Fa-f]{8})\s*[—–-]+\s*BLOCKED\s*$",
@@ -429,6 +431,307 @@ def check_manifest_retail_evidence(root: Path, rows: list[dict], run_started: fl
             f"{len(evidenced)}/{total} verified-manifest entr(ies) carry at least one "
             f"passing US retail x86-vs-C11 comparison recorded in {ledger_rel}; "
             "registration is counted separately"
+        ),
+        evidence=evidence,
+    )
+
+
+def load_evidence_index(root: Path):
+    """Read the committed per-function retail evidence index.
+
+    ``docs/c11_native_independent_review.json`` is the review lane's oracle-backed
+    inventory: every record names a function and the retail executable digest it
+    was compared against. It is the evidence source the deterministic CI job can
+    use, because it needs no retail binary at run time.
+    """
+    path = root / EVIDENCE_INDEX_REL
+    rel = str(_rel(root, path))
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return None, rel
+    records = data.get("functions")
+    if not isinstance(records, list):
+        return None, rel
+    index = {}
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        name = record.get("symbol") or record.get("name")
+        if name:
+            index[name] = record
+    return {
+        "records": index,
+        "retail_sha256": data.get("retail_sha256"),
+        "reviewer": data.get("reviewer"),
+        "reviewed_pr_commit": data.get("reviewed_pr_commit"),
+    }, rel
+
+
+def check_manifest_evidence_index(root: Path, rows: list[dict]):
+    """Fail closed unless every manifest entry has committed retail evidence.
+
+    The deterministic CI equivalent of ``check_manifest_retail_evidence``: with no
+    retail binary available it reads the committed evidence index instead of a
+    live ledger. An entry backed by neither the index nor an explicit BLOCKED
+    record is a hard FAIL.
+    """
+    total = len(rows)
+    title = "Committed retail evidence for every verified-manifest entry"
+    evidence = {
+        "count_kind": "retail_differential",
+        "evidence_source": "committed_index",
+        "index": str(EVIDENCE_INDEX_REL),
+        "manifest_entries": total,
+        "retail_evidenced": 0,
+        "verified_count": 0,
+        "excluded_blocked": 0,
+        "unbacked": 0,
+    }
+
+    index, rel = load_evidence_index(root)
+    if index is None:
+        return make_check(
+            "manifest_evidence_index", title, FAIL,
+            detail=(
+                f"the committed evidence index {rel} is missing or unreadable, so no "
+                "manifest entry can be shown to have retail evidence"
+            ),
+            evidence={**evidence, "index": rel},
+        )
+
+    pinned = index.get("retail_sha256")
+    if pinned != RETAIL_US_SHA256:
+        return make_check(
+            "manifest_evidence_index", title, FAIL,
+            detail=(
+                f"{rel} is recorded against retail SHA-256 {pinned}, not the trusted "
+                f"{RETAIL_US_SHA256}; its evidence does not describe the verified executable"
+            ),
+            evidence={**evidence, "index": rel, "index_retail_sha256": pinned},
+        )
+
+    records = index["records"]
+    blocked = parse_blocked_records(root)
+    evidenced, excluded, unbacked = [], [], []
+    for row in rows:
+        name = row["name"]
+        record = records.get(name)
+        if isinstance(record, dict) and record.get("retail_sha256") == RETAIL_US_SHA256:
+            evidenced.append(name)
+        elif name in blocked:
+            excluded.append({
+                "name": name,
+                "addr": f"0x{row['addr']:08X}",
+                "manifest": row["manifest"],
+                "reason": blocked[name]["reason"],
+                "record": blocked[name]["record"],
+            })
+        else:
+            unbacked.append({
+                "name": name,
+                "addr": f"0x{row['addr']:08X}",
+                "manifest": row["manifest"],
+                "reason": (
+                    "no record in the committed evidence index"
+                    if record is None
+                    else "index record is pinned to a different retail executable"
+                ),
+            })
+
+    evidence.update({
+        "retail_evidenced": len(evidenced),
+        "verified_count": len(evidenced),
+        "excluded_blocked": len(excluded),
+        "unbacked": len(unbacked),
+        "unbacked_entries": unbacked[:50],
+        "blocked_entries": excluded[:50],
+        "index_retail_sha256": pinned,
+    })
+
+    if unbacked:
+        listed = ", ".join(f"{item['name']} ({item['addr']})" for item in unbacked[:10])
+        more = f" (+{len(unbacked) - 10} more)" if len(unbacked) > 10 else ""
+        return make_check(
+            "manifest_evidence_index", title, FAIL,
+            detail=(
+                f"{len(unbacked)}/{total} verified-manifest entr(ies) have no record in "
+                f"{rel} and no BLOCKED record: {listed}{more}"
+            ),
+            evidence=evidence,
+        )
+    if excluded:
+        listed = ", ".join(
+            f"{item['name']} ({item['reason'][:100]})" for item in excluded[:5]
+        )
+        return make_check(
+            "manifest_evidence_index", title, BLOCKED,
+            detail=(
+                f"{len(evidenced)}/{total} verified-manifest entr(ies) carry committed "
+                f"retail evidence; {len(excluded)} excluded as BLOCKED and not counted "
+                f"as verified: {listed}"
+            ),
+            evidence=evidence,
+            needed_input=(
+                "retail fixture/oracle support for the BLOCKED entr(ies), or their removal "
+                "from the verified manifests"
+            ),
+        )
+    return make_check(
+        "manifest_evidence_index", title, PASS,
+        detail=(
+            f"{len(evidenced)}/{total} verified-manifest entr(ies) have a committed retail "
+            f"comparison record pinned to {RETAIL_US_SHA256} in {rel}"
+        ),
+        evidence=evidence,
+    )
+
+
+def _git(root: Path, *args: str):
+    return subprocess.run(
+        ["git", "-C", str(root), *args], capture_output=True, text=True, timeout=120
+    )
+
+
+def _code_body(text: str) -> str:
+    """Strip the provenance header and comments so header-only edits are ignored."""
+    start = text.find("#include")
+    body = text[start:] if start != -1 else text
+    body = re.sub(r"/\*.*?\*/", " ", body, flags=re.S)
+    body = re.sub(r"//[^\n]*", " ", body)
+    return " ".join(body.split())
+
+
+def _collected_test_ids(root: Path, test_path: Path):
+    proc = subprocess.run(
+        [sys.executable, "-m", "pytest", "--collect-only", "-q", str(test_path)],
+        capture_output=True, text=True, cwd=str(root), timeout=300,
+    )
+    if proc.returncode != 0:
+        return None, (proc.stdout + proc.stderr).strip()[-600:]
+    ids = [line.strip() for line in proc.stdout.splitlines() if "::" in line]
+    return ids, ""
+
+
+def check_native_safety(root: Path, base_ref: str | None):
+    """Guard every native this change adds or modifies.
+
+    For each added ``src/<module>/<Name>.c`` — and each modified one whose *code
+    body* changed, so provenance/comment edits do not trip it — require a
+    dedicated differential test that exists and is collected, plus an evidence
+    record or an explicit BLOCKED record with a reason. This is the check that
+    stops a new C11 native entering the build without proof.
+    """
+    title = "New or changed C11 natives have a collected test and retail evidence"
+    evidence = {"count_kind": "native_change_guard", "base_ref": base_ref,
+                "changed": [], "failures": []}
+    if not base_ref:
+        return make_check(
+            "native_safety", title, SKIPPED,
+            detail=(
+                "no --base-ref supplied, so the diff-scoped native guard did not run "
+                "(it cannot know which natives this change touches)"
+            ),
+            evidence=evidence,
+            needed_input="--base-ref <base commit or branch> for a diff-scoped run",
+        )
+
+    merge_base = _git(root, "merge-base", base_ref, "HEAD")
+    base = merge_base.stdout.strip() if merge_base.returncode == 0 else ""
+    if not base:
+        return make_check(
+            "native_safety", title, BLOCKED,
+            detail=(
+                f"cannot resolve {base_ref} to a merge-base in this checkout, so the "
+                "set of natives this change touches cannot be computed"
+            ),
+            evidence=evidence,
+            needed_input=f"a checkout containing {base_ref} (CI: actions/checkout with fetch-depth: 0)",
+        )
+
+    diff = _git(root, "diff", "--name-status", base, "HEAD", "--", "src")
+    if diff.returncode != 0:
+        return make_check(
+            "native_safety", title, FAIL,
+            detail=f"git diff against {base_ref} failed: {diff.stderr.strip()[:300]}",
+            evidence=evidence,
+        )
+
+    changed: list[dict] = []
+    for line in diff.stdout.splitlines():
+        parts = line.split("\t")
+        if len(parts) < 2:
+            continue
+        status, path = parts[0].strip(), parts[-1].strip()
+        if not path.endswith(".c") or path.count("/") < 2:
+            continue
+        name = Path(path).stem
+        added = status.startswith("A")
+        if not added:
+            old = _git(root, "show", f"{base}:{path}")
+            if old.returncode != 0:
+                continue
+            try:
+                new_text = (root / path).read_text()
+            except OSError:
+                continue
+            if _code_body(old.stdout) == _code_body(new_text):
+                continue
+        changed.append({"name": name, "path": path, "status": status})
+
+    evidence["changed"] = [f"{item['name']} ({item['status']} {item['path']})" for item in changed]
+    if not changed:
+        return make_check(
+            "native_safety", title, PASS,
+            detail=f"no native was added or changed against {base_ref}; nothing to guard",
+            evidence=evidence,
+        )
+
+    index, _rel = load_evidence_index(root)
+    index_records = (index or {}).get("records", {})
+    blocked = parse_blocked_records(root)
+
+    failures = []
+    for item in changed:
+        name = item["name"]
+        test_path = root / NATIVE_TEST_DIR / f"test_{name}.py"
+        if not test_path.is_file():
+            failures.append(
+                f"{name} ({item['path']}): no dedicated differential test at "
+                f"{NATIVE_TEST_DIR / ('test_' + name + '.py')}"
+            )
+            continue
+        ids, error = _collected_test_ids(root, test_path)
+        if ids is None:
+            failures.append(f"{name}: dedicated test does not collect: {error}")
+            continue
+        if not ids:
+            failures.append(f"{name}: dedicated test collects no test cases")
+            continue
+        record = index_records.get(name)
+        evidenced = isinstance(record, dict) and record.get("retail_sha256") == RETAIL_US_SHA256
+        if not evidenced and name not in blocked:
+            failures.append(
+                f"{name} ({item['path']}): no committed retail evidence record in "
+                f"{EVIDENCE_INDEX_REL} and no BLOCKED record with a reason in "
+                f"docs/US_VERIFIED_BLOCKED.md"
+            )
+
+    evidence["failures"] = failures
+    if failures:
+        return make_check(
+            "native_safety", title, FAIL,
+            detail=(
+                f"{len(failures)} of {len(changed)} new/changed native(s) lack the required "
+                "proof: " + "; ".join(failures[:10])
+            ),
+            evidence=evidence,
+        )
+    return make_check(
+        "native_safety", title, PASS,
+        detail=(
+            f"{len(changed)} new/changed native(s) each have a collected dedicated test and "
+            "retail evidence (or a BLOCKED record)"
         ),
         evidence=evidence,
     )
@@ -1178,7 +1481,8 @@ def compute_verdict(checks: list[dict]):
 
 def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
              manifest_paths: list[Path] | None, pytest_targets: list[str] | None,
-             report_path: Path | None, kuna_export_dir: str | None = None):
+             report_path: Path | None, kuna_export_dir: str | None = None,
+             scope: str = "all", base_ref: str | None = None):
     root = root.resolve()
     report_dir = (report_path.parent if report_path else root / "build" / "reports")
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -1189,25 +1493,34 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
     else:
         manifest_paths = [Path(m) if Path(m).is_absolute() else root / m for m in manifest_paths]
 
+    if scope not in ("static", "live", "all"):
+        raise ValueError(f"unknown scope {scope!r}")
+
     checks = []
 
-    exe_check = check_exe(exe)
-    igi1_check = check_igi1(igi1)
-    checks.extend([exe_check, igi1_check])
+    if scope in ("live", "all"):
+        exe_check = check_exe(exe)
+        igi1_check = check_igi1(igi1)
+        checks.extend([exe_check, igi1_check])
 
     tree_check = check_tree(root)
     manifest_check, rows = check_manifests(root, manifest_paths)
     registration_check = check_registration(root, rows)
     checks.extend([tree_check, manifest_check, registration_check])
 
-    exe_ok = exe_check["status"] == PASS
-    igi1_ok = igi1_check["status"] == PASS
-    diff_check = check_differential(root, exe_ok, igi1_ok, pytest_targets, report_dir)
-    evidence_check = check_manifest_retail_evidence(root, rows, run_started)
-    checks.extend([evidence_check, diff_check])
+    if scope in ("static", "all"):
+        # Deterministic, no retail binary required.
+        checks.append(check_manifest_evidence_index(root, rows))
+        if base_ref:
+            checks.append(check_native_safety(root, base_ref))
 
-    kuna_check = check_kuna_evidence(root, kuna_export_dir)
-    checks.append(kuna_check)
+    if scope in ("live", "all"):
+        exe_ok = exe_check["status"] == PASS
+        igi1_ok = igi1_check["status"] == PASS
+        diff_check = check_differential(root, exe_ok, igi1_ok, pytest_targets, report_dir)
+        evidence_check = check_manifest_retail_evidence(root, rows, run_started)
+        checks.extend([evidence_check, diff_check])
+        checks.append(check_kuna_evidence(root, kuna_export_dir))
 
     specialists = specialist_status(root)
 
@@ -1228,6 +1541,8 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         "generated_at": _now(),
         "root": str(root),
         "strict": True,
+        "scope": scope,
+        "base_ref": base_ref,
         "trusted_exe_sha256": RETAIL_US_SHA256,
         "overall_status": overall,
         "exit_code": exit_code,
@@ -1301,6 +1616,12 @@ def main(argv=None) -> int:
     parser.add_argument("--root", default=str(ROOT), help="Repository root (default: auto-detected).")
     parser.add_argument("--exe", default=None, help="Override path to the US retail IGI.EXE (hermetic tests).")
     parser.add_argument("--igi1", default=None, help="Override path to the built igi1 binary (hermetic tests).")
+    parser.add_argument("--scope", choices=("static", "live", "all"), default="all",
+                        help=("static = deterministic checks only (no retail binary); "
+                              "live = retail exe + igi1 differential legs; all = both."))
+    parser.add_argument("--base-ref", default=None,
+                        help=("Diff base for the diff-scoped native guard (e.g. origin/develop). "
+                              "Without it the guard reports SKIPPED, never PASS."))
     parser.add_argument("--manifests", nargs="+", default=None,
                         help="Override manifest paths (hermetic tests); default: the three verified manifests.")
     parser.add_argument("--pytest-targets", nargs="+", default=None,
@@ -1319,6 +1640,7 @@ def main(argv=None) -> int:
             root, strict=args.strict, exe=args.exe, igi1=args.igi1,
             manifest_paths=manifest_paths, pytest_targets=targets,
             report_path=report_path, kuna_export_dir=args.kuna_export_dir,
+            scope=args.scope, base_ref=args.base_ref,
         )
         return exit_code
     except SystemExit:
