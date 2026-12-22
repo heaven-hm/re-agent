@@ -93,31 +93,33 @@ def check_manual_coverage(json_path: Path, manual_path: Path) -> int:
     except (OSError, json.JSONDecodeError) as exc:
         print(f"manual-coverage: cannot read inputs: {exc}")
         return 2
-    gaps: list[tuple[str, str]] = []
-    verified = 0
+    gaps: list[tuple[str, str, str]] = []
+    verified: dict[str, int] = {}
     for bucket in ("functions", "faults", "harness"):
         for rec in data.get(bucket, []):
             if rec.get("status") != "VERIFIED":
                 continue
-            verified += 1
+            verified[bucket] = verified.get(bucket, 0) + 1
             entry = manual_entry(manual, rec.get("symbol", ""))
             if not entry:
-                gaps.append((rec["symbol"], f"no manual entry in {manual_path}"))
+                gaps.append((bucket, rec["symbol"], f"no manual entry in {manual_path}"))
                 continue
             if entry.get("accepted") is not True:
-                gaps.append((rec["symbol"], "manual entry not accepted"))
+                gaps.append((bucket, rec["symbol"], "manual entry not accepted"))
                 continue
             ok, why = verify_entry(rec, entry, "", "")
             if not ok:
-                gaps.append((rec["symbol"], "; ".join(why)))
+                gaps.append((bucket, rec["symbol"], "; ".join(why)))
+    counts = ", ".join(f"{b}: {n}" for b, n in sorted(verified.items())) or "none"
+    total = sum(verified.values())
     if gaps:
-        print(f"manual-coverage: {len(gaps)} of {verified} VERIFIED record(s) do not regenerate:")
-        for symbol, why in gaps[:40]:
-            print(f"  {symbol}: {why}")
+        print(f"manual-coverage: {len(gaps)} of {total} VERIFIED record(s) do not regenerate ({counts}):")
+        for bucket, symbol, why in gaps[:40]:
+            print(f"  [{bucket}] {symbol}: {why}")
         if len(gaps) > 40:
             print(f"  ... {len(gaps) - 40} more")
         return 1
-    print(f"manual-coverage: OK - {verified} VERIFIED record(s) each regenerate from their manual entry")
+    print(f"manual-coverage: OK - {total} VERIFIED record(s) each regenerate from their manual entry ({counts})")
     return 0
 
 
