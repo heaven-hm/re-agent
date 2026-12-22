@@ -15,4 +15,4 @@ def test_Qvm_GetArgLine(h) -> None:
         pytest.skip("Qvm_GetArgLine not in active table (catalog/rejected)")
     res = h.check("Qvm_GetArgLine")
     assert res.eax == 0, f"expected the xor-eax result 0, got {res.eax:#010x}"
-    assert res.retail_eax == 0, f"retail returned {res.retail_eax:#010x}"
+    assert res.oracle_eax == 0, f"retail returned {res.oracle_eax:#010x}"

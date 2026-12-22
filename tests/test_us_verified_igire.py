@@ -435,11 +435,32 @@ def test_rain_dyn_cube_get_hits(h) -> None:
 
 
 def test_rain_obj_alloc_drops(h) -> None:
+    # The drop blocks come from Mem_Alloc. Faking that allocator is symmetric
+    # here - Mem_Alloc is not an active native, so both the C11 run and the
+    # retail run reach it through the same dispatcher and both are mocked with
+    # the same return - which keeps the retail comparison on RainObj_AllocDrops'
+    # own pointer table, mode handling and counter bump. Without the fake the
+    # retail allocator walks CRT state the oracle does not model and the
+    # comparison FAULTs (see docs/US_VERIFIED_BLOCKED.md).
+    fakes = {0x004B0C60: (2, 0, 0x01111000)}
     for mode in (0, 1):
         def setup(e, m=mode):
             e.write(0x00A76C9C, _dwords(m))
             return (_bytes(e, 0x3000, 0),)
-        h.check("RainObj_AllocDrops", setup=setup)
+        h.check("RainObj_AllocDrops", setup=setup, fakes=fakes)
+
+
+@pytest.mark.skip(
+    reason="BLOCKED (not verified): the retail Pool_Init reads CRT allocator "
+    "state the Unicorn oracle cannot model (UC_ERR_READ_UNMAPPED), so there is "
+    "no retail differential for SectorObject_Create; faking Pool_Init instead is "
+    "asymmetric because it is an active native the C11 calls directly. Removed "
+    "from tools/us_verified_catalog.txt. Evidence: "
+    "`python3 tools/probe_blocked_manifests.py` and docs/US_VERIFIED_BLOCKED.md."
+)
+def test_sector_object_create(h) -> None:
+    h.check("SectorObject_Create", setup=lambda e: (_bytes(e, 0x400),),
+            fakes={0x004C5710: (3, 0, 0)})
 
 
 def test_sky_dome_init_indices(h) -> None:
@@ -717,9 +738,6 @@ def test_qcube_add_callback(h) -> None:
         h.check("QCube_AddCallback", setup=setup)
 
 
-def test_sector_object_create(h) -> None:
-    h.check("SectorObject_Create", setup=lambda e: (_bytes(e, 0x200),),
-            fakes={0x4C5710: (3, 0, 0)})
 
 
 def test_offscreen_helpers(h) -> None:

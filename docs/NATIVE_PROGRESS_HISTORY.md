@@ -866,6 +866,13 @@ pytest tests/test_us_native_batch.py \
 → 190 passed, 1 failed
 ```
 
+> Correction (later slice): `tests/test_us_verified_catalog.py` was renamed to
+> `tests/test_us_catalog_guest_parity.py` and reclassified. Both modules only
+> ever ran `emu.diff` (C11 vs this project's recompiled guest), so the results
+> recorded in this section are guest-vs-C11 parity, not retail-differential
+> evidence. Retail evidence for those names comes from
+> `tests/test_us_verified_igire.py` via the Unicorn oracle.
+
 The sole failure is the separate exhaustive parity audit recorded next (its
 active-count test passes); the manifest/batch gate, dedicated fixture, and
 catalog parity are green.
