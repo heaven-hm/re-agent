@@ -96,7 +96,7 @@ int32_t Explosion_New(uint32_t * position, uint32_t count, uint32_t delay, uint3
     sound = charPtr10;
   } while (charValue2 != '\0');
   event = ~event;
-  charPtr10 = charPtr10 - event;
+  charPtr10 = charPtr10 + -event;
   charPtr12 = (char *)(intValue5 + 0x70);
   for (uintValue8 = event >> 2; uintValue8 != 0; uintValue8 = uintValue8 - 1) {
     *(uint32_t *)charPtr12 = *(uint32_t *)charPtr10;

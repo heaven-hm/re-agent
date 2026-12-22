@@ -54,7 +54,7 @@ void Lexer_Unget(List * list, Token * token)
     charPtr5 = charPtr6;
   } while (charValue1 != '\0');
   uintValue3 = ~uintValue3;
-  charPtr5 = charPtr6 - uintValue3;
+  charPtr5 = charPtr6 + -uintValue3;
   charPtr6 = (char *)(alloc + 10);
   for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr6 = *(uint32_t *)charPtr5;

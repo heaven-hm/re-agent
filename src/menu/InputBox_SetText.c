@@ -34,7 +34,7 @@ void InputBox_SetText(const char * text2)
     text = charPtr4;
   } while (charValue1 != '\0');
   uintValue2 = ~uintValue2;
-  charPtr4 = charPtr4 - uintValue2;
+  charPtr4 = charPtr4 + -uintValue2;
   charPtr5 = (char *)(globalData_0057bbcc + 0x54);
   for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
     *(uint32_t *)charPtr5 = *(uint32_t *)charPtr4;

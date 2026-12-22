@@ -151,3 +151,30 @@ Everything else in the batch-1 and batch-2 scope is covered and measured:
 `ComputerMenu_SetScreen`, `ComputerMenu_SetPanel`, `ComputerLog_OnTab`,
 `ComputerMap_OnTab`, `ComputerObjectives_OnTab`, `Expr_Precedence`,
 `SymbolTable_Hash`.
+
+## BoneObj_GetEvents — 0x004D3210 — BLOCKED (blend path not modelled)
+
+**Phase:** fixture model. **Repro:**
+`python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/BoneObj_GetEvents-2]" -q -rs`
+
+The recovered body reads `boneObj->skel`, indexes the global skeleton table at
+`US_SKELETONS_BASE` (`0x00A542F0`, 12-byte `GuestSkeleton`), takes `skeleton->count`
+as its loop bound and walks `boneObj->bones + i*0x84`. With a random generated
+fixture `skel` and `bones` are arbitrary and the walk faults (SIGBUS,
+`src_fault_signal_10`), which is why the case only "agreed" before: random bytes
+happened to produce `count < 1` and the early `return 0`.
+
+A modelled fixture with a valid `GuestBoneObj`, a controlled skeleton `count` of
+0/1/2 and zeroed blend pointers now compares IDENTICAL — but it is **not evidence**:
+with every blend field zero the loop body never executes, so an empty C11 body
+passes as well (measured by mutation).
+
+Missing to reach the real path:
+- `BlendNode` layout: the two branch pointers returned by `BoneObj_GetBlendBranch`
+  (each read as `[0] != -1`) and their `BlendBranch` contents;
+- the indirect code pointer at `BlendNode + 0x14` (called when non-null) and the
+  value at `+0x18` passed to it;
+- the `Bone`/`BoneEvent` fields `BoneObj_GetBranchEvents` reads.
+
+Until those are recovered from the retail disassembly the function stays uncovered
+and is not counted anywhere.

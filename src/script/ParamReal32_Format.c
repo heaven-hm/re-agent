@@ -56,7 +56,7 @@ void ParamReal32_Format(float * floatPtr, ParamText * paramText)
     charValue1 = *charPtr5;
     charPtr5 = charPtr7;
   } while (charValue1 != '\0');
-  charPtr5 = charPtr6 - uintValue2;
+  charPtr5 = charPtr6 + -uintValue2;
   charPtr7 = charPtr7 + -1;
   for (uintValue4 = uintValue2 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr7 = *(uint32_t *)charPtr5;

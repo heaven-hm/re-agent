@@ -53,7 +53,7 @@ void Missile_ConfigWeapon(Task * task2, void ** msg)
     charPtr7 = charPtr8;
   } while (charValue1 != '\0');
   uintValue5 = ~uintValue5;
-  charPtr7 = charPtr8 - uintValue5;
+  charPtr7 = charPtr8 + -uintValue5;
   charPtr8 = (char *)stackBytes_10;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr8 = *(uint32_t *)charPtr7;

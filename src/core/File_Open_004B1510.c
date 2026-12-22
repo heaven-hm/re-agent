@@ -72,7 +72,7 @@ int32_t * File_Open_004B1510(char * path, uint32_t mode)
     path = charPtr10;
   } while (charValue1 != '\0');
   uintValue7 = ~uintValue7;
-  ptrVal9 = (int32_t *)(charPtr10 - uintValue7);
+  ptrVal9 = (int32_t *)(charPtr10 + -uintValue7);
   ptrVal11 = ptrVal6 + 6;
   for (uintValue8 = uintValue7 >> 2; uintValue8 != 0; uintValue8 = uintValue8 - 1) {
     *ptrVal11 = *ptrVal9;

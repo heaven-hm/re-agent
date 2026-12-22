@@ -76,7 +76,7 @@ label_004bb1c9:
     name = bytePtr3;
   } while (byteValue1 != 0);
   uintValue6 = ~uintValue6;
-  bytePtr3 = bytePtr3 - uintValue6;
+  bytePtr3 = bytePtr3 + -uintValue6;
   bytePtr9 = (uint8_t *)(alloc + 2);
   for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
     *(uint32_t *)bytePtr9 = *(uint32_t *)bytePtr3;

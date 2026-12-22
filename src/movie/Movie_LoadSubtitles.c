@@ -52,7 +52,7 @@ bool Movie_LoadSubtitles(int32_t param1, uint32_t param2, CodePointer * param3)
     charValue1 = *charPtr5;
     charPtr5 = charPtr6;
   } while (charValue1 != '\0');
-  charPtr5 = charPtr7 - uintValue2;
+  charPtr5 = charPtr7 + -uintValue2;
   charPtr7 = charPtr6 + -1;
   for (uintValue4 = uintValue2 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr7 = *(uint32_t *)charPtr5;
