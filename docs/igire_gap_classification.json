@@ -1,8 +1,8 @@
 {
  "summary": {
-  "count": 281,
-  "no_test": 204,
-  "partially_tested": 69,
+  "count": 277,
+  "no_test": 202,
+  "partially_tested": 67,
   "differentially_tested": 8
  },
  "targets": [
@@ -1117,24 +1117,6 @@
    "igire_classification": "IGIRE_MENTION"
   },
   {
-   "name": "Qvm_OpPop",
-   "classification": "NO_TEST",
-   "ledger_status": "fault",
-   "igire_classification": "IGIRE_DIRECT_TEST"
-  },
-  {
-   "name": "Qvm_OpPush0",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "igire_classification": "IGIRE_MENTION"
-  },
-  {
-   "name": "Qvm_OpPush1",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "igire_classification": "IGIRE_MENTION"
-  },
-  {
    "name": "Qvm_OpPushB",
    "classification": "NO_TEST",
    "ledger_status": "fault",
@@ -1151,12 +1133,6 @@
    "classification": "NO_TEST",
    "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
-  },
-  {
-   "name": "Qvm_Pop",
-   "classification": "NO_TEST",
-   "ledger_status": "fault",
-   "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "RainObj_AllocDrops",
