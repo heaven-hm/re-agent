@@ -24,7 +24,11 @@ def _row(report: dict, name: str = NAME) -> dict:
 
 def test_hook_registration_and_native_dispatch(tmp_path: Path) -> None:
     report_path = tmp_path / "nested" / "runtime.json"
-    with Emu(extra_env={"IGI_NATIVE_STATS": "1"}) as e:
+    # Redirect the exit-time stats write so it cannot overwrite the runtime
+    # inventory collected from a real game session
+    # (build/reports/native_runtime_coverage.json).
+    with Emu(extra_env={"IGI_NATIVE_STATS": "1",
+                        "IGI_RUNTIME_REPORT": str(tmp_path / "exit.json")}) as e:
         fn = e.by_name(NAME)
         assert fn.addr == ADDR
         assert fn.nargs == 1
@@ -102,7 +106,8 @@ def test_instrumentation_is_disabled_by_default(tmp_path: Path) -> None:
 
 
 def test_forced_guest_fallback_is_counted(tmp_path: Path) -> None:
-    with Emu(extra_env={"IGI_NATIVE_STATS": "1", "IGI_SRC_NATIVE": f"-{ADDR:08X}"}) as e:
+    with Emu(extra_env={"IGI_NATIVE_STATS": "1", "IGI_SRC_NATIVE": f"-{ADDR:08X}",
+                        "IGI_RUNTIME_REPORT": str(tmp_path / "exit-fallback.json")}) as e:
         fn = e.by_name(NAME)
         task = e.alloc(256)
         res = e.diff(fn, task)
