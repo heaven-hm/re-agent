@@ -751,7 +751,18 @@ def bridge_rejection_stages(root: Path) -> set[str]:
         except OSError:
             continue
         stages |= set(re.findall(r'["\']([a-z][a-z0-9]*(?:-[a-z0-9]+)+)["\']', text))
+        # Some reasons are composed: fail(f"uses-{tok}", ...) with the token from a
+        # table, so the literal never appears whole. A stamp may then begin with
+        # that composed prefix instead of matching a literal.
+        for prefix in re.findall(r'f?["\']([a-z][a-z0-9-]*-)\{(?!=)', text):
+            stages.add(prefix + "*")
     return stages
+
+
+def stage_is_emittable(stage: str, stages: set[str]) -> bool:
+    if stage in stages:
+        return True
+    return any(stage.startswith(entry[:-1]) for entry in stages if entry.endswith("*"))
 
 
 def _audit_records(text: str | None) -> dict:
@@ -1103,7 +1114,7 @@ def check_native_safety(root: Path, base_ref: str | None):
                 f"{BRIDGE_SCRIPT_REL} is missing from this tree; the record cannot be "
                 "validated against the rejection stages the bridge actually emits"
             )
-        if not active and stage and stages and stage not in stages:
+        if not active and stage and stages and not stage_is_emittable(stage, stages):
             issues.append(
                 f"{name} ({where}): its BLOCKED record names Stage \"{stage}\", which the "
                 f"bridge cannot emit; the stamps it can emit are {', '.join(sorted(stages))}"

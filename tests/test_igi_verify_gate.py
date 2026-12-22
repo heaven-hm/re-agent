@@ -1317,3 +1317,26 @@ def test_a_fully_stamped_declared_hang_passes_both_rules(tmp_path):
     declared = igi.check_declared_non_terminating(tmp_path)
     assert native["status"] == igi.PASS, native["detail"]
     assert declared["status"] == igi.PASS, declared["detail"]
+
+
+def test_a_composed_stage_prefix_counts_as_emittable(tmp_path):
+    """Some reasons are composed, so the literal never appears whole.
+
+    The bridge emits ``fail(f"uses-{tok}", ...)`` over a token table, so a record
+    stamped ``Stage: uses-CodePointer`` is correct even though no such literal
+    exists in the source. A validator narrower than its subject makes correct
+    records look invented, which is worse than not validating.
+    """
+    stages = igi.bridge_rejection_stages(ROOT)
+    assert any(entry.endswith("*") for entry in stages), stages
+    assert igi.stage_is_emittable("uses-CodePointer", stages)
+    assert igi.stage_is_emittable("uses-igi_subpiece", stages)
+    assert not igi.stage_is_emittable("made-up-stage", stages)
+
+
+def test_composed_stage_prefixes_only_widen_known_families(tmp_path):
+    """A prefix family must not accept an unrelated stamp that merely resembles it."""
+    stages = {"uses-*", "multi-level-ptr"}
+    assert igi.stage_is_emittable("uses-anything", stages)
+    assert not igi.stage_is_emittable("use-anything", stages)
+    assert not igi.stage_is_emittable("multi-level-ptr-and-more", stages)
