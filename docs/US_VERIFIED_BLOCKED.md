@@ -2046,3 +2046,88 @@ zero passing retail evidence:
   valid arguments). That is a separate piece of work per function, not a sweep tweak.
 - **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
   "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_RunHandler-1]" -q`
+
+## Error_SetHandler — 0x004AF860 — BLOCKED
+
+- **Status:** BLOCKED — pending independent review (AGENTS.md §11). Not blocked on
+  evidence: the corrected body is differential-tested against US retail in this change.
+- **Source:** `src/error/Error_SetHandler.c`.
+- **Disassembly:** `mov eax, [esp + 4]; mov [0x00936268], eax; ret` — the
+  argument is stored in the handler global and left in eax as the return value. The
+  previous body dropped the return value (it returned 0, or left garbage for
+  `Error_SetUnusedHandler`, which was declared `void`). The active table records
+  `ret_mask = 0x0` for this function, so no existing test compared a return register.
+- **Why:** `tests/native/test_Error_SetHandler.py` passes distinctive non-zero callbacks, widens
+  the return mask to 0xFFFFFFFF (the only permitted override, and it cannot narrow) and
+  compares the handler global `0x00936268` as well. That is mechanism evidence, not an
+  independent review, so the function may not enter a verified manifest yet; no record
+  for it exists in `docs/c11_native_independent_review.json`.
+- **Repro:** `python3 -m pytest tests/native/test_Error_SetHandler.py -q`
+
+## Error_SetUnusedHandler — 0x004AF870 — BLOCKED
+
+- **Status:** BLOCKED — pending independent review (AGENTS.md §11). Not blocked on
+  evidence: the corrected body is differential-tested against US retail in this change.
+- **Source:** `src/error/Error_SetUnusedHandler.c`.
+- **Disassembly:** `mov eax, [esp + 4]; mov [0x00936270], eax; ret` — the
+  argument is stored in the handler global and left in eax as the return value. The
+  previous body dropped the return value (it returned 0, or left garbage for
+  `Error_SetUnusedHandler`, which was declared `void`). The active table records
+  `ret_mask = 0x0` for this function, so no existing test compared a return register.
+- **Why:** `tests/native/test_Error_SetUnusedHandler.py` passes distinctive non-zero callbacks, widens
+  the return mask to 0xFFFFFFFF (the only permitted override, and it cannot narrow) and
+  compares the handler global `0x00936270` as well. That is mechanism evidence, not an
+  independent review, so the function may not enter a verified manifest yet; no record
+  for it exists in `docs/c11_native_independent_review.json`.
+- **Repro:** `python3 -m pytest tests/native/test_Error_SetUnusedHandler.py -q`
+
+## Warning_SetHandler — 0x004AF880 — BLOCKED
+
+- **Status:** BLOCKED — pending independent review (AGENTS.md §11). Not blocked on
+  evidence: the corrected body is differential-tested against US retail in this change.
+- **Source:** `src/misc/Warning_SetHandler.c`.
+- **Disassembly:** `mov eax, [esp + 4]; mov [0x00936274], eax; ret` — the
+  argument is stored in the handler global and left in eax as the return value. The
+  previous body dropped the return value (it returned 0, or left garbage for
+  `Error_SetUnusedHandler`, which was declared `void`). The active table records
+  `ret_mask = 0x0` for this function, so no existing test compared a return register.
+- **Why:** `tests/native/test_Warning_SetHandler.py` passes distinctive non-zero callbacks, widens
+  the return mask to 0xFFFFFFFF (the only permitted override, and it cannot narrow) and
+  compares the handler global `0x00936274` as well. That is mechanism evidence, not an
+  independent review, so the function may not enter a verified manifest yet; no record
+  for it exists in `docs/c11_native_independent_review.json`.
+- **Repro:** `python3 -m pytest tests/native/test_Warning_SetHandler.py -q`
+
+## Error_SetMessageBoxHandler — 0x004AF890 — BLOCKED
+
+- **Status:** BLOCKED — pending independent review (AGENTS.md §11). Not blocked on
+  evidence: the corrected body is differential-tested against US retail in this change.
+- **Source:** `src/error/Error_SetMessageBoxHandler.c`.
+- **Disassembly:** `mov eax, [esp + 4]; mov [0x0093625c], eax; ret` — the
+  argument is stored in the handler global and left in eax as the return value. The
+  previous body dropped the return value (it returned 0, or left garbage for
+  `Error_SetUnusedHandler`, which was declared `void`). The active table records
+  `ret_mask = 0x0` for this function, so no existing test compared a return register.
+- **Why:** `tests/native/test_Error_SetMessageBoxHandler.py` passes distinctive non-zero callbacks, widens
+  the return mask to 0xFFFFFFFF (the only permitted override, and it cannot narrow) and
+  compares the handler global `0x0093625C` as well. That is mechanism evidence, not an
+  independent review, so the function may not enter a verified manifest yet; no record
+  for it exists in `docs/c11_native_independent_review.json`.
+- **Repro:** `python3 -m pytest tests/native/test_Error_SetMessageBoxHandler.py -q`
+
+## Error_SetExitHandler — 0x004AF8A0 — BLOCKED
+
+- **Status:** BLOCKED — pending independent review (AGENTS.md §11). Not blocked on
+  evidence: the corrected body is differential-tested against US retail in this change.
+- **Source:** `src/error/Error_SetExitHandler.c`.
+- **Disassembly:** `mov eax, [esp + 4]; mov [0x0093626c], eax; ret` — the
+  argument is stored in the handler global and left in eax as the return value. The
+  previous body dropped the return value (it returned 0, or left garbage for
+  `Error_SetUnusedHandler`, which was declared `void`). The active table records
+  `ret_mask = 0x0` for this function, so no existing test compared a return register.
+- **Why:** `tests/native/test_Error_SetExitHandler.py` passes distinctive non-zero callbacks, widens
+  the return mask to 0xFFFFFFFF (the only permitted override, and it cannot narrow) and
+  compares the handler global `0x0093626C` as well. That is mechanism evidence, not an
+  independent review, so the function may not enter a verified manifest yet; no record
+  for it exists in `docs/c11_native_independent_review.json`.
+- **Repro:** `python3 -m pytest tests/native/test_Error_SetExitHandler.py -q`
