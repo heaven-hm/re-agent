@@ -48,8 +48,10 @@ hash pin and never turn a failure or blocked run into a pass.
 ## 3. Checks
 
 Core legs (counted in the verdict): `exe_identity`, `igi1_build`,
-`tree_sources`, `manifests`, `registration`, `manifest_retail_evidence`,
-`differential`. Specialist availability (`qvm`, `ilff`) is reported in its own
+`tree_sources`, `manifests`, `registration`, `manifest_evidence_index` (static
+scope: committed evidence index), `native_safety` (diff-scoped guard),
+`manifest_retail_evidence` (live scope: run-time ledger), `differential`.
+`--scope static|live|all` selects which of them run; see section 6. Specialist availability (`qvm`, `ilff`) is reported in its own
 section and is not folded into the passed count.
 
 - **exe_identity** — locate the retail exe (`IGI_EXE`, `IGI_DIR`/`IGI_PATH`,
@@ -243,29 +245,95 @@ invalid YAML. This branch resolves them as a **union** (both additive
 `tests/native/` lists, 12 files, all present) and adds `tools/igi_verify.py`
 and `tests/test_igi_verify_gate.py` to the syntax-check list.
 
-## 6. CI and branch protection
+## 6. CI enforcement and branch protection
 
-New workflow `.github/workflows/strict-verify.yml`, job `gate`
-(`name: strict-gate`), stable check context **`strict-verify / strict-gate`**.
-First-party actions are full-SHA pinned (same pins as `verify.yml`:
-`actions/checkout@11d5960a…`, `actions/setup-python@a26af69b…`).
+Workflow `.github/workflows/strict-verify.yml` has **two jobs**, split by what
+each can actually prove. First-party actions are full-SHA pinned (the same pins
+as `verify.yml`).
 
-- Gate self-tests run as a hard step on every PR/push (portable, no exe).
-- The retail exe is located via `IGI_EXE` or `~/Downloads/IGI/IGI.EXE`; when
-  present, `igi1` is built and the full gate runs.
-- Gate step policy: `rc=0` pass; `rc=1` real failure → job fails (no bypass);
-  `rc=2` missing proprietary exe/igi1 environmental block → loud
-  `::warning::` + JSON/step-summary report and initially report-only/non-blocking
-  (issue #39 explicitly allows report-only CI initially). `BLOCKED` is never a
-  pass and the strict command still exits non-zero; the report-only leniency
-  exists only at the public-CI orchestration layer for the missing-exe case.
+| Job / check context | Required | Needs the retail binary | What green means |
+| --- | --- | --- | --- |
+| `strict-gate` (`strict-verify / strict-gate`) | **yes** | no | the deterministic verification subset actually passed |
+| `strict-differential` | no (advisory) | yes (`IGI_EXE` + built `igi1`) | the original-x86-vs-C11 differential + evidence ledger passed |
 
-**Branch protection is NOT configured or verified.** Do not claim it is active.
-To make differential verification a required merge gate: (1) provide a
-protected runner/secret with the US retail `IGI.EXE` and a built `igi1`
-(eliminates the rc=2 public-CI block), (2) clear the develop `tree_sources`
-baseline debt so rc=1 is not pre-existing, (3) remove the rc=2 report-only
-handler, then (4) mark `strict-verify / strict-gate` a required status check.
+Alongside them, `verify.yml` supplies the required `tree`, `pytest`,
+`host-compile (ubuntu-latest)` and `host-compile (windows-mingw64)` checks.
+`host-compile (macos-latest)` is deliberately **not** required: those runners
+were repeatedly cancelled under queue pressure.
+
+### `strict-gate` — deterministic, and able to fail
+
+Runs `python3 -m pytest tests/test_igi_verify_gate.py -q` (the gate's own
+positive, negative, blocked-evidence and native-guard self-tests) and then
+
+```sh
+python3 tools/igi_verify.py --strict --scope static --base-ref origin/<base>
+```
+
+`--scope static` runs only checks that need no retail binary:
+
+- `tree_sources` — `tools/verify_sources.py` on the reconstructed tree;
+- `manifests` — manifest parsing, uniqueness, duplicate and source-file checks;
+- `registration` — every manifest entry has a dedicated or batch test;
+- `manifest_evidence_index` — every manifest entry has a **committed retail
+  evidence record** (`docs/c11_native_independent_review.json`, pinned to the
+  trusted retail SHA-256) or an explicit `BLOCKED` record with a reason;
+- `native_safety` — the diff-scoped guard below.
+
+Any of these failing makes the job exit non-zero. Since none of them depends on
+a missing proprietary input, **`rc=2` is not expected in this job**: an exit 2
+here is a configuration error and still fails the job. Green therefore means the
+checks ran and passed — never that verification was blocked.
+
+### `strict-differential` — advisory, and honest about it
+
+Locates the retail `IGI.EXE` (`IGI_EXE` or `~/Downloads/IGI/IGI.EXE`), builds
+`igi1`, then runs `python3 tools/igi_verify.py --strict --scope all`. With the
+executable present, any non-zero exit fails the job (real failure, or an
+incomplete run). Without it, the job writes a step summary that says
+**BLOCKED — nothing was verified** and warns loudly; it never reports a pass for
+a run in which the differential did not execute. It is not a required check, so
+public CI can stay green on the deterministic subset while the retail-dependent
+leg is honestly absent.
+
+`BLOCKED`, `SKIPPED`, `UNSUPPORTED` and `NOT_IMPLEMENTED` are never counted as
+passed anywhere in either job, and there is no bypass flag: `--strict` is the
+canonical invocation and the gate has no non-strict mode that hides a failure.
+
+### The diff-scoped native guard
+
+`native_safety` is what stops a new C11 native entering the build without
+proof. For a pull request it diffs `origin/<base>...HEAD`; for a push it diffs
+`github.event.before`. For every added `src/<module>/<Name>.c`, and every
+modified one whose **code body** changed (provenance-header and comment-only
+edits are ignored, so a regeneration pass does not trip it), it requires:
+
+1. a dedicated differential test `tests/native/test_<Name>.py` that exists **and
+   is collected** by pytest, and
+2. a committed retail evidence record for `<Name>` in
+   `docs/c11_native_independent_review.json` (pinned to the trusted SHA-256), or
+   an explicit `BLOCKED` record with a reason in `docs/US_VERIFIED_BLOCKED.md`.
+
+A missing item fails the gate and names the exact function and what is absent.
+**A missing diff base is a `FAIL`, not a skip**: without `--base-ref` the leg
+fails closed with an actionable message, and the CI step resolves the base from
+the event (pull_request base, else the push's previous head, else a
+deterministic fallback to `origin/develop`) and fails the job outright if none
+of those resolves. An unprovable state never produces a pass.
+
+### Branch protection
+
+Branch protection with **`enforce_admins: true`** is live on `develop` and
+`main`: required checks `tree`, `pytest`, `strict-gate`,
+`host-compile (ubuntu-latest)`, `host-compile (windows-mingw64)`; "require
+branches to be up to date" enabled; force-pushes and deletions blocked;
+conversation resolution required.
+
+**No verification claim may rest on the public-runner `strict-gate` job.** It
+proves the deterministic subset — tree consistency, manifests, registration,
+committed evidence coverage and the native guard. The original-x86-vs-C11
+differential itself only runs in `strict-differential` on a runner that has the
+retail executable, and only then is a retail comparison part of CI.
 
 ## 7. Known limitations
 
@@ -277,8 +345,10 @@ handler, then (4) mark `strict-verify / strict-gate` a required status check.
   a deterministic real run; the gate default (`--strict`, no target) runs the
   full `pytest tests/` regression (including the exhaustive active-catalog
   parity and live-engine tests) on a protected exe+igi1 runner.
-- Public CI has no retail exe, so the live differential leg is `BLOCKED`
-  (report-only) there; portable static legs and gate self-tests still run.
+- Public CI has no retail exe, so `strict-differential` records `BLOCKED`
+  there (advisory job, never a pass). The required `strict-gate` job runs the
+  deterministic subset only - see section 6 - and green there is not, and must
+  never be quoted as, retail verification.
 - ILFF specialist verification is `UNSUPPORTED` until tooling/fixtures exist.
 - The `gate` column of `symbols/symbols.tsv` cannot be recomputed or audited in
   this repository: its four build inputs are external. See section 3a — a

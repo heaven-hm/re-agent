@@ -1,24 +1,25 @@
 name: strict-verify
 
-# Centralized strict verification gate (issue #39).
+# Strict verification gate enforcement.
 #
-# Trust boundaries / policy:
-# - The gate self-tests and all portable static legs always run (no retail
-#   IGI.EXE or built igi1 required): manifest/evidence validation, test
-#   registration, tree check, and the gate's own positive/negative tests.
-# - When the US retail IGI.EXE and a built igi1 are available (protected runner
-#   with IGI_EXE, or ~/Downloads/IGI/IGI.EXE), the FULL fail-closed gate runs and
-#   any real failure (exit 1: hash mismatch, failed x86-vs-C11 test, missing
-#   evidence, unregistered test) or incomplete differential verification
-#   (exit 2) fails the job.
-# - On public runners without the proprietary exe, the live differential leg is
-#   BLOCKED and the gate exits 2.  Per issue #39 this is initially report-only /
-#   non-blocking for that environmental missing-input case ONLY: the gate
-#   verdict and JSON report still say BLOCKED (never PASS), a loud warning is
-#   emitted, and branch protection is NOT claimed.  Exit 1 (a real failure)
-#   always fails the job; there is no bypass for an actual verification failure.
-# - QVM is integrated via the normal pytest leg; ILFF is reported UNSUPPORTED
-#   (no tool/fixture in the repo) rather than silently passed.
+# Two jobs, deliberately split by what they can actually prove:
+#
+#  - `strict-gate` (REQUIRED by branch protection on develop and main):
+#    deterministic checks that need no retail binary -- gate self-tests,
+#    reconstructed-tree validation, verified-manifest validation, test
+#    registration, committed retail-evidence coverage, and the diff-scoped
+#    native guard. It exits non-zero on a real verification problem, so green
+#    means "the deterministic subset actually passed", never "verification was
+#    blocked".
+#
+#  - `strict-differential` (ADVISORY, not required): needs the proprietary US
+#    retail IGI.EXE plus a built igi1. Without them it records BLOCKED in the job
+#    summary and states plainly that nothing was verified; it never reports PASS
+#    for a run where the original-x86-vs-C11 differential did not execute.
+#    Providing IGI_EXE on a protected runner turns it into full fail-closed
+#    enforcement.
+#
+# No step here converts a failure, a skip or a blocked leg into a pass.
 
 on:
   push:
@@ -35,6 +36,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
@@ -43,10 +45,88 @@ jobs:
       - name: Install Python test dependencies
         run: python3 -m pip install -r requirements.txt
 
-      - name: Gate self-tests (positive, negative and blocked evidence)
+      - name: Gate self-tests (positive, negative, blocked-evidence, native guard)
         run: python3 -m pytest tests/test_igi_verify_gate.py -q
 
-      - name: Locate retail IGI.EXE (required for the live differential leg)
+      - name: Deterministic strict gate (no retail binary required)
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/reports
+          # The diff base is required: without it the diff-scoped native guard
+          # cannot run, and an unprovable state must never produce a pass. Try
+          # the event's base, then a deterministic fallback to origin/develop,
+          # and fail the job if neither resolves.
+          diff_args=()
+          base_reason=""
+          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "${BASE_REF:-}" ]; then
+            if git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"; then
+              diff_args=(--base-ref "origin/${BASE_REF}")
+              base_reason="pull_request base ${BASE_REF}"
+            else
+              base_reason="pull_request base ${BASE_REF} could not be fetched"
+            fi
+          fi
+          if [ "${#diff_args[@]}" -eq 0 ] \
+             && [ -n "${BEFORE_SHA:-}" ] \
+             && [ "${BEFORE_SHA}" != "0000000000000000000000000000000000000000" ] \
+             && git rev-parse --verify --quiet "${BEFORE_SHA}^{commit}" >/dev/null; then
+            diff_args=(--base-ref "${BEFORE_SHA}")
+            base_reason="previous head ${BEFORE_SHA}"
+          fi
+          if [ "${#diff_args[@]}" -eq 0 ]; then
+            if git fetch --no-tags origin "+refs/heads/develop:refs/remotes/origin/develop" \
+               && git rev-parse --verify --quiet "origin/develop^{commit}" >/dev/null; then
+              diff_args=(--base-ref "origin/develop")
+              base_reason="deterministic fallback origin/develop${base_reason:+ (${base_reason})}"
+            else
+              echo "::error::No diff base could be resolved (event ${EVENT_NAME}, base ref '${BASE_REF:-none}', before '${BEFORE_SHA:-none}', and origin/develop unfetchable). The diff-scoped native guard cannot run, so this required check fails closed instead of passing unverified. Re-run with a full checkout (fetch-depth: 0) or set the branch's base branch."
+              exit 1
+            fi
+          fi
+          echo "diff base for the native guard: ${base_reason}"
+
+          set +e
+          python3 tools/igi_verify.py --strict --scope static "${diff_args[@]}" \
+            --report build/reports/igi_verify_static.json
+          rc=$?
+          set -e
+
+          {
+            echo "### strict-gate (deterministic scope)"
+            echo
+            echo '```json'
+            head -c 4000 build/reports/igi_verify_static.json 2>/dev/null || true
+            echo
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::Deterministic strict gate failed (rc=$rc). This check is able to fail: the exit is a real verification problem (tree/manifest/registration/evidence/native-change), not a missing retail input."
+            exit "$rc"
+          fi
+          echo "Deterministic strict gate passed: tree, manifests, registration, committed retail evidence for every manifest entry, and the diff-scoped native guard."
+
+  differential:
+    name: strict-differential
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+
+      - name: Install Python test dependencies
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Locate retail IGI.EXE
         id: exe
         run: |
           EXE="${IGI_EXE:-}"
@@ -60,54 +140,52 @@ jobs:
             echo "found=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Install native build dependencies (Linux)
+      - name: Record BLOCKED when the retail executable is unavailable
+        if: steps.exe.outputs.found != 'true'
+        run: |
+          {
+            echo "### strict-differential: BLOCKED - nothing was verified"
+            echo
+            echo "The proprietary US retail \`IGI.EXE\` is not available on this runner, so the"
+            echo "original-x86-vs-C11 differential leg did **not** run. This job is advisory and is"
+            echo "**not a pass**; no verification claim may rest on it. Run it on the protected runner"
+            echo "with \`IGI_EXE\` set to switch it to full fail-closed enforcement."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::strict-differential BLOCKED: retail IGI.EXE unavailable; differential verification did not run (not a pass)."
+
+      - name: Install native build dependencies
         if: steps.exe.outputs.found == 'true'
         run: sudo apt-get update && sudo apt-get install -y libsdl2-dev libgl1-mesa-dev ninja-build pkg-config
 
-      - name: Configure and build igi1 (requires the retail IGI.EXE)
+      - name: Configure and build igi1
         if: steps.exe.outputs.found == 'true'
+        env:
+          EXE: ${{ steps.exe.outputs.exe }}
         run: |
           cmake -S . -B build -G Ninja -DIGI_EXE="$EXE"
           cmake --build build --parallel
-        env:
-          EXE: ${{ steps.exe.outputs.exe }}
 
-      - name: Run the strict verification gate
-        id: gate
-        shell: bash
+      - name: Live strict gate (retail exe + built igi1)
+        if: steps.exe.outputs.found == 'true'
         env:
           IGI_EXE: ${{ steps.exe.outputs.exe }}
         run: |
+          set -euo pipefail
           set +e
-          python3 tools/igi_verify.py --strict --report build/reports/igi_verify_report.json
+          python3 tools/igi_verify.py --strict --scope all \
+            --report build/reports/igi_verify_live.json
           rc=$?
-          echo "gate_rc=$rc" >> "$GITHUB_OUTPUT"
-
-          if [ -f build/reports/igi_verify_report.json ]; then
-            {
-              echo "### strict verification gate report"
-              echo '```json'
-              cat build/reports/igi_verify_report.json
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
+          set -e
+          {
+            echo "### strict-differential (full fail-closed)"
+            echo
+            echo '```json'
+            head -c 4000 build/reports/igi_verify_live.json 2>/dev/null || true
+            echo
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::Live strict gate did not pass (rc=$rc) on a runner that has the retail executable; this is a real verification failure or an incomplete run, never a pass."
+            exit "$rc"
           fi
-
-          if [ "$rc" = "1" ]; then
-            echo "::error::Strict gate found a real failure (hash/test/evidence/registration/tree). Failing."
-            exit 1
-          fi
-
-          if [ "$rc" = "2" ]; then
-            if [ "${{ steps.exe.outputs.found }}" = "true" ]; then
-              echo "::error::Strict gate incomplete (rc=2) on an exe/igi1-present runner. Report-only leniency applies ONLY to a missing proprietary IGI.EXE (exe found != true); an inactive-table/skipped/blocked leg with a built host must fail (AGENTS.md section 14)."
-              exit 2
-            fi
-            echo "::warning::Strict differential gate BLOCKED in public CI: US retail IGI.EXE and/or built igi1 unavailable. Portable static gates and the gate self-tests passed; the original-x86-vs-C11 differential leg did NOT run and is NOT a pass. Provide IGI_EXE plus a built igi1 on a protected runner for full fail-closed enforcement (issue #39). Branch protection is not enabled until that runner exists."
-            # Issue #39 allows report-only/non-blocking CI initially ONLY for the
-            # missing-proprietary-exe environmental case (steps.exe found != true).
-            # The gate itself stays fail-closed (rc=2/BLOCKED); this handler never
-            # masks a real failure (rc=1) nor an incomplete run on an exe-present runner.
-            exit 0
-          fi
-
-          exit "$rc"
+          echo "Live strict gate passed with the retail executable and built igi1."
