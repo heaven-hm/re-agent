@@ -203,14 +203,15 @@ def _modelled_setup(name, rng):
             second: _u32(0) + _u32(0x789A),
         }
         return (0x3456,), mem, {head_slot: 4, first: 8}
-    # BoneMagicObj_IsOther: sets the caller's byte from two comparisons -- the object pointer
-    # against *(+4), and the dword at object+0x118 against the same. The pointer comparison is
-    # false by construction, the +0x118 one true, so the byte lands at 0 and a wrong offset
-    # leaves the sentinel 1 in place.
+    # BoneMagicObj_IsOther: two exits, and the seed picks which one. The pointer comparison
+    # against *(+4) is false by construction, so the seed decides whether object+0x118 matches:
+    # equal writes 0 and returns 0 (0x00531CC3: xor eax,eax), not-equal writes 1 and returns 1
+    # (0x00531CBB: mov eax,1). Both exits are now compared, not just the one that matched.
     if name == "BoneMagicObj_IsOther":
         bone, args = 0x00C32000, 0x00C32100
+        match = 0x1111 if rng.random() < 0.5 else 0x9999
         mem = {
-            bone: bytes(0x118) + _u32(0x1111) + bytes(0x8),
+            bone: bytes(0x118) + _u32(match) + bytes(0x8),
             args: _u32(0xDEADBEEF) + _u32(0x1111) + bytes(0x8),
         }
         return (bone, args), mem, {args: 0x10, bone + 0x118: 4}
