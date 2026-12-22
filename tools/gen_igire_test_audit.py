@@ -605,7 +605,7 @@ def render_markdown(data: dict, modules: dict, junit: dict | None) -> str:
         add("### Last full-suite session")
         add("")
         add(f"- `{s['total']}` cases: **{s['passed']} passed**, {s['failed']} failed, {s['skipped']} skipped ({s['modules']} modules).")
-        add("- Source: `--junit-xml` report of the run recorded in `reports/PROJ-5.md`.")
+        add("- Source: the `--junit-xml` report passed to this generator for the run above.")
         add("")
     if not art["coverage_ledger_present"]:
         add("> **Warning:** no coverage ledger was supplied for this generation, so the "
