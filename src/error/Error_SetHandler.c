@@ -19,5 +19,5 @@ uint32_t Error_SetHandler(uint32_t callback)
 {
   rt_native_method_enter(0x004AF860u, "Error_SetHandler", 1u, (uint64_t)(uint32_t)(callback));
   globalData_00936268 = callback;
-  return 0;
+  return callback;
 }
