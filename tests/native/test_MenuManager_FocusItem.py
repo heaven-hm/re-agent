@@ -42,4 +42,4 @@ def test_MenuManager_FocusItem(h, count: int, target, focus: int, current) -> No
         return mm, target_ptr
 
     res = h.check("MenuManager_FocusItem", setup=setup, check_eax=False)
-    assert res.eax == res.retail_eax
+    assert res.eax == res.oracle_eax

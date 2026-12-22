@@ -17,5 +17,5 @@ def test_ComputerRes_Get(h, fill: int) -> None:
     # Input: computer resource storage at 0x005BDDB0.
     # Expected: the fixed US retail pointer 0x005BDDB0.
     res = h.check("ComputerRes_Get", mem={0x005BDDB0: bytes([fill]) * 0x40})
-    assert res.retail_eax == 0x005BDDB0
+    assert res.oracle_eax == 0x005BDDB0
     assert res.eax == 0x005BDDB0

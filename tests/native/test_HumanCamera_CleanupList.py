@@ -14,5 +14,5 @@ def test_HumanCamera_CleanupList(h, fill: int) -> None:
         return e.alloc(bytes([f]) * 0x128),
 
     res = h.check("HumanCamera_CleanupList", setup=setup, check_eax=False)
-    assert res.retail_eax == 0
+    assert res.oracle_eax == 0
     assert res.eax == 0

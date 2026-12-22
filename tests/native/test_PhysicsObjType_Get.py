@@ -17,5 +17,5 @@ def test_PhysicsObjType_Get(h, index: int) -> None:
     # Input: physics object type index. Expected: 0x00A5EFE0 + index * 0x2D8.
     res = h.check("PhysicsObjType_Get", args=(index,))
     expected = 0x00A5EFE0 + index * 0x2D8
-    assert res.retail_eax == expected
+    assert res.oracle_eax == expected
     assert res.eax == expected

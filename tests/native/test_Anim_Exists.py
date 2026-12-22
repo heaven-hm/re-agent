@@ -47,5 +47,5 @@ def test_Anim_Exists(h, case: str) -> None:
 
     res = h.check("Anim_Exists", setup=setup)
     expected = 1 if case == "ok" else 0
-    assert res.retail_eax == expected
+    assert res.oracle_eax == expected
     assert res.eax == expected

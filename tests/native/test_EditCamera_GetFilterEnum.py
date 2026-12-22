@@ -18,5 +18,5 @@ def test_EditCamera_GetFilterEnum(h, value: int) -> None:
     # Input: candidate filter value at 0x00A7B268.
     # Expected: the fixed US retail enum pointer 0x00A7B268.
     res = h.check("EditCamera_GetFilterEnum", mem={0x00A7B268: u32(value)})
-    assert res.retail_eax == 0x00A7B268
+    assert res.oracle_eax == 0x00A7B268
     assert res.eax == 0x00A7B268

@@ -52,8 +52,8 @@ def test_MenuManager_FindFont(h, query: str, with_names: int) -> None:
     # mm is not returned by h.check; assert from res and let the oracle check
     # exact address/memory. For present names the return must be nonzero.
     if idx is None:
-        assert res.retail_eax == 0
+        assert res.oracle_eax == 0
         assert res.eax == 0
     else:
-        assert res.retail_eax != 0
-        assert res.eax == res.retail_eax
+        assert res.oracle_eax != 0
+        assert res.eax == res.oracle_eax

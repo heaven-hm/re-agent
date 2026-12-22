@@ -17,5 +17,5 @@ def test_Config_GetDifficultyName(h, difficulty: int) -> None:
     # Input: difficulty index. Expected: string pointer base + index * 0x10.
     res = h.check("Config_GetDifficultyName", args=(difficulty,))
     expected = 0x0053337C + difficulty * 0x10
-    assert res.retail_eax == expected
+    assert res.oracle_eax == expected
     assert res.eax == expected

@@ -17,5 +17,5 @@ def test_AppContext_GetCountry(h, country: bytes) -> None:
     # Input: country buffer contents at 0x005C8C20.
     # Expected: the fixed US retail country string pointer 0x005C8C20.
     res = h.check("AppContext_GetCountry", mem={0x005C8C20: country.ljust(0x40, b"\0")})
-    assert res.retail_eax == 0x005C8C20
+    assert res.oracle_eax == 0x005C8C20
     assert res.eax == 0x005C8C20
