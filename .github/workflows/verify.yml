@@ -42,12 +42,14 @@ jobs:
             tools/recomp/x87_matrix.py \
             tools/resolve_us_names.py \
             tools/verify_sources.py \
+            tools/retail_identity.py \
             tools/igi_verify.py \
             tests/emu.py \
             tests/coverage_registry.py \
             tests/test_coverage_registry.py \
             tests/test_c11_native_coverage.py \
             tests/test_verify_sources.py \
+            tests/test_generated_retail_sha.py \
             tools/diff_coverage_report.py \
             tools/build_c11_native_coverage.py \
             tests/test_active_catalog_parity.py \

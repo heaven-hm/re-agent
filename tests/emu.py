@@ -20,6 +20,7 @@ import hashlib
 import json
 import os
 import struct
+import sys
 import subprocess
 import threading
 import time
@@ -30,7 +31,13 @@ try:
 except Exception:  # pragma: no cover - instrumentation must never break the harness
     coverage_registry = None
 
-RETAIL_US_SHA256 = "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01"
+# The digest lives in tools/retail_identity.py and nowhere else, so the source
+# generator, the harness and the generated-header guard cannot drift apart.
+try:
+    from tools.retail_identity import RETAIL_US_SHA256
+except ImportError:  # pragma: no cover - imported outside the repository root
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from tools.retail_identity import RETAIL_US_SHA256
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
