@@ -17,15 +17,19 @@
 
 int List_Count(List * list2)
 {
-  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(list2));
-  uint32_t * uintPtr1;
+  rt_native_method_enter(0x004AF9B0u, "List_Count", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(list2)));
+  int32_t * list = (int32_t *)igi_ptr((uintptr_t)(list2));
+  uint32_t first;
+  int32_t node;
   int32_t intValue2;
 
+  first = (uint32_t)(*list);
+  node = *((int32_t *)igi_ptr((uintptr_t)(first)));
   intValue2 = 0;
-  for (uintPtr1 = *((uint32_t **)igi_ptr((uintptr_t)(*list))); uintPtr1 != (uint32_t *)0x0;
-      uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)))) {
+  while (node != 0) {
+    node = *((int32_t *)igi_ptr((uintptr_t)((uint32_t)(node))));
     intValue2 = intValue2 + 1;
   }
-  return (int)(intValue2);
+  return intValue2;
 
 }
