@@ -13,12 +13,12 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
-#include "menu.h"
-
 /* MenuWindow words copied into the child-size record, and its leading kind byte. */
 #define MENU_WINDOW_FIELD_A_OFFSET 0x28
 #define MENU_WINDOW_FIELD_B_OFFSET 0x2C
 #define CHILD_SIZE_KIND 1
+
+#include "menu.h"
 
 void MenuWindow_GetSize(MenuWindow * menuWindow, ChildSize * childSize)
 {
@@ -27,6 +27,6 @@ void MenuWindow_GetSize(MenuWindow * menuWindow, ChildSize * childSize)
   uint8_t *sizeOut = (uint8_t *)igi_ptr((uintptr_t)(childSize));
 
   sizeOut[0] = CHILD_SIZE_KIND;
-  *((uint32_t *)(sizeOut + 4)) = *((const uint32_t *)(window + MENU_WINDOW_FIELD_A_OFFSET));
-  *((uint32_t *)(sizeOut + 8)) = *((const uint32_t *)(window + MENU_WINDOW_FIELD_B_OFFSET));
+  *(((uint32_t *)igi_ptr((uintptr_t)((sizeOut + 4))))) = *(((const uint32_t *)igi_ptr((uintptr_t)((window + MENU_WINDOW_FIELD_A_OFFSET)))));
+  *(((uint32_t *)igi_ptr((uintptr_t)((sizeOut + 8))))) = *(((const uint32_t *)igi_ptr((uintptr_t)((window + MENU_WINDOW_FIELD_B_OFFSET)))));
 }

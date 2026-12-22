@@ -140,7 +140,7 @@ void HumanAI_Init(void)
     record[0] = 0;
     List_AddTail(((List *)igi_ptr((uintptr_t)(((List *)0)))), ((Node *)igi_ptr((uintptr_t)(((Node *)0)))));
     for (int32_t word = 0; word < US_HUMAN_AI_ENTRY_CLEAR; word++) {
-      record[2 + word] = 0;
+      record[8 + word] = 0;
     }
     record[2] = 0xffffffff;
     record[3] = 0xffffffff;

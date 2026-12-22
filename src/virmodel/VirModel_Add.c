@@ -36,7 +36,7 @@ VirModel * VirModel_Add(const char * text)
     } while( true );
   }
   uintValue3 = 0xffffffff;
-  entryOffset = globalData_00a4edec * 0x12;
+  entryOffset = globalData_00a4edec * 0x48;
   do {
     charPtr5 = name;
     if (uintValue3 == 0) break;

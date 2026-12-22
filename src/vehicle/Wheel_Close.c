@@ -13,12 +13,19 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+
+/* US retail 0x0057BD30: 16-bit wheel task-type id registered by Wheel_Init.
+ * Retail 0x00430940 reads it with `mov ax, word [0x57BD30]`. */
+#define WHEEL_TASK_TYPE_ADDR 0x0057BD30u
+
 #include "vehicle.h"
 
 void Wheel_Close(void)
 {
   rt_native_method_enter(0x00430940u, "Wheel_Close", 0u);
-  TaskType_Free((uint16_t)(globalData_0057bd30));
+  const uint16_t taskType =
+      *(const uint16_t *)igi_ptr((uintptr_t)(g_mem + WHEEL_TASK_TYPE_ADDR));
+  TaskType_Free(taskType);
   return;
 
 }

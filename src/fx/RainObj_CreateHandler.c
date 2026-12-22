@@ -63,7 +63,7 @@ void RainObj_CreateHandler(RainObj * rainObj)
   *((uint32_t *)igi_ptr((uintptr_t)((obj + 0x2bb4)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((obj + 0x2bb8)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((obj + 0x2ba0)))) = (uint32_t)Sound_HashBucket(((void *)igi_ptr((uintptr_t)(string_gen_32_0054e2d0))));
-  *((uint32_t *)igi_ptr((uintptr_t)((obj + 0x2ba4)))) = (uint32_t)Sound_HashName(string_gen_32_0054e2d0);
+  *((uint32_t *)igi_ptr((uintptr_t)((obj + 0x2ba4)))) = (uint32_t)Sound_HashName(((void *)igi_ptr((uintptr_t)(string_gen_32_0054e2d0))));
   *((uint32_t *)igi_ptr((uintptr_t)((obj + 0x2d0c)))) = 0;
   VarString_Init((VarString *)igi_ptr((uintptr_t)(obj + 0x2cb8)));
   *((uint32_t *)igi_ptr((uintptr_t)((obj + 0x4288)))) = 0;

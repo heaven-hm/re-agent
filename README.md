@@ -35,7 +35,7 @@
 | 📄 **Reconstructed C Catalog** | `src/`                               | 5,724 C11 files — one per recovered function, fully named & verified     |
 | ⚙️ **Portable Runtime**        | `runtime/`, `shim/`, `tools/recomp/` | Builds all C11 functions, recompiles `IGI.EXE` to C, runs on SDL2/OpenGL |
 
-> Adapted from [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) (MIT) — see [THIRD_PARTY_LICENSE](THIRD_PARTY_LICENSE_igi-recomp).
+> Adapted from [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) (MIT) — see [THIRD_PARTY_LICENSE](THIRD_PARTY_LICENSE).
 
 Both parts target the **US retail v1.0** `IGI.EXE`. ABI-verified functions (1,665 active hooks) execute directly in `build/igi1` on a 4 GiB-aligned guest memory image.
 
@@ -81,6 +81,23 @@ Independent research using **Ghidra 12.2** and **Binary Ninja**, started ~2 mont
 | `hybrid` _(default)_ | Native C11 hooks + guest x86 fallback               |
 | `native`             | C11 hooks only — unregistered functions fail loudly |
 | `original`           | Guest x86 only — native hooks bypassed              |
+
+---
+
+## 🧰 Reverse-Engineering Toolchain
+
+Decompilers and disassemblers used while recovering and checking `IGI.EXE`:
+
+| Tool | Kind | Role in this project |
+| :--- | :--- | :--- |
+| **[Ghidra](https://github.com/NationalSecurityAgency/ghidra)** 12.2 | Decompiler / disassembler | Primary headless decompilation of the 5,724 recovered functions |
+| **[Binary Ninja](https://www.binary.ninja/)** | Decompiler / disassembler | Second primary decompiler; per-address verified natives and evidence notes |
+| **[Kuna](https://github.com/Noelo-Lab/kuna)** 1.1023 | Decompiler / disassembler | Independent spot-check of recovered C against retail instructions (see `docs/EVIDENCE.md` §9) |
+| **[Radare2](https://github.com/radareorg/radare2)** | Disassembler / binary analysis | Instruction-level inspection and cross-checking of function boundaries |
+| **[angr](https://github.com/angr/angr)** | Symbolic execution / CFG analysis | Control-flow and reachability analysis to validate recovered function structure |
+| **[Capstone](https://www.capstone-engine.org/)** | Disassembler library | Disassembles x86 in the `tools/recomp/` recompiler at build time |
+
+> The `src/` C files are the product of Ghidra 12.2 and Binary Ninja. Kuna, Radare2 and angr are used as independent checks and analysis aids; when they disagree with the recovered C, the retail bytes decide and the difference is recorded in `docs/EVIDENCE.md`. The project skill for Kuna is checked in at `.opencode/skills/kuna-decompiler/SKILL.md`.
 
 ---
 
@@ -336,7 +353,7 @@ The executable **imports** (not contains): `KERNEL32`, `USER32`, `GDI32`, `DDRAW
 | [heaven-hm/project-igi-decomp](https://github.com/heaven-hm/project-igi-decomp)                                                       | Base, natives, signatures, verified research         |
 | [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp)                                                                     | Portable runtime, SDL/OpenGL shims, x86→C recompiler |
 | [neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE)                                                               | Reference function names only                        |
-| [Ghidra](https://github.com/NationalSecurityAgency/ghidra), [Binary Ninja](https://www.binary.ninja/), [SDL](https://www.libsdl.org/) | Tools this work stands on                            |
+| [Ghidra](https://github.com/NationalSecurityAgency/ghidra), [Binary Ninja](https://www.binary.ninja/), [Kuna](https://github.com/Noelo-Lab/kuna), [Radare2](https://github.com/radareorg/radare2), [angr](https://github.com/angr/angr), [Capstone](https://www.capstone-engine.org/), [SDL](https://www.libsdl.org/) | Decompilers, disassemblers, analysis and runtime tools this work stands on |
 
 ---
 

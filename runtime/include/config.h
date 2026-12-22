@@ -136,6 +136,10 @@ int rt_config_filter_match(uint32_t addr, const char *name);
 
 void rt_log_cat(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
     __attribute__((format(printf, 3, 4)));
+/* Same switches as rt_log_cat, but bypasses log_delay throttling.  Used for
+ * low-volume events that must be auditable even while traces are enabled. */
+void rt_log_cat_now(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
+    __attribute__((format(printf, 3, 4)));
 void rt_native_call_event(uint32_t addr, const char *name, uint64_t index, int trampoline);
 void rt_native_method_enter(uint32_t addr, const char *name, unsigned arg_count, ...);
 void rt_guest_call_event(uint32_t addr, const char *name);
