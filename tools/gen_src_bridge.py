@@ -312,6 +312,55 @@ def _ctype_is_pointer(ctype: str) -> bool:
     return False
 
 
+# Narrow C parameter types as (slot width, signedness). A callee that reads
+# only the low byte/word of a pushed 32-bit argument is safe when its C
+# signature declares exactly that narrow type: neither side consumes the upper
+# slot bits the ABI classifier is protecting against.
+_NARROW_PARAM_KINDS = {
+    "char": (1, "signed"),          # the project compiles with -fsigned-char
+    "signed char": (1, "signed"),
+    "int8_t": (1, "signed"),
+    "unsigned char": (1, "unsigned"),
+    "uint8_t": (1, "unsigned"),
+    "_Bool": (1, "unsigned"),
+    "bool": (1, "unsigned"),
+    "short": (2, "signed"),
+    "short int": (2, "signed"),
+    "int16_t": (2, "signed"),
+    "unsigned short": (2, "unsigned"),
+    "unsigned short int": (2, "unsigned"),
+    "uint16_t": (2, "unsigned"),
+}
+
+
+def narrow_param_read_is_safe(params: list[tuple[str, str]], offset: int, size: int,
+                              mnemonic: str) -> bool:
+    """Whether a narrow read of a cdecl argument slot matches the C signature.
+
+    `abi_analysis` flags every 1/2-byte read from an incoming stack slot because
+    callers may leave garbage in the upper bits of the pushed 32-bit slot. When
+    the recovered C parameter occupying that slot has the same narrow width,
+    neither implementation consumes those bits, so the read is safe.
+    """
+    if offset < 4 or offset % 4 or size not in (1, 2):
+        return False
+    index = (offset - 4) // 4
+    if index >= len(params):
+        return False
+    ptype = " ".join(
+        params[index][0].replace("const", " ").replace("volatile", " ").split())
+    if "*" in ptype:
+        return False
+    kind = _NARROW_PARAM_KINDS.get(ptype)
+    if kind is None or kind[0] != size:
+        return False
+    if mnemonic == "movsx":
+        return kind[1] == "signed"
+    if mnemonic == "movzx":
+        return kind[1] == "unsigned"
+    return True
+
+
 def _call_arg_spans(body: str, open_idx: int, close_idx: int) -> list[tuple[int, int]]:
     spans: list[tuple[int, int]] = []
     depth = 0
@@ -812,6 +861,19 @@ def main() -> int:
                 except ValueError:
                     pass
 
+    # Functions whose narrow argument reads have been verified against the US
+    # retail code and whose C signature declares the matching narrow type.
+    narrow_verified: set[int] = set()
+    narrow_path = root / "tools" / "narrow_param_verified.txt"
+    if narrow_path.is_file():
+        for raw in narrow_path.read_text().splitlines():
+            raw = raw.split("#", 1)[0].strip().split()
+            if raw:
+                try:
+                    narrow_verified.add(int(raw[0], 16))
+                except ValueError:
+                    pass
+
     for p in all_src_files:
         info = parsed_by_path.get(p)
         if not info:
@@ -858,6 +920,18 @@ def main() -> int:
                    {"arrays": sorted(_lv_arr)[:8], "scalar_locals": sorted(_lv - _lv_arr)[:8]})
             continue
         ok_bin, r_bin, ev_bin = abi_model.cdecl_clean(addr)
+        if not ok_bin and r_bin == "narrow-stack-param" and addr in narrow_verified:
+            # Every narrow argument read must match the C signature, not just
+            # the first one reported as the primary reason.
+            reads = abi_model.narrow_reads(addr)
+            if reads and all(
+                    narrow_param_read_is_safe(
+                        params, int(e.get("offset", 0)), int(e.get("size", 0)),
+                        str(e.get("mnemonic", "")))
+                    for e in reads):
+                # The C parameters are as narrow as the machine-code reads, so
+                # neither side can observe the upper bits of the argument slots.
+                ok_bin, r_bin = True, "ok"
         if not ok_bin and not (r_bin == "uses-x87" and addr in x87_verified):
             reject(p, "abi", r_bin, ev_bin)
             continue

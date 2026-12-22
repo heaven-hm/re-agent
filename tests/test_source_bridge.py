@@ -114,5 +114,34 @@ class TestSourceBodySafetyRules(unittest.TestCase):
         self.assertEqual(ev.get("token"), "float")
 
 
+@unittest.skipIf(bridge is None, "gen_src_bridge dependencies (capstone) not installed")
+class TestNarrowParamWaiver(unittest.TestCase):
+    """The narrow-stack-param waiver requires a matching narrow C parameter."""
+
+    def test_signed_byte_parameter_matches_movsx(self) -> None:
+        self.assertTrue(bridge.narrow_param_read_is_safe([("char", "c")], 4, 1, "movsx"))
+        self.assertTrue(bridge.narrow_param_read_is_safe(
+            [("int32_t", "v"), ("int8_t", "c")], 8, 1, "movsx"))
+
+    def test_unsigned_byte_parameter_matches_movzx(self) -> None:
+        self.assertTrue(bridge.narrow_param_read_is_safe([("uint8_t", "c")], 4, 1, "movzx"))
+
+    def test_signedness_must_match(self) -> None:
+        self.assertFalse(bridge.narrow_param_read_is_safe([("uint8_t", "c")], 4, 1, "movsx"))
+        self.assertFalse(bridge.narrow_param_read_is_safe([("char", "c")], 4, 1, "movzx"))
+
+    def test_wide_or_pointer_parameter_does_not_match(self) -> None:
+        self.assertFalse(bridge.narrow_param_read_is_safe([("int32_t", "v")], 4, 1, "movsx"))
+        self.assertFalse(bridge.narrow_param_read_is_safe([("char *", "p")], 4, 1, "movsx"))
+
+    def test_width_must_match(self) -> None:
+        self.assertFalse(bridge.narrow_param_read_is_safe([("int16_t", "v")], 4, 1, "movsx"))
+        self.assertTrue(bridge.narrow_param_read_is_safe([("int16_t", "v")], 4, 2, "movsx"))
+
+    def test_slot_must_have_a_parameter(self) -> None:
+        self.assertFalse(bridge.narrow_param_read_is_safe([("char", "c")], 8, 1, "movsx"))
+        self.assertFalse(bridge.narrow_param_read_is_safe([], 4, 1, "movsx"))
+
+
 if __name__ == "__main__":
     unittest.main()
