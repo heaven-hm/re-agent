@@ -12,6 +12,8 @@ the project's own recompiled guest translation.
 """
 from __future__ import annotations
 
+from tests import declared_non_terminating
+
 import dataclasses
 import struct
 from pathlib import Path
@@ -166,6 +168,10 @@ class Harness:
                   oracle. Defaults to the active table's mask. It may only widen
                   that mask (an ABI return the table under-describes); narrowing
                   is rejected so a test can never silently weaken the default check."""
+        declared = declared_non_terminating.reason_for(name) if isinstance(name, str) else None
+        if declared is not None:
+            declared_non_terminating.note_skip(name, f"h.check({name})")
+            pytest.skip(f"{declared_non_terminating.SKIP_PREFIX}: {declared}")
         emu = self.emu
         emu.reset()
         if setup:
