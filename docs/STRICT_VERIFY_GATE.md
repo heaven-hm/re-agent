@@ -503,6 +503,44 @@ which one you have before a single test run.
 a field or an address. A `signal_10` with every named field seeded means one of those two
 mistakes, not a misdecompiled function.**
 
+### A returning native needs the predicate's operand seeded, not just the pointer chain
+
+`AIEvent_GetCurrent` compares `IDENTICAL` on eax **0** with the event pointer seeded non-zero,
+because the mask it applies collapses to `0xffffffff` only when the *event's own first dword*
+is non-zero:
+
+```c
+return -(uint32_t)(*(int32_t *)igi_ptr(loaded) != 0) & loaded;   /* loaded = the event */
+```
+
+Seeded as `base -> event` with the event's body left at zero, both executions return 0 and the
+case is green for the same reason `GenericTBA_Use` was: nothing about the value is under test.
+Seeding `event+0x00 = 0x12345678` makes the body return `0xC2E500`, the seeded pointer, and a
+body that returns the base, or zero, now fails on eax.
+
+So the readback for a native that *returns* something is: assert the returned value equals the
+seeded operand, not that the two sides agree. Agreement on zero is the failure mode this kit
+keeps rediscovering -- it is the docs' own trap #4 arriving through the return register instead
+of through memory.
+
+### Before calling a fault a body defect, seed every hop the body walks
+
+Four natives in this lane were recorded as body defects and were the fixture's:
+`Terminal_Use`, `Switch_Press` (batch 2, identical sentinels), `Sprite_SetFixed` (batch 5,
+watched offset four bytes short), `HitZone_ClearHit` (batch 5, second pointer hop left zero)
+and `Direct3D_ResetLists`/`RenderQueue_Add`/`TransparencyList_Start` (batch 8, a `globalData_`
+slot read as an address). The two signals are indistinguishable from the outside — a
+`signal_10` on a native whose *named* fields are all seeded — so the order of work is:
+
+1. List every load the body performs, in order, including the ones inside a `globalData_...`
+   macro or an `igi_guest_ptr(igi_ptr(...))` round trip.
+2. Seed each hop with a distinct, non-zero real address, and the fields it dereferences.
+3. Re-run. Only a fault that survives every hop seeded is evidence about the body.
+
+A fault on a fully-seeded input is a real finding and belongs in the verdict; a fault on a
+partially-seeded one is a fixture that has not been finished, and recording it as a body
+defect costs the next lane a wasted investigation.
+
 ### Four measured ways a second mutation fails to mean anything
 
 The second mutation (branch vs address) is only evidence when it can *distinguish* the

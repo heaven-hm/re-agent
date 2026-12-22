@@ -173,6 +173,59 @@ def _modelled_setup(name, rng):
             second: _u32(0) + _u32(9),
         }
         return (7, slot), mem, {slot: 4, first: 8, second: 8}
+    # Direct3D_RemoveRestoreCallback: forwards (key, &ring) to Direct3D_RemoveCallback with
+    # the restore ring at 0x005CA120. The key matches the head node, so the head slot moves
+    # to the second node; forwarding the wrong key or the wrong ring leaves it unchanged.
+    if name == "Direct3D_RemoveRestoreCallback":
+        head_slot, first, second = 0x005CA120, 0x00C30000, 0x00C30100
+        mem = {
+            head_slot: _u32(first),
+            first: _u32(second) + _u32(0x1234),
+            second: _u32(0) + _u32(0x5678),
+        }
+        return (0x1234,), mem, {head_slot: 4, first: 8}
+    # Display_RemoveFrameCallback: the same forwarding to the frame ring at 0x00BCAE00, with
+    # its own key, so the two wrappers cannot be satisfied by the other's ring.
+    if name == "Display_RemoveFrameCallback":
+        head_slot, first, second = 0x00BCAE00, 0x00C30200, 0x00C30300
+        mem = {
+            head_slot: _u32(first),
+            first: _u32(second) + _u32(0x2345),
+            second: _u32(0) + _u32(0x6789),
+        }
+        return (0x2345,), mem, {head_slot: 4, first: 8}
+    # Display_RemoveSetModeCallback: the set-mode ring at 0x00BCADEC, third distinct key.
+    if name == "Display_RemoveSetModeCallback":
+        head_slot, first, second = 0x00BCADEC, 0x00C30400, 0x00C30500
+        mem = {
+            head_slot: _u32(first),
+            first: _u32(second) + _u32(0x3456),
+            second: _u32(0) + _u32(0x789A),
+        }
+        return (0x3456,), mem, {head_slot: 4, first: 8}
+    # BoneMagicObj_IsOther: two exits, and the seed picks which one. The pointer comparison
+    # against *(+4) is false by construction, so the seed decides whether object+0x118 matches:
+    # equal writes 0 and returns 0 (0x00531CC3: xor eax,eax), not-equal writes 1 and returns 1
+    # (0x00531CBB: mov eax,1). Both exits are now compared, not just the one that matched.
+    if name == "BoneMagicObj_IsOther":
+        bone, args = 0x00C32000, 0x00C32100
+        match = 0x1111 if rng.random() < 0.5 else 0x9999
+        mem = {
+            bone: bytes(0x118) + _u32(match) + bytes(0x8),
+            args: _u32(0xDEADBEEF) + _u32(0x1111) + bytes(0x8),
+        }
+        return (bone, args), mem, {args: 0x10, bone + 0x118: 4}
+    # StatusMessage_Create: initialises a large message object -- a VarString at +0x60 plus
+    # constants at +0xB0, +0x1C8 (0xfffe7960), +0x1CC (0xffffffff), +0x1D8 (0x40000000) and
+    # byte flags throughout. Every field is seeded with a sentinel first, so a wrong offset or
+    # a wrong constant changes a watched byte.
+    if name == "StatusMessage_Create":
+        obj = 0x00C33000
+        blob = bytearray(b"\xcc" * 0x1DC)
+        for off in (0x60, 0xB0, 0x1C8, 0x1CC, 0x1D0, 0x1D8):
+            blob[off:off + 4] = _u32(0xAAAAAAAA)
+        mem = {obj: bytes(blob)}
+        return (obj,), mem, {obj: 0x1DC}
     # Sprite_SetFixed: GuestSpriteFrame is 0x24 bytes, so with nframes = 1 the body ORs
     # FRAME_FIXED (0x10000) into frame[1].flags at frames+0x28. The offset was read off a
     # byte-level before/after probe of both executions, not assumed: the first fixture
@@ -299,6 +352,59 @@ def _modelled_setup(name, rng):
             target: _u32(0x11111111),
         }
         return (field, slot), mem, {target: 4}
+    # ModelLod_SetTexAnimFrame: lod->mesh (+0x0C), mesh->anims (+0x14), then a dword at
+    # anims + 4 + index*0x14. index 2 lands on 0x2C with 0x28 and 0x30 seeded differently,
+    # so an index-scale or stride mutation changes a neighbouring watched dword.
+    if name == "ModelLod_SetTexAnimFrame":
+        lod, mesh, anims = 0x00C2B000, 0x00C2B100, 0x00C2B200
+        mem = {
+            lod: bytes(0xC) + _u32(mesh) + bytes(0xC),
+            mesh: bytes(0x14) + _u32(anims) + bytes(0x8),
+            anims: bytes(0x28) + _u32(0x11111111) + _u32(0x22222222) + _u32(0x33333333) + bytes(0x4),
+        }
+        return (lod, 2, 0xC0FFEE), mem, {anims + 0x28: 0x10}
+    # HitZone_ClearHit: param2 is a slot holding a pointer to an object whose +0x20 is another
+    # pointer; the body clears +0x4C, +0x50 and +0x58 through it. Three distinct sentinels so
+    # clearing the wrong offset, or only some of them, shows up in the watch.
+    if name == "HitZone_ClearHit":
+        task, slot, outer, inner = 0x00C2C000, 0x00C2C100, 0x00C2C200, 0x00C2C300
+        mem = {
+            task: _u32(0x12345678),
+            slot: _u32(outer),
+            outer: bytes(0x20) + _u32(inner) + bytes(0x8),
+            inner: bytes(0x4C) + _u32(0x1111) + _u32(0x2222) + _u32(0x3333) + _u32(0x4444) + bytes(0x20),
+        }
+        return (task, slot), mem, {inner + 0x4C: 0x10}
+    # SlideBar_SetRange: five stores into the slide bar -- +0x20, +0x24, +0x2C, +0x248 from the
+    # arguments, and +0xAC computed from two handles reached through +0x98 and +0x9C. Every
+    # target is a different sentinel before the call, so a wrong offset changes a watched dword.
+    if name == "SlideBar_SetRange":
+        bar, low, high = 0x00C2D000, 0x00C2D100, 0x00C2D200
+        blob = bytearray(0x24C)
+        for off, val in ((0x20, 0x0A0A0A0A), (0x24, 0x0B0B0B0B), (0x2C, 0x0C0C0C0C),
+                         (0x98, low), (0x9C, high), (0xAC, 0x0D0D0D0D), (0x248, 0x0E0E0E0E)):
+            blob[off:off + 4] = _u32(val)
+        mem = {
+            bar: bytes(blob),
+            low: bytes(0x2C) + _u32(0x5) + bytes(0x4),
+            high: bytes(0x2C) + _u32(0x9) + bytes(0x4),
+        }
+        return (bar, 0x111, 0x222, 0x333, 0x40, 0x7), mem, {bar + 0x20: 0x10, bar + 0xAC: 4, bar + 0x248: 4}
+    # Param32_Paste: writes the dword at *source into the caller's buffer. The slot holds the
+    # source address and the buffer is a separate watched object, so a mutation that copies
+    # the slot instead of through it changes the buffer's sentinel.
+    if name == "Param32_Paste":
+        sink, slot, source = 0x00C2E100, 0x00C2E200, 0x00C2E300
+        mem = {sink: _u32(0x11111111), slot: _u32(source), source: _u32(0xA5A5A5A5)}
+        return (sink, slot), mem, {sink: 4, slot: 4}
+    # AIEvent_GetCurrent: 0x005BDA60 holds a base pointer, the base holds the current event
+    # pointer, and the mask collapses to 0xffffffff only when the event's own first dword is
+    # non-zero. Both levels are seeded: base -> event, and event's first field non-zero, so
+    # the returned pointer is the seeded event and not the base, and not zero.
+    if name == "AIEvent_GetCurrent":
+        base, event = 0x00C2E400, 0x00C2E500
+        mem = {0x005BDA60: _u32(base), base: _u32(event), event: _u32(0x12345678) + bytes(0x4)}
+        return (), mem, {}
     return None
 
 
