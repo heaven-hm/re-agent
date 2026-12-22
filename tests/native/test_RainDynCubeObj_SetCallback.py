@@ -1,20 +1,27 @@
 """Dedicated differential test for RainDynCubeObj_SetCallback (US retail VA 0x004F80E0).
 
-Original differential test comparing the US retail IGI.EXE v1.0
-(SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) against C11 igi1.
+Retail is `mov eax,[esp+4]; mov [0xa76cc4],eax; ret`: it stores the callback in a global
+and **returns it**. The body stored the global and returned 0. The test asserts the return
+and reads the global back, so a body that returns the argument without storing still fails.
 """
-import pytest
+from __future__ import annotations
+
+import struct
+
+CALLBACK_GLOBAL = 0x00A76CC4
+CALLBACK = 0x004F80E1
 
 
-def test_RainDynCubeObj_SetCallback(h) -> None:
-    # Input: zeroed argument buffers.
-    def setup(e):
-        out = []
-        for i in range(1):
-            if 0 & (1 << i):
-                out.append(e.alloc(bytes(0x100)))
-            else:
-                out.append(0)
-        return tuple(out)
+def test_RainDynCubeObj_SetCallback_returns_and_stores_the_callback(h) -> None:
+    result = h.check("RainDynCubeObj_SetCallback", setup=lambda harness: [CALLBACK],
+                     watch={CALLBACK_GLOBAL: 4})
+    assert result.eax == CALLBACK, f"eax must be the callback, got 0x{result.eax:08X}"
+    assert h.emu.read(CALLBACK_GLOBAL, 4) == struct.pack("<I", CALLBACK)
 
-    h.check("RainDynCubeObj_SetCallback", setup=setup)
+
+def test_RainDynCubeObj_SetCallback_follows_a_second_callback(h) -> None:
+    other = 0x004F80F2
+    result = h.check("RainDynCubeObj_SetCallback", setup=lambda harness: [other],
+                     watch={CALLBACK_GLOBAL: 4})
+    assert result.eax == other
+    assert h.emu.read(CALLBACK_GLOBAL, 4) == struct.pack("<I", other)
