@@ -37,11 +37,16 @@ def test_function_matches_retail_x86(h, fn_ref, seed):
         out = []
         for i in range(fn.nargs):
             if fn.arg_is_ptr & (1 << i):
-                # 1 KiB, not 256 bytes: a function may write past the first 256 bytes of a
-                # pointer argument (GraphNode_AddLink stores at +0x13c), and bytes the
-                # fixture never seeds are not guaranteed to match between the C11 run and
-                # the oracle, which makes an out-of-region effect look like a defect.
-                out.append(hh.alloc(bytes(rng.getrandbits(8) if j % 4 else 0 for j in range(0x400))))
+                # Size by rule, not by this one function: 0x3d38 is the largest
+                # struct offset any active native indexes (src/human/HumanAI_InPose.c),
+                # so a 256-byte buffer leaves the scanned window outside the seeded
+                # region and the two runs read different garbage (GraphNode_AddLink
+                # stores at +0x13c over a 0x40-dword stride). The first 256 bytes keep
+                # the original random pattern; the 16 KiB tail is explicitly zeroed so
+                # the memory past the old buffer end is identical on both sides and a
+                # scan over it finds the same zero slot in both runs.
+                body = bytes(rng.getrandbits(8) if j % 4 else 0 for j in range(256))
+                out.append(hh.alloc(body + bytes(0x4000 - 256)))
             else:
                 out.append(rng.randrange(0, 8))
         return out
