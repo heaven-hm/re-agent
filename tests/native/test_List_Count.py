@@ -31,3 +31,15 @@ def test_List_Count_counts_the_chain_below_the_header(h) -> None:
     assert h.emu.read(made["nodes"][1], 8) == struct.pack("<II", made["nodes"][2], 0xDEADBEEF), (
         "counting must not modify the chain"
     )
+
+
+def test_List_Count_counts_a_single_node_list_as_zero(h) -> None:
+    """One node counts 0: the head is loaded and discarded, so n counts n-1."""
+    made: dict[str, int] = {}
+
+    def setup(harness):
+        made["header"], made["nodes"] = _chain(harness, 1)
+        return [made["header"]]
+
+    result = h.check("List_Count", setup=setup)
+    assert result.eax == 0, f"a single-node list counts 0, not {result.eax}"
