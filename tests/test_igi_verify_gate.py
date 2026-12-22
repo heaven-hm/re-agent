@@ -1,0 +1,650 @@
+"""Tests for the strict centralized verification gate (tools/igi_verify.py).
+
+These are hermetic and deterministic: they build minimal temporary roots and
+invoke the real gate CLI as a subprocess (or call its validators in-process).
+They do NOT require the retail IGI.EXE or a built igi1; the wrong-hash and
+blocked-exe cases use temporary files / nonexistent paths.  The real US-retail
+differential leg is exercised separately against the genuine exe + igi1.
+
+They prove the gate fails closed:
+  * a mismatched executable hash -> exit 1 / FAIL
+  * missing/invalid evidence     -> exit 1 / FAIL
+  * an unregistered test         -> exit 1 / FAIL
+  * a failed differential test   -> exit 1 / FAIL
+  * unavailable exe/igi1         -> exit 2 / BLOCKED, distinct and never passed
+and that valid records + registration validate cleanly.
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+GATE = ROOT / "tools" / "igi_verify.py"
+
+MANIFEST_NAME = "us_verified_native_batch.txt"
+DEFAULT_ROW = "0x004014E0 TaskType_GetMask src/qtask/TaskType_GetMask.c"
+DEFAULT_SOURCE = "src/qtask/TaskType_GetMask.c"
+LOADER_REL = "tests/test_us_native_batch.py"
+
+
+def _load_gate_module():
+    spec = importlib.util.spec_from_file_location("igi_verify_gate", GATE)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+igi = _load_gate_module()
+
+
+# --------------------------------------------------------------------------- #
+# Fixtures
+# --------------------------------------------------------------------------- #
+
+def build_root(tmp: Path, *, row: str = DEFAULT_ROW, source_rel: str = DEFAULT_SOURCE,
+               create_source: bool = True, with_loader: bool = True,
+               manifest_name: str = MANIFEST_NAME) -> Path:
+    tools = tmp / "tools"
+    tools.mkdir(parents=True, exist_ok=True)
+    manifest = tools / manifest_name
+    manifest.write_text(f"# hermetic test manifest\n{row}\n")
+
+    if create_source:
+        src = tmp / source_rel
+        src.parent.mkdir(parents=True, exist_ok=True)
+        src.write_text(
+            "/* decompiled function 004014E0 */\n"
+            "int TaskType_GetMask(void) { return 0; }\n"
+        )
+
+    if with_loader:
+        loader = tmp / LOADER_REL
+        loader.parent.mkdir(parents=True, exist_ok=True)
+        loader.write_text(f'MANIFEST = "tools/{manifest_name}"\n')
+
+    # Satisfy the gate's required-regression registry for hermetic temp roots.
+    reg_stub = tmp / "tests" / "native" / "test_VirModel_StrideRegression.py"
+    reg_stub.parent.mkdir(parents=True, exist_ok=True)
+    reg_stub.write_text(
+        '"""hermetic required-regression stub."""\nVirModel_Get RECORD_STRIDE\n'
+    )
+
+    return manifest
+
+
+def test_cli_missing_required_regression_test_fails_strict(tmp_path):
+    man = build_root(tmp_path)
+    reg_file = tmp_path / "tests" / "native" / "test_VirModel_StrideRegression.py"
+    assert reg_file.is_file()
+    reg_file.unlink()
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    reg_check = find_check(data, "registration")
+    assert reg_check["status"] == "FAIL"
+    assert "VirModel_StrideRegression" in reg_check["detail"] or "regression" in reg_check["detail"].lower()
+
+
+def run_cli(tmp: Path, *args: str, timeout: int = 300):
+    report = tmp / "cli_report.json"
+    cmd = [sys.executable, str(GATE), "--root", str(tmp), "--report", str(report), *args]
+    proc = subprocess.run(
+        cmd, capture_output=True, text=True, timeout=timeout, cwd=str(ROOT),
+    )
+    data = None
+    if report.exists():
+        try:
+            data = json.loads(report.read_text())
+        except json.JSONDecodeError:
+            data = None
+    return proc, data
+
+
+def find_check(data: dict, check_id: str) -> dict:
+    assert data is not None, "gate did not write a JSON report"
+    for check in data["checks"]:
+        if check["id"] == check_id:
+            return check
+    raise AssertionError(f"check {check_id!r} not in report: {[c['id'] for c in data['checks']]}")
+
+
+# --------------------------------------------------------------------------- #
+# In-process validator unit tests
+# --------------------------------------------------------------------------- #
+
+def test_parse_manifest_accepts_good_row_and_rejects_bad(tmp_path):
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    man = tools / MANIFEST_NAME
+    man.write_text(
+        "# comment\n"
+        "0x004014E0 TaskType_GetMask src/qtask/TaskType_GetMask.c\n"
+        "0x004014E0 OnlyTwo\n"
+        "0xZZ BadName src/x.c\n"
+    )
+    entries, errors = igi.parse_manifest(man)
+    assert len(entries) == 1
+    assert entries[0][1] == "TaskType_GetMask"
+    assert len(errors) >= 2
+
+
+def test_duplicate_address_is_rejected(tmp_path):
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    man = tools / MANIFEST_NAME
+    man.write_text(
+        "0x004014E0 Foo src/a.c\n"
+        "0x004014E0 Bar src/b.c\n"
+    )
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "a.c").write_text("x")
+    (tmp_path / "src" / "b.c").write_text("x")
+
+    check, rows = igi.check_manifests(tmp_path, [man])
+    assert len(rows) == 2
+    assert check["status"] == igi.FAIL
+    assert check["evidence"]["duplicates"] >= 1 or "duplicate" in check["detail"].lower()
+
+
+def test_valid_manifest_source_and_batch_registration_pass(tmp_path):
+    man = build_root(tmp_path)
+    check, rows = igi.check_manifests(tmp_path, [man])
+    assert check["status"] == igi.PASS, check["detail"]
+    assert len(rows) == 1
+
+    reg = igi.check_registration(tmp_path, rows)
+    assert reg["status"] == igi.PASS, reg["detail"]
+    # Renamed from "registered" so registration can never be quoted as an
+    # oracle-backed inventory count; the value asserted is unchanged.
+    assert reg["evidence"]["registration_count"] == 1
+
+
+def test_registration_fails_without_loader_or_dedicated_test(tmp_path):
+    man = build_root(tmp_path, with_loader=False)
+    check, rows = igi.check_manifests(tmp_path, [man])
+    assert check["status"] == igi.PASS, check["detail"]
+
+    reg = igi.check_registration(tmp_path, rows)
+    assert reg["status"] == igi.FAIL
+    assert reg["evidence"]["unregistered"]
+    assert "TaskType_GetMask" in reg["evidence"]["unregistered"][0]
+
+
+# --------------------------------------------------------------------------- #
+# End-to-end CLI negative / blocked tests (real subprocess, fail-closed)
+# --------------------------------------------------------------------------- #
+
+def test_cli_wrong_executable_hash_fails_closed(tmp_path):
+    man = build_root(tmp_path)
+    fake_exe = tmp_path / "wrong.exe"
+    fake_exe.write_bytes(b"this is definitely not the US retail IGI.EXE bytes")
+
+    proc, data = run_cli(
+        tmp_path, "--exe", str(fake_exe), "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    assert data["overall_status"] == "FAIL"
+    exe = find_check(data, "exe_identity")
+    assert exe["status"] == "FAIL"
+    assert exe["evidence"]["actual_sha256"] != exe["evidence"]["expected_sha256"]
+
+
+def test_cli_missing_evidence_file_fails(tmp_path):
+    row = "0x004014E0 TaskType_GetMask src/qtask/Missing.c"
+    man = build_root(
+        tmp_path, row=row, source_rel="src/qtask/Missing.c", create_source=False,
+    )
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    assert data["overall_status"] == "FAIL"
+    manifests = find_check(data, "manifests")
+    assert manifests["status"] == "FAIL"
+    assert manifests["evidence"]["error_count"] >= 1
+    assert "missing" in manifests["detail"].lower() or "Missing.c" in manifests["detail"]
+
+
+def test_cli_unregistered_test_fails(tmp_path):
+    man = build_root(tmp_path, with_loader=False)
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    assert data["overall_status"] == "FAIL"
+    reg = find_check(data, "registration")
+    assert reg["status"] == "FAIL"
+    assert reg["evidence"]["unregistered"]
+
+
+def test_cli_failed_differential_test_fails(tmp_path):
+    man = build_root(tmp_path)
+    fail_test = tmp_path / "tests" / "test_deliberate_gate_failure.py"
+    fail_test.parent.mkdir(parents=True, exist_ok=True)
+    fail_test.write_text(
+        "def test_deliberate_gate_failure():\n"
+        "    assert 1 == 2, 'deliberate negative control: this test must fail'\n"
+    )
+
+    proc, data = run_cli(
+        tmp_path, "--pytest-targets", str(fail_test),
+        "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    diff = find_check(data, "differential")
+    assert diff["status"] == "FAIL"
+    assert diff["evidence"]["failed"] >= 1
+    assert any("deliberate" in item["message"] for item in diff["evidence"]["failed_items"])
+
+
+def test_cli_inactive_host_function_is_blocked_not_pass(tmp_path):
+    man = build_root(tmp_path)
+    inactive_test = tmp_path / "tests" / "test_inactive_active_table.py"
+    inactive_test.parent.mkdir(parents=True, exist_ok=True)
+    inactive_test.write_text(
+        "def test_missing_from_active_table():\n"
+        "    raise KeyError(\"'Alias_Clear is not in the active src/ C11 table'\")\n"
+    )
+
+    proc, data = run_cli(
+        tmp_path, "--pytest-targets", str(inactive_test),
+        "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    # Build/active-table inconsistency is BLOCKED-incomplete (exit 2): never a
+    # pass (0), and distinct from a real behavior-mismatch FAIL (exit 1).
+    assert proc.returncode == 2, proc.stdout + proc.stderr
+    assert data["overall_status"] == "BLOCKED"
+    diff = find_check(data, "differential")
+    assert diff["status"] == "BLOCKED"
+    # The pytest error is still counted/visible, not erased or called a pass.
+    assert diff["evidence"]["failed"] >= 1
+    assert "Alias_Clear" in diff["evidence"].get("missing_active_functions", [])
+    assert diff.get("needed_input")
+    passed_ids = {c["id"] for c in data["checks"] if c["status"] == "PASS"}
+    assert "differential" not in passed_ids
+
+
+def test_cli_unavailable_exe_is_blocked_and_never_passes(tmp_path):
+    man = build_root(tmp_path)
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--manifests", str(man),
+    )
+    # No hard failure, but required live-differential verification is blocked:
+    # fail-closed exit 2, distinct from both pass (0) and product failure (1).
+    assert proc.returncode == 2, proc.stdout + proc.stderr
+    assert data["overall_status"] == "BLOCKED"
+    assert data["counts"]["failed"] == 0
+
+    assert find_check(data, "manifests")["status"] == "PASS"
+    assert find_check(data, "registration")["status"] == "PASS"
+    assert find_check(data, "exe_identity")["status"] == "BLOCKED"
+    assert find_check(data, "igi1_build")["status"] == "BLOCKED"
+    assert find_check(data, "differential")["status"] == "BLOCKED"
+
+    # Blocked/skipped checks are never counted among the passed checks.
+    passed = {c["id"] for c in data["checks"] if c["status"] == "PASS"}
+    non_pass = {c["id"] for c in data["checks"] if c["status"] != "PASS"}
+    assert passed.isdisjoint(non_pass)
+    assert data["counts"]["passed"] == len(passed)
+
+    for check in data["checks"]:
+        if check["status"] in ("BLOCKED", "UNSUPPORTED"):
+            assert check.get("needed_input"), f"{check['id']} must state the required input"
+
+    assert "never counted as passed" in data["note"].lower() or "not counted as passed" in data["note"].lower()
+
+
+# --------------------------------------------------------------------------- #
+# Kuna static-evidence gate (tools/kuna_evidence.json) hermetic tests
+#
+# The raw multi-GB Kuna export / retail exe byte-reverification is an optional
+# owner/local depth (--kuna-export-dir) and is UNSUPPORTED in public CI; these
+# tests cover the committed deterministic index integrity and fail-closed
+# evidence rules using synthetic fixtures only.  Kuna is STATIC evidence and can
+# never be promoted to differential/runtime verification.
+# --------------------------------------------------------------------------- #
+
+KUNA_INDEX_REL = Path("tools") / "kuna_evidence.json"
+KUNA_PIN = "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01"
+KUNA_ADDR = "0x004014e0"
+KUNA_HASH = "a" * 64
+
+
+def _kuna_record(addr=KUNA_ADDR, status="decompiled", name="TaskType_GetMask",
+                 block=KUNA_HASH, error=None):
+    return {"seq": 0, "name": name, "addr": addr, "size": 10, "c_offset": 0,
+            "c_len": 10, "kuna_status": status, "error": error,
+            "block_sha256": block, "header_verified": True}
+
+
+def _kuna_mapping(addr=KUNA_ADDR, status="decompiled", evidence="VERIFIED_STATIC",
+                  name="TaskType_GetMask", src="src/qtask/TaskType_GetMask.c"):
+    return {"addr": addr, "manifest_name": name, "manifest_src": src,
+            "manifest_file": "us_verified_native_batch.txt", "mapped": True,
+            "kuna_name": name, "kuna_status": status, "kuna_error": None,
+            "evidence_status": evidence, "evidence_class": "STATIC",
+            "block_sha256": KUNA_HASH}
+
+
+def _valid_kuna_obj():
+    return {
+        "schema": "igi.kuna_evidence/1",
+        "generated_at": "2026-12-21T00:00:00Z",
+        "export_index_mtime_utc": "2026-12-21T00:00:00Z",
+        "retail_binary": "IGI.EXE",
+        "exe_sha256": KUNA_PIN,
+        "exe_bytes": 1384448,
+        "kuna_version": "1.1023",
+        "source_revision": "test-rev",
+        "export_dir_name": "igi-kuna-retail-test",
+        "denominators": {"kuna_enumerated_functions": 5848, "kuna_streamed_functions": 1,
+                         "kuna_decompiled_ok": 1, "kuna_failed": 0,
+                         "recovered_source_files": 5724, "recovered_symbols": 5734,
+                         "bridge_active_source_files": 1693,
+                         "us_differential_verified_manifests": 1},
+        "counts": {"retail_records": 1, "duplicate_addresses": 0, "invalid_slices": 0,
+                   "header_mismatches": 0, "manifest_rows": 1, "c11_mapped": 1,
+                   "mapped_decompiled": 1, "mapped_kuna_failed": 0, "mapped_kuna_missing": 0},
+        "export_artifacts": {},
+        "failures": [],
+        "retail_functions": [_kuna_record()],
+        "c11_verified_mappings": [_kuna_mapping()],
+    }
+
+
+def _write_kuna(tmp: Path, obj) -> Path:
+    p = tmp / KUNA_INDEX_REL
+    p.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(obj, str):
+        p.write_text(obj)
+    else:
+        p.write_text(json.dumps(obj))
+    return p
+
+
+def _kuna_cli(tmp: Path, man: Path):
+    return run_cli(tmp, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+                   "--manifests", str(man))
+
+
+def test_kuna_valid_index_passes(tmp_path):
+    man = build_root(tmp_path)
+    _write_kuna(tmp_path, _valid_kuna_obj())
+    proc, data = _kuna_cli(tmp_path, man)
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "PASS", k.get("detail")
+    assert proc.returncode in (1, 2)  # exe/igi1/differential are blocked in hermetic root
+
+
+def test_kuna_malformed_json_fails(tmp_path):
+    man = build_root(tmp_path)
+    _write_kuna(tmp_path, "{ this is not valid json")
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "FAIL"
+    assert "malformed" in k["detail"].lower()
+
+
+def test_kuna_wrong_exe_sha_fails(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["exe_sha256"] = "0" * 64
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "FAIL"
+    assert "sha-256" in k["detail"].lower() or "pinned" in k["detail"].lower()
+
+
+def test_kuna_schema_mismatch_fails(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["schema"] = "wrong/0"
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    assert find_check(data, "kuna_evidence")["status"] == "FAIL"
+
+
+def test_kuna_duplicate_addresses_fail(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["retail_functions"] = [_kuna_record(), _kuna_record()]
+    obj["denominators"]["kuna_streamed_functions"] = 2
+    obj["counts"]["retail_records"] = 2
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "FAIL"
+    assert "duplicate" in k["detail"].lower()
+
+
+def test_kuna_missing_block_hash_fails(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["retail_functions"][0]["block_sha256"] = ""
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "FAIL"
+    assert "block hash" in k["detail"].lower()
+
+
+def test_kuna_failure_not_preserved_fails(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["retail_functions"] = [_kuna_record(addr="0x004af9d0", status="failed",
+                                           name="sub_4af9d0", block="",
+                                           error="Jumptable destination not linked")]
+    obj["failures"] = []  # failed record but no preserved failure entry
+    obj["denominators"]["kuna_streamed_functions"] = 1
+    obj["denominators"]["kuna_failed"] = 0
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "FAIL"
+    assert "not preserved" in k["detail"].lower()
+
+
+def test_kuna_illegal_runtime_promotion_fails(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["c11_verified_mappings"][0]["evidence_status"] = "VERIFIED_RUNTIME"
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "FAIL"
+    assert "promotion" in k["detail"].lower()
+
+
+def test_kuna_invalid_mapping_status_fails(tmp_path):
+    man = build_root(tmp_path)
+    obj = _valid_kuna_obj()
+    obj["c11_verified_mappings"][0]["evidence_status"] = "BOGUS_STATUS"
+    _write_kuna(tmp_path, obj)
+    proc, data = _kuna_cli(tmp_path, man)
+    assert proc.returncode == 1
+    assert find_check(data, "kuna_evidence")["status"] == "FAIL"
+
+
+def test_kuna_missing_index_is_unsupported_not_pass(tmp_path):
+    man = build_root(tmp_path)  # no tools/kuna_evidence.json written
+    proc, data = _kuna_cli(tmp_path, man)
+    k = find_check(data, "kuna_evidence")
+    assert k["status"] == "UNSUPPORTED"
+    assert proc.returncode == 2
+    assert data["counts"]["failed"] == 0
+
+
+# --------------------------------------------------------------------------- #
+# Retail-evidence leg: a verified-manifest entry with no oracle-backed
+# comparison must never reach a PASS.  This is the reachable false positive the
+# gate exists to prevent (registration green, manifests green, no retail proof).
+# --------------------------------------------------------------------------- #
+
+LEDGER_REL = Path("build") / "reports" / "diff_function_coverage.json"
+BLOCKED_REL = Path("docs") / "US_VERIFIED_BLOCKED.md"
+
+
+def _write_ledger(root: Path, oracle_ok_by_name: dict) -> Path:
+    """Write a harness-style per-function ledger: name -> passing oracle count."""
+    path = root / LEDGER_REL
+    path.parent.mkdir(parents=True, exist_ok=True)
+    functions = {}
+    for name, oracle_ok in oracle_ok_by_name.items():
+        functions[name] = {
+            "name": name,
+            "module": "hermetic",
+            "addr": "0x004014E0",
+            "status": "oracle_verified" if oracle_ok else "harness_identical",
+            "comparison": "retail_machine_code" if oracle_ok else "guest_vs_c11",
+            "verified_cases": oracle_ok,
+            "counts": {"oracle_ok": oracle_ok},
+        }
+    path.write_text(json.dumps({
+        "schema": 1,
+        "totals": {"active_functions": len(functions)},
+        "functions": functions,
+    }))
+    return path
+
+
+def _write_blocked(root: Path, name: str, addr: str = "0x004014E0",
+                   reason: str = "retail callee state is not modelled by the oracle") -> Path:
+    path = root / BLOCKED_REL
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        "# BLOCKED verified-manifest candidates\n\n"
+        f"## {name} \u2014 {addr} \u2014 BLOCKED\n\n"
+        "- **Status:** BLOCKED (removed from the verified manifest).\n"
+        f"- **Why:** {reason}\n"
+    )
+    return path
+
+
+def test_manifest_retail_evidence_requires_a_recorded_oracle_comparison(tmp_path):
+    man = build_root(tmp_path)
+    check, rows = igi.check_manifests(tmp_path, [man])
+    assert check["status"] == igi.PASS, check["detail"]
+
+    # Registration is green while no retail comparison exists: exactly the
+    # state that must not be able to reach a gate PASS.
+    assert igi.check_registration(tmp_path, rows)["status"] == igi.PASS
+
+    _write_ledger(tmp_path, {"TaskType_GetMask": 0})
+    ev = igi.check_manifest_retail_evidence(tmp_path, rows)
+    assert ev["status"] == igi.FAIL, ev["detail"]
+    assert ev["evidence"]["unbacked"] == 1
+    assert ev["evidence"]["verified_count"] == 0
+    assert "TaskType_GetMask" in ev["detail"]
+
+    # No ledger at all is BLOCKED, never PASS.
+    (tmp_path / LEDGER_REL).unlink()
+    ev = igi.check_manifest_retail_evidence(tmp_path, rows)
+    assert ev["status"] == igi.BLOCKED
+    assert ev.get("needed_input")
+
+    # A recorded passing retail comparison is the only thing that passes, and
+    # the registration count stays in its own labelled field.
+    _write_ledger(tmp_path, {"TaskType_GetMask": 3})
+    ev = igi.check_manifest_retail_evidence(tmp_path, rows)
+    assert ev["status"] == igi.PASS, ev["detail"]
+    assert ev["evidence"]["count_kind"] == "retail_differential"
+    assert ev["evidence"]["verified_count"] == 1
+    assert ev["evidence"]["manifest_entries"] == 1
+
+    reg = igi.check_registration(tmp_path, rows)
+    assert reg["evidence"]["count_kind"] == "registration(test wiring only)"
+    assert reg["evidence"]["registration_count"] == 1
+    assert "not retail evidence" in reg["detail"]
+
+
+def test_manifest_retail_evidence_rejects_a_stale_ledger(tmp_path):
+    """Evidence has to be recorded by this run, not quoted from an old artifact."""
+    man = build_root(tmp_path)
+    _, rows = igi.check_manifests(tmp_path, [man])
+    _write_ledger(tmp_path, {"TaskType_GetMask": 1})
+
+    # Ledger written before this "run" started -> not evidence for this tree.
+    future_run = (tmp_path / LEDGER_REL).stat().st_mtime + 3600
+    ev = igi.check_manifest_retail_evidence(tmp_path, rows, run_started=future_run)
+    assert ev["status"] == igi.BLOCKED, ev["detail"]
+    assert "predates this run" in ev["detail"]
+    assert ev["evidence"]["verified_count"] == 0
+
+    # A fresh ledger from the current run is evaluated normally.
+    ev = igi.check_manifest_retail_evidence(
+        tmp_path, rows, run_started=(tmp_path / LEDGER_REL).stat().st_mtime - 5
+    )
+    assert ev["status"] == igi.PASS, ev["detail"]
+    assert ev["evidence"]["verified_count"] == 1
+
+
+def test_manifest_retail_evidence_blocked_record_is_excluded_not_verified(tmp_path):
+    man = build_root(tmp_path)
+    _, rows = igi.check_manifests(tmp_path, [man])
+    _write_ledger(tmp_path, {})
+    _write_blocked(tmp_path, "TaskType_GetMask", "0x004014E0",
+                   "retail Pool_Init reads CRT allocator state the oracle cannot model")
+
+    ev = igi.check_manifest_retail_evidence(tmp_path, rows)
+    assert ev["status"] == igi.BLOCKED, ev["detail"]
+    assert ev["evidence"]["excluded_blocked"] == 1
+    assert ev["evidence"]["verified_count"] == 0
+    assert ev["evidence"]["unbacked"] == 0
+    assert "CRT allocator" in ev["evidence"]["blocked_entries"][0]["reason"]
+
+
+def test_cli_green_differential_with_unbacked_entry_fails_not_passes(tmp_path, monkeypatch):
+    """End-to-end: every other leg green and one unbacked entry -> exit 1."""
+    man = build_root(tmp_path)
+    _write_ledger(tmp_path, {})
+
+    def _green_differential(*args, **kwargs):
+        return igi.make_check(
+            "differential",
+            "Original x86 vs actual C11 differential / ABI / x87 tests",
+            igi.PASS,
+            detail="hermetic stand-in for a green live differential leg",
+            evidence={"passed": 1, "failed": 0, "skipped": 0},
+        )
+
+    monkeypatch.setattr(igi, "check_differential", _green_differential)
+    code, report = igi.run_gate(
+        tmp_path, strict=True, exe=None, igi1=None,
+        manifest_paths=[man], pytest_targets=None,
+        report_path=tmp_path / "evidence_report.json",
+    )
+    assert code == 1, report["counts"]
+    assert report["overall_status"] == "FAIL"
+    evidence = find_check(report, "manifest_retail_evidence")
+    assert evidence["status"] == igi.FAIL
+    assert evidence["evidence"]["unbacked"] == 1
+    # The legs the review quoted are still green: the failure is purely the
+    # missing retail evidence, which is the point.
+    assert find_check(report, "manifests")["status"] == igi.PASS
+    assert find_check(report, "registration")["status"] == igi.PASS
