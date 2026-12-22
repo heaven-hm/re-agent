@@ -3430,7 +3430,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004AF7B0	Error_Show	void Error_Show(const char * fmt, ...)	error	PASS	5/6	name-agrees	0.25	Error_Show	Error_Show	catalog
 004AF810	Warning_Show	void Warning_Show(const char * fmt, ...)	misc	PASS	5/6	name-agrees	0.333	Warning_Show	Warning_Show	catalog
 004AF860	Error_SetHandler	uint32_t Error_SetHandler(uint32_t callback)	error	PASS	5/6	callgraph	1.0	Camera_ApplyBandFilter_32	Error_SetHandler	reference-placeholder-resolution
-004AF870	Error_SetUnusedHandler	void Error_SetUnusedHandler(void * dataPtr)	error	PASS	5/6	callgraph	1.0	Camera_ApplyHandiCam_32	Error_SetUnusedHandler	reference-placeholder-resolution
+004AF870	Error_SetUnusedHandler	uint32_t Error_SetUnusedHandler(void * dataPtr)	error	PASS	5/6	callgraph	1.0	Camera_ApplyHandiCam_32	Error_SetUnusedHandler	reference-placeholder-resolution
 004AF880	Warning_SetHandler	uint32_t Warning_SetHandler(uint32_t callback)	misc	PASS	5/6	callgraph	1.0	Camera_ApplyWideScreen_32	Warning_SetHandler	reference-placeholder-resolution
 004AF890	Error_SetMessageBoxHandler	uint32_t Error_SetMessageBoxHandler(uint32_t param)	error	PASS	5/6	callgraph	1.0	Camera_ApplyPostProcess_32	Error_SetMessageBoxHandler	reference-placeholder-resolution
 004AF8A0	Error_SetExitHandler	uint32_t Error_SetExitHandler(uint32_t callback)	error	PASS	5/6	callgraph	1.0	Camera_UpdateViewCone_32	Error_SetExitHandler	reference-placeholder-resolution
