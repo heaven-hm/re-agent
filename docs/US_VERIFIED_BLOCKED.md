@@ -528,6 +528,28 @@ zero passing retail evidence:
 - **Waits on:** no loop; blocks inside the call to 0x004AF7B0, read from the retail instructions and declared in
   `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004fb2b0).
 
+## QTaskList_Remove — 0x004C17C0 — BLOCKED
+
+- **Status:** BLOCKED (declared-non-terminating). Not a verified claim.
+- **Source:** `src/qtask/QTaskList_Remove.c` (active native).
+- **Why:** the generic synthetic input does not return. Measured on the merged tree at
+  `3321fa5ad`: with `IGI_DIFFTEST_WATCHDOG_MS=1000` both seeds trip the watchdog in the
+  **retail** phase (`WATCHDOG_TRIPPED phase=oracle clock=cpu budget_ms=1000
+  elapsed_ms=1000.4`), so the recompiled original x86 does not return on this input and
+  nothing was compared. The retail body loops on `cmp dword ptr [edx], edi` (reads
+  `[edx+0x0]`), read mechanically out of 0x004C17C0 by
+  `tools/gen_declared_non_terminating.py`, so the input does not reach a terminating
+  path rather than the C11 body spinning.
+- **Found by:** the opt-in reality check `tests/test_declared_hang_reality.py`, which
+  runs the reverse direction — a generic call that hangs without being declared is
+  named there instead of surfacing as an unexplained watchdog trip. It was undeclared
+  until this record existed.
+- **Phase:** oracle
+- **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=1000 python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/QTaskList_Remove-1]" -q`
+  (and the `-2` seed), which trips the watchdog instead of comparing.
+- **Status:** the declaration is `declared-non-terminating` in
+  `tests/data/nonterminating_generic_sweep.json`, counted apart from every other skip.
+
 ## Qvm_OpNotImplemented — 0x004BC950 — BLOCKED
 
 - **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
