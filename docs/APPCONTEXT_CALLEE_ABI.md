@@ -50,8 +50,9 @@ differential test (control word `0x037F` -> `0x0F7F`, stack effect 0).
 
 The one direct callee of `AppMain_WinMain` not in this table is
 `AppContext_SetCountry @ 0x0048F300`. It is ABI-clean cdecl by the same method, but it
-has no differential test and is not active, so it stays **BLOCKED**. The evidence and the
-reason are below.
+is now retail-differential-tested directly, outside the bridge
+(`tests/test_direct_diff_setcountry.py`), but it is still not active: the bridge rejects it
+at its safety stage. The two statuses are recorded separately below.
 
 ## `AppContext_SetCountry @ 0x0048F300` — BLOCKED, and why the brief's premise does not hold
 
@@ -156,6 +157,54 @@ FAIL    384                 232    60.4%
 That is a 4.4x over-representation and every FAIL example inspected so far sits at
 confidence `4/6`, but 712 PASS entries also contain `rep`, so `rep` alone does not decide
 the outcome and this is not yet a rule change worth making.
+
+### Differential status: TESTED (retail-differential), ACTIVATION still BLOCKED
+
+The bridge's activation is not a prerequisite for a differential test, so this function
+is proved the way AGENTS.md §5 asks rather than left unmeasured. `tests/direct_diff/direct_c11.c`
+(a new `igi_direct_diff` target) calls the compiled C11 body directly over a guest image
+the test controls; `tests/test_direct_diff_setcountry.py` runs the retail bytes at
+`0x0048F300` in the Unicorn oracle over the same memory and the same argument, and compares
+the `0x005C8C20` buffer plus a 64-byte sentinel guard.
+
+```
+$ python3 -m pytest tests/test_direct_diff_setcountry.py -q
+8 passed
+```
+
+Cases: `""`, `X`, `USA`, `Spain`, `UKR`, `Germany`, 33x`A`, and a multi-byte UTF-8 string —
+covering the dword path, each remainder width, and the empty terminator.
+
+**This test found a real defect in the recovered body**, which is worth recording because it
+is exactly the class of bug a faithful-looking decompilation hides:
+
+```c
+/* retail: not ecx; sub edi, ecx  -- rewind to the start of the string */
+charPtr4 = charPtr4 + -uintValue2;   /* WRONG on a 64-bit host */
+```
+
+`uintValue2` is `uint32_t`, so `-uintValue2` is promoted to a *large positive* offset instead
+of a negative one and the pointer walks gigabytes past the string: every case crashed. It is
+now `charPtr4 = charPtr4 - uintValue2;`, with the retail `sub edi, ecx` named in a comment.
+
+Both failure modes are pinned by the test, verified by mutation:
+
+```
+# restore `+ -uintValue2`  ->  AssertionError: the C11 body died while running `CALL ...`
+# drop the byte remainder  ->  AssertionError: empty: C11 buffer differs ... c11=aaaa... retail=00aaaa...
+```
+
+The same `+ -<unsigned>` shape appears in 690 recovered files, almost all integer
+arithmetic where it is harmless; a systematic audit of pointer-plus-unsigned-negation is a
+follow-up, and this function is the concrete evidence that it can be a real crash.
+
+Two statuses, kept separate as they should be:
+
+| Aspect | Status |
+|---|---|
+| Behaviour (C11 vs retail x86, 8 fixtures) | **TESTED — retail-differential, `tests/test_direct_diff_setcountry.py`** |
+| Activation through the bridge | **BLOCKED** — `gate=FAIL` from the catalog; inputs not in this repository |
+| Independent review | **NOT REVIEWED** — AGENTS.md §11 |
 
 ## Status
 
