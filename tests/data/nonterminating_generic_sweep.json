@@ -43,7 +43,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x004D3720",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/BoneObj_DeleteBlendNodeBranch-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#BoneObj_DeleteBlendNodeBranch"
   },
   {
    "function": "Config_Write",
@@ -54,7 +57,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "loops on `mov eax, dword ptr [0xbc2380]` (reads [+0xbc2380])",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[config/Config_Write-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#Config_Write"
   },
   {
    "function": "File_Exists",
@@ -65,7 +71,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x004B1510",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[core/File_Exists-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#File_Exists"
   },
   {
    "function": "Flow_DeleteHandler",
@@ -76,7 +85,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x0048F180",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[core/Flow_DeleteHandler-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#Flow_DeleteHandler"
   },
   {
    "function": "Graph_ClearNodes",
@@ -87,7 +99,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "loops on `mov edi, dword ptr [esi + 0x6c]` (reads [esi+0x6c])",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_ClearNodes-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#Graph_ClearNodes"
   },
   {
    "function": "Graph_GetNodeSize",
@@ -98,7 +113,10 @@
     2
    ],
    "blocked_record": false,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "loops on `cmp dx, word ptr [eax]` (reads [eax+0x0])",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNodeSize-1]\" -q",
+   "record": ""
   },
   {
    "function": "MenuManager_CollectItems",
@@ -109,7 +127,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x00418840",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuManager_CollectItems-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#MenuManager_CollectItems"
   },
   {
    "function": "DynCube_GetTree",
@@ -120,7 +141,10 @@
     2
    ],
    "blocked_record": false,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop and no call",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[object/DynCube_GetTree-1]\" -q",
+   "record": ""
   },
   {
    "function": "PhysicsObj_CreateHandler",
@@ -131,7 +155,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x004AF7B0",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_CreateHandler-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#PhysicsObj_CreateHandler"
   },
   {
    "function": "PhysicsObj_DeleteHandler",
@@ -142,7 +169,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x004AF7B0",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_DeleteHandler-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#PhysicsObj_DeleteHandler"
   },
   {
    "function": "PhysicsObj_RunHandler",
@@ -153,7 +183,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x004AF7B0",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_RunHandler-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#PhysicsObj_RunHandler"
   },
   {
    "function": "Qvm_OpNotImplemented",
@@ -164,7 +197,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "loops on `mov eax, dword ptr [edi + 0x28]` (reads [edi+0x28])",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpNotImplemented-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#Qvm_OpNotImplemented"
   },
   {
    "function": "Qvm_OpPop",
@@ -174,7 +210,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x004BCCC0",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpPop-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#Qvm_OpPop"
   },
   {
    "function": "ParamString16_Parse",
@@ -184,7 +223,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x004F1C20",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamString16_Parse-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#ParamString16_Parse"
   },
   {
    "function": "Script_PushWarningLevel",
@@ -195,7 +237,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x004B8970",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Script_PushWarningLevel-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#Script_PushWarningLevel"
   },
   {
    "function": "Vehicle_Close",
@@ -206,7 +251,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x00401A20",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_Close-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#Vehicle_Close"
   },
   {
    "function": "Vehicle_CreateHandler",
@@ -217,7 +265,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x004AF7B0",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_CreateHandler-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#Vehicle_CreateHandler"
   },
   {
    "function": "Vehicle_DeleteHandler",
@@ -228,7 +279,10 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x004AF7B0",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_DeleteHandler-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#Vehicle_DeleteHandler"
   },
   {
    "function": "Vehicle_RunHandler",
@@ -239,7 +293,11 @@
     2
    ],
    "blocked_record": true,
-   "observed_phase": "oracle"
+   "observed_phase": "oracle",
+   "waits_on": "no loop; blocks inside the call to 0x004AF7B0",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_RunHandler-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#Vehicle_RunHandler"
   }
- ]
+ ],
+ "vocabulary": "declared-non-terminating"
 }

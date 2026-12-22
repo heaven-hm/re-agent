@@ -1270,11 +1270,20 @@ def test_a_measured_deactivation_is_accepted(tmp_path):
 # The two declaration mechanisms must fail independently, never together silently
 # --------------------------------------------------------------------------- #
 
-NT_REGISTRY = "tests/declared_non_terminating.txt"
-NT_ENTRY = (
-    "Thing_New | 0x004014E0 | loops on `cmp dword ptr [0x567C40], eax` (reads [+0x567c40])"
-    ' | Repro: python3 -m pytest "tests/x.py::test_y" -q | docs/US_VERIFIED_BLOCKED.md#Thing_New\n'
-)
+NT_REGISTRY = "tests/data/nonterminating_generic_sweep.json"
+NT_ENTRY = json.dumps({
+    "vocabulary": "declared-non-terminating",
+    "records": [{
+        "function": "Thing_New",
+        "module": "thing",
+        "address": "0x004014E0",
+        "seeds": [1],
+        "blocked_record": True,
+        "waits_on": "loops on `cmp dword ptr [0x567C40], eax` (reads [+0x567c40])",
+        "repro": 'python3 -m pytest "tests/x.py::test_y" -q',
+        "record": "docs/US_VERIFIED_BLOCKED.md#Thing_New",
+    }],
+}, indent=1) + "\n"
 
 
 def _coexistence_root(tmp_path: Path, stamps: dict) -> str:
@@ -1288,7 +1297,9 @@ def _coexistence_root(tmp_path: Path, stamps: dict) -> str:
     test = tmp_path / "tests" / "native" / "test_Thing_New.py"
     test.parent.mkdir(parents=True, exist_ok=True)
     test.write_text(PIN_TEST)
-    (tmp_path / NT_REGISTRY).write_text(NT_ENTRY)
+    registry = tmp_path / NT_REGISTRY
+    registry.parent.mkdir(parents=True, exist_ok=True)
+    registry.write_text(NT_ENTRY)
     _blocked(tmp_path, "Thing_New", stamps)
     _commit(tmp_path, "declared hang and an inactive native")
     return base
