@@ -59,8 +59,8 @@ SIG_RE = re.compile(r"^\s\*\sSignature\s*:\s*(.+)$", re.M)
 
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--coverage-report", required=True)
-    ap.add_argument("--ledger", required=True)
+    ap.add_argument("--coverage-report")
+    ap.add_argument("--ledger")
     ap.add_argument("--symbols", default="symbols/symbols.tsv")
     ap.add_argument("--tests", default="tests")
     ap.add_argument("--manual-review", default="docs/c11_manual_review.json")
@@ -69,7 +69,56 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--reviewer", default="SubQ Savant 1.4 Free (AI agent, OpenCode)")
     ap.add_argument("--reviewed-pr-commit", default="ea6f55073885338dd0036e6e6809531cb1ed779f")
     ap.add_argument("--review-base-commit", default="8eefb3c0c55191bf06bfde30fc8aee93737aadd2")
+    ap.add_argument(
+        "--check-manual-coverage",
+        action="store_true",
+        help=(
+            "verify every VERIFIED record in --json-out has a manual entry in --manual-review "
+            "whose re-application reproduces its status, then exit (no regeneration)"
+        ),
+    )
     return ap.parse_args()
+
+
+def check_manual_coverage(json_path: Path, manual_path: Path) -> int:
+    """Every VERIFIED record must have an entry that regenerates it to VERIFIED.
+
+    The status lives in the index while its justification lives in the manual file,
+    and a merge can take one side of that pair without touching the other. This check
+    is the invariant that notices: it re-applies each entry and compares the result.
+    """
+    try:
+        data = json.loads(json_path.read_text())
+        manual = json.loads(manual_path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"manual-coverage: cannot read inputs: {exc}")
+        return 2
+    gaps: list[tuple[str, str]] = []
+    verified = 0
+    for bucket in ("functions", "faults", "harness"):
+        for rec in data.get(bucket, []):
+            if rec.get("status") != "VERIFIED":
+                continue
+            verified += 1
+            entry = manual_entry(manual, rec.get("symbol", ""))
+            if not entry:
+                gaps.append((rec["symbol"], f"no manual entry in {manual_path}"))
+                continue
+            if entry.get("accepted") is not True:
+                gaps.append((rec["symbol"], "manual entry not accepted"))
+                continue
+            ok, why = verify_entry(rec, entry, "", "")
+            if not ok:
+                gaps.append((rec["symbol"], "; ".join(why)))
+    if gaps:
+        print(f"manual-coverage: {len(gaps)} of {verified} VERIFIED record(s) do not regenerate:")
+        for symbol, why in gaps[:40]:
+            print(f"  {symbol}: {why}")
+        if len(gaps) > 40:
+            print(f"  ... {len(gaps) - 40} more")
+        return 1
+    print(f"manual-coverage: OK - {verified} VERIFIED record(s) each regenerate from their manual entry")
+    return 0
 
 
 def load_symbols(path: Path) -> dict[str, dict]:
@@ -345,7 +394,13 @@ def verify_entry(rec: dict, entry: dict, reviewer: str, review_commit: str) -> t
         return False, [f"manual entry missing {k}" for k in missing]
     if entry.get("accepted") is not True:
         return False, ["manual entry not accepted"]
-    if not any(c["check"] == "retail_oracle_executed" and c["ok"] for c in rec["automated_checks"]):
+    checks = rec.get("automated_checks")
+    if not isinstance(checks, list) or not checks:
+        return False, [
+            "record has no automated_checks block, so the automated evidence behind it"
+            " cannot be confirmed"
+        ]
+    if not any(c.get("check") == "retail_oracle_executed" and c.get("ok") for c in checks):
         return False, ["retail oracle not executed"]
     return True, []
 
@@ -370,6 +425,7 @@ def apply_manual(record: dict, manual: dict, reviewer: str, review_commit: str) 
         "notes": entry.get("notes", ""),
         "accepted": bool(entry.get("accepted")),
     }
+    record.setdefault("reasons", [])
     if record["status"] != "REVIEW_FAILED":
         ok, why = verify_entry(record, entry, reviewer, review_commit)
         if ok:
@@ -603,6 +659,11 @@ def build_markdown(data: dict) -> str:
 def main() -> int:
     args = parse_args()
     root = Path.cwd()
+    if args.check_manual_coverage:
+        return check_manual_coverage(Path(args.json_out), Path(args.manual_review))
+    if not args.coverage_report or not args.ledger:
+        print("--coverage-report and --ledger are required unless --check-manual-coverage is used")
+        return 2
     coverage = json.loads(Path(args.coverage_report).read_text())
     ledger = json.loads(Path(args.ledger).read_text())
     ledger_functions = ledger.get("functions", ledger)

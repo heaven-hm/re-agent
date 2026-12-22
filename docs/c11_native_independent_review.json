@@ -93868,10 +93868,8 @@
    ],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "accepted": true,
-    "review_pending": false,
-    "reviewed_at": "2026-12-22",
     "review_commit": "3d0d665d6",
+    "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_List_Count.py::test_List_Count_counts_the_chain_below_the_header",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -93889,9 +93887,43 @@
      "The committed test sweeps one chain length (three nodes). The one-node case the docstring mentions is not asserted in the file, so I measured it separately: retail returns 0 on a one-node chain.",
      "The empty-body mutation is covered by the return 0 case, which is what an empty int body compiles to."
     ],
-    "notes": "Reconciles the two earlier notes rather than picking the newer one: retail skips the header node, so a two-node chain is 1 and a three-node chain is 2. The '0 versus retail 1 on a two-node chain' observation was the pre-fix body returning 0, and the pre-fix loop never ran on a one-node chain, which is why it looked like a counting quirk instead of the host-pointer/guest-address fault it was."
+    "notes": "Reconciles the two earlier notes rather than picking the newer one: retail skips the header node, so a two-node chain is 1 and a three-node chain is 2. The '0 versus retail 1 on a two-node chain' observation was the pre-fix body returning 0, and the pre-fix loop never ran on a one-node chain, which is why it looked like a counting quirk instead of the host-pointer/guest-address fault it was.",
+    "accepted": true
    },
-   "status": "VERIFIED"
+   "status": "VERIFIED",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004AF9B0: List_Count"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/list/List_Count.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node in 1 file (1 existing): tests/native/test_List_Count.py::test_List_Count_counts_the_chain_below_the_header"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "2 cases pass at head (a three-node chain counts 2, a one-node list counts 0); both return-changing mutants fail the comparison, so the C11 body is what the case measures"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "h.check runs the US retail code at 0x004AF9B0 with the same list header and compares masked eax; the recorded mutants report eax(mask=FFFFFFFF, src=00000000, retail=00000002) and (src=00000003, retail=00000002)"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "the test installs no fake hook for this native"
+    }
+   ],
+   "reasons": []
   },
   {
    "symbol": "List_Remove",
@@ -136404,6 +136436,7 @@
    "reasons": [
     "manual entry not accepted",
     "manual entry not accepted",
+    "manual entry not accepted",
     "manual entry not accepted"
    ],
    "manual_review": {
@@ -161355,7 +161388,40 @@
     "notes": "The whole body is the differential: a constant return, nothing to randomise.",
     "accepted": true
    },
-   "status": "VERIFIED"
+   "status": "VERIFIED",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004871A0: StatusScreen_GetPortraitNames"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/StatusScreen_GetPortraitNames.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node in 1 file (1 existing): tests/native/test_StatusScreen_GetPortraitNames.py::test_StatusScreen_GetPortraitNames"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "1 case passes at head; both mutants (return 0, and the address plus 1) fail the comparison"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "h.check runs the US retail code at 0x004871A0, a single `mov eax,0x540B60; ret`, with the same empty arguments and compares masked eax; the recorded mutants report retail=00540B60 against src=00000000 and src=00540B68"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "the test installs no fake hook for this native"
+    }
+   ],
+   "reasons": []
   },
   {
    "symbol": "Str_ToUpper",
