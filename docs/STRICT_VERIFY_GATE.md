@@ -322,23 +322,50 @@ canonical invocation and the gate has no non-strict mode that hides a failure.
 ### The diff-scoped native guard
 
 `native_safety` is what stops a new C11 native entering the build without
-proof. For a pull request it diffs `origin/<base>...HEAD`; for a push it diffs
-`github.event.before`. For every added `src/<module>/<Name>.c`, and every
-modified one whose **code body** changed (provenance-header and comment-only
-edits are ignored, so a regeneration pass does not trip it), it requires:
+proof. It diffs the merge-base of `origin/<base>` and `HEAD` for **every** event:
+a pull request resolves its base ref, a push of a PR branch resolves `develop`, a
+push to `develop` resolves its parent, a push to `main` resolves
+`GATE_MAIN_PARENT`, and an unresolvable base fails the job rather than falling
+back to the previous head. The previous head is a history comparison, not a
+change set: diffing a push against it exempts every native the branch already
+touched, which is exactly how the same commit once passed the push run and failed
+the pull request run.
 
-1. a dedicated differential test `tests/native/test_<Name>.py` that exists **and
-   is collected** by pytest, and
-2. a committed retail evidence record for `<Name>` in
+For every added `src/<module>/<Name>.c`, and every modified one whose **code
+body** changed (provenance-header and comment-only edits are ignored, so a
+regeneration pass does not trip it), it requires:
+
+1. for a native that is **active** — a body compiled into the build, proven by a
+   committed activation hook or a committed retail evidence record — a dedicated
+   differential test `tests/native/test_<Name>.py` that exists **and is
+   collected** by pytest, plus a committed retail evidence record in
    `docs/c11_native_independent_review.json` (pinned to the trusted SHA-256), or
-   an explicit `BLOCKED` record with a reason in `docs/US_VERIFIED_BLOCKED.md`.
+   an explicit `BLOCKED` record with a reason in `docs/US_VERIFIED_BLOCKED.md`;
+2. for a native that is **inactive** — the bridge rejects the body, so no C11
+   implementation exists and no comparison can be produced — a `BLOCKED` record
+   carrying `Phase:`, `Repro:`, an independent `Reviewed-by:`, and a `Stage:`
+   naming the rejection stage that keeps it inactive (validated against the
+   stages the tooling can actually emit, so an invented stamp fails), plus a test
+   that **pins the mechanical body** by naming `src/<module>/<Name>.c` and
+   asserting on it. Demanding a differential test for a body that is never
+   compiled asks for evidence that cannot exist; demanding a body pin does not.
+
+The exemption above applies **only to a native that was already inactive at the
+diff base**. A native that leaves the active set in a change is a failure naming
+it, unless that change adds an audit entry measuring the removal. A rule whose
+escape hatch can cite *history* is not a hatch, it is a door: an earlier cut of
+this rule accepted a historical audit entry that mentioned the native, and a
+proof branch deactivating `List_Count` walked straight through it. Only entries
+the change itself adds count.
+
+The properties above are stated as properties, not as pull request numbers: each
+one is a test in `tests/test_igi_verify_gate.py`, so it survives any particular
+change being reverted or rewritten.
 
 A missing item fails the gate and names the exact function and what is absent.
 **A missing diff base is a `FAIL`, not a skip**: without `--base-ref` the leg
-fails closed with an actionable message, and the CI step resolves the base from
-the event (pull_request base, else the push's previous head, else a
-deterministic fallback to `origin/develop`) and fails the job outright if none
-of those resolves. An unprovable state never produces a pass.
+fails closed with an actionable message. An unprovable state never produces a
+pass.
 
 ### Branch protection
 
