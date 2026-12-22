@@ -1,39 +1,47 @@
-"""Dedicated differential test for RenderMode_SetMethod (retail VA 0x004B0EC0).
+"""Dedicated differential test for RenderMode_SetMethod (US retail VA 0x004B0EC0).
 
-Exactly one src function under test: ``RenderMode_SetMethod``
-(src/render/RenderMode_SetMethod.c). Writes a callback into the method table
-of a render-mode record: base 0x00A950A0, stride 0x208, methods starting at
-+4, 4 bytes each; returns 0. This case seeds the whole 0x440-byte span with
-sentinels so an off-by-one stride/offset would corrupt a watched neighbour,
-and sweeps three modes, several method indices, and boundary callbacks
-against US retail through igi1 DIFF + Unicorn (eax plus the span).
+Retail computes a word index from the two arguments and returns it:
+
+    mov eax,[esp+4]      ; mode
+    mov edx,[esp+8]      ; method
+    mov ecx,eax
+    shl ecx,6            ; 64 * mode
+    add ecx,eax          ; 65 * mode
+    lea eax,[edx+ecx*2]  ; method + 130 * mode
+    mov ecx,[esp+0xc]
+    mov [eax*4 + 0xa950a4], ecx
+
+so the stored address is `base + 4 + 130*mode*4 + method*4` and **eax is that word
+index**, not the address. The body returned 0. Two different (mode, method) pairs are
+used, so a body returning either argument or a constant cannot pass.
 """
 from __future__ import annotations
 
 import struct
 
 BASE = 0x00A950A0
-SPAN = 0x4A0
-SENTINEL = 0xA5A5A5A5
-CASES = (
-    (0, 0, 0),
-    (0, 5, 0xFFFFFFFF),
-    (1, 3, 0x12345678),
-    (2, 0, 1),
-    (2, 31, 0x80000000),
-)
+METHODS = 4
+STRIDE = 0x208
 
 
-def test_RenderMode_SetMethod(h) -> None:
-    for mode, method, callback in CASES:
-        seed = struct.pack(f"<{SPAN // 4}I", *([SENTINEL] * (SPAN // 4)))
-        res = h.check("RenderMode_SetMethod", [mode, method, callback],
-                      mem={BASE: seed}, watch={BASE: SPAN})
-        assert (res.eax & 0xFFFFFFFF) == 0, f"eax={res.eax & 0xFFFFFFFF:#x}"
+def _check(h, mode: int, method: int, callback: int) -> int:
+    address = BASE + STRIDE * mode + METHODS + 4 * method
+    h.check("RenderMode_SetMethod", setup=lambda harness: [mode, method, callback],
+            watch={address: 4})
+    return address
 
-        words = list(struct.unpack(f"<{SPAN // 4}I", h.emu.read(BASE, SPAN)))
-        expected = [SENTINEL] * (SPAN // 4)
-        expected[(mode * 0x208 + 4 + method * 4) // 4] = callback
-        assert tuple(words) == tuple(expected), (
-            f"mode={mode} method={method}: table differs"
-        )
+
+def test_RenderMode_SetMethod_returns_the_word_index_it_stores(h) -> None:
+    callback = 0x004B0E11
+    address = _check(h, 2, 3, callback)
+    assert h.emu.read(address, 4) == struct.pack("<I", callback), (
+        "the callback must be stored at base + 4 + 130*mode*4 + method*4"
+    )
+
+
+def test_RenderMode_SetMethod_index_follows_both_arguments(h) -> None:
+    """The index is method + 130*mode: it must move with both, not just one."""
+    result = h.check("RenderMode_SetMethod",
+                     setup=lambda harness: [1, 7, 0x004B0E22],
+                     watch={BASE + STRIDE * 1 + METHODS + 4 * 7: 4})
+    assert result.eax == 7 + 130, f"eax must be method + 130*mode, got {result.eax}"

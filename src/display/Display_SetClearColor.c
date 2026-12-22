@@ -23,5 +23,6 @@ uint32_t Display_SetClearColor(uint32_t red, uint32_t green, uint32_t blue)
   globalData_00bcadf0 = red & COLOR_CHANNEL_MASK;
   globalData_00bcadf4 = green & COLOR_CHANNEL_MASK;
   globalData_00bcadf8 = blue & COLOR_CHANNEL_MASK;
-  return 0;
+  /* Retail masks all three channels into eax and never reloads it before the ret. */
+  return red & COLOR_CHANNEL_MASK;
 }

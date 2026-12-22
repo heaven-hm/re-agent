@@ -30,5 +30,7 @@ uint32_t RenderMode_SetMethod(int32_t modeArg, int32_t methodArg, uint32_t callb
   uint32_t *method = (uint32_t *)igi_ptr((uintptr_t)methodAddress);
 
   *method = callback;
-  return 0;
+  /* Retail returns the word index it stored through: eax = methodArg + 130*modeArg
+   * (65*2 from `shl ecx,6; add ecx,eax` then `lea eax,[edx+ecx*2]`). */
+  return (uint32_t)methodArg + 130u * (uint32_t)modeArg;
 }
