@@ -92,11 +92,17 @@ static void restore_snap(const MemRegionSnap *s)
 /* Wall-clock budget for one oracle+src differential call. The timer is a
  * liveness guard against runaway recovered functions, not a performance
  * assertion: ITIMER_REAL keeps counting while the process is descheduled, so a
- * loaded host can trip a tight budget. IGI_DIFFTEST_WATCHDOG_MS is a signed
- * decimal in 1..600000 ms; negative, zero, non-numeric or absurdly large values
- * fall back to the 1000 ms default. Kept outside the POSIX fault-handler block
- * so the WATCHDOG query still compiles where the timer is a no-op. */
-#define WATCHDOG_DEFAULT_MS 1000u
+ * loaded host can trip a tight budget, so the budget is measured in CONSUMED CPU
+ * time (ITIMER_PROF) rather than wall time (ITIMER_REAL): a descheduled process
+ * is not a runaway function. A wall-clock ceiling eight times the CPU budget
+ * (and never less than 60 s) still catches a function that spins on a blocking
+ * syscall without burning CPU. IGI_DIFFTEST_WATCHDOG_MS is a signed decimal in
+ * 1..600000 ms of CPU time; negative, zero, non-numeric or absurdly large values
+ * fall back to the 10 s default, which is four orders of magnitude above a real
+ * recovered function and therefore only reachable by a genuine runaway. Kept
+ * outside the POSIX fault-handler block so the WATCHDOG query still compiles
+ * where the timer is a no-op. */
+#define WATCHDOG_DEFAULT_MS 10000u
 #define WATCHDOG_MAX_MS 600000u
 static unsigned watchdog_budget_ms(void)
 {
@@ -146,13 +152,20 @@ static double host_load_1m(void)
     return -1.0;
 }
 
-static void record_watchdog_trip(int phase, double started_ms)
+static void record_watchdog_trip(int phase, double started_ms, int sig)
 {
     double elapsed = monotonic_ms() - started_ms;
     g_watchdog_trips++;
     snprintf(g_watchdog_last, sizeof(g_watchdog_last),
-             "WATCHDOG_TRIPPED phase=%s budget_ms=%u elapsed_ms=%.1f load1=%.2f",
-             phase == 1 ? "src" : "oracle", watchdog_budget_ms(), elapsed, host_load_1m());
+             "WATCHDOG_TRIPPED phase=%s clock=%s budget_ms=%u elapsed_ms=%.1f load1=%.2f",
+             phase == 1 ? "src" : "oracle", sig == SIGPROF ? "cpu" : "wall",
+             watchdog_budget_ms(), elapsed, host_load_1m());
+}
+
+/* SIGPROF = the CPU budget was consumed; SIGALRM = the wall-clock ceiling. */
+static int watchdog_signal(int sig)
+{
+    return sig == SIGPROF || sig == SIGALRM;
 }
 
 static unsigned watchdog_trips(void)
@@ -186,6 +199,16 @@ static void arm_watchdog_ms(unsigned ms)
     memset(&it, 0, sizeof(it));
     it.it_value.tv_sec = (time_t)(ms / 1000u);
     it.it_value.tv_usec = (suseconds_t)((ms % 1000u) * 1000u);
+    setitimer(ITIMER_PROF, &it, NULL);
+
+    /* Wall-clock backstop: a function that blocks instead of computing never
+     * consumes CPU, so the CPU budget alone would not stop it. */
+    unsigned wall = ms ? (ms > 7500u ? ms * 8u : 60000u) : 0u;
+    if (wall > WATCHDOG_MAX_MS)
+        wall = WATCHDOG_MAX_MS;
+    memset(&it, 0, sizeof(it));
+    it.it_value.tv_sec = (time_t)(wall / 1000u);
+    it.it_value.tv_usec = (suseconds_t)((wall % 1000u) * 1000u);
     setitimer(ITIMER_REAL, &it, NULL);
 #else
     (void)ms;
@@ -213,6 +236,7 @@ static void install_fault_handlers(void)
     sigaction(SIGFPE, &sa, NULL);
     sigaction(SIGABRT, &sa, NULL);
     sigaction(SIGALRM, &sa, NULL);
+    sigaction(SIGPROF, &sa, NULL);
 }
 #endif
 
@@ -327,10 +351,10 @@ static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, con
         int fault_phase = g_phase;
         fault_armed = 0;
         arm_watchdog_ms(0);
-        if (sig == SIGALRM) {
+        if (watchdog_signal(sig)) {
             /* Distinct, loud, separately counted outcome: the comparison never
              * finished, so this function is unverified for this run. */
-            record_watchdog_trip(fault_phase, phase_start_ms);
+            record_watchdog_trip(fault_phase, phase_start_ms, sig);
             if (detail && detail_cap)
                 snprintf(detail, detail_cap, "%s", watchdog_last_trip());
             return -2;
@@ -643,8 +667,8 @@ static int stdio_loop(Ctx *c)
                 g_native_decline = saved_decline;
                 *c = c_saved;
                 restore_snap(&pre_snap);
-                if (sig == SIGALRM) {
-                    record_watchdog_trip(g_phase, phase_start_ms);
+                if (watchdog_signal(sig)) {
+                    record_watchdog_trip(g_phase, phase_start_ms, sig);
                     printf("WATCHDOG_TRIPPED %s\n", watchdog_last_trip());
                 } else {
                     printf("DIFFERENT eax=00000000 src_fault_signal_%d\n", sig);
