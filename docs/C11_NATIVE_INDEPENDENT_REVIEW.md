@@ -5,7 +5,7 @@ runtime-executed functions in the 1694-function active native
 inventory (1441 carry retail oracle evidence).
 
 - Reviewer: Particle-1 (AI agent, Capy) - independent review lane
-- Reviewed PR commit: `3fa2014fa`
+- Reviewed PR commit: `7c8ba6a97`
 - Review base commit: `d03c23603`
 - Retail executable SHA-256: `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 
@@ -38,11 +38,11 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 41 |
-| - oracle bucket | 41 |
+| VERIFIED (total) | 42 |
+| - oracle bucket | 42 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1488 |
-| - oracle bucket | 1421 |
+| INSUFFICIENT_EVIDENCE (total) | 1487 |
+| - oracle bucket | 1420 |
 | - harness bucket | 67 |
 | BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
@@ -52,9 +52,9 @@ Oracle bucket (1462 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 41 |
+| VERIFIED | 42 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1421 |
+| INSUFFICIENT_EVIDENCE | 1420 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 
@@ -74,18 +74,6 @@ Oracle bucket (1462 retail-evidenced functions):
 | handwritten test only (no generated sweep) | 0 |
 
 ## Manually reviewed functions
-
-### `TaskEvent_Free` @ `0x004018C0`
-
-- Source: `src/qtask/TaskEvent_Free.c`
-- Test: `tests/native/test_TaskEvent_Free.py::test_TaskEvent_Free_returns_three_times_the_masked_index`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004018C0 (the symbol at 0x004018E0 is a thunk that tail-calls it). Retail bytes are `mov eax,[esp+4]; and eax,0xff; lea eax,[eax+eax*2]; mov byte [eax*2+0x54f932],0; ret`: eax ends at 3*(index & 0xff), and because the store doubles it, eax is HALF the byte offset, not the offset.
-- Fixture provenance: Two cases. The first passes index 0x1FF and seeds the used byte at 0x54F930 + 6*0xFF + 2: the mask is load-bearing because 3*0x1FF would be 1533 against retail's 765. The second passes a low index (5) so 3*index and 3*(index&0xff) agree, pinning the store address independently of the mask. Both assert masked eax and the cleared bytes.
-- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write of the used byte at 0x54F930+6*(index&0xff)+2 vs retail
-- Side effects: clears the used byte of the 256-entry task event table
-- Test result: 6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (drop the mask, `return 3u * index;`): the 0x1FF case is red — eax(src=000005FD,retail=000002FD) — while the low-index case stays green, which is the correct value there and is why the masked case exists. Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) 
-- Limitations: EFLAGS are not compared by the harness; irrelevant here because the bodies are straight-line arithmetic with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
-- Notes: GuestTaskEvent is 6 bytes with used at 0x02 (both pinned by _Static_assert), so the body's 0x54F930 + 6*i + 2 is retail's 0x54F932 + 6*i; the half-offset subtlety in retail's `byte [eax*2 + ...]` is reproduced by making eax 3*index rather than 6*index.
 
 ### `Flow_GetFps` @ `0x00402870`
 
@@ -219,17 +207,29 @@ Oracle bucket (1462 retail-evidenced functions):
 - Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
 - Notes: Body returns the flag it stores, matching the retail `mov [0x5C8C08],eax`-style store-and-return at 0x0048F210.
 
-### `Display_SetClearColor` @ `0x00491E70`
+### `Display_AddCallback` @ `0x00491650`
 
-- Source: `src/display/Display_SetClearColor.c`
-- Test: `tests/native/test_Display_SetClearColor.py::test_Display_SetClearColor_returns_the_masked_red_channel`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00491E70. Retail bytes mask all three arguments with 0xff, store them at 0xBCADF0/0xBCADF4/0xBCADF8, and never reload eax, so eax returns red & 0xff.
-- Fixture provenance: Two cases, both with high bits set in red so the mask is observable: red 0x1234 (expects 0x34) and red 0xFFFFFF7F (expects 0x7F). The second was strengthened during this review from a bare 0x7F, which had no high bits and could not distinguish a masked return from an unmasked one.
-- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory writes of all three channels to 0xBCADF0/0xBCADF4/0xBCADF8 vs retail
-- Side effects: stores the masked red, green and blue channels
-- Test result: 6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return red unmasked, `return red;`): measured in both fixture orders — with the ORIGINAL fixture the mutant is green on the 0x7F case and red only on 0x1234 (eax(src=00001234,retail=00000034)), so the reported 'second mutation is equivalent' was input-local, not a property of the function; with the STRENGTHENED 0xFFFFFF7F case both are red (eax(src=FFFFFF7F,retail=0000007F)). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) 
-- Limitations: EFLAGS are not compared by the harness; irrelevant here because the bodies are straight-line arithmetic with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
-- Notes: The equivalence claim did not survive a better input: it held only for the 0x7F argument, which has no bits to discard. The strengthened case is part of this PR, so the record now rests on an input that actually tests the mask rather than on the fact that some other case in the file happens to.
+- Source: `src/display/Display_AddCallback.c`
+- Test: `tests/native/test_Display_AddCallback.py::test_Display_AddCallback_returns_the_slot_it_fills`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00491650. Retail scans 32 8-byte slots' second words from 0xC28A44, then `lea eax,[ecx*8+0xc28a40]` computes the slot, stores the old list head and the callback, writes the slot address through listHead, and returns the slot address.
+- Fixture provenance: Two cases: three slots pre-marked so the answer is slot 3 (0xC28A58) with the base 0xC28A40 as a wrong answer, plus an empty-pool case where slot 0 is correct. Asserts masked eax, the listHead write and the two words in the slot.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write of head/callback into the slot vs retail, the list head receives the slot address
+- Side effects: writes the old list head and the callback into the slot and stores the slot address through listHead
+- Test result: 8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the base 0xC28A40 instead of the slot): the seeded case is red — eax(src=00C28A40,retail=00C28A58) — and the empty-pool case passes because slot 0 is the base.
+- Limitations: EFLAGS are not compared by the harness; the loop bodies use only cmp/jl on eax against constants, and the compared observables are eax and the pool writes.; x87 state is not applicable: no floating-point instruction in the retail body.; The full-table path calls Error_Show and then spins forever on both sides; it is not exercised, and the Viewport full-table path is the only one of the four that returns instead of hanging.
+- Notes: Same base-return lesson as Direct3D: the seeded case carries the discrimination, the empty case documents the legitimate coincidence.
+
+### `Direct3D_AddCallback` @ `0x00495190`
+
+- Source: `src/d3d/Direct3D_AddCallback.c`
+- Test: `tests/native/test_Direct3D_AddCallback.py::test_Direct3D_AddCallback_returns_the_slot_it_fills`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00495190. Retail scans the ten 8-byte slots from 0xBCAD24 for the first zero `fn`, then `lea eax,[ecx*8+0xbcad20]` computes the slot, stores next = *param2 and fn = param1, writes the slot address back through param2, and returns that slot address; the `lea` result is never overwritten before the ret.
+- Fixture provenance: Two cases: slots 0 and 1 pre-marked so the answer is slot 2 (0xBCAD30) and the pool base (0xBCAD20) is a wrong answer, plus an empty-pool case where slot 0 is correct. The test asserts masked eax, the out-parameter write and the two words written into the slot.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write of next/fn into the slot vs retail, the out-parameter receives the same slot address
+- Side effects: writes next = *param2 and fn = param1 into the slot and stores the slot address through param2
+- Test result: 8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the pool base 0xBCAD20 instead of the slot): the seeded case is red — eax(src=00BCAD20,retail=00BCAD30) — while the empty-pool case passes, which is correct-by-value because slot 0 IS the base; that is why the seeded case exists.
+- Limitations: EFLAGS are not compared by the harness; the loop bodies use only cmp/jl on eax against constants, and the compared observables are eax and the pool writes.; x87 state is not applicable: no floating-point instruction in the retail body.; The full-table path calls Error_Show and then spins forever on both sides; it is not exercised, and the Viewport full-table path is the only one of the four that returns instead of hanging.
+- Notes: The base-return mutation is the one that proves the pre-marking matters: with an empty pool a body returning the pool base is right, so only the slot-2 case discriminates.
 
 ### `Error_SetHandler` @ `0x004AF860`
 
@@ -303,18 +303,6 @@ Oracle bucket (1462 retail-evidenced functions):
 - Limitations: The committed test sweeps one chain length (three nodes). The one-node case the docstring mentions is not asserted in the file, so I measured it separately: retail returns 0 on a one-node chain.; The empty-body mutation is covered by the return 0 case, which is what an empty int body compiles to.
 - Notes: Reconciles the two earlier notes rather than picking the newer one: retail skips the header node, so a two-node chain is 1 and a three-node chain is 2. The '0 versus retail 1 on a two-node chain' observation was the pre-fix body returning 0, and the pre-fix loop never ran on a one-node chain, which is why it looked like a counting quirk instead of the host-pointer/guest-address fault it was.
 
-### `RenderMode_SetMethod` @ `0x004B0EC0`
-
-- Source: `src/render/RenderMode_SetMethod.c`
-- Test: `tests/native/test_RenderMode_SetMethod.py::test_RenderMode_SetMethod_returns_the_word_index_it_stores`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004B0EC0. Retail bytes are `mov eax,[esp+4]; mov edx,[esp+8]; mov ecx,eax; shl ecx,6; add ecx,eax; lea eax,[edx+ecx*2]; mov ecx,[esp+0xc]; mov [eax*4+0xa950a4],ecx; ret`: 65*mode doubled by the `lea` gives `method + 130*mode`, and that value is the WORD INDEX used as `[eax*4 + 0xa950a4]`, not an address.
-- Fixture provenance: Two cases with distinct mode/method pairs (0/3 and 1/7) so the index is not the base address and not a constant. The store is watched at 0xA950A0 + 0x208*mode + 4 + 4*method, the same address `base + index*4` produces, and the test asserts both masked eax and that word.
-- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write to 0xA950A0 + mode*0x208 + 4 + method*4 vs retail
-- Side effects: stores the callback word in the mode's method table
-- Test result: 6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return the tablet ADDRESS instead of the index): both red — eax(src=00A954C0,retail=00000107) and eax(src=00A952C8,retail=00000089). Mutation C (the 65-versus-130 slip, `return method + 65*mode`): both red — eax(src=00000085,retail=00000107). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) 
-- Limitations: EFLAGS are not compared by the harness; irrelevant here because the bodies are straight-line arithmetic with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
-- Notes: The address-versus-index confusion is the one this body invites, because 0xA950A4 + eax*4 is a real address: mutation B fails it on both cases. The arithmetic slip that stops at `add ecx,eax` (65*mode) also fails, so the doubling step is pinned too.
-
 ### `Vec3d_Equal` @ `0x004B3360`
 
 - Source: `src/core/Vec3d_Equal.c`
@@ -375,6 +363,18 @@ Oracle bucket (1462 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: Root cause of the synthetic fault: the zeroed Reader makes Mem_Free dereference a null block header. The smallest valid retail-derived fixture is one real Mem block linked into the list.
 
+### `QCube_AddCallback` @ `0x004D2B80`
+
+- Source: `src/object/QCube_AddCallback.c`
+- Test: `tests/native/test_QCube_AddCallback.py::test_QCube_AddCallback_returns_the_slot_it_fills`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004D2B80. Retail scans ten 8-byte slots' callback words from 0xA4EEAC, then stores the head global 0xA538E4 into the slot, advances that global to `lea eax,[ecx*8+0xa4eea8]`, stores the callback and returns the slot address.
+- Fixture provenance: Two cases: two slots pre-marked so the answer is slot 2 (0xA4EEB8) with a seeded head global, plus an empty-pool case where slot 0 is correct. Asserts masked eax, the two words in the slot and the head global's new value.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write of head/callback into the slot vs retail, the head global 0xA538E4 is advanced to the slot address
+- Side effects: stores the previous head into the slot, advances the head global and stores the callback
+- Test result: 8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the callback argument): both cases red — eax(src=004D2B11,retail=00A4EEB8) and eax(src=004D2B11,retail=00A4EEA8). Equivalence claim tested: mutation C (return globalData_00a538e4, the global the body has just written) stays GREEN on both cases, and that is genuinely equivalent rather than a fixture gap — the body writes the slot address into that global and never rewrites it, so the returned value is byte-identical to eax; passes A and B show the same fixture rejects 0 and the callback.
+- Limitations: EFLAGS are not compared by the harness; the loop bodies use only cmp/jl on eax against constants, and the compared observables are eax and the pool writes.; x87 state is not applicable: no floating-point instruction in the retail body.; The full-table path calls Error_Show and then spins forever on both sides; it is not exercised, and the Viewport full-table path is the only one of the four that returns instead of hanging.
+- Notes: The surviving mutation was tested rather than accepted on the note: it is equivalent by value because the global holds the slot address. No gap follows from it, because two other mutations against the same fixture fail.
+
 ### `BoneObj_SetRoot` @ `0x004D38A0`
 
 - Source: `src/anim/BoneObj_SetRoot.c`
@@ -386,6 +386,18 @@ Oracle bucket (1462 retail-evidenced functions):
 - Test result: 10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=03000040,retail=03000010) and eax(src=04000080,retail=04000010) when the body returned the quat. 
 - Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
 - Notes: Checked explicitly that eax is the first argument: retail's eax load precedes the two stores and is not rewritten, so the crossed stores do not make the second argument the return value.
+
+### `Viewport_AddCallback` @ `0x004E8290`
+
+- Source: `src/camera/Viewport_AddCallback.c`
+- Test: `tests/native/test_Viewport_AddCallback.py::test_Viewport_AddCallback_returns_the_callback_argument`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004E8290. Retail walks 15 four-byte slots from 0xA5EBE0 to 0xA5EC1C looking for the first zero word; the found path is `mov eax,[esp+4]; mov [ecx*4+0xa5ebe0],eax; ret`, so it returns the CALLBACK argument, unlike its three siblings. The full-table path falls out of the loop with eax still at 0xA5EC1C and returns the table end.
+- Fixture provenance: Two cases: slots 0 and 1 pre-marked so the answer is slot 2 (0xA5EBE8) and the callback is a distinct non-zero 0x004E8211, and a second case with all 15 slots pre-marked so the table-end return is exercised. A body returning the pool base, slot 0, or the slot address cannot pass.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write of the callback into the first free slot vs retail
+- Side effects: writes the callback argument into slot 2 of the 15-entry viewport callback table
+- Test result: 8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (found path returns the slot address instead of the callback, full path returns 0): both cases red — eax(src=00A5EBE8,retail=004E8211) and eax(src=00000000,retail=00A5EC1C). Mutation C (found path returns the table base 0xA5EBE0): red — eax(src=00A5EBE0,retail=004E8211).
+- Limitations: EFLAGS are not compared by the harness; the loop bodies use only cmp/jl on eax against constants, and the compared observables are eax and the pool writes.; x87 state is not applicable: no floating-point instruction in the retail body.; The full-table path calls Error_Show and then spins forever on both sides; it is not exercised, and the Viewport full-table path is the only one of the four that returns instead of hanging.
+- Notes: The two Viewport behaviours are separately pinned: the found path is proved to return the callback (not a slot) by the slot-address and base mutations, and the full-table path by the second case that expects 0xA5EC1C.
 
 ### `Param_RGB` @ `0x004F0F40`
 
