@@ -1385,7 +1385,12 @@ def activation_state(root: Path, base: str) -> dict:
     """
     head_hooks = _hooks_at(root, "HEAD")
     base_hooks = _hooks_at(root, base)
-    head_audit = _audit_records((root / ACTIVATION_AUDIT_REL).read_text()) if (root / ACTIVATION_AUDIT_REL).is_file() else {}
+    # Both sides come from git. Reading the head audit from the working tree made the
+    # comparison asymmetric: a bridge run rewrites ``tools/bridge_activation_audit.json``
+    # in place, so a local build could add records that the commit never had and every
+    # entry then read as newly active. The hook scan was fixed this way already; the audit
+    # had the same shape.
+    head_audit = _audit_at(root, "HEAD")
     base_audit = _audit_at(root, base)
     bridge_diff = _git(root, "diff", "--name-only", base, "HEAD", "--", str(BRIDGE_SCRIPT_REL))
     bridge_changed = bridge_diff.returncode == 0 and bool(bridge_diff.stdout.strip())
@@ -1683,10 +1688,19 @@ def check_native_safety(root: Path, base_ref: str | None):
     evidence["failures"] = failures
     if failures:
         total = len(changed) + len(newly_active)
+        changed_with_body = changed
+        activation_hooks = activation.get("hooks") or []
+        activation_audit = activation.get("audit") or []
+        # The three counts are named separately on purpose: a single
+        # "381 new/changed/newly-active" hid that every one of them came from the
+        # activation comparison and none from the diff (51171627611).
         return make_check(
             "native_safety", title, FAIL,
             detail=(
-                f"{len(failures)} gap(s) across {total} new/changed/newly-active native(s): "
+                f"{len(failures)} gap(s) across {total} native(s): "
+                f"{len(changed_with_body)} changed by this diff, "
+                f"{len(newly_active)} newly active from the activation comparison "
+                f"({len(activation_hooks)} by hook, {len(activation_audit)} by audit): "
                 + "; ".join(failures[:15])
             ),
             evidence=evidence,
