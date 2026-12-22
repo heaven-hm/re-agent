@@ -1,21 +1,22 @@
 # C11 Native Independent Review
 
 Independent review of the C11 native differential evidence for the
-runtime-executed functions reported in PR #41.
+runtime-executed functions in the 1692-function active native
+inventory (1425 carry retail oracle evidence).
 
 - Reviewer: SubQ Savant 1.4 Free (AI agent, OpenCode)
-- Reviewed PR commit: `ea6f55073885338dd0036e6e6809531cb1ed779f`
-- Review base commit: `8eefb3c0c55191bf06bfde30fc8aee93737aadd2`
+- Reviewed PR commit: `b7cd77155`
+- Review base commit: `03a353f4f`
 - Retail executable SHA-256: `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 
 ## Scope
 
 | Set | Count |
 |---|---:|
-| Runtime-executed, source-mapped natives (denominator) | 1167 |
-| With retail-oracle evidence (review candidates) | 962 |
-| Faulted on synthetic input | 140 |
-| Harness-identical only | 65 |
+| Runtime-executed, source-mapped natives (denominator) | 1692 |
+| With retail-oracle evidence (review candidates) | 1425 |
+| Faulted on synthetic input | 199 |
+| Harness-identical only | 68 |
 
 ## Evidence model
 
@@ -38,22 +39,22 @@ retail-derived fixture built for a function that used to fault):
 | Rollup | Count |
 |---|---:|
 | VERIFIED (total) | 7 |
-| - oracle bucket | 6 |
-| - fault bucket | 1 |
-| INSUFFICIENT_EVIDENCE (total) | 1021 |
-| - oracle bucket | 956 |
-| - harness bucket | 65 |
-| BLOCKED | 139 |
+| - oracle bucket | 7 |
+| - fault bucket | 0 |
+| INSUFFICIENT_EVIDENCE (total) | 1486 |
+| - oracle bucket | 1418 |
+| - harness bucket | 68 |
+| BLOCKED | 199 |
 | NOT_REVIEWED | 0 |
 | REVIEW_FAILED | 0 |
 
-Oracle bucket (962 retail-evidenced functions):
+Oracle bucket (1425 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 6 |
+| VERIFIED | 7 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 956 |
+| INSUFFICIENT_EVIDENCE | 1418 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 
@@ -61,15 +62,15 @@ Oracle bucket (962 retail-evidenced functions):
 
 | Finding | Functions |
 |---|---:|
-| review candidates (retail oracle evidence) | 962 |
+| review candidates (retail oracle evidence) | 1425 |
 | x87 return value not compared | 0 |
 | 64-bit return: EDX not compared | 0 |
-| test uses check_eax=False | 0 |
+| test uses check_eax=False | 81 |
 | function faked in its own test | 0 |
 | no C11 execution recorded | 0 |
 | no retail oracle execution | 0 |
 | identity/provenance failures | 0 |
-| with fixture markers (setup/mem/watch) | 962 |
+| with fixture markers (setup/mem/watch) | 1425 |
 | handwritten test only (no generated sweep) | 0 |
 
 ## Manually reviewed functions
@@ -122,6 +123,18 @@ Oracle bucket (962 retail-evidenced functions):
 - Limitations: void return: eax is not meaningful, the memory comparison is the evidence.
 - Notes: Retail loop structure and empty-string early exit match the C11 implementation.
 
+### `Reader_Free` @ `0x004BEFC0`
+
+- Source: `src/misc/Reader_Free.c`
+- Test: `tests/native/test_Reader_Free.py::test_Reader_Free_real_block`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BEFC0 (reads [ESI+4], pushes it to Mem_Free 0x004B0D10, then zeroes [ESI+4]); the test fakes crt_free (0x004A6A50) on both sides.
+- Fixture provenance: tests/fixtures/mem_block.py replays the real Mem_Alloc layout (base at user-4, List node header, list at 0x00A960F0, count 0x00942300) and tests/native/test_Reader_Free.py points Reader+4 at the block user pointer.
+- Observables compared: faked crt_free base pointer vs retail, allocator count and list head/prev/tail, guest memory vs retail
+- Side effects: block unlinked from the allocator list, Reader+4 cleared
+- Test result: passed (1 passed)
+- Limitations: none recorded
+- Notes: Root cause of the synthetic fault: the zeroed Reader makes Mem_Free dereference a null block header. The smallest valid retail-derived fixture is one real Mem block linked into the list.
+
 ### `Param_RGB` @ `0x004F0F40`
 
 - Source: `src/script/Param_RGB.c`
@@ -148,13 +161,13 @@ Oracle bucket (962 retail-evidenced functions):
 
 ## Faulted functions
 
-Review status counts: {"BLOCKED": 139, "VERIFIED": 1}
+Review status counts: {"BLOCKED": 199}
 
 | Category | Count |
 |---|---:|
-| src_fault_all_strategies | 129 |
+| src_fault_all_strategies | 187 |
 | src_fault | 8 |
-| unclassified | 3 |
+| unclassified | 4 |
 
 No fault was converted into a pass by weakening an assertion. Each
 function needs a retail-derived object, global state or call sequence;
@@ -162,44 +175,45 @@ the per-function reason is in the JSON ledger.
 
 ### Manually investigated faults
 
-- `Reader_Free` (`0x004BEFC0`): **VERIFIED** - Root cause of the synthetic fault: the zeroed Reader makes Mem_Free dereference a null block header. The smallest valid retail-derived fixture is one real Mem block linked into the list.
+None.
 
 ## Harness-identical functions
 
 These have C11-vs-recompiled-guest results only, never a successful
 retail oracle comparison, so they are not retail differential evidence.
 
-Review status counts: {"INSUFFICIENT_EVIDENCE": 65}
+Review status counts: {"INSUFFICIENT_EVIDENCE": 68}
 
 | Symbol | Address | Oracle blocked cases |
 |---|---|---:|
+| `Flow_New` | `0x00402800` | 2 |
 | `HumanAIConfigItem_Update` | `0x00406D10` | 4 |
 | `Game_New` | `0x00416900` | 5 |
 | `MenuManager_PlayMusic` | `0x00418520` | 6 |
 | `MenuManager_ReadInput` | `0x00418580` | 6 |
 | `MenuManager_CollectItems` | `0x004187F0` | 1 |
-| `MenuManager_FindFont` | `0x00418E40` | 7 |
 | `TextBox_Delete` | `0x0041AD20` | 1 |
-| `ScrollListBox_Clear` | `0x0041BBD0` | 7 |
+| `MenuButton_Run` | `0x004215D0` | 1 |
 | `VehiclePart_Delete` | `0x00426860` | 1 |
 | `RocketPod_ParseArgs` | `0x00427D40` | 1 |
 | `Missile_ReadModelArg` | `0x004298E0` | 1 |
-| `Rotor_FreeDef` | `0x0042DA70` | 2 |
+| `Train_LoadState` | `0x0042B280` | 1 |
 | `Heli_ParseArgs` | `0x00432F60` | 1 |
-| `HumanAI_PopRoute` | `0x00451320` | 6 |
-| `PatrolRoute_Advance` | `0x00453760` | 1 |
+| `ElevatorFloorIndicator_Delete` | `0x0043CB30` | 1 |
+| `ComputerLog_New` | `0x00468DB0` | 3 |
+| `ComputerObjectives_New` | `0x00469430` | 2 |
+| `ComputerMap_New` | `0x0046AAF0` | 2 |
 | `AddAmmo_Changed` | `0x0046DCB0` | 4 |
+| `Script_EvalConst` | `0x0047CDA0` | 4 |
 | `Ammo_Init` | `0x0047CF20` | 4 |
-| `StatusMessageScreen_Create` | `0x00485B20` | 6 |
 | `StatusMessageScreen_Delete` | `0x00486010` | 4 |
-| `StatusMessageScreen_Clear` | `0x004868D0` | 4 |
+| `GuardTemplate_New` | `0x004883C0` | 2 |
+| `SubLevel_Load` | `0x00488780` | 1 |
 | `HumanAI_InPose` | `0x0048EFE0` | 1 |
 | `AppContext_Open` | `0x0048F020` | 4 |
 | `Timer_Open` | `0x00490360` | 4 |
 | `Timer_GetMs` | `0x00490370` | 4 |
-| `Direct3D_ResetLists` | `0x004946D0` | 0 |
-| `SoundList_Add` | `0x00496250` | 3 |
-| `SoundList_Remove` | `0x00496640` | 1 |
+| `Display_ErrorHandler` | `0x004918F0` | 6 |
 | `Pool_Init` | `0x004B0B00` | 6 |
 | `Resource_Init` | `0x004B5E70` | 5 |
 | `PtrList_New` | `0x004B73F0` | 6 |
@@ -212,32 +226,34 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 65}
 | `ModelLod_LoadTexAnimState` | `0x004D0EA0` | 2 |
 | `QCube_Reset` | `0x004D11C0` | 5 |
 | `BoneObj_Init` | `0x004D2C30` | 5 |
-| `Anim_GetInst` | `0x004D6460` | 2 |
 | `Camera_Open` | `0x004D9810` | 4 |
-| `SectorObject_Create` | `0x004DDF60` | 7 |
-| `SoundSys_NewController` | `0x004E6530` | 3 |
-| `SoundSys_NewDef` | `0x004E65D0` | 2 |
+| `SoundSys_NewController` | `0x004E6530` | 2 |
+| `SoundSys_NewDef` | `0x004E65D0` | 1 |
 | `SoundParams_New` | `0x004E6AB0` | 6 |
-| `TextWin_New` | `0x004E7600` | 2 |
+| `TextWin_New` | `0x004E7600` | 3 |
 | `CameraControl_AddListener` | `0x004E7D70` | 1 |
 | `TerraDrawTask_New` | `0x004E8370` | 2 |
-| `FadeOutStart_New` | `0x004E9430` | 3 |
+| `FadeOut_InitTask` | `0x004E9090` | 6 |
+| `FadeOutStart_New` | `0x004E9430` | 2 |
 | `FadeOutEnd_New` | `0x004E9460` | 2 |
-| `GlowTask_New` | `0x004E9500` | 2 |
+| `GlowTask_New` | `0x004E9500` | 1 |
+| `ParamBool8_Parse` | `0x004F0500` | 1 |
 | `ParamEnum_AddConstants` | `0x004F1DB0` | 1 |
+| `AnimData_ArgCount` | `0x004F3610` | 1 |
 | `Vehicle_ParseArgs` | `0x004F43B0` | 1 |
 | `Vehicle_Init` | `0x004F4680` | 3 |
 | `Vehicle_NewParts` | `0x004F4800` | 3 |
+| `CutScene_ControlHandler` | `0x004F6500` | 3 |
 | `Graph_ReadLinkType` | `0x004FB0D0` | 1 |
-| `SimpointObj_Delete` | `0x00503B90` | 1 |
+| `File_CompareTime` | `0x005098F0` | 6 |
 | `LocalDevice_Delete` | `0x0050A040` | 6 |
-| `LocalDevice_Close` | `0x0050A430` | 2 |
-| `LocalDevice_Size` | `0x0050A510` | 1 |
-| `LocalDevice_Eof` | `0x0050A570` | 1 |
+| `crt_remove` | `0x00516C67` | 6 |
+| `SplinePathNode_Delete` | `0x00519B80` | 1 |
 | `AnimSound_Parse` | `0x0051B4B0` | 1 |
 | `EditorMagicObj_Delete` | `0x0051B940` | 2 |
-| `Lightmap_UploadObject` | `0x00525380` | 1 |
-| `GlobalLightKeyframe_Delete` | `0x00528400` | 2 |
+| `Origo_Delete` | `0x005209E0` | 1 |
+| `DiscardTerrain_WorldRemove` | `0x0052C580` | 1 |
+| `BoneMagicObj_ReadArgs` | `0x00531CD0` | 1 |
 
 ### Manually investigated harness-identical functions
 
@@ -246,7 +262,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 65}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 962 retail-evidenced functions; only the entries
+1. Manually inspect the 1425 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
@@ -256,17 +272,24 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 65}
 
 ## Reproduction
 
-The inputs are pinned to PR #41's commit:
+Inputs are regenerated from the tree under review; nothing is frozen from
+an earlier commit:
 
 ```sh
-# in a checkout of PR #41 (ea6f55073): copy the two frozen reports
-cp build/reports/c11_native_test_coverage.json /tmp/frozen_coverage.json
-cp build/reports/diff_function_coverage.json /tmp/frozen_ledger.json
+# 1. ledger: one full pytest session over the active bridge
+python3 -m pytest tests/ -q
 
-# in this branch:
+# 2. runtime inventory: one Emu session sweeping every active hook,
+#    with IGI_RUNTIME_REPORT=build/reports/native_runtime_coverage.json
+#    (the mechanism tests/test_native_instrumentation.py exercises)
+
+# 3. coverage report joining inventory and ledger
+python3 tools/build_c11_native_coverage.py
+
+# 4. this review ledger
 python3 tools/independent_review.py \
-  --coverage-report /tmp/frozen_coverage.json \
-  --ledger /tmp/frozen_ledger.json
+  --coverage-report build/reports/c11_native_test_coverage.json \
+  --ledger build/reports/diff_function_coverage.json
 ```
 
 `docs/c11_manual_review.json` holds the per-function manual findings and
