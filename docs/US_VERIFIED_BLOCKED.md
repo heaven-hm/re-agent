@@ -3574,3 +3574,47 @@ property of the recovered body, not of the call graph.
 Members (1):
 
 - `Display_InitDirectDraw`
+## Graph_GetNodeSize — 0x004F94D0 — BLOCKED
+
+- **Status:** BLOCKED — the retail body does not terminate on the harness's synthetic inputs, so
+  nothing is compared and the native stays unverified.
+- **Source:** `src/graph/Graph_GetNodeSize.c` (active native; the C11 body is compiled and reachable).
+- **Why:** the generic per-native sweep calls it with a synthetic `Graph`/`DynCube` that the retail
+  body walks without a bound, so the oracle never returns. Measured in the full suite at
+  `appmain-winmain-native` (`3fe4d0dc4`): `WATCHDOG_TRIPPED phase=oracle budget_ms=1000
+  elapsed_ms=1001.8` for seed 1 and `elapsed_ms=1004.6` for seed 2 — the watchdog fires in the
+  oracle phase, not in the C11 phase, so the C11 side is never faulting here.
+- **Phase:** BLOCKED at the fixture stage: no differential can exist until a terminating fixture is
+  supplied (a `Graph` whose node chain is finite for `Graph_GetNodeSize`, a `DynCube` whose tree is
+  finite for `DynCube_GetTree`). Raising the budget does not help — with
+  `IGI_DIFFTEST_WATCHDOG_MS=20000` the case still faults on the watchdog (`signal_14`, SIGALRM).
+- **Repro:** `IGI_EXE=<retail> python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNodeSize-1]" -q`
+  (and the `-2` seed), which reports `WATCHDOG_TRIPPED: Graph_GetNodeSize did not finish inside the
+  IGI_DIFFTEST_WATCHDOG_MS budget, so nothing was compared`.
+- **Reviewed-by:** Particle-1 (AI agent, Capy) — independent review lane, 2026-12-22. I observed both seeds trip in my own full-suite run at `3fe4d0dc4`, and
+  attempted the escalated budget, which faulted the same way. This record exists so the case can be
+  deselected from ledger runs by an explicit, documented node id rather than disappearing from a
+  hand-picked fast set.
+
+## DynCube_GetTree — 0x004C7290 — BLOCKED
+
+- **Status:** BLOCKED — the retail body does not terminate on the harness's synthetic inputs, so
+  nothing is compared and the native stays unverified.
+- **Source:** `src/object/DynCube_GetTree.c` (active native; the C11 body is compiled and reachable).
+- **Why:** the generic per-native sweep calls it with a synthetic `Graph`/`DynCube` that the retail
+  body walks without a bound, so the oracle never returns. Measured in the full suite at
+  `appmain-winmain-native` (`3fe4d0dc4`): `WATCHDOG_TRIPPED phase=oracle budget_ms=1000
+  elapsed_ms=1001.8` for seed 1 and `elapsed_ms=1004.6` for seed 2 — the watchdog fires in the
+  oracle phase, not in the C11 phase, so the C11 side is never faulting here.
+- **Phase:** BLOCKED at the fixture stage: no differential can exist until a terminating fixture is
+  supplied (a `Graph` whose node chain is finite for `Graph_GetNodeSize`, a `DynCube` whose tree is
+  finite for `DynCube_GetTree`). Raising the budget does not help — with
+  `IGI_DIFFTEST_WATCHDOG_MS=20000` the case still faults on the watchdog (`signal_14`, SIGALRM).
+- **Repro:** `IGI_EXE=<retail> python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[object/DynCube_GetTree-1]" -q`
+  (and the `-2` seed), which reports `WATCHDOG_TRIPPED: DynCube_GetTree did not finish inside the
+  IGI_DIFFTEST_WATCHDOG_MS budget, so nothing was compared`.
+- **Reviewed-by:** Particle-1 (AI agent, Capy) — independent review lane, 2026-12-22. I observed both seeds trip in my own full-suite run at `3fe4d0dc4`, and
+  attempted the escalated budget, which faulted the same way. This record exists so the case can be
+  deselected from ledger runs by an explicit, documented node id rather than disappearing from a
+  hand-picked fast set.
+
