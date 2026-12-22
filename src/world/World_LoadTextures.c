@@ -46,7 +46,7 @@ void World_LoadTextures(Terrain * terrain, const char * text)
     charPtr10 = charPtr12;
   } while (charValue1 != '\0');
   uintValue6 = ~uintValue6;
-  charPtr10 = charPtr12 + -uintValue6;
+  charPtr10 = charPtr12 - uintValue6;
   charPtr12 = (char *)&globalData_00b97c20;
   for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
     *(uint32_t *)charPtr12 = *(uint32_t *)charPtr10;
@@ -69,7 +69,7 @@ void World_LoadTextures(Terrain * terrain, const char * text)
     charPtr10 = charPtr12;
   } while (charValue1 != '\0');
   uintValue6 = ~uintValue6;
-  charPtr10 = charPtr12 + -uintValue6;
+  charPtr10 = charPtr12 - uintValue6;
   charPtr12 = localVar_480;
   for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
     *(uint32_t *)charPtr12 = *(uint32_t *)charPtr10;
@@ -102,7 +102,7 @@ void World_LoadTextures(Terrain * terrain, const char * text)
     charValue1 = *charPtr10;
     charPtr10 = charPtr11;
   } while (charValue1 != '\0');
-  charPtr10 = charPtr12 + -uintValue6;
+  charPtr10 = charPtr12 - uintValue6;
   charPtr12 = charPtr11 + -1;
   for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
     *(uint32_t *)charPtr12 = *(uint32_t *)charPtr10;
@@ -146,7 +146,7 @@ void World_LoadTextures(Terrain * terrain, const char * text)
       name = charPtr10;
     } while (charValue1 != '\0');
     uintValue6 = ~uintValue6;
-    charPtr10 = charPtr10 + -uintValue6;
+    charPtr10 = charPtr10 - uintValue6;
     charPtr12 = localVar_480;
     for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
       *(uint32_t *)charPtr12 = *(uint32_t *)charPtr10;
@@ -179,7 +179,7 @@ void World_LoadTextures(Terrain * terrain, const char * text)
       charValue1 = *charPtr10;
       charPtr10 = charPtr11;
     } while (charValue1 != '\0');
-    charPtr10 = charPtr12 + -uintValue6;
+    charPtr10 = charPtr12 - uintValue6;
     charPtr12 = charPtr11 + -1;
     for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
       *(uint32_t *)charPtr12 = *(uint32_t *)charPtr10;
@@ -202,7 +202,7 @@ void World_LoadTextures(Terrain * terrain, const char * text)
       charPtr10 = charPtr12;
     } while (charValue1 != '\0');
     uintValue6 = ~uintValue6;
-    charPtr10 = charPtr12 + -uintValue6;
+    charPtr10 = charPtr12 - uintValue6;
     charPtr12 = (char *)(weight + 0xe00);
     for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
       *(uint32_t *)charPtr12 = *(uint32_t *)charPtr10;

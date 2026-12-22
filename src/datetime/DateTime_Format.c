@@ -65,7 +65,7 @@ int DateTime_Format(const DateTime * dateTime, char * buf, int intValue, int int
         charValue1 = *charPtr7;
         charPtr7 = charPtr8;
       } while (charValue1 != '\0');
-      charPtr7 = charPtr9 + -uintValue3;
+      charPtr7 = charPtr9 - uintValue3;
       charPtr9 = charPtr8 + -1;
       for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
         *(uint32_t *)charPtr9 = *(uint32_t *)charPtr7;
@@ -112,7 +112,7 @@ int DateTime_Format(const DateTime * dateTime, char * buf, int intValue, int int
         charValue1 = *charPtr7;
         charPtr7 = charPtr8;
       } while (charValue1 != '\0');
-      charPtr7 = charPtr9 + -uintValue3;
+      charPtr7 = charPtr9 - uintValue3;
       charPtr9 = charPtr8 + -1;
       for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
         *(uint32_t *)charPtr9 = *(uint32_t *)charPtr7;

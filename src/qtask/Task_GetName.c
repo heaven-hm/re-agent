@@ -48,7 +48,7 @@ void Task_GetName(char * text, Task * task2)
     charPtr5 = charPtr6;
   } while (charValue1 != '\0');
   nameEvent = ~nameEvent;
-  charPtr5 = charPtr6 + -nameEvent;
+  charPtr5 = charPtr6 - nameEvent;
   for (uintValue4 = nameEvent >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)out = *(uint32_t *)charPtr5;
     charPtr5 = charPtr5 + 4;
