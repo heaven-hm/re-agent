@@ -1409,6 +1409,133 @@ def check_native_safety(root: Path, base_ref: str | None):
 GENERATED_SOURCES_TITLE = "Committed src/ is the generator's output for this tree"
 
 
+GENERATED_MARKERS_TITLE = (
+    "Every active native's source carries the generator's markers (structure only, not "
+    "equality with the generator's output)"
+)
+
+
+def check_generated_markers(root: Path):
+    """Static backstop for the generated-source hole.
+
+    ``check_generated_sources`` proves the committed ``src/`` is what the generator
+    would produce, but it needs the retail executable to do it, so on a runner
+    without the executable it reports BLOCKED and the *required* gate never sees a
+    stale or hand-edited tree. This check is what the static scope can afford
+    instead: the markers the bridge writes must be present and self-consistent.
+
+    It proves the markers exist -- it does not prove they equal what the generator
+    would emit. A tree edited in a way that keeps every marker intact passes here and
+    is still wrong; only the regeneration comparison can catch that, and it stays in
+    the live scope with the executable. Stated in the output because a reader who
+    sees PASS deserves to know what it does not cover.
+    """
+    title = GENERATED_MARKERS_TITLE
+    evidence: dict = {"kind": "structural-markers",
+                      "limitation": "proves the markers exist, not that they match the "
+                                    "generator's output"}
+    src = root / "src"
+    if not src.is_dir():
+        return make_check("generated_markers", title, FAIL,
+                          detail="there is no src/ tree to check", evidence=evidence)
+    symbols = {}
+    symbols_path = root / "symbols" / "symbols.tsv"
+    if symbols_path.is_file():
+        for line in symbols_path.read_text(errors="replace").splitlines():
+            parts = line.split("\t")
+            if len(parts) >= 2 and re.fullmatch(r"[0-9A-Fa-f]{8}", parts[0]):
+                symbols[parts[1]] = int(parts[0], 16)
+    evidence["symbols"] = len(symbols)
+
+    hooks = _hooks_at(root, "HEAD")
+    evidence["active_hooks"] = len(hooks)
+    # A native the verified manifests certify is active by that certification, so its
+    # file must still carry the hook even if the hook itself was the thing removed --
+    # otherwise a stripped tree simply looks like it has one fewer active native and
+    # nothing notices.
+    manifest_names: set[str] = set()
+    for rel in ("tools/us_verified_catalog.txt", "tools/us_verified_native_batch.txt"):
+        path = root / rel
+        if not path.is_file():
+            continue
+        for line in path.read_text(errors="replace").splitlines():
+            line = line.split("#", 1)[0].strip()
+            if line:
+                parts = line.split()
+                manifest_names.add(parts[1] if parts and parts[0].startswith("0x") else parts[0])
+    evidence["manifest_names"] = len(manifest_names)
+    active_required = hooks | manifest_names
+    unregistered, wrong_address, no_header, missing_hook = [], [], [], []
+    for path in sorted(src.glob("*/*.c")):
+        rel = str(_rel(root, path))
+        try:
+            text = path.read_text(errors="replace")
+        except OSError:
+            unregistered.append(rel)
+            continue
+        header = re.search(r"decompiled function\s+([0-9A-Fa-f]{8})", text)
+        if header is None:
+            no_header.append(rel)
+            continue
+        name = path.stem
+        address = int(header.group(1), 16)
+        if symbols and name in symbols and symbols[name] != address:
+            wrong_address.append(f"{rel} (header 0x{address:08X}, symbols.tsv 0x{symbols[name]:08X})")
+        if not symbols:
+            continue
+        match = HOOK_PATTERN.search(text)
+        if name in active_required:
+            if match is None:
+                missing_hook.append(rel)
+            elif int(match.group(1), 16) != address:
+                wrong_address.append(
+                    f"{rel} (hook 0x{int(match.group(1), 16):08X}, header 0x{address:08X})"
+                )
+
+    evidence.update({
+        "without_generated_header": no_header[:50],
+        "active_without_hook": missing_hook[:50],
+        "address_mismatch": wrong_address[:50],
+    })
+    problems = []
+    if no_header:
+        problems.append(
+            "these files carry no `decompiled function <address>` header, so nothing in the "
+            "tree says the bridge produced them: " + ", ".join(no_header[:8])
+        )
+    if missing_hook:
+        problems.append(
+            "these natives are active (a committed hook exists elsewhere for them) but their "
+            "file has no `rt_native_method_enter` line: " + ", ".join(missing_hook[:8])
+        )
+    if wrong_address:
+        problems.append(
+            "the marker address does not match the symbol table: " + ", ".join(wrong_address[:8])
+        )
+    if problems:
+        return make_check(
+            "generated_markers", title, FAIL,
+            detail=(
+                "; ".join(problems)
+                + ". Regenerate with tools/gen_src_bridge.py rather than editing src/ by hand. "
+                  "This check proves the markers exist; the committed tree is only proven equal to "
+                  "the generator's output by check_generated_sources, which needs the retail executable"
+            ),
+            evidence=evidence,
+        )
+    return make_check(
+        "generated_markers", title, PASS,
+        detail=(
+            f"{len(list(src.glob('*/*.c')))} source file(s) carry a decompiled-function header "
+            f"matching symbols/symbols.tsv; {len(hooks)} active hook(s) are present in their own "
+            "file with their own address and pointer wrappers where the signature needs them. "
+            "LIMITATION: this proves the markers exist, not that they match what the generator "
+            "would emit -- that comparison needs the retail executable (generated_sources)"
+        ),
+        evidence=evidence,
+    )
+
+
 def check_generated_sources(root: Path, exe: str | None, tools_root: Path | None = None):
     """Regenerate from the committed sources and fail when the tree differs.
 
@@ -2301,6 +2428,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         # Deterministic, no retail binary required.
         checks.append(check_manifest_evidence_index(root, rows))
         checks.append(check_declared_non_terminating(root, rows))
+        checks.append(check_generated_markers(root))
         checks.append(check_ret_mask_holds(root))
         # Always included: without a base reference this check FAILS rather than
         # silently disappearing from the verdict.
