@@ -4,7 +4,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 855,
   "without_passing_retail_comparison": 247,
-  "without_dedicated_test_file": 264,
+  "without_dedicated_test_file": 262,
   "classes": {
    "PARTIALLY_TESTED": 245,
    "DIFFERENTIALLY_TESTED": 855,
@@ -2264,7 +2264,7 @@
    "classification": "DIFFERENTIALLY_TESTED",
    "ledger_status": "oracle_verified",
    "retail_oracle_ok": true,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "retail_oracle_tests": "tests/native/test_Expr_Precedence.py"
   },
   {
    "name": "FadeOutEnd_Draw",
@@ -6835,7 +6835,7 @@
    "classification": "DIFFERENTIALLY_TESTED",
    "ledger_status": "oracle_verified",
    "retail_oracle_ok": true,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "retail_oracle_tests": "tests/native/test_SymbolTable_Hash.py"
   },
   {
    "name": "Sync_Create",
