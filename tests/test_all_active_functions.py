@@ -153,6 +153,26 @@ def _modelled_setup(name, rng):
             switch_obj: bytes(0x1C4) + bytes(2) + bytes(2) + _u32(0x1111) + bytes(0x5B),
         }
         return (switch_obj,), mem, {switch_obj: 0x228}
+    # Viewport_GetCurrentCamera: returns GuestViewport.camera at +0x50 of the object in the
+    # global at 0x00A5EC68. Readback: the returned pointer is the camera the fixture seeded.
+    if name == "Viewport_GetCurrentCamera":
+        viewport, camera = 0x00C20000, 0x00C20100
+        mem = {
+            0x00A5EC68: _u32(viewport),
+            viewport: bytes(0x50) + _u32(camera) + bytes(0x40),
+        }
+        return (), mem, {}
+    # Direct3D_RemoveCallback: walks the list whose head is at *param2 ({next +0x0, key +0x4})
+    # and unlinks the entry whose key matches. Two entries with different keys, so unlinking
+    # the wrong one leaves the head unchanged; the watch covers the slot and both nodes.
+    if name == "Direct3D_RemoveCallback":
+        slot, first, second = 0x00C21000, 0x00C21100, 0x00C21200
+        mem = {
+            slot: _u32(first),
+            first: _u32(second) + _u32(7),
+            second: _u32(0) + _u32(9),
+        }
+        return (7, slot), mem, {slot: 4, first: 8, second: 8}
     # Sprite_SetFixed: GuestSpriteFrame is 0x24 bytes, so with nframes = 1 the body ORs
     # FRAME_FIXED (0x10000) into frame[1].flags at frames+0x28. The offset was read off a
     # byte-level before/after probe of both executions, not assumed: the first fixture

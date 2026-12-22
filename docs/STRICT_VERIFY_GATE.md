@@ -450,6 +450,27 @@ above output that read like an ordinary failure list. Read the build's last line
 reading a single test result, and chain the steps so a non-zero build exit stops the test
 step from running against a stale binary at all.
 
+### When a case is green and the readback disagrees: probe both sides
+
+The readback tells you the effect is missing; it does not tell you whose fault that is.
+The pair that does:
+
+1. **Seed, call, read the stored value back** and compare it with what the fixture seeded.
+   If the readback disagrees, the case is green for a reason other than the effect.
+2. **Probe both executions** -- the C11 body and the oracle -- byte by byte, before and
+   after the call, and compare *where each side wrote*.
+
+The probe result says which of two things happened, and they need different responses:
+
+| Probe result | Meaning | Response |
+| --- | --- | --- |
+| Both sides write at an offset the fixture does not watch | wrong fixture offset | fix the fixture (`Sprite_SetFixed`: watched `frames+0x24`, both sides wrote `frames+0x2A` because `GuestSpriteFrame` is 0x24 bytes) |
+| Neither side writes the seeded value; both write the same default | the source is never read | the fixture cannot be made to bind by watching; it needs the real construction path, or the native stays characterised (`GenericTBA_Use`: both sides wrote `0` to `useTick` and left the seeded `0xBEEF` unread, with `levelFlow` watched) |
+
+Watching more memory does not distinguish these: in both cases the watch already covers the
+field the source says is written. Only the probe separates a fixture that looks in the wrong
+place from a source the native never consumes.
+
 ### Four measured ways a second mutation fails to mean anything
 
 The second mutation (branch vs address) is only evidence when it can *distinguish* the
