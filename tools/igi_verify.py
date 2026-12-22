@@ -922,6 +922,108 @@ def check_native_safety(root: Path, base_ref: str | None):
     )
 
 
+GENERATED_SOURCES_TITLE = "Committed src/ is the generator's output for this tree"
+
+
+def check_generated_sources(root: Path, exe: str | None, tools_root: Path | None = None):
+    """Regenerate from the committed sources and fail when the tree differs.
+
+    A configure-time run of the bridge rewrites ``src/*.c`` in place: it inserts
+    the activation hook and applies the ``igi_ptr`` call-argument rewrite. If the
+    committed sources are not that output, the bodies the build and tests execute
+    are not the bodies anyone reviewed, and no other check notices - the tree
+    consistency check only proves the working tree is internally consistent.
+
+    This regenerates into a throwaway worktree at ``HEAD`` from the committed
+    sources and compares. It is regenerate-and-diff on purpose: a cached hash can
+    be stale in exactly the way the tree is. It needs the US retail executable
+    (the bridge analyses call sites in it), so it runs in the live scope and is
+    reported BLOCKED, never passed, when the executable is unavailable.
+    """
+    evidence: dict = {"regenerated_into": "git worktree at HEAD", "dirty": []}
+    if not exe or not Path(exe).is_file():
+        return make_check(
+            "generated_sources", GENERATED_SOURCES_TITLE, BLOCKED,
+            detail=(
+                "the retail executable is required to regenerate src/ (the bridge reads call "
+                "sites from it), so the committed sources cannot be compared with the generator's "
+                "output in this run"
+            ),
+            evidence=evidence,
+            needed_input="--exe, IGI_EXE, or ~/Downloads/IGI/IGI.EXE (US retail IGI.EXE v1.0)",
+        )
+    generator = _gate_tool("gen_src_bridge.py", root, tools_root)
+    if generator is None:
+        return make_check(
+            "generated_sources", GENERATED_SOURCES_TITLE, BLOCKED,
+            detail="tools/gen_src_bridge.py is not present in the tree under review or in the trusted tools tree",
+            evidence=evidence,
+            needed_input="tools/gen_src_bridge.py in the checkout",
+        )
+
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="igi-generate-") as tmp:
+        tmp_path = Path(tmp)
+        worktree = tmp_path / "worktree"
+        add = _git(root, "worktree", "add", "--detach", str(worktree), "HEAD")
+        if add.returncode != 0:
+            return make_check(
+                "generated_sources", GENERATED_SOURCES_TITLE, FAIL,
+                detail=f"cannot materialise HEAD in a throwaway worktree: {add.stderr.strip()[:300]}",
+                evidence=evidence,
+            )
+        try:
+            script = worktree / "tools" / "gen_src_bridge.py"
+            if not script.is_file():
+                pass   # fall back to the tree under review's copy
+            else:
+                generator = script
+            proc = subprocess.run(
+                [sys.executable, str(generator), str(exe), str(tmp_path / "gen")],
+                cwd=str(worktree), capture_output=True, text=True, timeout=3600,
+            )
+            if proc.returncode != 0:
+                return make_check(
+                    "generated_sources", GENERATED_SOURCES_TITLE, FAIL,
+                    detail=(
+                        "the bridge failed on the committed sources (rc=%d): %s"
+                        % (proc.returncode, (proc.stderr or proc.stdout).strip()[-600:])
+                    ),
+                    evidence=evidence,
+                )
+            status = _git(worktree, "status", "--short", "--", "src")
+            if status.returncode != 0:
+                return make_check(
+                    "generated_sources", GENERATED_SOURCES_TITLE, FAIL,
+                    detail=f"git status failed in the throwaway worktree: {status.stderr.strip()[:300]}",
+                    evidence=evidence,
+                )
+        finally:
+            _git(root, "worktree", "remove", "--force", str(worktree))
+
+    dirty = [line.strip() for line in status.stdout.splitlines() if line.strip()]
+    evidence["dirty"] = dirty[:40]
+    evidence["dirty_count"] = len(dirty)
+    if dirty:
+        names = ", ".join(line.split()[-1] for line in dirty[:10])
+        return make_check(
+            "generated_sources", GENERATED_SOURCES_TITLE, FAIL,
+            detail=(
+                f"a configure-time run of the bridge changes {len(dirty)} committed source "
+                f"file(s), so the bodies the build executes are not the bodies in the tree: "
+                f"{names}"
+                + (" ..." if len(dirty) > 10 else "")
+                + " - commit the generated form, or stop generating into src/"
+            ),
+            evidence=evidence,
+        )
+    return make_check(
+        "generated_sources", GENERATED_SOURCES_TITLE, PASS,
+        detail="regenerating from the committed sources left src/ unchanged",
+        evidence=evidence,
+    )
+
+
 def check_registration(root: Path, rows: list[dict]):
     tests_dir = root / "tests"
     test_files = []
@@ -1721,6 +1823,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
     if scope in ("live", "all"):
         exe_ok = exe_check["status"] == PASS
         igi1_ok = igi1_check["status"] == PASS
+        checks.append(check_generated_sources(root, exe, tools_root))
         diff_check = check_differential(root, exe_ok, igi1_ok, pytest_targets, report_dir)
         evidence_check = check_manifest_retail_evidence(root, rows, run_started)
         checks.extend([evidence_check, diff_check])
