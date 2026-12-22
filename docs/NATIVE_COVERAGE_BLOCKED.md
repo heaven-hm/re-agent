@@ -10,10 +10,10 @@ and never reported as a skip.
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256
 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`.
 
-**Blocked: 9 natives.** Every one of them is excluded for a mechanical reason that
+**Blocked: 3 natives.** Every one of them is excluded for a mechanical reason that
 can be re-checked with the command shown; none of them is "probably fine".
 
-## Blocked by a non-active callee (7)
+## Blocked by a non-active callee (1)
 
 The src side of a differential would execute our C11 body for the callee while the
 Unicorn oracle executes the retail x86 body for it. That is a comparison between
@@ -24,12 +24,6 @@ activated.
 
 | Native | VA | Blocking callee | Callee VA | Callee state |
 | --- | --- | --- | --- | --- |
-| `ParamBool8_Parse` | 0x004F0500 | `Script_GetArgInt` | 0x004B8A20 | not an active native |
-| `ParamInt16_Parse` | 0x004F0110 | `Script_GetArgInt` | 0x004B8A20 | not an active native |
-| `ParamInt32_Parse` | 0x004F00B0 | `Script_GetArgInt` | 0x004B8A20 | not an active native |
-| `ParamString16_Parse` | 0x004F0350 | `Script_GetArgString` | 0x004B8A80 | not an active native |
-| `ParamString32_Parse` | 0x004F03A0 | `Script_GetArgString` | 0x004B8A80 | not an active native |
-| `ParamString256_Parse` | 0x004F0400 | `Script_GetArgString` | 0x004B8A80 | not an active native |
 | `StatusMessageScreen_Delete` | 0x00486010 | `StatusMessageScreen_RemoveLine` | — | not an active native |
 
 Repro (no output means the callee is not in the active set):
@@ -39,9 +33,12 @@ rg -n 'src/script/Script_GetArgInt\.c|src/script/Script_GetArgString\.c|src/menu
    build/gen/active_src_files.txt
 ```
 
-IGI-RE fakes `0x4B8A20` and `0x4B8A80` on both sides (`tests/test_level_param.py`,
-`make_emu`), which is why their `Param*_Parse` cases work upstream and ours cannot
-yet. Recorded in `docs/IGI_RE_TEST_REUSE.md`.
+The `Param*_Parse` family used to sit in this table behind `Script_GetArgInt` and
+`Script_GetArgString`. Both accessors had been recovered wrongly (`return 0` instead
+of the callee's value), which `tools/gen_src_bridge.py` rejected as
+`misdecompiled-ret-eax`; with the return restored from disassembly they are active
+natives and the six `Param*_Parse` natives now have passing differential tests, so
+they are no longer listed here.
 
 ## Blocked by allocator-state modelling (2)
 
@@ -79,6 +76,12 @@ input: signal_10`, and the same for `seed=0x0`. The C11 side faults inside
 comparison is never reached. That is the recorded state, not a passing test.
 
 ## What is *not* blocked
+
+`Script_GetArgInt` (0x004B8A20) and `Script_GetArgString` (0x004B8A80) are covered,
+and so are the six `Param*_Parse` natives that were blocked behind them:
+`ParamBool8_Parse` 0x004F0500, `ParamInt16_Parse` 0x004F0110, `ParamInt32_Parse`
+0x004F00B0, `ParamString16_Parse` 0x004F0350, `ParamString32_Parse` 0x004F03A0,
+`ParamString256_Parse` 0x004F0400.
 
 Everything else in the batch-1 and batch-2 scope is covered and measured:
 `ComputerMenu_GetButtons`, `ComputerMenu_GetPressed`, `ComputerMenu_GetPanel`,
