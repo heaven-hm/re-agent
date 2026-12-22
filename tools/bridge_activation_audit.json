@@ -73,6 +73,22 @@
         "activation_hold_rejections": 30,
         "note": "releasing one hold activates exactly one native; the rule set is unchanged"
       }
+    },
+    {
+      "activating": true,
+      "branch": "feat/wave2-tasknote-free",
+      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop 208494b73 and at this branch after merging it",
+      "result": {
+        "baseline_develop_commit": "208494b73",
+        "baseline_active_on_develop": 1697,
+        "active_after": 1698,
+        "newly_active": [
+          "TaskNote_Free"
+        ],
+        "newly_rejected": [],
+        "activation_hold_rejections": 29,
+        "note": "releasing one hold activates exactly one native; the rule set is unchanged"
+      }
     }
   ],
   "records": {},
