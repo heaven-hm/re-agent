@@ -49852,6 +49852,70 @@
    "status": "INSUFFICIENT_EVIDENCE"
   },
   {
+   "symbol": "Human_SetGround",
+   "address": "0x00463640",
+   "module": "human",
+   "source": "src/human/Human_SetGround.c",
+   "signature": "void Human_SetGround(Human * human2, Task * task2)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Human_SetGround.py::test_Human_SetGround_clears_a_stale_ground_task"
+   ],
+   "test_files": [
+    "tests/native/test_Human_SetGround.py"
+   ],
+   "disassembly": "0x00463640: push esi; mov esi,[esp+8] (human); mov eax,[esi+0x768]; test eax,eax; je 0x463662; push eax; call TaskRef_Remove(0x401B20); add esp,4; mov [esi+0x768],0; mov eax,[esp+0xc] (task); test eax,eax; je 0x463679; push eax; call TaskRef_Add(0x401AE0); add esp,4; mov [esi+0x768],eax; pop esi; ret",
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "eflags": false
+   },
+   "dependencies": {
+    "TaskRef_Remove": "0x00401B20 is an active native, and a fake replaces a callee only where the call goes through guest dispatch, so the C11 run calls the real TaskRef_Remove. It keys its registry by the pointer-slot address (mov ecx,[esp+4]; mov ecx,[esi+ecx], esi = [0x00567C4C]), so the fixture seeds 0x00567C38/0x00567C3C/0x00567C40/0x00567C48/0x00567C4C through tests/fixtures/task_ref.py. Reference counting is a dependency, not the behaviour under test (AGENTS.md section 5.4), and it is compared as part of the call effect, not mocked away."
+   },
+   "defect_fixed": "none: the recovered body already matches the retail instructions",
+   "mutations": [
+    {
+     "body": "if (0) {  /* skip the free-and-clear branch */",
+     "observed": "mem@020007C8(src=02000010, retail=00000000) - the ground-task field is never cleared",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "human + 0x76c instead of human + 0x768",
+     "observed": "mem@020007C8(src=02000010, retail=00000000) - reads and clears the wrong slot",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "reviewer": null,
+    "accepted": false,
+    "review_pending": true,
+    "note": "implemented and measured by Particle-1 (Capy agent, gate lane); per AGENTS.md section 11 an implementation agent cannot approve its own function, so this record carries the differential and mutation evidence and waits for independent review before it is called VERIFIED",
+    "reviewed_at": "2026-12-22",
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00463640 with a guest object holding a stale ground-task reference; the same call is compared against the recompiled guest body through igi1 DIFF",
+    "fixture_provenance": "tests/native/test_Human_SetGround.py declares the object with tests/fixtures/guest_layout.py (0x800-byte human, field at 0x768 set to a 0x40-byte task object, zeroed tail) and seeds the task-reference registry the real callee reads with tests/fixtures/task_ref.py",
+    "observables": [
+     "eax against retail (ret_mask 0xffffffff)",
+     "the ground-task field at human+0x768",
+     "the task-reference registry live count",
+     "the guest memory around the human and task objects (effect window)"
+    ],
+    "side_effects": [
+     "TaskRef_Remove on the stale reference",
+     "the field cleared to zero"
+    ],
+    "limitations": [
+     "The reassign branch is not covered: TaskRef_Add (0x00401AE0) is not an active native, so on the C11 side that callee would be guest-executed and the comparison would measure the fallback.",
+     "Only the ground-task field, the registry count and the returned eax are compared; the rest of the 0x800-byte human object is only checked through the effect window."
+    ]
+   },
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
    "symbol": "HumanViewCam",
    "address": "0x00463760",
    "module": "human",
@@ -137181,6 +137245,74 @@
    ],
    "reasons": [],
    "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "TaskNote_Free",
+   "address": "0x004F0C90",
+   "module": "qtask",
+   "source": "src/qtask/TaskNote_Free.c",
+   "signature": "void TaskNote_Free(TaskNote * taskNote)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TaskNote_Free.py::test_TaskNote_Free_drops_the_ref_unlinks_then_frees"
+   ],
+   "test_files": [
+    "tests/native/test_TaskNote_Free.py"
+   ],
+   "disassembly": "0x004F0C90: push esi; mov esi,[esp+8] (note); mov eax,[esi+8]; push eax; call TaskRef_Remove(0x401B20); push esi; call List_Remove(0x4AF960); push esi; call Mem_Free(0x4B0D10); add esp,0xc; pop esi; ret -- the reference slot at note+8 is read but never cleared, and the three calls run in that order",
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "eflags": false
+   },
+   "dependencies": {
+    "TaskRef_Remove": "active native (0x00401B20). A fake replaces a callee only where the call goes through guest dispatch, so the C11 body calls the real function; it keys its registry by the pointer-slot address (mov ecx,[esp+4]; mov ecx,[esi+ecx], esi = [0x00567C4C]), so the fixture seeds 0x00567C38/3C/40/48/4C through tests/fixtures/task_ref.py. Reference counting is a dependency, not the behaviour under test (AGENTS.md section 5.4).",
+    "List_Remove": "active native (0x004AF960), faked on the guest side and executed for real on ours; unlinking is covered by its own record, and this fixture links both the note and its Mem_Alloc block into a dynamically allocated sentinel so the real body walks live memory.",
+    "Mem_Free": "active native (0x004B0D10), executed for real on our side against a real Mem_Alloc block prefix (base + 0x1C user pointer, block base at user-4); only the CRT free it calls is faked, because crt_free is not a native and the harness heap is not the guest allocator."
+   },
+   "defect_fixed": "none: the recovered body already matches the retail instructions",
+   "mutations": [
+    {
+     "body": "return; straight after rt_native_method_enter (empty body)",
+     "observed": "memory @02000010 differs src=6400000260000002 x86=0000000000000000",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "Mem_Free call removed",
+     "observed": "memory @02000010 differs src=6400000260000002 x86=0000000000000000",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "reviewer": null,
+    "accepted": false,
+    "review_pending": true,
+    "note": "implemented and measured by Particle-1 (Capy agent, gate lane); per AGENTS.md section 11 an implementation agent cannot approve its own function, so this record carries the differential and mutation evidence and waits for independent review before it is called VERIFIED",
+    "reviewed_at": "2026-12-22",
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0C90 with the same note object and the CRT free faked on both sides; the same call is compared against the recompiled guest body through igi1 DIFF",
+    "fixture_provenance": "tests/native/test_TaskNote_Free.py builds the note with tests/fixtures/mem_block.py (real Mem_Alloc prefix), links the note and its block into a dynamically allocated sentinel, puts a real 0x20-byte task object at note+8, and seeds the registry that the real TaskRef_Remove reads with tests/fixtures/task_ref.py; the declaration and the callee-state requirement are expressed through tests/fixtures/guest_layout.py dependency()/checked().",
+    "observables": [
+     "eax against retail (ret_mask 0xffffffff)",
+     "the note object and its reference field",
+     "the task-reference registry live count",
+     "the crt_free call log (same argument on both sides)",
+     "guest memory around the objects (effect window)"
+    ],
+    "side_effects": [
+     "TaskRef_Remove on the reference at note+8",
+     "List_Remove unlinking the note",
+     "Mem_Free returning the block and calling crt_free"
+    ],
+    "limitations": [
+     "The note's block is removed from a synthetic sentinel list, not from the live allocator list, so the allocator's own bookkeeping globals are not part of the comparison.",
+     "Only the note object, the reference field, the registry count and the faked call log are compared; the rest of the allocator state is outside this native."
+    ]
+   },
    "status": "INSUFFICIENT_EVIDENCE"
   },
   {
