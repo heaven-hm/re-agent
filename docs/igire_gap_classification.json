@@ -2,12 +2,12 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "summary": {
   "count": 1102,
-  "with_passing_retail_comparison": 860,
-  "without_passing_retail_comparison": 242,
-  "without_dedicated_test_file": 257,
+  "with_passing_retail_comparison": 864,
+  "without_passing_retail_comparison": 238,
+  "without_dedicated_test_file": 253,
   "classes": {
-   "PARTIALLY_TESTED": 240,
-   "DIFFERENTIALLY_TESTED": 860,
+   "PARTIALLY_TESTED": 236,
+   "DIFFERENTIALLY_TESTED": 864,
    "NO_TEST": 2
   }
  },
@@ -42,10 +42,10 @@
   },
   {
    "name": "AIDetection_Remove",
-   "classification": "DIFFERENTIALLY_TESTED",
-   "ledger_status": "oracle_verified",
-   "retail_oracle_ok": true,
-   "retail_oracle_tests": "tests/native/test_AIDetection_Remove.py"
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "fault",
+   "retail_oracle_ok": false,
+   "retail_oracle_tests": "tests/native/test_ai.py"
   },
   {
    "name": "AIDetection_Shutdown",
@@ -287,10 +287,10 @@
   },
   {
    "name": "AnimData_ArgCount",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_AnimData_ArgCount.py"
   },
   {
    "name": "AnimData_GetSize",
@@ -343,10 +343,10 @@
   },
   {
    "name": "AnimSound_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_AnimSound_Parse.py"
   },
   {
    "name": "AnimTask_Close",
@@ -2856,10 +2856,10 @@
   },
   {
    "name": "GunFlame_DeleteHandler",
-   "classification": "DIFFERENTIALLY_TESTED",
-   "ledger_status": "oracle_verified",
-   "retail_oracle_ok": true,
-   "retail_oracle_tests": "tests/native/test_GunFlame_DeleteHandler.py"
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "fault",
+   "retail_oracle_ok": false,
+   "retail_oracle_tests": "tests/native/test_weapon.py"
   },
   {
    "name": "GunHolder_Destroy",
@@ -4746,10 +4746,10 @@
   },
   {
    "name": "ParamBool8_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ParamBool8_Parse.py"
   },
   {
    "name": "ParamBool8_Paste",
@@ -4809,10 +4809,10 @@
   },
   {
    "name": "ParamInt16_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ParamInt16_Parse.py"
   },
   {
    "name": "ParamInt16_Paste",
@@ -4823,10 +4823,10 @@
   },
   {
    "name": "ParamInt32_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ParamInt32_Parse.py"
   },
   {
    "name": "ParamQTaskNote_Size",
@@ -4879,24 +4879,24 @@
   },
   {
    "name": "ParamString16_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ParamString16_Parse.py"
   },
   {
    "name": "ParamString256_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ParamString256_Parse.py"
   },
   {
    "name": "ParamString32_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ParamString32_Parse.py"
   },
   {
    "name": "Param_Close",
@@ -6349,10 +6349,10 @@
   },
   {
    "name": "SoundSysDef_Delete",
-   "classification": "DIFFERENTIALLY_TESTED",
-   "ledger_status": "oracle_verified",
-   "retail_oracle_ok": true,
-   "retail_oracle_tests": "tests/native/test_SoundSysDef_Delete.py"
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "fault",
+   "retail_oracle_ok": false,
+   "retail_oracle_tests": "tests/native/test_sound.py"
   },
   {
    "name": "SoundSys_NewController",
@@ -6461,10 +6461,10 @@
   },
   {
    "name": "Sound_RemoveTask",
-   "classification": "DIFFERENTIALLY_TESTED",
-   "ledger_status": "oracle_verified",
-   "retail_oracle_ok": true,
-   "retail_oracle_tests": "tests/native/test_Sound_RemoveTask.py"
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "fault",
+   "retail_oracle_ok": false,
+   "retail_oracle_tests": "tests/native/test_sound.py"
   },
   {
    "name": "Sound_SetRate",
@@ -6510,17 +6510,17 @@
   },
   {
    "name": "SplinePathGuide_Create",
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_SplinePathGuide_Create.py"
+  },
+  {
+   "name": "SplinePathGuide_Delete",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "fault",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_anim.py"
-  },
-  {
-   "name": "SplinePathGuide_Delete",
-   "classification": "DIFFERENTIALLY_TESTED",
-   "ledger_status": "oracle_verified",
-   "retail_oracle_ok": true,
-   "retail_oracle_tests": "tests/native/test_SplinePathGuide_Delete.py"
   },
   {
    "name": "SplinePathGuide_GetParamTable",

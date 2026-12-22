@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `fix/qtasklist-remove-pointer-form` at `d03c23603` - d03c23603 Merge pull request #53 from heaven-hm/feat/script-symbol-differentiation
-**Integration base:** `origin/develop` at `780daad85` (merge-base `d03c23603`)
+**Branch:** branch `test/anim-coverage-batch3` at `d4b17f6d1` - d4b17f6d1 Merge remote-tracking branch 'origin/develop' into test/anim-coverage-batch3
+**Integration base:** `origin/develop` at `780daad85` (merge-base `780daad85`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,17 +11,17 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 1693 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 1694 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 183 (183 names, 183 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 1553 | tree |
+| `tests/native/test_*.py` files | 1558 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 47 | tree |
-| Test modules reaching the retail oracle | 1627 of 1660 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 1632 of 1665 | static scan of oracle entry points |
 
 ### Last full-suite session
 
-- `8774` cases: **7266 passed**, 0 failed, 1508 skipped (1664 modules).
+- `8781` cases: **7300 passed**, 0 failed, 1481 skipped (1669 modules).
 - Source: the `--junit-xml` report passed to this generator for the run above.
 
 ## Verified manifests: what actually backs each entry
@@ -41,23 +41,23 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 | Class | Count | Meaning |
 |---|---:|---|
-| DIFFERENTIALLY_TESTED | 860 | last session recorded a passing retail oracle comparison |
-| PARTIALLY_TESTED | 240 | a test references the native, but no passing retail comparison was recorded |
+| DIFFERENTIALLY_TESTED | 864 | last session recorded a passing retail oracle comparison |
+| PARTIALLY_TESTED | 236 | a test references the native, but no passing retail comparison was recorded |
 | NO_TEST | 2 | no dedicated file and no reference from an oracle-reaching module |
 | **Total** | **1102** | campaign list |
 
 `docs/igire_gap_classification.json` carries the per-name classification; `docs/igire_test_audit.json` carries the same entries with their ledger status.
 
-- Targets with their own `tests/native/test_<Name>.py`: **845**; without: **257** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
-- Those 257 gap targets: DIFFERENTIALLY_TESTED 16, NO_TEST 2, PARTIALLY_TESTED 239; with a passing retail comparison anywhere: **16**.
+- Targets with their own `tests/native/test_<Name>.py`: **849**; without: **253** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
+- Those 253 gap targets: DIFFERENTIALLY_TESTED 16, NO_TEST 2, PARTIALLY_TESTED 235; with a passing retail comparison anywhere: **16**.
 
-- Targets with a passing retail-verified execution anywhere: **860 / 1102**; without: **242** (named in the JSON ledger).
+- Targets with a passing retail-verified execution anywhere: **864 / 1102**; without: **238** (named in the JSON ledger).
 
 ## Documented limits (recorded, not fixed)
 
-1. **257 campaign targets have no dedicated test.** 242 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
+1. **253 campaign targets have no dedicated test.** 238 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **254 of 1693 active hooks have no passing retail comparison** in the last recorded session: 1439 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **250 of 1694 active hooks have no passing retail comparison** in the last recorded session: 1444 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -91,28 +91,15 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 ## Files present on the integration base and absent here
 
-9 test files exist on the integration base and are absent from this branch: **8** per-function native tests and **1** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
-
-| File | Kind | Introduced on base by |
-|---|---|---|
-| `tests/native/test_ParamBool8_Parse.py` | per-function test | 1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives |
-| `tests/native/test_ParamInt16_Parse.py` | per-function test | 1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives |
-| `tests/native/test_ParamInt32_Parse.py` | per-function test | 1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives |
-| `tests/native/test_ParamString16_Parse.py` | per-function test | 1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives |
-| `tests/native/test_ParamString256_Parse.py` | per-function test | 1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives |
-| `tests/native/test_ParamString32_Parse.py` | per-function test | 1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives |
-| `tests/native/test_Script_GetArgInt.py` | per-function test | 1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives |
-| `tests/native/test_Script_GetArgString.py` | per-function test | 1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives |
-| `tests/param_fixtures.py` | test module | 1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives |
-
+None: every test file that exists on the integration base exists here too (measured with `git diff --diff-filter=D <base> HEAD -- tests/`). A file that disappears from the base branch will be listed here with its reason.
 ## Test modules in this tree
 
 | Directory | modules | with test functions | reaching retail oracle |
 |---|---:|---:|---:|
 | `(root)` | 47 | 47 | 22 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 1553 | 1553 | 1545 |
-| **total** | **1660** | **1660** | **1627** |
+| `native` | 1558 | 1558 | 1550 |
+| **total** | **1665** | **1665** | **1632** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -181,7 +168,6 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_AIDetection_GetEvent0.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_GetEvent1.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_GetEvent2.py` | 1 | 1 | yes |
-| `tests/native/test_AIDetection_Remove.py` | 1 | 1 | yes |
 | `tests/native/test_AIEvent_GetCurrent.py` | 1 | 1 | yes |
 | `tests/native/test_AIGraph_AllocRoutes.py` | 1 | 1 | yes |
 | `tests/native/test_AIGraph_ClearRoutes.py` | 1 | 1 | yes |
@@ -232,6 +218,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_AnimCam_GetInputInfo.py` | 1 | 1 | yes |
 | `tests/native/test_AnimCam_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_AnimCam_GetStateSize.py` | 1 | 1 | yes |
+| `tests/native/test_AnimData_ArgCount.py` | 1 | 1 | yes |
 | `tests/native/test_AnimData_GetSize.py` | 1 | 1 | yes |
 | `tests/native/test_AnimData_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_AnimObj_Close.py` | 1 | 1 | yes |
@@ -239,6 +226,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_AnimObj_GetStateSize.py` | 1 | 1 | yes |
 | `tests/native/test_AnimSound_Close.py` | 1 | 1 | yes |
 | `tests/native/test_AnimSound_GetSize.py` | 1 | 1 | yes |
+| `tests/native/test_AnimSound_Parse.py` | 1 | 1 | yes |
 | `tests/native/test_AnimTask_Create.py` | 1 | 1 | yes |
 | `tests/native/test_AnimTask_GetList.py` | 1 | 4 | yes |
 | `tests/native/test_AnimTask_GetParams.py` | 1 | 1 | yes |
@@ -718,7 +706,6 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_GuardGenerator_FreeTree.py` | 1 | 1 | yes |
 | `tests/native/test_GuardGenerator_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_GuardGenerator_GetType.py` | 1 | 1 | yes |
-| `tests/native/test_GunFlame_DeleteHandler.py` | 1 | 1 | yes |
 | `tests/native/test_GunHolder_GetDetection.py` | 1 | 1 | yes |
 | `tests/native/test_GunHolder_GetList.py` | 1 | 1 | yes |
 | `tests/native/test_GunHolder_GetParams.py` | 1 | 1 | yes |
@@ -1067,6 +1054,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Param32_Copy.py` | 1 | 1 | yes |
 | `tests/native/test_Param32_Paste.py` | 1 | 1 | yes |
 | `tests/native/test_ParamBool8_Copy.py` | 1 | 1 | yes |
+| `tests/native/test_ParamBool8_Parse.py` | 1 | 1 | yes |
 | `tests/native/test_ParamBool8_Paste.py` | 1 | 1 | yes |
 | `tests/native/test_ParamCursor_Need.py` | 1 | 1 | yes |
 | `tests/native/test_ParamEnum_FreeTypes.py` | 1 | 1 | yes |
@@ -1078,8 +1066,10 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_ParamGraphEnvelope_Paste.py` | 1 | 2 | yes |
 | `tests/native/test_ParamGraphEnvelope_Size.py` | 1 | 1 | yes |
 | `tests/native/test_ParamInt16_Copy.py` | 1 | 1 | yes |
+| `tests/native/test_ParamInt16_Parse.py` | 1 | 1 | yes |
 | `tests/native/test_ParamInt16_Paste.py` | 1 | 1 | yes |
 | `tests/native/test_ParamInt16_Size.py` | 1 | 1 | yes |
+| `tests/native/test_ParamInt32_Parse.py` | 1 | 1 | yes |
 | `tests/native/test_ParamOp_ArgCount.py` | 1 | 1 | yes |
 | `tests/native/test_ParamOp_Copy.py` | 1 | 1 | yes |
 | `tests/native/test_ParamOp_Format.py` | 1 | 1 | yes |
@@ -1100,6 +1090,9 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_ParamReal64x3_Copy.py` | 1 | 2 | yes |
 | `tests/native/test_ParamReal64x3_Paste.py` | 1 | 2 | yes |
 | `tests/native/test_ParamReal64x3_Size.py` | 1 | 1 | yes |
+| `tests/native/test_ParamString16_Parse.py` | 1 | 1 | yes |
+| `tests/native/test_ParamString256_Parse.py` | 1 | 1 | yes |
+| `tests/native/test_ParamString32_Parse.py` | 1 | 1 | yes |
 | `tests/native/test_ParamString_Paste.py` | 1 | 1 | yes |
 | `tests/native/test_ParamString_Size.py` | 1 | 1 | yes |
 | `tests/native/test_ParamType_Free.py` | 1 | 4 | yes |
@@ -1207,7 +1200,6 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_QObj_Open.py` | 1 | 1 | no |
 | `tests/native/test_QObj_SetRenderData.py` | 1 | 1 | yes |
 | `tests/native/test_QTaskList_Free.py` | 1 | 1 | yes |
-| `tests/native/test_QTaskList_Remove.py` | 1 | 1 | yes |
 | `tests/native/test_QVertex_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_QVertex_ShutdownDriver.py` | 1 | 1 | yes |
 | `tests/native/test_QscGen_WriteOpcode.py` | 1 | 1 | yes |
@@ -1303,6 +1295,8 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Screen_GetFrame.py` | 1 | 1 | yes |
 | `tests/native/test_Screen_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Script_AllocRefs.py` | 1 | 1 | yes |
+| `tests/native/test_Script_GetArgInt.py` | 1 | 1 | yes |
+| `tests/native/test_Script_GetArgString.py` | 1 | 1 | yes |
 | `tests/native/test_Script_GetSymbolTable.py` | 1 | 1 | yes |
 | `tests/native/test_Script_HasArg.py` | 1 | 1 | yes |
 | `tests/native/test_Script_PopWarningLevel.py` | 1 | 5 | yes |
@@ -1382,7 +1376,6 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_SoundManager_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SoundManager_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SoundParams_InitBasic.py` | 1 | 1 | yes |
-| `tests/native/test_SoundSysDef_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysMicrophone_GetPlayEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_Find.py` | 1 | 1 | no |
 | `tests/native/test_Sound_GetDurationEvent.py` | 1 | 1 | yes |
@@ -1402,7 +1395,6 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_Sound_HashName.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_InitLists.py` | 1 | 3 | yes |
 | `tests/native/test_Sound_IsReady.py` | 1 | 1 | yes |
-| `tests/native/test_Sound_RemoveTask.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_SetRate.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_SetUnusedOff.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_SetUpdateRate.py` | 1 | 1 | yes |
@@ -1414,7 +1406,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_SplineObjWaypoint_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SplineObj_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SplineObj_GetParams.py` | 1 | 1 | yes |
-| `tests/native/test_SplinePathGuide_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_SplinePathGuide_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePathGuide_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePathNode_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePath_Close.py` | 1 | 1 | yes |

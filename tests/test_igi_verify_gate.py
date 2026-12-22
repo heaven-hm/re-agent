@@ -761,12 +761,52 @@ def _commit(tmp_path: Path, message: str) -> str:
     return _git(tmp_path, "rev-parse", "HEAD")
 
 
+DIFFERENTIAL_TEST = "def test_Thing_New(h):\n    h.check(\"Thing_New\")\n"
 NATIVE_BASE = """/* decompiled function 004014E0 */
 int Thing_New(void)
 {
   return 1;
 }
 """
+
+
+def _tree_script(root: Path, body: str) -> None:
+    script = root / "tools" / "verify_sources.py"
+    script.parent.mkdir(parents=True, exist_ok=True)
+    script.write_text(body)
+
+
+def test_check_tree_prefers_the_trusted_tools_root(tmp_path):
+    """A pull request's copy of the helper must not judge the pull request."""
+    root = tmp_path / "review"
+    trusted = tmp_path / "base"
+    _tree_script(root, "import sys\nsys.exit(1)\n")
+    _tree_script(trusted, "import sys\nprint('trusted helper ran')\nsys.exit(0)\n")
+
+    check = igi.check_tree(root, tools_root=trusted)
+    assert check["status"] == igi.PASS, check["detail"]
+    assert "trusted helper ran" in check["detail"]
+
+    untrusted = igi.check_tree(root)
+    assert untrusted["status"] == igi.FAIL, untrusted["detail"]
+
+
+def test_check_tree_hands_the_helper_the_tree_under_review(tmp_path):
+    root = tmp_path / "review"
+    trusted = tmp_path / "base"
+    _tree_script(root, "import sys\nsys.exit(2)\n")
+    (trusted / "tools").mkdir(parents=True)
+    _tree_script(
+        trusted,
+        "import sys\nroot = None\nfor i, a in enumerate(sys.argv):\n"
+        "    if a == '--root':\n        root = sys.argv[i + 1]\n"
+        "print('root ' + str(root))\n"
+        "sys.exit(0 if root and root.endswith('review') else 1)\n",
+    )
+
+    check = igi.check_tree(root, tools_root=trusted)
+    assert check["status"] == igi.PASS, check["detail"]
+    assert "review" in check["detail"]
 
 
 def test_native_safety_flags_a_new_native_without_proof(tmp_path):
@@ -789,7 +829,7 @@ def test_native_safety_passes_with_a_collected_test_and_evidence(tmp_path):
     )
     test = tmp_path / "tests" / "native" / "test_Thing_New.py"
     test.parent.mkdir(parents=True, exist_ok=True)
-    test.write_text("def test_Thing_New():\n    assert True\n")
+    test.write_text(DIFFERENTIAL_TEST)
     _write_index(tmp_path, ["Thing_New"])
     _commit(tmp_path, "native change with test and evidence")
 
@@ -811,6 +851,165 @@ def test_native_safety_ignores_provenance_only_edits(tmp_path):
     check = igi.check_native_safety(tmp_path, base)
     assert check["status"] == igi.PASS, check["detail"]
     assert check["evidence"]["changed"] == []
+
+
+HOOK_LINE = '  rt_native_method_enter(0x004014E0u, "Thing_New", 0u);\n'
+AUDIT = {"schema": 1, "records": {"Thing_New": {"address": "0x004014E0", "activated_by": "bridge rule change"}}}
+
+
+def test_activation_state_sees_a_newly_committed_hook(tmp_path):
+    """The active set is read from committed hooks, not only from changed files."""
+    base = _git_repo(tmp_path, {"src/thing/Thing_New.c": NATIVE_BASE})
+    (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
+        NATIVE_BASE.replace("{\n", "{\n" + HOOK_LINE)
+    )
+    _commit(tmp_path, "activate a native")
+
+    state = igi.activation_state(tmp_path, base)
+    assert state["hooks"] == ["Thing_New"]
+    assert state["bridge_changed"] is False
+
+
+def test_native_safety_flags_a_bridge_rule_change_without_a_measured_audit(tmp_path):
+    """A rule change activates natives without touching src/: it must be measured."""
+    base = _git_repo(tmp_path, {"tools/gen_src_bridge.py": "RULES_V1 = 1\n"})
+    (tmp_path / "tools" / "gen_src_bridge.py").write_text("RULES_V2 = 2\n")
+    _commit(tmp_path, "bridge rule change")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.FAIL, check["detail"]
+    assert "measured activation audit" in check["detail"]
+
+
+def test_native_safety_accepts_a_measured_audit_of_zero_activations(tmp_path):
+    """A rule that only rejects still records its measurement.
+
+    The audit may change without adding records: "this rule activates nothing" is
+    an auditable outcome, so a touched audit file counts as the measurement.
+    """
+    base = _git_repo(tmp_path, {"tools/gen_src_bridge.py": "RULES_V1 = 1\n"})
+    (tmp_path / "tools" / "gen_src_bridge.py").write_text("RULES_V2 = 2\n")
+    (tmp_path / "tools" / "bridge_activation_audit.json").write_text(
+        json.dumps({"schema": 1, "activating": False, "records": {}})
+    )
+    _commit(tmp_path, "rejecting rule with a measured audit of zero activations")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.PASS, check["detail"]
+    assert check["evidence"]["newly_active"] == []
+    assert check["evidence"]["activation_routes"]["activation_audit_updated"] is True
+
+
+def test_native_safety_names_natives_the_audit_declares_newly_active(tmp_path):
+    base = _git_repo(tmp_path, {"tools/gen_src_bridge.py": "RULES_V1 = 1\n"})
+    (tmp_path / "tools" / "gen_src_bridge.py").write_text("RULES_V2 = 2\n")
+    (tmp_path / "tools" / "bridge_activation_audit.json").write_text(json.dumps(AUDIT))
+    _commit(tmp_path, "bridge rule change with a measured audit")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.FAIL, check["detail"]
+    assert check["evidence"]["newly_active"] == ["Thing_New"]
+    assert "Thing_New (newly active)" in check["detail"]
+    assert "no dedicated differential test" in check["detail"]
+
+
+def test_native_safety_passes_when_newly_active_natives_carry_proof(tmp_path):
+    base = _git_repo(tmp_path, {"tools/gen_src_bridge.py": "RULES_V1 = 1\n"})
+    (tmp_path / "tools" / "gen_src_bridge.py").write_text("RULES_V2 = 2\n")
+    (tmp_path / "tools" / "bridge_activation_audit.json").write_text(json.dumps(AUDIT))
+    test = tmp_path / "tests" / "native" / "test_Thing_New.py"
+    test.parent.mkdir(parents=True, exist_ok=True)
+    test.write_text(DIFFERENTIAL_TEST)
+    _write_index(tmp_path, ["Thing_New"])
+    _commit(tmp_path, "bridge rule change with audit and proof")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.PASS, check["detail"]
+    assert check["evidence"]["newly_active"] == ["Thing_New"]
+
+
+STAMPED_BLOCKED = (
+    "# BLOCKED\n\n## Thing_New \u2014 0x004014E0 \u2014 BLOCKED\n\n"
+    "- **Status:** BLOCKED (not a verified claim).\n"
+    "- **Why:** the retail callee reads allocator state the oracle does not model.\n"
+    "- **Phase:** oracle\n"
+    "- **Repro:** `python3 tools/probe_blocked_manifests.py`\n"
+    "- **Reviewed-by:** reviewer-two\n"
+)
+
+
+def _native_change_with_test(tmp_path, body: str) -> str:
+    base = _git_repo(tmp_path, {"src/thing/Thing_New.c": NATIVE_BASE})
+    (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
+        NATIVE_BASE.replace("return 1;", "return 2;")
+    )
+    test = tmp_path / "tests" / "native" / "test_Thing_New.py"
+    test.parent.mkdir(parents=True, exist_ok=True)
+    test.write_text(body)
+    return base
+
+
+def test_native_safety_rejects_a_test_that_declares_itself_non_differential(tmp_path):
+    base = _native_change_with_test(
+        tmp_path,
+        '"""Generated stub: this is not a differential test."""\n'
+        "def test_Thing_New(h):\n    h.check(\"Thing_New\")\n",
+    )
+    _write_index(tmp_path, ["Thing_New"])
+    _commit(tmp_path, "stub test")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.FAIL, check["detail"]
+    assert "declares itself non-differential" in check["detail"]
+
+
+def test_native_safety_rejects_a_test_that_never_runs_the_harness(tmp_path):
+    base = _native_change_with_test(tmp_path, "def test_Thing_New():\n    assert True\n")
+    _write_index(tmp_path, ["Thing_New"])
+    _commit(tmp_path, "assertion-only test")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.FAIL, check["detail"]
+    assert "never runs the differential harness" in check["detail"]
+
+
+def test_native_safety_rejects_a_blocked_record_the_change_writes_for_itself(tmp_path):
+    base = _native_change_with_test(tmp_path, DIFFERENTIAL_TEST)
+    _write_blocked(tmp_path, "Thing_New", "0x004014E0", "no fixture yet")
+    _commit(tmp_path, "self-excuse")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.FAIL, check["detail"]
+    assert "cannot excuse the native it activates" in check["detail"]
+    assert check["evidence"]["blocked_added_by_this_change"] == ["Thing_New"]
+
+
+def test_native_safety_accepts_a_stamped_independent_blocked_record(tmp_path):
+    base = _native_change_with_test(tmp_path, DIFFERENTIAL_TEST)
+    blocked = tmp_path / BLOCKED_REL
+    blocked.parent.mkdir(parents=True, exist_ok=True)
+    blocked.write_text(STAMPED_BLOCKED)
+    _commit(tmp_path, "reviewed blocked record")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.PASS, check["detail"]
+
+
+def test_native_safety_accepts_a_blocked_record_that_already_existed_at_base(tmp_path):
+    base = _git_repo(tmp_path, {
+        "src/thing/Thing_New.c": NATIVE_BASE,
+        BLOCKED_REL: "# BLOCKED\n\n## Thing_New \u2014 0x004014E0 \u2014 BLOCKED\n\n- **Why:** no fixture yet.\n",
+    })
+    (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
+        NATIVE_BASE.replace("return 1;", "return 2;")
+    )
+    test = tmp_path / "tests" / "native" / "test_Thing_New.py"
+    test.parent.mkdir(parents=True, exist_ok=True)
+    test.write_text(DIFFERENTIAL_TEST)
+    _commit(tmp_path, "native change excused by a pre-existing record")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.PASS, check["detail"]
 
 
 def test_native_safety_without_a_base_ref_fails_closed(tmp_path):
