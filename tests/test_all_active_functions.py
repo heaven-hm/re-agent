@@ -57,6 +57,54 @@ def _modelled_setup(name, rng):
         items = entries + (0xC0FFEE00,) * (8 - len(entries))
         mem = {0x00B00000: _u32(len(entries)) + _u32(8) + _u32(*items)}
         return (0x00B00000, entries[1]), mem, {0x00B00000: 0x30}
+    # The six below were triaged as fixture gaps, not body defects: every one of them
+    # faults (signal_10) on the generic input because it dereferences a pointer the
+    # generic fixture never maps, and every one compares IDENTICAL once the structure
+    # it reads is seeded. The seeded values are deliberately non-zero and distinct, so
+    # a body that returns a constant instead of the field cannot pass.
+    #
+    # List_Remove: three nodes of {next +0x0, prev +0x4} with the middle one removed, so
+    # prev->next and next->prev are *different* fields of *different* nodes. A two-node
+    # ring where next == prev for the removed node survives an address mutation (both
+    # writes land in the same place), which is why the fixture keeps three distinct nodes.
+    if name == "List_Remove":
+        c, a, b = 0x00C05000, 0x00C05100, 0x00C05200
+        mem = {
+            a: _u32(b) + _u32(c),
+            b: _u32(b) + _u32(a),
+            c: _u32(a) + _u32(c),
+        }
+        return (a,), mem, {a: 8, b: 8, c: 8}
+    # GameScreen_GetView: returns GuestGameScreen.view at +0x24 (us_guest_types.h).
+    if name == "GameScreen_GetView":
+        screen = 0x00C00200
+        mem = {screen: bytes(0x24) + _u32(0x5EED1234)}
+        return (screen,), mem, {}
+    # Human_IsDead: returns GuestHuman.dead at +0xCF5, so the object spans 0xCF8 bytes.
+    if name == "Human_IsDead":
+        human = 0x00C00400
+        mem = {human: bytes(0xCF5) + b"\x01" + bytes(2)}
+        return (human,), mem, {}
+    # ModelLod_GetTexAnimCount: GuestModelLod.mesh at +0x0C -> GuestMesh.animCount at +0x10.
+    if name == "ModelLod_GetTexAnimCount":
+        lod, mesh = 0x00C02000, 0x00C02100
+        mem = {lod: bytes(0x0C) + _u32(mesh), mesh: bytes(0x10) + _u32(7)}
+        return (lod,), mem, {}
+    # PlayerXPHit: takes no argument; it reads the global at 0x0057BABC and dereferences
+    # +0xE1 of the object it points at, so both the global and that byte are seeded.
+    if name == "PlayerXPHit":
+        blob = 0x00C03000
+        mem = {0x0057BABC: _u32(blob), blob: bytes(0xE1) + b"\x01" + bytes(0x1F)}
+        return (), mem, {}
+    # PtrList_Add: GuestPtrList {count +0x08, capacity +0x0C, items +0x14}; appending one
+    # item must bump the count and write the item, both of which the watch covers.
+    if name == "PtrList_Add":
+        ptr_list, data = 0x00C04000, 0x00C04100
+        mem = {
+            ptr_list: bytes(8) + _u32(0) + _u32(4) + bytes(4) + _u32(0) * 4,
+            data: bytes(0x10),
+        }
+        return (ptr_list, data), mem, {ptr_list: 0x24}
     return None
 
 
