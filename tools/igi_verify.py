@@ -353,6 +353,199 @@ def load_declared_non_terminating(root: Path):
     return records, rel, ""
 
 
+ACCEPTED_RECORD_STATUSES = {"VERIFIED"}
+"""The only evidence-index statuses that stand for a changed or newly active native."""
+
+RET_MASK_HOLDS_REL = Path("tools") / "ret_mask_holds.txt"
+RET_MASK_NOTE_DIFFERENT = "measured: DIFFERENT"
+
+
+def load_ret_mask_holds(root: Path):
+    """Read the return-value-mask holds; ``(entries|None, rel, error)``.
+
+    ``{name: {"note": str, "source": Path|None}}``. An entry that does not resolve to
+    a source file is kept here so the check can name it instead of dropping it.
+    """
+    path = root / RET_MASK_HOLDS_REL
+    rel = str(_rel(root, path))
+    if not path.is_file():
+        return {}, rel, ""
+    try:
+        lines = path.read_text().splitlines()
+    except OSError as exc:
+        return None, rel, f"cannot read the holds: {exc}"
+    entries: dict[str, dict] = {}
+    for lineno, raw in enumerate(lines, 1):
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        parts = line.split(None, 1)
+        name = parts[0]
+        note = parts[1].strip() if len(parts) > 1 else ""
+        if name in entries:
+            return None, rel, f"{rel}:{lineno}: {name} is listed twice"
+        entries[name] = {"note": note, "source": None}
+    for name, entry in entries.items():
+        for src in (root / "src").glob(f"*/{name}.c"):
+            entry["source"] = src
+            break
+    return entries, rel, ""
+
+
+ZERO_LITERALS = {"0", "0x0", "0u", "0ul", "0ull", "NULL", "nullptr", "false"}
+GUEST_WRAPPERS = ("igi_ptr", "igi_guest_ptr", "igi_guest_addr")
+TYPE_GROUP = re.compile(r"^[A-Za-z_][\w\s\*]*$")
+
+
+def _matching_paren(text: str, open_index: int) -> int:
+    depth = 0
+    for index in range(open_index, len(text)):
+        depth += text[index] == "("
+        depth -= text[index] == ")"
+        if depth == 0:
+            return index
+    return -1
+
+
+def _wrap_group(text: str) -> tuple[str, str] | None:
+    """Split one leading parenthesised group off ``text``: ``(group, rest)``."""
+    if not text.startswith("("):
+        return None
+    close = _matching_paren(text, 0)
+    if close < 0:
+        return None
+    return text[1:close].strip(), text[close + 1:].strip()
+
+
+def _is_zero(expr: str) -> bool:
+    """Whether a generated return expression evaluates to zero."""
+    e = expr.strip()
+    for _ in range(32):
+        before = e
+        e = e.strip()
+        if e in ZERO_LITERALS:
+            return True
+        group = _wrap_group(e)
+        if group is not None:
+            inner, rest = group
+            if rest and TYPE_GROUP.fullmatch(inner):
+                # a cast: `(int)`, `(char *)`, `(LONG)`, `(uint32_t)`
+                e = rest
+                continue
+            if not rest:
+                e = inner
+                continue
+        for wrapper in GUEST_WRAPPERS:
+            if e.startswith(wrapper):
+                after = e[len(wrapper):].lstrip()
+                wrapped = _wrap_group(after)
+                if wrapped is not None and not wrapped[1]:
+                    e = wrapped[0]
+                    break
+        if e == before:
+            return False
+    return False
+
+
+def body_returns_only_zero(text: str, name: str) -> bool:
+    """Whether the committed body of ``name`` returns nothing but zero.
+
+    Generated bodies write zero through casts and pointer helpers
+    (``return (int)(0);``, ``return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr(0))));``),
+    so each return expression is peeled to its value before the test.
+    """
+    body = text.split("{", 1)[-1]
+    return all(_is_zero(expr) for expr in re.findall(r"\breturn\b([^;]*);", body))
+
+
+def check_ret_mask_holds(root: Path):
+    """A body may not shrink its own return-value comparison.
+
+    ``ret_mask = 0`` makes the harness stop comparing eax, so it may only come from a
+    declared ``void`` signature or from an entry in this file. The check keeps the list
+    honest in the only direction static evidence can: every entry must still describe a
+    native whose body returns nothing but zero, and a hold whose body has since started
+    returning a real value is stale -- the mask can go back to full and the return value
+    gets compared again.
+    """
+    title = "Every return-mask hold still describes a body that returns nothing but zero"
+    evidence = {"count_kind": "ret_mask_holds", "registry": str(RET_MASK_HOLDS_REL)}
+    entries, rel, error = load_ret_mask_holds(root)
+    evidence["registry"] = rel
+    if entries is None:
+        return make_check(
+            "ret_mask_holds", title, FAIL,
+            detail=f"the return-mask hold list {rel} cannot be used: {error}",
+            evidence=evidence,
+        )
+    if not entries:
+        return make_check(
+            "ret_mask_holds", title, PASS,
+            detail=f"no native is held out of the return-value comparison ({rel})",
+            evidence=evidence,
+        )
+    missing_source, not_zero, void_signature, reads_text = [], [], [], []
+    for name, entry in entries.items():
+        src = entry["source"]
+        if src is None:
+            missing_source.append(name)
+            continue
+        try:
+            text = src.read_text(errors="replace")
+        except OSError:
+            missing_source.append(name)
+            continue
+        signature = text.split("{", 1)[0]
+        if re.search(r"\bvoid\s+" + re.escape(name) + r"\s*\(", signature):
+            void_signature.append(name)
+            continue
+        if not body_returns_only_zero(text, name):
+            not_zero.append(name)
+    measured_different = sum(
+        1 for entry in entries.values() if RET_MASK_NOTE_DIFFERENT in entry["note"]
+    )
+    evidence.update({
+        "held": len(entries),
+        "measured_different": measured_different,
+        "missing_source": missing_source[:50],
+        "body_now_returns_a_value": not_zero[:50],
+        "void_signature_needs_no_hold": void_signature[:50],
+    })
+    problems = []
+    if missing_source:
+        problems.append("held with no source file in src/: " + ", ".join(missing_source[:8]))
+    if not_zero:
+        problems.append(
+            "the body now returns a value, so the hold is stale and the mask can go back to "
+            "full: " + ", ".join(not_zero[:8])
+        )
+    if void_signature:
+        problems.append(
+            "the signature declares void, so no hold is needed and the entry hides that fact: "
+            + ", ".join(void_signature[:8])
+        )
+    if problems:
+        return make_check(
+            "ret_mask_holds", title, FAIL,
+            detail=(
+                "; ".join(problems)
+                + ". A hold is the recorded decision not to compare a return value; it must keep "
+                  "describing the body it was taken for"
+            ),
+            evidence=evidence,
+        )
+    return make_check(
+        "ret_mask_holds", title, PASS,
+        detail=(
+            f"{len(entries)} native(s) hold a return-value comparison they do not make, "
+            f"{measured_different} of them measured DIFFERENT from retail when the mask was full; "
+            "each is an explicit recorded decision, and a new body that tries to shrink its own "
+            "comparison is rejected at bridge time"
+        ),
+        evidence=evidence,
+    )
+
+
 def check_declared_non_terminating(root: Path, rows: list[dict] | None = None):
     """A declared hang must resolve to a BLOCKED record that says why and how.
 
@@ -395,7 +588,7 @@ def check_declared_non_terminating(root: Path, rows: list[dict] | None = None):
     evidence.update({
         "declared": len(records),
         "blocked_backed": len(blocked_backed),
-        "manifest_backed": len(records) - len(needs_record),
+        "manifest_registered_only": len(records) - len(needs_record),
         "without_waits_on": unreasoned[:50],
         "without_repro": unreproed[:50],
         "missing_records": missing[:50],
@@ -438,7 +631,9 @@ def check_declared_non_terminating(root: Path, rows: list[dict] | None = None):
         detail=(
             f"{len(records)} declared non-terminating case(s): {len(blocked_backed)} backed by a "
             f"BLOCKED record with a phase and a repro, {len(records) - len(needs_record)} backed by "
-            "their own verified-manifest row; all counted as declared-non-terminating, never as "
+            "their own targeted differential test and a manifest row (registration only -- this "
+            "check does not read their review status); all counted as declared-non-terminating, "
+            "never as "
             "verified"
         ),
         evidence=evidence,
@@ -1122,6 +1317,20 @@ def check_native_safety(root: Path, base_ref: str | None):
                 issues.append(f"{name} ({where}): dedicated test collects no test cases")
         record = index_records.get(name)
         if isinstance(record, dict) and record.get("retail_sha256") == RETAIL_US_SHA256:
+            status = str(record.get("status", "") or "").strip()
+            if status.upper() in ACCEPTED_RECORD_STATUSES:
+                return issues
+            # A record whose sha matches is not evidence: the index carries a record
+            # for every function it ever compared, most of them uncollected or
+            # unreviewed. Only a terminal, reviewed status may stand for a native that
+            # is changed or newly active, otherwise the artifact decides its own
+            # sufficiency -- the same defect as a body choosing its own return mask.
+            issues.append(
+                f"{name} ({where}): its committed retail evidence record has status "
+                f"{status or 'none'!r}, not one of {sorted(ACCEPTED_RECORD_STATUSES)}; the "
+                "review lane promotes a record, this gate may not, and an unpromoted record "
+                "cannot stand as the independent review of a changed or newly active native"
+            )
             return issues
         excused = blocked.get(name)
         if excused is None:
@@ -2092,6 +2301,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         # Deterministic, no retail binary required.
         checks.append(check_manifest_evidence_index(root, rows))
         checks.append(check_declared_non_terminating(root, rows))
+        checks.append(check_ret_mask_holds(root))
         # Always included: without a base reference this check FAILS rather than
         # silently disappearing from the verdict.
         checks.append(check_native_safety(root, base_ref))
