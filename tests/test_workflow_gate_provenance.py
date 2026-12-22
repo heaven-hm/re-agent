@@ -35,7 +35,8 @@ def test_every_job_materialises_a_base_branch_gate_tree():
         script = _script(_steps(job))
         assert "git worktree add" in script, f"{job} does not materialise a gate tree"
         assert "gate_tree=" in script, f"{job} does not export the gate tree path"
-        assert "origin/develop" in script, f"{job} has no deterministic fallback base"
+        resolved = ("origin/develop" in script) or ('refs/heads/${base_branch}' in script)
+        assert resolved, f"{job} has no deterministic fallback base"
         assert "No gate tree could be resolved" in script, (
             f"{job} must fail closed when no trusted gate tree can be resolved"
         )
@@ -84,6 +85,31 @@ def test_diff_base_and_gate_tree_use_the_same_resolved_commit():
     """The guard's diff base and the gate's own tree must agree, or a PR could be
     judged by a gate that predates its base."""
     script = _script(_steps("gate"))
-    assert 'gate_commit="origin/${BASE_REF}"' in script
-    assert 'diff_args=(--base-ref "origin/${BASE_REF}")' in script
+    assert 'gate_commit="origin/${base_branch}"' in script
+    assert 'diff_args=(--base-ref "origin/${base_branch}")' in script
     assert not re.search(r"python3 tools/", script)
+
+
+def test_the_diff_base_is_a_branch_for_every_event_never_the_previous_head():
+    """A push run diffed against ``github.event.before`` measures the change set
+    since the previous head, not the change set the pull request contains, so it
+    silently exempts every native the branch already touched: the same commit
+    passed the push run and failed the pull_request run on 586f19233. Both events
+    must name a base branch and let the gate take the merge-base."""
+    script = _script(_steps("gate"))
+    assert 'diff_args=(--base-ref "${BEFORE_SHA}")' not in script
+    assert 'gate_commit="$BEFORE_SHA"' not in script
+    assert 'base_branch="develop"' in script, "a pushed feature branch must be compared against develop"
+    assert 'develop) base_branch="main"' in script, "a push to develop must be compared against main"
+    assert "No gate tree could be resolved" in script and "fails closed" in script, (
+        "an unresolvable base must fail closed rather than pass on a smaller diff"
+    )
+
+
+def test_a_push_to_main_without_a_configured_parent_fails_closed():
+    script = _script(_steps("gate"))
+    assert "GATE_MAIN_PARENT" in script, (
+        "a push to main has no parent branch by default; the workflow must name the "
+        "variable that configures it instead of falling back to the previous head"
+    )
+    assert 'main)    base_branch="${GATE_MAIN_PARENT:-}"' in script
