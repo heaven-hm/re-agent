@@ -351,6 +351,59 @@ def _modelled_setup(name, rng):
             target: _u32(0x11111111),
         }
         return (field, slot), mem, {target: 4}
+    # ModelLod_SetTexAnimFrame: lod->mesh (+0x0C), mesh->anims (+0x14), then a dword at
+    # anims + 4 + index*0x14. index 2 lands on 0x2C with 0x28 and 0x30 seeded differently,
+    # so an index-scale or stride mutation changes a neighbouring watched dword.
+    if name == "ModelLod_SetTexAnimFrame":
+        lod, mesh, anims = 0x00C2B000, 0x00C2B100, 0x00C2B200
+        mem = {
+            lod: bytes(0xC) + _u32(mesh) + bytes(0xC),
+            mesh: bytes(0x14) + _u32(anims) + bytes(0x8),
+            anims: bytes(0x28) + _u32(0x11111111) + _u32(0x22222222) + _u32(0x33333333) + bytes(0x4),
+        }
+        return (lod, 2, 0xC0FFEE), mem, {anims + 0x28: 0x10}
+    # HitZone_ClearHit: param2 is a slot holding a pointer to an object whose +0x20 is another
+    # pointer; the body clears +0x4C, +0x50 and +0x58 through it. Three distinct sentinels so
+    # clearing the wrong offset, or only some of them, shows up in the watch.
+    if name == "HitZone_ClearHit":
+        task, slot, outer, inner = 0x00C2C000, 0x00C2C100, 0x00C2C200, 0x00C2C300
+        mem = {
+            task: _u32(0x12345678),
+            slot: _u32(outer),
+            outer: bytes(0x20) + _u32(inner) + bytes(0x8),
+            inner: bytes(0x4C) + _u32(0x1111) + _u32(0x2222) + _u32(0x3333) + _u32(0x4444) + bytes(0x20),
+        }
+        return (task, slot), mem, {inner + 0x4C: 0x10}
+    # SlideBar_SetRange: five stores into the slide bar -- +0x20, +0x24, +0x2C, +0x248 from the
+    # arguments, and +0xAC computed from two handles reached through +0x98 and +0x9C. Every
+    # target is a different sentinel before the call, so a wrong offset changes a watched dword.
+    if name == "SlideBar_SetRange":
+        bar, low, high = 0x00C2D000, 0x00C2D100, 0x00C2D200
+        blob = bytearray(0x24C)
+        for off, val in ((0x20, 0x0A0A0A0A), (0x24, 0x0B0B0B0B), (0x2C, 0x0C0C0C0C),
+                         (0x98, low), (0x9C, high), (0xAC, 0x0D0D0D0D), (0x248, 0x0E0E0E0E)):
+            blob[off:off + 4] = _u32(val)
+        mem = {
+            bar: bytes(blob),
+            low: bytes(0x2C) + _u32(0x5) + bytes(0x4),
+            high: bytes(0x2C) + _u32(0x9) + bytes(0x4),
+        }
+        return (bar, 0x111, 0x222, 0x333, 0x40, 0x7), mem, {bar + 0x20: 0x10, bar + 0xAC: 4, bar + 0x248: 4}
+    # Param32_Paste: writes the dword at *source into the caller's buffer. The slot holds the
+    # source address and the buffer is a separate watched object, so a mutation that copies
+    # the slot instead of through it changes the buffer's sentinel.
+    if name == "Param32_Paste":
+        sink, slot, source = 0x00C2E100, 0x00C2E200, 0x00C2E300
+        mem = {sink: _u32(0x11111111), slot: _u32(source), source: _u32(0xA5A5A5A5)}
+        return (sink, slot), mem, {sink: 4, slot: 4}
+    # AIEvent_GetCurrent: 0x005BDA60 holds a base pointer, the base holds the current event
+    # pointer, and the mask collapses to 0xffffffff only when the event's own first dword is
+    # non-zero. Both levels are seeded: base -> event, and event's first field non-zero, so
+    # the returned pointer is the seeded event and not the base, and not zero.
+    if name == "AIEvent_GetCurrent":
+        base, event = 0x00C2E400, 0x00C2E500
+        mem = {0x005BDA60: _u32(base), base: _u32(event), event: _u32(0x12345678) + bytes(0x4)}
+        return (), mem, {}
     return None
 
 
