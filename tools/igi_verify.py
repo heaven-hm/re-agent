@@ -833,8 +833,8 @@ def check_native_safety(root: Path, base_ref: str | None):
         return make_check(
             "native_safety", title, FAIL,
             detail=(
-                f"{len(failures)} of {total} new/changed/newly-active native(s) lack the required "
-                "proof: " + "; ".join(failures[:15])
+                f"{len(failures)} gap(s) across {total} new/changed/newly-active native(s): "
+                + "; ".join(failures[:15])
             ),
             evidence=evidence,
         )
