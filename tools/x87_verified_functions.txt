@@ -14,5 +14,4 @@
 # Format: address name source  # x87: instruction forms exercised
 0x004B3320 Vec3d_IsZero src/core/Vec3d_IsZero.c  # x87: fld m64, fcomp m64, fnstsw (C3 test only)
 0x004B3360 Vec3d_Equal src/core/Vec3d_Equal.c  # x87: fld m64, fcomp m64, fnstsw (C3 test only)
-0x00498460 FPU_SetTruncate src/misc/FPU_SetTruncate.c  # x87: fnstcw m16, fldcw m16 (no stack change)
 0x0051EE80 MipMapControl_Create src/misc/MipMapControl_Create.c  # x87: fld m32, fstp m32 (same value)
