@@ -38,7 +38,6 @@
 0x00517580 Str_ToUpper src/misc/Str_ToUpper.c
 0x004CE5C0 DynCube_UpdateSlotCounts src/object/DynCube_UpdateSlotCounts.c
 0x004D2A20 QCube_FlushCache src/object/QCube_FlushCache.c
-0x004DDF60 SectorObject_Create src/object/SectorObject_Create.c
 0x00498230 Offscreen_Open src/offscreen/Offscreen_Open.c
 0x004C08C0 QvmAsm_ParseHex src/qtask/QvmAsm_ParseHex.c
 0x004011D0 TaskEvent_ResetAll src/qtask/TaskEvent_ResetAll.c

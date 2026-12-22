@@ -9,7 +9,7 @@ from __future__ import annotations
 
 BASE = 0x0094372C
 SIZE = 0x8C
-INDICES = (0, 1, 2, 7)
+INDICES = (0, 1, 2, 4, 7)
 
 
 def test_Device_GetName(h) -> None:

@@ -1,9 +1,16 @@
-"""Differential test harness driving `igi1` (`src/` C11 vs retail `IGI.EXE`).
+"""Control channel to the `igi1` difftest server.
 
-Modeled on neonixmoddingteam/IGI-RE's `tests/emu.py`: runs the original retail
-`IGI.EXE` function and the reconstructed `src/` C11 function side-by-side from
-identical guest memory, stack, allocator free-list, x87, and callee-saved
-register state, and asserts bit-for-bit equivalence.
+Modeled on neonixmoddingteam/IGI-RE's `tests/emu.py`, but the reference side it
+drives is **this project's own recompiled guest translation**, not the retail
+x86 machine code:
+
+    Emu.diff      C11 (src/) vs the recompiled guest (runtime DIFF command)
+    Emu.call_src  C11 (src/) only
+
+``tests.harness.Harness.check`` is the entry point that also runs the original
+US retail `IGI.EXE` in the Unicorn oracle and compares the C11 result against it.
+Only that Unicorn comparison is retail-differential evidence; an ``Emu.diff``
+match is guest-vs-C11 parity and never proves the native matches retail.
 """
 from __future__ import annotations
 
@@ -39,9 +46,21 @@ class ActiveFunc:
 
 @dataclasses.dataclass(frozen=True)
 class DiffResult:
+    """Outcome of one differential execution of a src/ C11 function.
+
+    ``eax`` is the C11 return. ``guest_eax`` is the return of the reference side
+    that ``Emu.diff`` actually executed: this project's own recompiled guest
+    translation, **not** the retail machine code. ``oracle_eax`` is filled in
+    only by ``tests.harness.Harness.check``, which runs the original US retail
+    x86 in the Unicorn oracle; it stays 0 for a plain ``Emu.diff``/``call_src``
+    comparison. Retail-differential evidence is ``oracle_eax``, never
+    ``guest_eax``.
+    """
+
     status: str  # "IDENTICAL", "DIFFERENT", or "FAULT"
     eax: int = 0
-    retail_eax: int = 0
+    guest_eax: int = 0
+    oracle_eax: int = 0
     writes: int = 0
     detail: str = ""
 
@@ -373,7 +392,7 @@ class Emu:
         if resp.startswith("IDENTICAL "):
             kv = dict(tok.split("=", 1) for tok in resp.split()[1:])
             eax = int(kv["eax"], 16)
-            return DiffResult("IDENTICAL", eax=eax, retail_eax=eax, writes=int(kv["writes"]))
+            return DiffResult("IDENTICAL", eax=eax, guest_eax=eax, writes=int(kv["writes"]))
         if resp.startswith("FAULT "):
             return DiffResult("FAULT", detail=resp[6:])
         if resp.startswith("DIFFERENT "):
@@ -381,7 +400,7 @@ class Emu:
             seax = int(parts[1].split("=", 1)[1], 16)
             reax = int(parts[2].split("=", 1)[1], 16)
             detail = parts[3] if len(parts) > 3 else ""
-            return DiffResult("DIFFERENT", eax=seax, retail_eax=reax, detail=detail)
+            return DiffResult("DIFFERENT", eax=seax, guest_eax=reax, detail=detail)
         raise RuntimeError(f"Unexpected DIFF response for {fn.name}: {resp}")
 
     def check(self, target: str | int | ActiveFunc, *args: int, ret_mask: int | None = None) -> DiffResult:
@@ -390,7 +409,7 @@ class Emu:
             label = target.name if isinstance(target, ActiveFunc) else str(target)
             raise AssertionError(
                 f"Differential mismatch on {label}{args}: status={res.status} "
-                f"src_eax=0x{res.eax:08X} retail_eax=0x{res.retail_eax:08X} {res.detail}"
+                f"src_eax=0x{res.eax:08X} guest_eax=0x{res.guest_eax:08X} {res.detail}"
             )
         return res
 
@@ -412,12 +431,12 @@ class Emu:
         if resp.startswith("OK "):
             kv = dict(tok.split("=", 1) for tok in resp.split()[1:])
             eax = int(kv["eax"], 16)
-            return DiffResult("IDENTICAL", eax=eax, retail_eax=eax, writes=0)
+            return DiffResult("IDENTICAL", eax=eax, writes=0)
         if resp.startswith("FAULT "):
             return DiffResult("FAULT", detail=resp[6:])
         if resp.startswith("DIFFERENT "):
             parts = resp.split(maxsplit=2)
             seax = int(parts[1].split("=", 1)[1], 16)
             detail = parts[2] if len(parts) > 2 else ""
-            return DiffResult("DIFFERENT", eax=seax, retail_eax=0, detail=detail)
+            return DiffResult("DIFFERENT", eax=seax, detail=detail)
         raise RuntimeError(f"Unexpected CALL_SRC response for {fn.name}: {resp}")
