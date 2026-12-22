@@ -90,9 +90,15 @@ def test_a_retail_only_write_is_reported():
     assert "retail 00->44" in problems[0]
 
 
-def test_window_covers_the_buffer_pages_plus_one_either_side():
+def test_window_default_is_the_buffer_pages():
+    """Default: the buffers' own pages, which is where a past-the-buffer write lands."""
     page = BUFFER & ~(PAGE - 1)
-    assert window_pages({BUFFER: bytes(16)}) == [page - PAGE, page, page + PAGE]
+    assert window_pages({BUFFER: bytes(16)}) == [page]
+
+
+def test_window_can_be_widened_a_page_either_side():
+    page = BUFFER & ~(PAGE - 1)
+    assert window_pages({BUFFER: bytes(16)}, pages_either_side=1) == [page - PAGE, page, page + PAGE]
 
 
 def test_window_overlays_the_buffer_when_comparing_oracle_state():

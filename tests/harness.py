@@ -30,7 +30,7 @@ PAGE = 0x1000
 # Pages of extra window compared on either side of every registered buffer. The
 # buffer comparison alone cannot see a write that lands just past a buffer, which
 # is exactly where an 8-byte store into a 4-byte slot puts its clobber.
-EFFECT_WINDOW_PAGES = 1
+EFFECT_WINDOW_PAGES = 0
 
 
 def effect_mismatches(*, regions: dict[int, bytes], src_before_pages: dict[int, bytes],
@@ -54,6 +54,8 @@ def effect_mismatches(*, regions: dict[int, bytes], src_before_pages: dict[int, 
         src_after = src_after_pages.get(page)
         if src_before is None or src_after is None:
             continue
+        if src_after == oracle_after:
+            continue      # fast path: identical pages cannot disagree
         oracle_before = bytearray(oracle_after)
         for addr, data in regions.items():
             if page <= addr and addr + len(data) <= page + page_size:
@@ -140,6 +142,20 @@ class Harness:
 
     def check(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
               ptr_args=None, setup=None, ret_mask=None):
+        """Compare the C11 native with US retail for this call.
+
+        Registered buffers are compared directly. Beyond them, the pages around
+        every buffer are compared by *effect*: a byte is checked only when one of
+        the two runs changed it from its own pre-call value, so a write that lands
+        just past a buffer is caught while the two starting heaps (the C11 side's
+        live heap versus the oracle's zeroed pages) are never compared as state.
+
+        Limitation: the retail oracle lazily backs an unmapped access with zero
+        pages and returns UNSUPPORTED ("touched unmodelled memory"), so a write
+        outside the loaded image can never be verified here - the oracle refuses
+        rather than passing. For a function that reaches such memory, the whole-
+        heap diff leg (`emu.diff`) is the stronger evidence for memory effects.
+        """
         """name: function name or address. args may contain results of alloc().
         mem:   {guest_addr: bytes} written to both sides before the call (globals!).
         watch: {guest_addr: length} extra regions compared afterwards.

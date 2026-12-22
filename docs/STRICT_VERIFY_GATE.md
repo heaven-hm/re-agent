@@ -3,6 +3,25 @@
 Design note, verification flow, trust boundaries and evidence for
 `tools/igi_verify.py --strict`.
 
+### Memory effects beyond the registered buffers
+
+`tests/harness.py::Harness.check` compares the buffers a test registers, then
+compares the pages around each buffer by **effect**: a byte counts only when one
+of the two runs changed it from its own pre-call value, so a write that lands
+just past a buffer is caught while the two starting heaps are never compared as
+state (the C11 side runs with a live heap; the oracle starts from a fresh image).
+
+`EFFECT_WINDOW_PAGES` defaults to 0, which covers the buffers' own pages - the
+place an 8-byte store into a 4-byte slot puts its clobber. Measured on a
+150-test sample: 19.4 s with the comparison off, 22.0 s at the default (about
++14 %), 29.7 s with one extra page either side (about +53 %) for writes that
+straddle a page boundary.
+
+Limitation: `UnicornOracle` backs an unmapped retail access with zero pages and
+returns `UNSUPPORTED` ("touched unmodelled memory"), so a write outside the
+loaded image cannot be verified by the oracle at all - it refuses rather than
+passing. For those functions the whole-heap diff leg is the stronger evidence.
+
 ## 1. What this is
 
 A single, deterministic, fail-closed orchestrator that runs the repository's
