@@ -92,7 +92,9 @@ def test_function_matches_retail_x86(h, fn_ref, seed):
     modelled = _modelled_setup(name, rng)
     if modelled is not None:
         args, mem, watch = modelled
-        h.check(name, list(args), mem=mem, watch=watch)
+        # The record declares which seeds do not return; a seed it does not name is a
+        # comparison the sweep must actually make, so the function-level skip is off here.
+        h.check(name, list(args), mem=mem, watch=watch, unrecorded_input_ok=True)
         return
 
     blocked = blocked_pairs().get(name)
@@ -111,4 +113,4 @@ def test_function_matches_retail_x86(h, fn_ref, seed):
     # function is deliberate: 0x3d38 is the largest struct offset any active native
     # indexes (src/human/HumanAI_InPose.c), and the zeroed tail keeps the scanned
     # window past the old 256-byte seed identical on both sides.
-    h.check(name, setup=lambda hh: seed_arguments(fn, seed, hh.alloc))
+    h.check(name, setup=lambda hh: seed_arguments(fn, seed, hh.alloc), unrecorded_input_ok=True)
