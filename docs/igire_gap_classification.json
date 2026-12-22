@@ -2,12 +2,12 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "summary": {
   "count": 1102,
-  "with_passing_retail_comparison": 855,
-  "without_passing_retail_comparison": 247,
-  "without_dedicated_test_file": 262,
+  "with_passing_retail_comparison": 858,
+  "without_passing_retail_comparison": 244,
+  "without_dedicated_test_file": 259,
   "classes": {
-   "PARTIALLY_TESTED": 245,
-   "DIFFERENTIALLY_TESTED": 855,
+   "PARTIALLY_TESTED": 242,
+   "DIFFERENTIALLY_TESTED": 858,
    "NO_TEST": 2
   }
  },
@@ -287,10 +287,10 @@
   },
   {
    "name": "AnimData_ArgCount",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_AnimData_ArgCount.py"
   },
   {
    "name": "AnimData_GetSize",
@@ -343,10 +343,10 @@
   },
   {
    "name": "AnimSound_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_AnimSound_Parse.py"
   },
   {
    "name": "AnimTask_Close",
@@ -4747,7 +4747,7 @@
   {
    "name": "ParamBool8_Parse",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
+   "ledger_status": "fault",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_script.py"
   },
@@ -6510,10 +6510,10 @@
   },
   {
    "name": "SplinePathGuide_Create",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_SplinePathGuide_Create.py"
   },
   {
    "name": "SplinePathGuide_Delete",
