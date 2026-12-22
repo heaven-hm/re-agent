@@ -1,42 +1,42 @@
 {
  "schema": 1,
  "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
- "reviewed_pr_commit": "1eee622ddff2bf0063ac04544dc199439637fb3d",
- "review_base_commit": "d03c23603",
+ "reviewed_pr_commit": "3fe4d0dc4",
+ "review_base_commit": "origin/develop",
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "scope": {
-  "inventory": 1694,
-  "oracle_verified": 1441,
-  "fault": 186,
-  "harness": 67
+  "inventory": 1700,
+  "oracle_verified": 1450,
+  "fault": 174,
+  "harness": 65
  },
  "summary": {
-  "VERIFIED": 9,
+  "VERIFIED": 15,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE": 1432,
+  "INSUFFICIENT_EVIDENCE": 1435,
   "BLOCKED": 0,
   "NOT_REVIEWED": 0
  },
  "summary_faults": {
-  "BLOCKED": 186
+  "BLOCKED": 174
  },
  "summary_harness": {
-  "INSUFFICIENT_EVIDENCE": 67
+  "INSUFFICIENT_EVIDENCE": 65
  },
  "headline": {
-  "VERIFIED_total": 9,
-  "VERIFIED_oracle_bucket": 9,
+  "VERIFIED_total": 15,
+  "VERIFIED_oracle_bucket": 15,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE_total": 1499,
-  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1432,
-  "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
-  "BLOCKED": 186,
+  "INSUFFICIENT_EVIDENCE_total": 1500,
+  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1435,
+  "INSUFFICIENT_EVIDENCE_harness_bucket": 65,
+  "BLOCKED": 174,
   "NOT_REVIEWED": 0,
-  "total_records": 1694
+  "total_records": 1689
  },
  "findings": {
-  "review candidates (retail oracle evidence)": 1441,
+  "review candidates (retail oracle evidence)": 1450,
   "x87 return value not compared": 0,
   "64-bit return: EDX not compared": 0,
   "test uses check_eax=False": 81,
@@ -44,16 +44,16 @@
   "no C11 execution recorded": 0,
   "no retail oracle execution": 0,
   "identity/provenance failures": 0,
-  "with fixture markers (setup/mem/watch)": 1441,
-  "handwritten test only (no generated sweep)": 0
+  "with fixture markers (setup/mem/watch)": 1450,
+  "handwritten test only (no generated sweep)": 1
  },
  "fault_categories": {
-  "src_fault_all_strategies": 174,
+  "src_fault_all_strategies": 162,
   "src_fault": 8,
   "unclassified": 4
  },
  "harness_categories": {
-  "no_retail_oracle": 67
+  "no_retail_oracle": 65
  },
  "functions": [
   {
@@ -1563,23 +1563,20 @@
     "tests/native/test_qtask.py::test_src_qtask_Task_FindAncestor",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Task_FindAncestor-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Task_FindAncestor-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Task_FindAncestor-2]"
    ],
    "test_files": [
     "tests/native/test_Task_FindAncestor.py",
     "tests/native/test_qtask.py",
     "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_unicorn_parity.py"
+    "tests/test_all_active_functions.py"
    ],
    "test_kinds": {
     "tests/native/test_Task_FindAncestor.py::test_Task_FindAncestor": "handwritten",
     "tests/native/test_qtask.py::test_src_qtask_Task_FindAncestor": "handwritten",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Task_FindAncestor-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Task_FindAncestor-2]": "generic_sweep",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Task_FindAncestor-2]": "generic_sweep"
    },
    "fixture_markers": {
     "setup": [
@@ -1591,14 +1588,7 @@
      "tests/test_all_active_functions.py"
     ],
     "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "memory_assert": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
+     "tests/test_active_catalog_parity.py"
     ]
    },
    "ledger": {
@@ -1606,15 +1596,15 @@
     "counts": {
      "diff_identical": 2,
      "diff_different": 0,
-     "diff_fault": 3,
+     "diff_fault": 2,
      "src_identical": 1,
      "src_different": 0,
-     "src_fault": 2,
+     "src_fault": 1,
      "oracle_ok": 2,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14",
+    "detail": "src_fault_signal_10",
     "verified_cases": 3
    },
    "observable_comparison": {
@@ -1641,12 +1631,12 @@
     {
      "check": "test_nodes_exist",
      "ok": true,
-     "detail": "6 nodes in 5 files (5 existing)"
+     "detail": "5 nodes in 4 files (4 existing)"
     },
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 8"
+     "detail": "src cases: 6"
     },
     {
      "check": "retail_oracle_executed",
@@ -2690,7 +2680,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "origin/develop",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Flow_GetFps.py::test_Flow_GetFps",
     "source_inspected": true,
@@ -15161,7 +15151,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "origin/develop",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Mission_GetFirst.py::test_Mission_GetFirst",
     "source_inspected": true,
@@ -74063,6 +74053,151 @@
    "status": "INSUFFICIENT_EVIDENCE"
   },
   {
+   "symbol": "AppContext_SetFullscreen",
+   "address": "0x0048F120",
+   "module": "core",
+   "source": "src/core/AppContext_SetFullscreen.c",
+   "signature": "void AppContext_SetFullscreen(char character)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AppContext_SetFullscreen.py::test_AppContext_SetFullscreen",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetFullscreen-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetFullscreen-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_AppContext_SetFullscreen.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AppContext_SetFullscreen.py::test_AppContext_SetFullscreen": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetFullscreen-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetFullscreen-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AppContext_SetFullscreen.py"
+    ],
+    "watch": [
+     "tests/native/test_AppContext_SetFullscreen.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AppContext_SetFullscreen.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AppContext_SetFullscreen.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 13,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 11,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 13
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0048F120: AppContext_SetFullscreen"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/AppContext_SetFullscreen.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "5 nodes in 4 files (4 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 13"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 11"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "origin/develop",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_AppContext_SetFullscreen.py::test_AppContext_SetFullscreen",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048F120. The complete body is 0f be 44 24 04 a3 00 8c 5c 00 c3: movsx eax, byte ptr [esp + 4]; mov dword ptr [0x005C8C00], eax; ret. One signed 1-byte read of the first cdecl slot, a full 32-bit store, plain ret (caller cleanup).",
+    "fixture_provenance": "tests/native/test_AppContext_SetFullscreen.py calls harness.check with the single argument slot and watches 0x005C8C00; the sweep is 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678, 0xFFFFFFFF so the low byte differs from the full slot value, and it asserts the stored value equals the sign extension of that low byte. The recovered signature is void AppContext_SetFullscreen(char), and the build sets -fsigned-char, so the C parameter is signed exactly as the movsx requires.",
+    "observables": [
+     "guest memory at 0x005C8C00 versus retail for 8 argument values",
+     "faked-call log versus retail (none expected)",
+     "C11 stored value asserted equal to sign-extended low byte"
+    ],
+    "side_effects": [
+     "writes 0x005C8C00 (4 bytes); no other memory, no callees"
+    ],
+    "test_result": "passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)",
+    "limitations": [
+     "The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.",
+     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg."
+    ],
+    "notes": "Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F61C; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "AppContext_IsFullscreen",
    "address": "0x0048F130",
    "module": "core",
@@ -74439,6 +74574,151 @@
    "status": "INSUFFICIENT_EVIDENCE"
   },
   {
+   "symbol": "AppContext_SetDebugged",
+   "address": "0x0048F1A0",
+   "module": "core",
+   "source": "src/core/AppContext_SetDebugged.c",
+   "signature": "void AppContext_SetDebugged(char character)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AppContext_SetDebugged.py::test_AppContext_SetDebugged",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetDebugged-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetDebugged-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_AppContext_SetDebugged.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AppContext_SetDebugged.py::test_AppContext_SetDebugged": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetDebugged-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetDebugged-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AppContext_SetDebugged.py"
+    ],
+    "watch": [
+     "tests/native/test_AppContext_SetDebugged.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AppContext_SetDebugged.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AppContext_SetDebugged.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 13,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 11,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 13
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0048F1A0: AppContext_SetDebugged"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/AppContext_SetDebugged.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "5 nodes in 4 files (4 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 13"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 11"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "origin/develop",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_AppContext_SetDebugged.py::test_AppContext_SetDebugged",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048F1A0. The complete body is 0f be 44 24 04 a3 f8 8b 5c 00 c3: movsx eax, byte ptr [esp + 4]; mov dword ptr [0x005C8BF8], eax; ret. One signed 1-byte read of the first cdecl slot, a full 32-bit store, plain ret (caller cleanup).",
+    "fixture_provenance": "tests/native/test_AppContext_SetDebugged.py calls harness.check with the single argument slot and watches 0x005C8BF8; the sweep is 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678, 0xFFFFFFFF so the low byte differs from the full slot value, and it asserts the stored value equals the sign extension of that low byte. The recovered signature is void AppContext_SetDebugged(char), and the build sets -fsigned-char, so the C parameter is signed exactly as the movsx requires.",
+    "observables": [
+     "guest memory at 0x005C8BF8 versus retail for 8 argument values",
+     "faked-call log versus retail (none expected)",
+     "C11 stored value asserted equal to sign-extended low byte"
+    ],
+    "side_effects": [
+     "writes 0x005C8BF8 (4 bytes); no other memory, no callees"
+    ],
+    "test_result": "passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)",
+    "limitations": [
+     "The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.",
+     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg."
+    ],
+    "notes": "Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F622; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "AppContext_IsDebugged",
    "address": "0x0048F1B0",
    "module": "core",
@@ -74567,6 +74847,151 @@
    "reasons": [],
    "manual_review": null,
    "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "AppContext_SetCompileScripts",
+   "address": "0x0048F1C0",
+   "module": "core",
+   "source": "src/core/AppContext_SetCompileScripts.c",
+   "signature": "void AppContext_SetCompileScripts(char character)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AppContext_SetCompileScripts.py::test_AppContext_SetCompileScripts",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetCompileScripts-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetCompileScripts-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_AppContext_SetCompileScripts.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AppContext_SetCompileScripts.py::test_AppContext_SetCompileScripts": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetCompileScripts-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetCompileScripts-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AppContext_SetCompileScripts.py"
+    ],
+    "watch": [
+     "tests/native/test_AppContext_SetCompileScripts.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AppContext_SetCompileScripts.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AppContext_SetCompileScripts.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 13,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 11,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 13
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0048F1C0: AppContext_SetCompileScripts"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/AppContext_SetCompileScripts.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "5 nodes in 4 files (4 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 13"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 11"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "origin/develop",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_AppContext_SetCompileScripts.py::test_AppContext_SetCompileScripts",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048F1C0. The complete body is 0f be 44 24 04 a3 ec 8b 5c 00 c3: movsx eax, byte ptr [esp + 4]; mov dword ptr [0x005C8BEC], eax; ret. One signed 1-byte read of the first cdecl slot, a full 32-bit store, plain ret (caller cleanup).",
+    "fixture_provenance": "tests/native/test_AppContext_SetCompileScripts.py calls harness.check with the single argument slot and watches 0x005C8BEC; the sweep is 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678, 0xFFFFFFFF so the low byte differs from the full slot value, and it asserts the stored value equals the sign extension of that low byte. The recovered signature is void AppContext_SetCompileScripts(char), and the build sets -fsigned-char, so the C parameter is signed exactly as the movsx requires.",
+    "observables": [
+     "guest memory at 0x005C8BEC versus retail for 8 argument values",
+     "faked-call log versus retail (none expected)",
+     "C11 stored value asserted equal to sign-extended low byte"
+    ],
+    "side_effects": [
+     "writes 0x005C8BEC (4 bytes); no other memory, no callees"
+    ],
+    "test_result": "passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)",
+    "limitations": [
+     "The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.",
+     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg."
+    ],
+    "notes": "Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F629; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "AppContext_GetCompileScripts",
@@ -74700,6 +75125,151 @@
    "reasons": [],
    "manual_review": null,
    "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "AppContext_SetDebugText",
+   "address": "0x0048F1E0",
+   "module": "core",
+   "source": "src/core/AppContext_SetDebugText.c",
+   "signature": "void AppContext_SetDebugText(char character)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AppContext_SetDebugText.py::test_AppContext_SetDebugText",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetDebugText-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetDebugText-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_AppContext_SetDebugText.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AppContext_SetDebugText.py::test_AppContext_SetDebugText": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetDebugText-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetDebugText-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AppContext_SetDebugText.py"
+    ],
+    "watch": [
+     "tests/native/test_AppContext_SetDebugText.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AppContext_SetDebugText.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AppContext_SetDebugText.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 13,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 11,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 13
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0048F1E0: AppContext_SetDebugText"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/AppContext_SetDebugText.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "5 nodes in 4 files (4 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 13"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 11"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "origin/develop",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_AppContext_SetDebugText.py::test_AppContext_SetDebugText",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048F1E0. The complete body is 0f be 44 24 04 a3 f4 8b 5c 00 c3: movsx eax, byte ptr [esp + 4]; mov dword ptr [0x005C8BF4], eax; ret. One signed 1-byte read of the first cdecl slot, a full 32-bit store, plain ret (caller cleanup).",
+    "fixture_provenance": "tests/native/test_AppContext_SetDebugText.py calls harness.check with the single argument slot and watches 0x005C8BF4; the sweep is 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678, 0xFFFFFFFF so the low byte differs from the full slot value, and it asserts the stored value equals the sign extension of that low byte. The recovered signature is void AppContext_SetDebugText(char), and the build sets -fsigned-char, so the C parameter is signed exactly as the movsx requires.",
+    "observables": [
+     "guest memory at 0x005C8BF4 versus retail for 8 argument values",
+     "faked-call log versus retail (none expected)",
+     "C11 stored value asserted equal to sign-extended low byte"
+    ],
+    "side_effects": [
+     "writes 0x005C8BF4 (4 bytes); no other memory, no callees"
+    ],
+    "test_result": "passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)",
+    "limitations": [
+     "The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.",
+     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg."
+    ],
+    "notes": "Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F62F; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "AppContext_GetDebugText",
@@ -75358,6 +75928,151 @@
    "status": "INSUFFICIENT_EVIDENCE"
   },
   {
+   "symbol": "AppContext_SetLightmapsUsed",
+   "address": "0x0048F240",
+   "module": "core",
+   "source": "src/core/AppContext_SetLightmapsUsed.c",
+   "signature": "void AppContext_SetLightmapsUsed(char character)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AppContext_SetLightmapsUsed.py::test_AppContext_SetLightmapsUsed",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetLightmapsUsed-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetLightmapsUsed-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_AppContext_SetLightmapsUsed.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AppContext_SetLightmapsUsed.py::test_AppContext_SetLightmapsUsed": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetLightmapsUsed-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetLightmapsUsed-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AppContext_SetLightmapsUsed.py"
+    ],
+    "watch": [
+     "tests/native/test_AppContext_SetLightmapsUsed.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AppContext_SetLightmapsUsed.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AppContext_SetLightmapsUsed.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 13,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 11,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 13
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0048F240: AppContext_SetLightmapsUsed"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/AppContext_SetLightmapsUsed.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "5 nodes in 4 files (4 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 13"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 11"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "origin/develop",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_AppContext_SetLightmapsUsed.py::test_AppContext_SetLightmapsUsed",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048F240. The complete body is 0f be 44 24 04 a3 e4 8b 5c 00 c3: movsx eax, byte ptr [esp + 4]; mov dword ptr [0x005C8BE4], eax; ret. One signed 1-byte read of the first cdecl slot, a full 32-bit store, plain ret (caller cleanup).",
+    "fixture_provenance": "tests/native/test_AppContext_SetLightmapsUsed.py calls harness.check with the single argument slot and watches 0x005C8BE4; the sweep is 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678, 0xFFFFFFFF so the low byte differs from the full slot value, and it asserts the stored value equals the sign extension of that low byte. The recovered signature is void AppContext_SetLightmapsUsed(char), and the build sets -fsigned-char, so the C parameter is signed exactly as the movsx requires.",
+    "observables": [
+     "guest memory at 0x005C8BE4 versus retail for 8 argument values",
+     "faked-call log versus retail (none expected)",
+     "C11 stored value asserted equal to sign-extended low byte"
+    ],
+    "side_effects": [
+     "writes 0x005C8BE4 (4 bytes); no other memory, no callees"
+    ],
+    "test_result": "passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)",
+    "limitations": [
+     "The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.",
+     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg."
+    ],
+    "notes": "Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F636; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "AppContext_GetTerrainLightmapsUsed",
    "address": "0x0048F250",
    "module": "core",
@@ -75489,6 +76204,151 @@
    "reasons": [],
    "manual_review": null,
    "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "AppContext_SetTerrainLightmapsUsed",
+   "address": "0x0048F260",
+   "module": "core",
+   "source": "src/core/AppContext_SetTerrainLightmapsUsed.c",
+   "signature": "void AppContext_SetTerrainLightmapsUsed(char character)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AppContext_SetTerrainLightmapsUsed.py::test_AppContext_SetTerrainLightmapsUsed",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetTerrainLightmapsUsed-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetTerrainLightmapsUsed-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_AppContext_SetTerrainLightmapsUsed.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AppContext_SetTerrainLightmapsUsed.py::test_AppContext_SetTerrainLightmapsUsed": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetTerrainLightmapsUsed-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/AppContext_SetTerrainLightmapsUsed-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AppContext_SetTerrainLightmapsUsed.py"
+    ],
+    "watch": [
+     "tests/native/test_AppContext_SetTerrainLightmapsUsed.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AppContext_SetTerrainLightmapsUsed.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AppContext_SetTerrainLightmapsUsed.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 13,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 11,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 13
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0048F260: AppContext_SetTerrainLightmapsUsed"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/AppContext_SetTerrainLightmapsUsed.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "5 nodes in 4 files (4 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 13"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 11"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "origin/develop",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_AppContext_SetTerrainLightmapsUsed.py::test_AppContext_SetTerrainLightmapsUsed",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048F260. The complete body is 0f be 44 24 04 a3 e8 8b 5c 00 c3: movsx eax, byte ptr [esp + 4]; mov dword ptr [0x005C8BE8], eax; ret. One signed 1-byte read of the first cdecl slot, a full 32-bit store, plain ret (caller cleanup).",
+    "fixture_provenance": "tests/native/test_AppContext_SetTerrainLightmapsUsed.py calls harness.check with the single argument slot and watches 0x005C8BE8; the sweep is 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678, 0xFFFFFFFF so the low byte differs from the full slot value, and it asserts the stored value equals the sign extension of that low byte. The recovered signature is void AppContext_SetTerrainLightmapsUsed(char), and the build sets -fsigned-char, so the C parameter is signed exactly as the movsx requires.",
+    "observables": [
+     "guest memory at 0x005C8BE8 versus retail for 8 argument values",
+     "faked-call log versus retail (none expected)",
+     "C11 stored value asserted equal to sign-extended low byte"
+    ],
+    "side_effects": [
+     "writes 0x005C8BE8 (4 bytes); no other memory, no callees"
+    ],
+    "test_result": "passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)",
+    "limitations": [
+     "The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.",
+     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg."
+    ],
+    "notes": "Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F63D; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "AppContext_GetWinInput",
@@ -78250,18 +79110,18 @@
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 3,
+     "diff_identical": 4,
      "diff_different": 0,
-     "diff_fault": 2,
+     "diff_fault": 1,
      "src_identical": 0,
      "src_different": 0,
      "src_fault": 3,
-     "oracle_ok": 3,
+     "oracle_ok": 4,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
     "detail": "src_fault_signal_10",
-    "verified_cases": 3
+    "verified_cases": 4
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -78297,7 +79157,7 @@
     {
      "check": "retail_oracle_executed",
      "ok": true,
-     "detail": "oracle_ok: 3"
+     "detail": "oracle_ok: 4"
     },
     {
      "check": "ledger_status_matches",
@@ -83410,18 +84270,18 @@
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 2,
+     "diff_identical": 3,
      "diff_different": 0,
-     "diff_fault": 3,
+     "diff_fault": 2,
      "src_identical": 1,
      "src_different": 0,
      "src_fault": 2,
-     "oracle_ok": 2,
+     "oracle_ok": 3,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
     "detail": "src_fault_signal_6",
-    "verified_cases": 3
+    "verified_cases": 4
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -83457,7 +84317,7 @@
     {
      "check": "retail_oracle_executed",
      "ok": true,
-     "detail": "oracle_ok: 2"
+     "detail": "oracle_ok: 3"
     },
     {
      "check": "ledger_status_matches",
@@ -96030,6 +96890,9 @@
     "mem": [
      "tests/test_x87_native_batch.py"
     ],
+    "watch": [
+     "tests/test_x87_native_batch.py"
+    ],
     "call_src": [
      "tests/test_x87_native_batch.py"
     ]
@@ -96164,6 +97027,9 @@
     "mem": [
      "tests/test_x87_native_batch.py"
     ],
+    "watch": [
+     "tests/test_x87_native_batch.py"
+    ],
     "call_src": [
      "tests/test_x87_native_batch.py"
     ]
@@ -96234,7 +97100,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "origin/develop",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal",
     "source_inspected": true,
@@ -96608,7 +97474,7 @@
    ],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "origin/develop",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_misc.py::test_src_misc_Random_Int",
     "source_inspected": true,
@@ -96994,7 +97860,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "origin/develop",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/test_new_active_functions.py::test_string_toupper",
     "source_inspected": true,
@@ -99624,30 +100490,13 @@
    "return_type": "void",
    "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
-    "tests/native/test_Script_PushWarningLevel.py::test_Script_PushWarningLevel",
-    "tests/native/test_script.py::test_src_script_Script_PushWarningLevel",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Script_PushWarningLevel-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Script_PushWarningLevel-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+    "tests/native/test_Script_PushWarningLevel.py::test_Script_PushWarningLevel"
    ],
    "test_files": [
-    "tests/native/test_Script_PushWarningLevel.py",
-    "tests/native/test_script.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_modules_igire_style.py",
-    "tests/test_unicorn_parity.py"
+    "tests/native/test_Script_PushWarningLevel.py"
    ],
    "test_kinds": {
-    "tests/native/test_Script_PushWarningLevel.py::test_Script_PushWarningLevel": "handwritten",
-    "tests/native/test_script.py::test_src_script_Script_PushWarningLevel": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Script_PushWarningLevel-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Script_PushWarningLevel-2]": "generic_sweep",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems": "handwritten",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+    "tests/native/test_Script_PushWarningLevel.py::test_Script_PushWarningLevel": "handwritten"
    },
    "fixture_markers": {
     "mem": [
@@ -99657,22 +100506,7 @@
      "tests/native/test_Script_PushWarningLevel.py"
     ],
     "direct_check": [
-     "tests/native/test_Script_PushWarningLevel.py",
-     "tests/test_all_active_functions.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_modules_igire_style.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "setup": [
-     "tests/test_all_active_functions.py"
-    ],
-    "memory_assert": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
+     "tests/native/test_Script_PushWarningLevel.py"
     ]
    },
    "ledger": {
@@ -99680,15 +100514,15 @@
     "counts": {
      "diff_identical": 1,
      "diff_different": 0,
-     "diff_fault": 6,
+     "diff_fault": 0,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 0,
      "oracle_ok": 1,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14",
+    "detail": "",
     "verified_cases": 1
    },
    "observable_comparison": {
@@ -99715,12 +100549,12 @@
     {
      "check": "test_nodes_exist",
      "ok": true,
-     "detail": "7 nodes in 6 files (6 existing)"
+     "detail": "1 nodes in 1 files (1 existing)"
     },
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 10"
+     "detail": "src cases: 1"
     },
     {
      "check": "retail_oracle_executed",
@@ -100400,7 +101234,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "origin/develop",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Script_GetArgInt.py::test_Script_GetArgInt",
     "source_inspected": true,
@@ -100550,7 +101384,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "origin/develop",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Script_GetArgString.py::test_Script_GetArgString",
     "source_inspected": true,
@@ -100834,7 +101668,6 @@
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Expr_Precedence-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Expr_Precedence-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
    ],
    "test_files": [
@@ -100842,7 +101675,6 @@
     "tests/native/test_script.py",
     "tests/test_active_catalog_parity.py",
     "tests/test_all_active_functions.py",
-    "tests/test_modules_igire_style.py",
     "tests/test_unicorn_parity.py"
    ],
    "test_kinds": {
@@ -100851,7 +101683,6 @@
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Expr_Precedence-1]": "generic_sweep",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Expr_Precedence-2]": "generic_sweep",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems": "handwritten",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
    },
    "fixture_markers": {
@@ -100861,7 +101692,6 @@
     ],
     "emu_diff": [
      "tests/test_active_catalog_parity.py",
-     "tests/test_modules_igire_style.py",
      "tests/test_unicorn_parity.py"
     ],
     "setup": [
@@ -100879,15 +101709,15 @@
     "counts": {
      "diff_identical": 29,
      "diff_different": 0,
-     "diff_fault": 2,
+     "diff_fault": 0,
      "src_identical": 2,
      "src_different": 0,
-     "src_fault": 1,
+     "src_fault": 0,
      "oracle_ok": 30,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14",
+    "detail": "",
     "verified_cases": 31
    },
    "observable_comparison": {
@@ -100914,12 +101744,12 @@
     {
      "check": "test_nodes_exist",
      "ok": true,
-     "detail": "7 nodes in 6 files (6 existing)"
+     "detail": "6 nodes in 5 files (5 existing)"
     },
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 34"
+     "detail": "src cases: 31"
     },
     {
      "check": "retail_oracle_executed",
@@ -101531,7 +102361,7 @@
      "diff_fault": 4,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 8,
      "oracle_unsupported": 0,
      "oracle_fault": 0
@@ -101568,7 +102398,7 @@
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 15"
+     "detail": "src cases: 14"
     },
     {
      "check": "retail_oracle_executed",
@@ -101978,7 +102808,6 @@
     "tests/native/test_qtask.py::test_src_qtask_Qvm_OpPop",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpPop-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpPop-2]",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
    ],
    "test_files": [
@@ -101995,7 +102824,6 @@
     "tests/native/test_qtask.py::test_src_qtask_Qvm_OpPop": "handwritten",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpPop-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpPop-2]": "generic_sweep",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
    },
    "fixture_markers": {
@@ -102031,10 +102859,10 @@
     "counts": {
      "diff_identical": 2,
      "diff_different": 0,
-     "diff_fault": 4,
+     "diff_fault": 3,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 2,
      "oracle_unsupported": 0,
      "oracle_fault": 0
@@ -102066,12 +102894,12 @@
     {
      "check": "test_nodes_exist",
      "ok": true,
-     "detail": "7 nodes in 6 files (6 existing)"
+     "detail": "6 nodes in 6 files (6 existing)"
     },
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 9"
+     "detail": "src cases: 7"
     },
     {
      "check": "retail_oracle_executed",
@@ -102946,7 +103774,7 @@
      "diff_fault": 4,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 5,
      "oracle_unsupported": 0,
      "oracle_fault": 0
@@ -102983,7 +103811,7 @@
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 12"
+     "detail": "src cases: 11"
     },
     {
      "check": "retail_oracle_executed",
@@ -103078,7 +103906,7 @@
      "diff_fault": 4,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 5,
      "oracle_unsupported": 0,
      "oracle_fault": 0
@@ -103115,7 +103943,7 @@
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 12"
+     "detail": "src cases: 11"
     },
     {
      "check": "retail_oracle_executed",
@@ -104030,7 +104858,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "origin/develop",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Reader_Free.py::test_Reader_Free_real_block",
     "source_inspected": true,
@@ -105202,24 +106030,18 @@
    "test_nodes": [
     "tests/modules/test_qtask_handlers.py::test_qtask_list_add[0-4]",
     "tests/modules/test_qtask_handlers.py::test_qtask_list_add[2-4]",
-    "tests/native/test_qtask.py::test_src_qtask_QTaskList_Add",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/QTaskList_Add-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/QTaskList_Add-2]",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
    ],
    "test_files": [
     "tests/modules/test_qtask_handlers.py",
-    "tests/native/test_qtask.py",
-    "tests/test_active_catalog_parity.py",
     "tests/test_all_active_functions.py",
     "tests/test_unicorn_parity.py"
    ],
    "test_kinds": {
     "tests/modules/test_qtask_handlers.py::test_qtask_list_add[0-4]": "handwritten",
     "tests/modules/test_qtask_handlers.py::test_qtask_list_add[2-4]": "handwritten",
-    "tests/native/test_qtask.py::test_src_qtask_QTaskList_Add": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/QTaskList_Add-1]": "generic_sweep",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/QTaskList_Add-2]": "generic_sweep",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
@@ -105234,7 +106056,6 @@
      "tests/test_all_active_functions.py"
     ],
     "emu_diff": [
-     "tests/test_active_catalog_parity.py",
      "tests/test_unicorn_parity.py"
     ],
     "memory_assert": [
@@ -105249,15 +106070,15 @@
     "counts": {
      "diff_identical": 2,
      "diff_different": 0,
-     "diff_fault": 4,
+     "diff_fault": 3,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 0,
      "oracle_ok": 2,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14",
+    "detail": "signal_10",
     "verified_cases": 2
    },
    "observable_comparison": {
@@ -105284,12 +106105,12 @@
     {
      "check": "test_nodes_exist",
      "ok": true,
-     "detail": "7 nodes in 5 files (5 existing)"
+     "detail": "5 nodes in 3 files (3 existing)"
     },
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 9"
+     "detail": "src cases: 5"
     },
     {
      "check": "retail_oracle_executed",
@@ -107367,8 +108188,6 @@
     "tests/native/test_DynCube_GetTree.py::test_DynCube_GetTree[handlers9-8-5]",
     "tests/native/test_object.py::test_src_object_DynCube_GetTree",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[object/DynCube_GetTree-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[object/DynCube_GetTree-2]",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86",
     "tests/test_us_native_batch.py::test_native_batch_matches_retail_x86[004C7290/DynCube_GetTree]",
     "tests/test_us_verified_igire.py::test_dyn_cube_get_tree"
@@ -107378,7 +108197,6 @@
     "tests/native/test_DynCube_GetTree.py",
     "tests/native/test_object.py",
     "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
     "tests/test_unicorn_parity.py",
     "tests/test_us_native_batch.py",
     "tests/test_us_verified_igire.py"
@@ -107478,8 +108296,6 @@
     "tests/native/test_DynCube_GetTree.py::test_DynCube_GetTree[handlers9-8-5]": "handwritten",
     "tests/native/test_object.py::test_src_object_DynCube_GetTree": "handwritten",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[object/DynCube_GetTree-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[object/DynCube_GetTree-2]": "generic_sweep",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten",
     "tests/test_us_native_batch.py::test_native_batch_matches_retail_x86[004C7290/DynCube_GetTree]": "handwritten",
     "tests/test_us_verified_igire.py::test_dyn_cube_get_tree": "handwritten"
@@ -107488,13 +108304,11 @@
     "setup": [
      "tests/modules/test_dyncube_tree.py",
      "tests/native/test_DynCube_GetTree.py",
-     "tests/test_all_active_functions.py",
      "tests/test_us_verified_igire.py"
     ],
     "direct_check": [
      "tests/modules/test_dyncube_tree.py",
      "tests/native/test_DynCube_GetTree.py",
-     "tests/test_all_active_functions.py",
      "tests/test_us_verified_igire.py"
     ],
     "emu_diff": [
@@ -107521,15 +108335,15 @@
     "counts": {
      "diff_identical": 106,
      "diff_different": 0,
-     "diff_fault": 3,
+     "diff_fault": 0,
      "src_identical": 2,
      "src_different": 0,
-     "src_fault": 4,
+     "src_fault": 0,
      "oracle_ok": 107,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14",
+    "detail": "",
     "verified_cases": 108
    },
    "observable_comparison": {
@@ -107556,12 +108370,12 @@
     {
      "check": "test_nodes_exist",
      "ok": true,
-     "detail": "99 nodes in 8 files (8 existing)"
+     "detail": "97 nodes in 7 files (7 existing)"
     },
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 115"
+     "detail": "src cases: 108"
     },
     {
      "check": "retail_oracle_executed",
@@ -120843,9 +121657,9 @@
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 3,
+     "diff_identical": 4,
      "diff_different": 0,
-     "diff_fault": 3,
+     "diff_fault": 2,
      "src_identical": 2,
      "src_different": 0,
      "src_fault": 1,
@@ -120854,7 +121668,7 @@
      "oracle_fault": 0
     },
     "detail": "touched unmodelled memory @01010107",
-    "verified_cases": 5
+    "verified_cases": 6
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -121088,9 +121902,9 @@
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 5,
+     "diff_identical": 6,
      "diff_different": 0,
-     "diff_fault": 1,
+     "diff_fault": 0,
      "src_identical": 2,
      "src_different": 0,
      "src_fault": 1,
@@ -121099,7 +121913,7 @@
      "oracle_fault": 0
     },
     "detail": "touched unmodelled memory @01010107",
-    "verified_cases": 7
+    "verified_cases": 8
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -133791,7 +134605,7 @@
      "diff_fault": 5,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 8,
      "oracle_unsupported": 0,
      "oracle_fault": 0
@@ -133828,7 +134642,7 @@
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 16"
+     "detail": "src cases: 15"
     },
     {
      "check": "retail_oracle_executed",
@@ -133919,7 +134733,7 @@
      "diff_fault": 5,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 8,
      "oracle_unsupported": 0,
      "oracle_fault": 0
@@ -133956,7 +134770,7 @@
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 16"
+     "detail": "src cases: 15"
     },
     {
      "check": "retail_oracle_executed",
@@ -134806,7 +135620,6 @@
     "tests/native/test_script.py::test_src_script_ParamString16_Parse",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamString16_Parse-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamString16_Parse-2]",
     "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
    ],
@@ -134823,7 +135636,6 @@
     "tests/native/test_script.py::test_src_script_ParamString16_Parse": "handwritten",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamString16_Parse-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamString16_Parse-2]": "generic_sweep",
     "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems": "handwritten",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
    },
@@ -134859,10 +135671,10 @@
     "counts": {
      "diff_identical": 7,
      "diff_different": 0,
-     "diff_fault": 5,
+     "diff_fault": 4,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 7,
      "oracle_unsupported": 0,
      "oracle_fault": 0
@@ -134894,12 +135706,12 @@
     {
      "check": "test_nodes_exist",
      "ok": true,
-     "detail": "7 nodes in 6 files (6 existing)"
+     "detail": "6 nodes in 6 files (6 existing)"
     },
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 15"
+     "detail": "src cases: 13"
     },
     {
      "check": "retail_oracle_executed",
@@ -135118,7 +135930,7 @@
      "diff_fault": 5,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 7,
      "oracle_unsupported": 0,
      "oracle_fault": 0
@@ -135155,7 +135967,7 @@
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 15"
+     "detail": "src cases: 14"
     },
     {
      "check": "retail_oracle_executed",
@@ -135392,7 +136204,7 @@
      "diff_fault": 5,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 7,
      "oracle_unsupported": 0,
      "oracle_fault": 0
@@ -135429,7 +136241,7 @@
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 15"
+     "detail": "src cases: 14"
     },
     {
      "check": "retail_oracle_executed",
@@ -135520,7 +136332,7 @@
      "diff_fault": 5,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 8,
      "oracle_unsupported": 0,
      "oracle_fault": 0
@@ -135557,7 +136369,7 @@
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 16"
+     "detail": "src cases: 15"
     },
     {
      "check": "retail_oracle_executed",
@@ -138243,7 +139055,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "origin/develop",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Param_RGB.py::test_Param_RGB",
     "source_inspected": true,
@@ -143820,12 +144632,12 @@
      "diff_fault": 4,
      "src_identical": 1,
      "src_different": 0,
-     "src_fault": 2,
+     "src_fault": 1,
      "oracle_ok": 2,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14",
+    "detail": "src_fault_signal_10",
     "verified_cases": 3
    },
    "observable_comparison": {
@@ -143857,7 +144669,7 @@
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 9"
+     "detail": "src cases: 8"
     },
     {
      "check": "retail_oracle_executed",
@@ -146876,6 +147688,130 @@
      "check": "retail_oracle_executed",
      "ok": true,
      "detail": "oracle_ok: 13"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "AnimData_ArgCount",
+   "address": "0x004F3610",
+   "module": "anim",
+   "source": "src/anim/AnimData_ArgCount.c",
+   "signature": "void AnimData_ArgCount(void * dataPtr, ArgCountMsg * msg)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AnimData_ArgCount.py::test_AnimData_ArgCount",
+    "tests/native/test_anim.py::test_src_anim_AnimData_ArgCount",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/AnimData_ArgCount-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/AnimData_ArgCount-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_AnimData_ArgCount.py",
+    "tests/native/test_anim.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AnimData_ArgCount.py::test_AnimData_ArgCount": "handwritten",
+    "tests/native/test_anim.py::test_src_anim_AnimData_ArgCount": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/AnimData_ArgCount-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/AnimData_ArgCount-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AnimData_ArgCount.py"
+    ],
+    "watch": [
+     "tests/native/test_AnimData_ArgCount.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AnimData_ArgCount.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AnimData_ArgCount.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 8,
+     "diff_different": 0,
+     "diff_fault": 3,
+     "src_identical": 1,
+     "src_different": 0,
+     "src_fault": 2,
+     "oracle_ok": 7,
+     "oracle_unsupported": 2,
+     "oracle_fault": 0
+    },
+    "detail": "src_fault_signal_10",
+    "verified_cases": 9
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 2,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F3610: AnimData_ArgCount"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/AnimData_ArgCount.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "6 nodes in 5 files (5 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 14"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 7"
     },
     {
      "check": "ledger_status_matches",
@@ -153474,9 +154410,6 @@
     "tests/native/test_Graph_GetNodeSize.py::test_Graph_GetNodeSize[3]",
     "tests/native/test_graph.py::test_src_graph_Graph_GetNodeSize",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNodeSize-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNodeSize-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86",
     "tests/test_us_native_batch.py::test_native_batch_matches_retail_x86[004F94D0/Graph_GetNodeSize]",
     "tests/test_us_verified_igire.py::test_graph_and_graphnode"
    ],
@@ -153484,8 +154417,6 @@
     "tests/native/test_Graph_GetNodeSize.py",
     "tests/native/test_graph.py",
     "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_unicorn_parity.py",
     "tests/test_us_native_batch.py",
     "tests/test_us_verified_igire.py"
    ],
@@ -153496,36 +154427,28 @@
     "tests/native/test_Graph_GetNodeSize.py::test_Graph_GetNodeSize[3]": "handwritten",
     "tests/native/test_graph.py::test_src_graph_Graph_GetNodeSize": "handwritten",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNodeSize-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNodeSize-2]": "generic_sweep",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten",
     "tests/test_us_native_batch.py::test_native_batch_matches_retail_x86[004F94D0/Graph_GetNodeSize]": "handwritten",
     "tests/test_us_verified_igire.py::test_graph_and_graphnode": "handwritten"
    },
    "fixture_markers": {
     "setup": [
      "tests/native/test_Graph_GetNodeSize.py",
-     "tests/test_all_active_functions.py",
      "tests/test_us_verified_igire.py"
     ],
     "direct_check": [
      "tests/native/test_Graph_GetNodeSize.py",
-     "tests/test_all_active_functions.py",
      "tests/test_us_verified_igire.py"
     ],
     "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_unicorn_parity.py"
+     "tests/test_active_catalog_parity.py"
+    ],
+    "call_src": [
+     "tests/test_us_native_batch.py"
     ],
     "memory_assert": [
-     "tests/test_unicorn_parity.py",
      "tests/test_us_native_batch.py"
     ],
     "direct_oracle_run": [
-     "tests/test_unicorn_parity.py",
-     "tests/test_us_native_batch.py"
-    ],
-    "call_src": [
      "tests/test_us_native_batch.py"
     ],
     "fakes": [
@@ -153537,15 +154460,15 @@
     "counts": {
      "diff_identical": 6,
      "diff_different": 0,
-     "diff_fault": 3,
+     "diff_fault": 0,
      "src_identical": 2,
      "src_different": 0,
-     "src_fault": 4,
+     "src_fault": 0,
      "oracle_ok": 7,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14",
+    "detail": "",
     "verified_cases": 8
    },
    "observable_comparison": {
@@ -153572,12 +154495,12 @@
     {
      "check": "test_nodes_exist",
      "ok": true,
-     "detail": "11 nodes in 7 files (7 existing)"
+     "detail": "8 nodes in 5 files (5 existing)"
     },
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 15"
+     "detail": "src cases: 8"
     },
     {
      "check": "retail_oracle_executed",
@@ -153610,44 +154533,27 @@
    "test_nodes": [
     "tests/native/test_Graph_ClearNodes.py::test_Graph_ClearNodes",
     "tests/native/test_graph.py::test_src_graph_Graph_ClearNodes",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_ClearNodes-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_ClearNodes-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest"
    ],
    "test_files": [
     "tests/native/test_Graph_ClearNodes.py",
     "tests/native/test_graph.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_unicorn_parity.py"
+    "tests/test_active_catalog_parity.py"
    ],
    "test_kinds": {
     "tests/native/test_Graph_ClearNodes.py::test_Graph_ClearNodes": "handwritten",
     "tests/native/test_graph.py::test_src_graph_Graph_ClearNodes": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_ClearNodes-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_ClearNodes-2]": "generic_sweep",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep"
    },
    "fixture_markers": {
     "setup": [
-     "tests/native/test_Graph_ClearNodes.py",
-     "tests/test_all_active_functions.py"
+     "tests/native/test_Graph_ClearNodes.py"
     ],
     "direct_check": [
-     "tests/native/test_Graph_ClearNodes.py",
-     "tests/test_all_active_functions.py"
+     "tests/native/test_Graph_ClearNodes.py"
     ],
     "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "memory_assert": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
+     "tests/test_active_catalog_parity.py"
     ]
    },
    "ledger": {
@@ -153655,15 +154561,15 @@
     "counts": {
      "diff_identical": 2,
      "diff_different": 0,
-     "diff_fault": 3,
+     "diff_fault": 0,
      "src_identical": 1,
      "src_different": 0,
-     "src_fault": 2,
+     "src_fault": 0,
      "oracle_ok": 2,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14",
+    "detail": "",
     "verified_cases": 3
    },
    "observable_comparison": {
@@ -153690,12 +154596,12 @@
     {
      "check": "test_nodes_exist",
      "ok": true,
-     "detail": "6 nodes in 5 files (5 existing)"
+     "detail": "3 nodes in 3 files (3 existing)"
     },
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 8"
+     "detail": "src cases: 3"
     },
     {
      "check": "retail_oracle_executed",
@@ -153730,23 +154636,20 @@
     "tests/native/test_graph.py::test_src_graph_Graph_GetNode",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNode-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNode-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNode-2]"
    ],
    "test_files": [
     "tests/native/test_Graph_GetNode.py",
     "tests/native/test_graph.py",
     "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_unicorn_parity.py"
+    "tests/test_all_active_functions.py"
    ],
    "test_kinds": {
     "tests/native/test_Graph_GetNode.py::test_Graph_GetNode": "handwritten",
     "tests/native/test_graph.py::test_src_graph_Graph_GetNode": "handwritten",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNode-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNode-2]": "generic_sweep",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNode-2]": "generic_sweep"
    },
    "fixture_markers": {
     "setup": [
@@ -153758,14 +154661,7 @@
      "tests/test_all_active_functions.py"
     ],
     "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "memory_assert": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
+     "tests/test_active_catalog_parity.py"
     ]
    },
    "ledger": {
@@ -153773,15 +154669,15 @@
     "counts": {
      "diff_identical": 4,
      "diff_different": 0,
-     "diff_fault": 1,
+     "diff_fault": 0,
      "src_identical": 2,
      "src_different": 0,
-     "src_fault": 1,
+     "src_fault": 0,
      "oracle_ok": 5,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14",
+    "detail": "",
     "verified_cases": 6
    },
    "observable_comparison": {
@@ -153808,12 +154704,12 @@
     {
      "check": "test_nodes_exist",
      "ok": true,
-     "detail": "6 nodes in 5 files (5 existing)"
+     "detail": "5 nodes in 4 files (4 existing)"
     },
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 8"
+     "detail": "src cases: 6"
     },
     {
      "check": "retail_oracle_executed",
@@ -159183,15 +160079,15 @@
     "counts": {
      "diff_identical": 0,
      "diff_different": 0,
-     "diff_fault": 6,
+     "diff_fault": 5,
      "src_identical": 1,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 1,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14",
+    "detail": "src_fault_signal_10",
     "verified_cases": 1
    },
    "observable_comparison": {
@@ -159223,7 +160119,7 @@
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 10"
+     "detail": "src cases: 8"
     },
     {
      "check": "retail_oracle_executed",
@@ -162892,7 +163788,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "origin/develop",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_HeightMap_Delete.py::test_HeightMap_Delete",
     "source_inspected": true,
@@ -170836,7 +171732,7 @@
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "signal_14",
+    "detail": "signal_10",
     "verified_cases": 16
    },
    "observable_comparison": {
@@ -171260,6 +172156,130 @@
    "status": "INSUFFICIENT_EVIDENCE"
   },
   {
+   "symbol": "SplinePathGuide_Create",
+   "address": "0x0051AE50",
+   "module": "anim",
+   "source": "src/anim/SplinePathGuide_Create.c",
+   "signature": "void SplinePathGuide_Create(SplinePathGuide * splinePathGuide)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SplinePathGuide_Create.py::test_SplinePathGuide_Create",
+    "tests/native/test_anim.py::test_src_anim_SplinePathGuide_Create",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/SplinePathGuide_Create-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/SplinePathGuide_Create-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_SplinePathGuide_Create.py",
+    "tests/native/test_anim.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SplinePathGuide_Create.py::test_SplinePathGuide_Create": "handwritten",
+    "tests/native/test_anim.py::test_src_anim_SplinePathGuide_Create": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/SplinePathGuide_Create-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/SplinePathGuide_Create-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SplinePathGuide_Create.py"
+    ],
+    "watch": [
+     "tests/native/test_SplinePathGuide_Create.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SplinePathGuide_Create.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_SplinePathGuide_Create.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 4,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 3,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "src_fault_signal_11",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0051AE50: SplinePathGuide_Create"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/SplinePathGuide_Create.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "6 nodes in 5 files (5 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 10"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
    "symbol": "SplinePathGuide_GetParamTable",
    "address": "0x0051B390",
    "module": "anim",
@@ -171361,6 +172381,130 @@
      "check": "retail_oracle_executed",
      "ok": true,
      "detail": "oracle_ok: 7"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "AnimSound_Parse",
+   "address": "0x0051B4B0",
+   "module": "anim",
+   "source": "src/anim/AnimSound_Parse.c",
+   "signature": "void AnimSound_Parse(Task * task2, AnimSoundParse * animSoundParse)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AnimSound_Parse.py::test_AnimSound_Parse",
+    "tests/native/test_anim.py::test_src_anim_AnimSound_Parse",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/AnimSound_Parse-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/AnimSound_Parse-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_AnimSound_Parse.py",
+    "tests/native/test_anim.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AnimSound_Parse.py::test_AnimSound_Parse": "handwritten",
+    "tests/native/test_anim.py::test_src_anim_AnimSound_Parse": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/AnimSound_Parse-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/AnimSound_Parse-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AnimSound_Parse.py"
+    ],
+    "watch": [
+     "tests/native/test_AnimSound_Parse.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AnimSound_Parse.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AnimSound_Parse.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 4,
+     "src_identical": 1,
+     "src_different": 0,
+     "src_fault": 2,
+     "oracle_ok": 4,
+     "oracle_unsupported": 1,
+     "oracle_fault": 0
+    },
+    "detail": "src_fault_signal_10",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 1,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0051B4B0: AnimSound_Parse"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/AnimSound_Parse.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "6 nodes in 5 files (5 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 11"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
     },
     {
      "check": "ledger_status_matches",
@@ -172991,6 +174135,9 @@
      "tests/test_x87_native_batch.py"
     ],
     "mem": [
+     "tests/test_x87_native_batch.py"
+    ],
+    "watch": [
      "tests/test_x87_native_batch.py"
     ],
     "call_src": [
@@ -182280,39 +183427,6 @@
    "status": "BLOCKED"
   },
   {
-   "symbol": "Flow_DeleteHandler",
-   "address": "0x00402740",
-   "module": "core",
-   "source": "src/core/Flow_DeleteHandler.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_core.py::test_src_core_Flow_DeleteHandler",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/Flow_DeleteHandler-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/Flow_DeleteHandler-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "fault",
-    "counts": {
-     "diff_identical": 0,
-     "diff_different": 0,
-     "diff_fault": 4,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 1,
-     "oracle_ok": 0,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_14"
-   },
-   "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
-   "manual_review": null,
-   "status": "BLOCKED"
-  },
-  {
    "symbol": "Config_Read",
    "address": "0x00405850",
    "module": "config",
@@ -182342,39 +183456,6 @@
    },
    "category": "src_fault_all_strategies",
    "reason": "C11 implementation faulted (src_fault_signal_10); needs a retail-derived object/global state",
-   "manual_review": null,
-   "status": "BLOCKED"
-  },
-  {
-   "symbol": "Config_Write",
-   "address": "0x00405BD0",
-   "module": "config",
-   "source": "src/config/Config_Write.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_config.py::test_src_config_Config_Write",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[config/Config_Write-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[config/Config_Write-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "fault",
-    "counts": {
-     "diff_identical": 0,
-     "diff_different": 0,
-     "diff_fault": 4,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 3,
-     "oracle_ok": 0,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_14"
-   },
-   "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
    "manual_review": null,
    "status": "BLOCKED"
   },
@@ -182519,7 +183600,6 @@
    "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_ConditionalSound_Changed",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/ConditionalSound_Changed-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/ConditionalSound_Changed-2]",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
@@ -182529,18 +183609,18 @@
     "counts": {
      "diff_identical": 0,
      "diff_different": 0,
-     "diff_fault": 4,
+     "diff_fault": 3,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14"
+    "detail": "src_fault_signal_10"
    },
    "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
+   "reason": "C11 implementation faulted (src_fault_signal_10); needs a retail-derived object/global state",
    "manual_review": null,
    "status": "BLOCKED"
   },
@@ -182882,7 +183962,6 @@
    "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_object.py::test_src_object_MineField_Changed",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[object/MineField_Changed-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[object/MineField_Changed-2]",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
@@ -182892,18 +183971,18 @@
     "counts": {
      "diff_identical": 0,
      "diff_different": 0,
-     "diff_fault": 4,
+     "diff_fault": 3,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14"
+    "detail": "src_fault_signal_10"
    },
    "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
+   "reason": "C11 implementation faulted (src_fault_signal_10); needs a retail-derived object/global state",
    "manual_review": null,
    "status": "BLOCKED"
   },
@@ -183585,10 +184664,8 @@
    "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_ComputerObjective_Changed",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerObjective_Changed-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerObjective_Changed-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
    ],
    "ledger": {
@@ -183596,18 +184673,18 @@
     "counts": {
      "diff_identical": 0,
      "diff_different": 0,
-     "diff_fault": 5,
+     "diff_fault": 3,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14"
+    "detail": "src_fault_signal_10"
    },
    "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
+   "reason": "C11 implementation faulted (src_fault_signal_10); needs a retail-derived object/global state",
    "manual_review": null,
    "status": "BLOCKED"
   },
@@ -183822,10 +184899,8 @@
    "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_camera.py::test_src_camera_BinocularHolder_Changed",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[camera/BinocularHolder_Changed-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[camera/BinocularHolder_Changed-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
    ],
    "ledger": {
@@ -183833,18 +184908,18 @@
     "counts": {
      "diff_identical": 0,
      "diff_different": 0,
-     "diff_fault": 5,
+     "diff_fault": 3,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14"
+    "detail": "src_fault_signal_10"
    },
    "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
+   "reason": "C11 implementation faulted (src_fault_signal_10); needs a retail-derived object/global state",
    "manual_review": null,
    "status": "BLOCKED"
   },
@@ -183991,10 +185066,8 @@
    "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_StatusMessage_Changed",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/StatusMessage_Changed-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/StatusMessage_Changed-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
    ],
    "ledger": {
@@ -184002,18 +185075,18 @@
     "counts": {
      "diff_identical": 0,
      "diff_different": 0,
-     "diff_fault": 5,
+     "diff_fault": 3,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14"
+    "detail": "src_fault_signal_10"
    },
    "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
+   "reason": "C11 implementation faulted (src_fault_signal_10); needs a retail-derived object/global state",
    "manual_review": null,
    "status": "BLOCKED"
   },
@@ -184127,7 +185200,6 @@
    "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_sound.py::test_src_sound_ConditionalContainer_Changed",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/ConditionalContainer_Changed-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/ConditionalContainer_Changed-2]",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
@@ -184137,18 +185209,18 @@
     "counts": {
      "diff_identical": 0,
      "diff_different": 0,
-     "diff_fault": 4,
+     "diff_fault": 3,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14"
+    "detail": "src_fault_signal_10"
    },
    "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
+   "reason": "C11 implementation faulted (src_fault_signal_10); needs a retail-derived object/global state",
    "manual_review": null,
    "status": "BLOCKED"
   },
@@ -184193,10 +185265,8 @@
    "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_ai.py::test_src_ai_GuardGenerator_Changed",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[ai/GuardGenerator_Changed-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[ai/GuardGenerator_Changed-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
    ],
    "ledger": {
@@ -184204,18 +185274,18 @@
     "counts": {
      "diff_identical": 0,
      "diff_different": 0,
-     "diff_fault": 5,
+     "diff_fault": 3,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14"
+    "detail": "src_fault_signal_10"
    },
    "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
+   "reason": "C11 implementation faulted (src_fault_signal_10); needs a retail-derived object/global state",
    "manual_review": null,
    "status": "BLOCKED"
   },
@@ -184294,7 +185364,6 @@
    "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_editvariable.py::test_src_editvariable_EditVariable_Changed",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[editvariable/EditVariable_Changed-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[editvariable/EditVariable_Changed-2]",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
@@ -184304,18 +185373,18 @@
     "counts": {
      "diff_identical": 0,
      "diff_different": 0,
-     "diff_fault": 4,
+     "diff_fault": 3,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14"
+    "detail": "src_fault_signal_10"
    },
    "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
+   "reason": "C11 implementation faulted (src_fault_signal_10); needs a retail-derived object/global state",
    "manual_review": null,
    "status": "BLOCKED"
   },
@@ -184327,7 +185396,6 @@
    "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_core.py::test_src_core_LevelFlow_Changed",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/LevelFlow_Changed-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/LevelFlow_Changed-2]",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
@@ -184337,18 +185405,18 @@
     "counts": {
      "diff_identical": 0,
      "diff_different": 0,
-     "diff_fault": 4,
+     "diff_fault": 3,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
-    "detail": "src_fault_signal_14"
+    "detail": "src_fault_signal_10"
    },
    "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
+   "reason": "C11 implementation faulted (src_fault_signal_10); needs a retail-derived object/global state",
    "manual_review": null,
    "status": "BLOCKED"
   },
@@ -184716,39 +185784,6 @@
    },
    "category": "src_fault_all_strategies",
    "reason": "C11 implementation faulted (src_fault_signal_10); needs a retail-derived object/global state",
-   "manual_review": null,
-   "status": "BLOCKED"
-  },
-  {
-   "symbol": "File_Exists",
-   "address": "0x004B1FC0",
-   "module": "core",
-   "source": "src/core/File_Exists.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_core.py::test_src_core_File_Exists",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/File_Exists-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/File_Exists-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "fault",
-    "counts": {
-     "diff_identical": 0,
-     "diff_different": 0,
-     "diff_fault": 4,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 3,
-     "oracle_ok": 0,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_14"
-   },
-   "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
    "manual_review": null,
    "status": "BLOCKED"
   },
@@ -185592,39 +186627,6 @@
    "status": "BLOCKED"
   },
   {
-   "symbol": "Qvm_OpNotImplemented",
-   "address": "0x004BC950",
-   "module": "qtask",
-   "source": "src/qtask/Qvm_OpNotImplemented.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_qtask.py::test_src_qtask_Qvm_OpNotImplemented",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpNotImplemented-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpNotImplemented-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "fault",
-    "counts": {
-     "diff_identical": 0,
-     "diff_different": 0,
-     "diff_fault": 4,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 1,
-     "oracle_ok": 0,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_14"
-   },
-   "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
-   "manual_review": null,
-   "status": "BLOCKED"
-  },
-  {
    "symbol": "Qvm_Free",
    "address": "0x004BD380",
    "module": "qtask",
@@ -185964,20 +186966,17 @@
    "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
     "tests/native/test_anim.py::test_src_anim_BoneObj_DeleteBlendNodeBranch",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/BoneObj_DeleteBlendNodeBranch-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/BoneObj_DeleteBlendNodeBranch-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest"
    ],
    "ledger": {
     "status": "fault",
     "counts": {
      "diff_identical": 0,
      "diff_different": 0,
-     "diff_fault": 4,
+     "diff_fault": 1,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 1,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 0
@@ -187152,138 +188151,6 @@
    "status": "BLOCKED"
   },
   {
-   "symbol": "Vehicle_CreateHandler",
-   "address": "0x004F4160",
-   "module": "vehicle",
-   "source": "src/vehicle/Vehicle_CreateHandler.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_vehicle.py::test_src_vehicle_Vehicle_CreateHandler",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_CreateHandler-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_CreateHandler-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "fault",
-    "counts": {
-     "diff_identical": 0,
-     "diff_different": 0,
-     "diff_fault": 4,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 1,
-     "oracle_ok": 0,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_14"
-   },
-   "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
-   "manual_review": null,
-   "status": "BLOCKED"
-  },
-  {
-   "symbol": "Vehicle_DeleteHandler",
-   "address": "0x004F4170",
-   "module": "vehicle",
-   "source": "src/vehicle/Vehicle_DeleteHandler.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_vehicle.py::test_src_vehicle_Vehicle_DeleteHandler",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_DeleteHandler-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_DeleteHandler-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "fault",
-    "counts": {
-     "diff_identical": 0,
-     "diff_different": 0,
-     "diff_fault": 4,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 1,
-     "oracle_ok": 0,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_14"
-   },
-   "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
-   "manual_review": null,
-   "status": "BLOCKED"
-  },
-  {
-   "symbol": "Vehicle_RunHandler",
-   "address": "0x004F4180",
-   "module": "vehicle",
-   "source": "src/vehicle/Vehicle_RunHandler.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_vehicle.py::test_src_vehicle_Vehicle_RunHandler",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_RunHandler-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_RunHandler-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "fault",
-    "counts": {
-     "diff_identical": 0,
-     "diff_different": 0,
-     "diff_fault": 4,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 1,
-     "oracle_ok": 0,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_14"
-   },
-   "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
-   "manual_review": null,
-   "status": "BLOCKED"
-  },
-  {
-   "symbol": "Vehicle_Close",
-   "address": "0x004F45B0",
-   "module": "vehicle",
-   "source": "src/vehicle/Vehicle_Close.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_vehicle.py::test_src_vehicle_Vehicle_Close",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_Close-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_Close-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "fault",
-    "counts": {
-     "diff_identical": 0,
-     "diff_different": 0,
-     "diff_fault": 4,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 1,
-     "oracle_ok": 0,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_14"
-   },
-   "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
-   "manual_review": null,
-   "status": "BLOCKED"
-  },
-  {
    "symbol": "RainObj_DeleteHandler",
    "address": "0x004F72E0",
    "module": "fx",
@@ -187369,7 +188236,7 @@
      "diff_fault": 4,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 2,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 0
@@ -187476,105 +188343,6 @@
    },
    "category": "unclassified",
    "reason": "status=fault detail=signal_10",
-   "manual_review": null,
-   "status": "BLOCKED"
-  },
-  {
-   "symbol": "PhysicsObj_CreateHandler",
-   "address": "0x004FB290",
-   "module": "physics",
-   "source": "src/physics/PhysicsObj_CreateHandler.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_physics.py::test_src_physics_PhysicsObj_CreateHandler",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_CreateHandler-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_CreateHandler-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "fault",
-    "counts": {
-     "diff_identical": 0,
-     "diff_different": 0,
-     "diff_fault": 4,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 1,
-     "oracle_ok": 0,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_14"
-   },
-   "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
-   "manual_review": null,
-   "status": "BLOCKED"
-  },
-  {
-   "symbol": "PhysicsObj_DeleteHandler",
-   "address": "0x004FB2A0",
-   "module": "physics",
-   "source": "src/physics/PhysicsObj_DeleteHandler.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_physics.py::test_src_physics_PhysicsObj_DeleteHandler",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_DeleteHandler-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_DeleteHandler-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "fault",
-    "counts": {
-     "diff_identical": 0,
-     "diff_different": 0,
-     "diff_fault": 4,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 1,
-     "oracle_ok": 0,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_14"
-   },
-   "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
-   "manual_review": null,
-   "status": "BLOCKED"
-  },
-  {
-   "symbol": "PhysicsObj_RunHandler",
-   "address": "0x004FB2B0",
-   "module": "physics",
-   "source": "src/physics/PhysicsObj_RunHandler.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_physics.py::test_src_physics_PhysicsObj_RunHandler",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_RunHandler-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_RunHandler-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "fault",
-    "counts": {
-     "diff_identical": 0,
-     "diff_different": 0,
-     "diff_fault": 4,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 1,
-     "oracle_ok": 0,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_14"
-   },
-   "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_14); needs a retail-derived object/global state",
    "manual_review": null,
    "status": "BLOCKED"
   },
@@ -187842,39 +188610,6 @@
    },
    "category": "src_fault_all_strategies",
    "reason": "C11 implementation faulted (src_fault_signal_10); needs a retail-derived object/global state",
-   "manual_review": null,
-   "status": "BLOCKED"
-  },
-  {
-   "symbol": "SplinePathGuide_Create",
-   "address": "0x0051AE50",
-   "module": "anim",
-   "source": "src/anim/SplinePathGuide_Create.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_anim.py::test_src_anim_SplinePathGuide_Create",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/SplinePathGuide_Create-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/SplinePathGuide_Create-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "fault",
-    "counts": {
-     "diff_identical": 0,
-     "diff_different": 0,
-     "diff_fault": 4,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 3,
-     "oracle_ok": 0,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_11"
-   },
-   "category": "src_fault_all_strategies",
-   "reason": "C11 implementation faulted (src_fault_signal_11); needs a retail-derived object/global state",
    "manual_review": null,
    "status": "BLOCKED"
   },
@@ -188462,7 +189197,7 @@
      "diff_fault": 0,
      "src_identical": 1,
      "src_different": 0,
-     "src_fault": 2,
+     "src_fault": 0,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 4
@@ -188544,7 +189279,7 @@
    "reason": "A genuine retail differential needs the oracle to stub the Win32 import region; a per-function fixture alone cannot fix an unmapped import call.",
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "origin/develop",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_menu.py::test_src_menu_MenuManager_PlayMusic",
     "source_inspected": true,
@@ -188609,20 +189344,17 @@
    "test_nodes": [
     "tests/native/test_menu.py::test_src_menu_MenuManager_CollectItems",
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuManager_CollectItems-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuManager_CollectItems-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems"
    ],
    "ledger": {
     "status": "harness_identical",
     "counts": {
      "diff_identical": 2,
      "diff_different": 0,
-     "diff_fault": 3,
+     "diff_fault": 0,
      "src_identical": 1,
      "src_different": 0,
-     "src_fault": 2,
+     "src_fault": 0,
      "oracle_ok": 0,
      "oracle_unsupported": 1,
      "oracle_fault": 0
@@ -189035,7 +189767,7 @@
      "diff_fault": 0,
      "src_identical": 1,
      "src_different": 0,
-     "src_fault": 2,
+     "src_fault": 0,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 4
@@ -189058,7 +189790,6 @@
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Script_EvalConst-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Script_EvalConst-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
    ],
    "ledger": {
@@ -189066,10 +189797,10 @@
     "counts": {
      "diff_identical": 4,
      "diff_different": 0,
-     "diff_fault": 1,
+     "diff_fault": 0,
      "src_identical": 1,
      "src_different": 0,
-     "src_fault": 2,
+     "src_fault": 0,
      "oracle_ok": 0,
      "oracle_unsupported": 0,
      "oracle_fault": 4
@@ -189204,7 +189935,7 @@
      "diff_fault": 3,
      "src_identical": 0,
      "src_different": 0,
-     "src_fault": 3,
+     "src_fault": 1,
      "oracle_ok": 0,
      "oracle_unsupported": 1,
      "oracle_fault": 0
@@ -189565,9 +190296,9 @@
    "ledger": {
     "status": "harness_identical",
     "counts": {
-     "diff_identical": 5,
+     "diff_identical": 6,
      "diff_different": 0,
-     "diff_fault": 1,
+     "diff_fault": 0,
      "src_identical": 3,
      "src_different": 0,
      "src_fault": 0,
@@ -189928,7 +190659,6 @@
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/TextWin_New-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/TextWin_New-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
    ],
    "ledger": {
@@ -189936,7 +190666,7 @@
     "counts": {
      "diff_identical": 1,
      "diff_different": 0,
-     "diff_fault": 4,
+     "diff_fault": 3,
      "src_identical": 1,
      "src_different": 0,
      "src_fault": 2,
@@ -190181,39 +190911,6 @@
    },
    "category": "no_retail_oracle",
    "reason": "oracle_unsupported=0, oracle_fault=1, src_identical=1",
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
-  },
-  {
-   "symbol": "AnimData_ArgCount",
-   "address": "0x004F3610",
-   "module": "anim",
-   "source": "src/anim/AnimData_ArgCount.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_anim.py::test_src_anim_AnimData_ArgCount",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/AnimData_ArgCount-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/AnimData_ArgCount-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "harness_identical",
-    "counts": {
-     "diff_identical": 1,
-     "diff_different": 0,
-     "diff_fault": 3,
-     "src_identical": 1,
-     "src_different": 0,
-     "src_fault": 2,
-     "oracle_ok": 0,
-     "oracle_unsupported": 2,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_10"
-   },
-   "category": "no_retail_oracle",
-   "reason": "oracle_unsupported=2, oracle_fault=0, src_identical=1",
    "manual_review": null,
    "status": "INSUFFICIENT_EVIDENCE"
   },
@@ -190492,39 +191189,6 @@
     "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/SplinePathNode_Delete-1]",
     "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/SplinePathNode_Delete-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ],
-   "ledger": {
-    "status": "harness_identical",
-    "counts": {
-     "diff_identical": 0,
-     "diff_different": 0,
-     "diff_fault": 4,
-     "src_identical": 1,
-     "src_different": 0,
-     "src_fault": 2,
-     "oracle_ok": 0,
-     "oracle_unsupported": 1,
-     "oracle_fault": 0
-    },
-    "detail": "src_fault_signal_10"
-   },
-   "category": "no_retail_oracle",
-   "reason": "oracle_unsupported=1, oracle_fault=0, src_identical=1",
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
-  },
-  {
-   "symbol": "AnimSound_Parse",
-   "address": "0x0051B4B0",
-   "module": "anim",
-   "source": "src/anim/AnimSound_Parse.c",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_anim.py::test_src_anim_AnimSound_Parse",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/AnimSound_Parse-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/AnimSound_Parse-2]",
     "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
    ],
    "ledger": {
