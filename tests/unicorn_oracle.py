@@ -9,7 +9,8 @@ from pathlib import Path
 import pefile
 from unicorn import (UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_MEM_UNMAPPED, UC_MODE_32, Uc, UcError)
 from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_EDI,
-                               UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP)
+                               UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
+                               UC_X86_REG_FPCW, UC_X86_REG_FPSW)
 
 PAGE = 0x1000
 STACK_TOP = 0x7F000000
@@ -29,6 +30,7 @@ class OracleResult:
     esp: int = 0
     detail: str = ""
     calls: list = dataclasses.field(default_factory=list)   # (addr, [args]) of faked callees
+    fcw: int | None = None   # live x87 control word after execution
 
 
 class UnicornOracle:
@@ -122,6 +124,12 @@ class UnicornOracle:
         # unresolved thunk RVA string, so execution lands outside the image.
         uc.hook_add(UC_HOOK_CODE, on_code)
 
+        # Same x87 entry state as the igi1 side (runtime/src/difftest.c calls
+        # rt_fninit): the hardware reset control word 0x037F and a clear status
+        # word. Unicorn otherwise starts with an all-zero FPU, which no real
+        # process ever runs with.
+        uc.reg_write(UC_X86_REG_FPCW, 0x037F)
+        uc.reg_write(UC_X86_REG_FPSW, 0)
         esp = STACK_TOP - 0x1000
         for a in reversed(args):
             esp -= 4
@@ -146,7 +154,7 @@ class UnicornOracle:
             "OK", eax=uc.reg_read(UC_X86_REG_EAX) & ret_mask,
             ebx=uc.reg_read(UC_X86_REG_EBX), ebp=uc.reg_read(UC_X86_REG_EBP),
             esi=uc.reg_read(UC_X86_REG_ESI), edi=uc.reg_read(UC_X86_REG_EDI),
-            esp=uc.reg_read(UC_X86_REG_ESP), calls=calls)
+            esp=uc.reg_read(UC_X86_REG_ESP), fcw=uc.reg_read(UC_X86_REG_FPCW), calls=calls)
         out = {a: bytes(uc.mem_read(a, len(d))) for a, d in buffers.items()}
         if pages_out is not None:
             # Only pages this run actually mapped: a page the retail code never

@@ -17,6 +17,7 @@
 
 void AppContext_SetFullscreen(char character)
 {
+  rt_native_method_enter(0x0048F120u, "AppContext_SetFullscreen", 1u, (uint64_t)(uint32_t)(character));
   int32_t enabled = (int32_t)(character);
   globalData_005c8c00 = (int32_t)enabled;
   return;

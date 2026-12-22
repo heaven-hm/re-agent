@@ -17,9 +17,14 @@
 
 void FPU_SetTruncate(void)
 {
-  uint16_t inFPUControlWord;
+  rt_native_method_enter(0x00498460u, "FPU_SetTruncate", 0u);
+  /* Retail: fnstcw [0x006E5BC4]; or word [0x006E5BC4], 0xC00; fldcw
+   * [0x006E5BC4]. Keep the guest control word and its saved copy in sync
+   * (rounding control = truncate). */
+  uint32_t controlWord = igi_x87_control() | 0xc00;
 
-  globalData_006e5bc4 = inFPUControlWord | 0xc00;
+  igi_x87_set_control(controlWord);
+  globalData_006e5bc4 = (uint16_t)controlWord;
   return;
 
 }
