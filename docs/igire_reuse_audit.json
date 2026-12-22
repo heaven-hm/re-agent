@@ -11,21 +11,20 @@
    "IGIRE_MENTION": 532,
    "IGIRE_SOURCE_ONLY": 63
   },
-  "us_native_test_files": 809,
+  "us_native_test_files": 821,
   "us_test_classification": {
    "ADAPTED_FIXTURE_OR_DEDICATED_FIXTURE": 1,
-   "DEDICATED_US_TEST": 4,
-   "GAP": 293,
+   "DEDICATED_US_TEST": 16,
+   "GAP": 281,
    "GENERIC_ARGUMENT_SWEEP": 804
   },
-  "gaps": 293,
+  "gaps": 281,
   "igire_direct_or_mention_targets": 1039,
-  "igire_direct_targets_with_us_test": 362,
+  "igire_direct_targets_with_us_test": 365,
   "igire_direct_gap_names": [
    "AIActivate_End",
    "AIClaim_Release",
    "AIDetection_Shutdown",
-   "AI_HasTarget",
    "AddAmmo_Changed",
    "AddAmmo_Run",
    "AnimCam_Run",
@@ -121,10 +120,8 @@
    "Qvm_Free",
    "Qvm_OpPop",
    "Qvm_Pop",
-   "Qvm_PushInt",
    "RainObj_AllocDrops",
    "RainObj_QueueDraw",
-   "RainObj_RemoveDrop",
    "Random_Int",
    "Resource_FreeAll",
    "Resource_Register",
@@ -578,10 +575,12 @@
     "src/patrol/grid.c",
     "src/pistol/soldier.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_AI_HasTarget.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 2,
+   "parametrize_decorators": 0,
+   "lines": 29
   },
   {
    "name": "AddAmmo_Changed",
@@ -10956,10 +10955,12 @@
     "src/aitask/aitask.c",
     "src/humanai/move.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_HumanAI_PopRoute.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 24
   },
   {
    "name": "HumanAI_PushAction",
@@ -14603,10 +14604,12 @@
     "src/game/menumanager.c",
     "src/menu/menumanager.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_MenuManager_Activate.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 2,
+   "parametrize_decorators": 0,
+   "lines": 31
   },
   {
    "name": "MenuManager_ClosePopup",
@@ -14669,10 +14672,12 @@
     "src/game/menumanager.c",
     "src/menu/menumanager.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_MenuManager_Deactivate.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 2,
+   "parametrize_decorators": 0,
+   "lines": 30
   },
   {
    "name": "MenuManager_DisableInput",
@@ -14692,10 +14697,12 @@
     "src/ui/scrolllistbox.c",
     "src/ui/ui.h"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_MenuManager_DisableInput.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 21
   },
   {
    "name": "MenuManager_EnableInput",
@@ -14715,10 +14722,12 @@
     "src/ui/scrolllistbox.c",
     "src/ui/ui.h"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_MenuManager_EnableInput.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 21
   },
   {
    "name": "MenuManager_Free",
@@ -14863,10 +14872,12 @@
     "src/menuscreen/menuscreen.h",
     "src/menuscreen/slidebar.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_MenuManager_MarkBusy.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 20
   },
   {
    "name": "MenuManager_Pause",
@@ -19232,10 +19243,12 @@
    "igire_source_files": [
     "src/qsc/qvmop.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_Qvm_PushAddress.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 28
   },
   {
    "name": "Qvm_PushInt",
@@ -19252,10 +19265,12 @@
     "src/qsc/qvmop.c",
     "src/qvm/qvm.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_Qvm_PushInt.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 28
   },
   {
    "name": "Qvm_PushSymbol",
@@ -19271,10 +19286,12 @@
    "igire_source_files": [
     "src/qsc/qvmop.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_Qvm_PushSymbol.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 27
   },
   {
    "name": "Qvm_RestoreStack",
@@ -19564,10 +19581,12 @@
    "igire_source_files": [
     "src/cutscene/rain.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_RainObj_RemoveDrop.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 3,
+   "parametrize_decorators": 0,
+   "lines": 73
   },
   {
    "name": "Rain_Close",
@@ -20396,10 +20415,12 @@
     "src/scamera/scamera.c",
     "src/scamera/scameralens.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_SCameraLens_IsOther.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 3,
+   "parametrize_decorators": 0,
+   "lines": 42
   },
   {
    "name": "SCamera_GetParams",

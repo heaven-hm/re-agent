@@ -1,1473 +1,1695 @@
 {
  "summary": {
-  "count": 293,
-  "differentially_tested": 8,
-  "no_test": 285
+  "count": 281,
+  "no_test": 204,
+  "partially_tested": 69,
+  "differentially_tested": 8
  },
  "targets": [
   {
    "name": "AIActivate_Check",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "AIActivate_End",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "AIClaim_Release",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "AIDetection_Add",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "AIDetection_Remove",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "AIDetection_Shutdown",
    "classification": "NO_TEST",
-   "igire_classification": "IGIRE_DIRECT_TEST"
-  },
-  {
-   "name": "AI_HasTarget",
-   "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "AddAmmo_Changed",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "AddAmmo_Run",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "AlarmLight_Hit",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "AnimCam_Run",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "AnimData_ArgCount",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "AnimSound_Fire",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "AnimSound_Parse",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "AnimTask_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "AnimTask_Seek",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "AnimTrigger_ParseConfigFile",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Anim_GetId",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_SOURCE_ONLY"
   },
   {
    "name": "AppContext_Open",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Asm_AddArgCountFixup",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Asm_AddLabelRef",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Asm_NextToken",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "BandFilter_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "BinocularHolder_Changed",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "BinocularOverlay_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "BoneMagicObj_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "BoneMagicObj_ReadArgs",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "BoneObj_AnimFreeCB",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "BoneObj_DeleteBlendNode",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "BoneObj_DeleteBlendNodeBranch",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "BoneObj_FadeFreeCB",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "BoneObj_FreeFade",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "BoneObj_FreeOrientation",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "BoneObj_ParentOrientationCB",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "BulletHole_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Cabinet_DrawIcon",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "CameraControl_AddListener",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Camera_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Camera_Open",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Car_Create",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "CollMesh_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Coll_SendEventAll",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerHilight_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "ComputerLimit_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerLog_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerLog_OnTab",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerMap_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerMap_OnTab",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerMenu_GetButtons",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerMenu_GetPanel",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerMenu_GetPressed",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerMenu_SetPanel",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerMenu_SetScreen",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerObjective_Changed",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "ComputerObjective_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerObjectives_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerObjectives_OnTab",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ComputerTextItem_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Computer_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "ConditionalContainer_Changed",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "ConditionalContainer_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ConditionalSound_Changed",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "ConditionalSound_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "ConditionalSound_Play",
    "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Config_Read",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Config_Write",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "CutScene_ControlHandler",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "D3DTex_DeAllocPalette",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "DiscardTerrain_WorldRemove",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Display_CallMethodCB",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Display_DrawPrimitive",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Display_EndFrame",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Display_ErrorHandler",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Door_DrawIcon",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "DynCube_UpdateSlotCounts",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "EditHazeLayer_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "EditRigidObjAttachedToBone_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "EditRigidObj_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "EditVariable_Changed",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "EditorMagicObj_Delete",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "ElevatorFloorIndicator_Delete",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "EnvironmentSound_Changed",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Expr_Precedence",
    "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "FadeOutEnd_Draw",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "FadeOutEnd_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "FadeOutStart_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "FadeOutStart_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "FadeOut_FreeScene",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "FadeOut_InitTask",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Fence_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Fence_DrawIcon",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "File_CompareTime",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "File_Exists",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "FlashTask_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "FlatSky_Create",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "FlatSky_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "FlatWater_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Flow_DeleteHandler",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Flow_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "GameMaterial_LoadParameters",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Game_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Game_Start",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "GenericPhysicsObj_Create",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "GlassShatter_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Glass_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "GlowTask_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "GraphLink_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "GraphNode_Run",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "GraphStream_ReadBlob",
    "classification": "NO_TEST",
+   "ledger_status": "not_tested",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "GraphStream_WriteBlob",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Graph_AddLink",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Grid_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "GuardGenerator_Changed",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "GuardGenerator_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "GuardTemplate_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "GunFlame_DeleteHandler",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "GunHolder_Destroy",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Gunx2_Destroy",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "HandiCamFilter_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "HazeLayer_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Heli_Create",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Heli_ParseArgs",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Heli_ParseConfig",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "HumanAIConfigItem_Update",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "HumanAI_FreeParam",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "HumanAI_InPose",
-   "classification": "NO_TEST",
-   "igire_classification": "IGIRE_MENTION"
-  },
-  {
-   "name": "HumanAI_PopRoute",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "HumanAI_UnregisterFunctions",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "HumanPlayer_LoadParameters",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "HumanPlayer_MapMarkerHandler",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Human_CountCriteria",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Human_IsPlayer",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Ladder_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Ladder_DrawIcon",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "LevelFlow_Changed",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "LevelLoad",
    "classification": "NO_TEST",
+   "ledger_status": "not_tested",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Level_FreeModels",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "LightmapTex_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "LocalDevice_Delete",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "LocalDevice_Unregister",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Mem_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "MenuButton_Run",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
-  },
-  {
-   "name": "MenuManager_Activate",
-   "classification": "NO_TEST",
-   "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "MenuManager_CollectItems",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
-  },
-  {
-   "name": "MenuManager_Deactivate",
-   "classification": "NO_TEST",
-   "igire_classification": "IGIRE_MENTION"
-  },
-  {
-   "name": "MenuManager_DisableInput",
-   "classification": "NO_TEST",
-   "igire_classification": "IGIRE_MENTION"
-  },
-  {
-   "name": "MenuManager_EnableInput",
-   "classification": "NO_TEST",
-   "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "MenuManager_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
-   "name": "MenuManager_MarkBusy",
-   "classification": "NO_TEST",
-   "igire_classification": "IGIRE_MENTION"
-  },
-  {
    "name": "MenuManager_PlayMusic",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "MenuManager_ReadInput",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "MineField_Changed",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Missile_Init",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Missile_ReadModelArg",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Missile_StartSound",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ModelFile_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ModelLODSettingsContainer_Create",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ModelLODSettings_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ModelLod_LoadTexAnimState",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ModelLod_SaveTexAnimState",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Model_Shutdown",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "OffscreenBuffer_DeAllocTexture",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Origo_Delete",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Palette_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Palette_Load",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "ParamBool8_Parse",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "ParamEnum_AddConstants",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "ParamInt16_Parse",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_SOURCE_ONLY"
   },
   {
    "name": "ParamInt32_Parse",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_SOURCE_ONLY"
   },
   {
    "name": "ParamString16_Parse",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ParamString256_Parse",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ParamString32_Parse",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Particle2D_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "ParticleSystem_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "PatrolPathCommand_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "PhysicsObjType_ParseConfigFile",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "PhysicsObj_CreateHandler",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "PhysicsObj_DeleteHandler",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "PhysicsObj_RunHandler",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Plane_Create",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "PointLightObj_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Pool_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Pool_Init",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Profile_AdvanceMission",
    "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "PtrList_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "QTaskList_Add",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "QTaskList_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "QscGen_WriteIndent",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "QscGen_WriteNewline",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "QvmDis_OpPlain",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Qvm_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Qvm_OpNotImplemented",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Qvm_OpPop",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Qvm_OpPush0",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Qvm_OpPush1",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Qvm_OpPushB",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Qvm_OpPushM",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Qvm_OpPushW",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Qvm_Pop",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
-  },
-  {
-   "name": "Qvm_PushAddress",
-   "classification": "NO_TEST",
-   "igire_classification": "IGIRE_MENTION"
-  },
-  {
-   "name": "Qvm_PushInt",
-   "classification": "NO_TEST",
-   "igire_classification": "IGIRE_DIRECT_TEST"
-  },
-  {
-   "name": "Qvm_PushSymbol",
-   "classification": "NO_TEST",
-   "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "RainObj_AllocDrops",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "RainObj_QueueDraw",
    "classification": "NO_TEST",
-   "igire_classification": "IGIRE_DIRECT_TEST"
-  },
-  {
-   "name": "RainObj_RemoveDrop",
-   "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Random_Int",
    "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Resource_FreeAll",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Resource_Register",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "RigidDynCubeObj_ParseConfigFile",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "RocketPod_ParseArgs",
-   "classification": "NO_TEST",
-   "igire_classification": "IGIRE_MENTION"
-  },
-  {
-   "name": "SCameraLens_IsOther",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Script_EvalConst",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Script_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Script_FreeRefBlock",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Script_InitSymbols",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Script_RegisterFunction",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Script_RegisterFunctionEx",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Script_RegisterIntFunction",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Script_RemoveSymbol",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Script_UnregisterSymbol",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "SectorObject_Create",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "SectorObject_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "SectorObject_SetModel",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Sector_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Sector_MoveObject",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Shadow_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Siren_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "SkyDome_SetColors",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "SortRender_Submit",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "SoundDefSound_Delete",
    "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
    "igire_classification": "IGIRE_SOURCE_ONLY"
   },
   {
    "name": "SoundDefTriggerOnce_Delete",
    "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
    "igire_classification": "IGIRE_SOURCE_ONLY"
   },
   {
    "name": "SoundManager_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "SoundParams_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "SoundSysDef_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "SoundSys_NewController",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "SoundSys_NewDef",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Sound_AddTask",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Sound_RemoveTask",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "SplinePathGuide_Create",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "SplinePathGuide_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "SplinePathNode_Delete",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Sprite_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Sprite_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Sprite_New",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "StationaryGun_DeleteHandler",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "StationaryGun_Event6",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "StationaryGun_Release",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "StatusMessageScreen_Delete",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "StatusMessageScreen_GetFont",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "StatusMessage_Changed",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "StatusMessages_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "StatusMessages_Load",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "SubLevel_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "SubLevel_Load",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Switch_DrawIcon",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "SymbolTable_Create",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "SymbolTable_Destroy",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "SymbolTable_Hash",
    "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "TaskRef_Remove",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Task_RunScript",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Terminal_DrawIcon",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "TerraDrawTask_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "TerraDraw_Draw",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "TexSet_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "TextBox_Delete",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "TextWin_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "TextWin_New",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "TextWin_Scroll",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Text_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Text_Load",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Text_SetString",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "TextureModifier_Enter",
    "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Texture_Free",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Timer_GetMs",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Timer_Open",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Train_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Train_LoadState",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "TransparencyList_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "TransparencyList_Render",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "VehiclePart_Delete",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Vehicle_Close",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Vehicle_CreateHandler",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Vehicle_DeleteHandler",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Vehicle_Init",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Vehicle_NewParts",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Vehicle_ParseArgs",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Vehicle_RunHandler",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Viewport_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "VirModel_Find",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "WeaponAmmoPickup",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "Wheel_Delete",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "Wire_DrawIcon",
    "classification": "NO_TEST",
+   "ledger_status": "fault",
    "igire_classification": "IGIRE_DIRECT_TEST"
   },
   {
    "name": "crt_remove",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_MENTION"
   }
  ]
