@@ -154,15 +154,16 @@
       "branch": "feat/wave3-polylist-delete",
       "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop 838ed12fc and at this branch after merging it",
       "result": {
-        "baseline_develop_commit": "838ed12fc",
-        "baseline_active_on_develop": 1700,
-        "active_after": 1701,
+        "baseline_develop_commit": "1c421a70b",
+        "baseline_active_on_develop": 1706,
+        "active_after": 1707,
         "newly_active": [
           "PolyList_Delete"
         ],
         "newly_rejected": [],
         "activation_hold_rejections": 27,
-        "note": "releasing one hold activates exactly one native; the rule set is unchanged"
+        "note": "releasing one hold activates exactly one native; the rule set is unchanged",
+        "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop 1c421a70b and at this branch after merging it"
       }
     }
   ],
