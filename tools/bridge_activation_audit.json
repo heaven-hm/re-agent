@@ -1,5 +1,5 @@
 {
-  "activating": false,
+  "activating": true,
   "branch": "fix/bridge-guest-store-width",
   "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in a throwaway worktree, at origin/develop and again with PR #60's cast rule applied on top",
   "measurement": {
@@ -108,6 +108,49 @@
     },
     {
       "activating": true,
+      "branch": "appmain-winmain-native",
+      "rule": "narrow-parameter types: _NARROW_PARAM_KINDS lets a body through when its C signature declares exactly the (width, signedness) the callee reads, instead of rejecting every narrower-than-slot parameter",
+      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in a throwaway worktree at 1581ac82c (/tmp/audit-wt, removed afterwards), once as committed and once with _NARROW_PARAM_KINDS forced empty. The disabled run's rewrites were thrown away with the worktree; nothing was measured in the PR worktree.",
+      "measurement": {
+        "rule_on_active": 1702,
+        "rule_off_active": 1696,
+        "newly_active": [
+          {
+            "name": "AppContext_SetCompileScripts",
+            "address": "0x0048F1C0",
+            "reason": "narrow-stack-param"
+          },
+          {
+            "name": "AppContext_SetDebugText",
+            "address": "0x0048F1E0",
+            "reason": "narrow-stack-param"
+          },
+          {
+            "name": "AppContext_SetDebugged",
+            "address": "0x0048F1A0",
+            "reason": "narrow-stack-param"
+          },
+          {
+            "name": "AppContext_SetFullscreen",
+            "address": "0x0048F120",
+            "reason": "narrow-stack-param"
+          },
+          {
+            "name": "AppContext_SetLightmapsUsed",
+            "address": "0x0048F240",
+            "reason": "narrow-stack-param"
+          },
+          {
+            "name": "AppContext_SetTerrainLightmapsUsed",
+            "address": "0x0048F260",
+            "reason": "narrow-stack-param"
+          }
+        ],
+        "note": "each of the six takes one narrow integer parameter (movsx eax, byte [esp+4] / movzx eax, word [esp+4]) and stores it to its own global; every one has a dedicated retail differential test in tests/native/ that sweeps values whose low byte differs from the full 32-bit value"
+      }
+    },
+    {
+      "activating": true,
       "branch": "feat/wave3-polylist-delete",
       "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop 838ed12fc and at this branch after merging it",
       "result": {
@@ -123,7 +166,50 @@
       }
     }
   ],
-  "records": {},
+  "records": {
+    "AppContext_SetCompileScripts": {
+      "address": "0x0048F1C0",
+      "reason": "narrow-stack-param",
+      "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
+      "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
+      "test": "tests/native/test_AppContext_SetCompileScripts.py"
+    },
+    "AppContext_SetDebugText": {
+      "address": "0x0048F1E0",
+      "reason": "narrow-stack-param",
+      "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
+      "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
+      "test": "tests/native/test_AppContext_SetDebugText.py"
+    },
+    "AppContext_SetDebugged": {
+      "address": "0x0048F1A0",
+      "reason": "narrow-stack-param",
+      "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
+      "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
+      "test": "tests/native/test_AppContext_SetDebugged.py"
+    },
+    "AppContext_SetFullscreen": {
+      "address": "0x0048F120",
+      "reason": "narrow-stack-param",
+      "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
+      "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
+      "test": "tests/native/test_AppContext_SetFullscreen.py"
+    },
+    "AppContext_SetLightmapsUsed": {
+      "address": "0x0048F240",
+      "reason": "narrow-stack-param",
+      "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
+      "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
+      "test": "tests/native/test_AppContext_SetLightmapsUsed.py"
+    },
+    "AppContext_SetTerrainLightmapsUsed": {
+      "address": "0x0048F260",
+      "reason": "narrow-stack-param",
+      "rule": "narrow-parameter types (_NARROW_PARAM_KINDS): the C signature declares exactly the (width, signedness) the callee reads",
+      "measured": "1702 active with the rule, 1696 with it forced empty, in throwaway worktree /tmp/audit-wt at 1581ac82c; the disabled run's rewrites were thrown away",
+      "test": "tests/native/test_AppContext_SetTerrainLightmapsUsed.py"
+    }
+  },
   "rejected_by_this_rule": [
     "BoneObj_Load",
     "Dirlight_Create",
