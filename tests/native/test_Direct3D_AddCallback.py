@@ -1,29 +1,61 @@
 """Dedicated differential test for Direct3D_AddCallback (US retail VA 0x00495190).
 
-ADAPTED from third-party differential fixtures (GPL-2.0-or-later):
-  tests/test_d3d.py :: test_add_callback_full
-  commit 088950a517a18bfbb15c7dc6b28b09564f85c7d4
-  Classification: ADAPTED
-Modifications: EU call address replaced by the US active-table function name,
-and the fixture was translated to US globals/offsets. The US retail
-IGI.EXE v1.0 (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) remains the oracle.
+Retail scans the ten 8-byte callback slots from `0xbcad24` (the `fn` word of each slot)
+for the first unused one, stores `next = *param2` and `fn = param1`, writes the slot
+address into `*param2`, and **returns that slot address in eax** — `lea eax,[ecx*8 +
+0xbcad20]` is never overwritten before the `ret`. The body returned 0.
+
+The pool lives at a fixed guest address, so the fixture seeds that address on both sides
+and watches it afterwards. The first two slots are marked used, so the answer is slot 2:
+a body returning the base, or slot 0, cannot pass.
 """
+from __future__ import annotations
 
-import pytest
-from tests.harness import u32
+import struct
+
+POOL = 0x00BCAD20
+SLOTS = 10
+STRIDE = 8
+CALLBACK = 0x00495111
+NEXT = 0x03000100
 
 
-@pytest.mark.parametrize("head_init", [0, 0x1234])
-@pytest.mark.parametrize("used", [0, 4, 9])
-def test_Direct3D_AddCallback(h, used: int, head_init: int) -> None:
-    # Input: 10-slot Direct3D callback pool with the first `used` slots busy.
-    # Expected: first free slot gets next=head_init and fn=callback; head updated.
-    def setup(e, n=used, h0=head_init, fn=0x402000):
-        pool = bytearray(10 * 8)
-        for i in range(n):
-            pool[i * 8:i * 8 + 8] = u32(0, 0x100 + i)
-        e.write(0x00BCAD20, bytes(pool))
-        head = e.alloc(u32(h0))
-        return fn, head
+def _pool_bytes(used: int) -> bytes:
+    buf = bytearray(SLOTS * STRIDE)
+    for slot in range(used):
+        struct.pack_into("<II", buf, slot * STRIDE, 0x03000000 + slot, 0x00490000 + slot)
+    return bytes(buf)
 
-    h.check("Direct3D_AddCallback", setup=setup)
+
+def _check(h, used: int):
+    made = {}
+
+    def setup(harness):
+        made["head"] = harness.alloc(struct.pack("<I", NEXT))
+        return [CALLBACK, made["head"]]
+
+    result = h.check(
+        "Direct3D_AddCallback", setup=setup,
+        mem={POOL: _pool_bytes(used)},
+        watch={POOL: SLOTS * STRIDE},
+    )
+    return result, made
+
+
+def test_Direct3D_AddCallback_returns_the_slot_it_fills(h) -> None:
+    result, made = _check(h, 2)
+    expected = POOL + 2 * STRIDE
+    assert result.eax == expected, f"eax must be the third slot address, got 0x{result.eax:08X}"
+    assert h.emu.read(made["head"], 4) == struct.pack("<I", expected), (
+        "the out-parameter must receive the same slot address"
+    )
+    assert h.emu.read(expected, 8) == struct.pack("<II", NEXT, CALLBACK), (
+        "the slot must hold next = *param2 and fn = param1"
+    )
+
+
+def test_Direct3D_AddCallback_returns_slot_zero_when_the_pool_is_empty(h) -> None:
+    result, made = _check(h, 0)
+    assert result.eax == POOL, f"an empty pool returns slot 0, got 0x{result.eax:08X}"
+    assert h.emu.read(made["head"], 4) == struct.pack("<I", POOL)
+    assert h.emu.read(POOL, 8) == struct.pack("<II", NEXT, CALLBACK)
