@@ -17,9 +17,6 @@
 zeroed_template_ceiling	623
 BoneMagicObj_IsOther	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
 DebugText_VPrintf	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAA00
-Direct3D_AddRestoreCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
-Direct3D_AddSetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
-Direct3D_AddUnsetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
 Direct3D_RemoveRestoreCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 Display_RemoveFrameCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 Display_RemoveSetModeCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
