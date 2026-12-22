@@ -30,6 +30,9 @@ def test_Display_SetClearColor_returns_the_masked_red_channel(h) -> None:
 
 
 def test_Display_SetClearColor_returns_a_second_red_value(h) -> None:
-    result = _check(h, 0x7F, 0x01, 0x02)
-    assert result.eax == 0x7F, f"eax must follow the red argument, got 0x{result.eax:02X}"
+    # High bits set with a 0x7F low byte: a body that returns the argument
+    # unmasked would answer 0xFFFFFF7F here, so this case cannot pass for a
+    # missing mask the way a bare 0x7F argument would.
+    result = _check(h, 0xFFFFFF7F, 0x01, 0x02)
+    assert result.eax == 0x7F, f"eax must follow the red argument, got 0x{result.eax:08X}"
     assert h.emu.read(RED_GLOBAL, 4) == struct.pack("<I", 0x7F)
