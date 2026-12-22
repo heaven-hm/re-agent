@@ -174,7 +174,7 @@ int Body_Integrate(Body * body, float * floatPtr)
     localVar_6c[1] = -floatValue4 * (localVar_88[2] + localVar_88[3]);
     floatValue2 = localVar_6c[1] + localVar_6c[2] + localVar_6c[3];
     floatValue1 = ((localVar_88[0] - localVar_88[1]) * (floatValue3 - floatValue5) + floatValue2) * 0.5;
-    localVar_6c[1] = (floatValue1 - floatValue5 * (localVar_88[2] + localVar_88[1])) - localVar_6c[1];
+    localVar_6c[1] = (floatValue1 + -floatValue5 * (localVar_88[2] + localVar_88[1])) - localVar_6c[1];
     localVar_6c[2] = (floatValue1 + (localVar_88[3] - localVar_88[0]) * (floatValue3 + floatValue4)) - localVar_6c[2];
     localVar_6c[3] = (floatValue1 + (localVar_88[1] - localVar_88[2]) * (floatValue3 - floatValue4)) - localVar_6c[3];
     localVar_88[0] = ((floatValue5 * (localVar_88[0] + localVar_88[3]) + floatValue1) - floatValue2) + localVar_88[0];

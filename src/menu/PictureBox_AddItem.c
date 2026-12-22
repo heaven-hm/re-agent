@@ -54,7 +54,7 @@ void PictureBox_AddItem(const char * text, int intValue)
     name = charPtr8;
   } while (charValue2 != '\0');
   uintValue5 = ~uintValue5;
-  charPtr8 = charPtr8 - uintValue5;
+  charPtr8 = charPtr8 + -uintValue5;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr9 = *(uint32_t *)charPtr8;
     charPtr8 = charPtr8 + 4;

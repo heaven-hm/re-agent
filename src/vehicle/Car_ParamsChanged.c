@@ -53,7 +53,7 @@ void Car_ParamsChanged(Car * car)
         charPtr9 = charPtr12;
       } while (charValue3 != '\0');
       changedEvent = ~changedEvent;
-      charPtr9 = charPtr12 - changedEvent;
+      charPtr9 = charPtr12 + -changedEvent;
       charPtr12 = acStack_100;
       for (uintValue8 = changedEvent >> 2; uintValue8 != 0; uintValue8 = uintValue8 - 1) {
         *(uint32_t *)charPtr12 = *(uint32_t *)charPtr9;

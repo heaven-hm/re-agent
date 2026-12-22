@@ -155,14 +155,14 @@ uint32_t DynCube_SendEventLines(double param1, uint32_t param2, uint64_t param3,
       else {
         doubleValue5 = *doublePtr32;
       }
-      *(double *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 - igi_subpiece32((const void *)&(param3), 4) + 0x196c + (int32_t)doublePtr32)) = doubleValue5;
+      *(double *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 + -igi_subpiece32((const void *)&(param3), 4) + 0x196c + (int32_t)doublePtr32)) = doubleValue5;
       if (*(double *)(uintptr_t)(int64_t)((intValue34 + 0x10 + (int32_t)param4)) <= doublePtr32[1]) {
         doubleValue6 = *(double *)(uintptr_t)(int64_t)((intValue34 + 0x10 + (int32_t)param4));
       }
       else {
         doubleValue6 = doublePtr32[1];
       }
-      *(double *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 - igi_subpiece32((const void *)&(param3), 4) + 0x1974 + (int32_t)doublePtr32)) = doubleValue6;
+      *(double *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 + -igi_subpiece32((const void *)&(param3), 4) + 0x1974 + (int32_t)doublePtr32)) = doubleValue6;
       if (doublePtr32[-1] <= *(double *)(uintptr_t)(int64_t)((intValue34 + (int32_t)param4))) {
         doubleValue7 = *(double *)(uintptr_t)(int64_t)((intValue34 + (int32_t)param4));
       }

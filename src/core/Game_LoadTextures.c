@@ -70,7 +70,7 @@ void Game_LoadTextures(void)
         charValue1 = *charPtr7;
         charPtr7 = charPtr9;
       } while (charValue1 != '\0');
-      charPtr7 = charPtr10 - uintValue3;
+      charPtr7 = charPtr10 + -uintValue3;
       charPtr10 = charPtr9 + -1;
       for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
         *(uint32_t *)charPtr10 = *(uint32_t *)charPtr7;

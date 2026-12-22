@@ -75,7 +75,7 @@ void QvmDis_OpCall(QvmDis * qvmDis, QvmImage * qvmImage)
           charValue1 = *charPtr7;
           charPtr7 = charPtr9;
         } while (charValue1 != '\0');
-        charPtr7 = charPtr10 - uintValue3;
+        charPtr7 = charPtr10 + -uintValue3;
         charPtr10 = charPtr9 + -1;
         for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
           *(uint32_t *)charPtr10 = *(uint32_t *)charPtr7;

@@ -36,7 +36,7 @@ void WeaponConfigContainer_Create(WeaponConfigContainer * weaponConfigContainer)
     charPtr4 = charPtr5;
   } while (charValue1 != '\0');
   uintValue2 = ~uintValue2;
-  charPtr4 = charPtr5 - uintValue2;
+  charPtr4 = charPtr5 + -uintValue2;
   charPtr5 = ((char *)igi_ptr((uintptr_t)((count + 0x21))));
   for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
     *((uint32_t *)igi_ptr((uintptr_t)(charPtr5))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr4)));

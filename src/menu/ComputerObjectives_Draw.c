@@ -110,7 +110,7 @@ void ComputerObjectives_Draw(ComputerObjectives * computerObjectives)
           charValue1 = *charPtr11;
           charPtr11 = charPtr13;
         } while (charValue1 != '\0');
-        charPtr11 = charPtr14 - uintValue9;
+        charPtr11 = charPtr14 + -uintValue9;
         charPtr14 = charPtr13 + -1;
         for (uintValue10 = uintValue9 >> 2; uintValue10 != 0; uintValue10 = uintValue10 - 1) {
           *(uint32_t *)charPtr14 = *(uint32_t *)charPtr11;

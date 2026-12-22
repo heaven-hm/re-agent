@@ -46,7 +46,7 @@ void EditRigidObjAttachedToBone_Changed(EditRigidObjAttachedToBone * editRigidOb
       charPtr6 = charPtr7;
     } while (charValue2 != '\0');
     uintValue4 = ~uintValue4;
-    charPtr6 = charPtr7 - uintValue4;
+    charPtr6 = charPtr7 + -uintValue4;
     charPtr7 = acStack_10;
     for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
       *(uint32_t *)charPtr7 = *(uint32_t *)charPtr6;

@@ -53,7 +53,7 @@ void Plane_ParamsChanged(Plane * plane)
         charPtr10 = charPtr13;
       } while (charValue2 != '\0');
       changedEvent = ~changedEvent;
-      charPtr10 = charPtr13 - changedEvent;
+      charPtr10 = charPtr13 + -changedEvent;
       charPtr13 = acStack_100;
       for (uintValue8 = changedEvent >> 2; uintValue8 != 0; uintValue8 = uintValue8 - 1) {
         *(uint32_t *)charPtr13 = *(uint32_t *)charPtr10;

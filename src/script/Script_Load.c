@@ -49,7 +49,7 @@ Script * Script_Load(const char * text)
       charPtr7 = alloc;
     } while (charValue1 != '\0');
     uintValue5 = ~uintValue5;
-    charPtr7 = alloc - uintValue5;
+    charPtr7 = alloc + -uintValue5;
     alloc = localVar_100;
     for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
       *(uint32_t *)alloc = *(uint32_t *)charPtr7;
@@ -122,7 +122,7 @@ label_004b81e9:
       charPtr7 = charPtr8;
     } while (charValue1 != '\0');
     uintValue5 = ~uintValue5;
-    charPtr7 = charPtr8 - uintValue5;
+    charPtr7 = charPtr8 + -uintValue5;
     charPtr8 = alloc;
     for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
       *(uint32_t *)charPtr8 = *(uint32_t *)charPtr7;
@@ -149,7 +149,7 @@ label_004b81e9:
       charPtr7 = charPtr8;
     } while (charValue1 != '\0');
     uintValue5 = ~uintValue5;
-    charPtr7 = charPtr8 - uintValue5;
+    charPtr7 = charPtr8 + -uintValue5;
     charPtr8 = localVar_80;
     for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
       *(uint32_t *)charPtr8 = *(uint32_t *)charPtr7;
@@ -208,7 +208,7 @@ label_004b81e9:
     charPtr7 = charPtr8;
   } while (charValue1 != '\0');
   uintValue5 = ~uintValue5;
-  charPtr7 = charPtr8 - uintValue5;
+  charPtr7 = charPtr8 + -uintValue5;
   charPtr8 = alloc;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr8 = *(uint32_t *)charPtr7;

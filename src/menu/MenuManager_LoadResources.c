@@ -37,7 +37,7 @@ void MenuManager_LoadResources(MenuManager * menuManager)
     charPtr2 = charPtr6;
   } while (charValue1 != '\0');
   uintValue4 = ~uintValue4;
-  charPtr2 = charPtr6 - uintValue4;
+  charPtr2 = charPtr6 + -uintValue4;
   charPtr6 = localVar_100;
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)charPtr6 = *(uint32_t *)charPtr2;
