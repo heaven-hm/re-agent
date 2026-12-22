@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** detached HEAD at `1f02e386a` - 1f02e386a docs(audit): regenerate against the final tree
-**Integration base:** `origin/develop` at `da468593c` (merge-base `176663e13`)
+**Branch:** detached HEAD at `1d63ad1e2` - 1d63ad1e2 Merge origin/develop into feat/igire-test-integration (PR #43)
+**Integration base:** `origin/develop` at `da468593c` (merge-base `da468593c`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -89,59 +89,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 ## Files present on the integration base and absent here
 
-48 test files exist on the integration base and are absent from this branch: **40** per-function native tests and **8** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
-
-| File | Kind | Introduced on base by |
-|---|---|---|
-| `tests/native/test_AITarget_Add.py` | per-function test | c2ed83909 refactor(ai): type the AITarget slot layout and name US target globals in AITarget_Add + differential test |
-| `tests/native/test_Ammo_Close.py` | per-function test | 1a90a095c refactor(weapon): use US ammo enum constant in Ammo_Close + differential test |
-| `tests/native/test_Ammo_Init.py` | per-function test | 769abe312 refactor(weapon): name US ammo enum base in Ammo_Init + differential test |
-| `tests/native/test_AnimTask_Create.py` | per-function test | 5bfe564ca refactor(anim): type the AnimTask guest layout and name the task-list global in AnimTask_Create + differential test |
-| `tests/native/test_AppMain_AddWinProcCallback.py` | per-function test | 550768f50 refactor(core): type the WinProc table entries and name US globals in AppMain_AddWinProcCallback + differential test |
-| `tests/native/test_AreaActivate_AddCriteria.py` | per-function test | 9303576f5 refactor(world): use typed area criteria table in AreaActivate_AddCriteria + differential test |
-| `tests/native/test_BoneObj_NewAnimSource.py` | per-function test | 59f732c58 refactor(anim): name US anim descriptor table and callback addresses in BoneObj_NewAnimSource + differential test |
-| `tests/native/test_CubeModifier_Create.py` | per-function test | 4895a8cbd refactor(fx): typed guest view for CubeModifier_Create + differential test |
-| `tests/native/test_DynCube_Remove.py` | per-function test | 5dffa1280 refactor(object): name DynCube mask table in DynCube_Remove + documented blocked test |
-| `tests/native/test_GraphStream_AddHandler.py` | per-function test | 9c829eb7a refactor(graphstream): name US handler globals and add GuestGraphStreamHandler view in GraphStream_AddHandler + differential test |
-| `tests/native/test_Graph_ReadLinkID1.py` | per-function test | 47021fc86 refactor(graph): name US link-ID globals and add GuestGraphStreamValue view in Graph_ReadLinkID1 + differential test |
-| `tests/native/test_Graph_ReadLinkID2.py` | per-function test | 923ab1c38 refactor(graph): name US link-ID2 global and add GuestGraphStreamValue view in Graph_ReadLinkID2 + differential test |
-| `tests/native/test_Graph_ReadLinkType.py` | per-function test | 8dae60669 refactor(graph): name US link globals and add GuestGraphStreamValue view in Graph_ReadLinkType + differential test |
-| `tests/native/test_Graph_ReadNodeCriteria.py` | per-function test | 937f4b3fd refactor(graph): name US node-field globals and add GuestGraphStreamValue view in Graph_ReadNodeCriteria + differential test (skips: Graph_AddNode is catalog/unsafe) |
-| `tests/native/test_Graph_ReadNodeGamma.py` | per-function test | 4d57a17ca refactor(graph): name US node-gamma global and add GuestGraphStreamValue view in Graph_ReadNodeGamma + differential test |
-| `tests/native/test_Graph_ReadNodeID.py` | per-function test | 1f7aca63c refactor(graph): typed node-ID scratch view in Graph_ReadNodeID + differential test |
-| `tests/native/test_Graph_ReadNodePosition.py` | per-function test | 78c2713b9 refactor(graph): name US node-position global and add GuestGraphStreamValue view in Graph_ReadNodePosition + differential test |
-| `tests/native/test_Graph_ReadNodeRadius.py` | per-function test | 613e175cf refactor(graph): name US node-radius global and add GuestGraphStreamValue view in Graph_ReadNodeRadius + differential test |
-| `tests/native/test_HeightMap_Delete.py` | per-function test | 3f80ec242 refactor(world): use GuestHeightMap view in HeightMap_Delete + differential test |
-| `tests/native/test_HumanAI_Init.py` | per-function test | e3f700903 refactor(human): name US init tables and index retail strides in HumanAI_Init + documented blocked test |
-| `tests/native/test_HumanMonitor_FindTargetNode.py` | per-function test | 863cbbb56 refactor(human): resolve monitor list and spare node through igi_ptr in HumanMonitor_FindTargetNode + differential test |
-| `tests/native/test_Lightmap_GetResPath.py` | per-function test | 410bb4e38 refactor(fx): named US constants in Lightmap_GetResPath + differential test |
-| `tests/native/test_ModelFile_LoadPalettes.py` | per-function test | bf24afaf7 refactor(modelfile): chunk cursor in ModelFile_LoadPalettes + differential test |
-| `tests/native/test_ModelFile_LoadTextures.py` | per-function test | 0c6e0d156 refactor(modelfile): chunk cursor in ModelFile_LoadTextures + differential test |
-| `tests/native/test_Movie_Open.py` | per-function test | 638d881d3 refactor(movie): named US state constants in Movie_Open + differential test |
-| `tests/native/test_NodeCriteria_Register.py` | per-function test | 0ad4cd759 refactor(misc): use typed node criteria table in NodeCriteria_Register + differential test |
-| `tests/native/test_PatrolPath_Changed.py` | per-function test | 5e6303577 refactor(patrolpath): name US task list in PatrolPath_Changed + differential test |
-| `tests/native/test_QObj_Open.py` | per-function test | 8571866f1 refactor(misc): name QObj param table in QObj_Open + documented blocked test |
-| `tests/native/test_QscGen_WriteOpcode.py` | per-function test | 2721d42da refactor(script): fix opcode record stride in QscGen_WriteOpcode + differential test |
-| `tests/native/test_RainObj_CreateHandler.py` | per-function test | 955df9da5 refactor(fx): typed task view in RainObj_CreateHandler + differential test |
-| `tests/native/test_RainObj_DeleteHandler.py` | per-function test | 7202f4df9 refactor(fx): typed task view in RainObj_DeleteHandler + differential test |
-| `tests/native/test_Script_AllocRefs.py` | per-function test | af9d67b5a refactor(script): use named ref list heads in Script_AllocRefs + differential test |
-| `tests/native/test_Sound_Find.py` | per-function test | 29b10a829 refactor(sound): name US sound list in Sound_Find + documented blocked test |
-| `tests/native/test_Sprite3D_Init.py` | per-function test | 8377bea31 refactor(render): named US state constants in Sprite3D_Init + differential test |
-| `tests/native/test_Task_InitSystem.py` | per-function test | 437a787be refactor(qtask): name task system tables in Task_InitSystem + documented blocked test |
-| `tests/native/test_TextWin_VPrintf.py` | per-function test | 519751cc3 refactor(menu): name US format buffer in TextWin_VPrintf + differential test |
-| `tests/native/test_TextureModifier_Delete.py` | per-function test | 142814a93 fix(render): use retail 4-byte scales in TextureModifier_Delete + observable swap fixture |
-| `tests/native/test_VirModel_Get.py` | per-function test | c81d34554 fix(runtime,input): catch VirModel stride and scripted-input regressions in tests and live harness |
-| `tests/native/test_Water_Create.py` | per-function test | bda904cfb refactor(fx): typed task view in Water_Create + differential test |
-| `tests/native/test_Water_Delete.py` | per-function test | 4ac574627 refactor(fx): typed task view in Water_Delete + differential test |
-| `tests/test_c11_native_coverage.py` | test module | 3d258de3c test(coverage): reconcile runtime C11 native inventory with differential evidence |
-| `tests/test_live_run_harness.py` | test module | c81d34554 fix(runtime,input): catch VirModel stride and scripted-input regressions in tests and live harness |
-| `tests/test_native_leaf_dispatch_batch3.py` | test module | eccf24c70 refactor: update native source memory access to use igi_ptr and add unit tests |
-| `tests/test_native_leaf_dispatch_batch4.py` | test module | eccf24c70 refactor: update native source memory access to use igi_ptr and add unit tests |
-| `tests/test_native_leaf_dispatch_batch5.py` | test module | eccf24c70 refactor: update native source memory access to use igi_ptr and add unit tests |
-| `tests/test_scripted_input.py` | test module | c81d34554 fix(runtime,input): catch VirModel stride and scripted-input regressions in tests and live harness |
-| `tests/test_verify_sources.py` | test module | 8fd47728f fix(verify): resolve macro calls and scope name checks to the function body |
-| `tests/test_virmodel_stride.py` | test module | c81d34554 fix(runtime,input): catch VirModel stride and scripted-input regressions in tests and live harness |
-
+None: every test file that exists on the integration base exists here too (measured with `git diff --diff-filter=D <base> HEAD -- tests/`). A file that disappears from the base branch will be listed here with its reason.
 ## Test modules in this tree
 
 | Directory | modules | with test functions | reaching retail oracle |
