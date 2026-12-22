@@ -96,6 +96,8 @@ RETAIL_LEDGER_REL = Path("build/reports/diff_function_coverage.json")
 EVIDENCE_INDEX_REL = Path("docs/c11_native_independent_review.json")
 NATIVE_TEST_DIR = Path("tests") / "native"
 BLOCKED_RECORDS_REL = Path("docs/US_VERIFIED_BLOCKED.md")
+BRIDGE_SCRIPT_REL = Path("tools/gen_src_bridge.py")
+ACTIVATION_AUDIT_REL = Path("tools/bridge_activation_audit.json")
 BLOCKED_HEADING = re.compile(
     r"^##\s+([A-Za-z_]\w*)\s*[—–-]+\s*(0x[0-9A-Fa-f]{8})\s*[—–-]+\s*BLOCKED\s*$",
     re.M,
@@ -587,6 +589,75 @@ def check_manifest_evidence_index(root: Path, rows: list[dict]):
     )
 
 
+HOOK_PATTERN = re.compile(
+    r'rt_native_method_enter\(\s*0x([0-9A-Fa-f]{8})u\s*,\s*"([A-Za-z_]\w*)"'
+)
+
+
+def activation_hooks(text: str) -> set[str]:
+    """Names activated by the hooks the bridge writes into ``src/`` sources."""
+    return {match.group(2) for match in HOOK_PATTERN.finditer(text)}
+
+
+def _hooks_at(root: Path, rev: str) -> set[str]:
+    if rev == "HEAD":
+        names: set[str] = set()
+        src = root / "src"
+        if src.is_dir():
+            for path in src.glob("*/*.c"):
+                try:
+                    names |= activation_hooks(path.read_text(errors="replace")[:2000])
+                except OSError:
+                    continue
+        return names
+    grep = _git(root, "grep", "-I", "-h", "-E", "rt_native_method_enter\\(", rev, "--", "src")
+    if grep.returncode != 0:
+        return set()
+    return activation_hooks(grep.stdout)
+
+
+def _audit_records(text: str | None) -> dict:
+    if not text:
+        return {}
+    try:
+        data = json.loads(text)
+    except ValueError:
+        return {}
+    records = data.get("records") if isinstance(data, dict) else None
+    return records if isinstance(records, dict) else {}
+
+
+def _audit_at(root: Path, rev: str) -> dict:
+    show = _git(root, "show", f"{rev}:{ACTIVATION_AUDIT_REL}")
+    if show.returncode != 0:
+        return {}
+    return _audit_records(show.stdout)
+
+
+def activation_state(root: Path, base: str) -> dict:
+    """What this diff newly activates, and by which route.
+
+    Three independent routes, so any cause of activation is seen: activation
+    hooks committed in ``src/`` (source or manifest changes), and records added
+    to the measured activation audit (bridge rule changes, which activate
+    natives while touching no source file). A bridge rule change with no audit
+    entry is itself a failure: the newly active set was never measured.
+    """
+    head_hooks = _hooks_at(root, "HEAD")
+    base_hooks = _hooks_at(root, base)
+    head_audit = _audit_records((root / ACTIVATION_AUDIT_REL).read_text()) if (root / ACTIVATION_AUDIT_REL).is_file() else {}
+    base_audit = _audit_at(root, base)
+    bridge_diff = _git(root, "diff", "--name-only", base, "HEAD", "--", str(BRIDGE_SCRIPT_REL))
+    bridge_changed = bridge_diff.returncode == 0 and bool(bridge_diff.stdout.strip())
+    return {
+        "hooks": sorted(head_hooks - base_hooks),
+        "audit": sorted(set(head_audit) - set(base_audit)),
+        "bridge_changed": bridge_changed,
+        "audit_updated": set(head_audit) != set(base_audit),
+        "audited_before": sorted(set(base_audit)),
+    }
+
+
 def _git(root: Path, *args: str):
     return subprocess.run(
         ["git", "-C", str(root), *args], capture_output=True, text=True, timeout=120
@@ -622,9 +693,10 @@ def check_native_safety(root: Path, base_ref: str | None):
     record or an explicit BLOCKED record with a reason. This is the check that
     stops a new C11 native entering the build without proof.
     """
-    title = "New or changed C11 natives have a collected test and retail evidence"
+    title = "New, changed or newly activated C11 natives have a collected test and retail evidence"
     evidence = {"count_kind": "native_change_guard", "base_ref": base_ref,
-                "changed": [], "failures": []}
+                "changed": [], "newly_active": [], "activation_routes": {},
+                "failures": []}
     if not base_ref:
         # Fail closed: an unprovable state must never produce a pass. A missing
         # diff base is a configuration error for this required check, not a
@@ -685,10 +757,37 @@ def check_native_safety(root: Path, base_ref: str | None):
         changed.append({"name": name, "path": path, "status": status})
 
     evidence["changed"] = [f"{item['name']} ({item['status']} {item['path']})" for item in changed]
-    if not changed:
+
+    # A native can also go live without any source file changing: a bridge rule,
+    # a manifest edit or a generator change activates functions the diff never
+    # names. Compare the active set at the base and the head instead of trusting
+    # the changed-file list alone.
+    activation = activation_state(root, base)
+    changed_names = {item["name"] for item in changed}
+    newly_active = sorted(
+        (set(activation["hooks"]) | set(activation["audit"])) - changed_names
+    )
+    evidence["newly_active"] = newly_active
+    evidence["activation_routes"] = {
+        "activation_hooks": activation["hooks"],
+        "measured_audit": activation["audit"],
+        "bridge_rule_changed": activation["bridge_changed"],
+        "activation_audit_updated": activation["audit_updated"],
+    }
+
+    failures = []
+    if activation["bridge_changed"] and not activation["audit_updated"]:
+        failures.append(
+            f"{BRIDGE_SCRIPT_REL} changed without a measured activation audit: a bridge rule "
+            f"can activate natives while touching no source file, so the newly active set must "
+            f"be recorded (name, retail address, and the reason) in {ACTIVATION_AUDIT_REL} in "
+            f"the same change"
+        )
+
+    if not changed and not newly_active and not failures:
         return make_check(
             "native_safety", title, PASS,
-            detail=f"no native was added or changed against {base_ref}; nothing to guard",
+            detail=f"no native was added, changed or newly activated against {base_ref}; nothing to guard",
             evidence=evidence,
         )
 
@@ -696,47 +795,59 @@ def check_native_safety(root: Path, base_ref: str | None):
     index_records = (index or {}).get("records", {})
     blocked = parse_blocked_records(root)
 
-    failures = []
-    for item in changed:
-        name = item["name"]
+    def proof_failure(name: str, where: str) -> str | None:
         test_path = root / NATIVE_TEST_DIR / f"test_{name}.py"
         if not test_path.is_file():
-            failures.append(
-                f"{name} ({item['path']}): no dedicated differential test at "
+            return (
+                f"{name} ({where}): no dedicated differential test at "
                 f"{NATIVE_TEST_DIR / ('test_' + name + '.py')}"
             )
-            continue
         ids, error = _collected_test_ids(root, test_path)
         if ids is None:
-            failures.append(f"{name}: dedicated test does not collect: {error}")
-            continue
+            return f"{name} ({where}): dedicated test does not collect: {error}"
         if not ids:
-            failures.append(f"{name}: dedicated test collects no test cases")
-            continue
+            return f"{name} ({where}): dedicated test collects no test cases"
         record = index_records.get(name)
         evidenced = isinstance(record, dict) and record.get("retail_sha256") == RETAIL_US_SHA256
         if not evidenced and name not in blocked:
-            failures.append(
-                f"{name} ({item['path']}): no committed retail evidence record in "
+            return (
+                f"{name} ({where}): no committed retail evidence record in "
                 f"{EVIDENCE_INDEX_REL} and no BLOCKED record with a reason in "
-                f"docs/US_VERIFIED_BLOCKED.md"
+                f"{BLOCKED_RECORDS_REL}"
             )
+        return None
+
+    for item in changed:
+        failure = proof_failure(item["name"], item["path"])
+        if failure:
+            failures.append(failure)
+
+    for name in newly_active:
+        failure = proof_failure(name, "newly active")
+        if failure:
+            failures.append(failure)
 
     evidence["failures"] = failures
     if failures:
+        total = len(changed) + len(newly_active)
         return make_check(
             "native_safety", title, FAIL,
             detail=(
-                f"{len(failures)} of {len(changed)} new/changed native(s) lack the required "
-                "proof: " + "; ".join(failures[:10])
+                f"{len(failures)} of {total} new/changed/newly-active native(s) lack the required "
+                "proof: " + "; ".join(failures[:15])
             ),
             evidence=evidence,
+        )
+    activation_note = ""
+    if newly_active:
+        activation_note = (
+            f"; {len(newly_active)} newly active native(s) also carry that proof"
         )
     return make_check(
         "native_safety", title, PASS,
         detail=(
             f"{len(changed)} new/changed native(s) each have a collected dedicated test and "
-            "retail evidence (or a BLOCKED record)"
+            f"retail evidence (or a BLOCKED record){activation_note}"
         ),
         evidence=evidence,
     )
