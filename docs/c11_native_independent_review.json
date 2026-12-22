@@ -11,9 +11,9 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 42,
+  "VERIFIED": 45,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE": 1420,
+  "INSUFFICIENT_EVIDENCE": 1417,
   "BLOCKED": 0,
   "NOT_REVIEWED": 0
  },
@@ -24,12 +24,12 @@
   "INSUFFICIENT_EVIDENCE": 67
  },
  "headline": {
-  "VERIFIED_total": 42,
-  "VERIFIED_oracle_bucket": 42,
+  "VERIFIED_total": 45,
+  "VERIFIED_oracle_bucket": 45,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE_total": 1487,
-  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1420,
+  "INSUFFICIENT_EVIDENCE_total": 1484,
+  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1417,
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
@@ -12627,7 +12627,7 @@
     "side_effects": [
      "stores the two arguments into globalData_005c8c18 and globalData_005c8c1c"
     ],
-    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=2222BBBB,retail=1111AAAA) and eax(src=00000009,retail=00000007) when the body returned the second argument. ",
+    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=2222BBBB,retail=1111AAAA) and eax(src=00000009,retail=00000007) when the body returned the second argument.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -13984,7 +13984,7 @@
     "side_effects": [
      "stores the flag argument into globalData_005c8c08"
     ],
-    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=1234ABCD) and eax(src=00000001,retail=00000003). ",
+    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=1234ABCD) and eax(src=00000001,retail=00000003).  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -14872,7 +14872,7 @@
     "side_effects": [
      "stores the hInstance argument into globalData_005c8bc0"
     ],
-    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=00400000) and eax(src=00000001,retail=10000000). ",
+    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=00400000) and eax(src=00000001,retail=10000000).  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -15013,7 +15013,7 @@
     "side_effects": [
      "stores the hWnd argument into globalData_005c8bc4"
     ],
-    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=00ABCDEF) and eax(src=00000001,retail=00123456). ",
+    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=00ABCDEF) and eax(src=00000001,retail=00123456).  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -19102,7 +19102,7 @@
     "side_effects": [
      "stores the matrix argument into 0xA538EC and the quat argument into 0xA538E8"
     ],
-    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=03000040,retail=03000010) and eax(src=04000080,retail=04000010) when the body returned the quat. ",
+    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=03000040,retail=03000010) and eax(src=04000080,retail=04000010) when the body returned the quat.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -28850,7 +28850,7 @@
     "side_effects": [
      "stores the flags argument at object+0x20"
     ],
-    "test_result": "7 passed for the group at head 3e14df66a (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=5A5A0007) and eax(src=02000010,retail=0000C0DE) when the body returned the object pointer. ",
+    "test_result": "7 passed for the group at head 3e14df66a (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=5A5A0007) and eax(src=02000010,retail=0000C0DE) when the body returned the object pointer.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -30006,7 +30006,7 @@
     "side_effects": [
      "stores the callback argument into the per-index slot table"
     ],
-    "test_result": "7 passed for the group at head 3e14df66a (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=0046CA11) and eax(src=02000010,retail=0046D2B2) when the body returned param1. ",
+    "test_result": "7 passed for the group at head 3e14df66a (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=0046CA11) and eax(src=02000010,retail=0046D2B2) when the body returned param1.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -43738,7 +43738,7 @@
     "side_effects": [
      "zeroes the uint32_t at the out-pointer"
     ],
-    "test_result": "7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000030,retail=02000010) when the body returned the task pointer. ",
+    "test_result": "7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000030,retail=02000010) when the body returned the task pointer.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -77230,7 +77230,7 @@
     "side_effects": [
      "zeroes the guest reference word at camera+0x68"
     ],
-    "test_result": "7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=7FFFFFFF,retail=02000010) when the body returned the cleared reference value. ",
+    "test_result": "7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=7FFFFFFF,retail=02000010) when the body returned the cleared reference value.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -100912,7 +100912,7 @@
     "side_effects": [
      "copies globalData_0057bae0 into the out slot"
     ],
-    "test_result": "7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=00400000,retail=02000010) when the body returned the task pointer. ",
+    "test_result": "7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=00400000,retail=02000010) when the body returned the task pointer.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -136333,6 +136333,7 @@
     }
    ],
    "reasons": [
+    "manual entry not accepted",
     "manual entry not accepted"
    ],
    "manual_review": {
