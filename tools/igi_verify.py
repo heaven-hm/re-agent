@@ -1196,16 +1196,33 @@ def check_kuna_evidence(root: Path, export_dir: str | None = None):
     )
 
 
-def check_tree(root: Path):
-    script = root / "tools" / "verify_sources.py"
-    if not script.is_file():
+def _gate_tool(name: str, root: Path, tools_root: Path | None = None) -> Path | None:
+    """Resolve a helper script, preferring an explicitly trusted tools tree.
+
+    The required job runs the gate from the base branch and passes ``--tools-root``
+    pointing at that tree, so a pull request cannot replace the tool that judges it.
+    The script still receives ``--root <tree under review>``, so it judges the pull
+    request's sources, not the base branch's.
+    """
+    for base in (tools_root, root):
+        if base is None:
+            continue
+        candidate = Path(base) / "tools" / name
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def check_tree(root: Path, tools_root: Path | None = None):
+    script = _gate_tool("verify_sources.py", root, tools_root)
+    if script is None:
         return make_check(
             "tree_sources", "Reconstructed source-tree consistency", SKIPPED,
             detail="tools/verify_sources.py not present in this root; tree check unavailable",
-            evidence={"script": str(_rel(root, script))},
+            evidence={"script": "tools/verify_sources.py (not found)"},
         )
     proc = subprocess.run(
-        [sys.executable, str(script)], cwd=str(root),
+        [sys.executable, str(script), "--root", str(root)], cwd=str(root),
         capture_output=True, text=True, timeout=600,
     )
     tail = (proc.stdout or "").strip().splitlines()[-12:]
@@ -1662,7 +1679,8 @@ def compute_verdict(checks: list[dict]):
 def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
              manifest_paths: list[Path] | None, pytest_targets: list[str] | None,
              report_path: Path | None, kuna_export_dir: str | None = None,
-             scope: str = "all", base_ref: str | None = None):
+             scope: str = "all", base_ref: str | None = None,
+             tools_root: Path | None = None):
     root = root.resolve()
     report_dir = (report_path.parent if report_path else root / "build" / "reports")
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -1683,7 +1701,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         igi1_check = check_igi1(igi1)
         checks.extend([exe_check, igi1_check])
 
-    tree_check = check_tree(root)
+    tree_check = check_tree(root, tools_root)
     manifest_check, rows = check_manifests(root, manifest_paths)
     registration_check = check_registration(root, rows)
     checks.extend([tree_check, manifest_check, registration_check])
@@ -1807,6 +1825,10 @@ def main(argv=None) -> int:
                         help="Override manifest paths (hermetic tests); default: the three verified manifests.")
     parser.add_argument("--pytest-targets", nargs="+", default=None,
                         help="Override pytest targets (focused/hermetic runs); default: the full tests/ suite when live.")
+    parser.add_argument("--tools-root", default=None,
+                        help=("Directory holding the trusted `tools/` copies (helper scripts such as "
+                              "verify_sources.py). The required job passes the base branch's tree so a "
+                              "pull request cannot replace the tool that judges it."))
     parser.add_argument("--report", default=None, help="Write the JSON evidence report to this path.")
     parser.add_argument("--kuna-export-dir", default=None,
                         help="Optional owner/local completed Kuna project export directory for raw artifact byte reverification; UNSUPPORTED depth when absent.")
@@ -1822,6 +1844,7 @@ def main(argv=None) -> int:
             manifest_paths=manifest_paths, pytest_targets=targets,
             report_path=report_path, kuna_export_dir=args.kuna_export_dir,
             scope=args.scope, base_ref=args.base_ref,
+            tools_root=Path(args.tools_root).resolve() if args.tools_root else None,
         )
         return exit_code
     except SystemExit:

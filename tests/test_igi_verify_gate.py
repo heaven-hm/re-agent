@@ -770,6 +770,45 @@ int Thing_New(void)
 """
 
 
+def _tree_script(root: Path, body: str) -> None:
+    script = root / "tools" / "verify_sources.py"
+    script.parent.mkdir(parents=True, exist_ok=True)
+    script.write_text(body)
+
+
+def test_check_tree_prefers_the_trusted_tools_root(tmp_path):
+    """A pull request's copy of the helper must not judge the pull request."""
+    root = tmp_path / "review"
+    trusted = tmp_path / "base"
+    _tree_script(root, "import sys\nsys.exit(1)\n")
+    _tree_script(trusted, "import sys\nprint('trusted helper ran')\nsys.exit(0)\n")
+
+    check = igi.check_tree(root, tools_root=trusted)
+    assert check["status"] == igi.PASS, check["detail"]
+    assert "trusted helper ran" in check["detail"]
+
+    untrusted = igi.check_tree(root)
+    assert untrusted["status"] == igi.FAIL, untrusted["detail"]
+
+
+def test_check_tree_hands_the_helper_the_tree_under_review(tmp_path):
+    root = tmp_path / "review"
+    trusted = tmp_path / "base"
+    _tree_script(root, "import sys\nsys.exit(2)\n")
+    (trusted / "tools").mkdir(parents=True)
+    _tree_script(
+        trusted,
+        "import sys\nroot = None\nfor i, a in enumerate(sys.argv):\n"
+        "    if a == '--root':\n        root = sys.argv[i + 1]\n"
+        "print('root ' + str(root))\n"
+        "sys.exit(0 if root and root.endswith('review') else 1)\n",
+    )
+
+    check = igi.check_tree(root, tools_root=trusted)
+    assert check["status"] == igi.PASS, check["detail"]
+    assert "review" in check["detail"]
+
+
 def test_native_safety_flags_a_new_native_without_proof(tmp_path):
     base = _git_repo(tmp_path, {"src/thing/Thing_New.c": NATIVE_BASE})
     (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
