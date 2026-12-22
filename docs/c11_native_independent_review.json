@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
- "reviewed_pr_commit": "7c8ba6a97",
+ "reviewed_pr_commit": "9f5f46cac",
  "review_base_commit": "d03c23603",
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "scope": {
@@ -11,9 +11,9 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 45,
+  "VERIFIED": 50,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE": 1417,
+  "INSUFFICIENT_EVIDENCE": 1412,
   "BLOCKED": 0,
   "NOT_REVIEWED": 0
  },
@@ -24,12 +24,12 @@
   "INSUFFICIENT_EVIDENCE": 67
  },
  "headline": {
-  "VERIFIED_total": 45,
-  "VERIFIED_oracle_bucket": 45,
+  "VERIFIED_total": 50,
+  "VERIFIED_oracle_bucket": 50,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE_total": 1484,
-  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1417,
+  "INSUFFICIENT_EVIDENCE_total": 1479,
+  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1412,
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
@@ -123197,8 +123197,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "9f5f46cac",
+    "reviewed_at": "2026-12-23",
+    "test_node": "tests/native/test_Path_GetDir.py::test_Path_GetDir_returns_the_destination_and_cuts_after_the_separator",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004B1EE0. Retail copies up to `size` bytes of path into out while remembering the last '\\' or '/'; on the found path it writes a NUL AT that separator inside the copy (`mov byte [ebp],0`), so the trailing separator is DROPPED: `maps\\level1`, not `maps\\level1\\`. On the no-separator path (and when size <= 0) it jumps to the tail and writes a NUL at out[0] (`mov byte [eax],0`). Both paths leave eax holding out.",
+    "fixture_provenance": "Two cases: one with a path containing a separator, asserting eax is out and the 11 bytes at out read `maps\\level1`; one with no separator, asserting eax is out and out[0] is NUL. The implementation lane corrected its own earlier reading here (it had said the separator is kept), and the differential is what disagreed.",
+    "observables": [
+     "eax vs retail (ret_mask 0xFFFFFFFF)",
+     "the copied bytes and their terminator at out vs retail, on both exits"
+    ],
+    "side_effects": [
+     "copies the path into out and terminates it, dropping the last separator"
+    ],
+    "test_result": "8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (terminate one byte AFTER the last separator, the mistake the lane first made): red on the separator case only \u2014 mem@02000018(src=5C316C65,retail=00316C65), i.e. the mutant kept '\\' where retail has NUL. Mutation C (drop the no-separator terminator at out[0]): red on the no-separator case only \u2014 mem@02000010(src=69616C70,retail=69616C00). Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
+    "limitations": [
+     "EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.",
+     "x87 state is not applicable: no floating-point instruction in the retail body."
+    ],
+    "notes": "The two exits are pinned separately: B fails only the separator case and C only the no-separator case, so neither exit can be satisfied by the other's behaviour. The surprising behaviour (separator dropped inside the copy, and out[0] zeroed when no separator exists) is retail's, not the body's invention.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "PatrolPathCommand_Changed",
@@ -130576,8 +130599,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "9f5f46cac",
+    "reviewed_at": "2026-12-23",
+    "test_node": "tests/native/test_QObj_SetRenderData.py::test_QObj_SetRenderData_stores_and_returns_the_data",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004D97F0. Retail bytes are `mov ecx,[esp+4]; mov eax,[esp+8]; mov [ecx+0x48],eax; ret`: the object is the first argument in ecx, and eax is loaded from [esp+8], so eax is the SECOND argument and it is the value stored at object+0x48.",
+    "fixture_provenance": "Two cases with distinct non-zero data words (0x03000010, 0x03000020) on an allocated object seeded with 0xFFFFFFFF, asserting masked eax and the +0x48 store. The committed body was a stub that neither stored nor returned the value, so both the store and the return are new behaviour.",
+    "observables": [
+     "eax vs retail (ret_mask 0xFFFFFFFF)",
+     "guest memory write at object+0x48 vs retail"
+    ],
+    "side_effects": [
+     "stores the data argument at object+0x48"
+    ],
+    "test_result": "8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (store at object+0x44 instead of +0x48): red on both cases, and the detail is the memory, not the return \u2014 mem@02000054(src=03000010,retail=00000000), i.e. retail's +0x48 slot stayed zero while the mutant wrote four bytes early. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
+    "limitations": [
+     "EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.",
+     "x87 state is not applicable: no floating-point instruction in the retail body."
+    ],
+    "notes": "The stub had to gain the store as well as the return, so the store mutation is the load-bearing one: the return mutation alone would not have shown the offset is +0x48.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "QTaskList_Add",
@@ -135014,8 +135060,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "9f5f46cac",
+    "reviewed_at": "2026-12-23",
+    "test_node": "tests/native/test_RainDynCubeObj_SetCallback.py::test_RainDynCubeObj_SetCallback_returns_and_stores_the_callback",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004F80E0. Retail bytes are `mov eax,[esp+4]; mov [0xa76cc4],eax; ret`: the callback goes to the global and eax keeps it, so the return is the argument.",
+    "fixture_provenance": "Two cases with distinct code addresses (0x004F80E1, 0x004F80F2) stored to 0xA76CC4, asserting masked eax and the global after the call. The committed body stored the global but returned 0, so this is a return-only fix and the fixture covers both halves.",
+    "observables": [
+     "eax vs retail (ret_mask 0xFFFFFFFF)",
+     "guest memory write of the callback to the 0xA76CC4 global vs retail"
+    ],
+    "side_effects": [
+     "stores the callback in the global at 0xA76CC4"
+    ],
+    "test_result": "8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (the global store dropped, return kept): red on both cases through memory \u2014 mem@00A76CC4(src=00000000,retail=004F80E1) and (retail=004F80F2) \u2014 while eax matched. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
+    "limitations": [
+     "EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.",
+     "x87 state is not applicable: no floating-point instruction in the retail body."
+    ],
+    "notes": "A first attempt at this mutation renamed the store to a neighbouring global that does not exist in the headers; the build failed with an undeclared identifier and the run's results were thrown away rather than read, since a failed build tests the previous binary. The store was dropped instead, which is the cleaner mutation anyway.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "RainEffect_Create",
@@ -161688,8 +161757,32 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "9f5f46cac",
+    "reviewed_at": "2026-12-23",
+    "test_node": "tests/native/test_SubLevel_Create.py::test_SubLevel_Create_clears_the_flag_and_returns_the_pointer",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004886F0. Retail bytes are `mov eax,[esp+4]; mov byte [eax+0x20],0; ret`: ONE byte is cleared at text+0x20 and eax keeps the pointer, so the return is the first argument.",
+    "fixture_provenance": "The fixture seeds a non-zero dword (0x11223344) at +0x20 so a dword store is detectable, and asserts three things: masked eax is the pointer, byte +0x20 is zero, and the three following bytes still read 0x33 0x22 0x11. The committed body returned 0 and stored nothing.",
+    "observables": [
+     "eax vs retail (ret_mask 0xFFFFFFFF)",
+     "the single byte at text+0x20 vs retail",
+     "the three neighbouring bytes are asserted unchanged"
+    ],
+    "side_effects": [
+     "clears one byte at text+0x20"
+    ],
+    "test_result": "8 passed for the group at head 9f5f46cac (1 case here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (dword store instead of byte): red, and again through memory \u2014 mem@02000030(src=00000000,retail=11223300): the mutant wiped the neighbouring bytes that retail leaves at 0x33 0x22 0x11. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
+    "limitations": [
+     "EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.",
+     "x87 state is not applicable: no floating-point instruction in the retail body."
+    ],
+    "notes": "This is the byte-versus-dword check: the fixture's seeded 0x11223344 plus the neighbour assertion is what distinguishes a one-byte clear from a word clear, and the return alone would not have.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "SubLevel_GetParams",
@@ -165825,8 +165918,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "9f5f46cac",
+    "reviewed_at": "2026-12-23",
+    "test_node": "tests/native/test_Task_ClearPair.py::test_Task_ClearPair_clears_both_and_returns_the_first_pointer",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00401F40. Retail bytes are `mov eax,[esp+4]; mov ecx,[esp+8]; mov [eax],0; mov [ecx],0; ret`: two dword clears and eax keeps the first pointer, so the return is the first argument.",
+    "fixture_provenance": "Two separately allocated words seeded with distinct non-zero sentinels (0x11111111 and 0x22222222), so a missing clear on either pointer is visible, plus an assertion that masked eax is the first pointer.",
+    "observables": [
+     "eax vs retail (ret_mask 0xFFFFFFFF)",
+     "guest memory writes of zero at both pointers vs retail"
+    ],
+    "side_effects": [
+     "clears the two words the pointers address"
+    ],
+    "test_result": "8 passed for the group at head 9f5f46cac (1 case here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (drop the second clear): red on the memory \u2014 mem@02000030(src=22222222,retail=00000000) \u2014 while eax still matched, which is exactly the signature of a missing store rather than a wrong return. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
+    "limitations": [
+     "EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.",
+     "x87 state is not applicable: no floating-point instruction in the retail body."
+    ],
+    "notes": "The two sentinels differ on purpose: with equal seeds a single-clear body could pass the second assertion by accident.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "Task_FalseHandler",

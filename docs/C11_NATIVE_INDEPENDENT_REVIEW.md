@@ -5,7 +5,7 @@ runtime-executed functions in the 1694-function active native
 inventory (1441 carry retail oracle evidence).
 
 - Reviewer: Particle-1 (AI agent, Capy) - independent review lane
-- Reviewed PR commit: `7c8ba6a97`
+- Reviewed PR commit: `9f5f46cac`
 - Review base commit: `d03c23603`
 - Retail executable SHA-256: `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 
@@ -38,11 +38,11 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 45 |
-| - oracle bucket | 45 |
+| VERIFIED (total) | 50 |
+| - oracle bucket | 50 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1484 |
-| - oracle bucket | 1417 |
+| INSUFFICIENT_EVIDENCE (total) | 1479 |
+| - oracle bucket | 1412 |
 | - harness bucket | 67 |
 | BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
@@ -52,9 +52,9 @@ Oracle bucket (1462 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 45 |
+| VERIFIED | 50 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1417 |
+| INSUFFICIENT_EVIDENCE | 1412 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 
@@ -435,6 +435,18 @@ Oracle bucket (1462 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: Simple global getter with boundary values covered.
 
+### `Path_GetDir` @ `0x004B1EE0`
+
+- Source: `src/misc/Path_GetDir.c`
+- Test: `tests/native/test_Path_GetDir.py::test_Path_GetDir_returns_the_destination_and_cuts_after_the_separator`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004B1EE0. Retail copies up to `size` bytes of path into out while remembering the last '\' or '/'; on the found path it writes a NUL AT that separator inside the copy (`mov byte [ebp],0`), so the trailing separator is DROPPED: `maps\level1`, not `maps\level1\`. On the no-separator path (and when size <= 0) it jumps to the tail and writes a NUL at out[0] (`mov byte [eax],0`). Both paths leave eax holding out.
+- Fixture provenance: Two cases: one with a path containing a separator, asserting eax is out and the 11 bytes at out read `maps\level1`; one with no separator, asserting eax is out and out[0] is NUL. The implementation lane corrected its own earlier reading here (it had said the separator is kept), and the differential is what disagreed.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), the copied bytes and their terminator at out vs retail, on both exits
+- Side effects: copies the path into out and terminates it, dropping the last separator
+- Test result: 8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (terminate one byte AFTER the last separator, the mistake the lane first made): red on the separator case only — mem@02000018(src=5C316C65,retail=00316C65), i.e. the mutant kept '\' where retail has NUL. Mutation C (drop the no-separator terminator at out[0]): red on the no-separator case only — mem@02000010(src=69616C70,retail=69616C00). Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: The two exits are pinned separately: B fails only the separator case and C only the no-separator case, so neither exit can be satisfied by the other's behaviour. The surprising behaviour (separator dropped inside the copy, and out[0] zeroed when no separator exists) is retail's, not the body's invention.
+
 ### `QCube_AddCallback` @ `0x004D2B80`
 
 - Source: `src/object/QCube_AddCallback.c`
@@ -447,6 +459,18 @@ Oracle bucket (1462 retail-evidenced functions):
 - Limitations: EFLAGS are not compared by the harness; the loop bodies use only cmp/jl on eax against constants, and the compared observables are eax and the pool writes.; x87 state is not applicable: no floating-point instruction in the retail body.; The full-table path calls Error_Show and then spins forever on both sides; it is not exercised, and the Viewport full-table path is the only one of the four that returns instead of hanging.
 - Notes: The surviving mutation was tested rather than accepted on the note: it is equivalent by value because the global holds the slot address. No gap follows from it, because two other mutations against the same fixture fail.
 
+### `QObj_SetRenderData` @ `0x004D97F0`
+
+- Source: `src/misc/QObj_SetRenderData.c`
+- Test: `tests/native/test_QObj_SetRenderData.py::test_QObj_SetRenderData_stores_and_returns_the_data`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004D97F0. Retail bytes are `mov ecx,[esp+4]; mov eax,[esp+8]; mov [ecx+0x48],eax; ret`: the object is the first argument in ecx, and eax is loaded from [esp+8], so eax is the SECOND argument and it is the value stored at object+0x48.
+- Fixture provenance: Two cases with distinct non-zero data words (0x03000010, 0x03000020) on an allocated object seeded with 0xFFFFFFFF, asserting masked eax and the +0x48 store. The committed body was a stub that neither stored nor returned the value, so both the store and the return are new behaviour.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write at object+0x48 vs retail
+- Side effects: stores the data argument at object+0x48
+- Test result: 8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (store at object+0x44 instead of +0x48): red on both cases, and the detail is the memory, not the return — mem@02000054(src=03000010,retail=00000000), i.e. retail's +0x48 slot stayed zero while the mutant wrote four bytes early. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: The stub had to gain the store as well as the return, so the store mutation is the load-bearing one: the return mutation alone would not have shown the offset is +0x48.
+
 ### `QTaskList_Remove` @ `0x004C17C0`
 
 - Source: `src/qtask/QTaskList_Remove.c`
@@ -458,6 +482,18 @@ Oracle bucket (1462 retail-evidenced functions):
 - Test result: passed on d7010cc03: 9 dedicated cases green; the ledger records oracle_verified with oracle_ok=9 and the DIFF leg IDENTICAL on every case. Two mutants were rejected by all six tests in this PR: dropping the last-entry move and decrementing the count by two.
 - Limitations: The not-found path is not swept, because retail prints Error_Show and then loops forever, so there is no final state to compare; the C11 body mirrors that spin and nothing claims otherwise.; The store order is not observable: retail writes the count before copying the last element, and the C11 body writes both before returning, which is indistinguishable in the final memory state.; The return value is void in the active table, so no eax comparison is made.
 - Notes: This body replaces a rejected form ('ptrVal3 = length + 2', implicit-int-to-ptr-assign) with the GuestQTaskList idiom already used by the active QTaskList_Add. The element address in retail is [esi + eax*4 + 8] with the index added as an int, so the recovered self->items[index] indexing is the same computation.
+
+### `RainDynCubeObj_SetCallback` @ `0x004F80E0`
+
+- Source: `src/fx/RainDynCubeObj_SetCallback.c`
+- Test: `tests/native/test_RainDynCubeObj_SetCallback.py::test_RainDynCubeObj_SetCallback_returns_and_stores_the_callback`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004F80E0. Retail bytes are `mov eax,[esp+4]; mov [0xa76cc4],eax; ret`: the callback goes to the global and eax keeps it, so the return is the argument.
+- Fixture provenance: Two cases with distinct code addresses (0x004F80E1, 0x004F80F2) stored to 0xA76CC4, asserting masked eax and the global after the call. The committed body stored the global but returned 0, so this is a return-only fix and the fixture covers both halves.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write of the callback to the 0xA76CC4 global vs retail
+- Side effects: stores the callback in the global at 0xA76CC4
+- Test result: 8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (the global store dropped, return kept): red on both cases through memory — mem@00A76CC4(src=00000000,retail=004F80E1) and (retail=004F80F2) — while eax matched. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: A first attempt at this mutation renamed the store to a neighbouring global that does not exist in the headers; the build failed with an undeclared identifier and the run's results were thrown away rather than read, since a failed build tests the previous binary. The store was dropped instead, which is the cleaner mutation anyway.
 
 ### `Reader_Free` @ `0x004BEFC0`
 
@@ -567,6 +603,18 @@ Oracle bucket (1462 retail-evidenced functions):
 - Limitations: void return: eax is not meaningful, the memory comparison is the evidence.
 - Notes: Retail loop structure and empty-string early exit match the C11 implementation.
 
+### `SubLevel_Create` @ `0x004886F0`
+
+- Source: `src/sublevel/SubLevel_Create.c`
+- Test: `tests/native/test_SubLevel_Create.py::test_SubLevel_Create_clears_the_flag_and_returns_the_pointer`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004886F0. Retail bytes are `mov eax,[esp+4]; mov byte [eax+0x20],0; ret`: ONE byte is cleared at text+0x20 and eax keeps the pointer, so the return is the first argument.
+- Fixture provenance: The fixture seeds a non-zero dword (0x11223344) at +0x20 so a dword store is detectable, and asserts three things: masked eax is the pointer, byte +0x20 is zero, and the three following bytes still read 0x33 0x22 0x11. The committed body returned 0 and stored nothing.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), the single byte at text+0x20 vs retail, the three neighbouring bytes are asserted unchanged
+- Side effects: clears one byte at text+0x20
+- Test result: 8 passed for the group at head 9f5f46cac (1 case here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (dword store instead of byte): red, and again through memory — mem@02000030(src=00000000,retail=11223300): the mutant wiped the neighbouring bytes that retail leaves at 0x33 0x22 0x11. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: This is the byte-versus-dword check: the fixture's seeded 0x11223344 plus the neighbour assertion is what distinguishes a one-byte clear from a word clear, and the return alone would not have.
+
 ### `TaskEvent_Free` @ `0x004018C0`
 
 - Source: `src/qtask/TaskEvent_Free.c`
@@ -578,6 +626,18 @@ Oracle bucket (1462 retail-evidenced functions):
 - Test result: 6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (drop the mask, `return 3u * index;`): the 0x1FF case is red — eax(src=000005FD,retail=000002FD) — while the low-index case stays green, which is the correct value there and is why the masked case exists. Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) 
 - Limitations: EFLAGS are not compared by the harness; irrelevant here because the bodies are straight-line arithmetic with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
 - Notes: GuestTaskEvent is 6 bytes with used at 0x02 (both pinned by _Static_assert), so the body's 0x54F930 + 6*i + 2 is retail's 0x54F932 + 6*i; the half-offset subtlety in retail's `byte [eax*2 + ...]` is reproduced by making eax 3*index rather than 6*index.
+
+### `Task_ClearPair` @ `0x00401F40`
+
+- Source: `src/qtask/Task_ClearPair.c`
+- Test: `tests/native/test_Task_ClearPair.py::test_Task_ClearPair_clears_both_and_returns_the_first_pointer`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00401F40. Retail bytes are `mov eax,[esp+4]; mov ecx,[esp+8]; mov [eax],0; mov [ecx],0; ret`: two dword clears and eax keeps the first pointer, so the return is the first argument.
+- Fixture provenance: Two separately allocated words seeded with distinct non-zero sentinels (0x11111111 and 0x22222222), so a missing clear on either pointer is visible, plus an assertion that masked eax is the first pointer.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory writes of zero at both pointers vs retail
+- Side effects: clears the two words the pointers address
+- Test result: 8 passed for the group at head 9f5f46cac (1 case here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (drop the second clear): red on the memory — mem@02000030(src=22222222,retail=00000000) — while eax still matched, which is exactly the signature of a missing store rather than a wrong return. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: The two sentinels differ on purpose: with equal seeds a single-clear body could pass the second assertion by accident.
 
 ### `Vec3d_Equal` @ `0x004B3360`
 
