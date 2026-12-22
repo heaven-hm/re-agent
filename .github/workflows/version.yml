@@ -1,0 +1,36 @@
+name: version
+
+# Version and changelog discipline (docs/VERSIONING.md).
+#
+# Portable and fast: no retail IGI.EXE and no built igi1 are needed. Every push
+# and pull request must keep VERSION, CMakeLists.txt and CHANGELOG.md in sync, so
+# a pull request that changes behaviour without a changelog entry, or a build that
+# stops reading VERSION, fails here instead of at release time.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+
+      - name: Install Python test dependencies
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Check the version single source and the changelog
+        run: python3 tools/release_check.py tree
+
+      - name: Version and changelog unit tests
+        run: python3 -m pytest tests/test_release_check.py -q
