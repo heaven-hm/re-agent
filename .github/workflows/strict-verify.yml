@@ -60,6 +60,8 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
           BEFORE_SHA: ${{ github.event.before }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GATE_MAIN_PARENT: ${{ vars.GATE_MAIN_PARENT }}
         run: |
           set -euo pipefail
           # The gate that judges a change must not come from the change. A pull
@@ -67,34 +69,44 @@ jobs:
           # helper scripts would otherwise be judged by its own weaker rules.
           # Materialise the base branch's tree and run the gate from there, with
           # --root pointing at the tree under review.
+          # The diff base must name the same *change set* for every event. The
+          # previous head (event.before) is a history comparison, not a change
+          # set: diffing a push against it silently exempts every native the
+          # branch already touched, so the same commit could pass the push run
+          # and fail the pull_request run (reproduced on 586f19233). Both events
+          # therefore resolve a base *branch* here and hand the gate that ref;
+          # the gate takes the merge-base itself.
+          branch="${GITHUB_REF_NAME:-}"
+          base_branch=""
+          case "$EVENT_NAME" in
+            pull_request)
+              base_branch="${BASE_REF:-}"
+              ;;
+            push)
+              case "$branch" in
+                develop) base_branch="main" ;;
+                main)    base_branch="${GATE_MAIN_PARENT:-}" ;;
+                *)       base_branch="develop" ;;
+              esac
+              ;;
+          esac
+          if [ -z "$base_branch" ] && [ "$EVENT_NAME" = "push" ] && [ "$branch" = "main" ]; then
+            echo "::error::A push to 'main' has no configured parent branch, so the change set cannot be defined without falling back to the previous head, which exempts whatever the merge already contained. Set the repository variable GATE_MAIN_PARENT to the branch main is compared against. This required check fails closed rather than pass on a smaller diff."
+            exit 1
+          fi
           gate_commit=""
           diff_args=()
           gate_reason=""
-          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "${BASE_REF:-}" ]; then
-            if git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"; then
-              gate_commit="origin/${BASE_REF}"
-              diff_args=(--base-ref "origin/${BASE_REF}")
-              gate_reason="pull_request base ${BASE_REF}"
-            fi
-          fi
-          if [ -z "$gate_commit" ] \
-             && [ -n "${BEFORE_SHA:-}" ] \
-             && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] \
-             && git rev-parse --verify --quiet "${BEFORE_SHA}^{commit}" >/dev/null; then
-            gate_commit="$BEFORE_SHA"
-            diff_args=(--base-ref "${BEFORE_SHA}")
-            gate_reason="previous head ${BEFORE_SHA}"
+          if [ -n "$base_branch" ] \
+             && git fetch --no-tags origin "+refs/heads/${base_branch}:refs/remotes/origin/${base_branch}" \
+             && git rev-parse --verify --quiet "origin/${base_branch}^{commit}" >/dev/null; then
+            gate_commit="origin/${base_branch}"
+            diff_args=(--base-ref "origin/${base_branch}")
+            gate_reason="${EVENT_NAME} base branch ${base_branch}"
           fi
           if [ -z "$gate_commit" ]; then
-            if git fetch --no-tags origin "+refs/heads/develop:refs/remotes/origin/develop" \
-               && git rev-parse --verify --quiet "origin/develop^{commit}" >/dev/null; then
-              gate_commit="origin/develop"
-              diff_args=(--base-ref "origin/develop")
-              gate_reason="deterministic fallback origin/develop"
-            else
-              echo "::error::No gate tree could be resolved (event ${EVENT_NAME}, base ref '${BASE_REF:-none}', before '${BEFORE_SHA:-none}', and origin/develop unfetchable). The gate cannot be taken from an untrusted tree and there is no base to take it from, so this required check fails closed."
-              exit 1
-            fi
+            echo "::error::No gate tree could be resolved for event '${EVENT_NAME}' on branch '${branch:-none}' (base ref '${BASE_REF:-none}', before '${BEFORE_SHA:-none}'): there is no base branch to take the gate from and none to diff against. A required check must compare the change set the pull request actually contains, so it fails closed instead of falling back to the previous head."
+            exit 1
           fi
           gate_tree="${RUNNER_TEMP}/gate-tree"
           rm -rf "$gate_tree"
