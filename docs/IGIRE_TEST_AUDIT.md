@@ -654,9 +654,9 @@ These names were not given new dedicated files because reliable US oracle state 
 - Targets: **1102**
 - Targets with an IGI-RE direct differential test: **507**
 - Targets referenced by IGI-RE tests (direct or mention): **1039 / 1102**
-- Targets with a dedicated US test file now: **827 / 1102**
-- Remaining gaps (no dedicated US test file): **275**
-- IGI-RE-direct targets with a US test file: **365**; direct gaps: **142**
+- Targets with a dedicated US test file now: **830 / 1102**
+- Remaining gaps (no dedicated US test file): **272**
+- IGI-RE-direct targets with a US test file: **368**; direct gaps: **139**
 
 Per-target detail: `docs/igire_reuse_audit.json` (full target table) and
 `docs/IGIRE_REUSE_AUDIT.md` (human summary). The target inventory is
@@ -665,8 +665,8 @@ Per-target detail: `docs/igire_reuse_audit.json` (full target table) and
 The audit is a name-based inventory: IGI-RE EU addresses or expectations are not
 treated as US evidence. Every dedicated test still executes retail US
 `IGI.EXE` in Unicorn against the active C11 implementation.
-A refined classification of the remaining 275 gap targets is recorded in
+A refined classification of the remaining 272 gap targets is recorded in
 `docs/igire_gap_classification.json` and `docs/GAP_CLASSIFICATION.md`:
 8 targets are DIFFERENTIALLY_TESTED (retail oracle reached via aggregate
-`check_native_file` runs), 66 are PARTIALLY_TESTED (harness-identical against
-the recompiled guest only, never the retail oracle) and 201 are NO_TEST.
+`check_native_file` runs), 65 are PARTIALLY_TESTED (harness-identical against
+the recompiled guest only, never the retail oracle) and 199 are NO_TEST.

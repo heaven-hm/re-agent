@@ -11,14 +11,14 @@
    "IGIRE_MENTION": 532,
    "IGIRE_SOURCE_ONLY": 63
   },
-  "us_native_test_files": 827,
+  "us_native_test_files": 830,
   "us_test_classification": {
    "ADAPTED_FIXTURE_OR_DEDICATED_FIXTURE": 1,
-   "DEDICATED_US_TEST": 22,
-   "GAP": 275,
+   "DEDICATED_US_TEST": 25,
+   "GAP": 272,
    "GENERIC_ARGUMENT_SWEEP": 804
   },
-  "gaps": 275,
+  "gaps": 272,
   "igire_direct_or_mention_targets": 1039,
   "igire_direct_targets_with_us_test": 368,
   "igire_direct_gap_names": [
@@ -2176,10 +2176,12 @@
    "igire_source_files": [
     "src/binocular/overlay.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_BinocularOverlay_Delete.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 51
   },
   {
    "name": "BinocularOverlay_SetDir",
@@ -4585,10 +4587,12 @@
    "igire_source_files": [
     "src/compmap/item.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_ComputerTextItem_Delete.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 38
   },
   {
    "name": "ComputerTextItem_Shutdown",
@@ -19187,10 +19191,12 @@
     "src/qsc/qvmop.c",
     "src/qvm/qvm.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_Qvm_OpPushM.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 26
   },
   {
    "name": "Qvm_OpPushW",
