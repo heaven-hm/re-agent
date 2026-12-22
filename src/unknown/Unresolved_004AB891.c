@@ -115,7 +115,7 @@ label_004ab95c:
       uintPtrPtr9[3] = (uint8_t *)(-(uint32_t)(uintPtrPtr7 < uintPtrPtr9 + 0x806) & (uint32_t)uintPtrPtr7);
       *(char *)(ptrVal8 + 2) = (char)param1;
       uintPtrPtr9[2] = (uint8_t *)uintPtrPtr3;
-      *uintPtrPtr3 = *uintPtrPtr3 + -param1;
+      *uintPtrPtr3 = *uintPtrPtr3 - param1;
       ptrVal8[1] = ptrVal8[1] - param1;
       *ptrVal8 = (int32_t)ptrVal8 + param1 + 8;
       return ptrVal8 + 0x40;

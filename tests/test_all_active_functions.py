@@ -2,8 +2,10 @@
 so `pytest -k weapon` or `pytest -k Human_` selects a module like IGI-RE's per-module files.
 Pointer arguments get seeded random buffers; scalar arguments a few small values.
 
-Calls whose generic input is not a terminating input are skipped here with the same
-`declared-non-terminating` reason the harness uses, and proven non-terminating by
+Calls whose generic input is not a terminating input are skipped here under the
+`declared-non-terminating` vocabulary of tests/data/nonterminating_generic_sweep.json --
+the same registry and the same marker the harness uses, so a skip of this kind is
+counted in one bucket wherever it happens. Every such call is re-proven non-terminating by
 tests/test_nonterminating_generic_sweep.py; see tests/generic_sweep.py."""
 import random
 

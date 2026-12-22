@@ -75,7 +75,7 @@ void M16A2_Config(void * dataPtr, WeaponConfigMsg * weaponConfigMsg)
     charPtr9 = charPtr11;
   } while (charValue1 != '\0');
   uintValue7 = ~uintValue7;
-  charPtr9 = charPtr11 + -uintValue7;
+  charPtr9 = charPtr11 - uintValue7;
   charPtr11 = (char *)(stackBytes_1c + 3);
   for (uintValue8 = uintValue7 >> 2; uintValue8 != 0; uintValue8 = uintValue8 - 1) {
     *(uint32_t *)charPtr11 = *(uint32_t *)charPtr9;
