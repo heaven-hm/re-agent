@@ -260,6 +260,38 @@ def body_only_returns_zero(body: str) -> bool:
     return all(is_zero_expr(r) for r in rets)
 
 
+RET_MASK_HOLDS = "tools/ret_mask_holds.txt"
+RET_MASK_SHRINK_STAGE = "unrecorded-ret-mask-shrink"
+
+
+def ret_mask_decision(ret_type: str, body: str, *, x86_zeros_eax: bool, held: bool,
+                      caller_reads_eax: bool) -> tuple[str, str]:
+    """What may happen to the return-value mask for this body.
+
+    Returns ``(verdict, reason)`` where the verdict is one of:
+
+    ``mask``    keep the full mask -- the signature is void, the body returns a real
+                value, or retail zeroes eax on every return so there is nothing to hide;
+    ``held``    zero the mask because ``tools/ret_mask_holds.txt`` says so, with the
+                measurement that justified it;
+    ``reject``  do not compile this body: it only returns zero, retail does not zero
+                eax, and either a caller reads eax (a misdecompiled return) or nobody
+                has recorded the decision to stop comparing it.
+
+    The body is never allowed to shrink its own comparison: the third verdict is what
+    stopped five AppContext setters from hiding a dropped return value.
+    """
+    if canonical_abi_ctype(ret_type) == "void":
+        return "mask", "declared-void-signature"
+    if not body_only_returns_zero(body) or x86_zeros_eax:
+        return "mask", "body-returns-a-value"
+    if caller_reads_eax:
+        return "reject", "misdecompiled-ret-eax"
+    if held:
+        return "held", "recorded-ret-mask-hold"
+    return "reject", RET_MASK_SHRINK_STAGE
+
+
 def return_mask_for(ctype: str, fn_mask: str, is_inferred_void: bool = False) -> int:
     if is_inferred_void:
         return 0
@@ -918,6 +950,17 @@ def main() -> int:
             parts = line.split(None, 1)
             activation_holds[parts[0]] = parts[1] if len(parts) > 1 else "held without a stated reason"
 
+    # Natives held out of the return-value comparison, each with the measurement that
+    # justified the decision. A body may not add itself here: it can only be listed.
+    ret_mask_holds: set[str] = set()
+    ret_mask_holds_path = root / RET_MASK_HOLDS
+    if ret_mask_holds_path.is_file():
+        for raw in ret_mask_holds_path.read_text().splitlines():
+            line = raw.split("#", 1)[0].strip()
+            if not line:
+                continue
+            ret_mask_holds.add(line.split()[0])
+
     # Functions whose x87 use has been verified against the US retail code.
     # The ledger is the evidence: every entry has a differential test in
     # tests/test_x87_native_batch.py, and the x87 support matrix
@@ -1019,12 +1062,21 @@ def main() -> int:
             reject(p, "safety", r_src, ev_src)
             continue
 
-        if ret_type != "void" and body_only_returns_zero(body) and not x86_zeros_eax_before_all_rets(funcs[addr]):
-            if addr in caller_reads_eax:
-                reject(p, "evidence", "misdecompiled-ret-eax",
-                       {"detail": "body only returns zero but retail eax is not zeroed before all returns",
-                        "caller_reads_eax": True})
-                continue
+        verdict, why = ret_mask_decision(
+            ret_type, body,
+            x86_zeros_eax=x86_zeros_eax_before_all_rets(funcs[addr]),
+            held=name in ret_mask_holds,
+            caller_reads_eax=addr in caller_reads_eax,
+        )
+        if verdict == "reject":
+            reject(p, "evidence", why,
+                   {"detail": "body only returns zero but retail eax is not zeroed before all "
+                              "returns; a body may not shrink its own comparison -- return what "
+                              f"retail returns, or record the decision in {RET_MASK_HOLDS}",
+                    "caller_reads_eax": addr in caller_reads_eax,
+                    "held": name in ret_mask_holds})
+            continue
+        if verdict == "held":
             inferred_void_addrs.add(addr)
 
         # Wrap integer-to-pointer casts with igi_ptr((uintptr_t)(...)) in active src files

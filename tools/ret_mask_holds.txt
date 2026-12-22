@@ -1,0 +1,101 @@
+# Natives whose return value is not compared, held explicitly.
+#
+# `tools/gen_src_bridge.py` used to infer `ret_mask = 0` from the C body: a body that
+# only returns zero, against retail code that does not zero eax, made the harness stop
+# comparing the return value. That let a body shrink its own comparison, which is how
+# the dropped return values of the AppContext setters stayed invisible.
+#
+# The mask may now be zeroed only by a declared `void` signature or by a line here. A
+# body that qualifies and is not listed is REJECTED (`unrecorded-ret-mask-shrink`), so
+# it cannot join this list by accident: the entry is the decision, and it names what
+# was measured when it was taken.
+#
+# Release a name only by making the body return what retail returns and letting the
+# mask go back to full; that is one native per change, with its test asserting the
+# value. `tools/igi_verify.py` fails when an entry no longer resolves to an active
+# native whose mask is zero, so the list cannot rot.
+AIActivate_End	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Anim_GetPosKey	measured: FAULT with a full mask, so nothing was compared either way
+AppContext_SetActiveCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001/0x00000005
+AppContext_SetPlayIntro	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000002
+AppContext_SethInstance	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000004/0x00000006
+AppContext_SethWnd	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001/0x00000003
+AppMain_AddWinProcCallback	measured: FAULT with a full mask, so nothing was compared either way
+AreaActivate_RemoveCriteria	measured: FAULT with a full mask, so nothing was compared either way
+BoneMagicObj_IsOther	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
+BoneObj_ParentOrientationCB	measured: FAULT with a full mask, so nothing was compared either way
+BoneObj_SetRoot	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
+CameraControl_AddListener	measured: FAULT with a full mask, so nothing was compared either way
+Coll_SendEventAll	measured: FAULT with a full mask, so nothing was compared either way
+ComputerLog_New	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0200403C
+ComputerMap_New	measured: FAULT with a full mask, so nothing was compared either way
+ComputerObject_SetFlags	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000002/0x00000004
+ComputerObjectives_New	measured: FAULT with a full mask, so nothing was compared either way
+ComputerStartup_SetCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001/0x00000006
+CutScene_Cleanup	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+DebugText_VPrintf	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAA00
+Debug_Log	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAAAA
+Direct3D_AddCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
+Direct3D_AddRestoreCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
+Direct3D_AddSetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
+Direct3D_AddUnsetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
+Direct3D_RemoveRestoreCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+DiscardTerrain_MaskVisible	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000010
+Display_AddCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00C28A40
+Display_AddFrameCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00C28A40
+Display_AddSetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00C28A40
+Display_RemoveFrameCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Display_RemoveSetModeCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Display_SetClearColor	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000004/0x00000005
+Error_SetExitHandler	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000002/0x00000007
+Error_SetHandler	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000002
+Error_SetMessageBoxHandler	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000002/0x00000004
+FadeOutEnd_New	measured: FAULT with a full mask, so nothing was compared either way
+File_CompareTime	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001/0xFFFFFFFF
+Flow_DeleteHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
+GlobalLight_Delete	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAAAA
+GlowTask_New	measured: FAULT with a full mask, so nothing was compared either way
+GraphStream_AddHandler	measured: FAULT with a full mask, so nothing was compared either way
+HumanAI_PushAction	measured: FAULT with a full mask, so nothing was compared either way
+HumanCamera_CleanupList	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000010
+Human_SetAttached	measured: FAULT with a full mask, so nothing was compared either way
+LocalDevice_Close	measured: FAULT with a full mask, so nothing was compared either way
+LocalDevice_Delete	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+LocalDevice_Read	measured: FAULT with a full mask, so nothing was compared either way
+LocalDevice_Write	measured: FAULT with a full mask, so nothing was compared either way
+Main_ParseGermanyCB	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
+Main_ParseHardcoreGermanCB	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Main_ParseUSACB	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000004
+Main_ParseWinInputCB	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
+Main_ParseWindowCB	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+MenuManager_GetParams	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000010
+MeshBatch_Add	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
+ModelLODSettingsContainer_PreDelete	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAAAA
+Particle2D_SetLevel	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Path_GetDir	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000010
+Pool_Init	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000003/0x00000005
+QCube_AddCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00A4EEA8
+QObj_SetRenderData	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000003/0x00000006
+RainDynCubeObj_SetCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001/0x00000007
+RenderMode_SetMethod	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000084/0x00000188
+Resource_Register	measured: FAULT with a full mask, so nothing was compared either way
+Script_RegisterFunction	measured: FAULT with a full mask, so nothing was compared either way
+Sector_MoveObject	measured: FAULT with a full mask, so nothing was compared either way
+SoundSys_NewController	measured: FAULT with a full mask, so nothing was compared either way
+SoundSys_NewDef	measured: FAULT with a full mask, so nothing was compared either way
+StatusMessageScreen_Clear	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAAAA
+StatusMessage_Changed	measured: FAULT with a full mask, so nothing was compared either way
+StatusMessage_Create	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000070
+SubLevel_Create	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000010
+Sync_Delete	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAAAA
+TaskEvent_Free	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0000000C/0x0000000F
+TaskEvent_Free2	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0000000F
+Task_ClearPair	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000010
+Task_Nothing	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAAAA
+TerraDrawTask_New	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0200002C
+TextWin_VPrintf	measured: FAULT with a full mask, so nothing was compared either way
+Vehicle_CreateHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
+Vehicle_DeleteHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
+Vehicle_RunHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
+Viewport_AddCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000003
+Warning_SetHandler	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000003/0x00000007

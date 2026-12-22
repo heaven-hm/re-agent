@@ -367,6 +367,35 @@ A missing item fails the gate and names the exact function and what is absent.
 fails closed with an actionable message. An unprovable state never produces a
 pass.
 
+### An artifact may not decide its own sufficiency
+
+Two instances of one shape, both closed here:
+
+**A body may not shrink its own return-value comparison.** `ret_mask = 0` makes the
+harness stop comparing eax. It used to be inferred from the body -- a body that only
+returns zero, against retail code that does not zero eax, dropped its own return value
+from the comparison -- which is how the dropped return values of the `AppContext`
+setters stayed invisible. The mask now comes only from a declared `void` signature or
+from an entry in `tools/ret_mask_holds.txt`, and a body that qualifies without an entry
+is rejected at bridge time (`unrecorded-ret-mask-shrink`) rather than admitted. The
+witness is `AppContext_SethWnd` (0x0048F0E0): retail is
+`mov eax,[esp+4]; mov [0x5c8bc4],eax; ret` -- **it returns its argument** -- and the
+comparison only said `DIFFERENT eax(src=0, retail=3)` once the inference was off.
+
+The hold list is honest in both directions. `tools/igi_verify.py` publishes the count
+(`85 native(s) hold a return-value comparison they do not make, 49 of them measured
+DIFFERENT`) and fails when an entry no longer describes a body that returns nothing but
+zero, so a hold cannot outlive its reason. Releasing one is one native per change: make
+the body return what retail returns, delete the entry, let the mask go back to full.
+
+**An unpromoted record may not stand as independent review.** `native_safety` accepted
+any evidence-index record whose retail sha matched, whatever its status, so an
+`INSUFFICIENT_EVIDENCE` record satisfied the same branch a `VERIFIED` one does. A
+changed or newly active native now needs a record whose status is `VERIFIED`; anything
+else produces a gap that names the native and its status. The gate may not promote a
+record -- that is the review lane's decision -- and it may not accept an unpromoted one
+as if the decision had been made.
+
 ### A record is not evidence about reality
 
 Two rules, both learned by finding the same defect twice:

@@ -665,7 +665,15 @@ def test_cli_green_differential_with_unbacked_entry_fails_not_passes(tmp_path, m
 EVIDENCE_INDEX_REL = Path("docs") / "c11_native_independent_review.json"
 
 
-def _write_index(root: Path, names, rec_pin: str | None = None) -> Path:
+def _write_index(root: Path, names, rec_pin: str | None = None,
+                 status: str = "VERIFIED") -> Path:
+    """A committed evidence index. Records default to the promoted status.
+
+    ``status`` is explicit because a record is only evidence once the review lane has
+    promoted it: a changed or newly active native needs ``VERIFIED``, and the
+    unpromoted case has its own must-fail test
+    (``test_an_unpromoted_evidence_record_does_not_stand_for_a_changed_native``).
+    """
     path = root / EVIDENCE_INDEX_REL
     path.parent.mkdir(parents=True, exist_ok=True)
     pin = igi.RETAIL_US_SHA256
@@ -674,7 +682,8 @@ def _write_index(root: Path, names, rec_pin: str | None = None) -> Path:
         "reviewer": "hermetic",
         "functions": [
             {"symbol": name, "address": "0x004014E0",
-             "retail_sha256": igi.RETAIL_US_SHA256 if rec_pin is None else rec_pin}
+             "retail_sha256": igi.RETAIL_US_SHA256 if rec_pin is None else rec_pin,
+             "status": status}
             for name in names
         ],
     }))
@@ -1303,6 +1312,52 @@ def _coexistence_root(tmp_path: Path, stamps: dict) -> str:
     _blocked(tmp_path, "Thing_New", stamps)
     _commit(tmp_path, "declared hang and an inactive native")
     return base
+
+
+def test_an_unpromoted_evidence_record_does_not_stand_for_a_changed_native(tmp_path):
+    """A record with a matching sha is not evidence until it is reviewed.
+
+    The index carries a record for every function it ever compared, so accepting any
+    record whose sha matches lets the artifact decide its own sufficiency: an
+    INSUFFICIENT_EVIDENCE record would satisfy the same branch a VERIFIED one does.
+    """
+    base = _git_repo(tmp_path, {
+        "src/thing/Thing_New.c": NATIVE_BASE,
+        "tools/gen_src_bridge.py": BRIDGE_STUB,
+    })
+    (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
+        NATIVE_BASE.replace("return 1;", "return 2;")
+    )
+    test = tmp_path / "tests" / "native" / "test_Thing_New.py"
+    test.parent.mkdir(parents=True, exist_ok=True)
+    test.write_text(DIFFERENTIAL_TEST)
+    _write_index_for(tmp_path, "Thing_New", "INSUFFICIENT_EVIDENCE")
+    _commit(tmp_path, "changed native with an unpromoted record")
+
+    unpromoted = igi.check_native_safety(tmp_path, base)
+    assert unpromoted["status"] == igi.FAIL
+    assert "Thing_New" in unpromoted["detail"]
+    assert "INSUFFICIENT_EVIDENCE" in unpromoted["detail"]
+
+    _write_index_for(tmp_path, "Thing_New", "VERIFIED")
+    _commit(tmp_path, "the review lane promotes the record")
+    promoted = igi.check_native_safety(tmp_path, base)
+    assert promoted["status"] == igi.PASS, promoted["detail"]
+
+
+def _write_index_for(root: Path, name: str, status: str) -> None:
+    path = root / EVIDENCE_INDEX_REL
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({
+        "retail_sha256": igi.RETAIL_US_SHA256,
+        "reviewer": "hermetic",
+        "functions": [{
+            "symbol": name,
+            "address": "0x004014E0",
+            "retail_sha256": igi.RETAIL_US_SHA256,
+            "status": status,
+        }],
+    }))
 
 
 def test_a_declared_hang_and_an_inactive_native_each_fail_on_their_own_rule(tmp_path):
