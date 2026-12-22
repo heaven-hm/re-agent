@@ -1,672 +1,1757 @@
 # IGI-RE test audit and US integration report
 
-**Repository:** https://github.com/neonixmoddingteam/IGI-RE  
-**Audited commit:** `088950a517a18bfbb15c7dc6b28b09564f85c7d4`  
-**License:** GPL-2.0-or-later (compatible with this project's GPL-2.0-or-later license).  
-**US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`.  
-**Integration branch:** `feat/igire-test-integration`.
+**Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
+
+**Branch:** detached HEAD at `9bf7c6d45` - 9bf7c6d45 test(igire): real-Text fixtures for two delete functions and Qvm_OpPushM
+**Integration base:** `origin/develop` at `da468593c` (merge-base `176663e13`)
+**US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
+**IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
 ## Scope and totals
 
-- Test modules audited: **425** out of 425 IGI-RE `test_*.py` modules.
-- Source-level `def test_` functions counted: **4208**.
-- `tests/emu.py` audited: **431** lines.
-- US verified manifest entries: **184** (catalog + native batch + x87 manifests).
-- US verified names referenced by IGI-RE tests: **179 / 184**; **5** not referenced.
-- Modules with any verified US name reference: **147**; modules with a direct test-function reference: **84**.
-- Missing names (no IGI-RE reference): `CutScene_Cleanup`, `HumanCamera_CleanupList`, `SoundDefGraph_Find`, `SoundDefSound_Find`, `SoundDefTriggerOnce_Find`.
+| Quantity | Value | Source |
+|---|---:|---|
+| Active C11 natives | 1664 | `build/gen/active_src_files.txt` |
+| Verified manifest entries | 183 (183 names, 183 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
+| Campaign targets | 1102 | `docs/igire_target_functions.json` |
+| `tests/native/test_*.py` files | 1495 | tree |
+| `tests/modules/test_*.py` files | 60 | tree |
+| `tests/test_*.py` files | 36 | tree |
+| Test modules reaching the retail oracle | 1573 of 1591 | static scan of oracle entry points |
 
-> The audit is name-based. EU addresses in IGI-RE were **not** copied. Each adapted test resolves the US function through our active C11 table and validates against US `IGI.EXE` in Unicorn.
+### Last full-suite session
 
-## Primary subsystem counts (heuristic filename classification)
+- `8572` cases: **7174 passed**, 0 failed, 1398 skipped (1595 modules).
+- Source: `--junit-xml` report of the run recorded in `reports/PROJ-5.md`.
 
-| Subsystem | Modules |
-|---|---:|
-| qvm | 13 |
-| script | 22 |
-| memory | 3 |
-| lists | 3 |
-| resources | 13 |
-| ai | 15 |
-| weapons | 46 |
-| animation | 37 |
-| physics | 12 |
-| rendering | 132 |
-| audio | 6 |
-| engine | 123 |
+## Verified manifests: what actually backs each entry
 
-Priority order audited: QVM, script execution, memory, lists, resources, AI, weapons, animation, physics, rendering, engine. Audio was retained as an engine-adjacent category.
+A manifest entry claims the C11 native was compared against US retail x86 and matched. Two mechanical checks decide whether that claim is backed:
 
-## IGI-RE differential architecture reviewed (`tests/emu.py`)
+1. **retail oracle test** - some test module feeds the name or its US address to `Harness.check`, `check_native_file`, or `UnicornOracle.run` (guests-only `Emu.diff` modules do not count);
+2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
-- **State setup:** `Emu.__init__` loads the EU executable and the C-rewrite DLL into Unicorn, maps stack, heap, trap and fake memory, redirects PE imports to trap stubs, and snapshots a clean baseline. Tests call `emu.reset()` and `setup(emu)` to build identical state for both runs.
-- **Original-versus-native execution:** `compare(emu, orig_addr, ours, ...)` runs the original address and the C-rewrite symbol from the same reset state. `compare_hooked` compares a clean executable with one patched by the C-rewrite hooks.
-- **Memory comparison:** `changes(before, ignore)` diffs writable memory word-by-word; `normalized=True` compares through `normalize()` so pointer-valued fields can be matched without hiding other differences. The call log is included in normalized comparison.
-- **Register / ABI checks:** `Emu.call` sets cdecl stack arguments, a return sentinel, EAX/EDX, and callee-saved registers; it checks the stack-pop delta and callee-saved registers. `compare` asserts identical stack cleanup and masked EAX, with optional `check_st0`.
-- **Call tracing and fakes:** `Emu.fake` patches a callee with a logging stub; `call_log()` records `(address, args)`. Tests assert callee invocation order and arguments. `Emu.install_hooks` supports original-versus-hook runs.
-- **x87:** `Emu.cw` selects a control word; each call starts with `fninit` (and optional `fldcw`), returns `st0`, and `FpuEmu` reports `(TOP, st(0))`; `compare(..., check_st0=True)` checks the x87 result. `test_math.py` exercises several control words.
-- **Our reuse:** this project already has `tests/emu.py`, `tests/harness.py`, and `tests/unicorn_oracle.py` implementing the same model for US retail. We extended existing tests rather than importing a parallel emulator.
+- Entries with a retail-oracle test: **183 / 183**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **179 / 183**
+- Entries without any recorded passing retail comparison in the last session: **0** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
-## EU-to-US mapping and validation
+The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
-1. IGI-RE names were mapped to our US verified manifests by exact function name.
-2. US addresses come from `tools/us_verified_catalog.txt`, `tools/us_verified_native_batch.txt`, `tools/x87_verified_functions.txt`, `symbols/symbols.tsv`, and the active C11 table generated from US `IGI.EXE`.
-3. For each adapted test, US globals and structure offsets were taken from our US C11 source headers/tests and validated by the differential oracle. Some config/viewport/slot globals have the same addresses in both releases; those were still executed against US `IGI.EXE` before acceptance.
-4. No EU expected values were accepted without US differential validation.
-5. The adapted IGI-RE cases found a real US C11 bug: `Config_GetGraphicOptions` used byte stride `0x159`; US retail disassembly at `0x00404590` computes `base + active * 0x564`. The native source was corrected and the active-1/active-2 cases now pass.
+## Campaign targets: dedicated-test reconciliation
 
-## Dedicated tests in this branch
+| Class | Count | Meaning |
+|---|---:|---|
+| DIFFERENTIALLY_TESTED | 848 | last session recorded a passing retail oracle comparison |
+| PARTIALLY_TESTED | 252 | a test references the native, but no passing retail comparison was recorded |
+| NO_TEST | 2 | no dedicated file and no reference from an oracle-reaching module |
+| **Total** | **1102** | campaign list |
 
-### Initial 31-file batch
+`docs/igire_gap_classification.json` carries the per-name classification; `docs/igire_test_audit.json` carries the same entries with their ledger status.
 
-The initial branch batch classified all files as **ADAPTED** with a neutral attribution header. IGI-RE source test functions adapted: 15. Resulting US test files: 31. US test functions: 32. Parametrized pytest cases: 160. All 160 passed; 0 failed; 0 skipped. Test files copied unchanged: 0. Newly written tests from scratch in this initial batch: 0.
+- Targets with their own `tests/native/test_<Name>.py`: **830**; without: **272** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
+- Those 272 gap targets: DIFFERENTIALLY_TESTED 18, NO_TEST 2, PARTIALLY_TESTED 252; with a passing retail comparison anywhere: **18**.
 
-| US dedicated test file | IGI-RE source |
-|---|---|
-| test_Device_SetInit.py ... test_Device_SetGetTime.py (16 files) | test_file.py::test_device_setters |
-| test_Qvm_SetHandler.py | test_qvm.py::test_qvm_set_handler |
-| test_Codec_Register.py | test_freecam_lzss.py::test_codec_register |
-| test_WeaponType_Get.py | test_weapon_type.py::test_get |
-| test_ViewSlot_Alloc.py | test_terrdraw_flare.py::test_view_slot_alloc |
-| test_Viewport_AddCallback.py | test_viewport.py::test_viewport_add_callback |
-| test_Regex_Find.py | test_core_regex.py::test_find |
-| test_Regex_Match.py | test_core_regex.py::test_match |
-| test_ComputerHilight_ParseIds.py | test_computer_map.py::test_hilight_parse |
-| test_AITarget_CountState.py | test_humanai_move.py::test_target_states |
-| test_Config_GetGraphicOptions.py | test_config.py::test_getters |
-| test_Config_GetSoundOptions.py | test_config.py::test_getters |
-| test_Config_AddDisplayMode.py | test_config.py::test_add_display_mode / test_add_display_mode_null_name |
-| test_RenderMode_Push.py | test_core_rendermode.py::test_push_pop |
-| test_RenderMode_Pop.py | test_core_rendermode.py::test_push_pop |
-| test_TaskType_GetName.py | test_task.py::test_type_free_find_name |
+- Targets with a passing retail-verified execution anywhere: **848 / 1102**; without: **254** (named in the JSON ledger).
 
-### Expansion for the 110 uncovered manifest names
-- Manifest names covered by dedicated files in this expansion: **94 / 110**.
-- Dedicated test files added: **94**; test functions: **96**; parametrized cases: **549**.
-- Classifications: ADAPTED **90**, INDEPENDENT_IMPLEMENTATION **3**, ORIGINAL **1**.
-- Result for the expansion files: **549 passed, 0 failed, 0 skipped**.
-- Branch totals after expansion: **125 files, 128 test functions, 709 parametrized cases**.
-- Every new test runs US retail `IGI.EXE` in Unicorn against the active C11 `igi1` function with the same state and compares return values, watched memory regions, and faked-call logs.
+## Documented limits (recorded, not fixed)
 
-| US dedicated test file | Test functions | Parameterized cases | Classification | Upstream fixture / basis |
-|---|---:|---:|---|---|
-| `test_AmbientArea_Create.py` | 1 | 4 | ADAPTED | tests/test_aiaction_area.py :: test_create |
-| `test_AnimTask_GetList.py` | 1 | 4 | ADAPTED | tests/test_vehbase_animtask.py :: test_getters |
-| `test_AnimTrigger_Shutdown.py` | 1 | 2 | ADAPTED | tests/test_animtrig.py :: test_shutdown |
-| `test_Anim_Exists.py` | 1 | 8 | ADAPTED | tests/test_haze_anim.py :: test_exists |
-| `test_AppContext_GetCountry.py` | 1 | 4 | ADAPTED | tests/test_win_app.py :: test_appcontext_country |
-| `test_ComputerLog_Add.py` | 1 | 5 | ADAPTED | tests/test_compmap_log.py :: test_add |
-| `test_ComputerRes_Get.py` | 1 | 4 | ADAPTED | tests/test_compmap_item.py :: test_small |
-| `test_Config_GetAction.py` | 1 | 16 | ADAPTED | tests/test_profile.py :: test_get_named |
-| `test_Config_GetDifficultyName.py` | 1 | 5 | ADAPTED | tests/test_config.py :: test_difficulty_names |
-| `test_Config_GetKey.py` | 1 | 16 | ADAPTED | tests/test_profile.py :: test_get_named |
-| `test_Cursor_CreateHandler.py` | 1 | 3 | ADAPTED | tests/test_widget_misc.py :: test_cursor_create |
-| `test_Device_GetName.py` | 1 | 4 | ADAPTED | tests/test_device.py :: test_get_name |
-| `test_Direct3D_AddCallback.py` | 1 | 6 | ADAPTED | tests/test_d3d.py :: test_add_callback_full |
-| `test_Direct3D_RemoveCallback.py` | 1 | 5 | ADAPTED | tests/test_d3d.py :: test_remove_callback |
-| `test_Display_AddCallback.py` | 1 | 8 | ADAPTED | tests/test_win_display.py :: test_add_callback |
-| `test_Display_ClearCallbacks.py` | 1 | 5 | ADAPTED | tests/test_win_display.py :: test_clear_callbacks |
-| `test_DynCube_GetTree.py` | 1 | 88 | ADAPTED | tests/test_terrain_dyncube.py :: test_get_tree |
-| `test_EditCamera_GetFilterEnum.py` | 1 | 4 | ADAPTED | tests/test_editcam_camera.py :: test_get_params_shutdown_type |
-| `test_File_GetExpandedPath.py` | 1 | 3 | ADAPTED | tests/test_file.py :: test_get_expanded_path |
-| `test_GameMaterial_Attach.py` | 1 | 4 | ADAPTED | tests/test_material.py :: test_attach |
-| `test_GameMaterial_Close.py` | 1 | 5 | ADAPTED | tests/test_material.py :: test_close |
-| `test_GlobalLightKeyframe_Create.py` | 1 | 4 | ADAPTED | tests/test_animcam_globallight.py :: test_keyframe_create |
-| `test_GraphNode_AddLink.py` | 1 | 3 | ADAPTED | tests/test_graphnode_graph.py :: test_node_add_link |
-| `test_GraphNode_Delete.py` | 1 | 3 | ADAPTED | tests/test_nodereg_graphnode.py :: test_delete |
-| `test_GraphNode_RemoveLink.py` | 1 | 4 | ADAPTED | tests/test_graphnode_graph.py :: test_node_remove_link |
-| `test_Graph_GetNodeSize.py` | 1 | 4 | ADAPTED | tests/test_graphnode_graph.py :: test_get_node_size |
-| `test_GunShot_UpdateTrails.py` | 1 | 7 | ADAPTED | tests/test_ammotype_gunshot.py :: test_update_trails |
-| `test_HazeLayer_Enter.py` | 1 | 9 | ADAPTED | tests/test_haze_fog.py :: test_open_close |
-| `test_HazeLayer_Push.py` | 1 | 9 | ADAPTED | tests/test_haze_fog.py :: test_open_close |
-| `test_HeightMap_Collect.py` | 1 | 5 | ADAPTED | tests/test_editcam_heightmap.py :: test_enter_leave |
-| `test_HeightMap_Create.py` | 1 | 4 | ADAPTED | tests/test_editcam_heightmap.py :: test_create |
-| `test_HeightMap_Leave.py` | 1 | 9 | ADAPTED | tests/test_editcam_heightmap.py :: test_enter_leave |
-| `test_HumanAIConfigItem_Create.py` | 1 | 4 | ADAPTED | tests/test_profile_humanai.py :: test_item_create |
-| `test_HumanCamera_CleanupList.py` | 1 | 4 | ORIGINAL | none (original US differential test) |
-| `test_InputBox_DeleteChar.py` | 1 | 5 | ADAPTED | tests/test_menu.py :: test_inputbox_delete_char |
-| `test_Joystick_InitInput.py` | 1 | 4 | ADAPTED | tests/test_sysmisc_joystick.py :: test_init_input |
-| `test_LensflareItem_Changed.py` | 1 | 21 | ADAPTED | tests/test_litmap_lensflare.py :: test_item_changed |
-| `test_Lightmap_GetDir.py` | 1 | 3 | ADAPTED | tests/test_litmap_lightmap.py :: test_get_dir |
-| `test_ListBox_Clear.py` | 1 | 4 | ADAPTED | tests/test_menu.py :: test_listbox_clear |
-| `test_Lzss_Register.py` | 1 | 2 | ADAPTED | tests/test_freecam_lzss.py :: test_codec_register |
-| `test_MenuManager_FindFont.py` | 1 | 8 | ADAPTED | tests/test_menu_manager.py :: test_find |
-| `test_MenuManager_FocusItem.py` | 1 | 7 | ADAPTED | tests/test_menu_manager.py :: test_focus_item |
-| `test_MeshBatch_Add.py` | 1 | 5 | ADAPTED | tests/test_dxinit_mesh.py :: test_mesh_batch_add |
-| `test_MipMapControl_Create.py` | 1 | 3 | ADAPTED | tests/test_flatwater_water.py :: test_mipmap_create |
-| `test_Mixer_Shutdown.py` | 1 | 3 | ADAPTED | tests/test_sound.py :: test_mixer_shutdown |
-| `test_NodeGrid_Release.py` | 1 | 6 | ADAPTED | tests/test_patrol_grid.py :: test_release |
-| `test_ParamGraphEnvelope_Copy.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
-| `test_ParamGraphEnvelope_Paste.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
-| `test_ParamQuat32_Copy.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
-| `test_ParamQuat32_Paste.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
-| `test_ParamReal32x9_Copy.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
-| `test_ParamReal32x9_Paste.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
-| `test_ParamReal64x3_Copy.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
-| `test_ParamReal64x3_Paste.py` | 1 | 2 | ADAPTED | tests/test_physobj_paramops.py :: test_copy_paste |
-| `test_ParamString_Paste.py` | 1 | 4 | ADAPTED | tests/test_level_param.py :: test_string_ops |
-| `test_ParamType_Free.py` | 1 | 4 | ADAPTED | tests/test_param_param.py :: test_type_free |
-| `test_ParamVarString_Copy.py` | 1 | 4 | ADAPTED | tests/test_level_param.py :: test_var_string_copy_size |
-| `test_ParamVarString_Paste.py` | 1 | 6 | ADAPTED | tests/test_level_param.py :: test_var_string_paste |
-| `test_ParamVarString_Size.py` | 1 | 4 | ADAPTED | tests/test_level_param.py :: test_var_string_copy_size |
-| `test_Param_Init.py` | 1 | 2 | ADAPTED | tests/test_param_param.py :: test_param_init |
-| `test_PhysicsObjType_Get.py` | 1 | 5 | ADAPTED | tests/test_physobj_type.py :: test_get |
-| `test_Profile_GetKeys.py` | 1 | 3 | ADAPTED | tests/test_profile.py :: test_getters |
-| `test_QCube_AddCallback.py` | 1 | 6 | ADAPTED | tests/test_lod_qcube.py :: test_add_callback |
-| `test_QCube_FlushCache.py` | 1 | 4 | ADAPTED | tests/test_lod_qcube.py :: test_flush_cache |
-| `test_RainDynCubeObj_GetHits.py` | 1 | 6 | ADAPTED | tests/test_graphnode_rain.py :: test_get_hits |
-| `test_Script_PopWarningLevel.py` | 1 | 5 | ADAPTED | tests/test_script.py :: test_pop_warning_level |
-| `test_ScrollListBox_Clear.py` | 1 | 4 | ADAPTED | tests/test_menu.py :: test_scroll_listbox_clear |
-| `test_SkyDome_InitIndices.py` | 1 | 4 | ADAPTED | tests/test_terredit_sky.py :: test_init_indices |
-| `test_Smoke_Create.py` | 1 | 4 | ADAPTED | tests/test_fxobj_smoke.py :: test_create |
-| `test_SoundDefGraph_Find.py` | 1 | 6 | INDEPENDENT_IMPLEMENTATION | tests/test_animtrig_sound.py :: find |
-| `test_SoundDefGroup_Create.py` | 1 | 4 | ADAPTED | tests/test_animtrig_sound.py :: test_create |
-| `test_SoundDefGroup_SetPos.py` | 1 | 3 | ADAPTED | tests/test_animtrig_sound.py :: test_set_pos |
-| `test_SoundDefSound_Find.py` | 1 | 6 | INDEPENDENT_IMPLEMENTATION | tests/test_animtrig_sound.py :: find |
-| `test_SoundDefTriggerOnce_Find.py` | 1 | 6 | INDEPENDENT_IMPLEMENTATION | tests/test_animtrig_sound.py :: find |
-| `test_SoundDef_SetPos.py` | 1 | 3 | ADAPTED | tests/test_define.py :: test_setters |
-| `test_Sound_InitLists.py` | 1 | 3 | ADAPTED | tests/test_sound.py :: test_init_lists |
-| `test_Sound_Shutdown.py` | 1 | 2 | ADAPTED | tests/test_sound.py :: test_shutdown |
-| `test_SplineCache_Remove.py` | 1 | 5 | ADAPTED | tests/test_spline.py :: test_cache_remove |
-| `test_SplinePath_Create.py` | 1 | 3 | ADAPTED | tests/test_spline.py :: test_create |
-| `test_SplinePath_RemoveNode.py` | 1 | 7 | ADAPTED | tests/test_nodereg_spline.py :: test_remove |
-| `test_StatusMessageScreen_Clear.py` | 1 | 4 | ADAPTED | tests/test_menu.py :: test_status_message_screen |
-| `test_StatusMessageScreen_Create.py` | 1 | 4 | ADAPTED | tests/test_menu.py :: test_status_message_screen |
-| `test_TaskType_Free.py` | 3 | 5 | ADAPTED | tests/test_task.py :: test_type_free |
-| `test_TaskType_WarnLeaks.py` | 1 | 2 | ADAPTED | tests/test_task.py :: test_warn_leaks |
-| `test_Task_GetId.py` | 1 | 5 | ADAPTED | tests/test_level_level.py :: test_get_id |
-| `test_TerrainLightMap_Create.py` | 1 | 4 | ADAPTED | tests/test_graphnode_lightmap.py :: test_create |
-| `test_TerrainLightMap_Show.py` | 1 | 6 | ADAPTED | tests/test_graphnode_lightmap.py :: test_show |
-| `test_TextureModifier_Collect.py` | 1 | 5 | ADAPTED | tests/test_editcam_texmod.py :: test_enter_leave |
-| `test_TextureModifier_Create.py` | 1 | 4 | ADAPTED | tests/test_editcam_texmod.py :: test_create |
-| `test_VarString_ParseId.py` | 1 | 22 | ADAPTED | tests/test_param_varstring.py :: test_parse_id |
-| `test_ViewSlot_Free.py` | 1 | 4 | ADAPTED | tests/test_viewslot.py :: test_free |
-| `test_WeaponType_GetAmmoEnum.py` | 1 | 4 | ADAPTED | tests/test_weapon_type.py :: test_event_getters |
-| `test_WeaponType_GetIdEnum.py` | 1 | 4 | ADAPTED | tests/test_weapon_type.py :: test_event_getters |
-| `test_WeaponType_GetSightEnum.py` | 1 | 4 | ADAPTED | tests/test_weapon_type.py :: test_event_getters |
+1. **272 campaign targets have no dedicated test.** 254 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-### Additional dedicated coverage for remaining active natives
+2. **263 of 1664 active hooks have no passing retail comparison** in the last recorded session: 1401 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
-- Active C11 natives without a dedicated test file: **1,102**.
-- Dedicated test files added: **804** (736 zeroed-argument tests plus 68 tests with seeded self-pointer arguments/globals).
-- Result: **804 passed, 0 failed, 0 skipped**.
-- Remaining without a passing dedicated test: **298** (141 signal_10, 52 signal_14, 33 unsupported_unmodelled_memory, 27 signal_6, 26 invalid_memory_read, 11 other, 7 invalid_instruction, 1 memory_mismatch). The per-name list and reason are recorded in `docs/igire_test_audit.json` under `dedicated_us_native_tests.additional_progress.remaining_names`.
-- One mismatch was observed with synthetic fixtures on `TextWin_Scroll`; it is not committed as a passing test and needs a valid TextWin object fixture.
-- Total `tests/native/test_*.py` files after this batch: **1,469**.
+3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
-#### Remaining uncovered manifest names (16)
+| Module | passed | skipped | failed |
+|---|---:|---:|---:|
+| `tests/test_us_catalog_guest_parity.py` | 73 | 0 | 0 |
+| `tests/test_native_method_logging.py` | 12 | 0 | 0 |
+| `tests/test_coverage_registry.py` | 7 | 0 | 0 |
+| `tests/test_harness_ret_mask.py` | 7 | 0 | 0 |
+| `tests/native/test_ParamVarString_Paste.py` | 6 | 0 | 0 |
+| `tests/test_native_leaf_dispatch.py` | 6 | 0 | 0 |
+| `tests/test_native_leaf_dispatch_appcontext.py` | 6 | 0 | 0 |
+| `tests/test_native_leaf_dispatch_batch2.py` | 6 | 0 | 0 |
+| `tests/test_native_trace.py` | 6 | 0 | 0 |
+| `tests/test_native_instrumentation.py` | 4 | 0 | 0 |
+| `tests/test_boot_sentinels.py` | 3 | 0 | 0 |
+| `tests/test_native_inventory.py` | 3 | 0 | 0 |
+| `tests/test_verified_native_manifest_coverage.py` | 3 | 0 | 0 |
+| `tests/native/test_AppContext_IsActive_strict_native.py` | 1 | 0 | 0 |
 
-These names were not given new dedicated files because reliable US oracle state could not be built for their meaningful paths without additional fixtures or active source: 
-- `AnimTask_Seek`: Needs a full animation-task/handler graph and AnimTask_Step side effects; not yet ported to a valid US fixture.
-- `BoneObj_Free`: Needs real BoneObj/skeleton pool allocations and adapter state.
-- `BoneObj_FreeSkeleton`: Needs real BoneObj/skeleton pool allocations and adapter state.
-- `BoneObj_GetEvents`: Needs real BoneObj skeleton/event data and animation pools.
-- `CutScene_Cleanup`: Calls inactive Task_Delete on four optional task pointers; only the all-zero early path is trivial and no portable fixture exists.
-- `Direct3DRender_InitModels`: Nonzero mesh batches invoke MeshBatch_Flush, which faults in baseline synthetic state; zero-count state is only a no-op.
-- `DynCube_UpdateSlotCounts`: Needs a populated DynCube tree and handler-change version state.
-- `Game_FreeSprites`: Needs real sprite allocations/list entries so Sprite_Free receives valid objects.
-- `Game_FreeTextures`: Needs real texture allocations/list entries so Texture_Free receives valid objects.
-- `MenuLoader_Changed`: Calls Game_Get/Device_Find/MenuManager_New/Task_Delete and needs full menu/device state.
-- `NodeCriteria_Unregister`: Nonzero masks call Script_UnregisterSymbol -> inactive Script_DeleteSymbol and fault with signal_10; mask 0 alone is not meaningful coverage, so the file was removed.
-- `RainObj_AllocDrops`: Calls Mem_GetMode/Mem_Alloc and needs a real allocator-mode setup.
-- `SectorObject_Create`: Grouped baseline setup causes an invalid memory read/signal_10; needs rigid/collision initialization.
-- `TerrainLightMap_Delete`: Needs full terrain lightmap/task ownership state and delete callbacks.
-- `TextureModifier_Enter`: Needs edit-camera texture modifier and render target state.
-- `TextureModifier_Leave`: Needs edit-camera texture modifier and render target state.
+4. **`src_fault_signal_14` flake.** `runtime/src/difftest.c:264` arms a 30 ms `arm_watchdog_ms(30)` watchdog around the differential pair. A slow host can trip it and surface as `src_fault_signal_14`, which the ledger classifies as a src fault. It is a harness timing artifact, not a native defect; the file belongs to the AppMain lane (#23) and is recorded here, not modified.
 
+## Files present on the integration base and absent here
 
-## Full module table
+48 test files exist on the integration base and are absent from this branch: **40** per-function native tests and **8** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
-| IGI-RE module | test functions | primary category | direct verified US names |
-|---|---:|---|---|
-| `test_aiaction.py` | 30 | ai | — |
-| `test_aiaction_area.py` | 9 | ai | AmbientArea_Create |
-| `test_aiaction_shatter.py` | 1 | ai | — |
-| `test_aiaction_util.py` | 0 | ai | — |
-| `test_aitask.py` | 37 | ai | — |
-| `test_ammotype.py` | 21 | weapons | AmmoType_Get, AmmoType_GetEnum |
-| `test_ammotype_branches.py` | 1 | weapons | — |
-| `test_ammotype_bullets.py` | 5 | weapons | — |
-| `test_ammotype_gun.py` | 18 | weapons | — |
-| `test_ammotype_gunshot.py` | 19 | weapons | GunShot_UpdateTrails |
-| `test_animcam_aim.py` | 1 | animation | — |
-| `test_animcam_camera.py` | 17 | animation | — |
-| `test_animcam_control.py` | 1 | animation | — |
-| `test_animcam_dirlight.py` | 5 | animation | — |
-| `test_animcam_globallight.py` | 11 | animation | GlobalLightKeyframe_Create |
-| `test_animcam_objects.py` | 10 | animation | — |
-| `test_animcam_util.py` | 0 | animation | — |
-| `test_animtrig.py` | 13 | animation | AnimTrigger_Shutdown |
-| `test_animtrig_body.py` | 12 | animation | — |
-| `test_animtrig_input.py` | 17 | animation | — |
-| `test_animtrig_sound.py` | 22 | animation | SoundDefGroup_Create, SoundDefGroup_SetPos |
-| `test_animtrig_util.py` | 0 | animation | — |
-| `test_binocular_gun.py` | 14 | weapons | — |
-| `test_binocular_overlay.py` | 13 | weapons | — |
-| `test_binocular_util.py` | 0 | weapons | — |
-| `test_binocular_weapon.py` | 15 | weapons | — |
-| `test_bonemesh_branches.py` | 2 | animation | — |
-| `test_bonemesh_camfilter.py` | 16 | animation | — |
-| `test_bonemesh_render.py` | 18 | animation | — |
-| `test_bonemesh_util.py` | 0 | animation | — |
-| `test_boneobj.py` | 6 | animation | — |
-| `test_boneobj_anim.py` | 13 | animation | BoneObj_FreeSkeleton |
-| `test_boneobj_stub.py` | 1 | animation | — |
-| `test_boneobj_tree.py` | 22 | animation | BoneObj_GetEvents |
-| `test_boneobj_util.py` | 0 | animation | — |
-| `test_camera_explodeobject.py` | 15 | rendering | — |
-| `test_camera_explosion.py` | 6 | weapons | — |
-| `test_camera_human.py` | 20 | rendering | — |
-| `test_camera_util.py` | 0 | rendering | — |
-| `test_camfeed.py` | 16 | engine | — |
-| `test_coll.py` | 15 | physics | — |
-| `test_compmap_item.py` | 9 | engine | ComputerRes_Get |
-| `test_compmap_log.py` | 6 | engine | ComputerLog_Add |
-| `test_compmap_map.py` | 21 | engine | — |
-| `test_compmap_menu.py` | 8 | rendering | — |
-| `test_compmap_objectives.py` | 7 | engine | — |
-| `test_compmap_util.py` | 0 | engine | — |
-| `test_comprun_computer.py` | 9 | engine | — |
-| `test_comprun_misc.py` | 14 | engine | — |
-| `test_comprun_pickup.py` | 21 | engine | — |
-| `test_comprun_util.py` | 0 | engine | — |
-| `test_computer_attach.py` | 12 | engine | — |
-| `test_computer_map.py` | 21 | engine | ComputerHilight_ParseIds |
-| `test_computer_objective.py` | 10 | engine | — |
-| `test_computer_open.py` | 2 | engine | — |
-| `test_computer_startup.py` | 8 | engine | — |
-| `test_computer_util.py` | 0 | engine | — |
-| `test_computer_view.py` | 6 | engine | — |
-| `test_config.py` | 20 | engine | Config_AddDisplayMode, Config_GetGraphicOptions, Config_GetSoundOptions |
-| `test_core.py` | 8 | memory | Mem_PopMode |
-| `test_core_error.py` | 4 | memory | — |
-| `test_core_file.py` | 12 | resources | Alias_Clear, Alias_Remove, Device_New |
-| `test_core_misc.py` | 8 | memory | — |
-| `test_core_regex.py` | 20 | script | Regex_Find, Regex_Match |
-| `test_core_rendermode.py` | 13 | rendering | RenderMode_Create, RenderMode_CreateMethod, RenderMode_Delete, RenderMode_DeleteMethod, RenderMode_Pop, RenderMode_Push, RenderMode_SetMethod |
-| `test_cutscene.py` | 14 | rendering | — |
-| `test_cutscene_branches.py` | 1 | rendering | — |
-| `test_cutscene_rain.py` | 21 | rendering | RainObj_AllocDrops |
-| `test_cutscene_util.py` | 0 | rendering | — |
-| `test_d3d.py` | 41 | rendering | Direct3D_AddCallback, Direct3D_RemoveCallback |
-| `test_d3d_sound.py` | 22 | rendering | Mixer_Shutdown, Sound_InitLists, Sound_Shutdown |
-| `test_d3d_util.py` | 0 | rendering | — |
-| `test_define.py` | 17 | script | SoundDef_SetPos |
-| `test_define_fade.py` | 4 | script | — |
-| `test_define_util.py` | 0 | script | — |
-| `test_dirlight.py` | 11 | rendering | — |
-| `test_dirlight_branches.py` | 3 | rendering | — |
-| `test_dirlight_lightmap.py` | 15 | rendering | — |
-| `test_dirlight_util.py` | 0 | rendering | — |
-| `test_door_cabinet.py` | 12 | engine | — |
-| `test_door_door.py` | 24 | engine | — |
-| `test_door_switch.py` | 17 | engine | — |
-| `test_door_util.py` | 0 | engine | — |
-| `test_dxinit.py` | 9 | engine | — |
-| `test_dxinit_mesh.py` | 12 | rendering | MeshBatch_Add, SplineCache_Remove |
-| `test_dxinit_polylist.py` | 12 | lists | — |
-| `test_dxinit_rain.py` | 16 | engine | — |
-| `test_dxinit_util.py` | 0 | engine | — |
-| `test_editcam_camera.py` | 8 | rendering | EditCamera_GetFilterEnum |
-| `test_editcam_heightmap.py` | 8 | engine | HeightMap_Collect, HeightMap_Create, HeightMap_Leave |
-| `test_editcam_menuitem.py` | 18 | rendering | — |
-| `test_editcam_sync.py` | 6 | engine | — |
-| `test_editcam_texmod.py` | 11 | engine | TextureModifier_Collect, TextureModifier_Create, TextureModifier_Enter, TextureModifier_Leave |
-| `test_editcam_util.py` | 0 | engine | — |
-| `test_editobj_area.py` | 17 | engine | — |
-| `test_editobj_menu.py` | 14 | rendering | — |
-| `test_editobj_simpoint.py` | 13 | engine | — |
-| `test_editobj_spline.py` | 14 | animation | — |
-| `test_editobj_util.py` | 0 | engine | — |
-| `test_elevator_alarmlight.py` | 9 | rendering | — |
-| `test_elevator_elevator.py` | 11 | engine | — |
-| `test_elevator_magic.py` | 13 | engine | — |
-| `test_elevator_minefield.py` | 7 | engine | — |
-| `test_elevator_radio.py` | 13 | engine | — |
-| `test_elevator_util.py` | 0 | engine | — |
-| `test_explosion_branches.py` | 1 | weapons | — |
-| `test_explosion_burst.py` | 14 | weapons | — |
-| `test_explosion_flash.py` | 6 | weapons | — |
-| `test_explosion_hole.py` | 6 | weapons | — |
-| `test_explosion_util.py` | 0 | weapons | — |
-| `test_file.py` | 34 | resources | Device_GetName, Device_SetClose, Device_SetControl, Device_SetDelete, Device_SetEnumDir, Device_SetEof, Device_SetError, Device_SetGetTime, Device_SetInit, Device_SetOpen, Device_SetRead, Device_SetSeek (+7) |
-| `test_file_texture.py` | 15 | resources | — |
-| `test_file_vec.py` | 9 | resources | — |
-| `test_flatwater_branches.py` | 3 | rendering | — |
-| `test_flatwater_move.py` | 12 | rendering | — |
-| `test_flatwater_open.py` | 3 | rendering | — |
-| `test_flatwater_render.py` | 3 | rendering | — |
-| `test_flatwater_sky.py` | 4 | rendering | — |
-| `test_flatwater_sound.py` | 4 | rendering | — |
-| `test_flatwater_util.py` | 0 | rendering | — |
-| `test_flatwater_water.py` | 14 | rendering | MipMapControl_Create |
-| `test_flow.py` | 10 | script | — |
-| `test_flow_jump.py` | 4 | script | — |
-| `test_flow_modules.py` | 4 | script | — |
-| `test_freecam_bonemagic.py` | 9 | animation | — |
-| `test_freecam_lzss.py` | 13 | resources | Codec_Register, Lzss_Register |
-| `test_freecam_modules.py` | 1 | engine | — |
-| `test_freecam_qsort.py` | 4 | engine | — |
-| `test_freecam_tasks.py` | 17 | engine | RenderMode_SetMethod |
-| `test_freecam_util.py` | 0 | engine | — |
-| `test_freecam_water.py` | 8 | rendering | — |
-| `test_fxobj_alarm.py` | 5 | engine | — |
-| `test_fxobj_envsound.py` | 8 | audio | — |
-| `test_fxobj_gunshot.py` | 8 | weapons | — |
-| `test_fxobj_init.py` | 2 | engine | — |
-| `test_fxobj_rain.py` | 6 | engine | — |
-| `test_fxobj_rotating.py` | 7 | engine | — |
-| `test_fxobj_smoke.py` | 8 | engine | Smoke_Create |
-| `test_fxobj_util.py` | 0 | engine | — |
-| `test_game.py` | 30 | engine | Game_FreeSprites, Game_FreeTextures |
-| `test_game_intro.py` | 10 | engine | — |
-| `test_game_menu.py` | 6 | rendering | — |
-| `test_game_misc.py` | 7 | engine | Game_CheatKeyDown, Game_CheatKeyPressed |
-| `test_game_stubs.py` | 0 | engine | — |
-| `test_glass_addtri.py` | 4 | rendering | — |
-| `test_glass_branches.py` | 5 | rendering | — |
-| `test_glass_building.py` | 6 | rendering | — |
-| `test_glass_fakes.py` | 0 | rendering | — |
-| `test_glass_glass.py` | 8 | rendering | — |
-| `test_glass_radardish.py` | 7 | rendering | — |
-| `test_glass_shatter.py` | 5 | rendering | — |
-| `test_glass_siren.py` | 5 | rendering | — |
-| `test_glass_tba.py` | 9 | rendering | — |
-| `test_glowmesh.py` | 29 | rendering | — |
-| `test_glowmesh_branches.py` | 2 | rendering | — |
-| `test_glowmesh_d3d.py` | 4 | rendering | — |
-| `test_graphnode_changed.py` | 9 | rendering | — |
-| `test_graphnode_graph.py` | 22 | rendering | GraphNode_AddLink, GraphNode_RemoveLink, Graph_GetNodeSize |
-| `test_graphnode_lightmap.py` | 10 | rendering | TerrainLightMap_Create, TerrainLightMap_Delete, TerrainLightMap_Show |
-| `test_graphnode_rain.py` | 4 | rendering | RainDynCubeObj_GetHits |
-| `test_graphnode_stream.py` | 16 | rendering | — |
-| `test_graphnode_util.py` | 0 | rendering | — |
-| `test_graphtask_graph.py` | 8 | engine | — |
-| `test_graphtask_particle.py` | 12 | engine | — |
-| `test_graphtask_physobj.py` | 15 | physics | — |
-| `test_graphtask_util.py` | 0 | engine | — |
-| `test_guncasing_branches.py` | 1 | weapons | — |
-| `test_guncasing_fire.py` | 4 | weapons | — |
-| `test_guncasing_grenade.py` | 14 | weapons | — |
-| `test_guncasing_gun.py` | 15 | weapons | — |
-| `test_guncasing_m203.py` | 5 | weapons | — |
-| `test_guncasing_mine.py` | 7 | weapons | — |
-| `test_guncasing_parts.py` | 7 | weapons | — |
-| `test_guncasing_util.py` | 0 | weapons | — |
-| `test_haze_anim.py` | 8 | animation | Anim_Exists |
-| `test_haze_coll.py` | 8 | physics | — |
-| `test_haze_fog.py` | 9 | rendering | HazeLayer_Enter, HazeLayer_Push |
-| `test_haze_obj.py` | 23 | rendering | — |
-| `test_haze_util.py` | 0 | rendering | — |
-| `test_heli_car.py` | 18 | animation | — |
-| `test_heli_carwheel.py` | 3 | animation | — |
-| `test_heli_heli.py` | 17 | animation | — |
-| `test_heli_util.py` | 0 | animation | — |
-| `test_heli_wheel.py` | 13 | animation | — |
-| `test_hook.py` | 8 | engine | — |
-| `test_hooked.py` | 1 | engine | — |
-| `test_humanai.py` | 24 | ai | — |
-| `test_humanai_move.py` | 15 | ai | AITarget_CountState, AITarget_GetState, AITarget_SetState |
-| `test_humanai_update.py` | 9 | ai | — |
-| `test_humanbase.py` | 41 | engine | — |
-| `test_humanbase_util.py` | 0 | engine | — |
-| `test_humanplayer.py` | 44 | engine | — |
-| `test_humanstate.py` | 22 | engine | — |
-| `test_level_hooked.py` | 1 | engine | — |
-| `test_level_level.py` | 22 | engine | Task_FindById, Task_GetId |
-| `test_level_param.py` | 10 | script | ParamString_Paste, ParamVarString_Copy, ParamVarString_Paste, ParamVarString_Size |
-| `test_levelflow_aidetect.py` | 12 | script | — |
-| `test_levelflow_flow.py` | 17 | script | — |
-| `test_levelflow_guard.py` | 24 | script | — |
-| `test_levelflow_misc.py` | 12 | script | — |
-| `test_levelflow_util.py` | 0 | script | — |
-| `test_litmap_hemicube.py` | 2 | rendering | — |
-| `test_litmap_lensflare.py` | 10 | rendering | LensflareItem_Changed |
-| `test_litmap_lightmap.py` | 11 | rendering | Lightmap_GetDir |
-| `test_litmap_moverigid.py` | 2 | rendering | — |
-| `test_litmap_noise.py` | 9 | rendering | — |
-| `test_litmap_origo.py` | 7 | rendering | — |
-| `test_litmap_render.py` | 7 | rendering | — |
-| `test_litmap_util.py` | 0 | rendering | — |
-| `test_loadscreen_aicombat.py` | 15 | rendering | — |
-| `test_loadscreen_human.py` | 13 | rendering | — |
-| `test_loadscreen_loadscreen.py` | 8 | rendering | Keys_Pop, Keys_Push |
-| `test_loadscreen_util.py` | 0 | rendering | — |
-| `test_lod_boneobj.py` | 10 | animation | BoneObj_Free |
-| `test_lod_branches.py` | 1 | engine | — |
-| `test_lod_mesh3d.py` | 24 | rendering | — |
-| `test_lod_modelfile.py` | 6 | resources | — |
-| `test_lod_qcube.py` | 18 | engine | QCube_AddCallback, QCube_FlushCache |
-| `test_lod_util.py` | 0 | engine | — |
-| `test_lod_walk.py` | 3 | engine | — |
-| `test_magicobj.py` | 18 | engine | — |
-| `test_magicobj_big.py` | 6 | engine | — |
-| `test_magicobj_world.py` | 10 | engine | — |
-| `test_material.py` | 17 | rendering | GameMaterial_Attach, GameMaterial_Close |
-| `test_math.py` | 29 | engine | Vec3d_Equal, Vec3d_IsZero |
-| `test_menu_bgfx.py` | 10 | rendering | — |
-| `test_menu_dialog.py` | 7 | rendering | — |
-| `test_menu_init.py` | 2 | rendering | — |
-| `test_menu_manager.py` | 32 | rendering | MenuLoader_Changed, MenuManager_FindFont, MenuManager_FocusItem |
-| `test_menu_typewriter.py` | 9 | rendering | — |
-| `test_menu_util.py` | 0 | rendering | — |
-| `test_menuscreen_init.py` | 3 | rendering | — |
-| `test_menuscreen_listbox.py` | 14 | lists | ListBox_Clear |
-| `test_menuscreen_menutext.py` | 15 | rendering | — |
-| `test_menuscreen_screen.py` | 11 | rendering | — |
-| `test_menuscreen_slidebar.py` | 14 | physics | — |
-| `test_menuscreen_util.py` | 0 | rendering | — |
-| `test_missile.py` | 24 | weapons | — |
-| `test_missile_stubs.py` | 0 | weapons | — |
-| `test_missile_train.py` | 13 | weapons | — |
-| `test_mission_camera.py` | 10 | rendering | — |
-| `test_mission_container.py` | 7 | engine | — |
-| `test_mission_message.py` | 24 | engine | StatusMessageScreen_Clear, StatusMessageScreen_Create |
-| `test_mission_mission.py` | 7 | engine | Mission_Find |
-| `test_mission_screen.py` | 11 | rendering | — |
-| `test_mission_util.py` | 0 | engine | — |
-| `test_model.py` | 21 | engine | — |
-| `test_model_coll.py` | 9 | physics | — |
-| `test_model_dyncube.py` | 13 | engine | DynCube_UpdateSlotCounts |
-| `test_nodereg_graphnode.py` | 8 | rendering | GraphNode_Delete, NodeCriteria_Unregister |
-| `test_nodereg_guide.py` | 5 | engine | — |
-| `test_nodereg_misc.py` | 17 | engine | — |
-| `test_nodereg_open.py` | 2 | engine | — |
-| `test_nodereg_spline.py` | 13 | animation | SplinePath_Create, SplinePath_RemoveNode |
-| `test_nodereg_util.py` | 0 | engine | — |
-| `test_nodereg_water.py` | 12 | rendering | Water_FindById |
-| `test_param_param.py` | 27 | script | ParamEvent_Alloc, ParamType_Free, Param_Init, Param_Range01, Param_Range0100, Param_Range02 |
-| `test_param_task.py` | 7 | script | — |
-| `test_param_varstring.py` | 9 | script | VarString_ParseId |
-| `test_param_weapon.py` | 8 | script | — |
-| `test_patrol_female.py` | 17 | ai | — |
-| `test_patrol_grid.py` | 17 | ai | NodeGrid_Release |
-| `test_patrol_path.py` | 13 | ai | — |
-| `test_patrol_util.py` | 0 | ai | — |
-| `test_physobj_paramops.py` | 9 | script | ParamGraphEnvelope_Copy, ParamGraphEnvelope_Paste, ParamQuat32_Copy, ParamQuat32_Paste, ParamReal32x9_Copy, ParamReal32x9_Paste, ParamReal64x3_Copy, ParamReal64x3_Paste |
-| `test_physobj_screengrab.py` | 11 | physics | — |
-| `test_physobj_type.py` | 16 | physics | PhysicsObjType_Get |
-| `test_physobj_util.py` | 0 | physics | — |
-| `test_pistol.py` | 13 | weapons | — |
-| `test_pistol_task.py` | 13 | weapons | — |
-| `test_plane.py` | 19 | engine | — |
-| `test_plane_heli.py` | 8 | animation | — |
-| `test_plane_parts.py` | 13 | engine | — |
-| `test_plane_util.py` | 0 | engine | — |
-| `test_profile.py` | 14 | resources | Config_GetAction, Config_GetDefaultKeys, Config_GetDifficultyName, Config_GetKey, Profile_GetActive, Profile_GetKeyCount, Profile_GetKeys, Profile_SetKeyCount |
-| `test_profile_humanai.py` | 10 | ai | HumanAIConfigItem_Create |
-| `test_profile_util.py` | 0 | resources | — |
-| `test_profile_weapon.py` | 10 | weapons | TaskType_IsUsed |
-| `test_props_alarm.py` | 10 | engine | — |
-| `test_props_elevator.py` | 11 | engine | — |
-| `test_props_fence.py` | 10 | engine | — |
-| `test_props_ladder.py` | 10 | engine | — |
-| `test_props_physobj.py` | 15 | physics | — |
-| `test_props_util.py` | 0 | engine | — |
-| `test_props_wire.py` | 15 | engine | — |
-| `test_qasm.py` | 34 | qvm | QvmAsm_ParseHex |
-| `test_qasm_big.py` | 4 | qvm | — |
-| `test_qasm_branches.py` | 1 | qvm | — |
-| `test_qasm_stub.py` | 1 | qvm | — |
-| `test_qsc.py` | 38 | qvm | — |
-| `test_qvertex_branches.py` | 2 | qvm | — |
-| `test_qvertex_clip.py` | 3 | qvm | — |
-| `test_qvertex_d3d.py` | 8 | qvm | — |
-| `test_qvertex_offscreen.py` | 12 | qvm | — |
-| `test_qvm.py` | 39 | qvm | Qvm_SetHandler |
-| `test_qvm_asm.py` | 9 | qvm | — |
-| `test_qvm_gen.py` | 19 | qvm | — |
-| `test_qvm_stub.py` | 1 | qvm | — |
-| `test_render.py` | 14 | rendering | Direct3DRender_InitModels |
-| `test_render_branches.py` | 1 | rendering | — |
-| `test_render_util.py` | 0 | rendering | — |
-| `test_res_chunk.py` | 6 | resources | — |
-| `test_res_misc.py` | 10 | resources | — |
-| `test_res_resource.py` | 21 | resources | Resource_Hash |
-| `test_res_sprite.py` | 33 | resources | — |
-| `test_res_util.py` | 0 | resources | — |
-| `test_rotor.py` | 16 | animation | — |
-| `test_rotor_car.py` | 14 | animation | — |
-| `test_rpg.py` | 6 | weapons | — |
-| `test_rpg_soldier.py` | 10 | weapons | — |
-| `test_rpg_states.py` | 11 | weapons | — |
-| `test_scamera_fakes.py` | 0 | rendering | — |
-| `test_scamera_lens.py` | 25 | rendering | — |
-| `test_scamera_terminal.py` | 22 | rendering | — |
-| `test_script.py` | 48 | script | Script_PopWarningLevel |
-| `test_script_asm.py` | 11 | script | — |
-| `test_script_load.py` | 4 | script | — |
-| `test_script_symbol.py` | 7 | script | — |
-| `test_sector_branches.py` | 1 | engine | — |
-| `test_sector_clip.py` | 1 | engine | — |
-| `test_sector_light.py` | 9 | rendering | — |
-| `test_sector_portal.py` | 5 | engine | — |
-| `test_sector_sector.py` | 13 | engine | — |
-| `test_sector_util.py` | 0 | engine | — |
-| `test_shadow_branches.py` | 5 | rendering | — |
-| `test_shadow_build.py` | 6 | rendering | — |
-| `test_shadow_fakes.py` | 0 | rendering | — |
-| `test_shadow_line.py` | 2 | rendering | — |
-| `test_shadow_ray.py` | 5 | physics | — |
-| `test_shadow_sector.py` | 17 | rendering | SectorObject_Create |
-| `test_shadow_shadow.py` | 7 | rendering | — |
-| `test_soldier_human.py` | 9 | engine | — |
-| `test_soldier_input.py` | 8 | engine | — |
-| `test_soldier_slide.py` | 1 | physics | — |
-| `test_soldier_states.py` | 6 | engine | — |
-| `test_soldier_stub.py` | 1 | engine | — |
-| `test_soldier_type.py` | 12 | engine | — |
-| `test_soldier_util.py` | 0 | engine | — |
-| `test_sound.py` | 17 | audio | — |
-| `test_sound_branches.py` | 1 | audio | — |
-| `test_sound_cellmask.py` | 9 | ai | — |
-| `test_sound_init.py` | 2 | audio | — |
-| `test_sound_segsetup.py` | 5 | audio | — |
-| `test_sound_spline.py` | 6 | animation | — |
-| `test_statgun_binocular.py` | 4 | weapons | — |
-| `test_statgun_dragunov.py` | 6 | weapons | — |
-| `test_statgun_fakes.py` | 0 | weapons | — |
-| `test_statgun_gunca.py` | 5 | weapons | — |
-| `test_statgun_m16a2.py` | 6 | weapons | — |
-| `test_statgun_mine.py` | 2 | weapons | — |
-| `test_statgun_mp5sd.py` | 4 | weapons | — |
-| `test_statgun_proxmine.py` | 6 | weapons | — |
-| `test_statgun_spas12.py` | 3 | weapons | — |
-| `test_statgun_statgun.py` | 15 | weapons | — |
-| `test_sysmisc_aigraph.py` | 21 | ai | — |
-| `test_sysmisc_d3dtex.py` | 19 | rendering | — |
-| `test_sysmisc_d3dupload.py` | 4 | rendering | — |
-| `test_sysmisc_joystick.py` | 8 | engine | Joystick_InitInput |
-| `test_sysmisc_localdev.py` | 15 | engine | — |
-| `test_sysmisc_util.py` | 0 | engine | — |
-| `test_tagitem.py` | 13 | engine | — |
-| `test_tagitem_branches.py` | 2 | engine | — |
-| `test_tagitem_points.py` | 13 | engine | — |
-| `test_tagitem_spline.py` | 7 | animation | — |
-| `test_task.py` | 19 | engine | TaskEvent_Free, TaskEvent_ResetAll, TaskType_Free, TaskType_GetMask, TaskType_GetName, TaskType_SetFlags, TaskType_WarnLeaks |
-| `test_terrain_branches.py` | 1 | rendering | — |
-| `test_terrain_coll.py` | 4 | physics | — |
-| `test_terrain_dyncube.py` | 18 | rendering | DynCube_GetTree |
-| `test_terrain_load.py` | 5 | rendering | — |
-| `test_terrain_query.py` | 7 | rendering | — |
-| `test_terrdraw.py` | 10 | rendering | — |
-| `test_terrdraw_clip.py` | 4 | rendering | — |
-| `test_terrdraw_crt.py` | 11 | rendering | — |
-| `test_terrdraw_flare.py` | 8 | rendering | ViewSlot_Alloc, ViewSlot_Free |
-| `test_terrdraw_iff.py` | 8 | rendering | — |
-| `test_terrdraw_lexer.py` | 4 | rendering | Str_ToUpper |
-| `test_terrdraw_pixel.py` | 4 | rendering | — |
-| `test_terrdraw_texset.py` | 3 | rendering | — |
-| `test_terredit_branches.py` | 1 | engine | — |
-| `test_terredit_cubemod.py` | 6 | engine | — |
-| `test_terredit_datetime.py` | 4 | engine | — |
-| `test_terredit_discard.py` | 20 | engine | — |
-| `test_terredit_hazelayer.py` | 4 | rendering | — |
-| `test_terredit_sky.py` | 9 | rendering | SkyDome_InitIndices |
-| `test_terredit_tasks.py` | 8 | engine | — |
-| `test_terredit_util.py` | 0 | engine | — |
-| `test_terredit_water.py` | 9 | rendering | — |
-| `test_transctx.py` | 16 | rendering | Offscreen_Open |
-| `test_transctx_scene.py` | 14 | rendering | — |
-| `test_transctx_util.py` | 0 | rendering | — |
-| `test_transctx_voice.py` | 27 | rendering | Sound_HashName |
-| `test_ui_asciibox.py` | 11 | rendering | — |
-| `test_ui_init.py` | 1 | rendering | — |
-| `test_ui_inputbox.py` | 12 | rendering | InputBox_DeleteChar |
-| `test_ui_listbox.py` | 12 | lists | ScrollListBox_Clear |
-| `test_ui_picturebox.py` | 9 | rendering | — |
-| `test_ui_textbox.py` | 10 | rendering | — |
-| `test_ui_togglebox.py` | 7 | rendering | — |
-| `test_ui_util.py` | 0 | rendering | — |
-| `test_vehbase_animtask.py` | 19 | animation | AnimTask_GetList, AnimTask_Seek |
-| `test_vehbase_editrigidobj.py` | 12 | engine | — |
-| `test_vehbase_util.py` | 0 | engine | — |
-| `test_vehbase_vehicle.py` | 23 | engine | — |
-| `test_vehicle_carai.py` | 18 | engine | — |
-| `test_vehicle_condsound.py` | 13 | audio | — |
-| `test_vehicle_cursor.py` | 6 | rendering | — |
-| `test_vehicle_parts.py` | 18 | engine | — |
-| `test_vehicle_util.py` | 0 | engine | — |
-| `test_viewcam_human.py` | 23 | rendering | — |
-| `test_viewcam_util.py` | 0 | rendering | — |
-| `test_viewcam_view.py` | 24 | rendering | — |
-| `test_viewport.py` | 37 | rendering | Viewport_AddCallback |
-| `test_weapon_humanplayer.py` | 27 | weapons | — |
-| `test_weapon_stubs.py` | 0 | weapons | — |
-| `test_weapon_type.py` | 13 | weapons | WeaponType_Get, WeaponType_GetAmmoEnum, WeaponType_GetCategoryEnum, WeaponType_GetIdEnum, WeaponType_GetSightEnum |
-| `test_widget_controls.py` | 18 | rendering | — |
-| `test_widget_misc.py` | 22 | rendering | Cursor_CreateHandler |
-| `test_widget_util.py` | 0 | rendering | — |
-| `test_widget_window.py` | 15 | rendering | — |
-| `test_win_app.py` | 8 | engine | AppContext_GetCountry |
-| `test_win_display.py` | 24 | rendering | Display_AddCallback, Display_ClearCallbacks, Display_GetMode |
-| `test_win_input.py` | 12 | engine | — |
-| `test_win_main.py` | 10 | engine | — |
-| `test_win_movie.py` | 22 | rendering | — |
-| `test_win_util.py` | 0 | engine | — |
+| File | Kind | Introduced on base by |
+|---|---|---|
+| `tests/native/test_AITarget_Add.py` | per-function test | c2ed83909 refactor(ai): type the AITarget slot layout and name US target globals in AITarget_Add + differential test |
+| `tests/native/test_Ammo_Close.py` | per-function test | 1a90a095c refactor(weapon): use US ammo enum constant in Ammo_Close + differential test |
+| `tests/native/test_Ammo_Init.py` | per-function test | 769abe312 refactor(weapon): name US ammo enum base in Ammo_Init + differential test |
+| `tests/native/test_AnimTask_Create.py` | per-function test | 5bfe564ca refactor(anim): type the AnimTask guest layout and name the task-list global in AnimTask_Create + differential test |
+| `tests/native/test_AppMain_AddWinProcCallback.py` | per-function test | 550768f50 refactor(core): type the WinProc table entries and name US globals in AppMain_AddWinProcCallback + differential test |
+| `tests/native/test_AreaActivate_AddCriteria.py` | per-function test | 9303576f5 refactor(world): use typed area criteria table in AreaActivate_AddCriteria + differential test |
+| `tests/native/test_BoneObj_NewAnimSource.py` | per-function test | 59f732c58 refactor(anim): name US anim descriptor table and callback addresses in BoneObj_NewAnimSource + differential test |
+| `tests/native/test_CubeModifier_Create.py` | per-function test | 4895a8cbd refactor(fx): typed guest view for CubeModifier_Create + differential test |
+| `tests/native/test_DynCube_Remove.py` | per-function test | 5dffa1280 refactor(object): name DynCube mask table in DynCube_Remove + documented blocked test |
+| `tests/native/test_GraphStream_AddHandler.py` | per-function test | 9c829eb7a refactor(graphstream): name US handler globals and add GuestGraphStreamHandler view in GraphStream_AddHandler + differential test |
+| `tests/native/test_Graph_ReadLinkID1.py` | per-function test | 47021fc86 refactor(graph): name US link-ID globals and add GuestGraphStreamValue view in Graph_ReadLinkID1 + differential test |
+| `tests/native/test_Graph_ReadLinkID2.py` | per-function test | 923ab1c38 refactor(graph): name US link-ID2 global and add GuestGraphStreamValue view in Graph_ReadLinkID2 + differential test |
+| `tests/native/test_Graph_ReadLinkType.py` | per-function test | 8dae60669 refactor(graph): name US link globals and add GuestGraphStreamValue view in Graph_ReadLinkType + differential test |
+| `tests/native/test_Graph_ReadNodeCriteria.py` | per-function test | 937f4b3fd refactor(graph): name US node-field globals and add GuestGraphStreamValue view in Graph_ReadNodeCriteria + differential test (skips: Graph_AddNode is catalog/unsafe) |
+| `tests/native/test_Graph_ReadNodeGamma.py` | per-function test | 4d57a17ca refactor(graph): name US node-gamma global and add GuestGraphStreamValue view in Graph_ReadNodeGamma + differential test |
+| `tests/native/test_Graph_ReadNodeID.py` | per-function test | 1f7aca63c refactor(graph): typed node-ID scratch view in Graph_ReadNodeID + differential test |
+| `tests/native/test_Graph_ReadNodePosition.py` | per-function test | 78c2713b9 refactor(graph): name US node-position global and add GuestGraphStreamValue view in Graph_ReadNodePosition + differential test |
+| `tests/native/test_Graph_ReadNodeRadius.py` | per-function test | 613e175cf refactor(graph): name US node-radius global and add GuestGraphStreamValue view in Graph_ReadNodeRadius + differential test |
+| `tests/native/test_HeightMap_Delete.py` | per-function test | 3f80ec242 refactor(world): use GuestHeightMap view in HeightMap_Delete + differential test |
+| `tests/native/test_HumanAI_Init.py` | per-function test | e3f700903 refactor(human): name US init tables and index retail strides in HumanAI_Init + documented blocked test |
+| `tests/native/test_HumanMonitor_FindTargetNode.py` | per-function test | 863cbbb56 refactor(human): resolve monitor list and spare node through igi_ptr in HumanMonitor_FindTargetNode + differential test |
+| `tests/native/test_Lightmap_GetResPath.py` | per-function test | 410bb4e38 refactor(fx): named US constants in Lightmap_GetResPath + differential test |
+| `tests/native/test_ModelFile_LoadPalettes.py` | per-function test | bf24afaf7 refactor(modelfile): chunk cursor in ModelFile_LoadPalettes + differential test |
+| `tests/native/test_ModelFile_LoadTextures.py` | per-function test | 0c6e0d156 refactor(modelfile): chunk cursor in ModelFile_LoadTextures + differential test |
+| `tests/native/test_Movie_Open.py` | per-function test | 638d881d3 refactor(movie): named US state constants in Movie_Open + differential test |
+| `tests/native/test_NodeCriteria_Register.py` | per-function test | 0ad4cd759 refactor(misc): use typed node criteria table in NodeCriteria_Register + differential test |
+| `tests/native/test_PatrolPath_Changed.py` | per-function test | 5e6303577 refactor(patrolpath): name US task list in PatrolPath_Changed + differential test |
+| `tests/native/test_QObj_Open.py` | per-function test | 8571866f1 refactor(misc): name QObj param table in QObj_Open + documented blocked test |
+| `tests/native/test_QscGen_WriteOpcode.py` | per-function test | 2721d42da refactor(script): fix opcode record stride in QscGen_WriteOpcode + differential test |
+| `tests/native/test_RainObj_CreateHandler.py` | per-function test | 955df9da5 refactor(fx): typed task view in RainObj_CreateHandler + differential test |
+| `tests/native/test_RainObj_DeleteHandler.py` | per-function test | 7202f4df9 refactor(fx): typed task view in RainObj_DeleteHandler + differential test |
+| `tests/native/test_Script_AllocRefs.py` | per-function test | af9d67b5a refactor(script): use named ref list heads in Script_AllocRefs + differential test |
+| `tests/native/test_Sound_Find.py` | per-function test | 29b10a829 refactor(sound): name US sound list in Sound_Find + documented blocked test |
+| `tests/native/test_Sprite3D_Init.py` | per-function test | 8377bea31 refactor(render): named US state constants in Sprite3D_Init + differential test |
+| `tests/native/test_Task_InitSystem.py` | per-function test | 437a787be refactor(qtask): name task system tables in Task_InitSystem + documented blocked test |
+| `tests/native/test_TextWin_VPrintf.py` | per-function test | 519751cc3 refactor(menu): name US format buffer in TextWin_VPrintf + differential test |
+| `tests/native/test_TextureModifier_Delete.py` | per-function test | 142814a93 fix(render): use retail 4-byte scales in TextureModifier_Delete + observable swap fixture |
+| `tests/native/test_VirModel_Get.py` | per-function test | c81d34554 fix(runtime,input): catch VirModel stride and scripted-input regressions in tests and live harness |
+| `tests/native/test_Water_Create.py` | per-function test | bda904cfb refactor(fx): typed task view in Water_Create + differential test |
+| `tests/native/test_Water_Delete.py` | per-function test | 4ac574627 refactor(fx): typed task view in Water_Delete + differential test |
+| `tests/test_c11_native_coverage.py` | test module | 3d258de3c test(coverage): reconcile runtime C11 native inventory with differential evidence |
+| `tests/test_live_run_harness.py` | test module | c81d34554 fix(runtime,input): catch VirModel stride and scripted-input regressions in tests and live harness |
+| `tests/test_native_leaf_dispatch_batch3.py` | test module | eccf24c70 refactor: update native source memory access to use igi_ptr and add unit tests |
+| `tests/test_native_leaf_dispatch_batch4.py` | test module | eccf24c70 refactor: update native source memory access to use igi_ptr and add unit tests |
+| `tests/test_native_leaf_dispatch_batch5.py` | test module | eccf24c70 refactor: update native source memory access to use igi_ptr and add unit tests |
+| `tests/test_scripted_input.py` | test module | c81d34554 fix(runtime,input): catch VirModel stride and scripted-input regressions in tests and live harness |
+| `tests/test_verify_sources.py` | test module | 8fd47728f fix(verify): resolve macro calls and scope name checks to the function body |
+| `tests/test_virmodel_stride.py` | test module | c81d34554 fix(runtime,input): catch VirModel stride and scripted-input regressions in tests and live harness |
 
-## IGI-RE reuse audit (1,102 target US natives)
+## Test modules in this tree
 
-`tools/audit_igire_reuse.py` inventories, without executing anything, how each of the
-1,102 target US natives maps to IGI-RE by exact function name.
+| Directory | modules | with test functions | reaching retail oracle |
+|---|---:|---:|---:|
+| `(root)` | 36 | 36 | 20 |
+| `modules` | 60 | 60 | 60 |
+| `native` | 1495 | 1495 | 1493 |
+| **total** | **1591** | **1591** | **1573** |
 
-- IGI-RE test modules scanned: **425**
-- Targets: **1102**
-- Targets with an IGI-RE direct differential test: **507**
-- Targets referenced by IGI-RE tests (direct or mention): **1039 / 1102**
-- Targets with a dedicated US test file now: **830 / 1102**
-- Remaining gaps (no dedicated US test file): **272**
-- IGI-RE-direct targets with a US test file: **368**; direct gaps: **139**
+<details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
-Per-target detail: `docs/igire_reuse_audit.json` (full target table) and
-`docs/IGIRE_REUSE_AUDIT.md` (human summary). The target inventory is
-`docs/igire_target_functions.json` (804 batch + 298 remaining).
+| Module | test functions | parametrized cases | reaches retail oracle |
+|---|---:|---:|---|
+| `tests/modules/test_ai.py` | 1 | 4 | yes |
+| `tests/modules/test_ai_handlers.py` | 7 | 19 | yes |
+| `tests/modules/test_ai_state.py` | 3 | 9 | yes |
+| `tests/modules/test_ammotype.py` | 2 | 45 | yes |
+| `tests/modules/test_anim_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_camera_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_camera_binocular.py` | 4 | 7 | yes |
+| `tests/modules/test_camera_lensflare.py` | 7 | 22 | yes |
+| `tests/modules/test_camera_state.py` | 3 | 3 | yes |
+| `tests/modules/test_chunk_handlers.py` | 9 | 9 | yes |
+| `tests/modules/test_core_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_core_state.py` | 2 | 2 | yes |
+| `tests/modules/test_deathzone_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_display_callbacks.py` | 7 | 16 | yes |
+| `tests/modules/test_dyncube_tree.py` | 1 | 4 | yes |
+| `tests/modules/test_editcamera_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_editrigidobj_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_editrigidobjattachedtobone_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_flashbang_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_flow.py` | 2 | 2 | yes |
+| `tests/modules/test_fx_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_gear_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_glass_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_graph_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_human_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_human_handlers.py` | 1 | 2 | yes |
+| `tests/modules/test_mem_handlers.py` | 3 | 3 | yes |
+| `tests/modules/test_menu_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_menu_manager.py` | 1 | 1 | yes |
+| `tests/modules/test_misc_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_misc_handlers.py` | 2 | 2 | yes |
+| `tests/modules/test_model_lod.py` | 4 | 4 | yes |
+| `tests/modules/test_object.py` | 1 | 4 | yes |
+| `tests/modules/test_object_handlers.py` | 12 | 20 | yes |
+| `tests/modules/test_physics_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_qtask.py` | 1 | 7 | yes |
+| `tests/modules/test_qtask_handlers.py` | 8 | 22 | yes |
+| `tests/modules/test_qvm.py` | 13 | 40 | yes |
+| `tests/modules/test_render_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_render_handlers.py` | 19 | 30 | yes |
+| `tests/modules/test_screen_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_script_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_script_param_ops.py` | 3 | 3 | yes |
+| `tests/modules/test_simpointobj_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_sound_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_sound_def_group.py` | 2 | 2 | yes |
+| `tests/modules/test_sound_handlers.py` | 11 | 16 | yes |
+| `tests/modules/test_sprite_viewport.py` | 5 | 11 | yes |
+| `tests/modules/test_switch.py` | 3 | 5 | yes |
+| `tests/modules/test_sync_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_task_helpers.py` | 1 | 1 | yes |
+| `tests/modules/test_terminal_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_terminal_handlers.py` | 3 | 3 | yes |
+| `tests/modules/test_terrain_lightmap.py` | 4 | 6 | yes |
+| `tests/modules/test_varstring_handlers.py` | 5 | 5 | yes |
+| `tests/modules/test_vehicle.py` | 1 | 8 | yes |
+| `tests/modules/test_weapon_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_world_accessors.py` | 1 | 1 | yes |
+| `tests/modules/test_world_handlers.py` | 8 | 12 | yes |
+| `tests/modules/test_world_heightmap_area.py` | 6 | 15 | yes |
+| `tests/native/test_AIDetection_GetEvent0.py` | 1 | 1 | yes |
+| `tests/native/test_AIDetection_GetEvent1.py` | 1 | 1 | yes |
+| `tests/native/test_AIDetection_GetEvent2.py` | 1 | 1 | yes |
+| `tests/native/test_AIEvent_GetCurrent.py` | 1 | 1 | yes |
+| `tests/native/test_AIGraph_AllocRoutes.py` | 1 | 1 | yes |
+| `tests/native/test_AIGraph_ClearRoutes.py` | 1 | 1 | yes |
+| `tests/native/test_AIGraph_GetDoorCriteria.py` | 1 | 1 | yes |
+| `tests/native/test_AIGraph_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_AIGraph_GetRoute.py` | 1 | 1 | yes |
+| `tests/native/test_AIGraph_GetStairCriteria.py` | 1 | 1 | yes |
+| `tests/native/test_AIGraph_GetStep.py` | 1 | 1 | yes |
+| `tests/native/test_AIGraph_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_AIGraph_GetViewCriteria.py` | 1 | 1 | yes |
+| `tests/native/test_AIGraph_OnAlloc.py` | 1 | 1 | yes |
+| `tests/native/test_AIStationaryGun_CanSee.py` | 1 | 1 | yes |
+| `tests/native/test_AIStationaryGun_Close.py` | 1 | 1 | yes |
+| `tests/native/test_AIStationaryGun_GetDefSize.py` | 1 | 1 | yes |
+| `tests/native/test_AIStationaryGun_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_AITarget_CountState.py` | 1 | 4 | yes |
+| `tests/native/test_AITarget_GetState.py` | 1 | 1 | yes |
+| `tests/native/test_AITarget_SetState.py` | 1 | 1 | yes |
+| `tests/native/test_AIType_GetName.py` | 1 | 1 | yes |
+| `tests/native/test_AI_HasTarget.py` | 2 | 2 | yes |
+| `tests/native/test_AddAmmo_Create.py` | 1 | 1 | yes |
+| `tests/native/test_AddAmmo_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Afterburner_Close.py` | 1 | 1 | yes |
+| `tests/native/test_AlarmControl_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_AlarmControl_IsAlarm.py` | 1 | 1 | yes |
+| `tests/native/test_AlarmControl_IsLastAlarm.py` | 1 | 1 | yes |
+| `tests/native/test_AlarmLight_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Alias_Clear.py` | 1 | 1 | yes |
+| `tests/native/test_Alias_Remove.py` | 1 | 1 | yes |
+| `tests/native/test_Alias_Set.py` | 1 | 1 | yes |
+| `tests/native/test_AmbientArea_Create.py` | 1 | 4 | yes |
+| `tests/native/test_AmbientArea_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_AmmoList_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_AmmoList_Init.py` | 1 | 1 | yes |
+| `tests/native/test_AmmoPickup_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_AmmoPickup_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_AmmoPickup_Run.py` | 1 | 1 | yes |
+| `tests/native/test_AmmoType_Close.py` | 1 | 1 | yes |
+| `tests/native/test_AmmoType_Find.py` | 1 | 1 | yes |
+| `tests/native/test_AmmoType_FindByCaliber.py` | 1 | 1 | yes |
+| `tests/native/test_AmmoType_Get.py` | 1 | 1 | yes |
+| `tests/native/test_AmmoType_GetCount.py` | 1 | 1 | yes |
+| `tests/native/test_AmmoType_GetEnum.py` | 1 | 1 | yes |
+| `tests/native/test_AnimCam_Disable.py` | 1 | 1 | yes |
+| `tests/native/test_AnimCam_GetInputInfo.py` | 1 | 1 | yes |
+| `tests/native/test_AnimCam_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_AnimCam_GetStateSize.py` | 1 | 1 | yes |
+| `tests/native/test_AnimData_GetSize.py` | 1 | 1 | yes |
+| `tests/native/test_AnimData_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_AnimObj_Close.py` | 1 | 1 | yes |
+| `tests/native/test_AnimObj_GetInputInfo.py` | 1 | 1 | yes |
+| `tests/native/test_AnimObj_GetStateSize.py` | 1 | 1 | yes |
+| `tests/native/test_AnimSound_Close.py` | 1 | 1 | yes |
+| `tests/native/test_AnimSound_GetSize.py` | 1 | 1 | yes |
+| `tests/native/test_AnimTask_GetList.py` | 1 | 4 | yes |
+| `tests/native/test_AnimTask_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_AnimTask_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_AnimTriggerEvent_Init.py` | 1 | 1 | yes |
+| `tests/native/test_AnimTriggerEvent_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_AnimTrigger_GetFireEvent.py` | 1 | 1 | yes |
+| `tests/native/test_AnimTrigger_GetParseEvent.py` | 1 | 1 | yes |
+| `tests/native/test_AnimTrigger_GetSizeEvent.py` | 1 | 1 | yes |
+| `tests/native/test_AnimTrigger_Shutdown.py` | 1 | 2 | yes |
+| `tests/native/test_Anim_Exists.py` | 1 | 1 | yes |
+| `tests/native/test_Anim_GetInst.py` | 1 | 1 | yes |
+| `tests/native/test_Anim_GetPosKey.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_Close.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_GetCmdLine.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_GetCompileScripts.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_GetCountry.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_GetDebugText.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_GetLightmapsUsed.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_GetName.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_GetPlayIntro.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_GetQvmOnly.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_GetTerrainLightmapsUsed.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_GetWinInput.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_GethInstance.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_GethWnd.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_IsActive.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_IsActive_strict_native.py` | 1 | 1 | no |
+| `tests/native/test_AppContext_IsDebugged.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_IsFullscreen.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_IsGerman.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_IsUSA.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetActiveCallback.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetCmdLine.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetFileSysCfg.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetGerman.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetName.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetPlayIntro.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetQvmOnly.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetUnused44.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetUnused4C.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetUnused50.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetWinInput.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SethInstance.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SethWnd.py` | 1 | 1 | yes |
+| `tests/native/test_AreaActivate_Create.py` | 1 | 1 | yes |
+| `tests/native/test_AreaActivate_GetMask.py` | 1 | 1 | yes |
+| `tests/native/test_AreaActivate_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_AreaActivate_RemoveCriteria.py` | 1 | 1 | yes |
+| `tests/native/test_AsciiBox_Activate.py` | 1 | 1 | yes |
+| `tests/native/test_AsciiBox_Deactivate.py` | 1 | 1 | yes |
+| `tests/native/test_AsciiBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_BackgroundFX_Create.py` | 1 | 1 | yes |
+| `tests/native/test_BackgroundFX_DrawShape.py` | 1 | 1 | yes |
+| `tests/native/test_BackgroundFX_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_BandFilter_NextCamera.py` | 1 | 1 | yes |
+| `tests/native/test_BinocularHolder_Create.py` | 1 | 1 | yes |
+| `tests/native/test_BinocularHolder_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_BinocularOverlay_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_BinocularOverlay_SetDir.py` | 1 | 1 | yes |
+| `tests/native/test_Binocular_Close.py` | 1 | 1 | yes |
+| `tests/native/test_BitStream_WriteBit.py` | 1 | 1 | yes |
+| `tests/native/test_Body_AllocForces.py` | 1 | 1 | yes |
+| `tests/native/test_BoneDynCubeObj_Deinit.py` | 1 | 1 | yes |
+| `tests/native/test_BoneDynCubeObj_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_BoneMagicObj_IsOther.py` | 1 | 1 | yes |
+| `tests/native/test_BoneMagicObj_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_Free.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_FreeAll.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_FreeSkeleton.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_GetBlendBranch.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_GetEvents.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_GetRoot.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_Init.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_PruneBone.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_SetBlendSource.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_SetRoot.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Building_GetParamsHandler.py` | 1 | 1 | yes |
+| `tests/native/test_BulletHole_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Cabinet_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Cabinet_Reset.py` | 1 | 1 | yes |
+| `tests/native/test_Cabinet_SetSearched.py` | 1 | 1 | yes |
+| `tests/native/test_Cabinet_Use.py` | 1 | 1 | yes |
+| `tests/native/test_CamTask_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_CamTask_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_CameraBase_Create.py` | 1 | 1 | yes |
+| `tests/native/test_CameraBase_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_CameraControl_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Camera_GetChangedEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Camera_GetListeners.py` | 1 | 1 | yes |
+| `tests/native/test_Camera_Init.py` | 1 | 1 | yes |
+| `tests/native/test_CarAI_Create.py` | 1 | 1 | yes |
+| `tests/native/test_CarAI_GetCarPos.py` | 1 | 1 | yes |
+| `tests/native/test_CarAI_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_CarAI_IsMoveCmd.py` | 1 | 1 | yes |
+| `tests/native/test_CarAI_IsStopCmd.py` | 1 | 1 | yes |
+| `tests/native/test_CarDoor_Close.py` | 1 | 1 | yes |
+| `tests/native/test_CarDoor_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Car_CollFilter.py` | 1 | 1 | yes |
+| `tests/native/test_Car_Explode.py` | 1 | 1 | yes |
+| `tests/native/test_Car_GetControlInfo.py` | 1 | 1 | yes |
+| `tests/native/test_Car_GetDefSize.py` | 1 | 1 | yes |
+| `tests/native/test_Car_GetLight.py` | 1 | 1 | yes |
+| `tests/native/test_Car_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_Car_GetSoundParams.py` | 1 | 1 | yes |
+| `tests/native/test_Car_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_CellMask_Disable.py` | 1 | 1 | yes |
+| `tests/native/test_CellMask_Enable.py` | 1 | 1 | yes |
+| `tests/native/test_CellMask_GetDrawEvent.py` | 1 | 1 | yes |
+| `tests/native/test_CellMask_Set.py` | 1 | 1 | yes |
+| `tests/native/test_CellMask_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_CellMask_Test.py` | 1 | 1 | yes |
+| `tests/native/test_Chunk_Find.py` | 1 | 1 | yes |
+| `tests/native/test_Chunk_FormType.py` | 1 | 1 | yes |
+| `tests/native/test_Chunk_GetInfo.py` | 1 | 1 | yes |
+| `tests/native/test_Chunk_Id.py` | 1 | 1 | yes |
+| `tests/native/test_Chunk_Next.py` | 1 | 1 | yes |
+| `tests/native/test_CockpitShield_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Codec_Register.py` | 1 | 1 | yes |
+| `tests/native/test_Coll_ResetMods.py` | 1 | 1 | yes |
+| `tests/native/test_Coll_RestoreMods.py` | 1 | 1 | yes |
+| `tests/native/test_Coll_SaveMods.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerButtonItem_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerButtonItem_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerHilight_GetList.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerHilight_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerHilight_ParseIds.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerLimit_Create.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerLimit_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerLimit_Get.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerLimit_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerLog_Add.py` | 1 | 5 | yes |
+| `tests/native/test_ComputerLog_Clear.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerLog_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerLog_OnScroll.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerLog_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerMap_Get.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerMap_GetSelectEvent.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerMap_GetZoom.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerMap_OnStatus.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerMap_ResetZoom.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerMap_SetStartTask.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerMap_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerMenu_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerMenu_Get.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerMenu_Get2.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerMenu_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerObject_SetFlags.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerObjective_Create.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerObjective_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerObjective_Get.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerObjective_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerObjectives_OnSelect.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerObjectives_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerRes_Get.py` | 1 | 4 | yes |
+| `tests/native/test_ComputerStartup_SetCallback.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerStartup_Start.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerTextItem_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerTextItem_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Computer_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Computer_Get.py` | 1 | 1 | yes |
+| `tests/native/test_Computer_GetCamera.py` | 1 | 1 | yes |
+| `tests/native/test_Computer_GetView.py` | 1 | 1 | yes |
+| `tests/native/test_Computer_IsMapEnabled.py` | 1 | 1 | yes |
+| `tests/native/test_Computer_SetMapEnabled.py` | 1 | 1 | yes |
+| `tests/native/test_ConditionalContainer_Create.py` | 1 | 1 | yes |
+| `tests/native/test_ConditionalContainer_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_ConditionalSound_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_ConditionalSound_Reset.py` | 1 | 1 | yes |
+| `tests/native/test_Config_AddDisplayMode.py` | 2 | 61 | yes |
+| `tests/native/test_Config_GetAction.py` | 1 | 16 | yes |
+| `tests/native/test_Config_GetActionCount.py` | 1 | 1 | yes |
+| `tests/native/test_Config_GetDefaultKeys.py` | 1 | 1 | yes |
+| `tests/native/test_Config_GetDifficultyName.py` | 1 | 5 | yes |
+| `tests/native/test_Config_GetGraphicOptions.py` | 1 | 3 | yes |
+| `tests/native/test_Config_GetKey.py` | 1 | 16 | yes |
+| `tests/native/test_Config_GetKeyCount.py` | 1 | 1 | yes |
+| `tests/native/test_Config_GetLanguageCount.py` | 1 | 1 | yes |
+| `tests/native/test_Config_GetLanguageName.py` | 1 | 1 | yes |
+| `tests/native/test_Config_GetSoundOptions.py` | 1 | 3 | yes |
+| `tests/native/test_Config_RemoveLanguageAlias.py` | 1 | 1 | yes |
+| `tests/native/test_Container_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Container_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Controller_Init.py` | 1 | 1 | yes |
+| `tests/native/test_Controller_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_ControlsMenu_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_ControlsMenu_LoadDefaults.py` | 1 | 1 | yes |
+| `tests/native/test_CubeModifier_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_CubeModifier_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Cursor_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Cursor_CreateHandler.py` | 1 | 3 | yes |
+| `tests/native/test_Cursor_GetState.py` | 1 | 1 | yes |
+| `tests/native/test_Cursor_SetSprite.py` | 1 | 1 | yes |
+| `tests/native/test_Cursor_WinProc.py` | 1 | 1 | yes |
+| `tests/native/test_CutScene_Cleanup.py` | 1 | 1 | yes |
+| `tests/native/test_CutScene_CreateHandler.py` | 1 | 1 | yes |
+| `tests/native/test_CutScene_GetKey.py` | 1 | 1 | yes |
+| `tests/native/test_CutScene_GetParamTableHandler.py` | 1 | 1 | yes |
+| `tests/native/test_CutScene_InputInfoHandler.py` | 1 | 1 | yes |
+| `tests/native/test_CutScene_SetCamera.py` | 1 | 1 | yes |
+| `tests/native/test_CutScene_SetFilterParent.py` | 1 | 1 | yes |
+| `tests/native/test_CutScene_SetTicksPerSecond.py` | 1 | 1 | yes |
+| `tests/native/test_D3DTex_DeAllocPalette.py` | 1 | 1 | yes |
+| `tests/native/test_D3DTex_GetActiveTMU.py` | 1 | 1 | yes |
+| `tests/native/test_D3DTex_SetActiveTMU.py` | 1 | 1 | yes |
+| `tests/native/test_D3DTex_SetLOD.py` | 1 | 1 | yes |
+| `tests/native/test_D3DTex_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_DDraw_GetErrorString.py` | 1 | 1 | yes |
+| `tests/native/test_DInput_GetErrorString.py` | 1 | 1 | yes |
+| `tests/native/test_DeathZone_Close.py` | 1 | 1 | yes |
+| `tests/native/test_DeathZone_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_DebugText_Clear.py` | 1 | 1 | yes |
+| `tests/native/test_DebugText_Create.py` | 1 | 1 | yes |
+| `tests/native/test_DebugText_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_DebugText_GetFont.py` | 1 | 1 | yes |
+| `tests/native/test_DebugText_IsEnabled.py` | 1 | 1 | yes |
+| `tests/native/test_DebugText_OnSetMode.py` | 1 | 1 | yes |
+| `tests/native/test_DebugText_SetCursor.py` | 1 | 1 | yes |
+| `tests/native/test_DebugText_VPrintf.py` | 1 | 1 | yes |
+| `tests/native/test_Debug_Log.py` | 1 | 1 | yes |
+| `tests/native/test_Device_GetName.py` | 1 | 4 | yes |
+| `tests/native/test_Device_New.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetClose.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetControl.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetDelete.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetEnumDir.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetEof.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetError.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetGetTime.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetInit.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetOpen.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetRead.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetSeek.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetShutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetSize.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetTell.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetUnused.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetWrite.py` | 1 | 1 | yes |
+| `tests/native/test_DialogWindow_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_DialogWindow_IsHorizontal.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3DRender_CopyUV.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3DRender_InitModels.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3DRender_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3D_AddCallback.py` | 1 | 6 | yes |
+| `tests/native/test_Direct3D_AddRestoreCallback.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3D_AddSetModeCallback.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3D_AddUnsetModeCallback.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3D_DisplayOpen.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3D_GetRenderMode.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3D_RemoveCallback.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3D_RemoveRestoreCallback.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3D_ResetLists.py` | 1 | 1 | yes |
+| `tests/native/test_DirlightKeyframe_Create.py` | 1 | 1 | yes |
+| `tests/native/test_DirlightKeyframe_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_DirlightKeyframe_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Dirlight_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Dirlight_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Dirlight_IsLightSource.py` | 1 | 1 | yes |
+| `tests/native/test_DiscardTerrainArea_Create.py` | 1 | 1 | yes |
+| `tests/native/test_DiscardTerrainArea_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_DiscardTerrain_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_DiscardTerrain_MaskVisible.py` | 1 | 1 | yes |
+| `tests/native/test_DiscardTerrain_Visit.py` | 1 | 1 | yes |
+| `tests/native/test_Display_AddCallback.py` | 1 | 8 | yes |
+| `tests/native/test_Display_AddFrameCallback.py` | 1 | 1 | yes |
+| `tests/native/test_Display_AddSetModeCallback.py` | 1 | 1 | yes |
+| `tests/native/test_Display_ClearCallbacks.py` | 1 | 5 | yes |
+| `tests/native/test_Display_GetBlitPrim.py` | 1 | 1 | yes |
+| `tests/native/test_Display_GetClearMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Display_GetClipWindowPrim.py` | 1 | 1 | yes |
+| `tests/native/test_Display_GetCloseMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Display_GetEnumMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Display_GetGFXCapsMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Display_GetMode.py` | 1 | 1 | yes |
+| `tests/native/test_Display_GetOpenMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Display_GetSetModeMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Display_GetSnapshotPrim.py` | 1 | 1 | yes |
+| `tests/native/test_Display_GetSwapBuffersMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Display_GetUnsetModeMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Display_GetVSyncMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Display_NextFrame.py` | 1 | 1 | yes |
+| `tests/native/test_Display_RemoveFrameCallback.py` | 1 | 1 | yes |
+| `tests/native/test_Display_RemoveSetModeCallback.py` | 1 | 1 | yes |
+| `tests/native/test_Display_SetClearColor.py` | 1 | 1 | yes |
+| `tests/native/test_Display_SetPreferredDevice.py` | 1 | 1 | yes |
+| `tests/native/test_Door_AIGraphHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Door_GetMoveMsg.py` | 1 | 1 | yes |
+| `tests/native/test_Door_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Door_GetState.py` | 1 | 1 | yes |
+| `tests/native/test_Door_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Door_IsLocked.py` | 1 | 1 | yes |
+| `tests/native/test_Door_IsPickable.py` | 1 | 1 | yes |
+| `tests/native/test_Door_Toggle.py` | 1 | 1 | yes |
+| `tests/native/test_Dragunov_Close.py` | 1 | 1 | yes |
+| `tests/native/test_DynCubeNode_Link.py` | 1 | 1 | yes |
+| `tests/native/test_DynCubeNode_Unlink.py` | 1 | 1 | yes |
+| `tests/native/test_DynCubeObj_ClearRenderData.py` | 1 | 1 | yes |
+| `tests/native/test_DynCubeObj_GetMaskVisibleEvent.py` | 1 | 1 | yes |
+| `tests/native/test_DynCubeObj_GetPosition.py` | 1 | 1 | yes |
+| `tests/native/test_DynCubeTree_GetChildCount.py` | 1 | 1 | yes |
+| `tests/native/test_DynCube_CellSize.py` | 1 | 1 | yes |
+| `tests/native/test_DynCube_GetRoot.py` | 1 | 1 | yes |
+| `tests/native/test_DynCube_GetTree.py` | 1 | 8 | yes |
+| `tests/native/test_DynCube_ListAdd.py` | 1 | 1 | yes |
+| `tests/native/test_DynCube_ListRemove.py` | 1 | 1 | yes |
+| `tests/native/test_Dynamic_Create.py` | 1 | 1 | yes |
+| `tests/native/test_Dynamic_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_EditCamera_GetFilterEnum.py` | 1 | 4 | yes |
+| `tests/native/test_EditCamera_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_EditCamera_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_EditHazeLayer_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_EditHazinglayer_Create.py` | 1 | 1 | yes |
+| `tests/native/test_EditRigidObjAttachedToBone_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_EditRigidObjAttachedToBone_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_EditRigidObj_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_EditRigidObj_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_EditVariable_Create.py` | 1 | 1 | yes |
+| `tests/native/test_EditVariable_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_EditorMagicObj_Close.py` | 1 | 1 | yes |
+| `tests/native/test_EditorMagicObj_GetArgSize.py` | 1 | 1 | yes |
+| `tests/native/test_EditorRigidObj_Close.py` | 1 | 1 | yes |
+| `tests/native/test_EditorRigidObj_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_ElevatorFloorIndicator_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Elevator_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Elevator_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_EngineEvents_Init.py` | 1 | 1 | yes |
+| `tests/native/test_EngineEvents_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_EnvironmentSound_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_EnvironmentSound_SetListener.py` | 1 | 1 | yes |
+| `tests/native/test_Error_ResetHandlers.py` | 1 | 1 | yes |
+| `tests/native/test_Error_SetExitHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Error_SetHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Error_SetMessageBoxHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Error_SetUnusedFlag.py` | 1 | 1 | yes |
+| `tests/native/test_Error_SetUnusedHandler.py` | 1 | 1 | yes |
+| `tests/native/test_ExplodeMagicObj_Close.py` | 1 | 1 | yes |
+| `tests/native/test_ExplodeMagicObj_GetArgSize.py` | 1 | 1 | yes |
+| `tests/native/test_ExplodeObject_GetParamTableHandler.py` | 1 | 1 | yes |
+| `tests/native/test_ExplodeObject_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_ExplodeObject_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Explosion_CreateHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Expr_IsLeftAssoc.py` | 1 | 1 | yes |
+| `tests/native/test_Expr_IsUnary.py` | 1 | 1 | yes |
+| `tests/native/test_FadeOutStart_Draw.py` | 1 | 1 | yes |
+| `tests/native/test_Fence_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_File_GetExpandedPath.py` | 1 | 3 | yes |
+| `tests/native/test_FlashBang_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_FlashTask_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_FlatLayer_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_FlatSkyLayer_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_FlatSky_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_FlatWaterLayer_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_FlatWater_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Float_Log2.py` | 1 | 1 | yes |
+| `tests/native/test_Flow_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Flow_Get.py` | 1 | 1 | yes |
+| `tests/native/test_Flow_GetFps.py` | 1 | 1 | yes |
+| `tests/native/test_Flow_GetRenders.py` | 1 | 1 | yes |
+| `tests/native/test_Flow_GetScreen.py` | 1 | 1 | yes |
+| `tests/native/test_Flow_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Flow_PauseBegin.py` | 1 | 1 | yes |
+| `tests/native/test_Flow_PauseEnd.py` | 1 | 1 | yes |
+| `tests/native/test_Flow_SetRequest.py` | 1 | 1 | yes |
+| `tests/native/test_Frame_Alloc.py` | 1 | 1 | yes |
+| `tests/native/test_Frame_Reset.py` | 1 | 1 | yes |
+| `tests/native/test_FreeCamera_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_GFXCapsViewer_Close.py` | 1 | 1 | yes |
+| `tests/native/test_GameMaterial_Attach.py` | 1 | 4 | yes |
+| `tests/native/test_GameMaterial_Close.py` | 1 | 5 | yes |
+| `tests/native/test_GameMaterial_GetImpactEvent.py` | 1 | 1 | yes |
+| `tests/native/test_GameMaterial_GetParseEvent.py` | 1 | 1 | yes |
+| `tests/native/test_GameMaterial_GetSizeEvent.py` | 1 | 1 | yes |
+| `tests/native/test_GameScreen_Close.py` | 1 | 1 | yes |
+| `tests/native/test_GameScreen_GetView.py` | 1 | 1 | yes |
+| `tests/native/test_Game_CheatKeyDown.py` | 1 | 1 | yes |
+| `tests/native/test_Game_CheatKeyPressed.py` | 1 | 1 | yes |
+| `tests/native/test_Game_CollFilterSkip.py` | 1 | 1 | yes |
+| `tests/native/test_Game_CollFilterSkip3.py` | 1 | 1 | yes |
+| `tests/native/test_Game_FreeSprites.py` | 1 | 1 | yes |
+| `tests/native/test_Game_FreeTextures.py` | 1 | 1 | yes |
+| `tests/native/test_Game_Get.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetCutsceneList.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetEvent0.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetEvent1.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetEvent11.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetEvent12.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetEvent13.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetEvent14.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetEvent2.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetEvent3.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetEvent4.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetEvent6.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetEvent7.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetEvent8.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetEvent9.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetRandom.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetRandom2.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetTaskList0.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetTaskList1.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetTaskList2.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetTaskList3.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetTaskList4.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetWorld.py` | 1 | 1 | yes |
+| `tests/native/test_Game_IsPaused.py` | 1 | 1 | yes |
+| `tests/native/test_Game_IsRaining.py` | 1 | 1 | yes |
+| `tests/native/test_Game_ParseLevelArg.py` | 1 | 1 | yes |
+| `tests/native/test_Gear_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Gear_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Generator_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_GenericPhysicsMagicObj_Close.py` | 1 | 1 | yes |
+| `tests/native/test_GenericPhysicsObj_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_GenericPickup_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_GenericTBA_DrawIcon.py` | 1 | 1 | yes |
+| `tests/native/test_GenericTBA_GetAnim.py` | 1 | 1 | yes |
+| `tests/native/test_GenericTBA_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_GenericTBA_GetParamsHandler.py` | 1 | 1 | yes |
+| `tests/native/test_GenericTBA_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_GenericTBA_Use.py` | 1 | 1 | yes |
+| `tests/native/test_GlassShatter_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Glass_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Glass_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_GlobalLightKeyframe_Create.py` | 1 | 4 | yes |
+| `tests/native/test_GlobalLightKeyframe_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_GlobalLightKeyframe_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_GlobalLight_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_GlobalLight_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_GlowTask_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Glow_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_GraphNode_AddLink.py` | 1 | 3 | yes |
+| `tests/native/test_GraphNode_Create.py` | 1 | 1 | yes |
+| `tests/native/test_GraphNode_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_GraphNode_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_GraphNode_RemoveLink.py` | 1 | 1 | yes |
+| `tests/native/test_GraphStream_Hash.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_ClearNodes.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_GetAllocEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_GetLoadEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_GetNode.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_GetNodeAddEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_GetNodeLoadEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_GetNodeSize.py` | 1 | 4 | yes |
+| `tests/native/test_Graph_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_GetSaveEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_GetUnusedEvent0.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_GetUnusedEvent1.py` | 1 | 1 | yes |
+| `tests/native/test_Grenade_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Grenade_HitHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Grid_Get.py` | 1 | 1 | yes |
+| `tests/native/test_GuardGenerator_Create.py` | 1 | 1 | yes |
+| `tests/native/test_GuardGenerator_FreeTree.py` | 1 | 1 | yes |
+| `tests/native/test_GuardGenerator_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_GuardGenerator_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_GunHolder_GetDetection.py` | 1 | 1 | yes |
+| `tests/native/test_GunHolder_GetList.py` | 1 | 1 | yes |
+| `tests/native/test_GunHolder_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_GunPickup_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_GunPickup_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_GunShotEffect_Close.py` | 1 | 1 | yes |
+| `tests/native/test_GunShot_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_GunShot_Release.py` | 1 | 1 | yes |
+| `tests/native/test_GunShot_UpdateTrails.py` | 1 | 1 | yes |
+| `tests/native/test_Gun_GetEvent0.py` | 1 | 1 | yes |
+| `tests/native/test_Gun_GetEvent1.py` | 1 | 1 | yes |
+| `tests/native/test_Gun_GetEvent2.py` | 1 | 1 | yes |
+| `tests/native/test_Gun_GetEvent3.py` | 1 | 1 | yes |
+| `tests/native/test_Gun_GetEvent4.py` | 1 | 1 | yes |
+| `tests/native/test_Gun_GetParamTableHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Gun_GetStateHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Gun_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Gun_GetTypeHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Gun_RemoveFromWorldHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Gunx2_Close.py` | 1 | 1 | yes |
+| `tests/native/test_HandiCamFilter_SetFont.py` | 1 | 1 | yes |
+| `tests/native/test_HandiCamFilter_SetSprite.py` | 1 | 1 | yes |
+| `tests/native/test_Hatch_Close.py` | 1 | 1 | yes |
+| `tests/native/test_HazeLayer_Close.py` | 1 | 1 | yes |
+| `tests/native/test_HazeLayer_Enter.py` | 1 | 9 | yes |
+| `tests/native/test_HazeLayer_Leave.py` | 1 | 1 | yes |
+| `tests/native/test_HazeLayer_Pop.py` | 1 | 1 | yes |
+| `tests/native/test_HazeLayer_Push.py` | 1 | 9 | yes |
+| `tests/native/test_Haze_ResetFrame.py` | 1 | 1 | yes |
+| `tests/native/test_HeightMap_Collect.py` | 1 | 1 | yes |
+| `tests/native/test_HeightMap_Create.py` | 1 | 4 | yes |
+| `tests/native/test_HeightMap_Enter.py` | 1 | 1 | yes |
+| `tests/native/test_HeightMap_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_HeightMap_Leave.py` | 1 | 9 | yes |
+| `tests/native/test_HeliDoor_Close.py` | 1 | 1 | yes |
+| `tests/native/test_HeliDoor_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_HeliWheel_Close.py` | 1 | 1 | yes |
+| `tests/native/test_HeliWheel_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Heli_GetConfigSize.py` | 1 | 1 | yes |
+| `tests/native/test_Heli_GetControlInfo.py` | 1 | 1 | yes |
+| `tests/native/test_Heli_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_Heli_GetSoundInfo.py` | 1 | 1 | yes |
+| `tests/native/test_Heli_GetSoundParams.py` | 1 | 1 | yes |
+| `tests/native/test_Heli_GetStateSize.py` | 1 | 1 | yes |
+| `tests/native/test_HitZone_ClearHit.py` | 1 | 1 | yes |
+| `tests/native/test_HitZone_Close.py` | 1 | 1 | yes |
+| `tests/native/test_HitZone_Create.py` | 1 | 1 | yes |
+| `tests/native/test_HitZone_GetArgSize.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAIConfigItem_Create.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAIConfigItem_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAIConfigItem_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAIConfig_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAIConfig_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAI_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAI_PopRoute.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAI_PushAction.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAttach_Close.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAttach_Detect.py` | 1 | 1 | yes |
+| `tests/native/test_HumanCamera_AddHuman.py` | 1 | 1 | yes |
+| `tests/native/test_HumanCamera_CleanupList.py` | 1 | 4 | yes |
+| `tests/native/test_HumanCamera_ControlListInput.py` | 1 | 1 | yes |
+| `tests/native/test_HumanCamera_DeathCameraEnter.py` | 1 | 1 | yes |
+| `tests/native/test_HumanCamera_FirstPersonEnter.py` | 1 | 1 | yes |
+| `tests/native/test_HumanCamera_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_HumanCamera_MovementEnter.py` | 1 | 1 | yes |
+| `tests/native/test_HumanCamera_ThirdPersonEnter.py` | 1 | 1 | yes |
+| `tests/native/test_HumanDamage_GetZone.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayerInput_CreateHandler.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayerInput_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayerInput_GetWeaponSelect.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_AnimDone.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_ClearFlagD44.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_ClearFlagD68.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_GetParamTableHandler.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_InputChannelHandler.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_RequestWeaponAnim.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_SetFlagD44.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_SetFlagD68.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_SetUnlimitedAmmo.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_UpdateFenceTimer.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_Use34Update.py` | 1 | 1 | yes |
+| `tests/native/test_HumanViewCam.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_ApplyRot.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_ClearCamOverride.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_ClearWeaponAngles.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_Free.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_JoinWorldHandler.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_LeaveWorldHandler.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_LockPitch.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_SetZoomed.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_SoundInfoHandler.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_UnlockPitch.py` | 1 | 1 | yes |
+| `tests/native/test_Human_BeginUse.py` | 1 | 1 | yes |
+| `tests/native/test_Human_ClearExactMotion.py` | 1 | 1 | yes |
+| `tests/native/test_Human_ClearPlatform.py` | 1 | 1 | yes |
+| `tests/native/test_Human_ClearResult.py` | 1 | 1 | yes |
+| `tests/native/test_Human_DeadRun.py` | 1 | 1 | yes |
+| `tests/native/test_Human_DisableCollision.py` | 1 | 1 | yes |
+| `tests/native/test_Human_DisableLook.py` | 1 | 1 | yes |
+| `tests/native/test_Human_EnableCollision.py` | 1 | 1 | yes |
+| `tests/native/test_Human_EnableLook.py` | 1 | 1 | yes |
+| `tests/native/test_Human_EndUse.py` | 1 | 1 | yes |
+| `tests/native/test_Human_FirstPersonHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Human_FreezeView.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetAmmoHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetGunshotEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetIndex.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetList.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetMaskType.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetParamTableHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetPunchEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetSoundInfoHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetState.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetTeam.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetWeaponsHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Human_IsActive.py` | 1 | 1 | yes |
+| `tests/native/test_Human_IsCrouching.py` | 1 | 1 | yes |
+| `tests/native/test_Human_IsDead.py` | 1 | 1 | yes |
+| `tests/native/test_Human_LeaveGround.py` | 1 | 1 | yes |
+| `tests/native/test_Human_MapSelectHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Human_MarkDelete.py` | 1 | 1 | yes |
+| `tests/native/test_Human_ParamChangedHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Human_SetAI.py` | 1 | 1 | yes |
+| `tests/native/test_Human_SetExactMotion.py` | 1 | 1 | yes |
+| `tests/native/test_Human_UnfreezeView.py` | 1 | 1 | yes |
+| `tests/native/test_Human_UnlockInput.py` | 1 | 1 | yes |
+| `tests/native/test_Idle_Create.py` | 1 | 1 | yes |
+| `tests/native/test_Idle_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_Iff_FindNextForm.py` | 1 | 1 | yes |
+| `tests/native/test_Iff_GetData.py` | 1 | 1 | yes |
+| `tests/native/test_Iff_Parse.py` | 1 | 1 | yes |
+| `tests/native/test_Iff_ReadLong.py` | 1 | 1 | yes |
+| `tests/native/test_InputBox_DeleteChar.py` | 1 | 5 | yes |
+| `tests/native/test_InputBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_InputPort_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_IntroScreen_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_Joystick_InitInput.py` | 1 | 1 | yes |
+| `tests/native/test_Keyboard_SetPresent.py` | 1 | 1 | yes |
+| `tests/native/test_Keyboard_VKToDIK.py` | 1 | 1 | yes |
+| `tests/native/test_Keys_Clear.py` | 1 | 1 | yes |
+| `tests/native/test_Keys_GetCount.py` | 1 | 1 | yes |
+| `tests/native/test_Keys_Pop.py` | 1 | 1 | yes |
+| `tests/native/test_Keys_Push.py` | 1 | 1 | yes |
+| `tests/native/test_Keys_WndProc.py` | 1 | 1 | yes |
+| `tests/native/test_KnifeStab_Close.py` | 1 | 1 | yes |
+| `tests/native/test_LODSettings_Create.py` | 1 | 1 | yes |
+| `tests/native/test_LODSettings_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Ladder_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Ladder_GetUseKind.py` | 1 | 1 | yes |
+| `tests/native/test_LensFlare_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_LensflareItem_Changed.py` | 1 | 21 | yes |
+| `tests/native/test_LensflareItem_Create.py` | 1 | 1 | yes |
+| `tests/native/test_LensflareItem_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Lensflare_Changed.py` | 1 | 1 | yes |
+| `tests/native/test_Lensflare_Create.py` | 1 | 1 | yes |
+| `tests/native/test_Lensflare_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_Lensflare_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Lensflare_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_LevelFlow_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_LevelFlow_IsComplete.py` | 1 | 1 | yes |
+| `tests/native/test_LevelFlow_IsFailed.py` | 1 | 1 | yes |
+| `tests/native/test_LevelScript_Create.py` | 1 | 1 | yes |
+| `tests/native/test_LevelScript_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_LevelTimer_Create.py` | 1 | 1 | yes |
+| `tests/native/test_LevelTimer_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_Level_CountTaskIds.py` | 1 | 1 | yes |
+| `tests/native/test_Level_Create.py` | 1 | 1 | yes |
+| `tests/native/test_Level_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_Level_Get.py` | 1 | 1 | yes |
+| `tests/native/test_Level_GetActivateEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Level_GetDeactivateEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Level_GetDebugInfoEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Level_GetDynamic.py` | 1 | 1 | yes |
+| `tests/native/test_Level_GetNameEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Level_GetStatic.py` | 1 | 1 | yes |
+| `tests/native/test_Level_GetTick.py` | 1 | 1 | yes |
+| `tests/native/test_Level_GetUnusedNewTaskEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Level_IsRunning.py` | 1 | 1 | yes |
+| `tests/native/test_Level_SetModels.py` | 1 | 1 | yes |
+| `tests/native/test_Lex_ReadToken.py` | 1 | 1 | yes |
+| `tests/native/test_Lexer_Init.py` | 1 | 1 | yes |
+| `tests/native/test_Lexer_Line.py` | 1 | 1 | yes |
+| `tests/native/test_Lexer_LineText.py` | 1 | 1 | yes |
+| `tests/native/test_Lexer_TextLine.py` | 1 | 1 | yes |
+| `tests/native/test_Light_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Light_ResetFrame.py` | 1 | 1 | yes |
+| `tests/native/test_LightmapInfo_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_LightmapInfo_ScanFile.py` | 1 | 1 | yes |
+| `tests/native/test_Lightmap_FreeBuffers.py` | 1 | 1 | yes |
+| `tests/native/test_Lightmap_GetDir.py` | 1 | 3 | yes |
+| `tests/native/test_Lightmap_UploadObject.py` | 1 | 1 | yes |
+| `tests/native/test_ListBox_Clear.py` | 1 | 4 | yes |
+| `tests/native/test_ListBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_List_Remove.py` | 1 | 1 | yes |
+| `tests/native/test_LocalDevice_Close.py` | 1 | 1 | yes |
+| `tests/native/test_LocalDevice_Control.py` | 1 | 1 | yes |
+| `tests/native/test_LocalDevice_Eof.py` | 1 | 1 | yes |
+| `tests/native/test_LocalDevice_GetError.py` | 1 | 1 | yes |
+| `tests/native/test_LocalDevice_GetUnused.py` | 1 | 1 | yes |
+| `tests/native/test_LocalDevice_Read.py` | 1 | 1 | yes |
+| `tests/native/test_LocalDevice_Size.py` | 1 | 1 | yes |
+| `tests/native/test_LocalDevice_Write.py` | 1 | 1 | yes |
+| `tests/native/test_Lzss_Register.py` | 1 | 2 | yes |
+| `tests/native/test_M16A2_Close.py` | 1 | 1 | yes |
+| `tests/native/test_M16A2_GetDataSize.py` | 1 | 1 | yes |
+| `tests/native/test_M203_Close.py` | 1 | 1 | yes |
+| `tests/native/test_MagicObjContainer_Close.py` | 1 | 1 | yes |
+| `tests/native/test_MagicObj_Close.py` | 1 | 1 | yes |
+| `tests/native/test_MagicObj_GetMoveEvent.py` | 1 | 1 | yes |
+| `tests/native/test_MagicObj_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Main_ParseGermanyCB.py` | 1 | 1 | yes |
+| `tests/native/test_Main_ParseHardcoreGermanCB.py` | 1 | 1 | yes |
+| `tests/native/test_Main_ParseUSACB.py` | 1 | 1 | yes |
+| `tests/native/test_Main_ParseWinInputCB.py` | 1 | 1 | yes |
+| `tests/native/test_Main_ParseWindowCB.py` | 1 | 1 | yes |
+| `tests/native/test_Medipack_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Mem_ClearMode.py` | 1 | 1 | yes |
+| `tests/native/test_Mem_GetMode.py` | 1 | 1 | yes |
+| `tests/native/test_Mem_Init.py` | 1 | 1 | yes |
+| `tests/native/test_Mem_PopMode.py` | 1 | 1 | yes |
+| `tests/native/test_Mem_SetDefaultMode.py` | 1 | 1 | yes |
+| `tests/native/test_MenuButton_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_MenuExpr_Eval.py` | 1 | 1 | yes |
+| `tests/native/test_MenuFrame_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItemTask_AddToList.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItemTask_GetListEvent.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItemTask_GetPointerEvent.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItemTask_SetPointer.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItem_GetCommitEvent.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItem_GetFindEvent.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItem_GetSelectEvent.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItem_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItem_Identify.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItem_MatchFirst.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItem_MatchId.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItem_MatchSelected.py` | 1 | 1 | yes |
+| `tests/native/test_MenuLoader_Changed.py` | 1 | 1 | yes |
+| `tests/native/test_MenuLoader_Create.py` | 1 | 1 | yes |
+| `tests/native/test_MenuLoader_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_Activate.py` | 2 | 2 | yes |
+| `tests/native/test_MenuManager_ClosePopup.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_Deactivate.py` | 2 | 2 | yes |
+| `tests/native/test_MenuManager_DisableInput.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_EnableInput.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_FindFont.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_FocusItem.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_GetFade.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_GetInput.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_MarkBusy.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_Pause.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_RefreshScreen.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_Reset.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_Resume.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_SetFocus.py` | 1 | 1 | yes |
+| `tests/native/test_MenuScreen_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_MenuTextConditional_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_MenuTextConditional_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_MenuText_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_MenuText_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_MenuWindow_Changed.py` | 1 | 1 | yes |
+| `tests/native/test_MenuWindow_Create.py` | 1 | 1 | yes |
+| `tests/native/test_MenuWindow_FindMenu.py` | 1 | 1 | yes |
+| `tests/native/test_MenuWindow_GetArrangeEvent.py` | 1 | 1 | yes |
+| `tests/native/test_MenuWindow_GetLoadEvent.py` | 1 | 1 | yes |
+| `tests/native/test_MenuWindow_GetPlaceEvent.py` | 1 | 1 | yes |
+| `tests/native/test_MenuWindow_GetSaveEvent.py` | 1 | 1 | yes |
+| `tests/native/test_MenuWindow_GetSize.py` | 1 | 1 | yes |
+| `tests/native/test_MenuWindow_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_MenuWindow_GetUpdateTextEvent.py` | 1 | 1 | yes |
+| `tests/native/test_MenuWindow_Place.py` | 1 | 1 | yes |
+| `tests/native/test_Mesh3D_GetDrawBoneMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Mesh3D_GetDrawRigidMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Mesh3D_GetDrawSplineMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Mesh3D_GetEvent1.py` | 1 | 1 | yes |
+| `tests/native/test_Mesh3D_GetEvent2.py` | 1 | 1 | yes |
+| `tests/native/test_Mesh3D_GetEvent3.py` | 1 | 1 | yes |
+| `tests/native/test_Mesh3D_GetEvent5.py` | 1 | 1 | yes |
+| `tests/native/test_Mesh3D_GetExcludeMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Mesh3D_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_MeshBatch_Add.py` | 1 | 1 | yes |
+| `tests/native/test_MineField_Create.py` | 1 | 1 | yes |
+| `tests/native/test_MineField_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_MineField_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Mine_GetList.py` | 1 | 1 | yes |
+| `tests/native/test_Mine_GetParamTableHandler.py` | 1 | 1 | yes |
+| `tests/native/test_MipMapControl_Create.py` | 1 | 1 | yes |
+| `tests/native/test_MipMapControl_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Missile_CollFilter.py` | 1 | 1 | yes |
+| `tests/native/test_Missile_GetModelSize.py` | 1 | 1 | yes |
+| `tests/native/test_Missile_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Missile_GetSize.py` | 1 | 1 | yes |
+| `tests/native/test_Missile_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Missile_SteerNone.py` | 1 | 1 | yes |
+| `tests/native/test_Missile_UpdateSound.py` | 1 | 1 | yes |
+| `tests/native/test_Mission_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Mission_Find.py` | 1 | 1 | yes |
+| `tests/native/test_Mission_GetFirst.py` | 1 | 1 | yes |
+| `tests/native/test_Mixer_Shutdown.py` | 1 | 3 | yes |
+| `tests/native/test_ModelLODSettingsContainer_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_ModelLODSettingsContainer_PreDelete.py` | 1 | 1 | yes |
+| `tests/native/test_ModelLODSettings_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_ModelLod_GetAttach.py` | 1 | 1 | yes |
+| `tests/native/test_ModelLod_GetAttachCount.py` | 1 | 1 | yes |
+| `tests/native/test_ModelLod_GetTexAnimCount.py` | 1 | 1 | yes |
+| `tests/native/test_ModelLod_GetTexAnimFrames.py` | 1 | 1 | yes |
+| `tests/native/test_ModelLod_GetTexAnimStateSize.py` | 1 | 1 | yes |
+| `tests/native/test_ModelLod_GetVertexCount.py` | 1 | 1 | yes |
+| `tests/native/test_ModelLod_SetTexAnimFrame.py` | 1 | 1 | yes |
+| `tests/native/test_ModelViewBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Model_GetDeinitMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Model_GetInitMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Model_GetLoadMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Model_GetUnloadMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Mouse_WinProcCB.py` | 1 | 1 | yes |
+| `tests/native/test_MoveItem_GetPos.py` | 1 | 1 | yes |
+| `tests/native/test_MoveRigidObj_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Movie_IsPlaying.py` | 1 | 1 | yes |
+| `tests/native/test_Movie_SetFont.py` | 1 | 1 | yes |
+| `tests/native/test_Movie_WinProcCB.py` | 1 | 1 | yes |
+| `tests/native/test_Mp5sd_Close.py` | 1 | 1 | yes |
+| `tests/native/test_NodeCriteria_Unregister.py` | 1 | 1 | yes |
+| `tests/native/test_NodeGrid_Release.py` | 1 | 1 | yes |
+| `tests/native/test_NoiseQTask_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_OffscreenBufferSprite_Draw.py` | 1 | 1 | yes |
+| `tests/native/test_OffscreenBuffer_DeAllocPalette.py` | 1 | 1 | yes |
+| `tests/native/test_OffscreenBuffer_Free.py` | 1 | 1 | yes |
+| `tests/native/test_Offscreen_GetMode.py` | 1 | 1 | yes |
+| `tests/native/test_Offscreen_Open.py` | 1 | 1 | yes |
+| `tests/native/test_Offscreen_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Origo_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Palette_Register.py` | 1 | 1 | yes |
+| `tests/native/test_Palette_Unregister.py` | 1 | 1 | yes |
+| `tests/native/test_Param32_Copy.py` | 1 | 1 | yes |
+| `tests/native/test_Param32_Paste.py` | 1 | 1 | yes |
+| `tests/native/test_ParamBool8_Copy.py` | 1 | 1 | yes |
+| `tests/native/test_ParamBool8_Paste.py` | 1 | 1 | yes |
+| `tests/native/test_ParamCursor_Need.py` | 1 | 1 | yes |
+| `tests/native/test_ParamEnum_FreeTypes.py` | 1 | 1 | yes |
+| `tests/native/test_ParamEnum_InitTypes.py` | 1 | 1 | yes |
+| `tests/native/test_ParamEnum_Setup.py` | 1 | 1 | yes |
+| `tests/native/test_ParamEvent_Alloc.py` | 1 | 1 | yes |
+| `tests/native/test_ParamGraphEnvelope_ArgCount.py` | 1 | 1 | yes |
+| `tests/native/test_ParamGraphEnvelope_Copy.py` | 1 | 2 | yes |
+| `tests/native/test_ParamGraphEnvelope_Paste.py` | 1 | 2 | yes |
+| `tests/native/test_ParamGraphEnvelope_Size.py` | 1 | 1 | yes |
+| `tests/native/test_ParamInt16_Copy.py` | 1 | 1 | yes |
+| `tests/native/test_ParamInt16_Paste.py` | 1 | 1 | yes |
+| `tests/native/test_ParamInt16_Size.py` | 1 | 1 | yes |
+| `tests/native/test_ParamOp_ArgCount.py` | 1 | 1 | yes |
+| `tests/native/test_ParamOp_Copy.py` | 1 | 1 | yes |
+| `tests/native/test_ParamOp_Format.py` | 1 | 1 | yes |
+| `tests/native/test_ParamOp_Parse.py` | 1 | 1 | yes |
+| `tests/native/test_ParamOp_Paste.py` | 1 | 1 | yes |
+| `tests/native/test_ParamOp_Size.py` | 1 | 1 | yes |
+| `tests/native/test_ParamQTaskNote_Size.py` | 1 | 1 | yes |
+| `tests/native/test_ParamQuat32_Copy.py` | 1 | 2 | yes |
+| `tests/native/test_ParamQuat32_Paste.py` | 1 | 2 | yes |
+| `tests/native/test_ParamQuat32_Size.py` | 1 | 1 | yes |
+| `tests/native/test_ParamReal32x3_Copy.py` | 1 | 1 | yes |
+| `tests/native/test_ParamReal32x3_Paste.py` | 1 | 1 | yes |
+| `tests/native/test_ParamReal32x9_Copy.py` | 1 | 2 | yes |
+| `tests/native/test_ParamReal32x9_Paste.py` | 1 | 2 | yes |
+| `tests/native/test_ParamReal32x9_Size.py` | 1 | 1 | yes |
+| `tests/native/test_ParamReal64_Copy.py` | 1 | 1 | yes |
+| `tests/native/test_ParamReal64_Paste.py` | 1 | 1 | yes |
+| `tests/native/test_ParamReal64x3_Copy.py` | 1 | 2 | yes |
+| `tests/native/test_ParamReal64x3_Paste.py` | 1 | 2 | yes |
+| `tests/native/test_ParamReal64x3_Size.py` | 1 | 1 | yes |
+| `tests/native/test_ParamString_Paste.py` | 1 | 1 | yes |
+| `tests/native/test_ParamString_Size.py` | 1 | 1 | yes |
+| `tests/native/test_ParamType_Free.py` | 1 | 4 | yes |
+| `tests/native/test_ParamVarString_Copy.py` | 1 | 1 | yes |
+| `tests/native/test_ParamVarString_Paste.py` | 1 | 2 | no |
+| `tests/native/test_ParamVarString_Size.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Angle.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Bool8.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Degrees.py` | 1 | 1 | yes |
+| `tests/native/test_Param_DropDownCombo.py` | 1 | 1 | yes |
+| `tests/native/test_Param_EnumInt32.py` | 1 | 1 | yes |
+| `tests/native/test_Param_EnumReal32.py` | 1 | 1 | yes |
+| `tests/native/test_Param_EnumString32.py` | 1 | 1 | yes |
+| `tests/native/test_Param_GetChangedEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Param_GetTableEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Graph.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Init.py` | 1 | 2 | yes |
+| `tests/native/test_Param_Int16.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Int32.py` | 1 | 1 | yes |
+| `tests/native/test_Param_ObjectPos.py` | 1 | 1 | yes |
+| `tests/native/test_Param_One.py` | 1 | 1 | yes |
+| `tests/native/test_Param_PushButton.py` | 1 | 1 | yes |
+| `tests/native/test_Param_RGB.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Range01.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Range0100.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Range02.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Real32.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Real32x3.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Real32x9.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Real64.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Real64x3.py` | 1 | 1 | yes |
+| `tests/native/test_Param_ScriptFile.py` | 1 | 1 | yes |
+| `tests/native/test_Param_String16.py` | 1 | 1 | yes |
+| `tests/native/test_Param_String256.py` | 1 | 1 | yes |
+| `tests/native/test_Param_String32.py` | 1 | 1 | yes |
+| `tests/native/test_Param_Three.py` | 1 | 1 | yes |
+| `tests/native/test_Param_VarString.py` | 1 | 1 | yes |
+| `tests/native/test_Particle2D_Create.py` | 1 | 1 | yes |
+| `tests/native/test_Particle2D_GetCollideEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Particle2D_Remove.py` | 1 | 1 | yes |
+| `tests/native/test_Particle2D_SetLevel.py` | 1 | 1 | yes |
+| `tests/native/test_ParticleSystem_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_ParticleSystem_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Path_GetDir.py` | 1 | 1 | yes |
+| `tests/native/test_PatrolPathCommand_Changed.py` | 1 | 1 | yes |
+| `tests/native/test_PatrolPathCommand_Create.py` | 1 | 1 | yes |
+| `tests/native/test_PatrolPathCommand_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_PatrolPathCommand_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_PatrolPath_Close.py` | 1 | 1 | yes |
+| `tests/native/test_PatrolPath_Create.py` | 1 | 1 | yes |
+| `tests/native/test_PatrolPath_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_PatrolPath_FromNode.py` | 1 | 1 | yes |
+| `tests/native/test_PatrolPath_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_PatrolRoute_Advance.py` | 1 | 1 | yes |
+| `tests/native/test_PatrolRoute_Current.py` | 1 | 1 | yes |
+| `tests/native/test_PhysicsMagicObj_Close.py` | 1 | 1 | yes |
+| `tests/native/test_PhysicsMagicObj_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_PhysicsMagicObj_Slot12.py` | 1 | 1 | yes |
+| `tests/native/test_PhysicsObjType_Close.py` | 1 | 1 | yes |
+| `tests/native/test_PhysicsObjType_Get.py` | 1 | 5 | yes |
+| `tests/native/test_PhysicsObjType_GetCount.py` | 1 | 1 | yes |
+| `tests/native/test_PhysicsObjType_GetFreeEvent.py` | 1 | 1 | yes |
+| `tests/native/test_PhysicsObjType_GetParseEvent.py` | 1 | 1 | yes |
+| `tests/native/test_PhysicsObjType_GetSizeEvent.py` | 1 | 1 | yes |
+| `tests/native/test_PhysicsObj_Free.py` | 1 | 1 | yes |
+| `tests/native/test_PhysicsObj_GetEvent0.py` | 1 | 1 | yes |
+| `tests/native/test_PhysicsObj_GetHitEvent.py` | 1 | 1 | yes |
+| `tests/native/test_PhysicsObj_GetMotionEvent.py` | 1 | 1 | yes |
+| `tests/native/test_PhysicsObj_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_PictureBox_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_PictureBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_PlaceExplosiveTBA_GetKind.py` | 1 | 1 | yes |
+| `tests/native/test_PlaceExplosiveTBA_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_PlaceExplosiveTBA_GetTargetId.py` | 1 | 1 | yes |
+| `tests/native/test_Plane_GetInputInfo.py` | 1 | 1 | yes |
+| `tests/native/test_Plane_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Plane_GetSoundInfo.py` | 1 | 1 | yes |
+| `tests/native/test_Plane_ResetControls.py` | 1 | 1 | yes |
+| `tests/native/test_PlayerXPHit.py` | 1 | 1 | yes |
+| `tests/native/test_PolyList_SetUnusedMode.py` | 1 | 1 | yes |
+| `tests/native/test_Primitive_SetHandlerCB.py` | 1 | 1 | yes |
+| `tests/native/test_Primitive_Unregister.py` | 1 | 1 | yes |
+| `tests/native/test_Profile_GetActive.py` | 1 | 1 | yes |
+| `tests/native/test_Profile_GetKeyCount.py` | 1 | 1 | yes |
+| `tests/native/test_Profile_GetKeys.py` | 1 | 3 | yes |
+| `tests/native/test_Profile_GetLanguage.py` | 1 | 1 | yes |
+| `tests/native/test_Profile_SetKeyCount.py` | 1 | 1 | yes |
+| `tests/native/test_ProxMine_Close.py` | 1 | 1 | yes |
+| `tests/native/test_PtrList_Add.py` | 1 | 1 | yes |
+| `tests/native/test_PtrList_Clear.py` | 1 | 1 | yes |
+| `tests/native/test_PushButton_Draw.py` | 1 | 1 | yes |
+| `tests/native/test_PushButton_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_QCube_AddCallback.py` | 1 | 6 | yes |
+| `tests/native/test_QCube_Clear.py` | 1 | 1 | yes |
+| `tests/native/test_QCube_FlushCache.py` | 1 | 1 | yes |
+| `tests/native/test_QCube_FreeTables.py` | 1 | 1 | yes |
+| `tests/native/test_QCube_GetEnclosingEvent.py` | 1 | 1 | yes |
+| `tests/native/test_QCube_GetNearClipEvent.py` | 1 | 1 | yes |
+| `tests/native/test_QCube_Reset.py` | 1 | 1 | yes |
+| `tests/native/test_QCube_SetDetail.py` | 1 | 1 | yes |
+| `tests/native/test_QObj_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_QObj_GetRenderData.py` | 1 | 1 | yes |
+| `tests/native/test_QObj_SetRenderData.py` | 1 | 1 | yes |
+| `tests/native/test_QTaskList_Free.py` | 1 | 1 | yes |
+| `tests/native/test_QVertex_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_QVertex_ShutdownDriver.py` | 1 | 1 | yes |
+| `tests/native/test_QvmAsm_ParseHex.py` | 1 | 1 | yes |
+| `tests/native/test_QvmDis_GetText.py` | 1 | 1 | yes |
+| `tests/native/test_QvmLex_Init.py` | 1 | 1 | yes |
+| `tests/native/test_QvmLex_InitRules.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_GetArgLine.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_GetString.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_GetStringArg.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_OpBrk.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_OpIllegal.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_OpNop.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_OpPop.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_OpPush0.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_OpPush1.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_OpPushM.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_Pop.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_PushAddress.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_PushInt.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_PushSymbol.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_RestoreStack.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_SaveStack.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_SetHandler.py` | 1 | 1 | yes |
+| `tests/native/test_RadarDish_Close.py` | 1 | 1 | yes |
+| `tests/native/test_RadarDish_GetSoundSource.py` | 1 | 1 | yes |
+| `tests/native/test_RadarDish_Stop.py` | 1 | 1 | yes |
+| `tests/native/test_Radio_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_RainDynCubeObj_GetHits.py` | 1 | 6 | yes |
+| `tests/native/test_RainDynCubeObj_SetCallback.py` | 1 | 1 | yes |
+| `tests/native/test_RainEffect_Create.py` | 1 | 1 | yes |
+| `tests/native/test_RainEffect_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_RainObj_GetParamTableHandler.py` | 1 | 1 | yes |
+| `tests/native/test_RainObj_RemoveDrop.py` | 3 | 3 | yes |
+| `tests/native/test_Rain_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Rain_Enable.py` | 1 | 1 | yes |
+| `tests/native/test_Rain_IsEnabled.py` | 1 | 1 | yes |
+| `tests/native/test_Random_Init.py` | 1 | 1 | yes |
+| `tests/native/test_Random_Next.py` | 1 | 1 | yes |
+| `tests/native/test_Random_Seed.py` | 1 | 1 | yes |
+| `tests/native/test_Reader_Free.py` | 1 | 1 | yes |
+| `tests/native/test_Regex_ClassHas.py` | 1 | 1 | yes |
+| `tests/native/test_Regex_Find.py` | 1 | 1 | yes |
+| `tests/native/test_Regex_Match.py` | 1 | 2 | yes |
+| `tests/native/test_Regex_Next.py` | 1 | 1 | yes |
+| `tests/native/test_Regex_Pop.py` | 1 | 1 | yes |
+| `tests/native/test_Regex_Push.py` | 1 | 1 | yes |
+| `tests/native/test_RenderMode_Create.py` | 1 | 1 | yes |
+| `tests/native/test_RenderMode_CreateMethod.py` | 1 | 1 | yes |
+| `tests/native/test_RenderMode_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_RenderMode_DeleteMethod.py` | 1 | 1 | yes |
+| `tests/native/test_RenderMode_Deselect.py` | 1 | 1 | yes |
+| `tests/native/test_RenderMode_GetCurrent.py` | 1 | 1 | yes |
+| `tests/native/test_RenderMode_Pop.py` | 1 | 3 | yes |
+| `tests/native/test_RenderMode_Push.py` | 1 | 3 | yes |
+| `tests/native/test_RenderMode_SetMethod.py` | 1 | 1 | yes |
+| `tests/native/test_RenderQueue_Add.py` | 1 | 1 | yes |
+| `tests/native/test_RenderQueue_Init.py` | 1 | 1 | yes |
+| `tests/native/test_Resource_Hash.py` | 1 | 1 | yes |
+| `tests/native/test_Resource_Init.py` | 1 | 1 | yes |
+| `tests/native/test_Resource_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_RigidDynCubeObj_CollFilter.py` | 1 | 1 | yes |
+| `tests/native/test_RigidDynCubeObj_GetEvent0.py` | 1 | 1 | yes |
+| `tests/native/test_RigidDynCubeObj_GetEvent4.py` | 1 | 1 | yes |
+| `tests/native/test_RigidDynCubeObj_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_RigidDynCubeObj_SetModel.py` | 1 | 1 | yes |
+| `tests/native/test_RocketPod_Close.py` | 1 | 1 | yes |
+| `tests/native/test_RocketPod_GetArgSize.py` | 1 | 1 | yes |
+| `tests/native/test_RotatingObject_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_RotatingObject_GetSoundInfo.py` | 1 | 1 | yes |
+| `tests/native/test_RotatingObject_Stop.py` | 1 | 1 | yes |
+| `tests/native/test_Rotor_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Rotor_FreeDef.py` | 1 | 1 | yes |
+| `tests/native/test_Rotor_GetDefSize.py` | 1 | 1 | yes |
+| `tests/native/test_Rudder_Close.py` | 1 | 1 | yes |
+| `tests/native/test_SCameraControl_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_SCameraLens_GetList.py` | 1 | 1 | yes |
+| `tests/native/test_SCameraLens_IsOther.py` | 3 | 3 | yes |
+| `tests/native/test_SCamera_GetDetectMask.py` | 1 | 1 | yes |
+| `tests/native/test_SCamera_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Scene_Free.py` | 1 | 1 | yes |
+| `tests/native/test_Scene_GetVersion.py` | 1 | 1 | yes |
+| `tests/native/test_Scene_InitList.py` | 1 | 1 | yes |
+| `tests/native/test_Scene_SetBounds.py` | 1 | 1 | yes |
+| `tests/native/test_ScreenGrab_Create.py` | 1 | 1 | yes |
+| `tests/native/test_ScreenGrab_Draw.py` | 1 | 1 | yes |
+| `tests/native/test_ScreenGrab_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_ScreenGrab_IsActive.py` | 1 | 1 | yes |
+| `tests/native/test_ScreenGrab_Run.py` | 1 | 1 | yes |
+| `tests/native/test_Screen_GetDrawEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Screen_GetFrame.py` | 1 | 1 | yes |
+| `tests/native/test_Screen_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Script_GetSymbolTable.py` | 1 | 1 | yes |
+| `tests/native/test_Script_HasArg.py` | 1 | 1 | yes |
+| `tests/native/test_Script_PopWarningLevel.py` | 1 | 5 | yes |
+| `tests/native/test_Script_PushWarningLevel.py` | 1 | 1 | yes |
+| `tests/native/test_Script_SetBreakEnabled.py` | 1 | 1 | yes |
+| `tests/native/test_Script_SetLineSize.py` | 1 | 1 | yes |
+| `tests/native/test_Script_SetMaxArgs.py` | 1 | 1 | yes |
+| `tests/native/test_Script_SetWarningLevel.py` | 1 | 1 | yes |
+| `tests/native/test_Script_UnrefSymbol.py` | 1 | 1 | yes |
+| `tests/native/test_ScrollListBox_Clear.py` | 1 | 4 | yes |
+| `tests/native/test_ScrollListBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_SectorInteriorObject_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_SectorObject_MatchLightmaps.py` | 1 | 1 | yes |
+| `tests/native/test_ShadowTask_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_Shadow_Close.py` | 1 | 1 | yes |
+| `tests/native/test_SimBoneDynCubeObj_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_SimpointObjGenerator_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_SimpointObj_Create.py` | 1 | 1 | yes |
+| `tests/native/test_SimpointObj_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_SimpointObj_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Siren_GetParamsHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Siren_GetSoundSource.py` | 1 | 1 | yes |
+| `tests/native/test_SkyDome_InitIndices.py` | 1 | 4 | yes |
+| `tests/native/test_SkyTask_Create.py` | 1 | 1 | yes |
+| `tests/native/test_SkyTask_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Sky_Init.py` | 1 | 1 | yes |
+| `tests/native/test_Sky_SetTint.py` | 1 | 1 | yes |
+| `tests/native/test_SlideBar_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_SlideBar_SetRange.py` | 1 | 1 | yes |
+| `tests/native/test_Smoke_Create.py` | 1 | 4 | yes |
+| `tests/native/test_Smoke_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_SmoothQTask_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_SoldierFemale_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_SoldierFemale_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_SoldierPistol_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_SoldierPistol_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_SoldierRPG_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_SoldierRPG_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Soldier_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Soldier_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_SortRender_Begin.py` | 1 | 1 | yes |
+| `tests/native/test_SortRender_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGraph_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGraph_Find.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGraph_GetName.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGraph_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGraph_Run.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGraph_SetPitch.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGraph_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGraph_Stop.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGroup_Create.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGroup_GetName.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGroup_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGroup_SetPos.py` | 1 | 3 | yes |
+| `tests/native/test_SoundDefGroup_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGroup_Stop.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefSound_Find.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefSound_GetName.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefSound_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefSound_SetPitch.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefSound_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefSound_Stop.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefTriggerOnce_Find.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefTriggerOnce_GetName.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefTriggerOnce_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefTriggerOnce_SetPitch.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefTriggerOnce_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefTriggerOnce_Stop.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDef_SetGlobal.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDef_SetPos.py` | 1 | 3 | yes |
+| `tests/native/test_SoundHandle_IsPlaying.py` | 1 | 1 | yes |
+| `tests/native/test_SoundHandle_Play.py` | 1 | 1 | yes |
+| `tests/native/test_SoundInst_Push.py` | 1 | 1 | yes |
+| `tests/native/test_SoundInst_Unlink.py` | 1 | 1 | yes |
+| `tests/native/test_SoundList_Add.py` | 1 | 1 | yes |
+| `tests/native/test_SoundList_Remove.py` | 1 | 1 | yes |
+| `tests/native/test_SoundManager_Create.py` | 1 | 1 | yes |
+| `tests/native/test_SoundManager_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_SoundParams_InitBasic.py` | 1 | 1 | yes |
+| `tests/native/test_SoundSysMicrophone_GetPlayEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetDurationEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetFindEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetInfoEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetListEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetNameEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetRangeEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetRate.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetSetGlobalEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetSetPitchEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetSetPosEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetSetVolumeEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetStopEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetTasks.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_GetVoiceCount.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_HashName.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_InitLists.py` | 1 | 3 | yes |
+| `tests/native/test_Sound_IsReady.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_SetRate.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_SetUnusedOff.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_SetUpdateRate.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_Shutdown.py` | 1 | 2 | yes |
+| `tests/native/test_Spas12_Close.py` | 1 | 1 | yes |
+| `tests/native/test_SplineCache_Remove.py` | 1 | 5 | yes |
+| `tests/native/test_SplineCache_Reset.py` | 1 | 1 | yes |
+| `tests/native/test_SplineObjSegment_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_SplineObjWaypoint_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_SplineObj_Create.py` | 1 | 1 | yes |
+| `tests/native/test_SplineObj_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_SplinePathGuide_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_SplinePathNode_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_SplinePath_Close.py` | 1 | 1 | yes |
+| `tests/native/test_SplinePath_Create.py` | 1 | 3 | yes |
+| `tests/native/test_SplinePath_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_SplinePath_RemoveNode.py` | 1 | 1 | yes |
+| `tests/native/test_SpriteParticleSystem_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Sprite_Advance.py` | 1 | 1 | yes |
+| `tests/native/test_Sprite_Height.py` | 1 | 1 | yes |
+| `tests/native/test_Sprite_IsFixed.py` | 1 | 1 | yes |
+| `tests/native/test_Sprite_SetFixed.py` | 1 | 1 | yes |
+| `tests/native/test_Sprite_Width.py` | 1 | 1 | yes |
+| `tests/native/test_Static_Create.py` | 1 | 1 | yes |
+| `tests/native/test_Static_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_StationaryGun_Attach.py` | 1 | 1 | yes |
+| `tests/native/test_StationaryGun_Detect.py` | 1 | 1 | yes |
+| `tests/native/test_StationaryGun_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_StationaryGun_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_StationaryGun_GetUseKind.py` | 1 | 1 | yes |
+| `tests/native/test_StationaryGun_IsUsed.py` | 1 | 1 | yes |
+| `tests/native/test_StatusMessageScreen_Clear.py` | 1 | 4 | yes |
+| `tests/native/test_StatusMessageScreen_Close.py` | 1 | 1 | yes |
+| `tests/native/test_StatusMessageScreen_Create.py` | 1 | 4 | yes |
+| `tests/native/test_StatusMessage_Create.py` | 1 | 1 | yes |
+| `tests/native/test_StatusMessage_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_StatusScreen_Get.py` | 1 | 1 | yes |
+| `tests/native/test_StatusScreen_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Str_ToInt.py` | 1 | 1 | yes |
+| `tests/native/test_Str_ToUpper.py` | 1 | 1 | yes |
+| `tests/native/test_String_ToUpper.py` | 1 | 1 | yes |
+| `tests/native/test_SubLevel_Create.py` | 1 | 1 | yes |
+| `tests/native/test_SubLevel_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Switch_Destroy.py` | 1 | 1 | yes |
+| `tests/native/test_Switch_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Switch_Press.py` | 1 | 1 | yes |
+| `tests/native/test_Sync_Create.py` | 1 | 1 | yes |
+| `tests/native/test_Sync_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_Sync_GetEvent0.py` | 1 | 1 | yes |
+| `tests/native/test_Sync_GetEvent1.py` | 1 | 1 | yes |
+| `tests/native/test_TagItemInt32_Create.py` | 1 | 1 | yes |
+| `tests/native/test_TagItemInt32_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_TagItemReal32_Create.py` | 1 | 1 | yes |
+| `tests/native/test_TagItemReal32_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_TagItemString16_Create.py` | 1 | 1 | yes |
+| `tests/native/test_TagItemString16_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_TagItemString256_Create.py` | 1 | 1 | yes |
+| `tests/native/test_TagItemString256_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_TagItem_SetParamType.py` | 1 | 1 | yes |
+| `tests/native/test_TaskEvent_Free.py` | 1 | 1 | yes |
+| `tests/native/test_TaskEvent_Free2.py` | 1 | 1 | yes |
+| `tests/native/test_TaskEvent_ResetAll.py` | 1 | 1 | yes |
+| `tests/native/test_TaskNote_GetText.py` | 1 | 1 | yes |
+| `tests/native/test_TaskRef_Hash.py` | 1 | 1 | yes |
+| `tests/native/test_TaskType_Free.py` | 3 | 5 | yes |
+| `tests/native/test_TaskType_GetMask.py` | 1 | 1 | yes |
+| `tests/native/test_TaskType_GetName.py` | 1 | 4 | yes |
+| `tests/native/test_TaskType_IsUsed.py` | 1 | 1 | yes |
+| `tests/native/test_TaskType_SetFlags.py` | 1 | 1 | yes |
+| `tests/native/test_TaskType_WarnLeaks.py` | 1 | 2 | yes |
+| `tests/native/test_Task_ClearGlobalFlags.py` | 1 | 1 | yes |
+| `tests/native/test_Task_ClearPair.py` | 1 | 1 | yes |
+| `tests/native/test_Task_FalseHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Task_FindAncestor.py` | 1 | 1 | yes |
+| `tests/native/test_Task_FindById.py` | 1 | 1 | yes |
+| `tests/native/test_Task_GetCount.py` | 1 | 1 | yes |
+| `tests/native/test_Task_GetId.py` | 1 | 1 | yes |
+| `tests/native/test_Task_GetRootType.py` | 1 | 1 | yes |
+| `tests/native/test_Task_MoveAfter.py` | 1 | 1 | yes |
+| `tests/native/test_Task_Nothing.py` | 1 | 1 | yes |
+| `tests/native/test_Task_ReturnZero.py` | 1 | 1 | yes |
+| `tests/native/test_Task_SetGlobalFlags.py` | 1 | 1 | yes |
+| `tests/native/test_Task_SetUnusedRoot.py` | 1 | 1 | yes |
+| `tests/native/test_Task_Unlink.py` | 1 | 1 | yes |
+| `tests/native/test_Task_YesHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Terminal_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Terminal_GetParamsHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Terminal_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Terminal_GetUseKind.py` | 1 | 1 | yes |
+| `tests/native/test_Terminal_SetHacked.py` | 1 | 1 | yes |
+| `tests/native/test_Terminal_Use.py` | 1 | 1 | yes |
+| `tests/native/test_TerraDraw_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_TerrainLightMap_Create.py` | 1 | 4 | yes |
+| `tests/native/test_TerrainLightMap_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_TerrainLightMap_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_TerrainLightMap_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_TerrainLightMap_Hide.py` | 1 | 1 | yes |
+| `tests/native/test_TerrainLightMap_Show.py` | 1 | 6 | yes |
+| `tests/native/test_TerrainMesh_SetAmbient.py` | 1 | 1 | yes |
+| `tests/native/test_TerrainMesh_SetTextures.py` | 1 | 1 | yes |
+| `tests/native/test_TerrainMesh_SetUnusedTextures.py` | 1 | 1 | yes |
+| `tests/native/test_Terrain_GetMaterial.py` | 1 | 1 | yes |
+| `tests/native/test_Terrain_InvalidateLighting.py` | 1 | 1 | yes |
+| `tests/native/test_Terrain_SetMaterial.py` | 1 | 1 | yes |
+| `tests/native/test_TexRes_Count.py` | 1 | 1 | yes |
+| `tests/native/test_TextBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_TextWin_Advance.py` | 1 | 1 | yes |
+| `tests/native/test_TextWin_Clear.py` | 1 | 1 | yes |
+| `tests/native/test_TextWin_NewLine.py` | 1 | 1 | yes |
+| `tests/native/test_TextWin_Print.py` | 1 | 1 | yes |
+| `tests/native/test_TextWin_Scroll.py` | 1 | 1 | yes |
+| `tests/native/test_TextWin_SetCursor.py` | 1 | 1 | yes |
+| `tests/native/test_Text_Draw.py` | 1 | 1 | yes |
+| `tests/native/test_Text_Free.py` | 1 | 4 | yes |
+| `tests/native/test_TextureModifier_Collect.py` | 1 | 1 | yes |
+| `tests/native/test_TextureModifier_Create.py` | 1 | 4 | yes |
+| `tests/native/test_TextureModifier_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_TextureModifier_Leave.py` | 1 | 1 | yes |
+| `tests/native/test_TextureModifier_RoundSize.py` | 1 | 1 | yes |
+| `tests/native/test_Texture_BeginFileLoad.py` | 1 | 1 | yes |
+| `tests/native/test_Texture_EndFileLoad.py` | 1 | 1 | yes |
+| `tests/native/test_Texture_GetRefreshId.py` | 1 | 1 | yes |
+| `tests/native/test_Texture_GetReloadId.py` | 1 | 1 | yes |
+| `tests/native/test_Texture_GetSetLODId.py` | 1 | 1 | yes |
+| `tests/native/test_Texture_GetSizeId.py` | 1 | 1 | yes |
+| `tests/native/test_Texture_ResetColorParams.py` | 1 | 1 | yes |
+| `tests/native/test_ToggleBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Train_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Train_GetSoundSource.py` | 1 | 1 | yes |
+| `tests/native/test_Train_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Train_InputChannelHandler.py` | 1 | 1 | yes |
+| `tests/native/test_TransContext_DrawPrim.py` | 1 | 1 | yes |
+| `tests/native/test_TransContext_GetNearClipMethod.py` | 1 | 1 | yes |
+| `tests/native/test_TransContext_GetSelectCount.py` | 1 | 1 | yes |
+| `tests/native/test_TransContext_Invalidate.py` | 1 | 1 | yes |
+| `tests/native/test_TransContext_SetAutoNear.py` | 1 | 1 | yes |
+| `tests/native/test_TransparencyList_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_TransparencyList_Start.py` | 1 | 1 | yes |
+| `tests/native/test_TypeWriterBox_Activate.py` | 1 | 1 | yes |
+| `tests/native/test_TypeWriterBox_Deactivate.py` | 1 | 1 | yes |
+| `tests/native/test_TypeWriterBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_VarString_HasExpr.py` | 1 | 1 | yes |
+| `tests/native/test_VarString_Init.py` | 1 | 1 | yes |
+| `tests/native/test_VarString_ParseId.py` | 1 | 2 | yes |
+| `tests/native/test_Vec3d_Equal.py` | 1 | 1 | yes |
+| `tests/native/test_Vec3d_IsZero.py` | 1 | 1 | yes |
+| `tests/native/test_VehiclePart_CollFilter.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_CollFilter.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_DeleteParts.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_Free.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_GetClearHitEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_GetConfigSize.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_GetControlEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_GetExplodeEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_GetInputInfoEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_GetKeysEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_GetLoadEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_GetSaveEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_GetStateSizeEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_SetTaskList.py` | 1 | 1 | yes |
+| `tests/native/test_ViewSlot_Alloc.py` | 1 | 1 | yes |
+| `tests/native/test_ViewSlot_Free.py` | 1 | 4 | yes |
+| `tests/native/test_ViewSlot_GetCurrent.py` | 1 | 1 | yes |
+| `tests/native/test_ViewSlot_SetCurrent.py` | 1 | 1 | yes |
+| `tests/native/test_Viewport_AddCallback.py` | 1 | 4 | yes |
+| `tests/native/test_Viewport_GetCamera.py` | 1 | 1 | yes |
+| `tests/native/test_Viewport_GetCurrent.py` | 1 | 1 | yes |
+| `tests/native/test_Viewport_GetCurrentCamera.py` | 1 | 1 | yes |
+| `tests/native/test_Viewport_GetDrawWorld.py` | 1 | 1 | yes |
+| `tests/native/test_Viewport_GetLists.py` | 1 | 1 | yes |
+| `tests/native/test_Viewport_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Viewport_ResetFrame.py` | 1 | 1 | yes |
+| `tests/native/test_Viewport_SetFog.py` | 1 | 1 | yes |
+| `tests/native/test_VirModel_RestoreCount.py` | 1 | 1 | yes |
+| `tests/native/test_Voice_ReadPcm.py` | 1 | 1 | yes |
+| `tests/native/test_Voice_Unlink.py` | 1 | 1 | yes |
+| `tests/native/test_Warning_SetHandler.py` | 1 | 1 | yes |
+| `tests/native/test_WaterMesh_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Water_FindById.py` | 1 | 1 | yes |
+| `tests/native/test_Water_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_Water_SetTint.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponConfigContainer_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponConfig_Create.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponConfig_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponConfig_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponSlots_Get.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponSlots_Init.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponType_Find.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponType_Get.py` | 1 | 3 | yes |
+| `tests/native/test_WeaponType_GetAmmoEnum.py` | 1 | 4 | yes |
+| `tests/native/test_WeaponType_GetCategoryEnum.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponType_GetCount.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponType_GetIdEnum.py` | 1 | 4 | yes |
+| `tests/native/test_WeaponType_GetInitEvent2.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponType_GetMaxId.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponType_GetSightEnum.py` | 1 | 4 | yes |
+| `tests/native/test_WeaponType_GetSizeEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Weapon_FreeEvents.py` | 1 | 1 | yes |
+| `tests/native/test_Weapon_GetDeselectEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Weapon_GetEvent3.py` | 1 | 1 | yes |
+| `tests/native/test_Weapon_GetEvent4.py` | 1 | 1 | yes |
+| `tests/native/test_Weapon_GetEvent7.py` | 1 | 1 | yes |
+| `tests/native/test_Weapon_GetMoveEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Weapon_GetSelectEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Weapon_GetSlotsEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Weapon_GetStateEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Weapon_GetTriggerEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Weapon_InitEvents.py` | 1 | 1 | yes |
+| `tests/native/test_Wheel_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Wheel_GetDefSize.py` | 1 | 1 | yes |
+| `tests/native/test_Wheel_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Wildcard_ToRegex.py` | 1 | 1 | yes |
+| `tests/native/test_Wire_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Wire_GetUseKind.py` | 1 | 1 | yes |
+| `tests/native/test_Wire_Run.py` | 1 | 1 | yes |
+| `tests/native/test_Wire_SetInUse.py` | 1 | 1 | yes |
+| `tests/native/test_World_GetEvent0.py` | 1 | 1 | yes |
+| `tests/native/test_World_GetEvent1.py` | 1 | 1 | yes |
+| `tests/native/test_addammo.py` | 4 | 4 | yes |
+| `tests/native/test_afterburner.py` | 1 | 1 | yes |
+| `tests/native/test_ai.py` | 42 | 42 | yes |
+| `tests/native/test_ambientarea.py` | 2 | 2 | yes |
+| `tests/native/test_anim.py` | 76 | 76 | yes |
+| `tests/native/test_asm.py` | 3 | 3 | yes |
+| `tests/native/test_camera.py` | 36 | 36 | yes |
+| `tests/native/test_chunk.py` | 5 | 5 | yes |
+| `tests/native/test_config.py` | 14 | 14 | yes |
+| `tests/native/test_core.py` | 147 | 147 | yes |
+| `tests/native/test_crt_swap.py` | 1 | 1 | yes |
+| `tests/native/test_cursor.py` | 5 | 5 | yes |
+| `tests/native/test_cutscene.py` | 9 | 9 | yes |
+| `tests/native/test_d3d.py` | 13 | 13 | yes |
+| `tests/native/test_deathzone.py` | 2 | 2 | yes |
+| `tests/native/test_device.py` | 18 | 18 | yes |
+| `tests/native/test_discardterrain.py` | 4 | 4 | yes |
+| `tests/native/test_discardterrainarea.py` | 2 | 2 | yes |
+| `tests/native/test_display.py` | 26 | 26 | yes |
+| `tests/native/test_dragunov.py` | 1 | 1 | yes |
+| `tests/native/test_editcamera.py` | 3 | 3 | yes |
+| `tests/native/test_editormagicobj.py` | 3 | 3 | yes |
+| `tests/native/test_editrigidobj.py` | 3 | 3 | yes |
+| `tests/native/test_editrigidobjattachedtobone.py` | 3 | 3 | yes |
+| `tests/native/test_editvariable.py` | 3 | 3 | yes |
+| `tests/native/test_error.py` | 6 | 6 | yes |
+| `tests/native/test_fadeout.py` | 2 | 2 | yes |
+| `tests/native/test_flashbang.py` | 1 | 1 | yes |
+| `tests/native/test_flatsky.py` | 3 | 3 | yes |
+| `tests/native/test_flatwater.py` | 2 | 2 | yes |
+| `tests/native/test_fx.py` | 62 | 62 | yes |
+| `tests/native/test_gear.py` | 2 | 2 | yes |
+| `tests/native/test_generator.py` | 1 | 1 | yes |
+| `tests/native/test_genericphysicsobj.py` | 2 | 2 | yes |
+| `tests/native/test_genericpickup.py` | 1 | 1 | yes |
+| `tests/native/test_glass.py` | 3 | 3 | yes |
+| `tests/native/test_glassshatter.py` | 2 | 2 | yes |
+| `tests/native/test_globallight.py` | 2 | 2 | yes |
+| `tests/native/test_graph.py` | 15 | 15 | yes |
+| `tests/native/test_graphnode.py` | 6 | 6 | yes |
+| `tests/native/test_graphstream.py` | 2 | 2 | yes |
+| `tests/native/test_handicamfilter.py` | 3 | 3 | yes |
+| `tests/native/test_hatch.py` | 1 | 1 | yes |
+| `tests/native/test_hitzone.py` | 4 | 4 | yes |
+| `tests/native/test_human.py` | 99 | 99 | yes |
+| `tests/native/test_iff.py` | 4 | 4 | yes |
+| `tests/native/test_inputport.py` | 1 | 1 | yes |
+| `tests/native/test_introscreen.py` | 1 | 1 | yes |
+| `tests/native/test_joystick.py` | 1 | 1 | yes |
+| `tests/native/test_keyboard.py` | 2 | 2 | yes |
+| `tests/native/test_keys.py` | 5 | 5 | yes |
+| `tests/native/test_ladder.py` | 4 | 4 | yes |
+| `tests/native/test_light.py` | 2 | 2 | yes |
+| `tests/native/test_list.py` | 1 | 1 | yes |
+| `tests/native/test_localdevice.py` | 10 | 10 | yes |
+| `tests/native/test_lzss.py` | 1 | 1 | yes |
+| `tests/native/test_mem.py` | 6 | 6 | yes |
+| `tests/native/test_menu.py` | 163 | 163 | yes |
+| `tests/native/test_misc.py` | 102 | 102 | yes |
+| `tests/native/test_model.py` | 5 | 5 | yes |
+| `tests/native/test_modelfile.py` | 1 | 1 | yes |
+| `tests/native/test_modelviewbox.py` | 1 | 1 | yes |
+| `tests/native/test_movie.py` | 3 | 3 | yes |
+| `tests/native/test_mp.py` | 1 | 1 | yes |
+| `tests/native/test_nodegrid.py` | 1 | 1 | yes |
+| `tests/native/test_noiseqtask.py` | 1 | 1 | yes |
+| `tests/native/test_object.py` | 42 | 42 | yes |
+| `tests/native/test_offscreen.py` | 3 | 3 | yes |
+| `tests/native/test_origo.py` | 2 | 2 | yes |
+| `tests/native/test_patrolpath.py` | 5 | 5 | yes |
+| `tests/native/test_patrolpathcommand.py` | 5 | 5 | yes |
+| `tests/native/test_physics.py` | 25 | 25 | yes |
+| `tests/native/test_placeexplosivetba.py` | 3 | 3 | yes |
+| `tests/native/test_proxmine.py` | 1 | 1 | yes |
+| `tests/native/test_qtask.py` | 62 | 62 | yes |
+| `tests/native/test_radardish.py` | 3 | 3 | yes |
+| `tests/native/test_radio.py` | 1 | 1 | yes |
+| `tests/native/test_render.py` | 97 | 97 | yes |
+| `tests/native/test_rotatingobject.py` | 3 | 3 | yes |
+| `tests/native/test_scamera.py` | 2 | 2 | yes |
+| `tests/native/test_scameracontrol.py` | 1 | 1 | yes |
+| `tests/native/test_scameralens.py` | 2 | 2 | yes |
+| `tests/native/test_screen.py` | 3 | 3 | yes |
+| `tests/native/test_script.py` | 118 | 118 | yes |
+| `tests/native/test_simpointobj.py` | 3 | 3 | yes |
+| `tests/native/test_simpointobjgenerator.py` | 1 | 1 | yes |
+| `tests/native/test_sortrender.py` | 3 | 3 | yes |
+| `tests/native/test_sound.py` | 82 | 82 | yes |
+| `tests/native/test_sublevel.py` | 4 | 4 | yes |
+| `tests/native/test_sync.py` | 4 | 4 | yes |
+| `tests/native/test_tagitem.py` | 1 | 1 | yes |
+| `tests/native/test_terminal.py` | 7 | 7 | yes |
+| `tests/native/test_transparencylist.py` | 4 | 4 | yes |
+| `tests/native/test_varstring.py` | 3 | 3 | yes |
+| `tests/native/test_vehicle.py` | 80 | 80 | yes |
+| `tests/native/test_virmodel.py` | 2 | 2 | yes |
+| `tests/native/test_weapon.py` | 68 | 68 | yes |
+| `tests/native/test_world.py` | 66 | 66 | yes |
+| `tests/test_abi_analysis.py` | 22 | 22 | no |
+| `tests/test_active_catalog_parity.py` | 2 | 2 | no |
+| `tests/test_all_active_functions.py` | 1 | 2 | yes |
+| `tests/test_all_missions.py` | 2 | 2 | no |
+| `tests/test_boot_sentinels.py` | 3 | 3 | no |
+| `tests/test_coverage_registry.py` | 7 | 7 | no |
+| `tests/test_harness_ret_mask.py` | 5 | 7 | no |
+| `tests/test_igire_assist.py` | 2 | 2 | yes |
+| `tests/test_live_engine_boot.py` | 1 | 1 | yes |
+| `tests/test_modules_igire_style.py` | 4 | 4 | yes |
+| `tests/test_native_instrumentation.py` | 4 | 4 | no |
+| `tests/test_native_inventory.py` | 3 | 3 | no |
+| `tests/test_native_leaf_dispatch.py` | 1 | 1 | no |
+| `tests/test_native_leaf_dispatch_appcontext.py` | 1 | 1 | no |
+| `tests/test_native_leaf_dispatch_batch2.py` | 1 | 1 | no |
+| `tests/test_native_method_logging.py` | 12 | 12 | no |
+| `tests/test_native_mode.py` | 7 | 7 | yes |
+| `tests/test_native_trace.py` | 4 | 4 | no |
+| `tests/test_new_active_functions.py` | 13 | 13 | yes |
+| `tests/test_paramevent_alloc.py` | 1 | 1 | yes |
+| `tests/test_paramtable_oracle.py` | 3 | 4 | yes |
+| `tests/test_player_diagnostics.py` | 8 | 8 | yes |
+| `tests/test_runtime_config.py` | 22 | 22 | yes |
+| `tests/test_script_symboltable.py` | 1 | 4 | yes |
+| `tests/test_source_bridge.py` | 17 | 17 | yes |
+| `tests/test_typed_globals.py` | 4 | 4 | no |
+| `tests/test_unicorn_parity.py` | 1 | 1 | yes |
+| `tests/test_us_catalog_guest_parity.py` | 10 | 13 | no |
+| `tests/test_us_native_batch.py` | 2 | 2 | yes |
+| `tests/test_us_verified_igire.py` | 78 | 87 | yes |
+| `tests/test_verified_native_manifest_coverage.py` | 3 | 3 | no |
+| `tests/test_x87_architecture.py` | 1 | 1 | yes |
+| `tests/test_x87_difftest.py` | 1 | 1 | yes |
+| `tests/test_x87_helpers.py` | 1 | 1 | yes |
+| `tests/test_x87_matrix.py` | 5 | 5 | yes |
+| `tests/test_x87_native_batch.py` | 9 | 9 | yes |
 
-The audit is a name-based inventory: IGI-RE EU addresses or expectations are not
-treated as US evidence. Every dedicated test still executes retail US
-`IGI.EXE` in Unicorn against the active C11 implementation.
-A refined classification of the remaining 272 gap targets is recorded in
-`docs/igire_gap_classification.json` and `docs/GAP_CLASSIFICATION.md`:
-8 targets are DIFFERENTIALLY_TESTED (retail oracle reached via aggregate
-`check_native_file` runs), 65 are PARTIALLY_TESTED (harness-identical against
-the recompiled guest only, never the retail oracle) and 199 are NO_TEST.
+</details>
+
+## Related documents
+
+- `docs/US_VERIFIED_BLOCKED.md` - manifest candidates with no retail comparison, with the reproduction command for each.
+- `docs/igire_reuse_audit.json` / `docs/IGIRE_REUSE_AUDIT.md` - IGI-RE reuse inventory (`tools/audit_igire_reuse.py`).
+- `tests/test_verified_native_manifest_coverage.py` - the gate that fails when a verified manifest entry has no retail differential test.
+
+## Evidence rules applied in this audit
+
+- A pass only counts as *retail differential* evidence when US `IGI.EXE` machine code ran in the Unicorn oracle for that case (`tests/harness.py`, `tests/unicorn_oracle.py`).
+- `tests/emu.py::Emu.diff` compares C11 against this project's own recompiled guest translation (`runtime/src/difftest.c::run_one_diff`). Modules that only use it (`tests/test_us_catalog_guest_parity.py`, `tests/test_active_catalog_parity.py`) are guest-vs-C11 parity and are never counted as retail evidence.
+- Skips, faults and unsupported oracle cases are reported separately and never counted as passes.
+- No EU address or EU expectation is used as US evidence.
+
