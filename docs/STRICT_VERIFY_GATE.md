@@ -396,6 +396,50 @@ else produces a gap that names the native and its status. The gate may not promo
 record -- that is the review lane's decision -- and it may not accept an unpromoted one
 as if the decision had been made.
 
+### The generated-source backstop, and what it does not prove
+
+`check_generated_sources` regenerates `src/` from the committed tree and compares, which
+is the only proof that the bodies the build executes are the bodies a reviewer read. It
+needs the retail executable (the bridge reads call sites out of it), so on a runner
+without the executable it reports **BLOCKED** and the required gate does not see a stale
+or hand-edited tree at all.
+
+`check_generated_markers` is the static scope's substitute, and it is deliberately weaker:
+
+- every `src/<module>/<Name>.c` must carry a `decompiled function <address>` header whose
+  address matches `symbols/symbols.tsv`;
+- every native that is active -- a committed activation hook, or a verified-manifest
+  entry, which certifies the native is live whether or not the hook is still there --
+  must carry its own `rt_native_method_enter(0x<address>u, "<Name>")` line, with the
+  address in the header.
+
+It proves the markers **exist and are self-consistent**. It does not prove they equal
+what the generator would emit: a tree edited to keep every marker intact passes this and
+is still wrong. The check says so in its own PASS line, and the title says "structure
+only, not equality", because a reader who sees PASS is entitled to know which claim was
+made. The must-fail proof is `tests/test_generated_markers.py`: strip the hook line from a
+manifest-certified native and the gate goes red naming the file; restore it and the gate
+returns to green.
+
+### The three-step mutation protocol
+
+A mutation result means nothing until the mutated native is still compiled:
+
+1. the mutated text is still on disk after the build (the configure-time bridge rewrites
+   `src/`, so a mutation can be rewritten back underneath a passing run);
+2. the mutated native is **still active** -- present in `build/gen/src_dispatch.c` and
+   absent from `build/gen/src_native_rejections.json`;
+3. the test fails, and the failure is the comparison you claim to exercise
+   (`eax(mask=…, src=…, retail=…)`), not a missing implementation.
+
+This is not pedantry: a `return 0;` mutation on a native whose return value the mask
+covers is *rejected* by the bridge at `unrecorded-ret-mask-shrink` once the tree is
+reconfigured, so the native leaves the active table and a test that then fails is failing
+on absence rather than on a difference -- and one that passes is passing on the guest.
+Mutate to a wrong-but-non-zero value when the zero form would be rejected, and note that
+`cmake --build` alone does not re-run the bridge: a mutation test that skips the
+reconfigure is testing a table that no longer matches the tree.
+
 ### "The value looked like garbage" is not evidence; the call sites are
 
 A held return value whose retail reading looks meaningless -- `0xAAAAAAAA` on every
