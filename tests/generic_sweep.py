@@ -41,6 +41,17 @@ def recorded_blocked_pairs() -> dict[str, set[int]]:
     return {r["function"]: set(r["seeds"]) for r in load_records() if r.get("blocked_record")}
 
 
+POINTER_BUFFER = 0x4000
+"""Bytes per pointer argument: 256 random bytes then zeroed tail.
+
+The 256 random bytes are the original pattern. The zeroed tail exists because a
+recovered native can scan past the seeded region (the scanned window reaches
++0x3d38 in src/human/HumanAI_InPose.c), and past it the two runs would read
+different garbage. Keeping the tail explicitly zeroed makes that region identical on
+both sides. Sizing is by rule, not per function, so the input stays one shape.
+"""
+
+
 def seed_arguments(fn, seed: int, alloc_buffer) -> list[int]:
     """The sweep's synthetic argument vector for one function and seed.
 
@@ -52,7 +63,8 @@ def seed_arguments(fn, seed: int, alloc_buffer) -> list[int]:
     args = []
     for i in range(fn.nargs):
         if fn.arg_is_ptr & (1 << i):
-            args.append(alloc_buffer(bytes(rng.getrandbits(8) if j % 4 else 0 for j in range(256))))
+            body = bytes(rng.getrandbits(8) if j % 4 else 0 for j in range(256))
+            args.append(alloc_buffer(body + bytes(POINTER_BUFFER - 256)))
         else:
             args.append(rng.randrange(0, 8))
     return args

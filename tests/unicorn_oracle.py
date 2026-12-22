@@ -50,8 +50,15 @@ class UnicornOracle:
 
     def run(self, addr: int, args: list[int], buffers: dict[int, bytes],
             ret_mask: int = 0xFFFFFFFF,
-            fakes: dict[int, tuple[int, int, int]] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
-        res = self._run_impl(addr, args, buffers, ret_mask, fakes)
+            fakes: dict[int, tuple[int, int, int]] | None = None,
+            pages_out: dict[int, bytes] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
+        """Run the retail function and return its result and post-call buffers.
+
+        ``pages_out`` (optional) receives every page the oracle mapped around the
+        buffers, after the call, so a caller can compare the *effects* of both
+        implementations beyond the buffer bytes themselves.
+        """
+        res = self._run_impl(addr, args, buffers, ret_mask, fakes, pages_out)
         try:
             from tests import coverage_registry
             coverage_registry.record_oracle_addr(addr, res[0].status, res[0].detail)
@@ -61,7 +68,8 @@ class UnicornOracle:
 
     def _run_impl(self, addr: int, args: list[int], buffers: dict[int, bytes],
                   ret_mask: int = 0xFFFFFFFF,
-                  fakes: dict[int, tuple[int, int, int]] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
+                  fakes: dict[int, tuple[int, int, int]] | None = None,
+                  pages_out: dict[int, bytes] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
         """fakes: {callee_addr: (nargs, pop_bytes, return_value)}; each call is logged
         and skipped, mirroring igi1's FAKE command."""
         fakes = fakes or {}
@@ -148,4 +156,14 @@ class UnicornOracle:
             esi=uc.reg_read(UC_X86_REG_ESI), edi=uc.reg_read(UC_X86_REG_EDI),
             esp=uc.reg_read(UC_X86_REG_ESP), fcw=uc.reg_read(UC_X86_REG_FPCW), calls=calls)
         out = {a: bytes(uc.mem_read(a, len(d))) for a, d in buffers.items()}
+        if pages_out is not None:
+            # Only pages this run actually mapped: a page the retail code never
+            # touched would be an unmodelled region, and is reported UNSUPPORTED
+            # above rather than silently compared as zeros.
+            for a, data in buffers.items():
+                lo = (a - PAGE) & ~(PAGE - 1)
+                hi = (a + len(data) + PAGE - 1) & ~(PAGE - 1)
+                for page in range(lo, hi, PAGE):
+                    if page in mapped:
+                        pages_out[page] = bytes(uc.mem_read(page, PAGE))
         return res, out
