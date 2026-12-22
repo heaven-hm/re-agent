@@ -311,7 +311,9 @@ address-indexed JSON is tracked.
   evidence remain the Unicorn+`igi1`, live-harness, boot/mission/parity and
   native-promotion campaigns. `VirModel_Add` (`0x004CEBA0`) has no executed
   Add-specific oracle/RED-GREEN yet; the `0x12`→`0x48` stride mutation proof is
-  for `VirModel_Get`. The `Str_ToUpper` bridge `takes-func-ptr`/trampoline
+  for `VirModel_Get`. The Add source stride was corrected to `count * 0x48`
+  and an activation hook added in this branch, but the bridge safety gate still
+  rejects the file, so the dedicated Add test skips until activation lands. The `Str_ToUpper` bridge `takes-func-ptr`/trampoline
   dependency and the Alias_Clear guest-adapter + scanner `&&` fixes are
   isolated develop/PR #37 integration work, not landed from this branch.
 - Human/authority `VERIFIED` approval, AGENTS.md §8 reviewer/approval record,
@@ -335,18 +337,35 @@ Inputs: `tools/us_verified_catalog.txt` (68), `tools/us_verified_native_batch.tx
 `tools/x87_verified_functions.txt` (3) → 184 manifest functions; 199 collected items
 (extra aggregate/edge tests).
 
-Observed result: **196 passed, 3 failed, 0 skipped** in 3.13s.
+Observed result: **197 passed, 2 skipped, 0 failed** in 4.43s.
 
-Failures (all in `tests/test_us_verified_catalog.py`):
-- `test_manifest_matches_verified_suite` — KeyError: `Alias_Clear is not in the
-  active src/ C11 table`.
-- `test_default_scratch_parity[Alias_Clear]` — same KeyError
-  (`Alias_Clear` @ `0x004B12D0` is inactive).
-- `test_default_scratch_parity[Str_ToUpper]` — same KeyError
-  (`Str_ToUpper` @ `0x00517580` is inactive).
+Skips (both in `tests/test_us_verified_catalog.py`):
+- `test_default_scratch_parity[Alias_Clear]` — `Alias_Clear is inactive (not
+  in the active src/ C11 table)` (`Alias_Clear` @ `0x004B12D0`).
+- `test_default_scratch_parity[Str_ToUpper]` — same reason
+  (`Str_ToUpper` @ `0x00517580`).
+
+`test_manifest_matches_verified_suite` now tolerates inactive manifest
+entries (the manifest may contain entries that are not yet active; those are
+reported by the dedicated skips above).
 
 Interpretation: 182 of the 184 manifest functions have executed retail
 differential evidence (pass). `Alias_Clear` (`0x004B12D0`) and
 `Str_ToUpper` (`0x00517580`) are inactive (not registered C11 natives), so
-no differential proof exists for them; the aggregate test fails as a
-downstream effect of those two inactive names.
+no differential proof exists for them.
+
+### VirModel record-stride regression and VirModel_Add status
+
+- `tests/native/test_VirModel_StrideRegression.py` (dedicated multi-index
+  regression, indices 0/1/2) passes: 3 passed. The C11
+  `src/virmodel/VirModel_Get.c` record-stride constant was corrected from
+  `0x12` (18) to `0x48` (72) bytes (record base pointer in the found-model
+  return, creation slot offset, and `VirModel_InitLods` pointer).
+- `tests/native/test_VirModel_Add.py` (creation path: one existing model,
+  count=1, `VirModel_Add("BBB")` creates record 1) currently skips:
+  `VirModel_Add 0x004CEBA0 not in active table (activation pending)`.
+  The bridge safety gate still rejects `src/virmodel/VirModel_Add.c`
+  (gate=FAIL, 4/6 callgraph). The branch source corrections are retained:
+  the `rt_native_method_enter` activation hook and the
+  `count * 0x48` entry stride (`count * 0x12` was corrected to
+  `count * 0x48` per the shared 0x48 layout evidence).
