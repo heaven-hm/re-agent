@@ -11,9 +11,9 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 9,
+  "VERIFIED": 10,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE": 1432,
+  "INSUFFICIENT_EVIDENCE": 1431,
   "BLOCKED": 0,
   "NOT_REVIEWED": 0
  },
@@ -88953,6 +88953,76 @@
    "reasons": [],
    "manual_review": null,
    "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "List_Count",
+   "address": "0x004AF9B0",
+   "module": "list",
+   "source": "src/list/List_Count.c",
+   "signature": "int List_Count(List * list2)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_List_Count.py::test_List_Count_counts_the_chain_below_the_header"
+   ],
+   "test_files": [
+    "tests/native/test_List_Count.py"
+   ],
+   "disassembly": "0x004AF9B0: mov ecx,[esp+4]; xor eax,eax; mov edx,[ecx]; mov ecx,[edx]; test ecx,ecx; je 0x4AF9C5; loop{ mov ecx,[ecx]; inc eax; test ecx,ecx; jne }  ret -- the head node loaded from the list header is not counted, so an n-node chain counts n-1",
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "eflags": false
+   },
+   "fakes": "none: retail loads the header, walks the forward links and returns eax without calling out, so this native is compared whole with no dependency substituted on either side",
+   "defect_fixed": "The recovered body kept the forward link as a host pointer after the first translation (uintPtr1 = (uint32_t *)igi_ptr(*uintPtr1)) while still comparing and dereferencing it as a guest address, so every chain longer than one node dereferenced a host address as guest and the C11 side faulted (src_fault_signal_11 in the differential harness). A one-node chain never entered the loop and passed, which is why the earlier 0-vs-1 observation was read as a counting quirk. The body now keeps guest addresses and translates at each load, matching mov ecx,[ecx].",
+   "mutations": [
+    {
+     "body": "return 0;",
+     "observed": "eax(mask=FFFFFFFF, src=00000000, retail=00000002)",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "intValue2 = 1; (off-by-one start)",
+     "observed": "eax(mask=FFFFFFFF, src=00000003, retail=00000002)",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "pre-fix recovered body (host pointer kept in the chain walk)",
+     "observed": "src_fault_signal_11 on a three-node chain, one-node chain returns 0",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "accepted": true,
+    "review_pending": false,
+    "reviewed_at": "2026-12-22",
+    "review_commit": "3d0d665d6",
+    "test_node": "tests/native/test_List_Count.py::test_List_Count_counts_the_chain_below_the_header",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004AF9B0. The complete body is 8b4c2404 mov ecx,[esp+4]; 33c0 xor eax,eax; 8b11 mov edx,[ecx]; 8b0a mov ecx,[edx]; 85c9 test ecx,ecx; 7407 je 0x4af9c5; then the loop 8b09 mov ecx,[ecx]; 40 inc eax; 85c9 test ecx,ecx; 75f9 jne; c3 ret. The head node loaded from the header is never counted, so an n-node chain counts n-1. Measured through this harness: 1 node -> 0, 2 -> 1, 3 -> 2, 4 -> 3.",
+    "fixture_provenance": "tests/native/test_List_Count.py allocates three real 8-byte nodes, links them forward with a 0xDEADBEEF payload word, and allocates a header holding the first node's guest address, then calls h.check with the header. Each allocated node and the header are registered with the harness, so all of them are compared byte for byte against retail; the test also asserts the chain is unmodified after the count.",
+    "observables": [
+     "eax versus retail (ret_mask 0xFFFFFFFF): the test asserts 2 on a three-node chain",
+     "every node word and the header versus retail"
+    ],
+    "side_effects": [
+     "none: no writes and no callees on either side"
+    ],
+    "test_result": "passed on a from-scratch build of 3d0d665d6 (1696 active). Mutations rerun by the reviewer, each with the mutated body confirmed on disk after the build: return 0 -> eax(src=0, retail=2); off-by-one (return intValue2 + 1) -> eax(src=3, retail=2); the develop pre-fix body -> src_fault_signal_11 on a three-node chain.",
+    "limitations": [
+     "The committed test sweeps one chain length (three nodes). The one-node case the docstring mentions is not asserted in the file, so I measured it separately: retail returns 0 on a one-node chain.",
+     "The empty-body mutation is covered by the return 0 case, which is what an empty int body compiles to."
+    ],
+    "notes": "Reconciles the two earlier notes rather than picking the newer one: retail skips the header node, so a two-node chain is 1 and a three-node chain is 2. The '0 versus retail 1 on a two-node chain' observation was the pre-fix body returning 0, and the pre-fix loop never ran on a one-node chain, which is why it looked like a counting quirk instead of the host-pointer/guest-address fault it was."
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "Regex_ClassHas",
