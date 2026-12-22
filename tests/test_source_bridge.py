@@ -89,6 +89,38 @@ class TestSourceBodySafetyRules(unittest.TestCase):
         ev = self.check("{\n  return **((int32_t **)igi_ptr((uintptr_t)task));\n}", "multi-level-ptr")
         self.assertTrue(ev)
 
+    def test_store_through_pointer_to_pointer_cast_is_rejected(self) -> None:
+        """List_AddHead: an 8-byte host-pointer store into a 4-byte guest slot."""
+        body = (
+            "{\n  int32_t *list;\n  int32_t *node;\n"
+            "  list = (int32_t *)igi_ptr((uintptr_t)task);\n"
+            "  node = (int32_t *)igi_ptr((uintptr_t)(task + 8));\n"
+            "  *((int32_t **)igi_ptr((uintptr_t)((*list + 4)))) = node;\n"
+            "  return 0;\n}"
+        )
+        ev = self.check(body, "guest-store-width")
+        self.assertIn("int32_t **", ev.get("expression", ""))
+
+    def test_store_through_double_deref_pointer_cast_is_rejected(self) -> None:
+        body = "{\n  **((uint32_t **)igi_ptr((uintptr_t)(task + 8))) = task;\n  return 0;\n}"
+        ev = self.check(body, "guest-store-width")
+        self.assertTrue(ev.get("expression"))
+
+    def test_four_byte_store_through_pointer_cast_is_allowed(self) -> None:
+        body = "{\n  *((int32_t *)igi_ptr((uintptr_t)(task + 4))) = (int32_t)task;\n  return 0;\n}"
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
+    def test_eight_byte_scalar_store_is_allowed(self) -> None:
+        body = "{\n  *((int64_t *)igi_ptr((uintptr_t)(task + 8))) = 5;\n  return 0;\n}"
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
+    def test_array_store_of_a_guest_word_is_allowed(self) -> None:
+        body = "{\n  ((int32_t *)igi_ptr((uintptr_t)(task)))[1] = (int32_t)task;\n  return 0;\n}"
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
     def test_host_width_type_is_rejected(self) -> None:
         ev = self.check("{\n  size_t n;\n  n = 4;\n  return (uint32_t)n;\n}", "host-width-type")
         self.assertEqual(ev.get("token"), "size_t")
