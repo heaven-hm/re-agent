@@ -17,5 +17,5 @@ def test_WeaponType_GetAmmoEnum(h, fill: int) -> None:
     # Input: enum storage at 0x0056E218.
     # Expected: the fixed US retail enum pointer 0x0056E218.
     res = h.check("WeaponType_GetAmmoEnum", mem={0x0056E218: bytes([fill]) * 0x20})
-    assert res.retail_eax == 0x0056E218
+    assert res.oracle_eax == 0x0056E218
     assert res.eax == 0x0056E218

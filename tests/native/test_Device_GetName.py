@@ -19,5 +19,5 @@ def test_Device_GetName(h, dev: int) -> None:
     addr = 0x0094372C + dev * 0x8C
     name = (b"device-" + str(dev).encode()).ljust(0x40, b"\0")
     res = h.check("Device_GetName", args=(dev,), mem={addr: name})
-    assert res.retail_eax == addr
+    assert res.oracle_eax == addr
     assert res.eax == addr

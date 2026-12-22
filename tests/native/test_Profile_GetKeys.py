@@ -19,5 +19,5 @@ def test_Profile_GetKeys(h, active: int) -> None:
     # Expected: 0x00BC25BC + active * 0x564 (US retail disassembly at 0x004061C0).
     res = h.check("Profile_GetKeys", mem={0x00BC2384: u32(active)})
     expected = 0x00BC25BC + active * 0x564
-    assert res.retail_eax == expected
+    assert res.oracle_eax == expected
     assert res.eax == expected

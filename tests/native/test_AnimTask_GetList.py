@@ -17,5 +17,5 @@ def test_AnimTask_GetList(h, fill: int) -> None:
     # Input: anim-task list head storage at 0x00A76C28.
     # Expected: the fixed US retail list address 0x00A76C28.
     res = h.check("AnimTask_GetList", mem={0x00A76C28: bytes([fill]) * 0x20})
-    assert res.retail_eax == 0x00A76C28
+    assert res.oracle_eax == 0x00A76C28
     assert res.eax == 0x00A76C28

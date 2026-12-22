@@ -54,4 +54,4 @@ def test_NodeGrid_Release(h, refs: int, x: int, y: int) -> None:
         return g, gx, gy
 
     res = h.check("NodeGrid_Release", setup=setup, check_eax=False)
-    assert res.eax == res.retail_eax
+    assert res.eax == res.oracle_eax

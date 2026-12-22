@@ -33,4 +33,4 @@ def test_RainDynCubeObj_GetHits(h, mask: int) -> None:
         return out, out + 0x20, out + 0x40
 
     res = h.check("RainDynCubeObj_GetHits", setup=setup, check_eax=False)
-    assert res.eax == res.retail_eax
+    assert res.eax == res.oracle_eax

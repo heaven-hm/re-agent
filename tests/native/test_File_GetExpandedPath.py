@@ -17,5 +17,5 @@ def test_File_GetExpandedPath(h, path: bytes) -> None:
     # Input: path buffer contents at 0x00943A18.
     # Expected: the fixed US retail expand buffer pointer 0x00943A18.
     res = h.check("File_GetExpandedPath", mem={0x00943A18: (path + b"\0").ljust(0x100, b"\0")})
-    assert res.retail_eax == 0x00943A18
+    assert res.oracle_eax == 0x00943A18
     assert res.eax == 0x00943A18

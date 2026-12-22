@@ -62,4 +62,4 @@ def test_QCube_FlushCache(h, case) -> None:
         return ()
 
     res = h.check("QCube_FlushCache", setup=setup, check_eax=False)
-    assert res.eax == res.retail_eax
+    assert res.eax == res.oracle_eax

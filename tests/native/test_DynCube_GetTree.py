@@ -50,5 +50,5 @@ def test_DynCube_GetTree(h, category: int, type_index: int, handlers) -> None:
 
     res = h.check("DynCube_GetTree", setup=setup)
     exp = expected(category, handlers)
-    assert res.retail_eax == exp
+    assert res.oracle_eax == exp
     assert res.eax == exp

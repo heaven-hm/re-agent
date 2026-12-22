@@ -30,5 +30,5 @@ def test_Graph_GetNodeSize(h, index: int) -> None:
         return g,
 
     res = h.check("Graph_GetNodeSize", setup=setup)
-    assert res.retail_eax == SIZES[index]
+    assert res.oracle_eax == SIZES[index]
     assert res.eax == SIZES[index]

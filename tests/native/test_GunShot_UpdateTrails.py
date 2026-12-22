@@ -39,4 +39,4 @@ def test_GunShot_UpdateTrails(h, lives) -> None:
         return s,
 
     res = h.check("GunShot_UpdateTrails", setup=setup, check_eax=False)
-    assert res.eax == res.retail_eax
+    assert res.eax == res.oracle_eax
