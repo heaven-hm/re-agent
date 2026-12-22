@@ -854,6 +854,7 @@ def check_zero_argument_tests(root: Path):
                           evidence=evidence)
     new_debt, stale, covered, argument_free, untested = [], [], [], [], []
     covering_source: dict[str, dict] = {}
+    removable: list[str] = []
     for name in sorted(holds):
         if native_parameter_count(root, name) == 0:
             # No argument exists to shape, so the zero-argument form is the only form it
@@ -868,8 +869,16 @@ def check_zero_argument_tests(root: Path):
         if shaped:
             covered.append(name)
             covering_source[name] = shaped[0]
-            if name in names:
+            # A test file that shapes an argument makes a recorded entry stale: the entry
+            # said "no test of this native can fail", and that is no longer true. Shaped
+            # modelled-sweep coverage does NOT invalidate an entry, because the register's
+            # bookkeeping cannot be judged by a rule the base branch does not have yet --
+            # the removal has to be its own change, made under a base that sees the sweep.
+            # The names are still reported, so the removal is one line when someone takes it.
+            if name in names and any(s["kind"] == "test" for s in shaped):
                 stale.append(name)
+            elif name in names:
+                removable.append(name)
             continue
         if not sources:
             # No coverage at all is a different debt: the dedicated-test evidence check owns
@@ -887,6 +896,7 @@ def check_zero_argument_tests(root: Path):
         "held_without_any_test": untested[:20],
         "held_with_a_real_fixture": len(covered),
         "covering_source": covering_source,
+        "removable_now": removable[:20],
         "new": [n for n, _ in new_debt][:20],
         "stale": stale[:20],
     })
@@ -919,6 +929,9 @@ def check_zero_argument_tests(root: Path):
             f"{len(holds)} held native(s), {len(covered)} with a covering test that can fail; "
             f"{total} generated native tests still pass only zeroes (ceiling {ceiling}); "
             f"{len(names)} recorded as zero-blind debt"
+            + (f"; {len(removable)} of them are now covered by a shaped modelled sweep entry "
+               f"and can come off in a follow-up: " + ", ".join(sorted(removable)[:8])
+               if removable else "")
         ),
         evidence=evidence,
     )

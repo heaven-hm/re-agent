@@ -180,9 +180,27 @@ def test_a_zeroed_modelled_sweep_entry_does_not_count(tmp_path, gate):
     assert "modelled sweep" not in check["detail"]
 
 
-def test_a_record_that_the_modelled_sweep_now_covers_must_come_off(tmp_path, gate):
+def test_a_modelled_sweep_covered_entry_is_reported_removable_not_stale(tmp_path, gate):
+    """The register's bookkeeping cannot be judged by a rule the base branch lacks.
+
+    A modelled-sweep entry that now shapes input makes the recorded debt removable, but it
+    must not fail the check: the PR that teaches the checker about the sweep cannot also
+    delete the rows, because the base gate does not know the sweep counts yet. The removal
+    is a follow-up, and the check names the rows so it is one line when someone takes it.
+    """
     root = _root_with_modelled(tmp_path, shaped=True,
                                register=CEILING + "Thing_Held\tknown\n")
+    check = gate.check_zero_argument_tests(root)
+    assert check["status"] == gate.PASS, check["detail"]
+    assert check["evidence"]["removable_now"] == ["Thing_Held"]
+    assert "can come off in a follow-up" in check["detail"]
+
+
+def test_a_shaped_test_file_still_makes_a_recorded_entry_stale(tmp_path, gate):
+    """A real fixture is different: it is visible to the base gate, so removal can be forced."""
+    register = CEILING + "Thing_Held\tknown\n"
+    root = _root(tmp_path, body="{\n  return 0;\n}\n",
+                 test_text=REAL_TEST.format(name="Thing_Held"), register=register)
     check = gate.check_zero_argument_tests(root)
     assert check["status"] == gate.FAIL
     assert "no longer true" in check["detail"]
