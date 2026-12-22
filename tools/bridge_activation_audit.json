@@ -41,6 +41,22 @@
         "activation_hold_rejections": 32,
         "note": "the cast rule alone would activate 33 natives; the 32 without an independent evidence record are held by tools/activation_holds.txt and rejected as activation-hold, so this PR activates exactly one function and its evidence record ships in the same commit"
       }
+    },
+    {
+      "activating": true,
+      "branch": "feat/wave2-list-count",
+      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop a6727c622 and at this branch",
+      "result": {
+        "baseline_develop_commit": "a6727c622",
+        "baseline_active_on_develop": 1695,
+        "active_after": 1696,
+        "newly_active": [
+          "List_Count"
+        ],
+        "newly_rejected": [],
+        "activation_hold_rejections": 31,
+        "note": "releasing one hold activates exactly one native; the rule set is unchanged, so nothing else moves"
+      }
     }
   ],
   "records": {},

@@ -4,7 +4,6 @@
 # `activation-hold`, so it stays on guest code and shows up in the rejection
 # ledger like any other refusal. Release a name only with an independent
 # evidence record in docs/c11_native_independent_review.json.
-
 AIDetector_RemoveSlot no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 AIKickGrenade_End no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 AISetCombat_End no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
@@ -24,6 +23,7 @@ Human_RemoveRefs dedicated test passes against retail but also passes for an emp
 Human_SetAttached no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Human_SetClimbObject no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 List_Count no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+Human_SetGround no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 ParamEnum_Free no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Parse_Statement no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Plane_SaveState no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
