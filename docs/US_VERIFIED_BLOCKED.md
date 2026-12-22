@@ -2159,3 +2159,18 @@ zero passing retail evidence:
   valid arguments). That is a separate piece of work per function, not a sweep tweak.
 - **Repro:** `IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest
   "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_RunHandler-1]" -q`
+
+## DynCube_SendEventLines — 0x004C8130 — BLOCKED
+
+- **Status:** BLOCKED — the recovered C11 body is not an active native, so no retail
+  differential comparison of it exists.
+- **Source:** `src/object/DynCube_SendEventLines.c`.
+- **Why:** the source bridge rejects this function at the `uses-x87` stage, so it has no
+  active native hook and the runtime's differential engine can only reach bridged
+  functions. The pointer-rewind rewrite in this change is mechanical and
+  behaviour-preserving (`A + (-V)` and `A - V` are the same value for integer operands)
+  and `tests/test_recovered_pointer_rewind.py` guards the shape repo-wide, but neither is
+  retail evidence for this function.
+- **Repro:** `python3 -c "import json;print([r for r in
+  json.load(open('build/gen/src_native_rejections.json'))['records'] if r['function'] ==
+  'DynCube_SendEventLines'])"`
