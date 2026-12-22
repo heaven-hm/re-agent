@@ -19,5 +19,5 @@ uint32_t Warning_SetHandler(uint32_t callback)
 {
   rt_native_method_enter(0x004AF880u, "Warning_SetHandler", 1u, (uint64_t)(uint32_t)(callback));
   globalData_00936274 = callback;
-  return 0;
+  return callback;
 }
