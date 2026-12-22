@@ -2,12 +2,12 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "summary": {
   "count": 1102,
-  "with_passing_retail_comparison": 855,
-  "without_passing_retail_comparison": 247,
-  "without_dedicated_test_file": 262,
+  "with_passing_retail_comparison": 860,
+  "without_passing_retail_comparison": 242,
+  "without_dedicated_test_file": 257,
   "classes": {
-   "PARTIALLY_TESTED": 245,
-   "DIFFERENTIALLY_TESTED": 855,
+   "PARTIALLY_TESTED": 240,
+   "DIFFERENTIALLY_TESTED": 860,
    "NO_TEST": 2
   }
  },
@@ -42,10 +42,10 @@
   },
   {
    "name": "AIDetection_Remove",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_ai.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_AIDetection_Remove.py"
   },
   {
    "name": "AIDetection_Shutdown",
@@ -2856,10 +2856,10 @@
   },
   {
    "name": "GunFlame_DeleteHandler",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_weapon.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_GunFlame_DeleteHandler.py"
   },
   {
    "name": "GunHolder_Destroy",
@@ -4747,7 +4747,7 @@
   {
    "name": "ParamBool8_Parse",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
+   "ledger_status": "fault",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_script.py"
   },
@@ -6349,10 +6349,10 @@
   },
   {
    "name": "SoundSysDef_Delete",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_sound.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_SoundSysDef_Delete.py"
   },
   {
    "name": "SoundSys_NewController",
@@ -6461,10 +6461,10 @@
   },
   {
    "name": "Sound_RemoveTask",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_sound.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_Sound_RemoveTask.py"
   },
   {
    "name": "Sound_SetRate",
@@ -6517,10 +6517,10 @@
   },
   {
    "name": "SplinePathGuide_Delete",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_SplinePathGuide_Delete.py"
   },
   {
    "name": "SplinePathGuide_GetParamTable",
