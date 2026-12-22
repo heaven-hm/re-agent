@@ -14,6 +14,19 @@
     "with_pr60_cast_rule_active_after": 1727,
     "with_pr60_cast_rule_active_before": 1730
   },
+  "measurements": [
+    {
+      "activating": false,
+      "branch": "fix/generated-sources-untouched",
+      "measured_with": "python3 tools/gen_src_bridge.py ~/Downloads/IGI/IGI.EXE <out> in throwaway worktrees, at origin/develop and at #60's head with and without the fix",
+      "result": {
+        "develop_tree_active_after": 1694,
+        "develop_tree_active_before": 1694,
+        "note": "this change alters only whether a pruned file keeps a rewrite it was already given; it moves no native into or out of the active set"
+      },
+      "rule": "rejected files are restored, not rewritten"
+    }
+  ],
   "records": {},
   "rejected_by_this_rule": [
     "BoneObj_Load",
