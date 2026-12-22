@@ -1,0 +1,455 @@
+# Strict centralized verification gate (issue #39)
+
+Design note, verification flow, trust boundaries and evidence for
+`tools/igi_verify.py --strict`.
+
+## 1. What this is
+
+A single, deterministic, fail-closed orchestrator that runs the repository's
+**existing** US-retail verification infrastructure and reports one verdict.
+It does **not** add a second emulator, a second manifest parser of record, or a
+parallel test harness. It reuses:
+
+| Existing component | Reused for |
+| --- | --- |
+| `tests/emu.py` (`RETAIL_US_SHA256`, `find_retail_exe`, `verify_retail_sha256`, `find_igi1_binary`) | Retail exe discovery, the explicit US-retail SHA-256 pin, hash validation, built `igi1` discovery (`IGI_EXE` / `IGI1_BIN`). |
+| `tools/verify_sources.py` | Reconstructed source-tree / provenance / declaration consistency. |
+| `pytest` + `tests/harness.py` + `tests/unicorn_oracle.py` + `tests/emu.py` (`Emu`, `UnicornOracle`) | The real original-x86 (Unicorn retail oracle) vs actual C11 (`igi1`) differential, ABI, register, stack-cleanup, memory, call-log and x87 comparisons. `tests/conftest.py` writes `build/reports/test_report.json` and `diff_function_coverage.json`; the gate also records JUnit XML. |
+| `tools/us_verified_catalog.txt`, `tools/us_verified_native_batch.txt`, `tools/x87_verified_functions.txt` | The authoritative verified manifests (AGENTS.md §7). |
+| Existing batch/parity modules `tests/test_us_catalog_guest_parity.py`, `tests/test_us_native_batch.py`, `tests/test_x87_native_batch.py`, `tests/test_active_catalog_parity.py`, `tests/coverage_registry.py` | Manifest loading, parametric differential coverage and registration/parity. |
+
+IGI-RE's `docs/VERIFY.md` / `tests/emu.py` were used as **methodology reference
+only**. No EU-specific addresses, offsets, fixtures or expected values were
+reused; all evidence is US retail v1.0.
+
+## 2. Status vocabulary and exit codes
+
+Per AGENTS.md §9 the gate reports `PASS`, `FAIL`, `SKIPPED`, `UNSUPPORTED`,
+`BLOCKED`, `NOT_IMPLEMENTED`. `SKIPPED`, `BLOCKED`, `UNSUPPORTED` and
+`NOT_IMPLEMENTED` are **never counted as passed** and are listed separately
+with a reason and the exact input required.
+
+`tools/igi_verify.py --strict` is fail-closed with no verdict-bypass flag:
+
+- `0` — every required check actually ran and passed.
+- `1` — a check **failed**: hash mismatch, a failed differential/test run,
+  missing/invalid evidence, an unregistered test, or a tree/manifest/parity
+  violation.
+- `2` — no hard failure, but verification is **incomplete**: a required leg is
+  `BLOCKED`/unavailable (retail exe or built `igi1` missing) or required tests
+  were skipped. Non-zero so an incomplete gate can never be mistaken for a pass.
+- `3` — gate usage/internal error.
+
+Path/test-selection overrides (`--root`, `--exe`, `--igi1`, `--manifests`,
+`--pytest-targets`, `--report`) are dependency-injection hooks for hermetic
+self-tests and focused re-runs. They never override the production trusted
+hash pin and never turn a failure or blocked run into a pass.
+
+## 3. Checks
+
+Core legs (counted in the verdict): `exe_identity`, `igi1_build`,
+`tree_sources`, `manifests`, `registration`, `manifest_retail_evidence`,
+`differential`. Specialist availability (`qvm`, `ilff`) is reported in its own
+section and is not folded into the passed count.
+
+- **exe_identity** — locate the retail exe (`IGI_EXE`, `IGI_DIR`/`IGI_PATH`,
+  `~/Downloads/IGI/IGI.EXE`, `gamedata/`, `build/CMakeCache.txt`) and hash it
+  against the pinned `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
+  (the repo's existing pin in `tests/emu.py` / `build_igi.sh`; not invented).
+  Found-but-wrong-hash is a hard `FAIL`; not-found is `BLOCKED` with the exact
+  path/input needed.
+- **manifests / evidence** — parse the existing `0xADDR Name source.c [# comment]`
+  format; reject malformed/incomplete records, missing source files, bad
+  addresses/names, and duplicate addresses across the union (dedup, issue #38).
+- **registration** — every manifest row must have either a dedicated
+  `tests/native/test_<Name>.py` file or an existing parametric batch loader
+  (`MANIFEST_LOADERS`). Rows with neither are `FAIL`. This leg counts test
+  wiring only: its evidence carries `count_kind:
+  registration(test wiring only)` and `registration_count`, and it is never an
+  oracle-backed inventory figure.
+- **manifest_retail_evidence** — every verified-manifest entry must have at
+  least one **passing US retail x86-vs-C11 comparison recorded by the harness**
+  (`build/reports/diff_function_coverage.json`, written by `tests/conftest.py`
+  from the `Harness.check`/`UnicornOracle` path), or be explicitly recorded
+  `BLOCKED` with a reason in `docs/US_VERIFIED_BLOCKED.md`. An entry with
+  neither is a hard `FAIL`; a `BLOCKED` entry is excluded from the verified
+  count and leaves the leg `BLOCKED`; when the ledger is missing or predates
+  the run the leg is `BLOCKED` (evidence has to be recorded by this run, never
+  quoted from an older artifact). Its evidence
+  carries `count_kind: retail_differential` and `verified_count`, kept in
+  separate labelled fields from the registration count so a registration number
+  can never be quoted as oracle-backed coverage. This closes the reachable
+  false positive where `manifests` and `registration` were green while an entry
+  had no retail comparison at all; `tests/test_igi_verify_gate.py` proves it
+  with a negative test that drives a green differential leg with an unbacked
+  entry and asserts exit 1.
+- **differential** — with exe + `igi1` available, run the real pytest suite
+  (default `tests/`; or `--pytest-targets`) and parse JUnit + the conftest JSON
+  ledgers. Failures/errors → `FAIL`; unexpected skips → `BLOCKED` (skips are not
+  passes); all green → `PASS`. Without exe/`igi1` the live leg is `BLOCKED`, not
+  silently skipped.
+- **specialists** — QVM tooling/tests are present and run via the normal pytest
+  leg (`tests/modules/test_qvm.py`, `tests/native/test_QvmAsm_ParseHex.py`,
+  `tests/native/test_AppContext_GetQvmOnly.py`, `src/qtask/Qvm_*.c`). ILFF has
+  **no** tool, test or fixture in the tree (only symbol/string references in
+  `symbols/symbols.tsv`, `src/globals.h`, `src/core/DebugText_Init.c`), so it is
+  reported `UNSUPPORTED` with the required input — never silently passed.
+
+## 4. Commands
+
+```sh
+# Gate self-tests (hermetic; no retail exe / igi1 needed) — CI runs this hard:
+python3 -m pytest tests/test_igi_verify_gate.py -q
+
+# Full strict gate on a machine with the US retail exe + a built igi1:
+export IGI_EXE="$HOME/Downloads/IGI/IGI.EXE"          # or your IGI.EXE path
+export IGI1_BIN="$PWD/build/igi1"                     # or an existing build/igi1
+python3 tools/igi_verify.py --strict                 # full tests/ regression
+python3 tools/igi_verify.py --strict \
+  --pytest-targets tests/test_us_native_batch.py \
+  --report build/reports/igi_verify_report.json      # focused real run
+
+# Build igi1 if needed (exe required at configure time for code generators):
+cmake -S . -B build -G Ninja -DIGI_EXE="$IGI_EXE" && cmake --build build --parallel
+```
+
+## 5. Evidence from this implementation (branch `feat/strict-verification-gate`)
+
+Base: `develop` `e3f700903f1489c65aef3cfd024cc4ff88fed634` (worktree
+`/Users/haseeb-mir/Documents/Code/project-igi-reversed-verify-gate`).
+
+- Gate self-tests: **9 passed** (`tests/test_igi_verify_gate.py`), covering
+  valid records, parse/duplicate rejection, batch/dedicated registration, and
+  real CLI subprocess negatives: wrong hash → exit 1, missing evidence/source →
+  exit 1, unregistered test → exit 1, failed differential test → exit 1, and
+  unavailable exe/igi1 → exit 2 `BLOCKED` distinct from pass.
+- Live real run (`IGI_EXE=~/Downloads/IGI/IGI.EXE`,
+  `IGI1_BIN=<main-worktree>/build/igi1`, target `tests/test_us_native_batch.py`):
+  **final result `VERDICT: PASS (exit 0)`, 6/6 core checks green**:
+  - exe identity `PASS` — real exe SHA-256 `dea34892…915a01` matches the pin.
+  - igi1 `PASS`; `tree_sources` `PASS` (`verify_sources.py` rc=0).
+  - manifests `PASS` — **184 unique** entries (68 catalog + 113 native batch +
+    3 x87), sources present, no duplicates.
+  - registration `PASS` — **184/184** (55 dedicated test files on this develop
+    snapshot; all 184 batch-loader covered).
+  - differential `PASS` — **114 passed, 0 failed, 0 skipped** (113 retail-x86
+    Unicorn-vs-C11 cases + the active-count test).
+  - QVM `INTEGRATED`; ILFF `UNSUPPORTED` (reported distinctly, never passed).
+
+### Tree debt the gate caught and this branch resolved (without weakening)
+
+The first live gate run correctly fail-closed with `tree_sources` `FAIL`
+(exit 1) on a pre-existing committed develop condition (`e3f700903`, unchanged
+through `30f569517`; no uncommitted edits in the main checkout). The gate
+caught real checker/source debt rather than a game-code mismatch, and it was
+fixed on this isolated branch so the strict gate is genuinely green:
+
+- `_Static_assert` (77 uses) is a C11 declaration keyword, not an external
+  call — added to the checker's `KEYWORDS`.
+- `US_LIST_INIT` and `US_PROFILE_KEYS_BASE` are project preprocessor macros
+  (defined in `src/human/HumanAI_Init.c` and `src/core/Profile_GetKeys.c`);
+  the checker now scans real `#define` names under `src/**/*.[ch]` and resolves
+  them instead of reporting them as unresolved externals. No internal name was
+  added to the `EXTERNAL_CALLS` allowlist.
+- Two genuine 2-char locals were renamed, behavior-preserving:
+  `Device_New.c` `id`→`deviceId`, `ParamString_Size.c` `ch`→`cursorChar`.
+- `GraphStream_AddHandler.c`'s `fn` is **not** a local: it is the recovered
+  guest struct field at offset `0x10` (with an `offsetof` ABI assertion). The
+  checker's body extraction previously split at the first `{`, which for files
+  with a preceding `typedef struct` scanned guest struct members as if they
+  were function locals. The checker now locates the recovered function
+  signature and brace-balances to its real body, so struct/union members are no
+  longer mis-classified; the guest ABI field and its layout were left untouched.
+
+Non-weakening proof: with the two renames temporarily reverted (`git stash` of
+only those working-tree edits in this isolated worktree), the corrected
+checker still exits 1 and reports `short local name 'id'` and `'ch'`, while
+`fn`/`_Static_assert`/`US_LIST_INIT`/`US_PROFILE_KEYS_BASE` no longer
+false-positive. Restoring the renames returns `verify_sources.py` to rc=0 and
+the live gate to exit 0. The short-name regex, thresholds and external
+allowlist were not relaxed; the checker was made more accurate.
+`tools/verify_sources.py` is shared verification infrastructure (AGENTS.md
+§10); this change lives only on `feat/strict-verification-gate` and should be
+coordinated at PR/integration.
+
+Separately, `.github/workflows/verify.yml` on develop contained committed
+unresolved `git stash pop` conflict markers (`<<<<<<< Updated upstream` /
+`>>>>>>> Stashed changes`, formerly lines 135/137/149) that made the workflow
+invalid YAML. This branch resolves them as a **union** (both additive
+`tests/native/` lists, 12 files, all present) and adds `tools/igi_verify.py`
+and `tests/test_igi_verify_gate.py` to the syntax-check list.
+
+## 6. CI and branch protection
+
+New workflow `.github/workflows/strict-verify.yml`, job `gate`
+(`name: strict-gate`), stable check context **`strict-verify / strict-gate`**.
+First-party actions are full-SHA pinned (same pins as `verify.yml`:
+`actions/checkout@11d5960a…`, `actions/setup-python@a26af69b…`).
+
+- Gate self-tests run as a hard step on every PR/push (portable, no exe).
+- The retail exe is located via `IGI_EXE` or `~/Downloads/IGI/IGI.EXE`; when
+  present, `igi1` is built and the full gate runs.
+- Gate step policy: `rc=0` pass; `rc=1` real failure → job fails (no bypass);
+  `rc=2` missing proprietary exe/igi1 environmental block → loud
+  `::warning::` + JSON/step-summary report and initially report-only/non-blocking
+  (issue #39 explicitly allows report-only CI initially). `BLOCKED` is never a
+  pass and the strict command still exits non-zero; the report-only leniency
+  exists only at the public-CI orchestration layer for the missing-exe case.
+
+**Branch protection is NOT configured or verified.** Do not claim it is active.
+To make differential verification a required merge gate: (1) provide a
+protected runner/secret with the US retail `IGI.EXE` and a built `igi1`
+(eliminates the rc=2 public-CI block), (2) clear the develop `tree_sources`
+baseline debt so rc=1 is not pre-existing, (3) remove the rc=2 report-only
+handler, then (4) mark `strict-verify / strict-gate` a required status check.
+
+## 7. Known limitations
+
+- PR #37 (`test/verified-c11-native-suite`, open/unmerged) adds 143 dedicated
+  per-function test files and a manifest-coverage test. On develop those are
+  not present; live coverage here is the existing parametric batch/parity
+  suites (184 manifest entries). This branch does not merge PR #37.
+- The live evidence used the bounded `tests/test_us_native_batch.py` target for
+  a deterministic real run; the gate default (`--strict`, no target) runs the
+  full `pytest tests/` regression (including the exhaustive active-catalog
+  parity and live-engine tests) on a protected exe+igi1 runner.
+- Public CI has no retail exe, so the live differential leg is `BLOCKED`
+  (report-only) there; portable static legs and gate self-tests still run.
+- ILFF specialist verification is `UNSUPPORTED` until tooling/fixtures exist.
+- `docs/` is gitignored; this note is force-added (`git add -f`).
+
+## 8. Kuna static evidence index (independent decompiler cross-check)
+
+`tools/import_kuna_evidence.py` imports a completed
+[Kuna](https://github.com/) `kuna decompile-project` export of the pinned retail
+`IGI.EXE` into the deterministic, committed index `tools/kuna_evidence.json`.
+This is an **independent static decompilation** cross-check alongside the
+Ghidra/Binary Ninja provenance, the Unicorn+x86/`igi1` differential suite, and
+the live/runtime campaigns. It does not replace any of them.
+
+### Verified export (real run, retail `IGI.EXE`)
+
+- Executable SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`,
+  1,384,448 bytes, PE `x86:LE:32:windows`, entry `0x4a50f5`, `WinMain 0x48f530`.
+- Kuna CLI `1.1023` (`/Users/haseeb-mir/.local/bin/kuna`, native Mach-O; no
+  supported Python module/SDK — automation is the CLI JSON/project export).
+- `kuna functions --summary --json`: **5848** enumerated functions.
+- `kuna decompile-project IGI.EXE --stream --jobs auto -o <dir>`:
+  **5720** code functions streamed — **5713 decompiled, 7 failed**; code
+  95.6% lifted / 95.6% decompiled of 1,246,006 bytes; exit 0.
+- Export layout (single-file): `IGI.EXE.c` (`// Function: <name> @ <addr>`
+  blocks; failures as `(error: ...)` header comments), `IGI.EXE.h`,
+  `IGI.EXE.asm`, `index.jsonl` (`{seq,name,addr,size,c_offset,c_len,error}`),
+  `README.md`. `index.jsonl` is the address→block-offset index; `c_offset/c_len`
+  slice `IGI.EXE.c` exactly. This Kuna version records failures in the `error`
+  field / `(error: ...)` comment, not the older `// $VF: Couldn't be decompiled`
+  token.
+
+**The 7 preserved failures are all `Jumptable destination not linked`**
+(unresolved jump-table / indirect-dispatch functions), with valid error blocks:
+`0x4af9d0 sub_4af9d0`, `0x517260 sub_517260`, `0x4afab1`, `0x4afb04`,
+`0x4afc02`, `0x4afc16`, `0x4afdaa`. They are recorded as Kuna `failed` /
+evidence `INCONCLUSIVE` — never dropped, never counted as decompiled success.
+
+### Denominators are intentionally different
+
+Do **not** equate these counts: Kuna enumerated **5848** (incl. library/thunks),
+project code set **5720**, Ghidra/Binary Ninja symbols **5734** / recovered
+source files **5724** (`verify_sources.py`: 5459 named, 275 unresolved, 102
+modules), bridge-active source list **1693**, and US differential-verified
+manifests **184** (`us_verified_catalog.txt` 68 + `us_verified_native_batch.txt`
+113 + `x87_verified_functions.txt` 3). Decompiled-function count is not verified-C11 count.
+
+### Evidence status semantics (no promotion)
+
+Each established retail→C11 manifest mapping gets one evidence status in
+`kuna_evidence.json`:
+
+- `VERIFIED_STATIC` — Kuna produced a decompiled body for the exact retail
+  address and the index/block hashes validate. **Static only.**
+- `INCONCLUSIVE` — Kuna analysis failed/partial for that function (e.g. the 7
+  jumptable failures); no successful static body.
+- `NOT_ANALYSED` — no exact Kuna function-start record / mapping established;
+  no source path or mapping is invented.
+
+`VERIFIED_STATIC` can **never** be promoted to `VERIFIED_DIFFERENTIAL`
+(observed Unicorn x86-vs-`igi1` C11 execution) or `VERIFIED_RUNTIME`
+(live/boot; hybrid ≠ strict-native). Those require their own real evidence.
+The importer joins the 184 verified manifests to Kuna records by normalized
+retail address only; on the completed export it found **158 `VERIFIED_STATIC`**
+and **26 `NOT_ANALYSED`**, with 0 duplicate addresses, 0 invalid slices and 0
+header mismatches.
+
+### Gate enforcement (`tools/igi_verify.py`)
+
+`check_kuna_evidence` validates the committed deterministic index
+`tools/kuna_evidence.json` in every environment (public CI has no exe/raw
+export): schema `igi.kuna_evidence/1`, pinned exe SHA-256, non-empty Kuna
+version/source revision, streamed/failed count consistency, duplicate
+addresses, decompiled-block hashes, preserved failures, mapping-status
+legality, and illegal static→differential/runtime promotion. Present-but-invalid
+or stale evidence is a hard `FAIL` (exit 1). The raw multi-GB export / retail
+exe byte re-hash is an optional owner/local depth via `--kuna-export-dir`; when
+that tree is absent the raw reverification sub-result is explicitly
+`UNSUPPORTED`/`BLOCKED` (needed input reported) — the committed index hashes are
+the preserved evidence, and raw bytes are not silently claimed as re-verified.
+Absent index file → `UNSUPPORTED` (never a silent PASS). Hermetic synthetic
+tests in `tests/test_igi_verify_gate.py` cover valid PASS plus malformed JSON,
+wrong exe SHA, schema mismatch, duplicate addresses, missing block hash,
+failure not preserved, illegal runtime promotion, invalid mapping status, and
+absent-index `UNSUPPORTED` — no Kuna install, exe, or network.
+
+### Regenerate (owner/local long export; not public CI)
+
+```
+kuna decompile-project "$HOME/Downloads/IGI/IGI.EXE" --stream --jobs auto \
+  -o /Users/haseeb-mir/Documents/Code/igi-kuna-retail-f3a50cdd1
+python3 tools/import_kuna_evidence.py \
+  --export-dir /Users/haseeb-mir/Documents/Code/igi-kuna-retail-f3a50cdd1 \
+  --exe "$HOME/Downloads/IGI/IGI.EXE" \
+  --manifests tools/us_verified_catalog.txt tools/us_verified_native_batch.txt tools/x87_verified_functions.txt \
+  --output tools/kuna_evidence.json \
+  --source-revision "$(git rev-parse HEAD)" --kuna-version 1.1023
+```
+
+Do not hand-edit `tools/kuna_evidence.json`; it is generated and deterministic
+(sorted keys). Commit the regenerated index + importer together. The raw export
+directory is large and lives outside every git worktree; only the hashed,
+address-indexed JSON is tracked.
+
+### Remaining Kuna/verification limitations
+
+- The 7 `Jumptable destination not linked` functions are preserved failures,
+  not resolved; jump-table/indirect-dispatch recovery is an upstream Kuna/RE
+  limitation. The 26 manifest addresses with no exact Kuna function-start
+  record are `NOT_ANALYSED` (thunks/naming/jumptable/merge differences) — no
+  mapping is fabricated.
+- Kuna is an independent decompiler cross-check, **not** proof of semantic
+  equivalence; differential (`VERIFIED_DIFFERENTIAL`) and live/runtime
+  (`VERIFIED_RUNTIME`, strict-native `Crt_WinMainStartup`/`AppMain_WinMain`)
+  evidence remain the Unicorn+`igi1`, live-harness, boot/mission/parity and
+  native-promotion campaigns. `VirModel_Add` (`0x004CEBA0`) has no executed
+  Add-specific oracle/RED-GREEN yet; the `0x12`→`0x48` stride mutation proof is
+  for `VirModel_Get`. The Add source stride was corrected to `count * 0x48`
+  and an activation hook added in this branch, but the bridge safety gate still
+  rejects the file, so the dedicated Add test skips until activation lands. The `Str_ToUpper` bridge `takes-func-ptr`/trampoline
+  dependency and the Alias_Clear guest-adapter + scanner `&&` fixes are
+  isolated develop/PR #37 integration work, not landed from this branch.
+- Human/authority `VERIFIED` approval, AGENTS.md §8 reviewer/approval record,
+  and repository-admin branch protection remain external/pending; AI
+  sub-review and green portable CI are not human approval, and report-only
+  public CI is not a retail differential or strict-native pass.
+
+### 184-function campaign (US retail IGI.EXE oracle + guest-vs-C11 catalog parity)
+
+Command (retail exe pinned SHA-256
+`dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`;
+`igi1` from the local build):
+
+```sh
+export IGI_EXE=/Users/haseeb-mir/Downloads/IGI/IGI.EXE
+export IGI1_BIN=/Users/haseeb-mir/Documents/Code/project-igi-reversed/build/igi1
+python3 -m pytest tests/test_us_native_batch.py tests/test_us_catalog_guest_parity.py tests/test_x87_native_batch.py -q
+```
+
+Reference side per module (developed on PR #43, commit `7745c9d7f`):
+`tests/test_us_native_batch.py` (113 rows) and `tests/test_x87_native_batch.py`
+(3 rows) drive the original US retail x86 in the Unicorn oracle and are real
+retail-differential evidence; `tests/test_us_catalog_guest_parity.py` (68 rows,
+formerly `tests/test_us_verified_catalog.py`) compares the C11 body against this
+project's own recompiled guest translation and is **guest-vs-C11 parity, not
+retail-differential evidence**. The figures below are the pre-merge record and
+are left as observed.
+
+Inputs: `tools/us_verified_catalog.txt` (68), `tools/us_verified_native_batch.txt` (113),
+`tools/x87_verified_functions.txt` (3) → 184 manifest functions; 199 collected items
+(extra aggregate/edge tests).
+
+Observed result: **197 passed, 2 skipped, 0 failed** in 4.43s.
+
+Skips in the record above (both in the module now named
+`tests/test_us_catalog_guest_parity.py`; they no longer occur on the merged
+tree because develop activated both natives):
+- `test_default_scratch_parity[Alias_Clear]` — `Alias_Clear is inactive (not
+  in the active src/ C11 table)` (`Alias_Clear` @ `0x004B12D0`).
+- `test_default_scratch_parity[Str_ToUpper]` — same reason
+  (`Str_ToUpper` @ `0x00517580`).
+
+The two skips above are a pre-merge record: develop activated both natives
+(`dd200a87c`), so on the merged tree `tests/test_us_catalog_guest_parity.py`
+compares every manifest row, and its exact manifest-equals-compared assertion
+holds without the inactive-entry tolerance the branch once carried.
+
+### Merged-tree status (develop@`03a353f4f` + this branch)
+
+Measured after rebuilding the bridge from scratch (`gen_src_bridge:
+active=1692`) and `igi1` (5824/5824 steps), with the US retail exe pinned at
+SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`:
+
+```
+$ python3 -m pytest tests/ -q
+7249 passed, 1477 skipped, 17 subtests passed
+```
+
+No failures. The 1478 skips are fixture/engine-state blocks, not passes: 833
+`igi1 faulted on synthetic input: signal_10`, 85 other `signal_*` synthetic
+faults, 79 Unicorn `UC_ERR_READ_UNMAPPED` / `UC_ERR_INSN_INVALID` /
+`UNSUPPORTED touched unmodelled memory` blocks, 11 catalog-rejected
+`Qvm_Op*` entries, and the `SectorObject_Create` BLOCKED record below.
+
+Runtime ledger (`build/reports/diff_function_coverage.json`; single session
+with `tests/test_coverage_registry.py` excluded because that module still
+calls `cov.reset()` bare at two sites and truncates the session ledger when it
+runs last — a develop-side artifact bug, not a gate regression):
+
+```
+active 1692 | oracle_verified 1425 | harness_identical 68 | fault 199
+| mismatch 0 | not_tested 0
+```
+
+`tools/us_verified_catalog.txt` now holds 67 rows (68 minus
+`SectorObject_Create`); all 67 are `oracle_verified` through their dedicated
+Unicorn tests. The legacy parity module `tests/test_us_catalog_guest_parity.py`
+itself remains guest-vs-C11 only and is never retail evidence on its own.
+`SectorObject_Create` (0x004DDF60) stays out of every verified manifest and is
+recorded BLOCKED in `docs/US_VERIFIED_BLOCKED.md`; it appears in no verified
+count.
+
+`fault` (199) is a synthetic-input src-phase fault bucket, distinct from
+`mismatch` (0); it is not counted as verified anywhere.
+
+Live gate on this tree (`IGI_EXE=~/Downloads/IGI/IGI.EXE python3
+tools/igi_verify.py --strict`, exit 2):
+
+```
+[PASS] exe_identity | igi1_build | tree_sources | manifests | registration
+[PASS] manifest_retail_evidence  183/183 verified-manifest entries carry at
+       least one passing US retail x86-vs-C11 comparison recorded in
+       build/reports/diff_function_coverage.json
+[PASS] kuna_evidence (STATIC only)
+[BLOCKED] differential  7249 passed, 1477 skipped/blocked
+counts: 7 passed, 0 failed, 1 blocked (of 8 core checks)
+```
+
+The overall verdict stays BLOCKED, not PASS, because 1477 differential cases
+are fixture/engine-state skips and this branch's policy is that a skip is never
+a pass. That is pre-existing behaviour of the differential leg on the full
+suite, unchanged here; the per-entry retail evidence leg above is the new
+guarantee that no manifest entry is counted verified without a recorded
+comparison.
+
+### VirModel record-stride regression and VirModel_Add status
+
+- `tests/native/test_VirModel_StrideRegression.py` (dedicated multi-index
+  regression, indices 0/1/2) passes: 3 passed. The C11
+  `src/virmodel/VirModel_Get.c` record-stride constant was corrected from
+  `0x12` (18) to `0x48` (72) bytes (record base pointer in the found-model
+  return, creation slot offset, and `VirModel_InitLods` pointer).
+- `tests/native/test_VirModel_Add.py` (creation path: one existing model,
+  count=1, `VirModel_Add("BBB")` creates record 1) currently skips:
+  `VirModel_Add 0x004CEBA0 not in active table (activation pending)`.
+  The bridge safety gate still rejects `src/virmodel/VirModel_Add.c`
+  (gate=FAIL, 4/6 callgraph). The branch source corrections are retained:
+  the `rt_native_method_enter` activation hook and the
+  `count * 0x48` entry stride (`count * 0x12` was corrected to
+  `count * 0x48` per the shared 0x48 layout evidence).
