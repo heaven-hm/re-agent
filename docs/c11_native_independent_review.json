@@ -182210,6 +182210,901 @@
    "reasons": [],
    "manual_review": null,
    "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "GunFlame_DeleteHandler",
+   "address": "0x004776A0",
+   "module": "weapon",
+   "source": "src/weapon/GunFlame_DeleteHandler.c",
+   "signature": "void GunFlame_DeleteHandler(GunPart * gunPart)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_GunFlame_DeleteHandler.py::test_GunFlame_DeleteHandler",
+    "tests/native/test_weapon.py::test_src_weapon_GunFlame_DeleteHandler",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[weapon/GunFlame_DeleteHandler-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[weapon/GunFlame_DeleteHandler-2]",
+    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_weapon_and_ammo_subsystem_parity",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_GunFlame_DeleteHandler.py",
+    "tests/native/test_weapon.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_modules_igire_style.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_GunFlame_DeleteHandler.py::test_GunFlame_DeleteHandler": "handwritten",
+    "tests/native/test_weapon.py::test_src_weapon_GunFlame_DeleteHandler": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[weapon/GunFlame_DeleteHandler-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[weapon/GunFlame_DeleteHandler-2]": "generic_sweep",
+    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_weapon_and_ammo_subsystem_parity": "handwritten",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_GunFlame_DeleteHandler.py"
+    ],
+    "watch": [
+     "tests/native/test_GunFlame_DeleteHandler.py"
+    ],
+    "direct_check": [
+     "tests/native/test_GunFlame_DeleteHandler.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_GunFlame_DeleteHandler.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_modules_igire_style.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 5,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 3,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "src_fault_signal_11",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004776A0: GunFlame_DeleteHandler"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/weapon/GunFlame_DeleteHandler.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "7 nodes in 6 files (6 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 13"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "d03c23603",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_GunFlame_DeleteHandler.py::test_GunFlame_DeleteHandler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004776A0: 8b442404 mov eax,[esp+4]; 50 push eax; e8b6210600 call 0x004D9860 (Camera_GetListeners, whose whole body is a19046a500 mov eax,[0x00A54690]; c3 ret); 50 push eax; e810a10400 call 0x004C17C0; 83c408 add esp,8; c3 ret. So the list comes from the camera listener global and the entry is the unmodified argument.",
+    "fixture_provenance": "tests/native/test_GunFlame_DeleteHandler.py points 0x00A54690 at a real QTaskList at 0x00B00000 with distinct entries and 0xC0FFEE00 padding and passes the node address as the only argument. Five cases place the node first, last, in the middle of three, and first and second of two. The C11 side, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
+    "observables": [
+     "the 0x00A54690 global word versus retail",
+     "list.count and all eight list.items entries after the call versus retail",
+     "watched span 0x00B00000..+0x30 byte for byte versus retail"
+    ],
+    "side_effects": [
+     "writes the count word and the vacated slot of the camera listener list; no other memory"
+    ],
+    "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5, and the test fails when the shared QTaskList_Remove is mutated (checked with two mutants).",
+    "limitations": [
+     "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop.",
+     "Camera_GetListeners is a one-instruction global read, so the list identity is pinned by the fixture's global word rather than by a deeper chain."
+    ],
+    "notes": "The recovered body keeps a decompiler local 'param' that the retail code does not need; it is unused and has no behavioural effect. The docstring in the test named src/ai/ for this file; the source lives at src/weapon/GunFlame_DeleteHandler.c, which I corrected on this branch.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AIDetection_Remove",
+   "address": "0x004896A0",
+   "module": "ai",
+   "source": "src/ai/AIDetection_Remove.c",
+   "signature": "void AIDetection_Remove(void * dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIDetection_Remove.py::test_AIDetection_Remove",
+    "tests/native/test_ai.py::test_src_ai_AIDetection_Remove",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[ai/AIDetection_Remove-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[ai/AIDetection_Remove-2]",
+    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_AIDetection_Remove.py",
+    "tests/native/test_ai.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_modules_igire_style.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIDetection_Remove.py::test_AIDetection_Remove": "handwritten",
+    "tests/native/test_ai.py::test_src_ai_AIDetection_Remove": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[ai/AIDetection_Remove-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[ai/AIDetection_Remove-2]": "generic_sweep",
+    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems": "handwritten",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AIDetection_Remove.py"
+    ],
+    "watch": [
+     "tests/native/test_AIDetection_Remove.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIDetection_Remove.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AIDetection_Remove.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_modules_igire_style.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 5,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 3,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "src_fault_signal_11",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004896A0: AIDetection_Remove"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIDetection_Remove.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "7 nodes in 6 files (6 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 13"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "d03c23603",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_AIDetection_Remove.py::test_AIDetection_Remove",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004896A0: 8b442404 mov eax,[esp+4]; 8b0dc08a5c00 mov ecx,[0x005C8AC0]; push eax; push ecx; e80f810300 call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x005C8AC0 holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.",
+    "fixture_provenance": "tests/native/test_AIDetection_Remove.py::test_AIDetection_Remove seeds the 0x005C8AC0 global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
+    "observables": [
+     "the 0x005C8AC0 global word versus retail",
+     "list.count and all eight list.items entries after the call versus retail",
+     "watched span 0x00B00000..+0x30 byte for byte versus retail"
+    ],
+    "side_effects": [
+     "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
+    ],
+    "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
+    "limitations": [
+     "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
+     "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
+    ],
+    "notes": "Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x005C8AC0, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "QTaskList_Remove",
+   "address": "0x004C17C0",
+   "module": "qtask",
+   "source": "src/qtask/QTaskList_Remove.c",
+   "signature": "void QTaskList_Remove(QTaskList * qTaskList, void * dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_QTaskList_Remove.py::test_QTaskList_Remove",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/QTaskList_Remove-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/QTaskList_Remove-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_QTaskList_Remove.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_QTaskList_Remove.py::test_QTaskList_Remove": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/QTaskList_Remove-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/QTaskList_Remove-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_QTaskList_Remove.py"
+    ],
+    "watch": [
+     "tests/native/test_QTaskList_Remove.py"
+    ],
+    "direct_check": [
+     "tests/native/test_QTaskList_Remove.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_QTaskList_Remove.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 9,
+     "diff_different": 0,
+     "diff_fault": 4,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 9,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "signal_14",
+    "verified_cases": 9
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004C17C0: QTaskList_Remove"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/QTaskList_Remove.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "5 nodes in 4 files (4 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 13"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 9"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "d03c23603",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_QTaskList_Remove.py::test_QTaskList_Remove",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C17C0, the smallest complete body: 004c17c0 push esi; 004c17c1 mov esi,[esp+8]; 004c17c5 xor eax,eax; 004c17c7 push edi; 004c17c8 mov ecx,[esi]; 004c17ca test ecx,ecx; 004c17cc jle 0x4c17e1; 004c17ce mov edi,[esp+0x10]; 004c17d2 lea edx,[esi+8]; 004c17d5 cmp [edx],edi; 004c17d7 je 0x4c17f0; 004c17d9 inc eax; 004c17da add edx,4; 004c17dd cmp eax,ecx; 004c17df jl 0x4c17d5; 004c17e1 push 0x547f08; 004c17e6 call 0x004AF7B0; add esp,4; jmp 0x4c17ee (self-loop); 004c17f0 dec ecx; pop edi; mov [esi],ecx; mov ecx,[esi+ecx*4+8]; mov [esi+eax*4+8],ecx; pop esi; ret. So retail walks list->items[] from list+8 comparing each entry against the argument (index in eax, signed bound on the count at [list]), and on a match stores count-1 at [list] and copies the element at index count-1 into the matched slot. The C11 body does exactly that, and its not-found path is the same 'Error_Show(0x00547F08) then spin' shape.",
+    "fixture_provenance": "tests/native/test_QTaskList_Remove.py seeds a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and a 0xC0FFEE00 pad, and calls (list, task) as retail reads [esp+4]/[esp+8]. Nine cases remove a first, middle and last element from lists of 1, 2, 3, 4 and 8 entries, so a wrong index, a missing last-entry move and an off-by-one count all change observable memory. Nothing is faked.",
+    "observables": [
+     "list.count at 0x00B00000 versus retail",
+     "all eight list.items entries 0x00B00008..+0x20 versus retail, which is where the last-entry move shows",
+     "watched span 0x00B00000..+0x30 byte for byte versus retail",
+     "eax is masked to zero by the active table because the recovered return type is void, so the return is not an observable here"
+    ],
+    "side_effects": [
+     "writes the count word and the vacated item slot; no callee on the found path, and the not-found path calls Error_Show then never returns, which is why only the found path is swept"
+    ],
+    "test_result": "passed on d7010cc03: 9 dedicated cases green; the ledger records oracle_verified with oracle_ok=9 and the DIFF leg IDENTICAL on every case. Two mutants were rejected by all six tests in this PR: dropping the last-entry move and decrementing the count by two.",
+    "limitations": [
+     "The not-found path is not swept, because retail prints Error_Show and then loops forever, so there is no final state to compare; the C11 body mirrors that spin and nothing claims otherwise.",
+     "The store order is not observable: retail writes the count before copying the last element, and the C11 body writes both before returning, which is indistinguishable in the final memory state.",
+     "The return value is void in the active table, so no eax comparison is made."
+    ],
+    "notes": "This body replaces a rejected form ('ptrVal3 = length + 2', implicit-int-to-ptr-assign) with the GuestQTaskList idiom already used by the active QTaskList_Add. The element address in retail is [esi + eax*4 + 8] with the index added as an int, so the recovered self->items[index] indexing is the same computation.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundSysDef_Delete",
+   "address": "0x004E5F50",
+   "module": "sound",
+   "source": "src/sound/SoundSysDef_Delete.c",
+   "signature": "void SoundSysDef_Delete(SoundSysDef * soundSysDef)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundSysDef_Delete.py::test_SoundSysDef_Delete",
+    "tests/native/test_sound.py::test_src_sound_SoundSysDef_Delete",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundSysDef_Delete-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundSysDef_Delete-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_SoundSysDef_Delete.py",
+    "tests/native/test_sound.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundSysDef_Delete.py::test_SoundSysDef_Delete": "handwritten",
+    "tests/native/test_sound.py::test_src_sound_SoundSysDef_Delete": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundSysDef_Delete-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundSysDef_Delete-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SoundSysDef_Delete.py"
+    ],
+    "watch": [
+     "tests/native/test_SoundSysDef_Delete.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundSysDef_Delete.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_SoundSysDef_Delete.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 4,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 3,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "src_fault_signal_11",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E5F50: SoundSysDef_Delete"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundSysDef_Delete.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "6 nodes in 5 files (5 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 12"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "d03c23603",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_SoundSysDef_Delete.py::test_SoundSysDef_Delete",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E5F50: 8b442404 mov eax,[esp+4]; 8b0d10e6a500 mov ecx,[0x00A5E610]; push eax; push ecx; e85fb8fdff call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x00A5E610 holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.",
+    "fixture_provenance": "tests/native/test_SoundSysDef_Delete.py::test_SoundSysDef_Delete seeds the 0x00A5E610 global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
+    "observables": [
+     "the 0x00A5E610 global word versus retail",
+     "list.count and all eight list.items entries after the call versus retail",
+     "watched span 0x00B00000..+0x30 byte for byte versus retail"
+    ],
+    "side_effects": [
+     "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
+    ],
+    "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
+    "limitations": [
+     "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
+     "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
+    ],
+    "notes": "Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x00A5E610, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Sound_RemoveTask",
+   "address": "0x004E6D40",
+   "module": "sound",
+   "source": "src/sound/Sound_RemoveTask.c",
+   "signature": "void Sound_RemoveTask(void * dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Sound_RemoveTask.py::test_Sound_RemoveTask",
+    "tests/native/test_sound.py::test_src_sound_Sound_RemoveTask",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/Sound_RemoveTask-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/Sound_RemoveTask-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_Sound_RemoveTask.py",
+    "tests/native/test_sound.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Sound_RemoveTask.py::test_Sound_RemoveTask": "handwritten",
+    "tests/native/test_sound.py::test_src_sound_Sound_RemoveTask": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/Sound_RemoveTask-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/Sound_RemoveTask-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Sound_RemoveTask.py"
+    ],
+    "watch": [
+     "tests/native/test_Sound_RemoveTask.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Sound_RemoveTask.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Sound_RemoveTask.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 4,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 3,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "src_fault_signal_11",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E6D40: Sound_RemoveTask"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/Sound_RemoveTask.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "6 nodes in 5 files (5 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 12"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "d03c23603",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_Sound_RemoveTask.py::test_Sound_RemoveTask",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E6D40: 8b442404 mov eax,[esp+4]; 8b0d0ce6a500 mov ecx,[0x00A5E60C]; push eax; push ecx; e86faafdff call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x00A5E60C holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.",
+    "fixture_provenance": "tests/native/test_Sound_RemoveTask.py::test_Sound_RemoveTask seeds the 0x00A5E60C global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
+    "observables": [
+     "the 0x00A5E60C global word versus retail",
+     "list.count and all eight list.items entries after the call versus retail",
+     "watched span 0x00B00000..+0x30 byte for byte versus retail"
+    ],
+    "side_effects": [
+     "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
+    ],
+    "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
+    "limitations": [
+     "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
+     "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
+    ],
+    "notes": "Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x00A5E60C, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SplinePathGuide_Delete",
+   "address": "0x0051AE90",
+   "module": "anim",
+   "source": "src/anim/SplinePathGuide_Delete.c",
+   "signature": "void SplinePathGuide_Delete(SplinePathGuide * splinePathGuide)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete",
+    "tests/native/test_anim.py::test_src_anim_SplinePathGuide_Delete",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/SplinePathGuide_Delete-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/SplinePathGuide_Delete-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_SplinePathGuide_Delete.py",
+    "tests/native/test_anim.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete": "handwritten",
+    "tests/native/test_anim.py::test_src_anim_SplinePathGuide_Delete": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/SplinePathGuide_Delete-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/SplinePathGuide_Delete-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SplinePathGuide_Delete.py"
+    ],
+    "watch": [
+     "tests/native/test_SplinePathGuide_Delete.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SplinePathGuide_Delete.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_SplinePathGuide_Delete.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "setup": [
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 4,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 3,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "src_fault_signal_11",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0051AE90: SplinePathGuide_Delete"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/SplinePathGuide_Delete.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "6 nodes in 5 files (5 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 12"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "d03c23603",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0051AE90: 8b442404 mov eax,[esp+4]; 8b0d6037a800 mov ecx,[0x00A83760]; push eax; push ecx; e81f69faff call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x00A83760 holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.",
+    "fixture_provenance": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete seeds the 0x00A83760 global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
+    "observables": [
+     "the 0x00A83760 global word versus retail",
+     "list.count and all eight list.items entries after the call versus retail",
+     "watched span 0x00B00000..+0x30 byte for byte versus retail"
+    ],
+    "side_effects": [
+     "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
+    ],
+    "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
+    "limitations": [
+     "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
+     "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
+    ],
+    "notes": "Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x00A83760, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "faults": [
