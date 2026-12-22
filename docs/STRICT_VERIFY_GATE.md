@@ -315,8 +315,11 @@ edits are ignored, so a regeneration pass does not trip it), it requires:
    an explicit `BLOCKED` record with a reason in `docs/US_VERIFIED_BLOCKED.md`.
 
 A missing item fails the gate and names the exact function and what is absent.
-Without `--base-ref` the leg reports `SKIPPED` (never `PASS`); the workflow
-always supplies a base on push and pull_request events and warns if it cannot.
+**A missing diff base is a `FAIL`, not a skip**: without `--base-ref` the leg
+fails closed with an actionable message, and the CI step resolves the base from
+the event (pull_request base, else the push's previous head, else a
+deterministic fallback to `origin/develop`) and fails the job outright if none
+of those resolves. An unprovable state never produces a pass.
 
 ### Branch protection
 

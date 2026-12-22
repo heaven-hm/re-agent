@@ -57,16 +57,38 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/reports
+          # The diff base is required: without it the diff-scoped native guard
+          # cannot run, and an unprovable state must never produce a pass. Try
+          # the event's base, then a deterministic fallback to origin/develop,
+          # and fail the job if neither resolves.
           diff_args=()
+          base_reason=""
           if [ "$EVENT_NAME" = "pull_request" ] && [ -n "${BASE_REF:-}" ]; then
-            git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
-            diff_args=(--base-ref "origin/${BASE_REF}")
-          elif [ -n "${BEFORE_SHA:-}" ] && [ "${BEFORE_SHA}" != "0000000000000000000000000000000000000000" ] \
-               && git rev-parse --verify --quiet "${BEFORE_SHA}^{commit}" >/dev/null; then
-            diff_args=(--base-ref "${BEFORE_SHA}")
-          else
-            echo "::warning::No diff base for this event; the diff-scoped native guard cannot run. Push and pull_request events normally provide one."
+            if git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"; then
+              diff_args=(--base-ref "origin/${BASE_REF}")
+              base_reason="pull_request base ${BASE_REF}"
+            else
+              base_reason="pull_request base ${BASE_REF} could not be fetched"
+            fi
           fi
+          if [ "${#diff_args[@]}" -eq 0 ] \
+             && [ -n "${BEFORE_SHA:-}" ] \
+             && [ "${BEFORE_SHA}" != "0000000000000000000000000000000000000000" ] \
+             && git rev-parse --verify --quiet "${BEFORE_SHA}^{commit}" >/dev/null; then
+            diff_args=(--base-ref "${BEFORE_SHA}")
+            base_reason="previous head ${BEFORE_SHA}"
+          fi
+          if [ "${#diff_args[@]}" -eq 0 ]; then
+            if git fetch --no-tags origin "+refs/heads/develop:refs/remotes/origin/develop" \
+               && git rev-parse --verify --quiet "origin/develop^{commit}" >/dev/null; then
+              diff_args=(--base-ref "origin/develop")
+              base_reason="deterministic fallback origin/develop${base_reason:+ (${base_reason})}"
+            else
+              echo "::error::No diff base could be resolved (event ${EVENT_NAME}, base ref '${BASE_REF:-none}', before '${BEFORE_SHA:-none}', and origin/develop unfetchable). The diff-scoped native guard cannot run, so this required check fails closed instead of passing unverified. Re-run with a full checkout (fetch-depth: 0) or set the branch's base branch."
+              exit 1
+            fi
+          fi
+          echo "diff base for the native guard: ${base_reason}"
 
           set +e
           python3 tools/igi_verify.py --strict --scope static "${diff_args[@]}" \
