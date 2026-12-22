@@ -3998,8 +3998,10 @@ Members (1):
 - **Why:** `tests/native/test_Error_SetHandler.py` passes distinctive non-zero callbacks, widens
   the return mask to 0xFFFFFFFF (the only permitted override, and it cannot narrow) and
   compares the handler global `0x00936268` as well. That is mechanism evidence, not an
-  independent review, so the function may not enter a verified manifest yet; no record
-  for it exists in `docs/c11_native_independent_review.json`.
+  independent review, so the function may not enter a verified manifest yet:
+  `docs/c11_native_independent_review.json` already carries a record for it with
+  `status: INSUFFICIENT_EVIDENCE`, which independent review has to promote or refuse on
+  this branch's evidence.
 - **Phase:** native — the body is differential-tested in this change; the block is
   independent review, not a missing comparison (AGENTS.md §11).
 - **Repro:** `python3 -m pytest tests/native/test_Error_SetHandler.py -q`
@@ -4017,8 +4019,10 @@ Members (1):
 - **Why:** `tests/native/test_Error_SetUnusedHandler.py` passes distinctive non-zero callbacks, widens
   the return mask to 0xFFFFFFFF (the only permitted override, and it cannot narrow) and
   compares the handler global `0x00936270` as well. That is mechanism evidence, not an
-  independent review, so the function may not enter a verified manifest yet; no record
-  for it exists in `docs/c11_native_independent_review.json`.
+  independent review, so the function may not enter a verified manifest yet:
+  `docs/c11_native_independent_review.json` already carries a record for it with
+  `status: INSUFFICIENT_EVIDENCE`, which independent review has to promote or refuse on
+  this branch's evidence.
 - **Phase:** native — the body is differential-tested in this change; the block is
   independent review, not a missing comparison (AGENTS.md §11).
 - **Repro:** `python3 -m pytest tests/native/test_Error_SetUnusedHandler.py -q`
@@ -4036,8 +4040,10 @@ Members (1):
 - **Why:** `tests/native/test_Warning_SetHandler.py` passes distinctive non-zero callbacks, widens
   the return mask to 0xFFFFFFFF (the only permitted override, and it cannot narrow) and
   compares the handler global `0x00936274` as well. That is mechanism evidence, not an
-  independent review, so the function may not enter a verified manifest yet; no record
-  for it exists in `docs/c11_native_independent_review.json`.
+  independent review, so the function may not enter a verified manifest yet:
+  `docs/c11_native_independent_review.json` already carries a record for it with
+  `status: INSUFFICIENT_EVIDENCE`, which independent review has to promote or refuse on
+  this branch's evidence.
 - **Phase:** native — the body is differential-tested in this change; the block is
   independent review, not a missing comparison (AGENTS.md §11).
 - **Repro:** `python3 -m pytest tests/native/test_Warning_SetHandler.py -q`
@@ -4055,8 +4061,10 @@ Members (1):
 - **Why:** `tests/native/test_Error_SetMessageBoxHandler.py` passes distinctive non-zero callbacks, widens
   the return mask to 0xFFFFFFFF (the only permitted override, and it cannot narrow) and
   compares the handler global `0x0093625C` as well. That is mechanism evidence, not an
-  independent review, so the function may not enter a verified manifest yet; no record
-  for it exists in `docs/c11_native_independent_review.json`.
+  independent review, so the function may not enter a verified manifest yet:
+  `docs/c11_native_independent_review.json` already carries a record for it with
+  `status: INSUFFICIENT_EVIDENCE`, which independent review has to promote or refuse on
+  this branch's evidence.
 - **Phase:** native — the body is differential-tested in this change; the block is
   independent review, not a missing comparison (AGENTS.md §11).
 - **Repro:** `python3 -m pytest tests/native/test_Error_SetMessageBoxHandler.py -q`
@@ -4074,8 +4082,10 @@ Members (1):
 - **Why:** `tests/native/test_Error_SetExitHandler.py` passes distinctive non-zero callbacks, widens
   the return mask to 0xFFFFFFFF (the only permitted override, and it cannot narrow) and
   compares the handler global `0x0093626C` as well. That is mechanism evidence, not an
-  independent review, so the function may not enter a verified manifest yet; no record
-  for it exists in `docs/c11_native_independent_review.json`.
+  independent review, so the function may not enter a verified manifest yet:
+  `docs/c11_native_independent_review.json` already carries a record for it with
+  `status: INSUFFICIENT_EVIDENCE`, which independent review has to promote or refuse on
+  this branch's evidence.
 - **Phase:** native — the body is differential-tested in this change; the block is
   independent review, not a missing comparison (AGENTS.md §11).
 - **Repro:** `python3 -m pytest tests/native/test_Error_SetExitHandler.py -q`
