@@ -17,6 +17,7 @@
 
 void AppContext_SetTerrainLightmapsUsed(char character)
 {
+  rt_native_method_enter(0x0048F260u, "AppContext_SetTerrainLightmapsUsed", 1u, (uint64_t)(uint32_t)(character));
   int32_t enabled = (int32_t)(character);
   globalData_005c8be8 = (int32_t)enabled;
   return;

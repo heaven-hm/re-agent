@@ -17,6 +17,7 @@
 
 void AppContext_SetDebugged(char character)
 {
+  rt_native_method_enter(0x0048F1A0u, "AppContext_SetDebugged", 1u, (uint64_t)(uint32_t)(character));
   int32_t enabled = (int32_t)(character);
   _globalData_005c8bf8 = (int32_t)enabled;
   return;

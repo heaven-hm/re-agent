@@ -10,7 +10,9 @@ and never reported as a skip.
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256
 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`.
 
-**Blocked: 3 natives.** Every one of them is excluded for a mechanical reason that
+**Blocked: 3 natives** for a mechanical reason that can be re-checked with the command
+shown, plus a separate list of 19 natives whose only blocker is the blanket sweep's
+generic input (see the section near the end), a mechanical reason that
 can be re-checked with the command shown; none of them is "probably fine".
 
 ## Blocked by a non-active callee (1)
@@ -71,6 +73,70 @@ Measured, three ways:
 Unblocking requires either activation of a symmetric free path in the harness
 runtime (a shared decision, not a fixture change) or a mock seam that intercepts
 direct C calls. Until then these two stay uncovered and are not counted anywhere.
+
+## Blanket sweep blocked by a non-terminating generic input (19)
+
+Separate axis from the three above: these are *not* excluded from the blanket sweep for a
+structural reason, but because the sweep's one generic input per function never returns
+from them, so nothing is compared and no status is produced. 36 calls over 19
+functions; the seeds that were observed to hang are shown because the behaviour is
+input-dependent — for two of them only seed 2 hangs.
+
+| Native | VA | Hanging seeds |
+| --- | --- | --- |
+| `BoneObj_DeleteBlendNodeBranch` | 0x004D3440 | 1, 2 |
+| `Config_Write` | 0x00405BD0 | 1, 2 |
+| `File_Exists` | 0x004B1FC0 | 1, 2 |
+| `Flow_DeleteHandler` | 0x00402740 | 1, 2 |
+| `Graph_ClearNodes` | 0x004F96E0 | 1, 2 |
+| `Graph_GetNodeSize` | 0x004F94D0 | 1, 2 |
+| `MenuManager_CollectItems` | 0x004187F0 | 1, 2 |
+| `DynCube_GetTree` | 0x004C7290 | 1, 2 |
+| `PhysicsObj_CreateHandler` | 0x004FB290 | 1, 2 |
+| `PhysicsObj_DeleteHandler` | 0x004FB2A0 | 1, 2 |
+| `PhysicsObj_RunHandler` | 0x004FB2B0 | 1, 2 |
+| `Qvm_OpNotImplemented` | 0x004BC950 | 1, 2 |
+| `Qvm_OpPop` | 0x004BD860 | 2 |
+| `ParamString16_Parse` | 0x004F0350 | 2 |
+| `Script_PushWarningLevel` | 0x004B8980 | 1, 2 |
+| `Vehicle_Close` | 0x004F45B0 | 1, 2 |
+| `Vehicle_CreateHandler` | 0x004F4160 | 1, 2 |
+| `Vehicle_DeleteHandler` | 0x004F4170 | 1, 2 |
+| `Vehicle_RunHandler` | 0x004F4180 | 1, 2 |
+
+Two further functions hang on the same generic input but are deliberately **not** listed
+as blocked, because they already carry real differential evidence:
+
+| Native | VA | Why not blocked |
+| --- | --- | --- |
+| `DynCube_GetTree` | 0x004C7290 | a row of `tools/us_verified_native_batch.txt` with committed retail evidence; its own targeted test is the evidence, so it is not blocked |
+| `Graph_GetNodeSize` | 0x004F94D0 | a row of `tools/us_verified_native_batch.txt` with committed retail evidence; its own targeted test is the evidence, so it is not blocked |
+
+What is established, and what is not: the call does not terminate on this input, so the
+comparison cannot complete (re-proven live at a 1 s CPU budget every run by
+`tests/test_nonterminating_generic_sweep.py`). **Which side stops is measured, not
+assumed: all 36 calls trip in `phase=oracle`. In the DIFF protocol `g_phase` 0 is the pure
+recompiled retail x86 path and `g_phase` 1 is the C11 body, so the side that fails to
+return is the recompiled retail x86 and the C11 body is never reached. The Unicorn oracle
+in `tests/harness.py` is a separate harness and is not the side that trips.**
+A claim that "the C11 body spins" would be wrong here, and this document previously made
+that claim; the recorded phase is now part of the data file and the proof module fails if
+it changes. What is not established is why the input is not a valid call shape — it is
+256 pseudo-random bytes behind a pointer argument, which no function in this list expects.
+Each needs a targeted terminating fixture before any claim about its retail behaviour can
+be made, and then it leaves this list.
+
+The record is data, not prose, so it cannot drift from the tests:
+`tests/data/nonterminating_generic_sweep.json`, loaded through `tests/generic_sweep.py`
+by both the sweep and the proof module. The sweep skips those calls with an explicit
+`BLOCKED_NONTERMINATION` reason and the proof module prints the count as one line.
+
+Repro of a single hang at a long budget:
+
+```sh
+IGI_DIFFTEST_WATCHDOG_MS=60000 python3 -m pytest \
+  'tests/test_all_active_functions.py::test_function_matches_retail_x86[core/Flow_DeleteHandler-1]' -q
+```
 
 ## What is *not* blocked
 

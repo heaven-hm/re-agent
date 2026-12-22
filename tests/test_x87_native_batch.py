@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import random
 from pathlib import Path
+from pathlib import Path
 
 import pytest
 
@@ -108,6 +109,8 @@ def test_x87_native_matches_retail_x86(emu: Emu, oracle, addr: int, name: str, r
         problems = []
         if (res.eax & fn.ret_mask) != ref.eax:
             problems.append(f"eax src={res.eax:08X} x86={ref.eax:08X}")
+        if res.fcw is not None and ref.fcw is not None and res.fcw != ref.fcw:
+            problems.append(f"fpcw src={res.fcw:04X} x86={ref.fcw:04X}")
         for a in bufs:
             if src_bufs[a] != ref_bufs[a]:
                 off = next(k for k in range(BUF) if src_bufs[a][k] != ref_bufs[a][k])
@@ -174,3 +177,43 @@ def test_MipMapControl_Create_copies_global_state(h) -> None:
         0x00BC79ED: b"\x7b",
     }
     h.check(0x0051EE80, setup=lambda hs: (hs.alloc(0x40),), mem=mem)
+
+
+def test_FPU_SetTruncate_sets_truncate_rounding(h) -> None:
+    """fnstcw/or/fldcw: the guest control word and its saved copy get RC=11.
+
+    FPU_SetTruncate is withdrawn from tools/x87_verified_functions.txt pending the
+    independent review AGENTS.md section 11 requires, and the bridge rejects its body at
+    stage=abi (uses-x87) unless that row is present, so while it is withdrawn the
+    function is not in the active table and there is nothing to compare. In that state
+    this test asserts the withdrawal itself instead of pretending to compare, so it
+    cannot pass by describing a function that is not there. Restoring the manifest row
+    restores the behavioural comparison below with no edit needed here.
+    """
+    if "FPU_SetTruncate" not in h.emu._funcs_by_name:
+        repo = Path(__file__).resolve().parent.parent
+        assert "FPU_SetTruncate" not in (repo / "tools" / "x87_verified_functions.txt").read_text(), (
+            "FPU_SetTruncate is not active although its x87 manifest row is present: the "
+            "bridge should have accepted it, so the withdrawal guard is masking a real "
+            "bridge failure"
+        )
+        assert "## FPU_SetTruncate — 0x00498460 — BLOCKED" in (
+            repo / "docs" / "US_VERIFIED_BLOCKED.md").read_text(), (
+            "FPU_SetTruncate is inactive and withdrawn from the manifest, but it has no "
+            "BLOCKED record: an inactive native that no record accounts for is exactly "
+            "what the evidence gate exists to catch"
+        )
+        return
+    mem = {0x006E5BC4: struct.pack("<H", 0x037F)}
+    h.check(0x00498460, [], mem=mem, watch={0x006E5BC4: 2})
+    assert h.emu.read(0x006E5BC4, 2) == struct.pack("<H", 0x0F7F)
+    # h.check compares the saved global and the C11-vs-recompiled body, but the
+    # live control word is only exposed by CALL_SRC (C11 side) and captured from
+    # Unicorn after the retail run. Both must show the truncate rounding mode.
+    h.emu.reset()
+    h.emu.write(0x006E5BC4, struct.pack("<H", 0x037F))
+    res = h.emu.call_src(0x00498460)
+    assert res.fcw == 0x0F7F, f"live FPCW after C11 call: {res.fcw!r}"
+    ref, _ = h.oracle.run(0x00498460, [], mem, 0)
+    assert ref.status == "OK"
+    assert ref.fcw == 0x0F7F, f"live FPCW after retail x86: {ref.fcw!r}"
