@@ -546,6 +546,203 @@ def check_ret_mask_holds(root: Path):
     )
 
 
+ZERO_ARG_REGISTER_REL = Path("tools") / "zero_argument_held_natives.txt"
+# The generator writes this line above a setup that passes only zeroes. Its presence is
+# the marker that the test cannot distinguish any return value derived from an argument:
+# a body returning the broken constant 0 and retail returning f(0) agree.
+ZERO_ARG_TEMPLATE_MARKER = "# Input: zeroed argument buffers"
+
+
+def load_zero_argument_register(root: Path):
+    """Read the known zero-blind fixtures; ``(names|None, ceiling|None, rel, error)``.
+
+    ``zeroed_template_ceiling<TAB><n>`` records how many generated native tests still use
+    the zeroed-argument template, so the number cannot drift back up. Every other line
+    names a held native whose only covering test is one of those templates.
+    """
+    path = root / ZERO_ARG_REGISTER_REL
+    rel = str(_rel(root, path))
+    if not path.is_file():
+        return None, None, rel, f"{rel} is missing"
+    names: dict[str, str] = {}
+    ceiling = None
+    for lineno, line in enumerate(path.read_text().splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        parts = line.split("\t")
+        key = parts[0].strip()
+        note = parts[1].strip() if len(parts) > 1 else ""
+        if key == "zeroed_template_ceiling":
+            try:
+                ceiling = int(note)
+            except ValueError:
+                return None, None, rel, f"{rel}:{lineno}: ceiling '{note}' is not a number"
+            continue
+        if not key:
+            return None, None, rel, f"{rel}:{lineno}: empty native name"
+        names[key] = note
+    if ceiling is None:
+        return None, None, rel, f"{rel} has no zeroed_template_ceiling line"
+    return names, ceiling, rel, ""
+
+
+def covering_test_files(root: Path, name: str) -> list[Path]:
+    """Every test file that exercises ``name``: its own file plus any `h.check("<name>")`."""
+    tests = root / "tests"
+    if not tests.is_dir():
+        return []
+    call = re.compile(r'check\(\s*"%s"' % re.escape(name))
+    out = []
+    for path in sorted(tests.rglob("*.py")):
+        if path.name == f"test_{name}.py" or call.search(path.read_text(errors="replace")):
+            out.append(path)
+    return out
+
+
+def test_is_zero_blind(path: Path, name: str) -> bool:
+    """A test that shapes no non-zero input cannot distinguish a return derived from it.
+
+    Three forms count, all of which pass zero or nothing at all: the generator's own
+    template, an ``args=[...]`` list whose literals are all zero, and a bare
+    ``h.check("<name>")`` with no arguments, ``mem``, ``watch`` or ``setup`` to shape state.
+    Anything else is treated as a real fixture -- the rule is deliberately conservative in
+    that direction, because a false accusation here would spend a reviewer's time.
+    """
+    text = path.read_text(errors="replace")
+    if ZERO_ARG_TEMPLATE_MARKER in text:
+        return True
+    non_zero = re.compile(r"(?<![\w.])(?:[1-9]\d*|0[xX][0-9a-fA-F]*[1-9a-fA-F]\w*)\b")
+    lists = re.findall(r"args\s*=\s*\[([^\]]*)\]", text)
+    if lists:
+        return not any(non_zero.search(item) for item in lists)
+    bare = re.search(
+        r'check\(\s*"%s"\s*\)' % re.escape(name), text
+    )
+    return bare is not None
+
+
+def native_parameter_count(root: Path, name: str) -> int | None:
+    """Number of parameters in the recovered C signature, or None when it cannot be read."""
+    for path in (root / "src").rglob(f"{name}.c"):
+        text = path.read_text(errors="replace")
+        match = re.search(r"\b%s\s*\(([^)]*)\)" % re.escape(name), text.split("{", 1)[0])
+        if match:
+            params = match.group(1).strip()
+            if params in ("", "void"):
+                return 0
+            return len([p for p in params.split(",") if p.strip()])
+    return None
+
+
+def count_zeroed_argument_tests(root: Path) -> int:
+    native = root / "tests" / "native"
+    if not native.is_dir():
+        return 0
+    return sum(
+        1 for path in native.glob("test_*.py")
+        if ZERO_ARG_TEMPLATE_MARKER in path.read_text(errors="replace")
+    )
+
+
+def check_zero_argument_tests(root: Path):
+    """A held native may not be covered only by a fixture that passes zero.
+
+    A hold stops the harness comparing a return value. If the only test that names the
+    native also passes an all-zero argument, the two defects line up: the body's
+    ``return 0`` and retail's ``f(0)`` are the same number, so the test names the function
+    and can never fail. `TaskEvent_Free2` was exactly that -- argument 0 against a body
+    returning 0, with the return masked out.
+
+    The set is a debt register, not a licence: an entry that no longer qualifies fails the
+    check, so fixing a native forces its removal, and the recorded ceiling only moves down.
+    """
+    title = "No held native is covered only by a test that passes zero"
+    names, ceiling, rel, error = load_zero_argument_register(root)
+    total = count_zeroed_argument_tests(root)
+    evidence = {
+        "count_kind": "zero_argument_tests",
+        "registry": rel,
+        "zeroed_template_tests": total,
+        "ceiling": ceiling,
+        "recorded": sorted(names or [])[:80],
+    }
+    if names is None:
+        return make_check("zero_argument_tests", title, FAIL,
+                          detail=f"the zero-argument register cannot be used: {error}",
+                          evidence=evidence)
+    holds, holds_rel, holds_error = load_ret_mask_holds(root)
+    if holds is None:
+        return make_check("zero_argument_tests", title, FAIL,
+                          detail=f"the return-mask hold list cannot be used: {holds_error}",
+                          evidence=evidence)
+    new_debt, stale, covered, argument_free, untested = [], [], [], [], []
+    for name in sorted(holds):
+        if native_parameter_count(root, name) == 0:
+            # No argument exists to shape, so the zero-argument form is the only form it
+            # can have: the fixture has to seed guest state instead, which is a different
+            # audit and is recorded here rather than pretended to be covered.
+            argument_free.append(name)
+            if name in names:
+                stale.append(name)
+            continue
+        files = covering_test_files(root, name)
+        if not files:
+            # No test at all is a different debt: the dedicated-test evidence check owns it,
+            # and the unmeasurable holds cannot gain a fixture until their fault is fixed.
+            untested.append(name)
+            if name in names:
+                stale.append(name)
+            continue
+        if any(not test_is_zero_blind(path, name) for path in files):
+            covered.append(name)
+            if name in names:
+                stale.append(name)
+            continue
+        if name not in names:
+            new_debt.append((name, [str(_rel(root, p)) for p in files][:3]))
+    stale += sorted(n for n in names if n not in holds)
+    evidence.update({
+        "held": len(holds),
+        "argument_free": argument_free[:20],
+        "held_without_any_test": untested[:20],
+        "held_with_a_real_fixture": len(covered),
+        "new": [n for n, _ in new_debt][:20],
+        "stale": stale[:20],
+    })
+    problems = []
+    if new_debt:
+        problems.append(
+            "held native(s) whose only covering test passes zero, so no test of theirs can "
+            "catch a wrong return: "
+            + ", ".join(f"{n} ({files[0] if files else 'no test'})" for n, files in new_debt[:6])
+        )
+    if stale:
+        problems.append(
+            "recorded as zero-blind but no longer true, so the register overstates the debt: "
+            + ", ".join(stale[:6])
+        )
+    if ceiling is not None and total > ceiling:
+        problems.append(
+            f"{total} generated native tests still pass only zeroes, above the recorded "
+            f"ceiling of {ceiling}: new zero-argument fixtures may not be added"
+        )
+    if problems:
+        return make_check("zero_argument_tests", title, FAIL,
+                          detail="; ".join(problems) + ". Fix the fixture (pass a non-zero, "
+                                 "argument-following value and assert the effect) or record the "
+                                 f"debt in {rel}; the ceiling only moves down",
+                          evidence=evidence)
+    return make_check(
+        "zero_argument_tests", title, PASS,
+        detail=(
+            f"{len(holds)} held native(s), {len(covered)} with a covering test that can fail; "
+            f"{total} generated native tests still pass only zeroes (ceiling {ceiling}); "
+            f"{len(names)} recorded as zero-blind debt"
+        ),
+        evidence=evidence,
+    )
+
+
 def check_declared_non_terminating(root: Path, rows: list[dict] | None = None):
     """A declared hang must resolve to a BLOCKED record that says why and how.
 
@@ -2430,6 +2627,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         checks.append(check_declared_non_terminating(root, rows))
         checks.append(check_generated_markers(root))
         checks.append(check_ret_mask_holds(root))
+        checks.append(check_zero_argument_tests(root))
         # Always included: without a base reference this check FAILS rather than
         # silently disappearing from the verdict.
         checks.append(check_native_safety(root, base_ref))
