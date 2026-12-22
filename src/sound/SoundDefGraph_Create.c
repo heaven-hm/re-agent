@@ -87,7 +87,7 @@ void SoundDefGraph_Create(SoundDefGraph * soundDefGraph, SoundCreateArg * soundC
     } while (charValue1 != '\0');
     uintValue5 = ~uintValue5;
     charPtr10 = (char *)(text + 0x160);
-    charPtr8 = charPtr8 + -uintValue5;
+    charPtr8 = charPtr8 - uintValue5;
     charPtr11 = (char *)(text + 0x140);
     for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
       *(uint32_t *)charPtr11 = *(uint32_t *)charPtr8;
@@ -110,7 +110,7 @@ void SoundDefGraph_Create(SoundDefGraph * soundDefGraph, SoundCreateArg * soundC
       charPtr8 = charPtr11;
     } while (charValue1 != '\0');
     uintValue5 = ~uintValue5;
-    charPtr8 = charPtr11 + -uintValue5;
+    charPtr8 = charPtr11 - uintValue5;
     charPtr11 = charPtr10;
     for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
       *(uint32_t *)charPtr11 = *(uint32_t *)charPtr8;

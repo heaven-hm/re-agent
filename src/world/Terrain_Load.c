@@ -48,7 +48,7 @@ void Terrain_Load(Terrain * terrain, const char * text)
     charPtr11 = charPtr13;
   } while (charValue1 != '\0');
   uintValue5 = ~uintValue5;
-  charPtr11 = charPtr13 + -uintValue5;
+  charPtr11 = charPtr13 - uintValue5;
   charPtr13 = localVar_80;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr13 = *(uint32_t *)charPtr11;
@@ -81,7 +81,7 @@ void Terrain_Load(Terrain * terrain, const char * text)
     charValue1 = *charPtr11;
     charPtr11 = charPtr12;
   } while (charValue1 != '\0');
-  charPtr11 = charPtr13 + -uintValue5;
+  charPtr11 = charPtr13 - uintValue5;
   charPtr13 = charPtr12 + -1;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr13 = *(uint32_t *)charPtr11;
@@ -137,7 +137,7 @@ void Terrain_Load(Terrain * terrain, const char * text)
     charPtr11 = charPtr13;
   } while (charValue1 != '\0');
   uintValue5 = ~uintValue5;
-  charPtr11 = charPtr13 + -uintValue5;
+  charPtr11 = charPtr13 - uintValue5;
   charPtr13 = localVar_80;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr13 = *(uint32_t *)charPtr11;
@@ -170,7 +170,7 @@ void Terrain_Load(Terrain * terrain, const char * text)
     charValue1 = *charPtr11;
     charPtr11 = charPtr12;
   } while (charValue1 != '\0');
-  charPtr11 = charPtr13 + -uintValue5;
+  charPtr11 = charPtr13 - uintValue5;
   charPtr13 = charPtr12 + -1;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr13 = *(uint32_t *)charPtr11;
@@ -231,7 +231,7 @@ void Terrain_Load(Terrain * terrain, const char * text)
     charPtr11 = charPtr13;
   } while (charValue1 != '\0');
   uintValue5 = ~uintValue5;
-  charPtr11 = charPtr13 + -uintValue5;
+  charPtr11 = charPtr13 - uintValue5;
   charPtr13 = localVar_80;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr13 = *(uint32_t *)charPtr11;
@@ -264,7 +264,7 @@ void Terrain_Load(Terrain * terrain, const char * text)
     charValue1 = *charPtr11;
     charPtr11 = charPtr12;
   } while (charValue1 != '\0');
-  charPtr11 = charPtr13 + -uintValue5;
+  charPtr11 = charPtr13 - uintValue5;
   charPtr13 = charPtr12 + -1;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr13 = *(uint32_t *)charPtr11;
@@ -289,7 +289,7 @@ void Terrain_Load(Terrain * terrain, const char * text)
     charPtr11 = charPtr13;
   } while (charValue1 != '\0');
   uintValue5 = ~uintValue5;
-  charPtr11 = charPtr13 + -uintValue5;
+  charPtr11 = charPtr13 - uintValue5;
   charPtr13 = localVar_80;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr13 = *(uint32_t *)charPtr11;
@@ -322,7 +322,7 @@ void Terrain_Load(Terrain * terrain, const char * text)
     charValue1 = *charPtr11;
     charPtr11 = charPtr12;
   } while (charValue1 != '\0');
-  charPtr11 = charPtr13 + -uintValue5;
+  charPtr11 = charPtr13 - uintValue5;
   charPtr13 = charPtr12 + -1;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr13 = *(uint32_t *)charPtr11;
@@ -346,7 +346,7 @@ void Terrain_Load(Terrain * terrain, const char * text)
     path = charPtr11;
   } while (charValue1 != '\0');
   uintValue5 = ~uintValue5;
-  charPtr11 = charPtr11 + -uintValue5;
+  charPtr11 = charPtr11 - uintValue5;
   charPtr13 = localVar_80;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr13 = *(uint32_t *)charPtr11;
@@ -379,7 +379,7 @@ void Terrain_Load(Terrain * terrain, const char * text)
     charValue1 = *charPtr11;
     charPtr11 = charPtr12;
   } while (charValue1 != '\0');
-  charPtr11 = charPtr13 + -uintValue5;
+  charPtr11 = charPtr13 - uintValue5;
   charPtr13 = charPtr12 + -1;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr13 = *(uint32_t *)charPtr11;

@@ -32,7 +32,7 @@ void BandFilter_AddNoise(BandFilter * bandFilter)
     do {
       floatValue6 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00935bf0));
       localVar_8 = (int32_t)(int64_t)ROUND(floatValue6 * (long double)-256.0);
-      uintPtr4 = &globalData_00935c10 + -localVar_8;
+      uintPtr4 = &globalData_00935c10 - localVar_8;
       uintValue1 = *uintPtr4;
       uintValue2 = *uintPtr4;
       *uintPtr4 = (int32_t)uintValue1 >> 8;

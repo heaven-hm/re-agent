@@ -130,7 +130,7 @@ label_00486713:
         charPtr4 = charPtr18;
       } while (charValue1 != '\0');
       uintValue10 = ~uintValue10;
-      charPtr4 = charPtr18 + -uintValue10;
+      charPtr4 = charPtr18 - uintValue10;
       charPtr18 = (char *)(intValue3 + 0x4c + entryOffset);
       for (uintValue11 = uintValue10 >> 2; uintValue11 != 0; uintValue11 = uintValue11 - 1) {
         *(uint32_t *)charPtr18 = *(uint32_t *)charPtr4;

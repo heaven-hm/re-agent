@@ -56,7 +56,7 @@ void GenericPhysicsObj_ParamsChanged(PhysObj * physObj)
         charPtr9 = charPtr11;
       } while (charValue3 != '\0');
       uintValue6 = ~uintValue6;
-      charPtr9 = charPtr11 + -uintValue6;
+      charPtr9 = charPtr11 - uintValue6;
       charPtr11 = acStack_100;
       for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
         *(uint32_t *)charPtr11 = *(uint32_t *)charPtr9;

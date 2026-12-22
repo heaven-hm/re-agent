@@ -47,7 +47,7 @@ int32_t StatusMessageShow(uint32_t owner, char * text, char * portrait, char * s
     text = charPtr6;
   } while (charValue1 != '\0');
   uintValue4 = ~uintValue4;
-  charPtr6 = charPtr6 + -uintValue4;
+  charPtr6 = charPtr6 - uintValue4;
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)alloc = *(uint32_t *)charPtr6;
     charPtr6 = charPtr6 + 4;
@@ -68,7 +68,7 @@ int32_t StatusMessageShow(uint32_t owner, char * text, char * portrait, char * s
     portrait = alloc;
   } while (charValue1 != '\0');
   uintValue4 = ~uintValue4;
-  alloc = alloc + -uintValue4;
+  alloc = alloc - uintValue4;
   charPtr6 = (char *)(intValue2 + 0xb4);
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)charPtr6 = *(uint32_t *)alloc;
@@ -90,7 +90,7 @@ int32_t StatusMessageShow(uint32_t owner, char * text, char * portrait, char * s
     sound = alloc;
   } while (charValue1 != '\0');
   uintValue4 = ~uintValue4;
-  alloc = alloc + -uintValue4;
+  alloc = alloc - uintValue4;
   charPtr6 = (char *)(intValue2 + 0x1b4);
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)charPtr6 = *(uint32_t *)alloc;

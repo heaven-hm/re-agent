@@ -106,7 +106,7 @@ uint32_t HumanAI_Create(int32_t param1)
     charPtr7 = charPtr8;
   } while (charValue1 != '\0');
   uintValue4 = ~uintValue4;
-  charPtr7 = charPtr8 + -uintValue4;
+  charPtr7 = charPtr8 - uintValue4;
   charPtr8 = (char *)(param1 + 0x3d15);
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)charPtr8 = *(uint32_t *)charPtr7;

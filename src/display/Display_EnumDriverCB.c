@@ -175,7 +175,7 @@ label_004920f5:
         bytePtr9 = bytePtr5;
       } while (byteValue2 != 0);
       uintValue6 = ~uintValue6;
-      bytePtr9 = bytePtr5 + -uintValue6;
+      bytePtr9 = bytePtr5 - uintValue6;
       bytePtr5 = bytePtr8;
       for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
         *(uint32_t *)bytePtr5 = *(uint32_t *)bytePtr9;

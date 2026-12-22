@@ -67,7 +67,7 @@ PhysObj * GenericPhysicsObj_New(void * dataPtr, const Vec3d * pos, const Matrix 
     name = charPtr6;
   } while (mode != '\0');
   changedEvent = ~changedEvent;
-  charPtr6 = charPtr6 + -changedEvent;
+  charPtr6 = charPtr6 - changedEvent;
   charPtr8 = (char *)(intValue2 + 0x154);
   for (uintValue5 = changedEvent >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;

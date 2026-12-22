@@ -70,18 +70,34 @@ def _offenders(paths) -> list[str]:
     return out
 
 
-def test_appmain_chain_has_no_unsigned_pointer_rewind() -> None:
-    files = [REPO_ROOT / rel for rel in APPMAIN_CHAIN if (REPO_ROOT / rel).is_file()]
-    assert len(files) >= 20, f"only found {len(files)} AppMain chain sources"
+def test_no_unsigned_pointer_rewind_anywhere_in_src() -> None:
+    """The shape must not reappear anywhere under src/.
+
+    `A + (-V)` and `A - V` are the same value for integer operands, so the rewrite
+    is safe everywhere, and for a pointer operand the rewritten form is the only
+    one with a meaningful result. That is why this guard needs no allowlist.
+    """
+    files = sorted(SRC.rglob("*.c"))
+    assert len(files) > 5000, f"only found {len(files)} sources under src/"
     offenders = _offenders(files)
     assert not offenders, (
-        "a pointer is rewound with an unsigned negation on the AppMain chain; "
-        "on a 64-bit host this walks off the buffer (retail uses `sub reg, reg`):\n  "
+        "a recovered body rewinds with an unsigned negation; on a 64-bit host this walks "
+        "off the buffer (retail uses `sub reg, reg`). Write `ptr - count`:\n  "
         + "\n  ".join(offenders)
     )
 
 
-def test_active_sources_have_no_unsigned_pointer_rewind() -> None:
+def test_appmain_chain_is_clean() -> None:
+    files = [REPO_ROOT / rel for rel in APPMAIN_CHAIN if (REPO_ROOT / rel).is_file()]
+    assert len(files) >= 20, f"only found {len(files)} AppMain chain sources"
+    offenders = _offenders(files)
+    assert not offenders, (
+        "a pointer is rewound with an unsigned negation on the AppMain chain:\n  "
+        + "\n  ".join(offenders)
+    )
+
+
+def test_active_sources_are_clean() -> None:
     """Every active native is exercised by a differential test, so this is the
     set where the shape would produce a wrong answer rather than a crash."""
     if not ACTIVE.is_file():
@@ -93,6 +109,6 @@ def test_active_sources_have_no_unsigned_pointer_rewind() -> None:
     assert len(names) > 1000, f"active list looks wrong: {len(names)} entries"
     offenders = _offenders([REPO_ROOT / n for n in names if (REPO_ROOT / n).is_file()])
     assert not offenders, (
-        "an ACTIVE native rewinds a pointer with an unsigned negation; its differential "
-        "test cannot be trusted until this is `ptr - count`:\n  " + "\n  ".join(offenders)
+        "an ACTIVE native rewinds with an unsigned negation; its differential test cannot "
+        "be trusted until this is `ptr - count`:\n  " + "\n  ".join(offenders)
     )

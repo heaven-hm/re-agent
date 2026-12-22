@@ -43,7 +43,7 @@ void QvmLex_AddRule(List * list, const char * text, int intValue, int intValue2)
     charPtr6 = charPtr7;
   } while (charValue1 != '\0');
   uintValue4 = ~uintValue4;
-  charPtr6 = charPtr7 + -uintValue4;
+  charPtr6 = charPtr7 - uintValue4;
   charPtr7 = ((char *)igi_ptr((uintptr_t)((alloc + 2))));
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *((uint32_t *)igi_ptr((uintptr_t)(charPtr7))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr6)));
