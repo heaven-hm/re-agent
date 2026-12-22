@@ -2,13 +2,14 @@
 so `pytest -k weapon` or `pytest -k Human_` selects a module like IGI-RE's per-module files.
 Pointer arguments get seeded random buffers; scalar arguments a few small values.
 
-Calls whose generic input is not a terminating input are skipped here with a loud
-BLOCKED reason and proven non-terminating by
+Calls whose generic input is not a terminating input are skipped here with the same
+`declared-non-terminating` reason the harness uses, and proven non-terminating by
 tests/test_nonterminating_generic_sweep.py; see tests/generic_sweep.py."""
 import random
 
 import pytest
 
+from tests import declared_non_terminating
 from tests.emu import Emu
 from tests.generic_sweep import blocked_pairs, recorded_blocked_pairs, seed_arguments
 
@@ -94,18 +95,13 @@ def test_function_matches_retail_x86(h, fn_ref, seed):
 
     blocked = blocked_pairs().get(name)
     if blocked and seed in blocked:
-        if name in recorded_blocked_pairs():
-            pytest.skip(
-                f"BLOCKED_NONTERMINATION: {name} seed {seed} does not return on this generic "
-                f"input, so nothing was compared and it is NOT verified here "
-                f"(tests/data/nonterminating_generic_sweep.json; "
-                f"proven live by tests/test_nonterminating_generic_sweep.py)"
-            )
+        backed = ("a BLOCKED record covers it" if name in recorded_blocked_pairs()
+                  else "its own targeted differential test backs it")
         pytest.skip(
-            f"BLOCKED_INPUT_ALREADY_VERIFIED: {name} seed {seed} does not return on this "
-            f"generic input; the function is differential-verified by its own targeted "
-            f"test, so the blanket sweep is not what backs it "
-            f"(tests/data/nonterminating_generic_sweep.json)"
+            f"{declared_non_terminating.SKIP_PREFIX}: {name} seed {seed} does not return on this "
+            f"generic input, so nothing was compared here and the case is NOT verified by the "
+            f"sweep; {backed}. Record: tests/data/nonterminating_generic_sweep.json, proven live "
+            f"by tests/test_nonterminating_generic_sweep.py"
         )
 
     # seed_arguments builds the same vector the non-termination proof uses, so the two

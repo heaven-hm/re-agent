@@ -946,140 +946,140 @@ Members (1):
 ## Flow_DeleteHandler — 0x00402740 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x0048F180, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x0048F180, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/Flow_DeleteHandler-1]" -q`
 
 ## Config_Write — 0x00405BD0 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it loops on `mov eax, dword ptr [0xbc2380]` (reads [+0xbc2380]), and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it loops on `mov eax, dword ptr [0xbc2380]` (reads [+0xbc2380]), and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[config/Config_Write-1]" -q`
 
 ## MenuManager_CollectItems — 0x004187F0 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x00418840, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x00418840, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuManager_CollectItems-1]" -q`
 
 ## MenuManager_FocusItem — 0x00418FE0 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it loops on `cmp dword ptr [ecx], edi` (reads [ecx+0x0]), and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it loops on `cmp dword ptr [ecx], edi` (reads [ecx+0x0]), and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuManager_FocusItem-1]" -q`
 
 ## File_Exists — 0x004B1FC0 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004B1510, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004B1510, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/File_Exists-1]" -q`
 
 ## Script_PushWarningLevel — 0x004B8980 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004B8970, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004B8970, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Script_PushWarningLevel-1]" -q`
 
 ## Qvm_OpNotImplemented — 0x004BC950 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it loops on `mov eax, dword ptr [edi + 0x28]` (reads [edi+0x28]), and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it loops on `mov eax, dword ptr [edi + 0x28]` (reads [edi+0x28]), and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpNotImplemented-1]" -q`
 
 ## Qvm_OpPop — 0x004BD860 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004BCCC0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004BCCC0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpPop-1]" -q`
 
 ## DynCube_GetTree — 0x004C7290 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop and no call, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop and no call, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[object/DynCube_GetTree-1]" -q`
 
 ## BoneObj_DeleteBlendNodeBranch — 0x004D3440 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004D3720, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004D3720, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/BoneObj_DeleteBlendNodeBranch-1]" -q`
 
 ## ParamString16_Parse — 0x004F0350 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004F1C20, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004F1C20, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamString16_Parse-1]" -q`
 
 ## Vehicle_CreateHandler — 0x004F4160 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004AF7B0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004AF7B0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_CreateHandler-1]" -q`
 
 ## Vehicle_DeleteHandler — 0x004F4170 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004AF7B0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004AF7B0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_DeleteHandler-1]" -q`
 
 ## Vehicle_RunHandler — 0x004F4180 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004AF7B0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004AF7B0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_RunHandler-1]" -q`
 
 ## Vehicle_Close — 0x004F45B0 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x00401A20, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x00401A20, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_Close-1]" -q`
 
 ## Graph_GetNodeSize — 0x004F94D0 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it loops on `cmp dx, word ptr [eax]` (reads [eax+0x0]), and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it loops on `cmp dx, word ptr [eax]` (reads [eax+0x0]), and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNodeSize-1]" -q`
 
 ## Graph_ClearNodes — 0x004F96E0 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it loops on `mov edi, dword ptr [esi + 0x6c]` (reads [esi+0x6c]), and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it loops on `mov edi, dword ptr [esi + 0x6c]` (reads [esi+0x6c]), and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_ClearNodes-1]" -q`
 
 ## PhysicsObj_CreateHandler — 0x004FB290 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004AF7B0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004AF7B0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_CreateHandler-1]" -q`
 
 ## PhysicsObj_DeleteHandler — 0x004FB2A0 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004AF7B0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004AF7B0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_DeleteHandler-1]" -q`
 
 ## PhysicsObj_RunHandler — 0x004FB2B0 — BLOCKED
 
 - **Status:** BLOCKED (not a verified claim).
-- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004AF7B0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/declared_non_terminating.txt`.
+- **Why:** the retail body never returns under synthetic input: it no loop; blocks inside the call to 0x004AF7B0, and the fixture harness cannot advance that state, so the differential case cannot complete and is declared non-terminating in `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`).
 - **Phase:** native
 - **Repro:** `python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_RunHandler-1]" -q`
 >>>>>>> origin/develop
