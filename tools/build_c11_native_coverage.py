@@ -51,10 +51,13 @@ ADDR_RE = re.compile(r"decompiled function\s+([0-9A-Fa-f]{8})", re.IGNORECASE)
 
 # An oracle-verified differential case is strong evidence, but the project
 # policy (AGENTS.md) requires independent review before a function is called
-# VERIFIED.  This report performs no review, so oracle-verified records are
-# reported as TESTED_NOT_VERIFIED and counted separately as
-# ``oracle_verified_pending_review``.  VERIFIED is only emitted when a record
-# carries an independent review result.
+# VERIFIED.  This report performs no review itself: with no review ledger the
+# oracle-verified records are reported as TESTED_NOT_VERIFIED and counted
+# separately as ``oracle_verified_pending_review``.  When ``--review-ledger``
+# (``docs/c11_native_independent_review.json``) is present, a record is promoted
+# to VERIFIED only if that review ledger already classifies the same symbol as
+# VERIFIED; ``fully_verified`` is the count of those promotions.  The coverage
+# ledger can never promote a record on its own.
 STATUS_TO_CLASS = {
     "oracle_verified": "TESTED_NOT_VERIFIED",
     "harness_identical": "TESTED_NOT_VERIFIED",
@@ -76,6 +79,8 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--output", default=None)
     ap.add_argument("--md", default=None)
     ap.add_argument("--tests-dir", default=None)
+    ap.add_argument("--review-ledger", default=None,
+                    help="independent review ledger; only its VERIFIED symbols are promoted")
     return ap.parse_args()
 
 
@@ -126,7 +131,16 @@ def node_test_name(nodeid: str) -> str:
     return nodeid.split("::", 1)[1] if "::" in nodeid else ""
 
 
-def build_record(inv: dict, src_by_addr: dict[str, str], ledger: dict, tests_dir: Path) -> dict:
+def load_review_status(path: Path) -> dict[str, str]:
+    """Map symbol -> review status from the independent review ledger."""
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text())
+    return {f["symbol"]: f.get("status", "") for f in data.get("functions", [])}
+
+
+def build_record(inv: dict, src_by_addr: dict[str, str], ledger: dict, tests_dir: Path,
+                 review_status: dict[str, str] | None = None) -> dict:
     name = inv["symbol"]
     addr = inv["address"]
     led = ledger.get(name, {})
@@ -174,6 +188,10 @@ def build_record(inv: dict, src_by_addr: dict[str, str], ledger: dict, tests_dir
     }
     if status == "oracle_verified":
         record["oracle_verified_pending_review"] = True
+    if (review_status or {}).get(name) == "VERIFIED":
+        record["status"] = "VERIFIED"
+        record["independent_review"] = "verified"
+        record.pop("oracle_verified_pending_review", None)
     return record
 
 
@@ -188,7 +206,7 @@ def build_module_stats(records: list[dict]) -> dict:
 
 
 def build_markdown(records: list[dict], summary: dict, modules: dict,
-                   runtime_totals: dict) -> str:
+                   runtime_totals: dict, review_source: str = "absent -> nothing promoted") -> str:
     lines = []
     lines.append("# C11 Native Test Coverage")
     lines.append("")
@@ -274,7 +292,8 @@ def build_markdown(records: list[dict], summary: dict, modules: dict,
     lines.append("- `return_checked`, `registers_checked` and `memory_checked` are true when at least one compared case exists.")
     lines.append("- `stack_checked`, `flags_checked`, `x87_checked` and `side_effects_checked` are false; no recorded evidence says the differential comparison covers them.")
     lines.append("- `FAILED` covers ledger `fault` records: the C11 implementation faulted on every synthetic attempt. It does not prove a behavioural mismatch, but it does prove the function is not covered; a dedicated fixture (or a fix) is required.")
-    lines.append("- `independent_review` is `pending` for every record.")
+    lines.append(f"- `independent_review` is `verified` for records the independent review ledger (`{review_source}`) classifies as VERIFIED, and `pending` for every other record.")
+    lines.append("- `fully_verified` counts exactly those `verified` records, i.e. review-ledger promotions. This coverage ledger never promotes a record on its own: a record can be `oracle_verified` with no review and stays `TESTED_NOT_VERIFIED`.")
     lines.append("")
     lines.append("## Records")
     lines.append("")
@@ -299,6 +318,7 @@ def main() -> int:
     output_path = Path(args.output) if args.output else root / "build/reports/c11_native_test_coverage.json"
     md_path = Path(args.md) if args.md else root / "docs/C11_NATIVE_TEST_COVERAGE.md"
     tests_dir = Path(args.tests_dir) if args.tests_dir else root / "tests"
+    review_path = Path(args.review_ledger) if args.review_ledger else root / "docs/c11_native_independent_review.json"
 
     src_by_addr = load_active_source_map(root, active_path)
     runtime = load_json(runtime_path)
@@ -308,7 +328,9 @@ def main() -> int:
     if isinstance(ledger, dict) and "functions" in ledger:
         ledger_functions = ledger["functions"]
 
-    records = [build_record(inv, src_by_addr, ledger_functions, tests_dir) for inv in inventory]
+    review_status = load_review_status(review_path)
+    records = [build_record(inv, src_by_addr, ledger_functions, tests_dir, review_status)
+               for inv in inventory]
 
     # Identity and count reconciliation: no duplicate or missing entries.
     addresses = [r["address"] for r in records]
@@ -352,7 +374,8 @@ def main() -> int:
     modules = build_module_stats(records)
     output["modules"] = modules
     output_path.write_text(json.dumps(output, indent=1) + "\n")
-    md = build_markdown(records, summary, modules, runtime.get("totals", {}))
+    review_label = review_path.relative_to(root).as_posix() if review_status else "absent -> nothing promoted"
+    md = build_markdown(records, summary, modules, runtime.get("totals", {}), review_label)
     md_path.parent.mkdir(parents=True, exist_ok=True)
     md_path.write_text(md)
 
