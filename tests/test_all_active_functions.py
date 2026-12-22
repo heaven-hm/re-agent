@@ -2,13 +2,16 @@
 so `pytest -k weapon` or `pytest -k Human_` selects a module like IGI-RE's per-module files.
 Pointer arguments get seeded random buffers; scalar arguments a few small values.
 
-Calls whose generic input is not a terminating input are skipped here with a loud
-BLOCKED reason and proven non-terminating by
+Calls whose generic input is not a terminating input are skipped here under the
+`declared-non-terminating` vocabulary of tests/declared_non_terminating.txt, the same
+one the harness uses, so a skip of this kind is counted in one bucket wherever it
+happens. Every such call is re-proven non-terminating by
 tests/test_nonterminating_generic_sweep.py; see tests/generic_sweep.py."""
 import random
 
 import pytest
 
+from tests import declared_non_terminating
 from tests.emu import Emu
 from tests.generic_sweep import blocked_pairs, recorded_blocked_pairs, seed_arguments
 
@@ -43,6 +46,17 @@ def _modelled_setup(name, rng):
             _BONES: bytes(bones),
         }
         return (0x00B10000, _BONEOBJ), mem, {_BONES: len(bones)}
+    # QTaskList_Remove: the generic case passes a random scalar as the task, so
+    # retail takes the not-found branch into Error_Show and never returns (measured:
+    # diff_fault signal_14, a watchdog rather than a comparison). This seeds a real
+    # QTaskList {count +0x0, max +0x4, items +0x8 ..} and asks for an entry that is
+    # present, so both sides take the found path. 0x30 spans count, max and eight
+    # item slots, the width the recovered body indexes.
+    if name == "QTaskList_Remove":
+        entries = (0x11, 0x22, 0x33)
+        items = entries + (0xC0FFEE00,) * (8 - len(entries))
+        mem = {0x00B00000: _u32(len(entries)) + _u32(8) + _u32(*items)}
+        return (0x00B00000, entries[1]), mem, {0x00B00000: 0x30}
     return None
 
 
@@ -85,14 +99,15 @@ def test_function_matches_retail_x86(h, fn_ref, seed):
     if blocked and seed in blocked:
         if name in recorded_blocked_pairs():
             pytest.skip(
-                f"BLOCKED_NONTERMINATION: {name} seed {seed} does not return on this generic "
-                f"input, so nothing was compared and it is NOT verified here "
-                f"(tests/data/nonterminating_generic_sweep.json; "
-                f"proven live by tests/test_nonterminating_generic_sweep.py)"
+                f"{declared_non_terminating.SKIP_PREFIX}: {name} seed {seed} does not return on "
+                f"this generic input, so nothing was compared and it is NOT verified here "
+                f"(declared in tests/declared_non_terminating.txt, measured in "
+                f"tests/data/nonterminating_generic_sweep.json, re-proven live by "
+                f"tests/test_nonterminating_generic_sweep.py)"
             )
         pytest.skip(
-            f"BLOCKED_INPUT_ALREADY_VERIFIED: {name} seed {seed} does not return on this "
-            f"generic input; the function is differential-verified by its own targeted "
+            f"{declared_non_terminating.SKIP_PREFIX}: {name} seed {seed} does not return on "
+            f"this generic input; the function is differential-verified by its own targeted "
             f"test, so the blanket sweep is not what backs it "
             f"(tests/data/nonterminating_generic_sweep.json)"
         )

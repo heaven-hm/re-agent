@@ -14,9 +14,51 @@ import pytest
 
 
 def test_AppContext_SetCountry(h) -> None:
+    _assert_body_pinned()
     if not h.emu.has_func("AppContext_SetCountry"):
         pytest.skip(
             "AppContext_SetCountry has no active native: the source bridge rejects its body at the "
             "`gate-fail` stage, recorded BLOCKED in docs/US_VERIFIED_BLOCKED.md"
         )
     h.check("AppContext_SetCountry", [0x00B00000])
+
+
+def _code_only(text: str) -> str:
+    """Blank out comments so a comment that *mentions* the shape is not mistaken for it."""
+    out, in_block = [], False
+    for line in text.splitlines():
+        if in_block:
+            if "*/" in line:
+                in_block = False
+                line = line.split("*/", 1)[1]
+            else:
+                out.append("")
+                continue
+        if "/*" in line:
+            head, tail = line.split("/*", 1)
+            if "*/" in tail:
+                line = head + tail.split("*/", 1)[1]
+            else:
+                in_block = True
+                line = head
+        out.append(line.split("//", 1)[0])
+    return "\n".join(out)
+
+
+def _assert_body_pinned() -> None:
+    """Pin ``src/core/AppContext_SetCountry.c`` in the one way that is checkable while it is not compiled.
+
+    The bridge rejects this body, so no differential can compare it; what can still be
+    asserted is the property a rewrite must not break -- the recovered body carries no
+    unsigned pointer rewind (``A + -V``), which is a huge positive offset on an unsigned
+    operand rather than the rewind it reads as.
+    """
+    import re
+    from pathlib import Path
+
+    source = Path(__file__).resolve().parents[2] / "src/core/AppContext_SetCountry.c"
+    assert source.is_file(), "src/core/AppContext_SetCountry.c is missing"
+    body = _code_only(source.read_text(errors="ignore"))
+    offenders = [f"{n}: {line.strip()}" for n, line in enumerate(body.splitlines(), 1)
+                 if re.search(r"\+\s*-[A-Za-z_]\w*", line)]
+    assert not offenders, f"src/core/AppContext_SetCountry.c rewinds a pointer with an unsigned negation: {offenders[:4]}"

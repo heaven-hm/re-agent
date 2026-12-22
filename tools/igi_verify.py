@@ -254,7 +254,7 @@ def parse_blocked_records(root: Path):
     return parse_blocked_text(text, str(_rel(root, path)))
 
 
-BLOCKED_STAMP = re.compile(r"\*\*(Phase|Repro|Reviewed-by|Evidence):\*\*\s*(.+)")
+BLOCKED_STAMP = re.compile(r"\*\*(Phase|Repro|Reviewed-by|Evidence|Stage):\*\*\s*(.+)")
 NON_DIFFERENTIAL_DECLARATION = re.compile(
     r"not\s+(?:a\s+)?(?:real\s+)?(?:retail\s+)?differential"
     r"|non-?differential"
@@ -292,6 +292,7 @@ def parse_blocked_text(text: str, rel: str) -> dict:
             "repro": stamps.get("repro", ""),
             "reviewed_by": stamps.get("reviewed-by", ""),
             "evidence": stamps.get("evidence", ""),
+            "stage": stamps.get("stage", ""),
         }
     return records
 
@@ -308,6 +309,98 @@ def load_retail_ledger(root: Path):
         return None, rel
     return data, rel
 
+
+
+DECLARED_NON_TERMINATING_REL = Path("tests") / "declared_non_terminating.txt"
+
+
+def load_declared_non_terminating(root: Path):
+    """Parse the declared-hang registry; ``(records|None, rel, error)``."""
+    path = root / DECLARED_NON_TERMINATING_REL
+    rel = str(_rel(root, path))
+    if not path.is_file():
+        # No registry is the normal state of a tree that declares no hangs.
+        return {}, rel, ""
+    try:
+        lines = path.read_text().splitlines()
+    except OSError as exc:
+        return None, rel, f"cannot read the registry: {exc}"
+    records = {}
+    for lineno, raw in enumerate(lines, 1):
+        if raw.strip().startswith("#") or not raw.strip():
+            continue
+        parts = [part.strip() for part in raw.split("|")]
+        if len(parts) != 5:
+            return None, rel, f"{rel}:{lineno}: expected 5 fields, got {len(parts)}"
+        name, address, waits_on, repro, record = parts
+        if not re.fullmatch(r"0x[0-9A-Fa-f]{8}", address):
+            return None, rel, f"{rel}:{lineno}: address must be 0x-prefixed, got {address!r}"
+        if not repro.startswith("Repro:"):
+            return None, rel, f"{rel}:{lineno}: fourth field must name a repro command"
+        records[name] = {"name": name, "address": address, "waits_on": waits_on,
+                         "repro": repro, "record": record}
+    return records, rel, ""
+
+
+def check_declared_non_terminating(root: Path):
+    """A declared hang must resolve to a BLOCKED record that says why and how.
+
+    Skipping a case because it hangs is an accounting decision, not evidence, so
+    it can only stand when a BLOCKED record explains the hang and gives the
+    command that reproduces it. Same rule as an activation hold: the declaration
+    and the record must both exist, or the gate fails closed.
+    """
+    title = "Every declared non-terminating case resolves to a BLOCKED record"
+    evidence = {"count_kind": "declared_non_terminating", "registry": str(DECLARED_NON_TERMINATING_REL)}
+    records, rel, error = load_declared_non_terminating(root)
+    evidence["registry"] = rel
+    if records is None:
+        return make_check(
+            "declared_non_terminating", title, FAIL,
+            detail=f"the declared non-terminating registry {rel} cannot be used: {error}",
+            evidence=evidence,
+        )
+    if not records:
+        return make_check(
+            "declared_non_terminating", title, PASS,
+            detail=f"no case is declared non-terminating ({rel})", evidence=evidence,
+        )
+    blocked = parse_blocked_records(root)
+    missing = [name for name in records if name not in blocked]
+    unphased = [name for name in records
+                if name in blocked and not blocked[name].get("phase")]
+    unreproed = [name for name in records
+                 if name in blocked and not blocked[name].get("repro")]
+    evidence.update({"declared": len(records), "missing_records": missing[:50],
+                     "without_phase": unphased[:50], "without_repro": unreproed[:50]})
+    problems = []
+    if missing:
+        problems.append(
+            f"{len(missing)} declared case(s) have no BLOCKED record in {BLOCKED_RECORDS_REL}: "
+            + ", ".join(missing[:8])
+        )
+    if unphased:
+        problems.append("their BLOCKED records lack a **Phase:** stamp: " + ", ".join(unphased[:8]))
+    if unreproed:
+        problems.append("their BLOCKED records lack a **Repro:** command: " + ", ".join(unreproed[:8]))
+    if problems:
+        return make_check(
+            "declared_non_terminating", title, FAIL,
+            detail=(
+                "; ".join(problems)
+                + ". A hang may not be declared into a skip without a record that says why it hangs "
+                  "and how to reproduce it"
+            ),
+            evidence=evidence,
+        )
+    return make_check(
+        "declared_non_terminating", title, PASS,
+        detail=(
+            f"{len(records)} declared non-terminating case(s) each resolve to a BLOCKED record with a "
+            "phase and a repro; they are counted as declared-non-terminating, never as verified"
+        ),
+        evidence=evidence,
+    )
 
 def check_manifest_retail_evidence(root: Path, rows: list[dict], run_started: float | None = None):
     """Fail closed unless every verified-manifest entry has retail evidence.
@@ -624,20 +717,52 @@ def activation_hooks(text: str) -> set[str]:
 
 
 def _hooks_at(root: Path, rev: str) -> set[str]:
-    if rev == "HEAD":
-        names: set[str] = set()
-        src = root / "src"
-        if src.is_dir():
-            for path in src.glob("*/*.c"):
-                try:
-                    names |= activation_hooks(path.read_text(errors="replace")[:2000])
-                except OSError:
-                    continue
-        return names
+    """Activation hooks committed at ``rev``, read the same way for every rev.
+
+    Both sides of a comparison must be read identically or a native can look
+    deactivated only because the working tree was scanned differently (the
+    worktree scan stops at the first 2000 bytes of each file). ``HEAD`` therefore
+    goes through the same ``git grep`` as any other revision.
+    """
     grep = _git(root, "grep", "-I", "-h", "-E", "rt_native_method_enter\\(", rev, "--", "src")
     if grep.returncode != 0:
         return set()
     return activation_hooks(grep.stdout)
+
+
+def bridge_rejection_stages(root: Path) -> set[str]:
+    """Every rejection reason the tooling can emit, read from its own sources.
+
+    A BLOCKED record for an inactive native has to name the stage that keeps it
+    inactive, so a record cannot say "blocked" without saying by what. The
+    vocabulary is spread over the bridge and its ABI helpers (``narrow-stack-param``
+    is emitted by ``tools/abi_analysis.py``, not by the bridge), so every tool
+    source is scanned for the hyphenated reason-shaped literals it can produce. A
+    stamp naming nothing the tooling emits is an invented stamp, which is what
+    this rejects.
+    """
+    stages: set[str] = set()
+    tools = root / "tools"
+    if not tools.is_dir():
+        return stages
+    for path in sorted(tools.glob("*.py")):
+        try:
+            text = path.read_text(errors="replace")
+        except OSError:
+            continue
+        stages |= set(re.findall(r'["\']([a-z][a-z0-9]*(?:-[a-z0-9]+)+)["\']', text))
+        # Some reasons are composed: fail(f"uses-{tok}", ...) with the token from a
+        # table, so the literal never appears whole. A stamp may then begin with
+        # that composed prefix instead of matching a literal.
+        for prefix in re.findall(r'f?["\']([a-z][a-z0-9-]*-)\{(?!=)', text):
+            stages.add(prefix + "*")
+    return stages
+
+
+def stage_is_emittable(stage: str, stages: set[str]) -> bool:
+    if stage in stages:
+        return True
+    return any(stage.startswith(entry[:-1]) for entry in stages if entry.endswith("*"))
 
 
 def _audit_records(text: str | None) -> dict:
@@ -649,6 +774,59 @@ def _audit_records(text: str | None) -> dict:
         return {}
     records = data.get("records") if isinstance(data, dict) else None
     return records if isinstance(records, dict) else {}
+
+
+def _audit_document(root: Path, rev: str) -> dict:
+    show = _git(root, "show", f"{rev}:{ACTIVATION_AUDIT_REL}")
+    if show.returncode != 0:
+        return {}
+    try:
+        data = json.loads(show.stdout)
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _names_in_audit_entry(entry) -> set[str]:
+    names: set[str] = set()
+    if not isinstance(entry, dict):
+        return names
+    result = entry.get("result") if isinstance(entry.get("result"), dict) else {}
+    for source in (entry, result):
+        for key in ("newly_active", "newly_rejected", "removed", "deactivated"):
+            value = source.get(key)
+            if isinstance(value, list):
+                names |= {item for item in value if isinstance(item, str)}
+    return names
+
+
+def audited_removals(root: Path, base: str) -> set[str]:
+    """Names whose removal *this change* measured.
+
+    A historical audit entry that happened to name the native is not a
+    measurement of its removal: only entries added by this change, or record keys
+    it adds, count. Otherwise a native could be deactivated and excused by an
+    audit entry about its activation in some earlier change.
+    """
+    head = _audit_document(root, "HEAD")
+    prior = _audit_document(root, base)
+    prior_measurements = [
+        json.dumps(item, sort_keys=True) for item in (prior.get("measurements") or [])
+    ]
+    names: set[str] = set()
+    for entry in head.get("measurements") or []:
+        if json.dumps(entry, sort_keys=True) in prior_measurements:
+            continue
+        names |= _names_in_audit_entry(entry)
+    prior_records = prior.get("records") if isinstance(prior.get("records"), dict) else {}
+    head_records = head.get("records") if isinstance(head.get("records"), dict) else {}
+    names |= set(head_records) - set(prior_records)
+    for key in ("rejected_by_this_rule", "deactivated"):
+        value = head.get(key)
+        prior_value = prior.get(key) or []
+        if isinstance(value, list):
+            names |= set(value) - set(prior_value)
+    return names
 
 
 def _audit_at(root: Path, rev: str) -> dict:
@@ -680,6 +858,8 @@ def activation_state(root: Path, base: str) -> dict:
     audit_touched = audit_diff.returncode == 0 and bool(audit_diff.stdout.strip())
     return {
         "hooks": sorted(head_hooks - base_hooks),
+        "active_head": sorted(head_hooks),
+        "active_base": sorted(base_hooks),
         "audit": sorted(set(head_audit) - set(base_audit)),
         "bridge_changed": bridge_changed,
         "audit_updated": audit_touched or set(head_audit) != set(base_audit),
@@ -797,6 +977,9 @@ def check_native_safety(root: Path, base_ref: str | None):
         (set(activation["hooks"]) | set(activation["audit"])) - changed_names
     )
     evidence["newly_active"] = newly_active
+    evidence["deactivated"] = sorted(
+        set(activation.get("active_base") or ()) - set(activation.get("active_head") or ())
+    )
     evidence["activation_routes"] = {
         "activation_hooks": activation["hooks"],
         "measured_audit": activation["audit"],
@@ -805,6 +988,17 @@ def check_native_safety(root: Path, base_ref: str | None):
     }
 
     failures = []
+    measured = audited_removals(root, base)
+    for name in evidence["deactivated"]:
+        if name in measured:
+            continue
+        failures.append(
+            f"{name} left the active set in this change. The proof exemption for an inactive "
+            f"native applies only to a native that was already inactive at {base_ref}: a change "
+            "must not deactivate a native and then claim the exemption, which is the same shape "
+            "as a change excusing the native it activates. Measure and record the removal in "
+            f"{ACTIVATION_AUDIT_REL}, or keep the native active"
+        )
     if activation["bridge_changed"] and not activation["audit_updated"]:
         failures.append(
             f"{BRIDGE_SCRIPT_REL} changed without a measured activation audit: a bridge rule "
@@ -831,9 +1025,25 @@ def check_native_safety(root: Path, base_ref: str | None):
     evidence["blocked_records"] = len(blocked)
     evidence["blocked_added_by_this_change"] = sorted(set(blocked) - set(blocked_base))
 
+    stages = bridge_rejection_stages(root)
+    active_head = set(activation.get("active_head") or ())
+
     def proof_issues(name: str, where: str) -> list[str]:
-        """Every reason this native lacks proof, not just the first one found."""
+        """Every reason this native lacks proof, not just the first one found.
+
+        A native that is not active has no compiled implementation and therefore
+        cannot be compared against retail. Asking for a differential test there
+        demands evidence that cannot exist, so an inactive native is proven the
+        only honest way: a BLOCKED record that names the bridge rejection stage
+        keeping it inactive and carries the review stamps, plus a tripwire test
+        that pins the mechanical body. The requirement for an ACTIVE native is
+        unchanged: a dedicated differential test, collected, and a record.
+        """
         issues: list[str] = []
+        # Active means "a C11 body is compiled into the build". A committed hook
+        # proves it; so does a committed retail evidence record, because a
+        # comparison can only exist for a body that was compiled.
+        active = name in active_head or name in index_records
         test_rel = NATIVE_TEST_DIR / f"test_{name}.py"
         test_path = root / test_rel
         if not test_path.is_file():
@@ -843,15 +1053,24 @@ def check_native_safety(root: Path, base_ref: str | None):
                 text = test_path.read_text(errors="replace")
             except OSError:
                 text = ""
-            if NON_DIFFERENTIAL_DECLARATION.search(text):
+            if active and NON_DIFFERENTIAL_DECLARATION.search(text):
                 issues.append(
                     f"{name} ({where}): {test_rel} declares itself non-differential, so it "
                     "is not a retail comparison and cannot back this native"
                 )
-            if not DIFFERENTIAL_CALL.search(text):
+            if active and not DIFFERENTIAL_CALL.search(text):
                 issues.append(
                     f"{name} ({where}): {test_rel} never runs the differential harness "
                     "(h.check / harness() / emu.diff / oracle.run), so it compares nothing"
+                )
+            if not active and not re.search(
+                r"src/[a-z0-9_]+/" + re.escape(name) + r"\.c", text
+            ):
+                issues.append(
+                    f"{name} ({where}): {test_rel} does not pin the body. {name} is not active, "
+                    "so there is nothing to compare; the test must name "
+                    f"src/<module>/{name}.c and assert on its mechanical form, which is what "
+                    "catches a rewrite that changes the body while leaving it rejected"
                 )
             ids, error = _collected_test_ids(root, test_path)
             if ids is None:
@@ -871,21 +1090,34 @@ def check_native_safety(root: Path, base_ref: str | None):
             return issues
         if name in blocked_base:
             return issues
-        missing = [
-            label
-            for key, label in (
-                ("phase", "a **Phase:** oracle|native stamp"),
-                ("repro", "a **Repro:** command"),
-                ("reviewed_by", "an independent **Reviewed-by:** stamp"),
-            )
-            if not excused.get(key)
+        required = [
+            ("phase", "a **Phase:** oracle|native stamp"),
+            ("repro", "a **Repro:** command"),
+            ("reviewed_by", "an independent **Reviewed-by:** stamp"),
         ]
+        if not active:
+            required.append(
+                ("stage", "a **Stage:** stamp naming the bridge rejection stage that keeps it inactive")
+            )
+        missing = [label for key, label in required if not excused.get(key)]
         if missing:
             issues.append(
                 f"{name} ({where}): its BLOCKED record is added by this same change and "
                 f"lacks {', '.join(missing)}; a change cannot excuse the native it "
                 "activates, so the record must arrive reviewed, with a phase and a repro "
                 "(send it through its own reviewed change instead)"
+            )
+        stage = excused.get("stage")
+        if not active and stage and not stages:
+            issues.append(
+                f"{name} ({where}): the Stage stamp \"{stage}\" cannot be checked because "
+                f"{BRIDGE_SCRIPT_REL} is missing from this tree; the record cannot be "
+                "validated against the rejection stages the bridge actually emits"
+            )
+        if not active and stage and stages and not stage_is_emittable(stage, stages):
+            issues.append(
+                f"{name} ({where}): its BLOCKED record names Stage \"{stage}\", which the "
+                f"bridge cannot emit; the stamps it can emit are {', '.join(sorted(stages))}"
             )
         return issues
     
@@ -1816,6 +2048,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
     if scope in ("static", "all"):
         # Deterministic, no retail binary required.
         checks.append(check_manifest_evidence_index(root, rows))
+        checks.append(check_declared_non_terminating(root))
         # Always included: without a base reference this check FAILS rather than
         # silently disappearing from the verdict.
         checks.append(check_native_safety(root, base_ref))
