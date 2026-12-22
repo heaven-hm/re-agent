@@ -49916,6 +49916,70 @@
    "status": "INSUFFICIENT_EVIDENCE"
   },
   {
+   "symbol": "Human_SetAttached",
+   "address": "0x00463700",
+   "module": "human",
+   "source": "src/human/Human_SetAttached.c",
+   "signature": "uint32_t Human_SetAttached(int32_t human, int32_t task)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Human_SetAttached.py::test_Human_SetAttached_clears_a_stale_reference"
+   ],
+   "test_files": [
+    "tests/native/test_Human_SetAttached.py"
+   ],
+   "disassembly": "0x00463700: push esi; mov esi,[esp+8] (human); mov eax,[esi+0x7b0]; test eax,eax; je 0x463722; push eax; call TaskRef_Remove(0x401B20); add esp,4; mov [esi+0x7b0],0; mov eax,[esp+0xc] (task); test eax,eax; je 0x463739; push eax; call TaskRef_Add(0x401AE0); add esp,4; mov [esi+0x7b0],eax; pop esi; ret",
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "eflags": false
+   },
+   "dependencies": {
+    "TaskRef_Remove": "active native (0x00401B20). A fake replaces a callee only where the call goes through guest dispatch, so the C11 body calls the real function; it keys its registry by the pointer-slot address, so the fixture seeds 0x00567C38/3C/40/48/4C through tests/fixtures/task_ref.py. Reference counting is a dependency, not the behaviour under test (AGENTS.md section 5.4)."
+   },
+   "defect_fixed": "none: the recovered body already matches the retail instructions",
+   "mutations": [
+    {
+     "body": "if (0) {  /* skip the free-and-clear branch */",
+     "observed": "mem@02000810(src=02000010, retail=00000000) - the attached-reference field is never cleared",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "human + 0x768 instead of human + 0x7b0",
+     "observed": "mem@02000810(src=02000010, retail=00000000) - reads and clears the ground-task slot instead",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "reviewer": null,
+    "accepted": false,
+    "review_pending": true,
+    "note": "implemented and measured by Particle-1 (Capy agent, gate lane); per AGENTS.md section 11 an implementation agent cannot approve its own function, so this record carries the differential and mutation evidence and waits for independent review before it is called VERIFIED",
+    "reviewed_at": "2026-12-22",
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00463700 with a guest object holding a stale attached-task reference; the same call is compared against the recompiled guest body through igi1 DIFF",
+    "fixture_provenance": "tests/native/test_Human_SetAttached.py declares the object with tests/fixtures/guest_layout.py (0x800-byte human, field at 0x7b0 set to a 0x40-byte task object, zeroed tail) and seeds the task-reference registry the real callee reads with tests/fixtures/task_ref.py",
+    "observables": [
+     "eax against retail (ret_mask 0xffffffff)",
+     "the attached-reference field at human+0x7b0",
+     "the task-reference registry live count",
+     "guest memory around the human and task objects (effect window)"
+    ],
+    "side_effects": [
+     "TaskRef_Remove on the stale reference",
+     "the field cleared to zero"
+    ],
+    "limitations": [
+     "The reassign branch is not covered: TaskRef_Add (0x00401AE0) is not an active native, so on the C11 side that callee would be guest-executed and the comparison would measure the fallback.",
+     "Only the attached-reference field, the registry count and the returned eax are compared; the rest of the 0x800-byte human object is only checked through the effect window."
+    ]
+   },
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
    "symbol": "HumanViewCam",
    "address": "0x00463760",
    "module": "human",
