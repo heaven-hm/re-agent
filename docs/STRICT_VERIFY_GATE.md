@@ -367,6 +367,73 @@ A missing item fails the gate and names the exact function and what is absent.
 fails closed with an actionable message. An unprovable state never produces a
 pass.
 
+### An artifact may not decide its own sufficiency
+
+Two instances of one shape, both closed here:
+
+**A body may not shrink its own return-value comparison.** `ret_mask = 0` makes the
+harness stop comparing eax. It used to be inferred from the body -- a body that only
+returns zero, against retail code that does not zero eax, dropped its own return value
+from the comparison -- which is how the dropped return values of the `AppContext`
+setters stayed invisible. The mask now comes only from a declared `void` signature or
+from an entry in `tools/ret_mask_holds.txt`, and a body that qualifies without an entry
+is rejected at bridge time (`unrecorded-ret-mask-shrink`) rather than admitted. The
+witness is `AppContext_SethWnd` (0x0048F0E0): retail is
+`mov eax,[esp+4]; mov [0x5c8bc4],eax; ret` -- **it returns its argument** -- and the
+comparison only said `DIFFERENT eax(src=0, retail=3)` once the inference was off.
+
+The hold list is honest in both directions. `tools/igi_verify.py` publishes the count
+(`85 native(s) hold a return-value comparison they do not make, 49 of them measured
+DIFFERENT`) and fails when an entry no longer describes a body that returns nothing but
+zero, so a hold cannot outlive its reason. Releasing one is one native per change: make
+the body return what retail returns, delete the entry, let the mask go back to full.
+
+**An unpromoted record may not stand as independent review.** `native_safety` accepted
+any evidence-index record whose retail sha matched, whatever its status, so an
+`INSUFFICIENT_EVIDENCE` record satisfied the same branch a `VERIFIED` one does. A
+changed or newly active native now needs a record whose status is `VERIFIED`; anything
+else produces a gap that names the native and its status. The gate may not promote a
+record -- that is the review lane's decision -- and it may not accept an unpromoted one
+as if the decision had been made.
+
+### A record is not evidence about reality
+
+Two rules, both learned by finding the same defect twice:
+
+**A test that neither runs the comparison nor names the body it covers is a
+decoration.** The sweep's tripwires were rewritten to "skip on the stage": they
+stopped calling the harness and stopped naming `src/<module>/<Name>.c`, so a hundred
+and sixteen of them pinned nothing while showing green. A test is evidence only if it
+either runs the retail comparison or names the source file it stands behind.
+
+**A claim cross-checked only against another claim is not evidence.** The gate
+verifies registry -> record (a declared case has a BLOCKED record). It never verified
+record -> reality (the body the record describes still behaves as claimed).
+`MenuManager_FocusItem` carried a BLOCKED "the retail body never returns" record and
+returns `IDENTICAL` on its generic seeds; nothing in the suite could see that, because
+every check of it compared it with another document.
+
+The counter-check is opt-in, because it costs minutes rather than seconds:
+
+```sh
+IGI_HANG_REALITY=1 python3 -m pytest tests/test_declared_hang_reality.py -q
+IGI_HANG_REALITY=1 IGI_HANG_REALITY_FULL=1 python3 -m pytest tests/test_declared_hang_reality.py -q
+```
+
+The first form re-runs every declared case under the fixed one-second budget and
+fails if one completes. The second adds the whole-active-function direction: a generic
+call that hangs without being declared is named instead of surfacing later as a
+mysterious watchdog trip in someone's ledger run. A failure reads
+
+```
+STALE RECORD: MenuManager_FocusItem now returns on seed 2 (status=IDENTICAL); delete
+the record and the BLOCKED claim it backs, so the generic sweep compares it again
+```
+
+and the fix is exactly what it says: delete the record, keep the comparison. The
+weekly `declared-hang-reality` workflow runs both directions on a runner with the
+retail executable and reports BLOCKED, never a pass, when the executable is absent.
+
 ### One vocabulary for declared hangs
 
 A case whose retail body never returns cannot be compared, so it is skipped. That
