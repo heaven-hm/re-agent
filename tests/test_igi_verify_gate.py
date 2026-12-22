@@ -254,6 +254,7 @@ def test_cli_failed_differential_test_fails(tmp_path):
 
 def test_cli_inactive_host_function_is_blocked_not_pass(tmp_path):
     man = build_root(tmp_path)
+    _write_index(tmp_path, ["TaskType_GetMask"])
     inactive_test = tmp_path / "tests" / "test_inactive_active_table.py"
     inactive_test.parent.mkdir(parents=True, exist_ok=True)
     inactive_test.write_text(
@@ -282,6 +283,7 @@ def test_cli_inactive_host_function_is_blocked_not_pass(tmp_path):
 
 def test_cli_unavailable_exe_is_blocked_and_never_passes(tmp_path):
     man = build_root(tmp_path)
+    _write_index(tmp_path, ["TaskType_GetMask"])
 
     proc, data = run_cli(
         tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
@@ -381,6 +383,8 @@ def _write_kuna(tmp: Path, obj) -> Path:
 
 
 def _kuna_cli(tmp: Path, man: Path):
+    if not (tmp / EVIDENCE_INDEX_REL).is_file():
+        _write_index(tmp, ["TaskType_GetMask"])
     return run_cli(tmp, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
                    "--manifests", str(man))
 
@@ -648,3 +652,191 @@ def test_cli_green_differential_with_unbacked_entry_fails_not_passes(tmp_path, m
     # missing retail evidence, which is the point.
     assert find_check(report, "manifests")["status"] == igi.PASS
     assert find_check(report, "registration")["status"] == igi.PASS
+
+
+# --------------------------------------------------------------------------- #
+# Deterministic CI scope: committed evidence index, diff-scoped native guard
+# --------------------------------------------------------------------------- #
+
+EVIDENCE_INDEX_REL = Path("docs") / "c11_native_independent_review.json"
+
+
+def _write_index(root: Path, names, rec_pin: str | None = None) -> Path:
+    path = root / EVIDENCE_INDEX_REL
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pin = igi.RETAIL_US_SHA256
+    path.write_text(json.dumps({
+        "retail_sha256": pin if rec_pin is None else rec_pin,
+        "reviewer": "hermetic",
+        "functions": [
+            {"symbol": name, "address": "0x004014E0",
+             "retail_sha256": igi.RETAIL_US_SHA256 if rec_pin is None else rec_pin}
+            for name in names
+        ],
+    }))
+    return path
+
+
+def _write_tree_stub(root: Path) -> None:
+    script = root / "tools" / "verify_sources.py"
+    script.parent.mkdir(parents=True, exist_ok=True)
+    script.write_text(
+        "import sys\nprint('files 1 symbols 1')\nsys.exit(0)\n"
+    )
+
+
+def test_manifest_evidence_index_requires_a_committed_record(tmp_path):
+    man = build_root(tmp_path)
+    _, rows = igi.check_manifests(tmp_path, [man])
+
+    # No index at all -> FAIL (this check is deterministic and must fail closed).
+    ev = igi.check_manifest_evidence_index(tmp_path, rows)
+    assert ev["status"] == igi.FAIL
+    assert "missing or unreadable" in ev["detail"]
+
+    _write_index(tmp_path, [])
+    ev = igi.check_manifest_evidence_index(tmp_path, rows)
+    assert ev["status"] == igi.FAIL, ev["detail"]
+    assert "TaskType_GetMask" in ev["detail"]
+    assert ev["evidence"]["unbacked"] == 1
+    assert ev["evidence"]["verified_count"] == 0
+
+    _write_index(tmp_path, ["TaskType_GetMask"])
+    ev = igi.check_manifest_evidence_index(tmp_path, rows)
+    assert ev["status"] == igi.PASS, ev["detail"]
+    assert ev["evidence"]["evidence_source"] == "committed_index"
+    assert ev["evidence"]["verified_count"] == 1
+
+
+def test_manifest_evidence_index_rejects_a_foreign_retail_pin(tmp_path):
+    man = build_root(tmp_path)
+    _, rows = igi.check_manifests(tmp_path, [man])
+    _write_index(tmp_path, ["TaskType_GetMask"], rec_pin="f" * 64)
+
+    ev = igi.check_manifest_evidence_index(tmp_path, rows)
+    assert ev["status"] == igi.FAIL
+    assert "does not describe the verified executable" in ev["detail"]
+    assert ev["evidence"]["verified_count"] == 0
+
+
+def test_manifest_evidence_index_honours_a_blocked_record(tmp_path):
+    man = build_root(tmp_path)
+    _, rows = igi.check_manifests(tmp_path, [man])
+    _write_index(tmp_path, [])
+    _write_blocked(tmp_path, "TaskType_GetMask", "0x004014E0", "oracle cannot model the callee")
+
+    ev = igi.check_manifest_evidence_index(tmp_path, rows)
+    assert ev["status"] == igi.BLOCKED
+    assert ev["evidence"]["excluded_blocked"] == 1
+    assert ev["evidence"]["verified_count"] == 0
+    assert ev["evidence"]["unbacked"] == 0
+
+
+def _git(tmp_path: Path, *args: str) -> str:
+    proc = subprocess.run(["git", "-C", str(tmp_path), *args],
+                          capture_output=True, text=True, check=True)
+    return proc.stdout.strip()
+
+
+def _git_repo(tmp_path: Path, files: dict) -> str:
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "config", "user.email", "gate@example.com")
+    _git(tmp_path, "config", "user.name", "gate test")
+    for rel, body in files.items():
+        p = tmp_path / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(body)
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-qm", "base")
+    return _git(tmp_path, "rev-parse", "HEAD")
+
+
+def _commit(tmp_path: Path, message: str) -> str:
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-qm", message)
+    return _git(tmp_path, "rev-parse", "HEAD")
+
+
+NATIVE_BASE = """/* decompiled function 004014E0 */
+int Thing_New(void)
+{
+  return 1;
+}
+"""
+
+
+def test_native_safety_flags_a_new_native_without_proof(tmp_path):
+    base = _git_repo(tmp_path, {"src/thing/Thing_New.c": NATIVE_BASE})
+    (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
+        NATIVE_BASE.replace("return 1;", "return 2;")
+    )
+    _commit(tmp_path, "change a native")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.FAIL, check["detail"]
+    assert "Thing_New" in check["detail"]
+    assert "no dedicated differential test" in check["detail"]
+
+
+def test_native_safety_passes_with_a_collected_test_and_evidence(tmp_path):
+    base = _git_repo(tmp_path, {"src/thing/Thing_New.c": NATIVE_BASE})
+    (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
+        NATIVE_BASE.replace("return 1;", "return 2;")
+    )
+    test = tmp_path / "tests" / "native" / "test_Thing_New.py"
+    test.parent.mkdir(parents=True, exist_ok=True)
+    test.write_text("def test_Thing_New():\n    assert True\n")
+    _write_index(tmp_path, ["Thing_New"])
+    _commit(tmp_path, "native change with test and evidence")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.PASS, check["detail"]
+    assert check["evidence"]["changed"]
+
+
+def test_native_safety_ignores_provenance_only_edits(tmp_path):
+    base = _git_repo(tmp_path, {"src/thing/Thing_New.c": NATIVE_BASE})
+    (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
+        NATIVE_BASE.replace(
+            "/* decompiled function 004014E0 */",
+            "/* decompiled function 004014E0 */\n/* Binary : SHA-256 " + "a" * 64 + " */",
+        )
+    )
+    _commit(tmp_path, "header-only edit")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.PASS, check["detail"]
+    assert check["evidence"]["changed"] == []
+
+
+def test_native_safety_without_a_base_ref_is_skipped_never_passed(tmp_path):
+    check = igi.check_native_safety(tmp_path, None)
+    assert check["status"] == igi.SKIPPED
+    assert "did not run" in check["detail"]
+
+
+def test_cli_static_scope_runs_no_retail_legs_and_can_pass(tmp_path):
+    man = build_root(tmp_path)
+    _write_tree_stub(tmp_path)
+    _write_index(tmp_path, ["TaskType_GetMask"])
+
+    proc, data = run_cli(tmp_path, "--scope", "static", "--manifests", str(man))
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    ids = {c["id"] for c in data["checks"]}
+    assert "exe_identity" not in ids and "differential" not in ids
+    assert data["scope"] == "static"
+    assert find_check(data, "manifest_evidence_index")["status"] == igi.PASS
+
+
+def test_cli_static_scope_fails_on_an_unbacked_manifest_entry(tmp_path):
+    """The required check must be able to fail: this is the whole point."""
+    man = build_root(tmp_path)
+    _write_tree_stub(tmp_path)
+    _write_index(tmp_path, [])  # index present, entry absent
+
+    proc, data = run_cli(tmp_path, "--scope", "static", "--manifests", str(man))
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    assert data["overall_status"] == "FAIL"
+    ev = find_check(data, "manifest_evidence_index")
+    assert ev["status"] == igi.FAIL
+    assert "TaskType_GetMask" in ev["detail"]
