@@ -95,6 +95,70 @@ section and is not folded into the passed count.
   `symbols/symbols.tsv`, `src/globals.h`, `src/core/DebugText_Init.c`), so it is
   reported `UNSUPPORTED` with the required input — never silently passed.
 
+## 3a. The `gate` column in `symbols/symbols.tsv` is not verifiable in this repository
+
+`symbols/symbols.tsv` column 5 holds the per-function `gate` value
+(`PASS` 5327, `FAIL` 404, `CANDIDATE` 1, blank 2). It is a **build-time
+artifact of external inputs**, not something this repository computes:
+
+- `tools/build_symbols.py:111` copies the value straight out of the catalog —
+  `"gate": e.get("gate", "")`, `"confidence": e.get("confidence", "")`, with
+  `catalog = IGINatives_VERIFIED.json["natives"]`. There is no CFG, prologue or
+  instruction analysis anywhere in the tree that could produce it.
+- Consumers only read it. `tools/gen_src_bridge.py:568` rejects any source file
+  whose row is not `PASS` (`return fail("gate-fail", f"gate={row['gate']}")`,
+  166 primary rejections on the current tree), and
+  `tools/generate_sources.py` stamps it into every provenance header as
+  `Evidence : CFG gate {gate}, structural score {score}, confidence {confidence}`.
+
+The command that produced the column is
+
+```sh
+python3 tools/build_symbols.py \
+    --catalog IGINatives_VERIFIED.json \
+    --natives <natives-area-directory> \
+    --reference reference_names.tsv \
+    --verify name_verification.json \
+    --out <output-directory>
+```
+
+and **none of those four inputs is in the repository**. Nothing here can
+recompute, audit, or re-sign the column.
+
+### How to treat a `gate=FAIL` row
+
+Treat it as **UNPROVABLE**, in both directions: it is not evidence that a
+recovered function is wrong, and it is not evidence that it is right. It must
+never be counted as verified, and it must not be quoted against a native
+without saying the label is external and uncheckable here.
+
+Measured against the pinned US retail executable
+(SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`),
+disassembling every `symbols.tsv` address:
+
+- rep-prefixed string instructions appear in 248/404 `FAIL` rows (61.4%) and
+  678/5327 `PASS` rows (12.7%).
+- **50 `FAIL` rows are straight-line functions** — a prologue, rep-prefixed
+  `movs`/`stos`/`scas`, and a single `ret`, with no branch, call, jump or loop
+  anywhere in the body (`WeaponConfig_Clear` `0x00407BB0`,
+  `HumanView_GetEye` `0x00465800`, `Grid_Clear` `0x00475310`, …). A branching
+  or CFG-based rule cannot have derived `FAIL` from that machine code.
+- **33 of those 50 are denied activation** by the `gate-fail` bridge rule, so a
+  label no one here can produce is currently blocking real natives.
+
+This is a repository-level blocker. Closing it needs the owner to supply:
+
+| File | Expected shape |
+| --- | --- |
+| `IGINatives_VERIFIED.json` | `{"natives": [{"addr": "004xxxxx", "hash": "...", "name": "...", "proto": "...", "cc": "cdecl", "blocks": 12, "low": "...", "high": "...", "gate": "PASS"\|"FAIL", "score": 0.0, "src": "...", "confidence": "4/6", "layers": {...}}, ...]}` |
+| `name_verification.json` | `{"<address as int>": {"score": 0.0–1.0, ...}, ...}` — call-graph agreement per address |
+| `reference_names.tsv` | tab-separated `address<TAB>name`, one per line, from the external symbol table |
+| `natives/` area directory | one subdirectory per area, each holding `<8-hex-address>-<label>.c` (or `.md`) files; `tools/build_symbols.py::load_area_map` reads the address prefix and uses the directory name as the area |
+
+Until those exist, any statement of the form "N functions failed the gate" is a
+statement about an external artifact's contents, not a verification result
+obtained in this repository.
+
 ## 4. Commands
 
 ```sh
@@ -216,6 +280,9 @@ handler, then (4) mark `strict-verify / strict-gate` a required status check.
 - Public CI has no retail exe, so the live differential leg is `BLOCKED`
   (report-only) there; portable static legs and gate self-tests still run.
 - ILFF specialist verification is `UNSUPPORTED` until tooling/fixtures exist.
+- The `gate` column of `symbols/symbols.tsv` cannot be recomputed or audited in
+  this repository: its four build inputs are external. See section 3a — a
+  `gate=FAIL` row is unprovable here, not a proven rejection.
 - `docs/` is gitignored; this note is force-added (`git add -f`).
 
 ## 8. Kuna static evidence index (independent decompiler cross-check)
