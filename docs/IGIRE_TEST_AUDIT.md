@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `feat/menu-computer-differential-batch1` at `719a90ee1` - 719a90ee1 test(menu): add retail differential coverage for eight computer-menu natives
-**Integration base:** `origin/develop` at `2b4a87819` (merge-base `7bd4bb1a8`)
+**Branch:** branch `feat/menu-computer-differential-batch1` at `c6de94143` - c6de94143 Merge remote-tracking branch 'origin/develop' into feat/menu-computer-differential-batch1
+**Integration base:** `origin/develop` at `2b4a87819` (merge-base `2b4a87819`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -21,7 +21,7 @@
 
 ### Last full-suite session
 
-- `3696` cases: **3259 passed**, 0 failed, 437 skipped (1545 modules).
+- `8750` cases: **7273 passed**, 0 failed, 1477 skipped (1656 modules).
 - Source: the `--junit-xml` report passed to this generator for the run above.
 
 ## Verified manifests: what actually backs each entry
@@ -33,7 +33,7 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 
 - Entries with a retail-oracle test: **183 / 183**
 - Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **179 / 183**
-- Entries without any recorded passing retail comparison in the last session: **4** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
+- Entries without any recorded passing retail comparison in the last session: **0** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
@@ -41,30 +41,51 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 | Class | Count | Meaning |
 |---|---:|---|
-| DIFFERENTIALLY_TESTED | 845 | last session recorded a passing retail oracle comparison |
-| PARTIALLY_TESTED | 255 | a test references the native, but no passing retail comparison was recorded |
+| DIFFERENTIALLY_TESTED | 855 | last session recorded a passing retail oracle comparison |
+| PARTIALLY_TESTED | 245 | a test references the native, but no passing retail comparison was recorded |
 | NO_TEST | 2 | no dedicated file and no reference from an oracle-reaching module |
 | **Total** | **1102** | campaign list |
 
 `docs/igire_gap_classification.json` carries the per-name classification; `docs/igire_test_audit.json` carries the same entries with their ledger status.
 
 - Targets with their own `tests/native/test_<Name>.py`: **838**; without: **264** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
-- Those 264 gap targets: DIFFERENTIALLY_TESTED 8, NO_TEST 2, PARTIALLY_TESTED 254; with a passing retail comparison anywhere: **8**.
+- Those 264 gap targets: DIFFERENTIALLY_TESTED 18, NO_TEST 2, PARTIALLY_TESTED 244; with a passing retail comparison anywhere: **18**.
 
-- Targets with a passing retail-verified execution anywhere: **845 / 1102**; without: **257** (named in the JSON ledger).
+- Targets with a passing retail-verified execution anywhere: **855 / 1102**; without: **247** (named in the JSON ledger).
 
 ## Documented limits (recorded, not fixed)
 
-1. **264 campaign targets have no dedicated test.** 257 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
+1. **264 campaign targets have no dedicated test.** 247 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **270 of 1692 active hooks have no passing retail comparison** in the last recorded session: 1422 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **259 of 1692 active hooks have no passing retail comparison** in the last recorded session: 1433 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
 | Module | passed | skipped | failed |
 |---|---:|---:|---:|
+| `tests/test_us_catalog_guest_parity.py` | 73 | 0 | 0 |
+| `tests/test_native_method_logging.py` | 12 | 0 | 0 |
+| `tests/test_c11_native_coverage.py` | 9 | 0 | 0 |
+| `tests/test_coverage_registry.py` | 7 | 0 | 0 |
+| `tests/test_harness_ret_mask.py` | 7 | 0 | 0 |
+| `tests/test_independent_review.py` | 7 | 0 | 0 |
 | `tests/native/test_ParamVarString_Paste.py` | 6 | 0 | 0 |
+| `tests/test_live_run_harness.py` | 6 | 0 | 0 |
+| `tests/test_native_leaf_dispatch.py` | 6 | 0 | 0 |
+| `tests/test_native_leaf_dispatch_appcontext.py` | 6 | 0 | 0 |
+| `tests/test_native_leaf_dispatch_batch2.py` | 6 | 0 | 0 |
+| `tests/test_native_leaf_dispatch_batch3.py` | 6 | 0 | 0 |
+| `tests/test_native_leaf_dispatch_batch5.py` | 6 | 0 | 0 |
+| `tests/test_native_trace.py` | 6 | 0 | 0 |
+| `tests/test_native_instrumentation.py` | 4 | 0 | 0 |
+| `tests/test_boot_sentinels.py` | 3 | 0 | 0 |
+| `tests/test_generated_retail_sha.py` | 3 | 0 | 0 |
+| `tests/test_native_inventory.py` | 3 | 0 | 0 |
+| `tests/test_verified_native_manifest_coverage.py` | 3 | 0 | 0 |
+| `tests/test_virmodel_stride.py` | 2 | 0 | 0 |
 | `tests/native/test_AppContext_IsActive_strict_native.py` | 1 | 0 | 0 |
+| `tests/test_native_leaf_dispatch_batch4.py` | 1 | 5 | 0 |
+| `tests/test_scripted_input.py` | 1 | 0 | 0 |
 
 4. **`src_fault_signal_14` flake.** `runtime/src/difftest.c:264` arms a 30 ms `arm_watchdog_ms(30)` watchdog around the differential pair. A slow host can trip it and surface as `src_fault_signal_14`, which the ledger classifies as a src fault. It is a harness timing artifact, not a native defect; the file belongs to the AppMain lane (#23) and is recorded here, not modified.
 
@@ -1698,7 +1719,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/test_coverage_registry.py` | 7 | 7 | no |
 | `tests/test_generated_retail_sha.py` | 3 | 3 | no |
 | `tests/test_harness_ret_mask.py` | 5 | 7 | no |
-| `tests/test_igi_verify_gate.py` | 25 | 25 | yes |
+| `tests/test_igi_verify_gate.py` | 35 | 35 | yes |
 | `tests/test_igire_assist.py` | 2 | 2 | yes |
 | `tests/test_independent_review.py` | 7 | 7 | no |
 | `tests/test_live_engine_boot.py` | 1 | 1 | yes |

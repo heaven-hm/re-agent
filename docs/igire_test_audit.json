@@ -2,10 +2,10 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "719a90ee12867a2a214459aa68dbe5e0563ed1e4",
+  "head": "c6de94143cbddc4328e0eb23932fb4e8d4d3c86a",
   "branch": "feat/menu-computer-differential-batch1",
-  "describe": "719a90ee1 test(menu): add retail differential coverage for eight computer-menu natives",
-  "base": "7bd4bb1a8da2485abcb1d66ec9e70148feec8c8e",
+  "describe": "c6de94143 Merge remote-tracking branch 'origin/develop' into feat/menu-computer-differential-batch1",
+  "base": "2b4a878191f52a8e5cc362dc53e8692325ac6ed1",
   "develop": "2b4a878191f52a8e5cc362dc53e8692325ac6ed1"
  },
  "artifacts": {
@@ -29,11 +29,11 @@
   "test_modules_reaching_oracle": 1619
  },
  "suite": {
-  "modules": 1545,
-  "passed": 3259,
+  "modules": 1656,
+  "passed": 7273,
   "failed": 0,
-  "skipped": 437,
-  "total": 3696
+  "skipped": 1477,
+  "total": 8750
  },
  "verified_manifest": {
   "rows": [
@@ -46,7 +46,7 @@
     "dedicated_file": "tests/native/test_AITarget_CountState.py",
     "retail_oracle_test": "tests/native/test_AITarget_CountState.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 13
    },
    {
     "name": "AITarget_GetState",
@@ -57,7 +57,7 @@
     "dedicated_file": "tests/native/test_AITarget_GetState.py",
     "retail_oracle_test": "tests/native/test_AITarget_GetState.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 17
+    "oracle_ok": 23
    },
    {
     "name": "AITarget_SetState",
@@ -68,7 +68,7 @@
     "dedicated_file": "tests/native/test_AITarget_SetState.py",
     "retail_oracle_test": "tests/native/test_AITarget_SetState.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 16
+    "oracle_ok": 23
    },
    {
     "name": "AmbientArea_Create",
@@ -79,7 +79,7 @@
     "dedicated_file": "tests/native/test_AmbientArea_Create.py",
     "retail_oracle_test": "tests/native/test_AmbientArea_Create.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 12
    },
    {
     "name": "AnimTask_Seek",
@@ -89,8 +89,8 @@
     "source_exists": true,
     "dedicated_file": null,
     "retail_oracle_test": "tests/native/test_anim.py",
-    "ledger_status": "harness_identical",
-    "oracle_ok": 0
+    "ledger_status": "oracle_verified",
+    "oracle_ok": 3
    },
    {
     "name": "AnimTrigger_Shutdown",
@@ -101,7 +101,7 @@
     "dedicated_file": "tests/native/test_AnimTrigger_Shutdown.py",
     "retail_oracle_test": "tests/native/test_AnimTrigger_Shutdown.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 3
+    "oracle_ok": 8
    },
    {
     "name": "SplinePath_Create",
@@ -112,7 +112,7 @@
     "dedicated_file": "tests/native/test_SplinePath_Create.py",
     "retail_oracle_test": "tests/native/test_SplinePath_Create.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 10
    },
    {
     "name": "SplinePath_RemoveNode",
@@ -123,7 +123,7 @@
     "dedicated_file": "tests/native/test_SplinePath_RemoveNode.py",
     "retail_oracle_test": "tests/native/test_SplinePath_RemoveNode.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 10
+    "oracle_ok": 14
    },
    {
     "name": "GameMaterial_Attach",
@@ -134,7 +134,7 @@
     "dedicated_file": "tests/native/test_GameMaterial_Attach.py",
     "retail_oracle_test": "tests/native/test_GameMaterial_Attach.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 11
    },
    {
     "name": "GameMaterial_Close",
@@ -145,7 +145,7 @@
     "dedicated_file": "tests/native/test_GameMaterial_Close.py",
     "retail_oracle_test": "tests/native/test_GameMaterial_Close.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 10
    },
    {
     "name": "Game_FreeSprites",
@@ -156,7 +156,7 @@
     "dedicated_file": "tests/native/test_Game_FreeSprites.py",
     "retail_oracle_test": "tests/native/test_Game_FreeSprites.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 6
    },
    {
     "name": "Game_FreeTextures",
@@ -167,7 +167,7 @@
     "dedicated_file": "tests/native/test_Game_FreeTextures.py",
     "retail_oracle_test": "tests/native/test_Game_FreeTextures.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 6
    },
    {
     "name": "Resource_Hash",
@@ -178,7 +178,7 @@
     "dedicated_file": "tests/native/test_Resource_Hash.py",
     "retail_oracle_test": "tests/native/test_Resource_Hash.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 13
+    "oracle_ok": 28
    },
    {
     "name": "Direct3DRender_InitModels",
@@ -189,7 +189,7 @@
     "dedicated_file": "tests/native/test_Direct3DRender_InitModels.py",
     "retail_oracle_test": "tests/native/test_Direct3DRender_InitModels.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 6
    },
    {
     "name": "Direct3D_RemoveCallback",
@@ -200,7 +200,7 @@
     "dedicated_file": "tests/native/test_Direct3D_RemoveCallback.py",
     "retail_oracle_test": "tests/native/test_Direct3D_RemoveCallback.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 8
    },
    {
     "name": "Display_ClearCallbacks",
@@ -211,7 +211,7 @@
     "dedicated_file": "tests/native/test_Display_ClearCallbacks.py",
     "retail_oracle_test": "tests/modules/test_display_callbacks.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 13
    },
    {
     "name": "RainDynCubeObj_GetHits",
@@ -222,7 +222,7 @@
     "dedicated_file": "tests/native/test_RainDynCubeObj_GetHits.py",
     "retail_oracle_test": "tests/native/test_RainDynCubeObj_GetHits.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 9
+    "oracle_ok": 13
    },
    {
     "name": "RainObj_AllocDrops",
@@ -232,8 +232,8 @@
     "source_exists": true,
     "dedicated_file": null,
     "retail_oracle_test": "tests/native/test_fx.py",
-    "ledger_status": "harness_identical",
-    "oracle_ok": 0
+    "ledger_status": "oracle_verified",
+    "oracle_ok": 2
    },
    {
     "name": "SkyDome_InitIndices",
@@ -244,7 +244,7 @@
     "dedicated_file": "tests/native/test_SkyDome_InitIndices.py",
     "retail_oracle_test": "tests/native/test_SkyDome_InitIndices.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 11
    },
    {
     "name": "Water_FindById",
@@ -255,7 +255,7 @@
     "dedicated_file": "tests/native/test_Water_FindById.py",
     "retail_oracle_test": "tests/native/test_Water_FindById.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 13
+    "oracle_ok": 20
    },
    {
     "name": "GraphNode_AddLink",
@@ -266,7 +266,7 @@
     "dedicated_file": "tests/native/test_GraphNode_AddLink.py",
     "retail_oracle_test": "tests/native/test_GraphNode_AddLink.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 12
    },
    {
     "name": "GraphNode_Delete",
@@ -277,7 +277,7 @@
     "dedicated_file": "tests/native/test_GraphNode_Delete.py",
     "retail_oracle_test": "tests/native/test_GraphNode_Delete.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 8
    },
    {
     "name": "GraphNode_RemoveLink",
@@ -288,7 +288,7 @@
     "dedicated_file": "tests/native/test_GraphNode_RemoveLink.py",
     "retail_oracle_test": "tests/native/test_GraphNode_RemoveLink.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 13
    },
    {
     "name": "HumanAIConfigItem_Create",
@@ -299,7 +299,7 @@
     "dedicated_file": "tests/native/test_HumanAIConfigItem_Create.py",
     "retail_oracle_test": "tests/native/test_HumanAIConfigItem_Create.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 6
    },
    {
     "name": "ComputerHilight_ParseIds",
@@ -310,7 +310,7 @@
     "dedicated_file": "tests/native/test_ComputerHilight_ParseIds.py",
     "retail_oracle_test": "tests/native/test_ComputerHilight_ParseIds.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 23
+    "oracle_ok": 29
    },
    {
     "name": "InputBox_DeleteChar",
@@ -321,7 +321,7 @@
     "dedicated_file": "tests/native/test_InputBox_DeleteChar.py",
     "retail_oracle_test": "tests/native/test_InputBox_DeleteChar.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 11
    },
    {
     "name": "ListBox_Clear",
@@ -332,7 +332,7 @@
     "dedicated_file": "tests/native/test_ListBox_Clear.py",
     "retail_oracle_test": "tests/native/test_ListBox_Clear.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 11
    },
    {
     "name": "MenuManager_FindFont",
@@ -354,7 +354,7 @@
     "dedicated_file": "tests/native/test_MenuManager_FocusItem.py",
     "retail_oracle_test": "tests/native/test_MenuManager_FocusItem.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 10
    },
    {
     "name": "ScrollListBox_Clear",
@@ -398,7 +398,7 @@
     "dedicated_file": "tests/native/test_Alias_Clear.py",
     "retail_oracle_test": "tests/modules/test_misc_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 7
    },
    {
     "name": "GlobalLightKeyframe_Create",
@@ -409,7 +409,7 @@
     "dedicated_file": "tests/native/test_GlobalLightKeyframe_Create.py",
     "retail_oracle_test": "tests/native/test_GlobalLightKeyframe_Create.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 11
    },
    {
     "name": "Mixer_Shutdown",
@@ -420,7 +420,7 @@
     "dedicated_file": "tests/native/test_Mixer_Shutdown.py",
     "retail_oracle_test": "tests/native/test_Mixer_Shutdown.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 8
    },
    {
     "name": "Path_GetDir",
@@ -431,7 +431,7 @@
     "dedicated_file": "tests/native/test_Path_GetDir.py",
     "retail_oracle_test": "tests/native/test_Path_GetDir.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 16
+    "oracle_ok": 31
    },
    {
     "name": "Str_ToUpper",
@@ -442,7 +442,7 @@
     "dedicated_file": "tests/native/test_Str_ToUpper.py",
     "retail_oracle_test": "tests/modules/test_misc_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 23
+    "oracle_ok": 31
    },
    {
     "name": "DynCube_UpdateSlotCounts",
@@ -452,8 +452,8 @@
     "source_exists": true,
     "dedicated_file": null,
     "retail_oracle_test": "tests/native/test_object.py",
-    "ledger_status": "harness_identical",
-    "oracle_ok": 0
+    "ledger_status": "oracle_verified",
+    "oracle_ok": 1
    },
    {
     "name": "QCube_FlushCache",
@@ -464,7 +464,7 @@
     "dedicated_file": "tests/native/test_QCube_FlushCache.py",
     "retail_oracle_test": "tests/native/test_QCube_FlushCache.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 5
+    "oracle_ok": 8
    },
    {
     "name": "Offscreen_Open",
@@ -475,7 +475,7 @@
     "dedicated_file": "tests/native/test_Offscreen_Open.py",
     "retail_oracle_test": "tests/native/test_Offscreen_Open.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 6
    },
    {
     "name": "QvmAsm_ParseHex",
@@ -486,7 +486,7 @@
     "dedicated_file": "tests/native/test_QvmAsm_ParseHex.py",
     "retail_oracle_test": "tests/native/test_QvmAsm_ParseHex.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 16
+    "oracle_ok": 26
    },
    {
     "name": "TaskEvent_ResetAll",
@@ -497,7 +497,7 @@
     "dedicated_file": "tests/native/test_TaskEvent_ResetAll.py",
     "retail_oracle_test": "tests/modules/test_qtask_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 7
    },
    {
     "name": "TaskType_WarnLeaks",
@@ -508,7 +508,7 @@
     "dedicated_file": "tests/native/test_TaskType_WarnLeaks.py",
     "retail_oracle_test": "tests/modules/test_qtask_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 3
+    "oracle_ok": 8
    },
    {
     "name": "Task_GetId",
@@ -519,7 +519,7 @@
     "dedicated_file": "tests/native/test_Task_GetId.py",
     "retail_oracle_test": "tests/native/test_Task_GetId.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 14
    },
    {
     "name": "ParamGraphEnvelope_Copy",
@@ -530,7 +530,7 @@
     "dedicated_file": "tests/native/test_ParamGraphEnvelope_Copy.py",
     "retail_oracle_test": "tests/modules/test_script_param_ops.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 4
    },
    {
     "name": "ParamGraphEnvelope_Paste",
@@ -541,7 +541,7 @@
     "dedicated_file": "tests/native/test_ParamGraphEnvelope_Paste.py",
     "retail_oracle_test": "tests/modules/test_script_param_ops.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 4
    },
    {
     "name": "ParamQuat32_Copy",
@@ -552,7 +552,7 @@
     "dedicated_file": "tests/native/test_ParamQuat32_Copy.py",
     "retail_oracle_test": "tests/modules/test_script_param_ops.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 4
    },
    {
     "name": "ParamQuat32_Paste",
@@ -563,7 +563,7 @@
     "dedicated_file": "tests/native/test_ParamQuat32_Paste.py",
     "retail_oracle_test": "tests/modules/test_script_param_ops.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 4
    },
    {
     "name": "ParamReal32x9_Copy",
@@ -574,7 +574,7 @@
     "dedicated_file": "tests/native/test_ParamReal32x9_Copy.py",
     "retail_oracle_test": "tests/modules/test_script_param_ops.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 4
    },
    {
     "name": "ParamReal32x9_Paste",
@@ -585,7 +585,7 @@
     "dedicated_file": "tests/native/test_ParamReal32x9_Paste.py",
     "retail_oracle_test": "tests/modules/test_script_param_ops.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 4
    },
    {
     "name": "ParamReal64x3_Copy",
@@ -596,7 +596,7 @@
     "dedicated_file": "tests/native/test_ParamReal64x3_Copy.py",
     "retail_oracle_test": "tests/modules/test_script_param_ops.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 4
    },
    {
     "name": "ParamReal64x3_Paste",
@@ -607,7 +607,7 @@
     "dedicated_file": "tests/native/test_ParamReal64x3_Paste.py",
     "retail_oracle_test": "tests/modules/test_script_param_ops.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 4
    },
    {
     "name": "ParamString_Paste",
@@ -618,7 +618,7 @@
     "dedicated_file": "tests/native/test_ParamString_Paste.py",
     "retail_oracle_test": "tests/native/test_ParamString_Paste.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 7
    },
    {
     "name": "ParamVarString_Copy",
@@ -629,7 +629,7 @@
     "dedicated_file": "tests/native/test_ParamVarString_Copy.py",
     "retail_oracle_test": "tests/native/test_ParamVarString_Copy.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 7
    },
    {
     "name": "ParamVarString_Paste",
@@ -639,8 +639,8 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_ParamVarString_Paste.py",
     "retail_oracle_test": "tests/native/test_script.py",
-    "ledger_status": "harness_identical",
-    "oracle_ok": 0
+    "ledger_status": "oracle_verified",
+    "oracle_ok": 1
    },
    {
     "name": "ParamVarString_Size",
@@ -651,7 +651,7 @@
     "dedicated_file": "tests/native/test_ParamVarString_Size.py",
     "retail_oracle_test": "tests/native/test_ParamVarString_Size.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 5
+    "oracle_ok": 8
    },
    {
     "name": "Param_Init",
@@ -662,7 +662,7 @@
     "dedicated_file": "tests/native/test_Param_Init.py",
     "retail_oracle_test": "tests/native/test_Param_Init.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 3
+    "oracle_ok": 6
    },
    {
     "name": "SoundDefGraph_Find",
@@ -673,7 +673,7 @@
     "dedicated_file": "tests/native/test_SoundDefGraph_Find.py",
     "retail_oracle_test": "tests/native/test_SoundDefGraph_Find.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 14
    },
    {
     "name": "SoundDefGroup_Create",
@@ -684,7 +684,7 @@
     "dedicated_file": "tests/native/test_SoundDefGroup_Create.py",
     "retail_oracle_test": "tests/modules/test_sound_def_group.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 9
    },
    {
     "name": "SoundDefGroup_SetPos",
@@ -695,7 +695,7 @@
     "dedicated_file": "tests/native/test_SoundDefGroup_SetPos.py",
     "retail_oracle_test": "tests/native/test_SoundDefGroup_SetPos.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 10
    },
    {
     "name": "SoundDefSound_Find",
@@ -706,7 +706,7 @@
     "dedicated_file": "tests/native/test_SoundDefSound_Find.py",
     "retail_oracle_test": "tests/native/test_SoundDefSound_Find.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 14
    },
    {
     "name": "SoundDefTriggerOnce_Find",
@@ -717,7 +717,7 @@
     "dedicated_file": "tests/native/test_SoundDefTriggerOnce_Find.py",
     "retail_oracle_test": "tests/native/test_SoundDefTriggerOnce_Find.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 14
    },
    {
     "name": "SoundDef_SetPos",
@@ -728,7 +728,7 @@
     "dedicated_file": "tests/native/test_SoundDef_SetPos.py",
     "retail_oracle_test": "tests/modules/test_sound_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 11
    },
    {
     "name": "Sound_HashName",
@@ -739,7 +739,7 @@
     "dedicated_file": "tests/native/test_Sound_HashName.py",
     "retail_oracle_test": "tests/modules/test_sound_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 16
+    "oracle_ok": 29
    },
    {
     "name": "Sound_InitLists",
@@ -750,7 +750,7 @@
     "dedicated_file": "tests/native/test_Sound_InitLists.py",
     "retail_oracle_test": "tests/native/test_Sound_InitLists.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 10
    },
    {
     "name": "VarString_ParseId",
@@ -761,7 +761,7 @@
     "dedicated_file": "tests/native/test_VarString_ParseId.py",
     "retail_oracle_test": "tests/modules/test_varstring_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 25
+    "oracle_ok": 32
    },
    {
     "name": "GunShot_UpdateTrails",
@@ -772,7 +772,7 @@
     "dedicated_file": "tests/native/test_GunShot_UpdateTrails.py",
     "retail_oracle_test": "tests/native/test_GunShot_UpdateTrails.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 11
    },
    {
     "name": "TaskType_GetMask",
@@ -783,7 +783,7 @@
     "dedicated_file": "tests/native/test_TaskType_GetMask.py",
     "retail_oracle_test": "tests/native/test_TaskType_GetMask.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 10
+    "oracle_ok": 19
    },
    {
     "name": "TaskEvent_Free",
@@ -794,7 +794,7 @@
     "dedicated_file": "tests/native/test_TaskEvent_Free.py",
     "retail_oracle_test": "tests/modules/test_qtask_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 11
+    "oracle_ok": 22
    },
    {
     "name": "TaskType_Free",
@@ -805,7 +805,7 @@
     "dedicated_file": "tests/native/test_TaskType_Free.py",
     "retail_oracle_test": "tests/modules/test_qtask_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 17
    },
    {
     "name": "TaskType_GetName",
@@ -816,7 +816,7 @@
     "dedicated_file": "tests/native/test_TaskType_GetName.py",
     "retail_oracle_test": "tests/modules/test_qtask_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 18
    },
    {
     "name": "TaskType_SetFlags",
@@ -827,7 +827,7 @@
     "dedicated_file": "tests/native/test_TaskType_SetFlags.py",
     "retail_oracle_test": "tests/modules/test_qtask_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 19
    },
    {
     "name": "Config_AddDisplayMode",
@@ -838,7 +838,7 @@
     "dedicated_file": "tests/native/test_Config_AddDisplayMode.py",
     "retail_oracle_test": "tests/native/test_Config_AddDisplayMode.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 64
+    "oracle_ok": 73
    },
    {
     "name": "Config_GetGraphicOptions",
@@ -849,7 +849,7 @@
     "dedicated_file": "tests/native/test_Config_GetGraphicOptions.py",
     "retail_oracle_test": "tests/native/test_Config_GetGraphicOptions.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 13
    },
    {
     "name": "Config_GetSoundOptions",
@@ -860,7 +860,7 @@
     "dedicated_file": "tests/native/test_Config_GetSoundOptions.py",
     "retail_oracle_test": "tests/native/test_Config_GetSoundOptions.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 13
    },
    {
     "name": "Config_GetDefaultKeys",
@@ -871,7 +871,7 @@
     "dedicated_file": "tests/native/test_Config_GetDefaultKeys.py",
     "retail_oracle_test": "tests/native/test_Config_GetDefaultKeys.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 14
    },
    {
     "name": "Profile_GetKeys",
@@ -882,7 +882,7 @@
     "dedicated_file": "tests/native/test_Profile_GetKeys.py",
     "retail_oracle_test": "tests/native/test_Profile_GetKeys.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 13
    },
    {
     "name": "Profile_GetKeyCount",
@@ -893,7 +893,7 @@
     "dedicated_file": "tests/native/test_Profile_GetKeyCount.py",
     "retail_oracle_test": "tests/native/test_Profile_GetKeyCount.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 9
    },
    {
     "name": "Profile_SetKeyCount",
@@ -904,7 +904,7 @@
     "dedicated_file": "tests/native/test_Profile_SetKeyCount.py",
     "retail_oracle_test": "tests/native/test_Profile_SetKeyCount.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 14
    },
    {
     "name": "Profile_GetActive",
@@ -915,7 +915,7 @@
     "dedicated_file": "tests/native/test_Profile_GetActive.py",
     "retail_oracle_test": "tests/native/test_Profile_GetActive.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 9
    },
    {
     "name": "Config_GetKey",
@@ -926,7 +926,7 @@
     "dedicated_file": "tests/native/test_Config_GetKey.py",
     "retail_oracle_test": "tests/native/test_Config_GetKey.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 19
+    "oracle_ok": 28
    },
    {
     "name": "Config_GetAction",
@@ -937,7 +937,7 @@
     "dedicated_file": "tests/native/test_Config_GetAction.py",
     "retail_oracle_test": "tests/native/test_Config_GetAction.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 19
+    "oracle_ok": 28
    },
    {
     "name": "Config_GetDifficultyName",
@@ -948,7 +948,7 @@
     "dedicated_file": "tests/native/test_Config_GetDifficultyName.py",
     "retail_oracle_test": "tests/native/test_Config_GetDifficultyName.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 17
    },
    {
     "name": "TaskType_IsUsed",
@@ -959,7 +959,7 @@
     "dedicated_file": "tests/native/test_TaskType_IsUsed.py",
     "retail_oracle_test": "tests/modules/test_qtask.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 13
+    "oracle_ok": 34
    },
    {
     "name": "WeaponType_Get",
@@ -970,7 +970,7 @@
     "dedicated_file": "tests/native/test_WeaponType_Get.py",
     "retail_oracle_test": "tests/native/test_WeaponType_Get.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 15
    },
    {
     "name": "WeaponType_GetCategoryEnum",
@@ -981,7 +981,7 @@
     "dedicated_file": "tests/native/test_WeaponType_GetCategoryEnum.py",
     "retail_oracle_test": "tests/native/test_WeaponType_GetCategoryEnum.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 14
    },
    {
     "name": "WeaponType_GetSightEnum",
@@ -992,7 +992,7 @@
     "dedicated_file": "tests/native/test_WeaponType_GetSightEnum.py",
     "retail_oracle_test": "tests/native/test_WeaponType_GetSightEnum.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 5
+    "oracle_ok": 12
    },
    {
     "name": "WeaponType_GetAmmoEnum",
@@ -1003,7 +1003,7 @@
     "dedicated_file": "tests/native/test_WeaponType_GetAmmoEnum.py",
     "retail_oracle_test": "tests/native/test_WeaponType_GetAmmoEnum.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 14
    },
    {
     "name": "WeaponType_GetIdEnum",
@@ -1014,7 +1014,7 @@
     "dedicated_file": "tests/native/test_WeaponType_GetIdEnum.py",
     "retail_oracle_test": "tests/native/test_WeaponType_GetIdEnum.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 5
+    "oracle_ok": 12
    },
    {
     "name": "MenuLoader_Changed",
@@ -1025,7 +1025,7 @@
     "dedicated_file": "tests/native/test_MenuLoader_Changed.py",
     "retail_oracle_test": "tests/native/test_MenuLoader_Changed.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 11
    },
    {
     "name": "Cursor_CreateHandler",
@@ -1036,7 +1036,7 @@
     "dedicated_file": "tests/native/test_Cursor_CreateHandler.py",
     "retail_oracle_test": "tests/native/test_Cursor_CreateHandler.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 14
    },
    {
     "name": "Smoke_Create",
@@ -1047,7 +1047,7 @@
     "dedicated_file": "tests/native/test_Smoke_Create.py",
     "retail_oracle_test": "tests/native/test_Smoke_Create.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 14
    },
    {
     "name": "NodeGrid_Release",
@@ -1058,7 +1058,7 @@
     "dedicated_file": "tests/native/test_NodeGrid_Release.py",
     "retail_oracle_test": "tests/native/test_NodeGrid_Release.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 9
+    "oracle_ok": 17
    },
    {
     "name": "ComputerLog_Add",
@@ -1069,7 +1069,7 @@
     "dedicated_file": "tests/native/test_ComputerLog_Add.py",
     "retail_oracle_test": "tests/native/test_ComputerLog_Add.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 18
    },
    {
     "name": "ComputerRes_Get",
@@ -1080,7 +1080,7 @@
     "dedicated_file": "tests/native/test_ComputerRes_Get.py",
     "retail_oracle_test": "tests/native/test_ComputerRes_Get.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 5
+    "oracle_ok": 12
    },
    {
     "name": "AmmoType_Get",
@@ -1091,7 +1091,7 @@
     "dedicated_file": "tests/native/test_AmmoType_Get.py",
     "retail_oracle_test": "tests/native/test_AmmoType_Get.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 16
    },
    {
     "name": "AmmoType_GetEnum",
@@ -1102,7 +1102,7 @@
     "dedicated_file": "tests/native/test_AmmoType_GetEnum.py",
     "retail_oracle_test": "tests/native/test_AmmoType_GetEnum.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 9
    },
    {
     "name": "HumanCamera_CleanupList",
@@ -1113,7 +1113,7 @@
     "dedicated_file": "tests/native/test_HumanCamera_CleanupList.py",
     "retail_oracle_test": "tests/native/test_HumanCamera_CleanupList.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 14
    },
    {
     "name": "Mission_Find",
@@ -1124,7 +1124,7 @@
     "dedicated_file": "tests/native/test_Mission_Find.py",
     "retail_oracle_test": "tests/native/test_Mission_Find.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 15
+    "oracle_ok": 27
    },
    {
     "name": "Keys_Push",
@@ -1135,7 +1135,7 @@
     "dedicated_file": "tests/native/test_Keys_Push.py",
     "retail_oracle_test": "tests/native/test_Keys_Push.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 5
+    "oracle_ok": 17
    },
    {
     "name": "Keys_Pop",
@@ -1146,7 +1146,7 @@
     "dedicated_file": "tests/native/test_Keys_Pop.py",
     "retail_oracle_test": "tests/native/test_Keys_Pop.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 15
    },
    {
     "name": "AppContext_GetCountry",
@@ -1157,7 +1157,7 @@
     "dedicated_file": "tests/native/test_AppContext_GetCountry.py",
     "retail_oracle_test": "tests/native/test_AppContext_GetCountry.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 11
    },
    {
     "name": "Display_AddCallback",
@@ -1168,7 +1168,7 @@
     "dedicated_file": "tests/native/test_Display_AddCallback.py",
     "retail_oracle_test": "tests/modules/test_display_callbacks.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 11
+    "oracle_ok": 21
    },
    {
     "name": "Display_GetMode",
@@ -1179,7 +1179,7 @@
     "dedicated_file": "tests/native/test_Display_GetMode.py",
     "retail_oracle_test": "tests/native/test_Display_GetMode.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 9
    },
    {
     "name": "Direct3D_AddCallback",
@@ -1190,7 +1190,7 @@
     "dedicated_file": "tests/native/test_Direct3D_AddCallback.py",
     "retail_oracle_test": "tests/native/test_Direct3D_AddCallback.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 9
+    "oracle_ok": 18
    },
    {
     "name": "Sound_Shutdown",
@@ -1201,7 +1201,7 @@
     "dedicated_file": "tests/native/test_Sound_Shutdown.py",
     "retail_oracle_test": "tests/native/test_Sound_Shutdown.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 3
+    "oracle_ok": 10
    },
    {
     "name": "SplineCache_Remove",
@@ -1212,7 +1212,7 @@
     "dedicated_file": "tests/native/test_SplineCache_Remove.py",
     "retail_oracle_test": "tests/native/test_SplineCache_Remove.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 16
    },
    {
     "name": "MeshBatch_Add",
@@ -1223,7 +1223,7 @@
     "dedicated_file": "tests/native/test_MeshBatch_Add.py",
     "retail_oracle_test": "tests/native/test_MeshBatch_Add.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 15
    },
    {
     "name": "Regex_Find",
@@ -1234,7 +1234,7 @@
     "dedicated_file": "tests/native/test_Regex_Find.py",
     "retail_oracle_test": "tests/native/test_Regex_Find.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 12
+    "oracle_ok": 22
    },
    {
     "name": "Regex_Match",
@@ -1245,7 +1245,7 @@
     "dedicated_file": "tests/native/test_Regex_Match.py",
     "retail_oracle_test": "tests/native/test_Regex_Match.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 23
+    "oracle_ok": 35
    },
    {
     "name": "Mem_PopMode",
@@ -1256,7 +1256,7 @@
     "dedicated_file": "tests/native/test_Mem_PopMode.py",
     "retail_oracle_test": "tests/native/test_Mem_PopMode.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 17
    },
    {
     "name": "RenderMode_Delete",
@@ -1267,7 +1267,7 @@
     "dedicated_file": "tests/native/test_RenderMode_Delete.py",
     "retail_oracle_test": "tests/modules/test_render_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 18
    },
    {
     "name": "RenderMode_DeleteMethod",
@@ -1278,7 +1278,7 @@
     "dedicated_file": "tests/native/test_RenderMode_DeleteMethod.py",
     "retail_oracle_test": "tests/modules/test_render_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 19
    },
    {
     "name": "RenderMode_SetMethod",
@@ -1289,7 +1289,7 @@
     "dedicated_file": "tests/native/test_RenderMode_SetMethod.py",
     "retail_oracle_test": "tests/modules/test_render_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 18
    },
    {
     "name": "RenderMode_Pop",
@@ -1300,7 +1300,7 @@
     "dedicated_file": "tests/native/test_RenderMode_Pop.py",
     "retail_oracle_test": "tests/modules/test_render_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 16
    },
    {
     "name": "RenderMode_Push",
@@ -1311,7 +1311,7 @@
     "dedicated_file": "tests/native/test_RenderMode_Push.py",
     "retail_oracle_test": "tests/modules/test_render_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 17
    },
    {
     "name": "Device_New",
@@ -1322,7 +1322,7 @@
     "dedicated_file": "tests/native/test_Device_New.py",
     "retail_oracle_test": "tests/native/test_Device_New.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 5
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetInit",
@@ -1333,7 +1333,7 @@
     "dedicated_file": "tests/native/test_Device_SetInit.py",
     "retail_oracle_test": "tests/native/test_Device_SetInit.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetShutdown",
@@ -1344,7 +1344,7 @@
     "dedicated_file": "tests/native/test_Device_SetShutdown.py",
     "retail_oracle_test": "tests/native/test_Device_SetShutdown.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetOpen",
@@ -1355,7 +1355,7 @@
     "dedicated_file": "tests/native/test_Device_SetOpen.py",
     "retail_oracle_test": "tests/native/test_Device_SetOpen.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetClose",
@@ -1366,7 +1366,7 @@
     "dedicated_file": "tests/native/test_Device_SetClose.py",
     "retail_oracle_test": "tests/native/test_Device_SetClose.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetRead",
@@ -1377,7 +1377,7 @@
     "dedicated_file": "tests/native/test_Device_SetRead.py",
     "retail_oracle_test": "tests/native/test_Device_SetRead.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetWrite",
@@ -1388,7 +1388,7 @@
     "dedicated_file": "tests/native/test_Device_SetWrite.py",
     "retail_oracle_test": "tests/native/test_Device_SetWrite.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetSeek",
@@ -1399,7 +1399,7 @@
     "dedicated_file": "tests/native/test_Device_SetSeek.py",
     "retail_oracle_test": "tests/native/test_Device_SetSeek.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetTell",
@@ -1410,7 +1410,7 @@
     "dedicated_file": "tests/native/test_Device_SetTell.py",
     "retail_oracle_test": "tests/native/test_Device_SetTell.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetSize",
@@ -1421,7 +1421,7 @@
     "dedicated_file": "tests/native/test_Device_SetSize.py",
     "retail_oracle_test": "tests/native/test_Device_SetSize.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetError",
@@ -1432,7 +1432,7 @@
     "dedicated_file": "tests/native/test_Device_SetError.py",
     "retail_oracle_test": "tests/native/test_Device_SetError.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetUnused",
@@ -1443,7 +1443,7 @@
     "dedicated_file": "tests/native/test_Device_SetUnused.py",
     "retail_oracle_test": "tests/native/test_Device_SetUnused.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetEof",
@@ -1454,7 +1454,7 @@
     "dedicated_file": "tests/native/test_Device_SetEof.py",
     "retail_oracle_test": "tests/native/test_Device_SetEof.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 15
    },
    {
     "name": "Device_SetControl",
@@ -1465,7 +1465,7 @@
     "dedicated_file": "tests/native/test_Device_SetControl.py",
     "retail_oracle_test": "tests/native/test_Device_SetControl.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetDelete",
@@ -1476,7 +1476,7 @@
     "dedicated_file": "tests/native/test_Device_SetDelete.py",
     "retail_oracle_test": "tests/native/test_Device_SetDelete.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetEnumDir",
@@ -1487,7 +1487,7 @@
     "dedicated_file": "tests/native/test_Device_SetEnumDir.py",
     "retail_oracle_test": "tests/native/test_Device_SetEnumDir.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_SetGetTime",
@@ -1498,7 +1498,7 @@
     "dedicated_file": "tests/native/test_Device_SetGetTime.py",
     "retail_oracle_test": "tests/native/test_Device_SetGetTime.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Device_GetName",
@@ -1509,7 +1509,7 @@
     "dedicated_file": "tests/native/test_Device_GetName.py",
     "retail_oracle_test": "tests/native/test_Device_GetName.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 19
    },
    {
     "name": "File_GetExpandedPath",
@@ -1520,7 +1520,7 @@
     "dedicated_file": "tests/native/test_File_GetExpandedPath.py",
     "retail_oracle_test": "tests/native/test_File_GetExpandedPath.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 11
    },
    {
     "name": "Script_PopWarningLevel",
@@ -1531,7 +1531,7 @@
     "dedicated_file": "tests/native/test_Script_PopWarningLevel.py",
     "retail_oracle_test": "tests/native/test_Script_PopWarningLevel.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 15
    },
    {
     "name": "Qvm_SetHandler",
@@ -1542,7 +1542,7 @@
     "dedicated_file": "tests/native/test_Qvm_SetHandler.py",
     "retail_oracle_test": "tests/native/test_Qvm_SetHandler.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "DynCube_GetTree",
@@ -1553,7 +1553,7 @@
     "dedicated_file": "tests/native/test_DynCube_GetTree.py",
     "retail_oracle_test": "tests/modules/test_dyncube_tree.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 89
+    "oracle_ok": 106
    },
    {
     "name": "QCube_AddCallback",
@@ -1564,7 +1564,7 @@
     "dedicated_file": "tests/native/test_QCube_AddCallback.py",
     "retail_oracle_test": "tests/modules/test_object_handlers.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 9
+    "oracle_ok": 21
    },
    {
     "name": "BoneObj_Free",
@@ -1575,7 +1575,7 @@
     "dedicated_file": "tests/native/test_BoneObj_Free.py",
     "retail_oracle_test": "tests/native/test_BoneObj_Free.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 3
    },
    {
     "name": "BoneObj_GetEvents",
@@ -1586,7 +1586,7 @@
     "dedicated_file": "tests/native/test_BoneObj_GetEvents.py",
     "retail_oracle_test": "tests/native/test_BoneObj_GetEvents.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 3
    },
    {
     "name": "BoneObj_FreeSkeleton",
@@ -1597,7 +1597,7 @@
     "dedicated_file": "tests/native/test_BoneObj_FreeSkeleton.py",
     "retail_oracle_test": "tests/native/test_BoneObj_FreeSkeleton.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 11
    },
    {
     "name": "Anim_Exists",
@@ -1608,7 +1608,7 @@
     "dedicated_file": "tests/native/test_Anim_Exists.py",
     "retail_oracle_test": "tests/native/test_Anim_Exists.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 9
+    "oracle_ok": 11
    },
    {
     "name": "HazeLayer_Push",
@@ -1619,7 +1619,7 @@
     "dedicated_file": "tests/native/test_HazeLayer_Push.py",
     "retail_oracle_test": "tests/native/test_HazeLayer_Push.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 12
+    "oracle_ok": 20
    },
    {
     "name": "HazeLayer_Enter",
@@ -1630,7 +1630,7 @@
     "dedicated_file": "tests/native/test_HazeLayer_Enter.py",
     "retail_oracle_test": "tests/native/test_HazeLayer_Enter.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 12
+    "oracle_ok": 20
    },
    {
     "name": "Viewport_AddCallback",
@@ -1641,7 +1641,7 @@
     "dedicated_file": "tests/native/test_Viewport_AddCallback.py",
     "retail_oracle_test": "tests/modules/test_camera_binocular.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 21
    },
    {
     "name": "PhysicsObjType_Get",
@@ -1652,7 +1652,7 @@
     "dedicated_file": "tests/native/test_PhysicsObjType_Get.py",
     "retail_oracle_test": "tests/native/test_PhysicsObjType_Get.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 11
+    "oracle_ok": 21
    },
    {
     "name": "Task_FindById",
@@ -1663,7 +1663,7 @@
     "dedicated_file": "tests/native/test_Task_FindById.py",
     "retail_oracle_test": "tests/native/test_Task_FindById.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 13
+    "oracle_ok": 25
    },
    {
     "name": "ParamType_Free",
@@ -1674,7 +1674,7 @@
     "dedicated_file": "tests/native/test_ParamType_Free.py",
     "retail_oracle_test": "tests/native/test_ParamType_Free.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 13
    },
    {
     "name": "Param_Range01",
@@ -1685,7 +1685,7 @@
     "dedicated_file": "tests/native/test_Param_Range01.py",
     "retail_oracle_test": "tests/native/test_Param_Range01.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 8
    },
    {
     "name": "Param_Range02",
@@ -1696,7 +1696,7 @@
     "dedicated_file": "tests/native/test_Param_Range02.py",
     "retail_oracle_test": "tests/native/test_Param_Range02.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 8
    },
    {
     "name": "Param_Range0100",
@@ -1707,7 +1707,7 @@
     "dedicated_file": "tests/native/test_Param_Range0100.py",
     "retail_oracle_test": "tests/native/test_Param_Range0100.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 8
    },
    {
     "name": "AnimTask_GetList",
@@ -1718,7 +1718,7 @@
     "dedicated_file": "tests/native/test_AnimTask_GetList.py",
     "retail_oracle_test": "tests/native/test_AnimTask_GetList.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 5
+    "oracle_ok": 12
    },
    {
     "name": "CutScene_Cleanup",
@@ -1729,7 +1729,7 @@
     "dedicated_file": "tests/native/test_CutScene_Cleanup.py",
     "retail_oracle_test": "tests/native/test_CutScene_Cleanup.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 11
    },
    {
     "name": "TerrainLightMap_Create",
@@ -1740,7 +1740,7 @@
     "dedicated_file": "tests/native/test_TerrainLightMap_Create.py",
     "retail_oracle_test": "tests/modules/test_terrain_lightmap.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 15
    },
    {
     "name": "TerrainLightMap_Show",
@@ -1751,7 +1751,7 @@
     "dedicated_file": "tests/native/test_TerrainLightMap_Show.py",
     "retail_oracle_test": "tests/modules/test_terrain_lightmap.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 9
+    "oracle_ok": 20
    },
    {
     "name": "TerrainLightMap_Delete",
@@ -1762,7 +1762,7 @@
     "dedicated_file": "tests/native/test_TerrainLightMap_Delete.py",
     "retail_oracle_test": "tests/native/test_TerrainLightMap_Delete.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 5
    },
    {
     "name": "Graph_GetNodeSize",
@@ -1773,7 +1773,7 @@
     "dedicated_file": "tests/native/test_Graph_GetNodeSize.py",
     "retail_oracle_test": "tests/native/test_Graph_GetNodeSize.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 5
+    "oracle_ok": 7
    },
    {
     "name": "TextureModifier_Create",
@@ -1784,7 +1784,7 @@
     "dedicated_file": "tests/native/test_TextureModifier_Create.py",
     "retail_oracle_test": "tests/native/test_TextureModifier_Create.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 14
    },
    {
     "name": "TextureModifier_Enter",
@@ -1795,7 +1795,7 @@
     "dedicated_file": null,
     "retail_oracle_test": "tests/native/test_render.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 1
+    "oracle_ok": 4
    },
    {
     "name": "TextureModifier_Leave",
@@ -1806,7 +1806,7 @@
     "dedicated_file": "tests/native/test_TextureModifier_Leave.py",
     "retail_oracle_test": "tests/native/test_TextureModifier_Leave.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 10
    },
    {
     "name": "TextureModifier_Collect",
@@ -1817,7 +1817,7 @@
     "dedicated_file": "tests/native/test_TextureModifier_Collect.py",
     "retail_oracle_test": "tests/native/test_TextureModifier_Collect.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 9
    },
    {
     "name": "HeightMap_Create",
@@ -1828,7 +1828,7 @@
     "dedicated_file": "tests/native/test_HeightMap_Create.py",
     "retail_oracle_test": "tests/native/test_HeightMap_Create.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 14
    },
    {
     "name": "HeightMap_Leave",
@@ -1839,7 +1839,7 @@
     "dedicated_file": "tests/native/test_HeightMap_Leave.py",
     "retail_oracle_test": "tests/modules/test_world_heightmap_area.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 12
+    "oracle_ok": 25
    },
    {
     "name": "HeightMap_Collect",
@@ -1850,7 +1850,7 @@
     "dedicated_file": "tests/native/test_HeightMap_Collect.py",
     "retail_oracle_test": "tests/modules/test_world_heightmap_area.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 14
    },
    {
     "name": "EditCamera_GetFilterEnum",
@@ -1861,7 +1861,7 @@
     "dedicated_file": "tests/native/test_EditCamera_GetFilterEnum.py",
     "retail_oracle_test": "tests/native/test_EditCamera_GetFilterEnum.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 5
+    "oracle_ok": 12
    },
    {
     "name": "Joystick_InitInput",
@@ -1872,7 +1872,7 @@
     "dedicated_file": "tests/native/test_Joystick_InitInput.py",
     "retail_oracle_test": "tests/native/test_Joystick_InitInput.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 15
    },
    {
     "name": "ViewSlot_Alloc",
@@ -1883,7 +1883,7 @@
     "dedicated_file": "tests/native/test_ViewSlot_Alloc.py",
     "retail_oracle_test": "tests/native/test_ViewSlot_Alloc.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 18
    },
    {
     "name": "ViewSlot_Free",
@@ -1894,7 +1894,7 @@
     "dedicated_file": "tests/native/test_ViewSlot_Free.py",
     "retail_oracle_test": "tests/native/test_ViewSlot_Free.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 7
+    "oracle_ok": 14
    },
    {
     "name": "NodeCriteria_Unregister",
@@ -1905,7 +1905,7 @@
     "dedicated_file": "tests/native/test_NodeCriteria_Unregister.py",
     "retail_oracle_test": "tests/native/test_NodeCriteria_Unregister.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 4
    },
    {
     "name": "LensflareItem_Changed",
@@ -1916,7 +1916,7 @@
     "dedicated_file": "tests/native/test_LensflareItem_Changed.py",
     "retail_oracle_test": "tests/modules/test_camera_lensflare.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 24
+    "oracle_ok": 44
    },
    {
     "name": "Lightmap_GetDir",
@@ -1927,7 +1927,7 @@
     "dedicated_file": "tests/native/test_Lightmap_GetDir.py",
     "retail_oracle_test": "tests/native/test_Lightmap_GetDir.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 11
    },
    {
     "name": "Lzss_Register",
@@ -1938,7 +1938,7 @@
     "dedicated_file": "tests/native/test_Lzss_Register.py",
     "retail_oracle_test": "tests/native/test_Lzss_Register.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 3
+    "oracle_ok": 10
    },
    {
     "name": "Codec_Register",
@@ -1949,7 +1949,7 @@
     "dedicated_file": "tests/native/test_Codec_Register.py",
     "retail_oracle_test": "tests/native/test_Codec_Register.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 13
    },
    {
     "name": "Game_CheatKeyDown",
@@ -1960,7 +1960,7 @@
     "dedicated_file": "tests/native/test_Game_CheatKeyDown.py",
     "retail_oracle_test": "tests/native/test_Game_CheatKeyDown.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 15
    },
    {
     "name": "Game_CheatKeyPressed",
@@ -1971,7 +1971,7 @@
     "dedicated_file": "tests/native/test_Game_CheatKeyPressed.py",
     "retail_oracle_test": "tests/native/test_Game_CheatKeyPressed.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 6
+    "oracle_ok": 16
    },
    {
     "name": "RenderMode_Create",
@@ -1982,7 +1982,7 @@
     "dedicated_file": "tests/native/test_RenderMode_Create.py",
     "retail_oracle_test": "tests/native/test_RenderMode_Create.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 13
    },
    {
     "name": "RenderMode_CreateMethod",
@@ -1993,7 +1993,7 @@
     "dedicated_file": "tests/native/test_RenderMode_CreateMethod.py",
     "retail_oracle_test": "tests/native/test_RenderMode_CreateMethod.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 13
    },
    {
     "name": "ParamEvent_Alloc",
@@ -2004,7 +2004,7 @@
     "dedicated_file": "tests/native/test_ParamEvent_Alloc.py",
     "retail_oracle_test": "tests/native/test_ParamEvent_Alloc.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 2
+    "oracle_ok": 13
    },
    {
     "name": "Alias_Remove",
@@ -2015,7 +2015,7 @@
     "dedicated_file": "tests/native/test_Alias_Remove.py",
     "retail_oracle_test": "tests/native/test_Alias_Remove.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 12
    },
    {
     "name": "Vec3d_IsZero",
@@ -2026,7 +2026,7 @@
     "dedicated_file": "tests/native/test_Vec3d_IsZero.py",
     "retail_oracle_test": "tests/native/test_Vec3d_IsZero.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 14
+    "oracle_ok": 23
    },
    {
     "name": "Vec3d_Equal",
@@ -2037,7 +2037,7 @@
     "dedicated_file": "tests/native/test_Vec3d_Equal.py",
     "retail_oracle_test": "tests/native/test_Vec3d_Equal.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 13
+    "oracle_ok": 22
    },
    {
     "name": "MipMapControl_Create",
@@ -2048,26 +2048,21 @@
     "dedicated_file": "tests/native/test_MipMapControl_Create.py",
     "retail_oracle_test": "tests/native/test_MipMapControl_Create.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 3
+    "oracle_ok": 10
    }
   ],
   "with_retail_oracle_test": 183,
   "with_dedicated_file": 179,
-  "without_retail_evidence": [
-   "AnimTask_Seek",
-   "RainObj_AllocDrops",
-   "DynCube_UpdateSlotCounts",
-   "ParamVarString_Paste"
-  ]
+  "without_retail_evidence": []
  },
  "targets": {
   "count": 1102,
-  "with_passing_retail_comparison": 845,
-  "without_passing_retail_comparison": 257,
+  "with_passing_retail_comparison": 855,
+  "without_passing_retail_comparison": 247,
   "without_dedicated_test_file": 264,
   "classes": {
-   "PARTIALLY_TESTED": 255,
-   "DIFFERENTIALLY_TESTED": 845,
+   "PARTIALLY_TESTED": 245,
+   "DIFFERENTIALLY_TESTED": 855,
    "NO_TEST": 2
   },
   "gap_names": [
@@ -2076,20 +2071,17 @@
   ],
   "partial_names": [
    "AIActivate_Check",
-   "AIActivate_End",
    "AIClaim_Release",
    "AIDetection_Add",
    "AIDetection_Remove",
    "AIDetection_Shutdown",
    "AddAmmo_Changed",
    "AddAmmo_Run",
-   "AlarmLight_Hit",
    "AnimCam_Run",
    "AnimData_ArgCount",
    "AnimSound_Fire",
    "AnimSound_Parse",
    "AnimTask_Close",
-   "AnimTask_Seek",
    "AnimTrigger_ParseConfigFile",
    "Anim_GetId",
    "AppContext_Open",
@@ -2136,7 +2128,6 @@
    "Display_EndFrame",
    "Display_ErrorHandler",
    "Door_DrawIcon",
-   "DynCube_UpdateSlotCounts",
    "EditHazeLayer_Delete",
    "EditRigidObjAttachedToBone_Close",
    "EditRigidObj_Delete",
@@ -2190,7 +2181,6 @@
    "HumanPlayer_LoadParameters",
    "HumanPlayer_MapMarkerHandler",
    "Human_CountCriteria",
-   "Human_IsPlayer",
    "Ladder_Delete",
    "Ladder_DrawIcon",
    "LevelFlow_Changed",
@@ -2237,16 +2227,12 @@
    "Pool_Free",
    "Pool_Init",
    "PtrList_New",
-   "QTaskList_Add",
    "QTaskList_New",
    "QscGen_WriteIndent",
    "QscGen_WriteNewline",
    "QvmDis_OpPlain",
    "Qvm_Free",
    "Qvm_OpNotImplemented",
-   "Qvm_OpPushB",
-   "Qvm_OpPushW",
-   "RainObj_AllocDrops",
    "RainObj_QueueDraw",
    "Resource_FreeAll",
    "Resource_Register",
@@ -2285,7 +2271,6 @@
    "Sprite_New",
    "StationaryGun_DeleteHandler",
    "StationaryGun_Event6",
-   "StationaryGun_Release",
    "StatusMessageScreen_Delete",
    "StatusMessageScreen_GetFont",
    "StatusMessage_Changed",
@@ -2332,6 +2317,7 @@
    "crt_remove"
   ],
   "differential_names": [
+   "AIActivate_End",
    "AIEvent_GetCurrent",
    "AIGraph_AllocRoutes",
    "AIGraph_ClearRoutes",
@@ -2351,6 +2337,7 @@
    "AlarmControl_IsAlarm",
    "AlarmControl_IsLastAlarm",
    "AlarmLight_GetParams",
+   "AlarmLight_Hit",
    "AmbientArea_GetParams",
    "AmmoList_Init",
    "AmmoPickup_GetParams",
@@ -2368,6 +2355,7 @@
    "AnimSound_Close",
    "AnimSound_GetSize",
    "AnimTask_GetParams",
+   "AnimTask_Seek",
    "Anim_GetInst",
    "AppContext_Close",
    "AppContext_GetCmdLine",
@@ -2556,6 +2544,7 @@
    "DynCube_GetRoot",
    "DynCube_ListAdd",
    "DynCube_ListRemove",
+   "DynCube_UpdateSlotCounts",
    "Dynamic_Create",
    "EditCamera_GetParams",
    "EditHazeLayer_GetParams",
@@ -2720,6 +2709,7 @@
    "Human_GetParamTableHandler",
    "Human_GetSoundInfoHandler",
    "Human_GetWeaponsHandler",
+   "Human_IsPlayer",
    "Human_LeaveGround",
    "Human_MapSelectHandler",
    "Human_MarkDelete",
@@ -2920,6 +2910,7 @@
    "QCube_SetDetail",
    "QObj_GetRenderData",
    "QObj_SetRenderData",
+   "QTaskList_Add",
    "QTaskList_Free",
    "QvmDis_GetText",
    "QvmLex_Init",
@@ -2933,7 +2924,9 @@
    "Qvm_OpPop",
    "Qvm_OpPush0",
    "Qvm_OpPush1",
+   "Qvm_OpPushB",
    "Qvm_OpPushM",
+   "Qvm_OpPushW",
    "Qvm_Pop",
    "Qvm_PushAddress",
    "Qvm_PushInt",
@@ -2947,6 +2940,7 @@
    "RainDynCubeObj_SetCallback",
    "RainEffect_Create",
    "RainEffect_GetParams",
+   "RainObj_AllocDrops",
    "RainObj_GetParamTableHandler",
    "RainObj_RemoveDrop",
    "Rain_Close",
@@ -3072,6 +3066,7 @@
    "StationaryGun_GetParams",
    "StationaryGun_GetUseKind",
    "StationaryGun_IsUsed",
+   "StationaryGun_Release",
    "StatusMessageScreen_Close",
    "StatusMessage_Create",
    "StatusMessage_GetParams",
@@ -3189,10 +3184,10 @@
    },
    {
     "name": "AIActivate_End",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "harness_identical",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/modules/test_ai_state.py"
    },
    {
@@ -3397,10 +3392,10 @@
    },
    {
     "name": "AlarmLight_Hit",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/modules/test_world_heightmap_area.py"
    },
    {
@@ -3581,10 +3576,10 @@
    },
    {
     "name": "AnimTask_Seek",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "harness_identical",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/native/test_anim.py"
    },
    {
@@ -5461,10 +5456,10 @@
    },
    {
     "name": "DynCube_UpdateSlotCounts",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "harness_identical",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/native/test_object.py"
    },
    {
@@ -6295,7 +6290,7 @@
     "name": "GraphStream_ReadBlob",
     "classification": "NO_TEST",
     "dedicated_file": null,
-    "ledger_status": "not_tested",
+    "ledger_status": "fault",
     "retail_oracle_ok": false,
     "retail_oracle_tests": null
    },
@@ -7213,10 +7208,10 @@
    },
    {
     "name": "Human_IsPlayer",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/modules/test_human_handlers.py"
    },
    {
@@ -7479,7 +7474,7 @@
     "name": "LevelLoad",
     "classification": "NO_TEST",
     "dedicated_file": null,
-    "ledger_status": "not_tested",
+    "ledger_status": "fault",
     "retail_oracle_ok": false,
     "retail_oracle_tests": null
    },
@@ -8591,7 +8586,7 @@
     "name": "ParamBool8_Parse",
     "classification": "PARTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "fault",
+    "ledger_status": "harness_identical",
     "retail_oracle_ok": false,
     "retail_oracle_tests": "tests/native/test_script.py"
    },
@@ -9197,10 +9192,10 @@
    },
    {
     "name": "QTaskList_Add",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/modules/test_qtask_handlers.py"
    },
    {
@@ -9357,10 +9352,10 @@
    },
    {
     "name": "Qvm_OpPushB",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/modules/test_qvm.py"
    },
    {
@@ -9373,10 +9368,10 @@
    },
    {
     "name": "Qvm_OpPushW",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/modules/test_qvm.py"
    },
    {
@@ -9485,10 +9480,10 @@
    },
    {
     "name": "RainObj_AllocDrops",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "harness_identical",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/native/test_fx.py"
    },
    {
@@ -10797,10 +10792,10 @@
    },
    {
     "name": "StationaryGun_Release",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/modules/test_world_handlers.py"
    },
    {
@@ -10919,7 +10914,7 @@
     "name": "SubLevel_Load",
     "classification": "PARTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "fault",
+    "ledger_status": "harness_identical",
     "retail_oracle_ok": false,
     "retail_oracle_tests": "tests/native/test_sublevel.py"
    },
@@ -10967,7 +10962,7 @@
     "name": "SymbolTable_Destroy",
     "classification": "PARTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "fault",
+    "ledger_status": "harness_identical",
     "retail_oracle_ok": false,
     "retail_oracle_tests": "tests/native/test_script.py"
    },
@@ -11999,25 +11994,22 @@
  },
  "active_retail": {
   "active_natives": 1692,
-  "with_passing_retail_comparison": 1422,
-  "without_passing_retail_comparison": 270,
+  "with_passing_retail_comparison": 1433,
+  "without_passing_retail_comparison": 259,
   "without_names": [
    "AIActivate_Check",
-   "AIActivate_End",
    "AIClaim_Release",
    "AIDetection_Add",
    "AIDetection_Remove",
    "AIDetection_Shutdown",
    "AddAmmo_Changed",
    "AddAmmo_Run",
-   "AlarmLight_Hit",
    "Ammo_Init",
    "AnimCam_Run",
    "AnimData_ArgCount",
    "AnimSound_Fire",
    "AnimSound_Parse",
    "AnimTask_Close",
-   "AnimTask_Seek",
    "AnimTrigger_ParseConfigFile",
    "Anim_GetId",
    "AppContext_Open",
@@ -12069,7 +12061,6 @@
    "Display_EndFrame",
    "Display_ErrorHandler",
    "Door_DrawIcon",
-   "DynCube_UpdateSlotCounts",
    "EditHazeLayer_Delete",
    "EditRigidObjAttachedToBone_Close",
    "EditRigidObj_Delete",
@@ -12125,7 +12116,6 @@
    "HumanPlayer_LoadParameters",
    "HumanPlayer_MapMarkerHandler",
    "Human_CountCriteria",
-   "Human_IsPlayer",
    "Ladder_Delete",
    "Ladder_DrawIcon",
    "LensFlare_Shutdown",
@@ -12163,7 +12153,6 @@
    "ParamString16_Parse",
    "ParamString256_Parse",
    "ParamString32_Parse",
-   "ParamVarString_Paste",
    "Particle2D_Delete",
    "ParticleSystem_Delete",
    "PatrolPathCommand_Close",
@@ -12178,16 +12167,12 @@
    "PtrList_New",
    "QCube_Clear",
    "QCube_Reset",
-   "QTaskList_Add",
    "QTaskList_New",
    "QscGen_WriteIndent",
    "QscGen_WriteNewline",
    "QvmDis_OpPlain",
    "Qvm_Free",
    "Qvm_OpNotImplemented",
-   "Qvm_OpPushB",
-   "Qvm_OpPushW",
-   "RainObj_AllocDrops",
    "RainObj_DeleteHandler",
    "RainObj_QueueDraw",
    "Resource_FreeAll",
@@ -12228,7 +12213,6 @@
    "Sprite_New",
    "StationaryGun_DeleteHandler",
    "StationaryGun_Event6",
-   "StationaryGun_Release",
    "StatusMessageScreen_Delete",
    "StatusMessageScreen_GetFont",
    "StatusMessage_Changed",
@@ -12276,20 +12260,17 @@
  },
  "targets_without_retail_evidence": [
   "AIActivate_Check",
-  "AIActivate_End",
   "AIClaim_Release",
   "AIDetection_Add",
   "AIDetection_Remove",
   "AIDetection_Shutdown",
   "AddAmmo_Changed",
   "AddAmmo_Run",
-  "AlarmLight_Hit",
   "AnimCam_Run",
   "AnimData_ArgCount",
   "AnimSound_Fire",
   "AnimSound_Parse",
   "AnimTask_Close",
-  "AnimTask_Seek",
   "AnimTrigger_ParseConfigFile",
   "Anim_GetId",
   "AppContext_Open",
@@ -12336,7 +12317,6 @@
   "Display_EndFrame",
   "Display_ErrorHandler",
   "Door_DrawIcon",
-  "DynCube_UpdateSlotCounts",
   "EditHazeLayer_Delete",
   "EditRigidObjAttachedToBone_Close",
   "EditRigidObj_Delete",
@@ -12391,7 +12371,6 @@
   "HumanPlayer_LoadParameters",
   "HumanPlayer_MapMarkerHandler",
   "Human_CountCriteria",
-  "Human_IsPlayer",
   "Ladder_Delete",
   "Ladder_DrawIcon",
   "LevelFlow_Changed",
@@ -12439,16 +12418,12 @@
   "Pool_Free",
   "Pool_Init",
   "PtrList_New",
-  "QTaskList_Add",
   "QTaskList_New",
   "QscGen_WriteIndent",
   "QscGen_WriteNewline",
   "QvmDis_OpPlain",
   "Qvm_Free",
   "Qvm_OpNotImplemented",
-  "Qvm_OpPushB",
-  "Qvm_OpPushW",
-  "RainObj_AllocDrops",
   "RainObj_QueueDraw",
   "Resource_FreeAll",
   "Resource_Register",
@@ -12487,7 +12462,6 @@
   "Sprite_New",
   "StationaryGun_DeleteHandler",
   "StationaryGun_Event6",
-  "StationaryGun_Release",
   "StatusMessageScreen_Delete",
   "StatusMessageScreen_GetFont",
   "StatusMessage_Changed",
@@ -12535,13 +12509,139 @@
  ],
  "oracle_free_pass_classes": [
   {
+   "module": "tests/test_us_catalog_guest_parity.py",
+   "passed": 73,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_method_logging.py",
+   "passed": 12,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_c11_native_coverage.py",
+   "passed": 9,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_coverage_registry.py",
+   "passed": 7,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_harness_ret_mask.py",
+   "passed": 7,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_independent_review.py",
+   "passed": 7,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
    "module": "tests/native/test_ParamVarString_Paste.py",
    "passed": 6,
    "skipped": 0,
    "failed": 0
   },
   {
+   "module": "tests/test_live_run_harness.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_leaf_dispatch.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_leaf_dispatch_appcontext.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_leaf_dispatch_batch2.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_leaf_dispatch_batch3.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_leaf_dispatch_batch5.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_trace.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_instrumentation.py",
+   "passed": 4,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_boot_sentinels.py",
+   "passed": 3,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_generated_retail_sha.py",
+   "passed": 3,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_inventory.py",
+   "passed": 3,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_verified_native_manifest_coverage.py",
+   "passed": 3,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_virmodel_stride.py",
+   "passed": 2,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
    "module": "tests/native/test_AppContext_IsActive_strict_native.py",
+   "passed": 1,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_leaf_dispatch_batch4.py",
+   "passed": 1,
+   "skipped": 5,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_scripted_input.py",
    "passed": 1,
    "skipped": 0,
    "failed": 0
