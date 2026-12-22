@@ -153,7 +153,7 @@ label_004920f5:
         stackCharPtr_2c = charPtr10;
       } while (charValue1 != '\0');
       uintValue6 = ~uintValue6;
-      bytePtr5 = (uint8_t *)(charPtr10 + -uintValue6);
+      bytePtr5 = (uint8_t *)(charPtr10 - uintValue6);
       bytePtr11 = bytePtr8 + 0x80;
       for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
         *(uint32_t *)bytePtr11 = *(uint32_t *)bytePtr5;
