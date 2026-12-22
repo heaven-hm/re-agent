@@ -52,7 +52,7 @@ void Qvm_PushString(Qvm * qvm, const char * text2, int intValue)
     text = charPtr6;
   } while (charValue1 != '\0');
   uintValue3 = ~uintValue3;
-  charPtr6 = charPtr6 + -uintValue3;
+  charPtr6 = charPtr6 - uintValue3;
   charPtr7 = (char *)(*(int32_t *)(virtualMachine + 0x24) + intValue2 * 4);
   for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr7 = *(uint32_t *)charPtr6;

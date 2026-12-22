@@ -39,7 +39,7 @@ AsmLabel * Asm_DefineLabel(QvmAsm * qvmAsm, const char * text)
   } while (charValue1 != '\0');
   uintValue3 = ~uintValue3;
   localVar_84 = (uint32_t *)0x0;
-  charPtr5 = charPtr5 + -uintValue3;
+  charPtr5 = charPtr5 - uintValue3;
   charPtr6 = localVar_80;
   for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr6 = *(uint32_t *)charPtr5;
@@ -81,7 +81,7 @@ AsmLabel * Asm_DefineLabel(QvmAsm * qvmAsm, const char * text)
       charPtr5 = charPtr6;
     } while (charValue1 != '\0');
     uintValue3 = ~uintValue3;
-    charPtr5 = charPtr6 + -uintValue3;
+    charPtr5 = charPtr6 - uintValue3;
     charPtr6 = (char *)(alloc + 7);
     for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
       *(uint32_t *)charPtr6 = *(uint32_t *)charPtr5;
