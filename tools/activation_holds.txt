@@ -24,7 +24,6 @@ Human_SetClimbObject no fixture reaches the code under test: the body branches o
 ParamEnum_Free no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Parse_Statement no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Plane_SaveState no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
-PolyList_Delete dedicated test passes against retail but also passes for an empty body (vacuity proof in handoffs/PROJ-4); needs a fixture that reaches the code under test
 RadarDish_Delete no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Resource_Exists no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 RotatingObject_Delete no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
