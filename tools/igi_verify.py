@@ -89,6 +89,16 @@ MANIFEST_LOADERS = {
     "x87_verified_functions.txt": "tests/test_x87_native_batch.py",
 }
 
+# Harness-recorded retail evidence and the explicit BLOCKED records.  The
+# manifests are the verified claim; the ledger is the only record of an actual
+# US retail x86-vs-C11 comparison, so registration alone can never back a claim.
+RETAIL_LEDGER_REL = Path("build/reports/diff_function_coverage.json")
+BLOCKED_RECORDS_REL = Path("docs/US_VERIFIED_BLOCKED.md")
+BLOCKED_HEADING = re.compile(
+    r"^##\s+([A-Za-z_]\w*)\s*[—–-]+\s*(0x[0-9A-Fa-f]{8})\s*[—–-]+\s*BLOCKED\s*$",
+    re.M,
+)
+
 # Specialist tooling / tests that already exist in the tree (issue #39 item 3).
 QVM_TESTS = [
     "tests/modules/test_qvm.py",
@@ -217,9 +227,211 @@ def check_manifests(root: Path, manifest_paths: list[Path]):
         ), all_rows
     return make_check(
         "manifests", "Verified manifests and evidence records", PASS,
-        detail=f"{len(manifest_paths)} manifest(s), {union} unique verified entries, sources present, no duplicates",
+        detail=(f"{len(manifest_paths)} manifest(s), {union} unique manifest entries "
+                "(registration input only - retail evidence is the separate "
+                "manifest_retail_evidence check), sources present, no duplicates"),
         evidence=evidence,
     ), all_rows
+
+
+def parse_blocked_records(root: Path):
+    """Read explicit BLOCKED records from the BLOCKED-evidence document.
+
+    Returns ``{name: {"addr": int, "reason": str, "record": rel}}``.  A blocked
+    record with a stated reason is the only way a verified-manifest entry may
+    exist without a retail comparison; it is then excluded from the verified
+    count and reported as BLOCKED, never as verified.
+    """
+    path = root / BLOCKED_RECORDS_REL
+    try:
+        text = path.read_text(errors="replace")
+    except OSError:
+        return {}
+    matches = list(BLOCKED_HEADING.finditer(text))
+    records = {}
+    for index, match in enumerate(matches):
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        body = text[match.end():end]
+        why = re.search(r"\*\*Why:\*\*\s*(.+)", body)
+        if why:
+            reason = why.group(1).strip()
+        else:
+            lines = [line.strip("- *").strip() for line in body.splitlines() if line.strip()]
+            reason = " ".join(lines)
+        if not reason:
+            reason = "(no reason recorded)"
+        records[match.group(1)] = {
+            "addr": int(match.group(2), 16),
+            "reason": reason if len(reason) <= 400 else reason[:400] + "...",
+            "record": str(_rel(root, path)),
+        }
+    return records
+
+
+def load_retail_ledger(root: Path):
+    """Read the harness's per-function retail ledger; ``(data|None, rel)``."""
+    path = root / RETAIL_LEDGER_REL
+    rel = str(_rel(root, path))
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return None, rel
+    if not isinstance(data.get("functions"), dict):
+        return None, rel
+    return data, rel
+
+
+def check_manifest_retail_evidence(root: Path, rows: list[dict], run_started: float | None = None):
+    """Fail closed unless every verified-manifest entry has retail evidence.
+
+    The registration leg answers "is a test wired to this name".  This leg
+    answers a different question: "did the harness record an actual US retail
+    x86-vs-C11 comparison for it".  The two counts are reported in separately
+    labelled fields so a registration number can never be quoted as an
+    oracle-backed inventory.
+
+    A manifest entry with no passing retail comparison is a hard FAIL unless it
+    is explicitly BLOCKED in ``docs/US_VERIFIED_BLOCKED.md`` with a reason; such
+    an entry is excluded from the verified count and leaves the leg BLOCKED.
+
+    ``run_started`` (epoch seconds) makes the leg refuse a ledger left behind by
+    an earlier run: evidence has to be recorded *by this run*, so a stale
+    artifact cannot be quoted as a fresh retail comparison.
+    """
+    total = len(rows)
+    evidence = {
+        "count_kind": "retail_differential",
+        "manifest_entries": total,
+        "retail_evidenced": 0,
+        "verified_count": 0,
+        "excluded_blocked": 0,
+        "unbacked": 0,
+        "ledger": str(RETAIL_LEDGER_REL),
+    }
+    title = "Retail differential evidence for every verified-manifest entry"
+
+    ledger, ledger_rel = load_retail_ledger(root)
+    evidence["ledger"] = ledger_rel
+    if ledger is None:
+        return make_check(
+            "manifest_retail_evidence", title, BLOCKED,
+            detail=(
+                f"{total} manifest entr(ies) require a recorded US retail x86-vs-C11 "
+                f"comparison, but the retail evidence ledger {ledger_rel} is missing or "
+                "unreadable, so no entry can be counted as verified"
+            ),
+            evidence=evidence,
+            needed_input=(
+                "a live differential run (US retail IGI.EXE + built igi1) that writes "
+                f"{ledger_rel}"
+            ),
+        )
+
+    ledger_path = root / RETAIL_LEDGER_REL
+    if run_started is not None:
+        try:
+            ledger_mtime = ledger_path.stat().st_mtime
+        except OSError:
+            ledger_mtime = 0.0
+        if ledger_mtime + 60 < run_started:
+            return make_check(
+                "manifest_retail_evidence", title, BLOCKED,
+                detail=(
+                    f"{ledger_rel} predates this run, so its comparisons are not evidence "
+                    "for the current tree; no entry may be counted as verified"
+                ),
+                evidence={**evidence, "ledger_mtime": ledger_mtime},
+                needed_input=(
+                    "a live differential run in this invocation that rewrites "
+                    f"{RETAIL_LEDGER_REL}"
+                ),
+            )
+
+    functions = ledger["functions"]
+    blocked = parse_blocked_records(root)
+    evidenced: list[str] = []
+    excluded: list[dict] = []
+    unbacked: list[dict] = []
+    for row in rows:
+        name = row["name"]
+        record = functions.get(name)
+        oracle_ok = 0
+        status = None
+        if isinstance(record, dict):
+            counts = record.get("counts") if isinstance(record.get("counts"), dict) else {}
+            try:
+                oracle_ok = int(counts.get("oracle_ok", 0) or 0)
+            except (TypeError, ValueError):
+                oracle_ok = 0
+            status = record.get("status")
+        if oracle_ok >= 1:
+            evidenced.append(name)
+        elif name in blocked:
+            excluded.append({
+                "name": name,
+                "addr": f"0x{row['addr']:08X}",
+                "manifest": row["manifest"],
+                "reason": blocked[name]["reason"],
+                "record": blocked[name]["record"],
+            })
+        else:
+            unbacked.append({
+                "name": name,
+                "addr": f"0x{row['addr']:08X}",
+                "manifest": row["manifest"],
+                "reason": (
+                    "no record in the retail ledger"
+                    if record is None
+                    else f"ledger status {status!r} with 0 passing retail comparisons"
+                ),
+            })
+
+    evidence.update({
+        "retail_evidenced": len(evidenced),
+        "verified_count": len(evidenced),
+        "excluded_blocked": len(excluded),
+        "unbacked": len(unbacked),
+        "unbacked_entries": unbacked[:50],
+        "blocked_entries": excluded[:50],
+    })
+
+    if unbacked:
+        listed = ", ".join(f"{item['name']} ({item['addr']})" for item in unbacked[:10])
+        more = f" (+{len(unbacked) - 10} more)" if len(unbacked) > 10 else ""
+        return make_check(
+            "manifest_retail_evidence", title, FAIL,
+            detail=(
+                f"{len(unbacked)}/{total} verified-manifest entr(ies) have no passing US "
+                f"retail x86-vs-C11 comparison and no BLOCKED record: {listed}{more}"
+            ),
+            evidence=evidence,
+        )
+    if excluded:
+        listed = ", ".join(
+            f"{item['name']} ({item['reason'][:100]})" for item in excluded[:5]
+        )
+        return make_check(
+            "manifest_retail_evidence", title, BLOCKED,
+            detail=(
+                f"{len(evidenced)}/{total} verified-manifest entr(ies) carry a recorded "
+                f"retail comparison; {len(excluded)} excluded as BLOCKED and not counted "
+                f"as verified: {listed}"
+            ),
+            evidence=evidence,
+            needed_input=(
+                "retail fixture/oracle support for the BLOCKED entr(ies), or their removal "
+                "from the verified manifests"
+            ),
+        )
+    return make_check(
+        "manifest_retail_evidence", title, PASS,
+        detail=(
+            f"{len(evidenced)}/{total} verified-manifest entr(ies) carry at least one "
+            f"passing US retail x86-vs-C11 comparison recorded in {ledger_rel}; "
+            "registration is counted separately"
+        ),
+        evidence=evidence,
+    )
 
 
 def check_registration(root: Path, rows: list[dict]):
@@ -299,7 +511,10 @@ def check_registration(root: Path, rows: list[dict]):
             required_present.append(entry["id"])
 
     evidence = {
-        "registered": len(rows) - len(unregistered),
+        # Registration only: this counts test wiring, never retail evidence.
+        # The oracle-backed count lives in the manifest_retail_evidence check.
+        "count_kind": "registration(test wiring only)",
+        "registration_count": len(rows) - len(unregistered),
         "total": len(rows),
         "dedicated_test_files_detected": dedicated,
         "batch_loader_covered": batch_covered,
@@ -326,7 +541,8 @@ def check_registration(root: Path, rows: list[dict]):
         "registration", "Test registration for every verified function", PASS,
         detail=f"{len(rows)}/{len(rows)} entries registered "
                f"({dedicated} dedicated, {batch_covered} batch-loader); "
-               f"{len(required_present)} required regression test(s) present",
+               f"{len(required_present)} required regression test(s) present "
+               "(registration is test wiring only, not retail evidence)",
         evidence=evidence,
     )
 
@@ -966,6 +1182,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
     root = root.resolve()
     report_dir = (report_path.parent if report_path else root / "build" / "reports")
     report_dir.mkdir(parents=True, exist_ok=True)
+    run_started = _dt.datetime.now(_dt.timezone.utc).timestamp()
 
     if manifest_paths is None:
         manifest_paths = [root / m for m in DEFAULT_MANIFESTS]
@@ -986,7 +1203,8 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
     exe_ok = exe_check["status"] == PASS
     igi1_ok = igi1_check["status"] == PASS
     diff_check = check_differential(root, exe_ok, igi1_ok, pytest_targets, report_dir)
-    checks.append(diff_check)
+    evidence_check = check_manifest_retail_evidence(root, rows, run_started)
+    checks.extend([evidence_check, diff_check])
 
     kuna_check = check_kuna_evidence(root, kuna_export_dir)
     checks.append(kuna_check)

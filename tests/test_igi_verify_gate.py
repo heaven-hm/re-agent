@@ -163,7 +163,9 @@ def test_valid_manifest_source_and_batch_registration_pass(tmp_path):
 
     reg = igi.check_registration(tmp_path, rows)
     assert reg["status"] == igi.PASS, reg["detail"]
-    assert reg["evidence"]["registered"] == 1
+    # Renamed from "registered" so registration can never be quoted as an
+    # oracle-backed inventory count; the value asserted is unchanged.
+    assert reg["evidence"]["registration_count"] == 1
 
 
 def test_registration_fails_without_loader_or_dedicated_test(tmp_path):
@@ -496,3 +498,153 @@ def test_kuna_missing_index_is_unsupported_not_pass(tmp_path):
     assert k["status"] == "UNSUPPORTED"
     assert proc.returncode == 2
     assert data["counts"]["failed"] == 0
+
+
+# --------------------------------------------------------------------------- #
+# Retail-evidence leg: a verified-manifest entry with no oracle-backed
+# comparison must never reach a PASS.  This is the reachable false positive the
+# gate exists to prevent (registration green, manifests green, no retail proof).
+# --------------------------------------------------------------------------- #
+
+LEDGER_REL = Path("build") / "reports" / "diff_function_coverage.json"
+BLOCKED_REL = Path("docs") / "US_VERIFIED_BLOCKED.md"
+
+
+def _write_ledger(root: Path, oracle_ok_by_name: dict) -> Path:
+    """Write a harness-style per-function ledger: name -> passing oracle count."""
+    path = root / LEDGER_REL
+    path.parent.mkdir(parents=True, exist_ok=True)
+    functions = {}
+    for name, oracle_ok in oracle_ok_by_name.items():
+        functions[name] = {
+            "name": name,
+            "module": "hermetic",
+            "addr": "0x004014E0",
+            "status": "oracle_verified" if oracle_ok else "harness_identical",
+            "comparison": "retail_machine_code" if oracle_ok else "guest_vs_c11",
+            "verified_cases": oracle_ok,
+            "counts": {"oracle_ok": oracle_ok},
+        }
+    path.write_text(json.dumps({
+        "schema": 1,
+        "totals": {"active_functions": len(functions)},
+        "functions": functions,
+    }))
+    return path
+
+
+def _write_blocked(root: Path, name: str, addr: str = "0x004014E0",
+                   reason: str = "retail callee state is not modelled by the oracle") -> Path:
+    path = root / BLOCKED_REL
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        "# BLOCKED verified-manifest candidates\n\n"
+        f"## {name} \u2014 {addr} \u2014 BLOCKED\n\n"
+        "- **Status:** BLOCKED (removed from the verified manifest).\n"
+        f"- **Why:** {reason}\n"
+    )
+    return path
+
+
+def test_manifest_retail_evidence_requires_a_recorded_oracle_comparison(tmp_path):
+    man = build_root(tmp_path)
+    check, rows = igi.check_manifests(tmp_path, [man])
+    assert check["status"] == igi.PASS, check["detail"]
+
+    # Registration is green while no retail comparison exists: exactly the
+    # state that must not be able to reach a gate PASS.
+    assert igi.check_registration(tmp_path, rows)["status"] == igi.PASS
+
+    _write_ledger(tmp_path, {"TaskType_GetMask": 0})
+    ev = igi.check_manifest_retail_evidence(tmp_path, rows)
+    assert ev["status"] == igi.FAIL, ev["detail"]
+    assert ev["evidence"]["unbacked"] == 1
+    assert ev["evidence"]["verified_count"] == 0
+    assert "TaskType_GetMask" in ev["detail"]
+
+    # No ledger at all is BLOCKED, never PASS.
+    (tmp_path / LEDGER_REL).unlink()
+    ev = igi.check_manifest_retail_evidence(tmp_path, rows)
+    assert ev["status"] == igi.BLOCKED
+    assert ev.get("needed_input")
+
+    # A recorded passing retail comparison is the only thing that passes, and
+    # the registration count stays in its own labelled field.
+    _write_ledger(tmp_path, {"TaskType_GetMask": 3})
+    ev = igi.check_manifest_retail_evidence(tmp_path, rows)
+    assert ev["status"] == igi.PASS, ev["detail"]
+    assert ev["evidence"]["count_kind"] == "retail_differential"
+    assert ev["evidence"]["verified_count"] == 1
+    assert ev["evidence"]["manifest_entries"] == 1
+
+    reg = igi.check_registration(tmp_path, rows)
+    assert reg["evidence"]["count_kind"] == "registration(test wiring only)"
+    assert reg["evidence"]["registration_count"] == 1
+    assert "not retail evidence" in reg["detail"]
+
+
+def test_manifest_retail_evidence_rejects_a_stale_ledger(tmp_path):
+    """Evidence has to be recorded by this run, not quoted from an old artifact."""
+    man = build_root(tmp_path)
+    _, rows = igi.check_manifests(tmp_path, [man])
+    _write_ledger(tmp_path, {"TaskType_GetMask": 1})
+
+    # Ledger written before this "run" started -> not evidence for this tree.
+    future_run = (tmp_path / LEDGER_REL).stat().st_mtime + 3600
+    ev = igi.check_manifest_retail_evidence(tmp_path, rows, run_started=future_run)
+    assert ev["status"] == igi.BLOCKED, ev["detail"]
+    assert "predates this run" in ev["detail"]
+    assert ev["evidence"]["verified_count"] == 0
+
+    # A fresh ledger from the current run is evaluated normally.
+    ev = igi.check_manifest_retail_evidence(
+        tmp_path, rows, run_started=(tmp_path / LEDGER_REL).stat().st_mtime - 5
+    )
+    assert ev["status"] == igi.PASS, ev["detail"]
+    assert ev["evidence"]["verified_count"] == 1
+
+
+def test_manifest_retail_evidence_blocked_record_is_excluded_not_verified(tmp_path):
+    man = build_root(tmp_path)
+    _, rows = igi.check_manifests(tmp_path, [man])
+    _write_ledger(tmp_path, {})
+    _write_blocked(tmp_path, "TaskType_GetMask", "0x004014E0",
+                   "retail Pool_Init reads CRT allocator state the oracle cannot model")
+
+    ev = igi.check_manifest_retail_evidence(tmp_path, rows)
+    assert ev["status"] == igi.BLOCKED, ev["detail"]
+    assert ev["evidence"]["excluded_blocked"] == 1
+    assert ev["evidence"]["verified_count"] == 0
+    assert ev["evidence"]["unbacked"] == 0
+    assert "CRT allocator" in ev["evidence"]["blocked_entries"][0]["reason"]
+
+
+def test_cli_green_differential_with_unbacked_entry_fails_not_passes(tmp_path, monkeypatch):
+    """End-to-end: every other leg green and one unbacked entry -> exit 1."""
+    man = build_root(tmp_path)
+    _write_ledger(tmp_path, {})
+
+    def _green_differential(*args, **kwargs):
+        return igi.make_check(
+            "differential",
+            "Original x86 vs actual C11 differential / ABI / x87 tests",
+            igi.PASS,
+            detail="hermetic stand-in for a green live differential leg",
+            evidence={"passed": 1, "failed": 0, "skipped": 0},
+        )
+
+    monkeypatch.setattr(igi, "check_differential", _green_differential)
+    code, report = igi.run_gate(
+        tmp_path, strict=True, exe=None, igi1=None,
+        manifest_paths=[man], pytest_targets=None,
+        report_path=tmp_path / "evidence_report.json",
+    )
+    assert code == 1, report["counts"]
+    assert report["overall_status"] == "FAIL"
+    evidence = find_check(report, "manifest_retail_evidence")
+    assert evidence["status"] == igi.FAIL
+    assert evidence["evidence"]["unbacked"] == 1
+    # The legs the review quoted are still green: the failure is purely the
+    # missing retail evidence, which is the point.
+    assert find_check(report, "manifests")["status"] == igi.PASS
+    assert find_check(report, "registration")["status"] == igi.PASS
