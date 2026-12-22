@@ -97,7 +97,20 @@ jobs:
           gate_commit=""
           diff_args=()
           gate_reason=""
-          if [ -n "$base_branch" ] \
+          # A push to develop is judged by *develop's own previous rules* (HEAD^1), not by
+          # main. The gate tree and the diff base are two different things and this step
+          # had them share one variable: main is far behind develop, so the self-test step
+          # could not find tests/test_igi_verify_gate.py in the tree it was told to run from
+          # and every develop push went red (reproduced on 51166917688). The change set
+          # stays defined against main, which is what a develop push is reviewed as.
+          if [ "$EVENT_NAME" = "push" ] && [ "$branch" = "develop" ]; then
+            gate_commit="$(git rev-parse --verify --quiet 'HEAD^1')" || gate_commit=""
+            if [ -n "$gate_commit" ]; then
+              gate_reason="push to develop: the rules in force before this push"
+              diff_args=(--base-ref "origin/main")
+            fi
+          fi
+          if [ -z "$gate_commit" ] && [ -n "$base_branch" ] \
              && git fetch --no-tags origin "+refs/heads/${base_branch}:refs/remotes/origin/${base_branch}" \
              && git rev-parse --verify --quiet "origin/${base_branch}^{commit}" >/dev/null; then
             gate_commit="origin/${base_branch}"
@@ -205,15 +218,21 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
           # Same rule as the required job: the gate that judges a change never
           # comes from the change itself.
           gate_commit=""
-          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "${BASE_REF:-}" ] \
+          # Same resolution as the required job, including the push-to-develop case: the
+          # advisory differential must run the rules that were in force, not main's.
+          if [ "$EVENT_NAME" = "push" ] && [ "${GITHUB_REF_NAME:-}" = "develop" ]; then
+            gate_commit="$(git rev-parse --verify --quiet 'HEAD^1')" || gate_commit=""
+          fi
+          if [ -z "$gate_commit" ] && [ "$EVENT_NAME" = "pull_request" ] && [ -n "${BASE_REF:-}" ] \
              && git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"; then
             gate_commit="origin/${BASE_REF}"
-          elif git fetch --no-tags origin "+refs/heads/develop:refs/remotes/origin/develop"; then
+          elif [ -z "$gate_commit" ] && git fetch --no-tags origin "+refs/heads/develop:refs/remotes/origin/develop"; then
             gate_commit="origin/develop"
           fi
           if [ -z "$gate_commit" ]; then
