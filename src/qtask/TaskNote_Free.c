@@ -17,10 +17,11 @@
 
 void TaskNote_Free(TaskNote * taskNote)
 {
+  rt_native_method_enter(0x004F0C90u, "TaskNote_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(taskNote)));
   int32_t note = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((taskNote)))));
-  TaskRef_Remove((Task **)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((note + 8))))));
-  List_Remove((Node *)(uintptr_t)(note));
-  Mem_Free((void *)(uintptr_t)(note));
+  TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((note + 8)))))))));
+  List_Remove(((Node *)igi_ptr((uintptr_t)((note)))));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((note)))));
   return;
 
 }

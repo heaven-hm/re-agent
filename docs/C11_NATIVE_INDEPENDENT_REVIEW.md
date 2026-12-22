@@ -1,22 +1,22 @@
 # C11 Native Independent Review
 
 Independent review of the C11 native differential evidence for the
-runtime-executed functions in the 1694-function active native
-inventory (1441 carry retail oracle evidence).
+runtime-executed functions in the 1700-function active native
+inventory (1450 carry retail oracle evidence).
 
 - Reviewer: Particle-1 (AI agent, Capy) - independent review lane
-- Reviewed PR commit: `1eee622ddff2bf0063ac04544dc199439637fb3d`
-- Review base commit: `d03c23603`
+- Reviewed PR commit: `3fe4d0dc4`
+- Review base commit: `origin/develop`
 - Retail executable SHA-256: `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 
 ## Scope
 
 | Set | Count |
 |---|---:|
-| Runtime-executed, source-mapped natives (denominator) | 1694 |
-| With retail-oracle evidence (review candidates) | 1441 |
-| Faulted on synthetic input | 186 |
-| Harness-identical only | 67 |
+| Runtime-executed, source-mapped natives (denominator) | 1700 |
+| With retail-oracle evidence (review candidates) | 1450 |
+| Faulted on synthetic input | 174 |
+| Harness-identical only | 65 |
 
 ## Evidence model
 
@@ -38,23 +38,23 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 9 |
-| - oracle bucket | 9 |
+| VERIFIED (total) | 15 |
+| - oracle bucket | 15 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1499 |
-| - oracle bucket | 1432 |
-| - harness bucket | 67 |
-| BLOCKED | 186 |
+| INSUFFICIENT_EVIDENCE (total) | 1500 |
+| - oracle bucket | 1435 |
+| - harness bucket | 65 |
+| BLOCKED | 174 |
 | NOT_REVIEWED | 0 |
 | REVIEW_FAILED | 0 |
 
-Oracle bucket (1441 retail-evidenced functions):
+Oracle bucket (1450 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 9 |
+| VERIFIED | 15 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1432 |
+| INSUFFICIENT_EVIDENCE | 1435 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 
@@ -62,7 +62,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Finding | Functions |
 |---|---:|
-| review candidates (retail oracle evidence) | 1441 |
+| review candidates (retail oracle evidence) | 1450 |
 | x87 return value not compared | 0 |
 | 64-bit return: EDX not compared | 0 |
 | test uses check_eax=False | 81 |
@@ -70,8 +70,8 @@ Oracle bucket (1441 retail-evidenced functions):
 | no C11 execution recorded | 0 |
 | no retail oracle execution | 0 |
 | identity/provenance failures | 0 |
-| with fixture markers (setup/mem/watch) | 1441 |
-| handwritten test only (no generated sweep) | 0 |
+| with fixture markers (setup/mem/watch) | 1450 |
+| handwritten test only (no generated sweep) | 1 |
 
 ## Manually reviewed functions
 
@@ -98,6 +98,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test result: passed (ledger oracle_ok=5, diff_identical=6)
 - Limitations: EFLAGS are not compared; irrelevant here because the function has no flag-dependent observable.
 - Notes: Retail disassembly at the symbol address is a single constant return, matching the C11 body exactly.
+
+### `AppContext_SetFullscreen` @ `0x0048F120`
+
+- Source: `src/core/AppContext_SetFullscreen.c`
+- Test: `tests/native/test_AppContext_SetFullscreen.py::test_AppContext_SetFullscreen`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048F120. The complete body is 0f be 44 24 04 a3 00 8c 5c 00 c3: movsx eax, byte ptr [esp + 4]; mov dword ptr [0x005C8C00], eax; ret. One signed 1-byte read of the first cdecl slot, a full 32-bit store, plain ret (caller cleanup).
+- Fixture provenance: tests/native/test_AppContext_SetFullscreen.py calls harness.check with the single argument slot and watches 0x005C8C00; the sweep is 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678, 0xFFFFFFFF so the low byte differs from the full slot value, and it asserts the stored value equals the sign extension of that low byte. The recovered signature is void AppContext_SetFullscreen(char), and the build sets -fsigned-char, so the C parameter is signed exactly as the movsx requires.
+- Observables compared: guest memory at 0x005C8C00 versus retail for 8 argument values, faked-call log versus retail (none expected), C11 stored value asserted equal to sign-extended low byte
+- Side effects: writes 0x005C8C00 (4 bytes); no other memory, no callees
+- Test result: passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)
+- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.
+- Notes: Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F61C; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.
+
+### `AppContext_SetDebugged` @ `0x0048F1A0`
+
+- Source: `src/core/AppContext_SetDebugged.c`
+- Test: `tests/native/test_AppContext_SetDebugged.py::test_AppContext_SetDebugged`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048F1A0. The complete body is 0f be 44 24 04 a3 f8 8b 5c 00 c3: movsx eax, byte ptr [esp + 4]; mov dword ptr [0x005C8BF8], eax; ret. One signed 1-byte read of the first cdecl slot, a full 32-bit store, plain ret (caller cleanup).
+- Fixture provenance: tests/native/test_AppContext_SetDebugged.py calls harness.check with the single argument slot and watches 0x005C8BF8; the sweep is 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678, 0xFFFFFFFF so the low byte differs from the full slot value, and it asserts the stored value equals the sign extension of that low byte. The recovered signature is void AppContext_SetDebugged(char), and the build sets -fsigned-char, so the C parameter is signed exactly as the movsx requires.
+- Observables compared: guest memory at 0x005C8BF8 versus retail for 8 argument values, faked-call log versus retail (none expected), C11 stored value asserted equal to sign-extended low byte
+- Side effects: writes 0x005C8BF8 (4 bytes); no other memory, no callees
+- Test result: passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)
+- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.
+- Notes: Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F622; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.
+
+### `AppContext_SetCompileScripts` @ `0x0048F1C0`
+
+- Source: `src/core/AppContext_SetCompileScripts.c`
+- Test: `tests/native/test_AppContext_SetCompileScripts.py::test_AppContext_SetCompileScripts`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048F1C0. The complete body is 0f be 44 24 04 a3 ec 8b 5c 00 c3: movsx eax, byte ptr [esp + 4]; mov dword ptr [0x005C8BEC], eax; ret. One signed 1-byte read of the first cdecl slot, a full 32-bit store, plain ret (caller cleanup).
+- Fixture provenance: tests/native/test_AppContext_SetCompileScripts.py calls harness.check with the single argument slot and watches 0x005C8BEC; the sweep is 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678, 0xFFFFFFFF so the low byte differs from the full slot value, and it asserts the stored value equals the sign extension of that low byte. The recovered signature is void AppContext_SetCompileScripts(char), and the build sets -fsigned-char, so the C parameter is signed exactly as the movsx requires.
+- Observables compared: guest memory at 0x005C8BEC versus retail for 8 argument values, faked-call log versus retail (none expected), C11 stored value asserted equal to sign-extended low byte
+- Side effects: writes 0x005C8BEC (4 bytes); no other memory, no callees
+- Test result: passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)
+- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.
+- Notes: Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F629; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.
+
+### `AppContext_SetDebugText` @ `0x0048F1E0`
+
+- Source: `src/core/AppContext_SetDebugText.c`
+- Test: `tests/native/test_AppContext_SetDebugText.py::test_AppContext_SetDebugText`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048F1E0. The complete body is 0f be 44 24 04 a3 f4 8b 5c 00 c3: movsx eax, byte ptr [esp + 4]; mov dword ptr [0x005C8BF4], eax; ret. One signed 1-byte read of the first cdecl slot, a full 32-bit store, plain ret (caller cleanup).
+- Fixture provenance: tests/native/test_AppContext_SetDebugText.py calls harness.check with the single argument slot and watches 0x005C8BF4; the sweep is 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678, 0xFFFFFFFF so the low byte differs from the full slot value, and it asserts the stored value equals the sign extension of that low byte. The recovered signature is void AppContext_SetDebugText(char), and the build sets -fsigned-char, so the C parameter is signed exactly as the movsx requires.
+- Observables compared: guest memory at 0x005C8BF4 versus retail for 8 argument values, faked-call log versus retail (none expected), C11 stored value asserted equal to sign-extended low byte
+- Side effects: writes 0x005C8BF4 (4 bytes); no other memory, no callees
+- Test result: passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)
+- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.
+- Notes: Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F62F; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.
+
+### `AppContext_SetLightmapsUsed` @ `0x0048F240`
+
+- Source: `src/core/AppContext_SetLightmapsUsed.c`
+- Test: `tests/native/test_AppContext_SetLightmapsUsed.py::test_AppContext_SetLightmapsUsed`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048F240. The complete body is 0f be 44 24 04 a3 e4 8b 5c 00 c3: movsx eax, byte ptr [esp + 4]; mov dword ptr [0x005C8BE4], eax; ret. One signed 1-byte read of the first cdecl slot, a full 32-bit store, plain ret (caller cleanup).
+- Fixture provenance: tests/native/test_AppContext_SetLightmapsUsed.py calls harness.check with the single argument slot and watches 0x005C8BE4; the sweep is 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678, 0xFFFFFFFF so the low byte differs from the full slot value, and it asserts the stored value equals the sign extension of that low byte. The recovered signature is void AppContext_SetLightmapsUsed(char), and the build sets -fsigned-char, so the C parameter is signed exactly as the movsx requires.
+- Observables compared: guest memory at 0x005C8BE4 versus retail for 8 argument values, faked-call log versus retail (none expected), C11 stored value asserted equal to sign-extended low byte
+- Side effects: writes 0x005C8BE4 (4 bytes); no other memory, no callees
+- Test result: passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)
+- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.
+- Notes: Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F636; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.
+
+### `AppContext_SetTerrainLightmapsUsed` @ `0x0048F260`
+
+- Source: `src/core/AppContext_SetTerrainLightmapsUsed.c`
+- Test: `tests/native/test_AppContext_SetTerrainLightmapsUsed.py::test_AppContext_SetTerrainLightmapsUsed`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048F260. The complete body is 0f be 44 24 04 a3 e8 8b 5c 00 c3: movsx eax, byte ptr [esp + 4]; mov dword ptr [0x005C8BE8], eax; ret. One signed 1-byte read of the first cdecl slot, a full 32-bit store, plain ret (caller cleanup).
+- Fixture provenance: tests/native/test_AppContext_SetTerrainLightmapsUsed.py calls harness.check with the single argument slot and watches 0x005C8BE8; the sweep is 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678, 0xFFFFFFFF so the low byte differs from the full slot value, and it asserts the stored value equals the sign extension of that low byte. The recovered signature is void AppContext_SetTerrainLightmapsUsed(char), and the build sets -fsigned-char, so the C parameter is signed exactly as the movsx requires.
+- Observables compared: guest memory at 0x005C8BE8 versus retail for 8 argument values, faked-call log versus retail (none expected), C11 stored value asserted equal to sign-extended low byte
+- Side effects: writes 0x005C8BE8 (4 bytes); no other memory, no callees
+- Test result: passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)
+- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.
+- Notes: Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F63D; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.
 
 ### `Vec3d_Equal` @ `0x004B3360`
 
@@ -185,11 +257,11 @@ Oracle bucket (1441 retail-evidenced functions):
 
 ## Faulted functions
 
-Review status counts: {"BLOCKED": 186}
+Review status counts: {"BLOCKED": 174}
 
 | Category | Count |
 |---|---:|
-| src_fault_all_strategies | 174 |
+| src_fault_all_strategies | 162 |
 | src_fault | 8 |
 | unclassified | 4 |
 
@@ -206,7 +278,7 @@ None.
 These have C11-vs-recompiled-guest results only, never a successful
 retail oracle comparison, so they are not retail differential evidence.
 
-Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
+Review status counts: {"INSUFFICIENT_EVIDENCE": 65}
 
 | Symbol | Address | Oracle blocked cases |
 |---|---|---:|
@@ -262,7 +334,6 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 | `FadeOutEnd_New` | `0x004E9460` | 2 |
 | `GlowTask_New` | `0x004E9500` | 1 |
 | `ParamEnum_AddConstants` | `0x004F1DB0` | 1 |
-| `AnimData_ArgCount` | `0x004F3610` | 2 |
 | `Vehicle_ParseArgs` | `0x004F43B0` | 1 |
 | `Vehicle_Init` | `0x004F4680` | 3 |
 | `Vehicle_NewParts` | `0x004F4800` | 3 |
@@ -272,7 +343,6 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 | `LocalDevice_Delete` | `0x0050A040` | 6 |
 | `crt_remove` | `0x00516C67` | 6 |
 | `SplinePathNode_Delete` | `0x00519B80` | 1 |
-| `AnimSound_Parse` | `0x0051B4B0` | 1 |
 | `EditorMagicObj_Delete` | `0x0051B940` | 2 |
 | `Origo_Delete` | `0x005209E0` | 1 |
 | `DiscardTerrain_WorldRemove` | `0x0052C580` | 1 |
@@ -285,7 +355,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1441 retail-evidenced functions; only the entries
+1. Manually inspect the 1450 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

@@ -104,7 +104,13 @@ zero passing retail evidence:
   operands), and `tests/test_recovered_pointer_rewind.py` guards the shape
   repo-wide, but that is not retail evidence for this function.
 - **Repro:** `python3 -c "import json; print([r for r in json.load(open('build/gen/src_native_rejections.json'))['records'] if r['function'] == 'AppContext_SetCountry'])"`
-
+- **Phase:** PERMANENTLY BLOCKED at `gate-fail` — the bridge's gate-sign rule; no C11 implementation is compiled,
+  so activation cannot be tested until that stage stops rejecting the body.
+- **Reviewed-by:** Particle-1 (AI agent, Capy) — independent review lane, 2026-12-22. No C11 implementation is compiled for this native: the source bridge rejects the body at the `gate-fail`
+  (gate-sign) stage, so there is no active native hook and no differential can exist. Retail `0x0048F300`
+  rewinds with `f7d1 not ecx` / `2bf9 sub edi, ecx` (my disassembly; see PR #23 comment 7940903140).
+  Develop still carries the unsigned-rewind defect on this body (`src/core/AppContext_SetCountry.c:37`),
+  which the stacked sweep in #75 fixes; that is a known finding, not a new one.
 ## AppMain_ParseCmdLineArgs — 0x0048F360 — BLOCKED
 
 - **Status:** BLOCKED — the recovered C11 body is not an active native, so no
@@ -117,7 +123,13 @@ zero passing retail evidence:
   operands), and `tests/test_recovered_pointer_rewind.py` guards the shape
   repo-wide, but that is not retail evidence for this function.
 - **Repro:** `python3 -c "import json; print([r for r in json.load(open('build/gen/src_native_rejections.json'))['records'] if r['function'] == 'AppMain_ParseCmdLineArgs'])"`
-
+- **Phase:** PERMANENTLY BLOCKED at `local-stack-array` — a host stack array in the recovered body; no C11 implementation is compiled,
+  so activation cannot be tested until that stage stops rejecting the body.
+- **Reviewed-by:** Particle-1 (AI agent, Capy) — independent review lane, 2026-12-22. No C11 implementation is compiled for this native: the source bridge rejects the body at the
+  `local-stack-array` stage, so there is no active native hook and no differential can exist. Retail
+  `0x0048F360` rewinds with `f7d1 not ecx` / `2bf9 sub edi, ecx`. Develop still carries the unsigned-rewind
+  defect on this body (`src/core/AppMain_ParseCmdLineArgs.c:42`), which the stacked sweep in #75 fixes; a
+  known finding, referenced rather than re-discovered.
 ## FPU_SetTruncate — 0x00498460 — BLOCKED
 
 - **Status:** BLOCKED for activation — withdrawn from `tools/x87_verified_functions.txt`
@@ -134,7 +146,11 @@ zero passing retail evidence:
   reason not to activate it before review.
 - **Repro:** `python3 tools/igi_verify.py --strict` then
   `python3 -m pytest tests/native/test_FPU_SetTruncate.py -q`.
-
+- **Phase:** PERMANENTLY BLOCKED at `x87 / manifest withdrawal` — the native is withdrawn from `tools/x87_verified_functions.txt`; no C11 implementation is compiled,
+  so activation cannot be tested until that stage stops rejecting the body.
+- **Reviewed-by:** Particle-1 (AI agent, Capy) — independent review lane, 2026-12-22. No C11 implementation is compiled for this native: it is withdrawn from `tools/x87_verified_functions.txt`,
+  and the source bridge rejects the body on the `uses-x87` stage, so no differential can exist. Its dedicated
+  test now fails only on the stamp requirement, which is why this record, not a test, is the evidence.
 ## AppContext_SetCompileScripts — 0x0048F1C0 — BLOCKED
 
 - **Status:** BLOCKED — pending independent review (AGENTS.md §11). *Not* blocked on
@@ -3309,41 +3325,22 @@ zero passing retail evidence:
 
 ## DynCube_SendEventLines — 0x004C8130 — BLOCKED
 
-- **Status:** BLOCKED — the recovered C11 body is not an active native, so no retail
-  differential comparison of it exists.
+- **Status:** BLOCKED — the recovered C11 body is not an active native, so no retail differential
+  comparison of it exists.
 - **Source:** `src/object/DynCube_SendEventLines.c`.
-- **Why:** the source bridge rejects this function at the `uses-x87` stage, so it has no
-  active native hook and the runtime's differential engine can only reach bridged
-  functions. The pointer-rewind rewrite in this change is mechanical and
-  behaviour-preserving (`A + (-V)` and `A - V` are the same value for integer operands)
-  and `tests/test_recovered_pointer_rewind.py` guards the shape repo-wide, but neither is
-  retail evidence for this function.
-- **Repro:** `python3 -c "import json;print([r for r in
-  json.load(open('build/gen/src_native_rejections.json'))['records'] if r['function'] ==
-  'DynCube_SendEventLines'])"`
-
----
-# Batch review of the rewind-sweep BLOCKED records
-
-Reviewer: Particle-1 (AI agent, Capy) — independent review lane, 2026-12-22.
-
-These are the natives whose bodies this sweep rewrites (`expr + -<identifier>` -> `expr - <identifier>`).
-None is an active native: the source bridge rejects every one of them at a named stage, so no retail
-differential comparison exists or can exist, and BLOCKED is their honest state. They are stamped in
-batches because each batch shares one rejection mechanism, and all 116 members are named below, so
-none is individually uncounted.
-
-**What I verified.** The stage in each record agrees with `build/gen/src_native_rejections.json` from a
-from-scratch build of the same head (118 of the 125 sweep records agree; the seven that do not are the six
-`AppContext_Set*` setters, which are being promoted to VERIFIED records on the AppMain chain PR, and
-`FPU_SetTruncate`, which is a chain native recorded there). I read one retail body per batch, cited in each
-batch header, rather than all 116: the batches share a mechanism, and the pointer rewrite itself is
-mechanical and behaviour-preserving for integer operands (`A + (-V)` == `A - V`). That is not retail
-evidence for any of these functions, which is exactly why each record says BLOCKED and not VERIFIED.
-
-**What would unblock one.** Whoever activates a body in this list supplies a dedicated differential test
-and a VERIFIED record; that record supersedes the BLOCKED entry rather than joining it.
-
+- **Why:** the source bridge rejects this function at the `uses-x87` stage, and the body is genuinely
+  x87: the retail function at `0x004C8130` contains **283** x87 instructions (`fld qword ptr [edx]`,
+  `fsub qword ptr [ecx - 8]`, `fstp dword ptr [eax - 4]`, ...), with double-precision loads and
+  single-precision stores, so no C11 double arithmetic can be assumed equivalent without an x87 model.
+  The pointer-rewind rewrite in this change is mechanical and behaviour-preserving, and
+  `tests/test_recovered_pointer_rewind.py` guards the shape repo-wide, but neither is retail evidence.
+- **Phase:** BLOCKED at `uses-x87` — not a declared non-terminating case; the function simply has no
+  active hook and cannot be compared until the x87 stage is modelled.
+- **Repro:** `python3 -c "import json; print([r for r in json.load(open('build/gen/src_native_rejections.json'))['records'] if r['function'] == 'DynCube_SendEventLines'])"`
+  and the x87 count above: `python3 tools/ifpu_audit.py` or any disassembler over `0x004C8130`.
+- **Reviewed-by:** Particle-1 (AI agent, Capy) — independent review lane, 2026-12-22. I read the retail body and counted its x87 instructions myself; this
+  characterises the record as an inactive body, not a hang, and the dedicated test in this change
+  asserts the BLOCKED record rather than a comparison.
 ## Batch `crt-or-reserved` — 3 function(s)
 
 Sample read: `Crt_MemoryCopy` at `0x004AA7B0` — the address is inside the reserved CRT window and the body is memcpy-shaped.
@@ -3617,4 +3614,70 @@ Members (1):
   attempted the escalated budget, which faulted the same way. This record exists so the case can be
   deselected from ledger runs by an explicit, documented node id rather than disappearing from a
   hand-picked fast set.
+
+## Batch `gate-fail` — 32 function(s)
+
+Sample read: `AmbientArea_Set` at `0x0044C860`. 0x0044C860 is a real recovered body (moves two 6-dword and 2-dword blocks into the object at +0x20 and +0x38), so the rejection is the bridge's verification gate, not a missing body.
+
+Members (32):
+
+- `AmbientArea_Set`
+- `AppContext_SetCountry`
+- `Asm_AddName`
+- `DateTime_Format`
+- `Device_SetName`
+- `EditRigidObj_New`
+- `Expr_New`
+- `File_AddLoaded`
+- `File_ResolvePath`
+- `Game_AddSprite`
+- `Game_AddTexture`
+- `Game_LoadSprites`
+- `Game_LoadTextures`
+- `HumanAI_Create`
+- `InputBox_SetText`
+- `Lexer_Unget`
+- `ListBox_AddItem`
+- `Model_SetAnimDir`
+- `Model_SetDir`
+- `ParamString_Copy`
+- `PictureBox_AddItem`
+- `Qvm_PushString`
+- `ScrollListBox_AddItem`
+- `SoundDefGraph_Create`
+- `SoundDefGroup_Write`
+- `SoundDefTriggerOnce_Create`
+- `StatusMessageShow`
+- `TagItem_AddReal32`
+- `TagItem_AddString16`
+- `TextBox_AddItem`
+- `VirModel_Add`
+- `WeaponConfig_Read`
+
+## Batch `local-stack-array` — 10 function(s)
+
+Sample read: `Asm_AddString` at `0x004BB030`. The recovered body declares `uint8_t localVar_800[2048]`, a 2 KiB host stack array fed to Asm_Unescape.
+
+Members (10):
+
+- `AppMain_ParseCmdLineArgs`
+- `Asm_AddString`
+- `Asm_DefineLabel`
+- `EditRigidObjAttachedToBone_Changed`
+- `MenuManager_GetString`
+- `MenuManager_LoadResources`
+- `MissionOpen`
+- `Movie_OpenSound`
+- `ParamVarString_Parse`
+- `Qvm_PopSymbol`
+
+## Batch `other` — 1 function(s)
+
+No sample read needed: this batch is one withdrawn native whose
+state is stated in its own section (withdrawal from `tools/x87_verified_functions.txt` plus the
+`uses-x87` rejection).
+
+Members (1):
+
+- `FPU_SetTruncate`
 
