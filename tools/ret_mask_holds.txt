@@ -34,7 +34,7 @@ ComputerObjectives_New	measured: FAULT with a full mask, so nothing was compared
 ComputerStartup_SetCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001/0x00000006
 CutScene_Cleanup	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 DebugText_VPrintf	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAA00
-Debug_Log	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAAAA
+Debug_Log	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void by call-site evidence: 49 direct call sites in .text, none consumes eax after the call (the two hits are `fnstsw ax`, which writes AX from the x87 status word -- a write, not a read of the return value); e.g. call sites 0x40294E, 0x402B6F, 0x402CF9. Keep the hold: no caller can observe the difference
 Direct3D_AddCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
 Direct3D_AddRestoreCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
 Direct3D_AddSetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
@@ -53,7 +53,7 @@ Error_SetMessageBoxHandler	measured: DIFFERENT with a full mask, eax src=0x00000
 FadeOutEnd_New	measured: FAULT with a full mask, so nothing was compared either way
 File_CompareTime	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001/0xFFFFFFFF
 Flow_DeleteHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
-GlobalLight_Delete	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAAAA
+GlobalLight_Delete	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void: the retail image contains no reference to 0x00528160 at all -- no call, no jmp, no address taken -- so no caller can observe eax. Keep the hold and record why rather than flipping the mask
 GlowTask_New	measured: FAULT with a full mask, so nothing was compared either way
 GraphStream_AddHandler	measured: FAULT with a full mask, so nothing was compared either way
 HumanAI_PushAction	measured: FAULT with a full mask, so nothing was compared either way
@@ -70,7 +70,7 @@ Main_ParseWinInputCB	measured: DIFFERENT with a full mask, eax src=0x00000000 re
 Main_ParseWindowCB	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 MenuManager_GetParams	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000010
 MeshBatch_Add	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
-ModelLODSettingsContainer_PreDelete	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAAAA
+ModelLODSettingsContainer_PreDelete	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void: the retail image contains no reference to 0x004EDC50 (no call, no jmp, no address taken). Keep the hold
 Particle2D_SetLevel	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 Path_GetDir	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000010
 Pool_Init	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000003/0x00000005
@@ -87,11 +87,11 @@ StatusMessageScreen_Clear	measured: DIFFERENT with a full mask, eax src=0x000000
 StatusMessage_Changed	measured: FAULT with a full mask, so nothing was compared either way
 StatusMessage_Create	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000070
 SubLevel_Create	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000010
-Sync_Delete	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAAAA
+Sync_Delete	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void: the retail image contains no reference to 0x00508E30 (no call, no jmp, no address taken). Keep the hold
 TaskEvent_Free	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0000000C/0x0000000F
 TaskEvent_Free2	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0000000F
 Task_ClearPair	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000010
-Task_Nothing	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAAAA
+Task_Nothing	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void by call-site evidence: 3 direct call sites (0x482784, 0x4827DD, 0x4827E6), none consumes eax after the call. Keep the hold
 TerraDrawTask_New	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0200002C
 TextWin_VPrintf	measured: FAULT with a full mask, so nothing was compared either way
 Vehicle_CreateHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
