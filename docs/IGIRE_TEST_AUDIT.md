@@ -2,7 +2,7 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** detached HEAD at `9bf7c6d45` - 9bf7c6d45 test(igire): real-Text fixtures for two delete functions and Qvm_OpPushM
+**Branch:** detached HEAD at `d4794d265` - d4794d265 docs(audit): generate the IGI-RE test audit and ledgers from the tree
 **Integration base:** `origin/develop` at `da468593c` (merge-base `176663e13`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
