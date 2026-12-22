@@ -1,6 +1,6 @@
 """Dedicated differential test for GunFlame_DeleteHandler (retail VA 0x004776A0).
 
-Exactly one src function under test: ``GunFlame_DeleteHandler`` (src/ai/GunFlame_DeleteHandler.c).
+Exactly one src function under test: ``GunFlame_DeleteHandler`` (src/weapon/GunFlame_DeleteHandler.c).
 It resolves the camera listener list through Camera_GetListeners (global
 0x00A54690) and removes the gun part from it.
 
