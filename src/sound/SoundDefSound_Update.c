@@ -128,7 +128,7 @@ label_004e8f48:
           bytePtr13 = bytePtr16;
         } while (byteValue6 != 0);
         infoEvent = ~infoEvent;
-        bytePtr13 = bytePtr16 + -infoEvent;
+        bytePtr13 = bytePtr16 - infoEvent;
         bytePtr16 = (uint8_t *)(text + 0xff);
         for (uintValue10 = infoEvent >> 2; uintValue10 != 0; uintValue10 = uintValue10 - 1) {
           *(uint32_t *)bytePtr16 = *(uint32_t *)bytePtr13;

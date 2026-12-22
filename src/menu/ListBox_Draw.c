@@ -77,7 +77,7 @@ void ListBox_Draw(ListBox * listBox2)
         charPtr8 = charPtr15;
       } while (charValue1 != '\0');
       uintValue13 = ~uintValue13;
-      charPtr8 = charPtr15 + -uintValue13;
+      charPtr8 = charPtr15 - uintValue13;
       charPtr15 = acStack_80;
       for (uintValue14 = uintValue13 >> 2; uintValue14 != 0; uintValue14 = uintValue14 - 1) {
         *(uint32_t *)charPtr15 = *(uint32_t *)charPtr8;
@@ -125,7 +125,7 @@ void ListBox_Draw(ListBox * listBox2)
         charValue1 = *charPtr8;
         charPtr8 = charPtr16;
       } while (charValue1 != '\0');
-      charPtr15 = charPtr15 + -uintValue13;
+      charPtr15 = charPtr15 - uintValue13;
       charPtr16 = charPtr16 + -1;
       for (uintValue14 = uintValue13 >> 2; uintValue14 != 0; uintValue14 = uintValue14 - 1) {
         *(uint32_t *)charPtr16 = *(uint32_t *)charPtr15;

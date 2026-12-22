@@ -85,7 +85,7 @@ label_004059f0:
         charPtr11 = charPtr14;
       } while (charValue1 != '\0');
       uintValue5 = ~uintValue5;
-      charPtr11 = charPtr14 + -uintValue5;
+      charPtr11 = charPtr14 - uintValue5;
       charPtr14 = (char *)((int32_t)localVar_c + 0x113);
       for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
         *(uint32_t *)charPtr14 = *(uint32_t *)charPtr11;
@@ -108,7 +108,7 @@ label_004059f0:
         charPtr11 = charPtr14;
       } while (charValue1 != '\0');
       uintValue5 = ~uintValue5;
-      charPtr11 = charPtr14 + -uintValue5;
+      charPtr11 = charPtr14 - uintValue5;
       charPtr14 = (char *)((int32_t)localVar_c + 0x13);
       for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
         *(uint32_t *)charPtr14 = *(uint32_t *)charPtr11;
