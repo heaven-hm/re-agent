@@ -9,7 +9,7 @@ from __future__ import annotations
 
 BASE = 0x0053337C
 SIZE = 0x10
-INDICES = (0, 1, 2, 3)
+INDICES = (0, 1, 2, 3, -1)
 
 
 def test_Config_GetDifficultyName(h) -> None:

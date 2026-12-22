@@ -15,6 +15,6 @@ def test_Config_GetActionCount(h) -> None:
     assert (res.eax & 0xFFFFFFFF) == EXPECTED_ACTION_COUNT, (
         f"eax={res.eax & 0xFFFFFFFF:#x}, expected {EXPECTED_ACTION_COUNT:#x}"
     )
-    assert (res.retail_eax & 0xFFFFFFFF) == EXPECTED_ACTION_COUNT, (
-        f"retail eax={res.retail_eax & 0xFFFFFFFF:#x}, expected {EXPECTED_ACTION_COUNT:#x}"
+    assert (res.oracle_eax & 0xFFFFFFFF) == EXPECTED_ACTION_COUNT, (
+        f"retail eax={res.oracle_eax & 0xFFFFFFFF:#x}, expected {EXPECTED_ACTION_COUNT:#x}"
     )
