@@ -982,11 +982,17 @@ STAMPED_BLOCKED = (
     "- **Phase:** oracle\n"
     "- **Repro:** `python3 tools/probe_blocked_manifests.py`\n"
     "- **Reviewed-by:** reviewer-two\n"
+    "- **Stage:** multi-level-ptr\n"
 )
 
 
-def _native_change_with_test(tmp_path, body: str) -> str:
-    base = _git_repo(tmp_path, {"src/thing/Thing_New.c": NATIVE_BASE})
+def _native_change_with_test(tmp_path, body: str, *, active: bool = True) -> str:
+    """A changed native plus its test; ``active`` commits the activation hook."""
+    seed = NATIVE_BASE.replace("{\n", "{\n" + HOOK_LINE) if active else NATIVE_BASE
+    files = {"src/thing/Thing_New.c": seed}
+    if not active:
+        files["tools/gen_src_bridge.py"] = BRIDGE_STUB
+    base = _git_repo(tmp_path, files)
     (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
         NATIVE_BASE.replace("return 1;", "return 2;")
     )
@@ -1032,7 +1038,7 @@ def test_native_safety_rejects_a_blocked_record_the_change_writes_for_itself(tmp
 
 
 def test_native_safety_accepts_a_stamped_independent_blocked_record(tmp_path):
-    base = _native_change_with_test(tmp_path, DIFFERENTIAL_TEST)
+    base = _native_change_with_test(tmp_path, PIN_TEST, active=False)
     blocked = tmp_path / BLOCKED_REL
     blocked.parent.mkdir(parents=True, exist_ok=True)
     blocked.write_text(STAMPED_BLOCKED)
@@ -1045,6 +1051,8 @@ def test_native_safety_accepts_a_stamped_independent_blocked_record(tmp_path):
 def test_native_safety_accepts_a_blocked_record_that_already_existed_at_base(tmp_path):
     base = _git_repo(tmp_path, {
         "src/thing/Thing_New.c": NATIVE_BASE,
+        "tools/gen_src_bridge.py": BRIDGE_STUB,
+        "tools/gen_src_bridge.py": BRIDGE_STUB,
         BLOCKED_REL: "# BLOCKED\n\n## Thing_New \u2014 0x004014E0 \u2014 BLOCKED\n\n- **Why:** no fixture yet.\n",
     })
     (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
@@ -1052,7 +1060,7 @@ def test_native_safety_accepts_a_blocked_record_that_already_existed_at_base(tmp
     )
     test = tmp_path / "tests" / "native" / "test_Thing_New.py"
     test.parent.mkdir(parents=True, exist_ok=True)
-    test.write_text(DIFFERENTIAL_TEST)
+    test.write_text(PIN_TEST)
     _commit(tmp_path, "native change excused by a pre-existing record")
 
     check = igi.check_native_safety(tmp_path, base)
@@ -1111,3 +1119,148 @@ def test_cli_static_scope_fails_closed_without_a_diff_base(tmp_path):
     assert "--base-ref" in guard["detail"]
     # The evidence legs still pass: the failure is purely the missing diff base.
     assert find_check(data, "manifest_evidence_index")["status"] == igi.PASS
+
+
+# --------------------------------------------------------------------------- #
+# Inactive natives: proof that can exist
+# --------------------------------------------------------------------------- #
+
+BLOCKED_DOC = "docs/US_VERIFIED_BLOCKED.md"
+
+
+def _blocked(tmp_path: Path, name: str, stamps: dict) -> None:
+    path = tmp_path / BLOCKED_DOC
+    path.parent.mkdir(parents=True, exist_ok=True)
+    body = "\n".join(f"**{key}:** {value}" for key, value in stamps.items())
+    path.write_text(
+        f"# Blocked\n\n## {name} — 0x004014E0 — BLOCKED\n\n**Why:** the bridge rejects the body.\n\n{body}\n"
+    )
+
+
+BRIDGE_STUB = 'reject(p, "safety", "multi-level-ptr")\n'
+
+
+def _inactive_change(tmp_path: Path, test_body: str) -> str:
+    """A changed native with no committed hook in the tree: it is not active."""
+    base = _git_repo(tmp_path, {
+        "src/thing/Thing_New.c": NATIVE_BASE,
+        "tools/gen_src_bridge.py": BRIDGE_STUB,
+    })
+    (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
+        NATIVE_BASE.replace("return 1;", "return 2;")
+    )
+    test = tmp_path / "tests" / "native" / "test_Thing_New.py"
+    test.parent.mkdir(parents=True, exist_ok=True)
+    test.write_text(test_body)
+    return base
+
+
+PIN_TEST = (
+    'from pathlib import Path\n\n'
+    'def test_Thing_New() -> None:\n'
+    '    body = Path("src/thing/Thing_New.c").read_text()\n'
+    '    assert "return 2;" in body\n'
+)
+FULL_STAMPS = {
+    "Phase": "native",
+    "Repro": "python3 tools/gen_src_bridge.py IGI.EXE out",
+    "Reviewed-by": "independent-reviewer",
+    "Stage": "multi-level-ptr",
+}
+
+
+def test_an_inactive_changed_native_is_proven_by_a_stamped_record_and_a_body_pin(tmp_path):
+    """No implementation is compiled, so no comparison can exist.
+
+    The honest proof is a BLOCKED record naming the bridge stage that keeps the
+    body inactive, reviewed, with a repro, plus a test that pins the body.
+    """
+    base = _inactive_change(tmp_path, PIN_TEST)
+    _blocked(tmp_path, "Thing_New", FULL_STAMPS)
+    _commit(tmp_path, "rejected native with a stamped record and a body pin")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.PASS, check["detail"]
+
+
+def test_an_inactive_native_without_a_stage_stamp_still_fails(tmp_path):
+    base = _inactive_change(tmp_path, PIN_TEST)
+    partial = {k: v for k, v in FULL_STAMPS.items() if k != "Stage"}
+    _blocked(tmp_path, "Thing_New", partial)
+    _commit(tmp_path, "rejected native with no stage stamp")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.FAIL
+    assert "Stage:" in check["detail"]
+
+
+def test_an_inactive_native_whose_stage_the_bridge_cannot_emit_fails(tmp_path):
+    base = _git_repo(tmp_path, {
+        "src/thing/Thing_New.c": NATIVE_BASE,
+        "tools/gen_src_bridge.py": 'reject(p, "safety", "multi-level-ptr")\n',
+    })
+    (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
+        NATIVE_BASE.replace("return 1;", "return 2;")
+    )
+    test = tmp_path / "tests" / "native" / "test_Thing_New.py"
+    test.parent.mkdir(parents=True, exist_ok=True)
+    test.write_text(PIN_TEST)
+    _blocked(tmp_path, "Thing_New", {**FULL_STAMPS, "Stage": "made-up-stage"})
+    _commit(tmp_path, "rejected native with an invented stage")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.FAIL
+    assert "cannot emit" in check["detail"]
+
+
+def test_an_inactive_native_needs_a_test_that_pins_the_body_not_a_harness_call(tmp_path):
+    """A differential test cannot run for a body that is never compiled."""
+    base = _inactive_change(tmp_path, DIFFERENTIAL_TEST)
+    _blocked(tmp_path, "Thing_New", FULL_STAMPS)
+    _commit(tmp_path, "rejected native with a harness-calling test")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.FAIL
+    assert "does not pin the body" in check["detail"]
+
+
+def test_a_change_cannot_deactivate_a_native_to_escape_the_proof(tmp_path):
+    """The exemption applies only to a native already inactive at the base."""
+    active = NATIVE_BASE.replace("{\n", "{\n" + HOOK_LINE)
+    base = _git_repo(tmp_path, {"src/thing/Thing_New.c": active})
+    (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
+        NATIVE_BASE.replace("return 1;", "return 2;")
+    )
+    test = tmp_path / "tests" / "native" / "test_Thing_New.py"
+    test.parent.mkdir(parents=True, exist_ok=True)
+    test.write_text(PIN_TEST)
+    _blocked(tmp_path, "Thing_New", FULL_STAMPS)
+    _commit(tmp_path, "deactivate a native and claim the inactive exemption")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.FAIL
+    assert "left the active set" in check["detail"]
+    assert check["evidence"]["deactivated"] == ["Thing_New"]
+
+
+def test_a_measured_deactivation_is_accepted(tmp_path):
+    active = NATIVE_BASE.replace("{\n", "{\n" + HOOK_LINE)
+    base = _git_repo(tmp_path, {
+        "src/thing/Thing_New.c": active,
+        "tools/gen_src_bridge.py": BRIDGE_STUB,
+    })
+    (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
+        NATIVE_BASE.replace("return 1;", "return 2;")
+    )
+    test = tmp_path / "tests" / "native" / "test_Thing_New.py"
+    test.parent.mkdir(parents=True, exist_ok=True)
+    test.write_text(PIN_TEST)
+    _blocked(tmp_path, "Thing_New", FULL_STAMPS)
+    audit = tmp_path / "tools" / "bridge_activation_audit.json"
+    audit.parent.mkdir(parents=True, exist_ok=True)
+    audit.write_text(json.dumps({"schema": 1, "records": {},
+                                 "measurements": [{"result": {"deactivated": ["Thing_New"]}}]}))
+    _commit(tmp_path, "measured deactivation")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.PASS, check["detail"]
