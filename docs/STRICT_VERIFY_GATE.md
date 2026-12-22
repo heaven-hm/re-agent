@@ -396,6 +396,23 @@ else produces a gap that names the native and its status. The gate may not promo
 record -- that is the review lane's decision -- and it may not accept an unpromoted one
 as if the decision had been made.
 
+### "The value looked like garbage" is not evidence; the call sites are
+
+A held return value whose retail reading looks meaningless -- `0xAAAAAAAA` on every
+seed reads like a debug fill -- is only unobservable if **no caller consumes eax after
+the call**. The value being garbage is a hypothesis about the function; the call sites
+are the evidence. So a hold of that kind must quote them:
+
+| native | evidence | verdict |
+|---|---|---|
+| `Debug_Log` | 49 direct call sites, none consumes eax (the two apparent reads are `fnstsw ax`, which *writes* AX from the x87 status word) | ABI-void, hold kept |
+| `Task_Nothing` | 3 direct call sites (0x482784, 0x4827DD, 0x4827E6), none consumes eax | ABI-void, hold kept |
+| `GlobalLight_Delete`, `ModelLODSettingsContainer_PreDelete`, `Sync_Delete` | the image contains no reference to the address at all -- no call, no jmp, no address taken | ABI-void, hold kept |
+
+A caller that reads eax makes the same value a real defect, whatever it looks like, and
+the native joins the fix queue instead of the hold list. The two states are still
+different observables; only the absence of a reader makes the difference unobservable.
+
 ### A record is not evidence about reality
 
 Two rules, both learned by finding the same defect twice:

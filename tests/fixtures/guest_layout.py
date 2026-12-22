@@ -20,6 +20,14 @@ and seed the registry that callee reads:
 
 ``checked`` refuses a dependency that was declared but never seeded, which is
 how a fixture stops looking isolated when it is not.
+
+A fixture must not pass the value the broken body returns. `AppContext_SethWnd`
+stored its argument and returned 0, and its test passed `hWnd = 0`, so retail's
+eax and the broken body's eax agreed under a full mask and the defect was invisible
+in the only test that covered it. Use a non-zero value the body cannot coincidentally
+produce, follow the argument where retail does, and assert the *effect* (the store)
+as well as the call, so a body that returns the right number while doing nothing
+still fails.
 """
 from __future__ import annotations
 

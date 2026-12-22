@@ -19,5 +19,5 @@ uint32_t AppContext_SethWnd(uint32_t hWnd)
 {
   rt_native_method_enter(0x0048F0E0u, "AppContext_SethWnd", 1u, (uint64_t)(uint32_t)(hWnd));
   globalData_005c8bc4 = hWnd;
-  return 0;
+  return hWnd;
 }
