@@ -1,6 +1,6 @@
-# IGI gap classification (281 remaining target functions)
+# IGI gap classification (277 remaining target functions)
 
-Summary: **281** targets; **8** DIFFERENTIALLY_TESTED (retail oracle reached via aggregate tests); **69** PARTIALLY_TESTED (recompiled guest only); **204** NO_TEST.
+Summary: **277** targets; **8** DIFFERENTIALLY_TESTED (retail oracle reached via aggregate tests); **67** PARTIALLY_TESTED (recompiled guest only); **202** NO_TEST.
 
 ## DIFFERENTIALLY_TESTED
 
@@ -58,8 +58,6 @@ Summary: **281** targets; **8** DIFFERENTIALLY_TESTED (retail oracle reached via
 - `Pool_Init`
 - `PtrList_New`
 - `QTaskList_New`
-- `Qvm_OpPush0`
-- `Qvm_OpPush1`
 - `Qvm_OpPushM`
 - `RainObj_AllocDrops`
 - `RocketPod_ParseArgs`
@@ -226,10 +224,8 @@ Summary: **281** targets; **8** DIFFERENTIALLY_TESTED (retail oracle reached via
 - `QvmDis_OpPlain`
 - `Qvm_Free`
 - `Qvm_OpNotImplemented`
-- `Qvm_OpPop`
 - `Qvm_OpPushB`
 - `Qvm_OpPushW`
-- `Qvm_Pop`
 - `RainObj_QueueDraw`
 - `Resource_FreeAll`
 - `Resource_Register`

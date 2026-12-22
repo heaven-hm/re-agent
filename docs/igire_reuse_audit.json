@@ -11,16 +11,16 @@
    "IGIRE_MENTION": 532,
    "IGIRE_SOURCE_ONLY": 63
   },
-  "us_native_test_files": 821,
+  "us_native_test_files": 825,
   "us_test_classification": {
    "ADAPTED_FIXTURE_OR_DEDICATED_FIXTURE": 1,
-   "DEDICATED_US_TEST": 16,
-   "GAP": 281,
+   "DEDICATED_US_TEST": 20,
+   "GAP": 277,
    "GENERIC_ARGUMENT_SWEEP": 804
   },
-  "gaps": 281,
+  "gaps": 277,
   "igire_direct_or_mention_targets": 1039,
-  "igire_direct_targets_with_us_test": 365,
+  "igire_direct_targets_with_us_test": 367,
   "igire_direct_gap_names": [
    "AIActivate_End",
    "AIClaim_Release",
@@ -118,8 +118,6 @@
    "QscGen_WriteNewline",
    "QvmDis_OpPlain",
    "Qvm_Free",
-   "Qvm_OpPop",
-   "Qvm_Pop",
    "RainObj_AllocDrops",
    "RainObj_QueueDraw",
    "Random_Int",
@@ -19102,10 +19100,12 @@
    "igire_source_files": [
     "src/qvm/qvm.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_Qvm_OpPop.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 27
   },
   {
    "name": "Qvm_OpPush0",
@@ -19122,10 +19122,12 @@
     "src/qsc/qvmop.c",
     "src/qvm/qvm.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_Qvm_OpPush0.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 26
   },
   {
    "name": "Qvm_OpPush1",
@@ -19142,10 +19144,12 @@
     "src/qsc/qvmop.c",
     "src/qvm/qvm.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_Qvm_OpPush1.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 26
   },
   {
    "name": "Qvm_OpPushB",
@@ -19224,10 +19228,12 @@
    "igire_source_files": [
     "src/qvm/qvm.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_Qvm_Pop.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 35
   },
   {
    "name": "Qvm_PushAddress",

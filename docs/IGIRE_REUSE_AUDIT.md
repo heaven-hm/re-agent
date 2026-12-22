@@ -25,9 +25,9 @@ No IGI-RE EU address or expected value is treated as US evidence: every US test 
 - Target functions: **1102**
 - Targets referenced by IGI-RE tests (direct or mention): **1039 / 1102**
 - Targets with an IGI-RE direct differential test: **507 / 1102**
-- Targets with a dedicated US test file now: **821 / 1102**
-- Remaining gaps (no dedicated US test file): **281**
-- IGI-RE-direct targets with a US test file: **365**; direct gaps: **142**
+- Targets with a dedicated US test file now: **825 / 1102**
+- Remaining gaps (no dedicated US test file): **277**
+- IGI-RE-direct targets with a US test file: **367**; direct gaps: **140**
 
 ### IGI-RE reference classification
 
@@ -42,8 +42,8 @@ No IGI-RE EU address or expected value is treated as US evidence: every US test 
 | Classification | Targets |
 |---|---:|
 | ADAPTED_FIXTURE_OR_DEDICATED_FIXTURE | 1 |
-| DEDICATED_US_TEST | 16 |
-| GAP | 281 |
+| DEDICATED_US_TEST | 20 |
+| GAP | 277 |
 | GENERIC_ARGUMENT_SWEEP | 804 |
 
 ## Reuse gaps by target
@@ -237,13 +237,9 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `QvmDis_OpPlain` | IGIRE_DIRECT_TEST | tests/test_qasm.py::test_dis_op_plain | src/qasm/dis.c |
 | `Qvm_Free` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_free | src/qvm/qvm.c<br>src/script/script.c |
 | `Qvm_OpNotImplemented` | IGIRE_MENTION | — | src/qasm/dis.c<br>src/qvm/qvm.c |
-| `Qvm_OpPop` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_op_pop | src/qvm/qvm.c |
-| `Qvm_OpPush0` | IGIRE_MENTION | — | src/qsc/qvmop.c<br>src/qvm/qvm.c |
-| `Qvm_OpPush1` | IGIRE_MENTION | — | src/qsc/qvmop.c<br>src/qvm/qvm.c |
 | `Qvm_OpPushB` | IGIRE_MENTION | — | src/qsc/qvmop.c<br>src/qvm/qvm.c |
 | `Qvm_OpPushM` | IGIRE_MENTION | — | src/qsc/qvmop.c<br>src/qvm/qvm.c |
 | `Qvm_OpPushW` | IGIRE_MENTION | — | src/qsc/qvmop.c<br>src/qvm/qvm.c |
-| `Qvm_Pop` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_pop<br>tests/test_qvm.py::test_qvm_pop_word_types | src/qvm/qvm.c |
 | `RainObj_AllocDrops` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_param_changed | src/cutscene/rain.c |
 | `RainObj_QueueDraw` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_queue_draw | src/cutscene/rain.c |
 | `Random_Int` | IGIRE_DIRECT_TEST | tests/test_math.py::test_random_int | src/aiaction/aiaction.c<br>src/aiaction/aiaction.h<br>src/ammotype/bullets.c |
@@ -1107,13 +1103,13 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `Qvm_OpIllegal` | IGIRE_MENTION | — | `tests/native/test_Qvm_OpIllegal.py` | GENERIC_ARGUMENT_SWEEP |
 | `Qvm_OpNop` | IGIRE_MENTION | — | `tests/native/test_Qvm_OpNop.py` | GENERIC_ARGUMENT_SWEEP |
 | `Qvm_OpNotImplemented` | IGIRE_MENTION | — | — | GAP |
-| `Qvm_OpPop` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_op_pop | — | GAP |
-| `Qvm_OpPush0` | IGIRE_MENTION | — | — | GAP |
-| `Qvm_OpPush1` | IGIRE_MENTION | — | — | GAP |
+| `Qvm_OpPop` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_op_pop | `tests/native/test_Qvm_OpPop.py` | DEDICATED_US_TEST |
+| `Qvm_OpPush0` | IGIRE_MENTION | — | `tests/native/test_Qvm_OpPush0.py` | DEDICATED_US_TEST |
+| `Qvm_OpPush1` | IGIRE_MENTION | — | `tests/native/test_Qvm_OpPush1.py` | DEDICATED_US_TEST |
 | `Qvm_OpPushB` | IGIRE_MENTION | — | — | GAP |
 | `Qvm_OpPushM` | IGIRE_MENTION | — | — | GAP |
 | `Qvm_OpPushW` | IGIRE_MENTION | — | — | GAP |
-| `Qvm_Pop` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_pop<br>tests/test_qvm.py::test_qvm_pop_word_types | — | GAP |
+| `Qvm_Pop` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_pop<br>tests/test_qvm.py::test_qvm_pop_word_types | `tests/native/test_Qvm_Pop.py` | DEDICATED_US_TEST |
 | `Qvm_PushAddress` | IGIRE_MENTION | — | `tests/native/test_Qvm_PushAddress.py` | DEDICATED_US_TEST |
 | `Qvm_PushInt` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_push_int | `tests/native/test_Qvm_PushInt.py` | DEDICATED_US_TEST |
 | `Qvm_PushSymbol` | IGIRE_MENTION | — | `tests/native/test_Qvm_PushSymbol.py` | DEDICATED_US_TEST |
