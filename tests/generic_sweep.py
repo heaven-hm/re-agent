@@ -12,6 +12,12 @@ starts terminating, that test fails and the record must be removed.
 Recorded facts only: the executable identity, the addresses, and the seeds that
 were observed to trip a CPU-time watchdog. Nothing here claims the function is
 correct or incorrect; it says the generic input does not let the comparison run.
+
+This file is also the declared non-terminating registry (see
+``tests/declared_non_terminating.py``): the harness reads the same records to skip a
+call outright, and the gate requires each one to name its retail wait, a repro, and
+the evidence backing it. One registry, one ``declared-non-terminating`` marker, so
+the sweep and the harness cannot disagree about which calls are declared.
 """
 from __future__ import annotations
 

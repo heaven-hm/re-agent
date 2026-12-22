@@ -260,7 +260,7 @@ zero passing retail evidence:
 
 ## BoneObj_DeleteBlendNodeBranch — 0x004D3440 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/anim/BoneObj_DeleteBlendNodeBranch.c` (active native).
@@ -286,11 +286,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x004D3720, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004d3440).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004d3440).
 
 ## Config_Write — 0x00405BD0 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/config/Config_Write.c` (active native).
@@ -316,11 +316,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** loops on `mov eax, dword ptr [0xbc2380]` (reads [+0xbc2380]), read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x00405bd0).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x00405bd0).
 
 ## File_Exists — 0x004B1FC0 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/core/File_Exists.c` (active native).
@@ -346,11 +346,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x004B1510, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004b1fc0).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004b1fc0).
 
 ## Flow_DeleteHandler — 0x00402740 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/core/Flow_DeleteHandler.c` (active native).
@@ -376,11 +376,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x0048F180, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x00402740).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x00402740).
 
 ## Graph_ClearNodes — 0x004F96E0 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/graph/Graph_ClearNodes.c` (active native).
@@ -406,11 +406,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** loops on `mov edi, dword ptr [esi + 0x6c]` (reads [esi+0x6c]), read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004f96e0).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004f96e0).
 
 ## MenuManager_CollectItems — 0x004187F0 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/menu/MenuManager_CollectItems.c` (active native).
@@ -436,11 +436,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x00418840, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004187f0).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004187f0).
 
 ## PhysicsObj_CreateHandler — 0x004FB290 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/physics/PhysicsObj_CreateHandler.c` (active native).
@@ -466,11 +466,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x004AF7B0, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004fb290).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004fb290).
 
 ## PhysicsObj_DeleteHandler — 0x004FB2A0 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/physics/PhysicsObj_DeleteHandler.c` (active native).
@@ -496,11 +496,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x004AF7B0, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004fb2a0).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004fb2a0).
 
 ## PhysicsObj_RunHandler — 0x004FB2B0 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/physics/PhysicsObj_RunHandler.c` (active native).
@@ -526,11 +526,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x004AF7B0, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004fb2b0).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004fb2b0).
 
 ## Qvm_OpNotImplemented — 0x004BC950 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/qtask/Qvm_OpNotImplemented.c` (active native).
@@ -556,11 +556,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** loops on `mov eax, dword ptr [edi + 0x28]` (reads [edi+0x28]), read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004bc950).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004bc950).
 
 ## Qvm_OpPop — 0x004BD860 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/qtask/Qvm_OpPop.c` (active native).
@@ -586,11 +586,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x004BCCC0, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004bd860).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004bd860).
 
 ## ParamString16_Parse — 0x004F0350 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/script/ParamString16_Parse.c` (active native).
@@ -616,11 +616,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x004F1C20, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004f0350).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004f0350).
 
 ## Script_PushWarningLevel — 0x004B8980 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/script/Script_PushWarningLevel.c` (active native).
@@ -646,11 +646,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x004B8970, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004b8980).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004b8980).
 
 ## Vehicle_Close — 0x004F45B0 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/vehicle/Vehicle_Close.c` (active native).
@@ -676,11 +676,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x00401A20, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004f45b0).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004f45b0).
 
 ## Vehicle_CreateHandler — 0x004F4160 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/vehicle/Vehicle_CreateHandler.c` (active native).
@@ -706,11 +706,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x004AF7B0, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004f4160).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004f4160).
 
 ## Vehicle_DeleteHandler — 0x004F4170 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/vehicle/Vehicle_DeleteHandler.c` (active native).
@@ -736,11 +736,11 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x004AF7B0, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004f4170).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004f4170).
 
 ## Vehicle_RunHandler — 0x004F4180 — BLOCKED
 
-- **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the
+- **Status:** BLOCKED (declared-non-terminating) — no completed retail comparison exists for the
   generic sweep's input. Not a pass and not a mismatch: the call never returned, so
   nothing was compared.
 - **Source:** `src/vehicle/Vehicle_RunHandler.c` (active native).
@@ -766,7 +766,7 @@ zero passing retail evidence:
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop; blocks inside the call to 0x004AF7B0, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004f4180).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004f4180).
 
 ## AmbientArea_Set — 0x0044C860 — BLOCKED
 
@@ -3945,7 +3945,7 @@ Members (1):
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** loops on `cmp dx, word ptr [eax]` (reads [eax+0x0]), read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004f94d0).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004f94d0).
 
 ## DynCube_GetTree — 0x004C7290 — BLOCKED
 
@@ -3973,7 +3973,7 @@ Members (1):
   execution (phase 0), so the C11 body is never reached and nothing is claimed
   about it.
 - **Waits on:** no loop and no call, read from the retail instructions and declared in
-  `tests/declared_non_terminating.txt` (address 0x004c7290).
+  `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004c7290).
 
 ## Batch `other` — 1 function(s)
 
