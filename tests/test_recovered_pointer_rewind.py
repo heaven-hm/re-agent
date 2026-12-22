@@ -65,19 +65,60 @@ APPMAIN_CHAIN = (
 )
 
 
+def _code_lines(text: str) -> list[str]:
+    """The file's lines with comments blanked out, preserving line numbering.
+
+    A leading ``*`` is only a comment when it continues a ``/* ... */`` block. Deciding
+    that from the line's first character alone hides every dereference statement that
+    starts with ``*``, which is exactly how a rewind can survive the guard, so the block
+    comments are scanned out here instead of guessed from the next line.
+    """
+    out: list[str] = []
+    in_block = False
+    in_str: str | None = None
+    for line in text.splitlines():
+        code = []
+        i = 0
+        while i < len(line):
+            ch = line[i]
+            two = line[i:i + 2]
+            if in_block:
+                if two == "*/":
+                    in_block = False
+                    i += 2
+                    continue
+                i += 1
+                continue
+            if in_str:
+                code.append(ch)
+                if ch == "\\" and i + 1 < len(line):
+                    code.append(line[i + 1])
+                    i += 2
+                    continue
+                if ch == in_str:
+                    in_str = None
+                i += 1
+                continue
+            if two == "/*":
+                in_block = True
+                i += 2
+                continue
+            if two == "//":
+                break
+            if ch in ("'", '"'):
+                in_str = ch
+            code.append(ch)
+            i += 1
+        out.append("".join(code))
+    return out
+
+
 def _offenders(paths) -> list[str]:
     out = []
     for p in paths:
         text = p.read_text(errors="ignore")
-        in_block = False
-        for n, line in enumerate(text.splitlines(), 1):
-            stripped = line.lstrip()
-            comment = in_block or stripped.startswith(("//", "*", "/*"))
-            if "/*" in line and "*/" not in line.split("/*", 1)[1]:
-                in_block = True
-            elif "*/" in line:
-                in_block = False
-            if comment or not PATTERN.search(line):
+        for n, line in enumerate(_code_lines(text), 1):
+            if not PATTERN.search(line):
                 continue
             try:
                 name = p.relative_to(REPO_ROOT).as_posix()
