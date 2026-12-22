@@ -499,6 +499,122 @@
    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
    "source_inspected": true,
    "retail_disassembly_inspected": true
+  },
+  "ComputerObject_SetFlags": {
+   "test_node": "tests/native/test_ComputerObject_SetFlags.py::test_ComputerObject_SetFlags_returns_the_flags_it_stores",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004682E0. Retail bytes are `mov ecx,[esp+4]; mov eax,[esp+8]; mov [ecx+0x20],eax; ret`: the object pointer is the first argument in ecx, and eax is loaded from [esp+8], so the return is the SECOND argument (the flags), not the object.",
+   "fixture_provenance": "Two cases pass non-zero flag words that follow the argument (0x5A5A0007, 0x0000C0DE) against an allocated object seeded with 0xDEADBEEF, so a `return 0` body and a body returning the object pointer are both distinguishable; the test asserts masked eax and the +0x20 store.",
+   "observables": [
+    "eax vs retail (ret_mask 0xFFFFFFFF)",
+    "guest memory write at object+0x20 vs retail"
+   ],
+   "side_effects": [
+    "stores the flags argument at object+0x20"
+   ],
+   "test_result": "7 passed for the group at head 3e14df66a (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=5A5A0007) and eax(src=02000010,retail=0000C0DE) when the body returned the object pointer. ",
+   "notes": "The first-vs-second distinction is the whole content of this function: retail loads eax from [esp+8] and ecx from [esp+4], and the mutation that returns the first argument fails both cases.",
+   "reviewed_at": "2026-12-22",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "limitations": [
+    "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
+    "x87 state is not applicable: no floating-point instruction in the retail body."
+   ],
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane"
+  },
+  "ComputerStartup_SetCallback": {
+   "test_node": "tests/native/test_ComputerStartup_SetCallback.py::test_ComputerStartup_SetCallback_returns_the_callback_it_stores",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00466390. Retail bytes are `mov ecx,[esp+8]; mov edx,[esp+4]; mov eax,[esp+0xc]; mov [edx+ecx*4+0x74],eax; ret`: ecx is the index (param2), edx the object (param1), eax the callback (param3), stored at param1+0x74+param2*4. eax is never rewritten, so the return is the THIRD argument.",
+   "fixture_provenance": "Two cases store distinct non-zero code addresses (0x0046CA11, 0x0046D2B2) at a non-zero index in an allocated 0x100-byte table, so first, second and third argument are all distinguishable; the test asserts masked eax and the computed slot write.",
+   "observables": [
+    "eax vs retail (ret_mask 0xFFFFFFFF)",
+    "guest memory write at param1+0x74+param2*4 vs retail"
+   ],
+   "side_effects": [
+    "stores the callback argument into the per-index slot table"
+   ],
+   "test_result": "7 passed for the group at head 3e14df66a (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=0046CA11) and eax(src=02000010,retail=0046D2B2) when the body returned param1. ",
+   "notes": "Checked from the instructions which argument eax holds: eax is loaded from [esp+0xc] and no later instruction writes it, so returning param1 (the object) or param2 (the index) is wrong even though both would look plausible in a body that stores param3.",
+   "reviewed_at": "2026-12-22",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "limitations": [
+    "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
+    "x87 state is not applicable: no floating-point instruction in the retail body."
+   ],
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane"
+  },
+  "DiscardTerrain_MaskVisible": {
+   "test_node": "tests/native/test_DiscardTerrain_MaskVisible.py::test_DiscardTerrain_MaskVisible_returns_the_out_pointer_it_zeroes",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x0052BFE0. Retail bytes are `mov eax,[esp+8]; mov [eax],0; ret`: the out-pointer is the second argument, eax holds it, and the body zeroes the word it points at, so the return is the out-pointer.",
+   "fixture_provenance": "The fixture allocates a task object and an out slot seeded with the 0xFFFFFFFF sentinel, then asserts masked eax equals the out-pointer and that the pointed-to word is zero, so returning the task pointer or 0 is distinguishable.",
+   "observables": [
+    "eax vs retail (ret_mask 0xFFFFFFFF)",
+    "guest memory write of 0 through the out-pointer vs retail"
+   ],
+   "side_effects": [
+    "zeroes the uint32_t at the out-pointer"
+   ],
+   "test_result": "7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000030,retail=02000010) when the body returned the task pointer. ",
+   "notes": "The sentinel makes the store observable and the pointer assertion makes the return observable; retail's `mov [eax],0` writes exactly four bytes, which the fixture's sentinel layout detects.",
+   "reviewed_at": "2026-12-22",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "limitations": [
+    "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
+    "x87 state is not applicable: no floating-point instruction in the retail body."
+   ],
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane"
+  },
+  "MenuManager_GetParams": {
+   "test_node": "tests/native/test_MenuManager_GetParams.py::test_MenuManager_GetParams_returns_the_out_pointer_it_fills",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00418070. Retail bytes are `mov eax,[esp+8]; mov ecx,[0x57bae0]; mov [eax],ecx; ret`: eax is the second argument (the out-pointer), it copies the global at 0x57BAE0 into it and returns the pointer.",
+   "fixture_provenance": "The fixture seeds 0x57BAE0 with 0x0BADF00D and an out slot with the 0xFFFFFFFF sentinel, passes a non-zero task pointer, and asserts masked eax equals the out-pointer and the slot now holds 0x0BADF00D.",
+   "observables": [
+    "eax vs retail (ret_mask 0xFFFFFFFF)",
+    "guest memory write of the 0x57BAE0 global through the out-pointer vs retail"
+   ],
+   "side_effects": [
+    "copies globalData_0057bae0 into the out slot"
+   ],
+   "test_result": "7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=00400000,retail=02000010) when the body returned the task pointer. ",
+   "notes": "Both the source global and the destination are seeded with distinct non-zero values, so a body that returned the source value or the task would fail rather than pass by coincidence.",
+   "reviewed_at": "2026-12-22",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "limitations": [
+    "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
+    "x87 state is not applicable: no floating-point instruction in the retail body."
+   ],
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane"
+  },
+  "HumanCamera_CleanupList": {
+   "test_node": "tests/native/test_HumanCamera_CleanupList.py::test_HumanCamera_CleanupList_returns_the_camera_it_clears",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00484CE0. Retail bytes are `mov eax,[esp+4]; mov [eax+0x68],0; ret`: eax keeps the camera pointer and the single store zeroes the reference word at +0x68, leaving the neighbour at +0x6C alone.",
+   "fixture_provenance": "The fixture seeds +0x68 with 0x7FFFFFFF and +0x6C with 0x11223344 and asserts (a) masked eax equals the camera pointer, (b) +0x68 is zero, and (c) +0x6C still holds 0x11223344, so a four-byte store that spilled into the neighbour would fail.",
+   "observables": [
+    "eax vs retail (ret_mask 0xFFFFFFFF)",
+    "guest memory write of four bytes at +0x68 vs retail",
+    "the +0x6C neighbour word is asserted untouched"
+   ],
+   "side_effects": [
+    "zeroes the guest reference word at camera+0x68"
+   ],
+   "test_result": "7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=7FFFFFFF,retail=02000010) when the body returned the cleared reference value. ",
+   "notes": "The neighbour assertion is the two-node-ring lesson applied directly: a body that zeroed eight bytes at +0x68 would pass a test that only checked +0x68.",
+   "reviewed_at": "2026-12-22",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "limitations": [
+    "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
+    "x87 state is not applicable: no floating-point instruction in the retail body."
+   ],
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane"
   }
  }
 }

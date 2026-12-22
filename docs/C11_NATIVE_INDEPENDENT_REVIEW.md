@@ -5,7 +5,7 @@ runtime-executed functions in the 1694-function active native
 inventory (1441 carry retail oracle evidence).
 
 - Reviewer: Particle-1 (AI agent, Capy) - independent review lane
-- Reviewed PR commit: `798734b86`
+- Reviewed PR commit: `3e14df66a`
 - Review base commit: `d03c23603`
 - Retail executable SHA-256: `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 
@@ -38,11 +38,11 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 28 |
-| - oracle bucket | 28 |
+| VERIFIED (total) | 38 |
+| - oracle bucket | 38 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1501 |
-| - oracle bucket | 1434 |
+| INSUFFICIENT_EVIDENCE (total) | 1491 |
+| - oracle bucket | 1424 |
 | - harness bucket | 67 |
 | BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
@@ -52,9 +52,9 @@ Oracle bucket (1462 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 28 |
+| VERIFIED | 38 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1434 |
+| INSUFFICIENT_EVIDENCE | 1424 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 
@@ -98,6 +98,54 @@ Oracle bucket (1462 retail-evidenced functions):
 - Test result: passed (ledger oracle_ok=5, diff_identical=6)
 - Limitations: EFLAGS are not compared; irrelevant here because the function has no flag-dependent observable.
 - Notes: Retail disassembly at the symbol address is a single constant return, matching the C11 body exactly.
+
+### `MenuManager_GetParams` @ `0x00418070`
+
+- Source: `src/menu/MenuManager_GetParams.c`
+- Test: `tests/native/test_MenuManager_GetParams.py::test_MenuManager_GetParams_returns_the_out_pointer_it_fills`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00418070. Retail bytes are `mov eax,[esp+8]; mov ecx,[0x57bae0]; mov [eax],ecx; ret`: eax is the second argument (the out-pointer), it copies the global at 0x57BAE0 into it and returns the pointer.
+- Fixture provenance: The fixture seeds 0x57BAE0 with 0x0BADF00D and an out slot with the 0xFFFFFFFF sentinel, passes a non-zero task pointer, and asserts masked eax equals the out-pointer and the slot now holds 0x0BADF00D.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write of the 0x57BAE0 global through the out-pointer vs retail
+- Side effects: copies globalData_0057bae0 into the out slot
+- Test result: 7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=00400000,retail=02000010) when the body returned the task pointer. 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: Both the source global and the destination are seeded with distinct non-zero values, so a body that returned the source value or the task would fail rather than pass by coincidence.
+
+### `ComputerStartup_SetCallback` @ `0x00466390`
+
+- Source: `src/menu/ComputerStartup_SetCallback.c`
+- Test: `tests/native/test_ComputerStartup_SetCallback.py::test_ComputerStartup_SetCallback_returns_the_callback_it_stores`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00466390. Retail bytes are `mov ecx,[esp+8]; mov edx,[esp+4]; mov eax,[esp+0xc]; mov [edx+ecx*4+0x74],eax; ret`: ecx is the index (param2), edx the object (param1), eax the callback (param3), stored at param1+0x74+param2*4. eax is never rewritten, so the return is the THIRD argument.
+- Fixture provenance: Two cases store distinct non-zero code addresses (0x0046CA11, 0x0046D2B2) at a non-zero index in an allocated 0x100-byte table, so first, second and third argument are all distinguishable; the test asserts masked eax and the computed slot write.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write at param1+0x74+param2*4 vs retail
+- Side effects: stores the callback argument into the per-index slot table
+- Test result: 7 passed for the group at head 3e14df66a (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=0046CA11) and eax(src=02000010,retail=0046D2B2) when the body returned param1. 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: Checked from the instructions which argument eax holds: eax is loaded from [esp+0xc] and no later instruction writes it, so returning param1 (the object) or param2 (the index) is wrong even though both would look plausible in a body that stores param3.
+
+### `ComputerObject_SetFlags` @ `0x004682E0`
+
+- Source: `src/menu/ComputerObject_SetFlags.c`
+- Test: `tests/native/test_ComputerObject_SetFlags.py::test_ComputerObject_SetFlags_returns_the_flags_it_stores`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004682E0. Retail bytes are `mov ecx,[esp+4]; mov eax,[esp+8]; mov [ecx+0x20],eax; ret`: the object pointer is the first argument in ecx, and eax is loaded from [esp+8], so the return is the SECOND argument (the flags), not the object.
+- Fixture provenance: Two cases pass non-zero flag words that follow the argument (0x5A5A0007, 0x0000C0DE) against an allocated object seeded with 0xDEADBEEF, so a `return 0` body and a body returning the object pointer are both distinguishable; the test asserts masked eax and the +0x20 store.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write at object+0x20 vs retail
+- Side effects: stores the flags argument at object+0x20
+- Test result: 7 passed for the group at head 3e14df66a (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=5A5A0007) and eax(src=02000010,retail=0000C0DE) when the body returned the object pointer. 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: The first-vs-second distinction is the whole content of this function: retail loads eax from [esp+8] and ecx from [esp+4], and the mutation that returns the first argument fails both cases.
+
+### `HumanCamera_CleanupList` @ `0x00484CE0`
+
+- Source: `src/human/HumanCamera_CleanupList.c`
+- Test: `tests/native/test_HumanCamera_CleanupList.py::test_HumanCamera_CleanupList_returns_the_camera_it_clears`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00484CE0. Retail bytes are `mov eax,[esp+4]; mov [eax+0x68],0; ret`: eax keeps the camera pointer and the single store zeroes the reference word at +0x68, leaving the neighbour at +0x6C alone.
+- Fixture provenance: The fixture seeds +0x68 with 0x7FFFFFFF and +0x6C with 0x11223344 and asserts (a) masked eax equals the camera pointer, (b) +0x68 is zero, and (c) +0x6C still holds 0x11223344, so a four-byte store that spilled into the neighbour would fail.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write of four bytes at +0x68 vs retail, the +0x6C neighbour word is asserted untouched
+- Side effects: zeroes the guest reference word at camera+0x68
+- Test result: 7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=7FFFFFFF,retail=02000010) when the body returned the cleared reference value. 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: The neighbour assertion is the two-node-ring lesson applied directly: a body that zeroed eight bytes at +0x68 would pass a test that only checked +0x68.
 
 ### `StatusScreen_GetPortraitNames` @ `0x004871A0`
 
@@ -158,6 +206,66 @@ Oracle bucket (1462 retail-evidenced functions):
 - Test result: 10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=1234ABCD) and eax(src=00000001,retail=00000003). 
 - Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
 - Notes: Body returns the flag it stores, matching the retail `mov [0x5C8C08],eax`-style store-and-return at 0x0048F210.
+
+### `Error_SetHandler` @ `0x004AF860`
+
+- Source: `src/error/Error_SetHandler.c`
+- Test: `tests/native/test_Error_SetHandler.py::test_Error_SetHandler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004AF860. The complete body is 8b442404 mov eax,[esp+4]; a368629300 mov [0x00936268],eax; c3 ret - ten bytes, no callee, no branch: the argument is stored at 0x00936268 and left in eax, so the function returns what it stores. The v1 body stored the argument and returned 0, which is why the generator inferred a void return and pinned ret_mask=0.
+- Fixture provenance: tests/native/test_Error_SetHandler.py seeds 0x00936268 with zeros and calls the native with four distinctive non-zero callbacks (0x00498930, 0x11111111, 0x7FFFFFFF, 0xFFFFFFFF), then checks both the store and eax against the retail x86 with ret_mask widened to 0xFFFFFFFF. Passing 0 - all the older test did - cannot distinguish 'stores the argument and returns it' from 'stores nothing and returns 0', which is exactly the hole this closes.
+- Observables compared: the handler global 0x00936268 (4 bytes) versus retail, eax versus retail with mask 0xFFFFFFFF (widened from the table's 0)
+- Side effects: writes the one handler global; no callee, no other memory
+- Test result: passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.
+- Limitations: The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.; The global is written before the return, so a fault between the two is not observable; retail has the same order.
+- Notes: Retail stores the raw argument value, not a dereference: 0x00936268 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.
+
+### `Error_SetUnusedHandler` @ `0x004AF870`
+
+- Source: `src/error/Error_SetUnusedHandler.c`
+- Test: `tests/native/test_Error_SetUnusedHandler.py::test_Error_SetUnusedHandler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004AF870. The complete body is 8b442404 mov eax,[esp+4]; a370629300 mov [0x00936270],eax; c3 ret - ten bytes, no callee, no branch: the argument is stored at 0x00936270 and left in eax, so the function returns what it stores. The v1 body stored the argument and returned 0, which is why the generator inferred a void return and pinned ret_mask=0.
+- Fixture provenance: tests/native/test_Error_SetUnusedHandler.py seeds 0x00936270 with zeros and calls the native with four distinctive non-zero callbacks (0x00498930, 0x11111111, 0x7FFFFFFF, 0xFFFFFFFF), then checks both the store and eax against the retail x86 with ret_mask widened to 0xFFFFFFFF. Passing 0 - all the older test did - cannot distinguish 'stores the argument and returns it' from 'stores nothing and returns 0', which is exactly the hole this closes.
+- Observables compared: the handler global 0x00936270 (4 bytes) versus retail, eax versus retail with mask 0xFFFFFFFF (widened from the table's 0)
+- Side effects: writes the one handler global; no callee, no other memory
+- Test result: passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.
+- Limitations: The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.; The global is written before the return, so a fault between the two is not observable; retail has the same order.
+- Notes: Retail stores the raw argument value, not a dereference: 0x00936270 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.
+
+### `Warning_SetHandler` @ `0x004AF880`
+
+- Source: `src/misc/Warning_SetHandler.c`
+- Test: `tests/native/test_Warning_SetHandler.py::test_Warning_SetHandler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004AF880. The complete body is 8b442404 mov eax,[esp+4]; a374629300 mov [0x00936274],eax; c3 ret - ten bytes, no callee, no branch: the argument is stored at 0x00936274 and left in eax, so the function returns what it stores. The v1 body stored the argument and returned 0, which is why the generator inferred a void return and pinned ret_mask=0.
+- Fixture provenance: tests/native/test_Warning_SetHandler.py seeds 0x00936274 with zeros and calls the native with four distinctive non-zero callbacks (0x00498930, 0x11111111, 0x7FFFFFFF, 0xFFFFFFFF), then checks both the store and eax against the retail x86 with ret_mask widened to 0xFFFFFFFF. Passing 0 - all the older test did - cannot distinguish 'stores the argument and returns it' from 'stores nothing and returns 0', which is exactly the hole this closes.
+- Observables compared: the handler global 0x00936274 (4 bytes) versus retail, eax versus retail with mask 0xFFFFFFFF (widened from the table's 0)
+- Side effects: writes the one handler global; no callee, no other memory
+- Test result: passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.
+- Limitations: The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.; The global is written before the return, so a fault between the two is not observable; retail has the same order.
+- Notes: Retail stores the raw argument value, not a dereference: 0x00936274 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.
+
+### `Error_SetMessageBoxHandler` @ `0x004AF890`
+
+- Source: `src/error/Error_SetMessageBoxHandler.c`
+- Test: `tests/native/test_Error_SetMessageBoxHandler.py::test_Error_SetMessageBoxHandler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004AF890. The complete body is 8b442404 mov eax,[esp+4]; a35c629300 mov [0x0093625C],eax; c3 ret - ten bytes, no callee, no branch: the argument is stored at 0x0093625C and left in eax, so the function returns what it stores. The v1 body stored the argument and returned 0, which is why the generator inferred a void return and pinned ret_mask=0.
+- Fixture provenance: tests/native/test_Error_SetMessageBoxHandler.py seeds 0x0093625C with zeros and calls the native with four distinctive non-zero callbacks (0x00498930, 0x11111111, 0x7FFFFFFF, 0xFFFFFFFF), then checks both the store and eax against the retail x86 with ret_mask widened to 0xFFFFFFFF. Passing 0 - all the older test did - cannot distinguish 'stores the argument and returns it' from 'stores nothing and returns 0', which is exactly the hole this closes.
+- Observables compared: the handler global 0x0093625C (4 bytes) versus retail, eax versus retail with mask 0xFFFFFFFF (widened from the table's 0)
+- Side effects: writes the one handler global; no callee, no other memory
+- Test result: passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.
+- Limitations: The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.; The global is written before the return, so a fault between the two is not observable; retail has the same order.
+- Notes: Retail stores the raw argument value, not a dereference: 0x0093625C holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.
+
+### `Error_SetExitHandler` @ `0x004AF8A0`
+
+- Source: `src/error/Error_SetExitHandler.c`
+- Test: `tests/native/test_Error_SetExitHandler.py::test_Error_SetExitHandler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004AF8A0. The complete body is 8b442404 mov eax,[esp+4]; a36c629300 mov [0x0093626C],eax; c3 ret - ten bytes, no callee, no branch: the argument is stored at 0x0093626C and left in eax, so the function returns what it stores. The v1 body stored the argument and returned 0, which is why the generator inferred a void return and pinned ret_mask=0.
+- Fixture provenance: tests/native/test_Error_SetExitHandler.py seeds 0x0093626C with zeros and calls the native with four distinctive non-zero callbacks (0x00498930, 0x11111111, 0x7FFFFFFF, 0xFFFFFFFF), then checks both the store and eax against the retail x86 with ret_mask widened to 0xFFFFFFFF. Passing 0 - all the older test did - cannot distinguish 'stores the argument and returns it' from 'stores nothing and returns 0', which is exactly the hole this closes.
+- Observables compared: the handler global 0x0093626C (4 bytes) versus retail, eax versus retail with mask 0xFFFFFFFF (widened from the table's 0)
+- Side effects: writes the one handler global; no callee, no other memory
+- Test result: passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.
+- Limitations: The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.; The global is written before the return, so a fault between the two is not observable; retail has the same order.
+- Notes: Retail stores the raw argument value, not a dereference: 0x0093626C holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.
 
 ### `List_Count` @ `0x004AF9B0`
 
@@ -266,6 +374,18 @@ Oracle bucket (1462 retail-evidenced functions):
 - Test result: passed (ledger oracle_ok=3, src_identical=3; diff_fault=5 comes from the synthetic parity sweep)
 - Limitations: The generated parity sweep faults; the three fixture cases are the evidence.
 - Notes: Offsets, tables and the cdecl faked callee were confirmed against the retail instructions.
+
+### `DiscardTerrain_MaskVisible` @ `0x0052BFE0`
+
+- Source: `src/discardterrain/DiscardTerrain_MaskVisible.c`
+- Test: `tests/native/test_DiscardTerrain_MaskVisible.py::test_DiscardTerrain_MaskVisible_returns_the_out_pointer_it_zeroes`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x0052BFE0. Retail bytes are `mov eax,[esp+8]; mov [eax],0; ret`: the out-pointer is the second argument, eax holds it, and the body zeroes the word it points at, so the return is the out-pointer.
+- Fixture provenance: The fixture allocates a task object and an out slot seeded with the 0xFFFFFFFF sentinel, then asserts masked eax equals the out-pointer and that the pointed-to word is zero, so returning the task pointer or 0 is distinguishable.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write of 0 through the out-pointer vs retail
+- Side effects: zeroes the uint32_t at the out-pointer
+- Test result: 7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000030,retail=02000010) when the body returned the task pointer. 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: The sentinel makes the store observable and the pointer assertion makes the return observable; retail's `mov [eax],0` writes exactly four bytes, which the fixture's sentinel layout detects.
 
 ### `GunFlame_DeleteHandler` @ `0x004776A0`
 
