@@ -52687,9 +52687,8 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "accepted": true,
-    "reviewed_at": "2026-12-22",
     "review_commit": "0e661b48f",
+    "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Error_SetExitHandler.py::test_Error_SetExitHandler",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -52707,7 +52706,8 @@
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
     ],
-    "notes": "Retail stores the raw argument value, not a dereference: 0x0093626C holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+    "notes": "Retail stores the raw argument value, not a dereference: 0x0093626C holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.",
+    "accepted": true
    },
    "status": "VERIFIED"
   },
@@ -52828,9 +52828,8 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "accepted": true,
-    "reviewed_at": "2026-12-22",
     "review_commit": "0e661b48f",
+    "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Error_SetHandler.py::test_Error_SetHandler",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -52848,7 +52847,8 @@
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
     ],
-    "notes": "Retail stores the raw argument value, not a dereference: 0x00936268 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+    "notes": "Retail stores the raw argument value, not a dereference: 0x00936268 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.",
+    "accepted": true
    },
    "status": "VERIFIED"
   },
@@ -52969,9 +52969,8 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "accepted": true,
-    "reviewed_at": "2026-12-22",
     "review_commit": "0e661b48f",
+    "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Error_SetMessageBoxHandler.py::test_Error_SetMessageBoxHandler",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -52989,7 +52988,8 @@
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
     ],
-    "notes": "Retail stores the raw argument value, not a dereference: 0x0093625C holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+    "notes": "Retail stores the raw argument value, not a dereference: 0x0093625C holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.",
+    "accepted": true
    },
    "status": "VERIFIED"
   },
@@ -53234,9 +53234,8 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "accepted": true,
-    "reviewed_at": "2026-12-22",
     "review_commit": "0e661b48f",
+    "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Error_SetUnusedHandler.py::test_Error_SetUnusedHandler",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -53254,7 +53253,8 @@
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
     ],
-    "notes": "Retail stores the raw argument value, not a dereference: 0x00936270 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+    "notes": "Retail stores the raw argument value, not a dereference: 0x00936270 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.",
+    "accepted": true
    },
    "status": "VERIFIED"
   },
@@ -136403,6 +136403,7 @@
    ],
    "reasons": [
     "manual entry not accepted",
+    "manual entry not accepted",
     "manual entry not accepted"
    ],
    "manual_review": {
@@ -179807,9 +179808,8 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "accepted": true,
-    "reviewed_at": "2026-12-22",
     "review_commit": "0e661b48f",
+    "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Warning_SetHandler.py::test_Warning_SetHandler",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -179827,7 +179827,8 @@
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
     ],
-    "notes": "Retail stores the raw argument value, not a dereference: 0x00936274 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+    "notes": "Retail stores the raw argument value, not a dereference: 0x00936274 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.",
+    "accepted": true
    },
    "status": "VERIFIED"
   },
