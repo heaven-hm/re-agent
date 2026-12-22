@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "6ecbc7135c496cb8929f607950bac45f591317ac",
-  "branch": "feat/script-symbol-differentiation",
-  "describe": "6ecbc7135 Merge remote-tracking branch 'origin/develop' into feat/script-symbol-differentiation",
-  "base": "094c5d67260367f3849b8e9060c2c29cc37a9c5e",
-  "develop": "094c5d67260367f3849b8e9060c2c29cc37a9c5e"
+  "head": "366aa5a6614560ce168037460a61a7803332c1f3",
+  "branch": "fix/script-arg-accessors",
+  "describe": "366aa5a66 docs(audit): regenerate from the full session on the merged stack",
+  "base": "366aa5a6614560ce168037460a61a7803332c1f3",
+  "develop": "d03c236034ff73089de6c77f333cd997364df404"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,24 +16,24 @@
   "junit_present": true
  },
  "scope": {
-  "active_natives": 1692,
+  "active_natives": 1694,
   "manifest_entries": 183,
   "manifest_unique_names": 183,
   "manifest_unique_addresses": 183,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 1547,
+  "native_test_files": 1555,
   "module_test_files": 60,
   "runtime_test_files": 47,
-  "test_modules_total": 1654,
-  "test_modules_reaching_oracle": 1621
+  "test_modules_total": 1662,
+  "test_modules_reaching_oracle": 1629
  },
  "suite": {
-  "modules": 1658,
-  "passed": 7289,
+  "modules": 1666,
+  "passed": 7297,
   "failed": 0,
-  "skipped": 1477,
-  "total": 8766
+  "skipped": 1481,
+  "total": 8778
  },
  "verified_manifest": {
   "rows": [
@@ -1795,7 +1795,7 @@
     "dedicated_file": null,
     "retail_oracle_test": "tests/native/test_render.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 4
+    "oracle_ok": 3
    },
    {
     "name": "TextureModifier_Leave",
@@ -1817,7 +1817,7 @@
     "dedicated_file": "tests/native/test_TextureModifier_Collect.py",
     "retail_oracle_test": "tests/native/test_TextureModifier_Collect.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 9
+    "oracle_ok": 8
    },
    {
     "name": "HeightMap_Create",
@@ -1850,7 +1850,7 @@
     "dedicated_file": "tests/native/test_HeightMap_Collect.py",
     "retail_oracle_test": "tests/modules/test_world_heightmap_area.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 14
+    "oracle_ok": 15
    },
    {
     "name": "EditCamera_GetFilterEnum",
@@ -2057,12 +2057,12 @@
  },
  "targets": {
   "count": 1102,
-  "with_passing_retail_comparison": 855,
-  "without_passing_retail_comparison": 247,
-  "without_dedicated_test_file": 262,
+  "with_passing_retail_comparison": 861,
+  "without_passing_retail_comparison": 241,
+  "without_dedicated_test_file": 256,
   "classes": {
-   "PARTIALLY_TESTED": 245,
-   "DIFFERENTIALLY_TESTED": 855,
+   "PARTIALLY_TESTED": 239,
+   "DIFFERENTIALLY_TESTED": 861,
    "NO_TEST": 2
   },
   "gap_names": [
@@ -2208,13 +2208,7 @@
    "Origo_Delete",
    "Palette_Free",
    "Palette_Load",
-   "ParamBool8_Parse",
    "ParamEnum_AddConstants",
-   "ParamInt16_Parse",
-   "ParamInt32_Parse",
-   "ParamString16_Parse",
-   "ParamString256_Parse",
-   "ParamString32_Parse",
    "Particle2D_Delete",
    "ParticleSystem_Delete",
    "PatrolPathCommand_Close",
@@ -2853,6 +2847,7 @@
    "Param32_Copy",
    "Param32_Paste",
    "ParamBool8_Copy",
+   "ParamBool8_Parse",
    "ParamBool8_Paste",
    "ParamCursor_Need",
    "ParamEnum_FreeTypes",
@@ -2860,7 +2855,9 @@
    "ParamGraphEnvelope_ArgCount",
    "ParamGraphEnvelope_Size",
    "ParamInt16_Copy",
+   "ParamInt16_Parse",
    "ParamInt16_Paste",
+   "ParamInt32_Parse",
    "ParamQTaskNote_Size",
    "ParamQuat32_Size",
    "ParamReal32x3_Paste",
@@ -2868,6 +2865,9 @@
    "ParamReal64_Copy",
    "ParamReal64_Paste",
    "ParamReal64x3_Size",
+   "ParamString16_Parse",
+   "ParamString256_Parse",
+   "ParamString32_Parse",
    "Param_Close",
    "Param_One",
    "Param_Three",
@@ -8584,11 +8584,11 @@
    },
    {
     "name": "ParamBool8_Parse",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "harness_identical",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ParamBool8_Parse.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ParamBool8_Parse.py"
    },
    {
     "name": "ParamBool8_Paste",
@@ -8656,11 +8656,11 @@
    },
    {
     "name": "ParamInt16_Parse",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ParamInt16_Parse.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ParamInt16_Parse.py"
    },
    {
     "name": "ParamInt16_Paste",
@@ -8672,11 +8672,11 @@
    },
    {
     "name": "ParamInt32_Parse",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ParamInt32_Parse.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ParamInt32_Parse.py"
    },
    {
     "name": "ParamQTaskNote_Size",
@@ -8736,27 +8736,27 @@
    },
    {
     "name": "ParamString16_Parse",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ParamString16_Parse.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ParamString16_Parse.py"
    },
    {
     "name": "ParamString256_Parse",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ParamString256_Parse.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ParamString256_Parse.py"
    },
    {
     "name": "ParamString32_Parse",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ParamString32_Parse.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ParamString32_Parse.py"
    },
    {
     "name": "Param_Close",
@@ -11993,9 +11993,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 1692,
-  "with_passing_retail_comparison": 1433,
-  "without_passing_retail_comparison": 259,
+  "active_natives": 1694,
+  "with_passing_retail_comparison": 1441,
+  "without_passing_retail_comparison": 253,
   "without_names": [
    "AIActivate_Check",
    "AIClaim_Release",
@@ -12146,13 +12146,7 @@
    "Origo_Delete",
    "Palette_Free",
    "Palette_Load",
-   "ParamBool8_Parse",
    "ParamEnum_AddConstants",
-   "ParamInt16_Parse",
-   "ParamInt32_Parse",
-   "ParamString16_Parse",
-   "ParamString256_Parse",
-   "ParamString32_Parse",
    "Particle2D_Delete",
    "ParticleSystem_Delete",
    "PatrolPathCommand_Close",
@@ -12399,13 +12393,7 @@
   "Origo_Delete",
   "Palette_Free",
   "Palette_Load",
-  "ParamBool8_Parse",
   "ParamEnum_AddConstants",
-  "ParamInt16_Parse",
-  "ParamInt32_Parse",
-  "ParamString16_Parse",
-  "ParamString256_Parse",
-  "ParamString32_Parse",
   "Particle2D_Delete",
   "ParticleSystem_Delete",
   "PatrolPathCommand_Close",
