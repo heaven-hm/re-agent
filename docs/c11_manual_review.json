@@ -1,6 +1,6 @@
 {
  "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
- "reviewed_at": "2026-12-22",
+ "reviewed_at": "2026-12-23",
  "functions": {
   "Mission_GetFirst": {
    "reviewed_at": "2026-12-22",
@@ -611,6 +611,75 @@
    "retail_disassembly_inspected": true,
    "limitations": [
     "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
+    "x87 state is not applicable: no floating-point instruction in the retail body."
+   ],
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane"
+  },
+  "TaskEvent_Free": {
+   "test_node": "tests/native/test_TaskEvent_Free.py::test_TaskEvent_Free_returns_three_times_the_masked_index",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004018C0 (the symbol at 0x004018E0 is a thunk that tail-calls it). Retail bytes are `mov eax,[esp+4]; and eax,0xff; lea eax,[eax+eax*2]; mov byte [eax*2+0x54f932],0; ret`: eax ends at 3*(index & 0xff), and because the store doubles it, eax is HALF the byte offset, not the offset.",
+   "fixture_provenance": "Two cases. The first passes index 0x1FF and seeds the used byte at 0x54F930 + 6*0xFF + 2: the mask is load-bearing because 3*0x1FF would be 1533 against retail's 765. The second passes a low index (5) so 3*index and 3*(index&0xff) agree, pinning the store address independently of the mask. Both assert masked eax and the cleared bytes.",
+   "observables": [
+    "eax vs retail (ret_mask 0xFFFFFFFF)",
+    "guest memory write of the used byte at 0x54F930+6*(index&0xff)+2 vs retail"
+   ],
+   "side_effects": [
+    "clears the used byte of the 256-entry task event table"
+   ],
+   "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (drop the mask, `return 3u * index;`): the 0x1FF case is red \u2014 eax(src=000005FD,retail=000002FD) \u2014 while the low-index case stays green, which is the correct value there and is why the masked case exists. Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) ",
+   "notes": "GuestTaskEvent is 6 bytes with used at 0x02 (both pinned by _Static_assert), so the body's 0x54F930 + 6*i + 2 is retail's 0x54F932 + 6*i; the half-offset subtlety in retail's `byte [eax*2 + ...]` is reproduced by making eax 3*index rather than 6*index.",
+   "reviewed_at": "2026-12-23",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "limitations": [
+    "EFLAGS are not compared by the harness; irrelevant here because the bodies are straight-line arithmetic with no flag-dependent observable.",
+    "x87 state is not applicable: no floating-point instruction in the retail body."
+   ],
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane"
+  },
+  "RenderMode_SetMethod": {
+   "test_node": "tests/native/test_RenderMode_SetMethod.py::test_RenderMode_SetMethod_returns_the_word_index_it_stores",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004B0EC0. Retail bytes are `mov eax,[esp+4]; mov edx,[esp+8]; mov ecx,eax; shl ecx,6; add ecx,eax; lea eax,[edx+ecx*2]; mov ecx,[esp+0xc]; mov [eax*4+0xa950a4],ecx; ret`: 65*mode doubled by the `lea` gives `method + 130*mode`, and that value is the WORD INDEX used as `[eax*4 + 0xa950a4]`, not an address.",
+   "fixture_provenance": "Two cases with distinct mode/method pairs (0/3 and 1/7) so the index is not the base address and not a constant. The store is watched at 0xA950A0 + 0x208*mode + 4 + 4*method, the same address `base + index*4` produces, and the test asserts both masked eax and that word.",
+   "observables": [
+    "eax vs retail (ret_mask 0xFFFFFFFF)",
+    "guest memory write to 0xA950A0 + mode*0x208 + 4 + method*4 vs retail"
+   ],
+   "side_effects": [
+    "stores the callback word in the mode's method table"
+   ],
+   "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return the tablet ADDRESS instead of the index): both red \u2014 eax(src=00A954C0,retail=00000107) and eax(src=00A952C8,retail=00000089). Mutation C (the 65-versus-130 slip, `return method + 65*mode`): both red \u2014 eax(src=00000085,retail=00000107). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) ",
+   "notes": "The address-versus-index confusion is the one this body invites, because 0xA950A4 + eax*4 is a real address: mutation B fails it on both cases. The arithmetic slip that stops at `add ecx,eax` (65*mode) also fails, so the doubling step is pinned too.",
+   "reviewed_at": "2026-12-23",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "limitations": [
+    "EFLAGS are not compared by the harness; irrelevant here because the bodies are straight-line arithmetic with no flag-dependent observable.",
+    "x87 state is not applicable: no floating-point instruction in the retail body."
+   ],
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane"
+  },
+  "Display_SetClearColor": {
+   "test_node": "tests/native/test_Display_SetClearColor.py::test_Display_SetClearColor_returns_the_masked_red_channel",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00491E70. Retail bytes mask all three arguments with 0xff, store them at 0xBCADF0/0xBCADF4/0xBCADF8, and never reload eax, so eax returns red & 0xff.",
+   "fixture_provenance": "Two cases, both with high bits set in red so the mask is observable: red 0x1234 (expects 0x34) and red 0xFFFFFF7F (expects 0x7F). The second was strengthened during this review from a bare 0x7F, which had no high bits and could not distinguish a masked return from an unmasked one.",
+   "observables": [
+    "eax vs retail (ret_mask 0xFFFFFFFF)",
+    "guest memory writes of all three channels to 0xBCADF0/0xBCADF4/0xBCADF8 vs retail"
+   ],
+   "side_effects": [
+    "stores the masked red, green and blue channels"
+   ],
+   "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return red unmasked, `return red;`): measured in both fixture orders \u2014 with the ORIGINAL fixture the mutant is green on the 0x7F case and red only on 0x1234 (eax(src=00001234,retail=00000034)), so the reported 'second mutation is equivalent' was input-local, not a property of the function; with the STRENGTHENED 0xFFFFFF7F case both are red (eax(src=FFFFFF7F,retail=0000007F)). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) ",
+   "notes": "The equivalence claim did not survive a better input: it held only for the 0x7F argument, which has no bits to discard. The strengthened case is part of this PR, so the record now rests on an input that actually tests the mask rather than on the fact that some other case in the file happens to.",
+   "reviewed_at": "2026-12-23",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "limitations": [
+    "EFLAGS are not compared by the harness; irrelevant here because the bodies are straight-line arithmetic with no flag-dependent observable.",
     "x87 state is not applicable: no floating-point instruction in the retail body."
    ],
    "accepted": true,
