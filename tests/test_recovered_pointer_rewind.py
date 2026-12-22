@@ -22,11 +22,16 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SRC = REPO_ROOT / "src"
 ACTIVE = REPO_ROOT / "build" / "gen" / "active_src_files.txt"
 
-PATTERN = re.compile(r"\+ -[A-Za-z_]\w*;")
+# Deliberately shape-agnostic: the earlier `\+ -<ident>;` form missed the
+# parenthesised cast shape `(charPtr + -count)`, which is how nine residual sites
+# survived the first sweep. This matches the operator anywhere in an expression.
+PATTERN = re.compile(r"\+\s*-[A-Za-z_]\w*")
 
 # Every direct callee of AppMain_WinMain that has a recovered body, from
 # docs/CRT_STARTUP_DEPENDENCY_MAP.md. None of them may carry the shape.
@@ -64,9 +69,21 @@ def _offenders(paths) -> list[str]:
     out = []
     for p in paths:
         text = p.read_text(errors="ignore")
+        in_block = False
         for n, line in enumerate(text.splitlines(), 1):
-            if PATTERN.search(line):
-                out.append(f"{p.relative_to(REPO_ROOT).as_posix()}:{n}: {line.strip()}")
+            stripped = line.lstrip()
+            comment = in_block or stripped.startswith(("//", "*", "/*"))
+            if "/*" in line and "*/" not in line.split("/*", 1)[1]:
+                in_block = True
+            elif "*/" in line:
+                in_block = False
+            if comment or not PATTERN.search(line):
+                continue
+            try:
+                name = p.relative_to(REPO_ROOT).as_posix()
+            except ValueError:      # a probe file outside the tree (tests)
+                name = p.as_posix()
+            out.append(f"{name}:{n}: {line.strip()}")
     return out
 
 
@@ -112,3 +129,25 @@ def test_active_sources_are_clean() -> None:
         "an ACTIVE native rewinds with an unsigned negation; its differential test cannot "
         "be trusted until this is `ptr - count`:\n  " + "\n  ".join(offenders)
     )
+
+
+@pytest.mark.parametrize(
+    "probe",
+    [
+        "  charPtr = base + -count;",
+        "  charPtr = (char *)(base + -count);",
+        "  ptr = (int32_t *)(src + -len);",
+        "  val = a + -b * (c + d);",
+        "  x = p+-n;",
+    ],
+    ids=["plain", "cast-parens", "cast-parens-int", "nested-product", "no-space"],
+)
+def test_detector_sees_every_shape(tmp_path, probe: str) -> None:
+    """The first sweep's pattern required a trailing `;` and so missed the
+    parenthesised cast shape entirely. This pins the shapes the detector must
+    catch so that blind spot cannot return unnoticed."""
+    f = tmp_path / "probe.c"
+    f.write_text(probe + "\n")
+    found = [ln for ln in PATTERN.finditer(probe)]
+    assert found, f"detector missed {probe!r}"
+    assert (_offenders([f])), f"detector missed {probe!r} through _offenders"

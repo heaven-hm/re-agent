@@ -58,7 +58,7 @@ int32_t * Graph_AddNode(int32_t group, int32_t itemId, int32_t * position, int32
     criteria = charPtr8;
   } while (charValue1 != '\0');
   uintValue4 = ~uintValue4;
-  ptrVal7 = (int32_t *)(charPtr8 + -uintValue4);
+  ptrVal7 = (int32_t *)(charPtr8 - uintValue4);
   ptrVal9 = ptrVal6 + 0xd;
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *ptrVal9 = *ptrVal7;

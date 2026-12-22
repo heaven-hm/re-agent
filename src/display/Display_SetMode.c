@@ -61,7 +61,7 @@ void Display_SetMode(DisplayMode * displayMode)
         charPtr10 = charPtr12;
       } while (charValue2 != '\0');
       uintValue6 = ~uintValue6;
-      bytePtr9 = (uint8_t *)(charPtr12 + -uintValue6);
+      bytePtr9 = (uint8_t *)(charPtr12 - uintValue6);
       bytePtr11 = bytePtr3;
       for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
         *(uint32_t *)bytePtr11 = *(uint32_t *)bytePtr9;
