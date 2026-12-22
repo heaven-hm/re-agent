@@ -57,7 +57,10 @@ class DiffResult:
     ``guest_eax``.
     """
 
-    status: str  # "IDENTICAL", "DIFFERENT", or "FAULT"
+    # "IDENTICAL", "DIFFERENT", "FAULT", or "WATCHDOG_TRIPPED". The last one
+    # means the call did not complete inside the wall-clock budget, so nothing
+    # was compared; it is never a pass and never a skip.
+    status: str
     eax: int = 0
     guest_eax: int = 0
     oracle_eax: int = 0
@@ -305,6 +308,20 @@ class Emu:
             raise RuntimeError(f"WATCHDOG failed: {resp}")
         return int(resp.split()[1])
 
+    def watchdog_stats(self) -> dict:
+        """Watchdog trips so far in this process, with load and the last trip."""
+        resp = self._cmd("WATCHDOG_STATS")
+        if not resp.startswith("WATCHDOG_STATS "):
+            raise RuntimeError(f"WATCHDOG_STATS failed: {resp}")
+        # trips= and load1= come first; `last=<sentence with spaces>` is the tail.
+        head, _, last = resp.partition(" last=")
+        out = {"last": last}
+        for tok in head.split()[1:]:
+            key, _, value = tok.partition("=")
+            out[key] = value
+        out["trips"] = int(out["trips"])
+        return out
+
     def alloc(self, size: int = 256) -> int:
         resp = self._cmd(f"ALLOC {size}")
         if not resp.startswith("PTR "):
@@ -401,6 +418,8 @@ class Emu:
             kv = dict(tok.split("=", 1) for tok in resp.split()[1:])
             eax = int(kv["eax"], 16)
             return DiffResult("IDENTICAL", eax=eax, guest_eax=eax, writes=int(kv["writes"]))
+        if resp.startswith("WATCHDOG_TRIPPED "):
+            return DiffResult("WATCHDOG_TRIPPED", detail=resp[len("WATCHDOG_TRIPPED "):])
         if resp.startswith("FAULT "):
             return DiffResult("FAULT", detail=resp[6:])
         if resp.startswith("DIFFERENT "):
@@ -440,7 +459,9 @@ class Emu:
             kv = dict(tok.split("=", 1) for tok in resp.split()[1:])
             eax = int(kv["eax"], 16)
             fcw = int(kv["fcw"], 16) if "fcw" in kv else None
-            return DiffResult("IDENTICAL", eax=eax, retail_eax=eax, writes=0, fcw=fcw)
+            return DiffResult("IDENTICAL", eax=eax, writes=0, fcw=fcw)
+        if resp.startswith("WATCHDOG_TRIPPED "):
+            return DiffResult("WATCHDOG_TRIPPED", detail=resp[len("WATCHDOG_TRIPPED "):])
         if resp.startswith("FAULT "):
             return DiffResult("FAULT", detail=resp[6:])
         if resp.startswith("DIFFERENT "):

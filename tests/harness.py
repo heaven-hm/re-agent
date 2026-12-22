@@ -28,6 +28,39 @@ except ImportError:
 WATCH = 256   # bytes compared at the start of every pointer-argument buffer
 
 
+class WatchdogTripped(RuntimeError):
+    """A differential call exceeded the wall-clock budget.
+
+    Distinct from a src fault (which means "this synthetic input cannot be
+    compared") and from a mismatch (which means the two sides disagreed): the
+    comparison simply never finished, so the function is unverified in this
+    run. It is reported as its own failing outcome with the budget, elapsed
+    time and host load, never folded into a skip.
+    """
+
+
+_WATCHDOG_TRIPS: list[str] = []
+
+
+def watchdog_trips() -> list[str]:
+    """Every watchdog trip this session saw, so a run reports them apart."""
+    return list(_WATCHDOG_TRIPS)
+
+
+def _reject_watchdog_trip(emu, name: str, res) -> None:
+    if getattr(res, "status", None) != "WATCHDOG_TRIPPED":
+        return
+    stats = emu.watchdog_stats()
+    _WATCHDOG_TRIPS.append(res.detail)
+    raise WatchdogTripped(
+        f"WATCHDOG_TRIPPED: {name} did not finish inside the "
+        f"IGI_DIFFTEST_WATCHDOG_MS budget, so nothing was compared and the "
+        f"function is unverified in this run: {res.detail} "
+        f"(trips={stats['trips']}, host load1={stats['load1']})"
+    )
+
+
+
 def resolve_ret_mask(name: str, table_mask: int, override: int | None) -> int:
     """Return the ABI return mask to compare, honouring an explicit override.
 
@@ -117,11 +150,13 @@ class Harness:
             regions.setdefault(addr, emu.read(addr, length))
         if all_fakes_active:
             res = emu.diff(fn, *args, ret_mask=mask)
+            _reject_watchdog_trip(emu, fn.name, res)
             if res.status == "FAULT":
                 pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")
             assert res.status == "IDENTICAL", f"src vs recompiled: {res}"
         else:
             res = emu.call_src(fn, *args, ret_mask=mask)
+            _reject_watchdog_trip(emu, fn.name, res)
             if res.status == "FAULT":
                 pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")
             assert res.status == "IDENTICAL", f"src execution failed: {res}"
