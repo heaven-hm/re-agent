@@ -69,7 +69,7 @@ uint32_t Qvm_OpBinary(uint32_t param1, double param2, double param3, uint8_t * p
             bytePtr7 = bytePtr9;
           } while (byteValue1 != 0);
           uintValue5 = ~uintValue5;
-          bytePtr7 = bytePtr9 + -uintValue5;
+          bytePtr7 = bytePtr9 - uintValue5;
           bytePtr9 = alloc;
           for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
             *(uint32_t *)bytePtr9 = *(uint32_t *)bytePtr7;
@@ -102,7 +102,7 @@ uint32_t Qvm_OpBinary(uint32_t param1, double param2, double param3, uint8_t * p
             byteValue1 = *bytePtr7;
             bytePtr7 = bytePtr8;
           } while (byteValue1 != 0);
-          bytePtr7 = bytePtr9 + -uintValue5;
+          bytePtr7 = bytePtr9 - uintValue5;
           bytePtr9 = bytePtr8 + -1;
           for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
             *(uint32_t *)bytePtr9 = *(uint32_t *)bytePtr7;

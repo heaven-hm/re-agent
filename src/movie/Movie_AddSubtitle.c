@@ -80,7 +80,7 @@ void Movie_AddSubtitle(Movie * movie, MovieSubtitleDef * movieSubtitleDef)
           charPtr5 = charPtr10;
         } while (charValue2 != '\0');
         uintValue8 = ~uintValue8;
-        charPtr5 = charPtr10 + -uintValue8;
+        charPtr5 = charPtr10 - uintValue8;
         for (uintValue9 = uintValue8 >> 2; uintValue9 != 0; uintValue9 = uintValue9 - 1) {
           *(uint32_t *)alloc = *(uint32_t *)charPtr5;
           charPtr5 = charPtr5 + 4;

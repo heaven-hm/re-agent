@@ -103,7 +103,7 @@ uint32_t Sound_Load(char * name)
         charPtr11 = charPtr14;
       } while (charValue1 != '\0');
       uintValue8 = ~uintValue8;
-      charPtr11 = charPtr14 + -uintValue8;
+      charPtr11 = charPtr14 - uintValue8;
       charPtr14 = (char *)alloc[10];
       for (uintValue9 = uintValue8 >> 2; uintValue9 != 0; uintValue9 = uintValue9 - 1) {
         *(uint32_t *)charPtr14 = *(uint32_t *)charPtr11;

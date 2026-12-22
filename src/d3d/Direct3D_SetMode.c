@@ -103,7 +103,7 @@ void Direct3D_SetMode(DisplayMode * displayMode)
     charPtr14 = charPtr15;
   } while (charValue1 != '\0');
   uintValue11 = ~uintValue11;
-  charPtr14 = charPtr15 + -uintValue11;
+  charPtr14 = charPtr15 - uintValue11;
   charPtr15 = (char *)(mode3 + 0x1c);
   for (uintValue12 = uintValue11 >> 2; uintValue12 != 0; uintValue12 = uintValue12 - 1) {
     *(uint32_t *)charPtr15 = *(uint32_t *)charPtr14;

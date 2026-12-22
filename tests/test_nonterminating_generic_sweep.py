@@ -22,8 +22,12 @@ compared, so nothing here is evidence about retail behaviour.
 """
 from __future__ import annotations
 
+import re
+from pathlib import Path
+
 import pytest
 
+from tests import declared_non_terminating
 from tests.emu import Emu
 from tests.generic_sweep import blocked_pairs, load_records, seed_arguments
 
@@ -75,12 +79,41 @@ def _buffer(emu, data: bytes) -> int:
     return addr
 
 
+def test_every_recorded_call_points_at_its_retail_symbol() -> None:
+    """The record must name the function that actually lives at that address.
+
+    Before this was one registry, this test compared a second list against this one:
+    two files of the same fact drift, so the comparison had content. Now that the
+    harness, the sweep and the gate all read this one file, comparing it with itself
+    would prove nothing, so it is compared with the retail symbol table instead --
+    the source the addresses come from -- and a mis-copied address fails here rather
+    than silently pointing a BLOCKED record at the wrong function.
+    """
+    symbols_path = Path(__file__).resolve().parent.parent / "symbols" / "symbols.tsv"
+    retail = {}
+    for line in symbols_path.read_text().splitlines():
+        parts = line.split("\t")
+        if len(parts) >= 2 and re.fullmatch(r"[0-9A-Fa-f]{8}", parts[0]):
+            retail[parts[1]] = int(parts[0], 16)
+    declared = declared_non_terminating.load()
+    assert declared, "the declared non-terminating registry declares nothing"
+    wrong = {}
+    for name, entry in declared.items():
+        if name not in retail:
+            wrong[name] = ("not in symbols/symbols.tsv", hex(entry.address))
+        elif retail[name] != entry.address:
+            wrong[name] = (hex(retail[name]), hex(entry.address))
+    assert not wrong, (
+        f"a declared record names an address the retail symbol table does not have: {wrong}"
+    )
+
+
 def test_the_sweep_skips_exactly_the_recorded_calls() -> None:
     recorded = blocked_pairs()
     assert recorded, "no blocked calls recorded, but this module exists"
     calls = sum(len(seeds) for seeds in recorded.values())
     print(
-        f"\nBLOCKED_NONTERMINATION: {calls} differential call(s) over "
+        f"\ndeclared-non-terminating: {calls} differential call(s) over "
         f"{len(recorded)} function(s) have no completed comparison on the generic "
         f"input; each is re-proven live in this module and must not be counted as "
         f"verified (tests/data/nonterminating_generic_sweep.json)"

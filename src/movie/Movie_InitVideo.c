@@ -90,7 +90,7 @@ char Movie_InitVideo(Movie * movie)
       charPtr8 = charPtr11;
     } while (charValue1 != '\0');
     uintValue3 = ~uintValue3;
-    charPtr8 = charPtr11 + -uintValue3;
+    charPtr8 = charPtr11 - uintValue3;
     charPtr11 = localVar_480;
     for (uintValue6 = uintValue3 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
       *(uint32_t *)charPtr11 = *(uint32_t *)charPtr8;
@@ -113,7 +113,7 @@ char Movie_InitVideo(Movie * movie)
       charPtr8 = charPtr11;
     } while (charValue1 != '\0');
     uintValue3 = ~uintValue3;
-    charPtr8 = charPtr11 + -uintValue3;
+    charPtr8 = charPtr11 - uintValue3;
     charPtr11 = localVar_500;
     for (uintValue6 = uintValue3 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
       *(uint32_t *)charPtr11 = *(uint32_t *)charPtr8;
