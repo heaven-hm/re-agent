@@ -777,6 +777,12 @@ class AbiModel:
             return False, reason, dict(e)
         return True, "ok", {}
 
+    def narrow_reads(self, addr: int) -> List[dict]:
+        """Every narrow read of an incoming stack slot, for signature-aware
+        safety decisions that must not rely on the first reported reason."""
+        res = self.results.get(addr)
+        return [dict(e) for e in res.narrow_reads] if res else []
+
 
 def analyze_single(fn, an) -> Tuple[Plan, AbiResult]:
     """Analyze one function without interprocedural callee requirements."""
