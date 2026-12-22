@@ -440,6 +440,37 @@ Mutate to a wrong-but-non-zero value when the zero form would be rejected, and n
 `cmake --build` alone does not re-run the bridge: a mutation test that skips the
 reconfigure is testing a table that no longer matches the tree.
 
+### Four measured ways a second mutation fails to mean anything
+
+The second mutation (branch vs address) is only evidence when it can *distinguish* the
+original from the mutant. Each of these was measured on a real fixture in this tree, and
+each produced a green test that proved less than it looked:
+
+1. **The fields are identical in the fixture.** `List_Remove`'s two-node ring has
+   `next == prev` for the removed node, so writing `prev->next` and writing `next->prev`
+   land in the same place: the address mutation survives until the fixture grows a third
+   distinct node. A fixture that cannot separate two effects is not evidence about either.
+2. **A neighbouring field is seeded with the same value.** `Terminal_Use` and
+   `Switch_Press` held their address mutation while every candidate field was zero: the
+   store moved to a field that was also 0 and no watched byte changed. They released only
+   after each candidate got a *different* sentinel (`use_tick=0x1111`, `hack_tick=0x2222`,
+   source `+0x68=0x3333`).
+3. **The struct has no second field to move the store to.** `GuestStatGun` has no `view`
+   member, so `self->user = 0` -> `self->view = 0` does not even compile. The fallback is
+   an *effect* mutation -- remove the callee that writes the neighbouring object -- and if
+   that also fails to bind, the fixture does not ship.
+4. **The source is never read, so both sides agree on a zero.** `GenericTBA_Use` stores
+   `levelFlow->nTick`; with the source pointer seeded but not consumed (`useTick` stayed 0
+   on both sides, measured by reading the region after the call), every mutation of that
+   read is invisible, and watching the source object changes nothing. A fixture must assert
+   that the stored value *is* the seeded source value -- a readback assertion -- before
+   claiming the read is exercised.
+
+The rule that follows: **a second mutation must target either a distinct field or a
+distinct watched object, and the fixture must assert the seeded value was consumed. Where
+none of that is available, the native is characterised and not converted -- it stays in the
+fault class with its mechanism recorded, rather than shipping a green test.**
+
 ### "The value looked like garbage" is not evidence; the call sites are
 
 A held return value whose retail reading looks meaningless -- `0xAAAAAAAA` on every
