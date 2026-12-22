@@ -11,7 +11,7 @@ import pytest
 
 from tests.emu import Emu
 
-DEFAULT = 1000
+DEFAULT = 10000
 
 
 @pytest.mark.parametrize(
