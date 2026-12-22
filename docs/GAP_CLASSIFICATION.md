@@ -1,6 +1,6 @@
-# IGI gap classification (277 remaining target functions)
+# IGI gap classification (275 remaining target functions)
 
-Summary: **277** targets; **8** DIFFERENTIALLY_TESTED (retail oracle reached via aggregate tests); **67** PARTIALLY_TESTED (recompiled guest only); **202** NO_TEST.
+Summary: **275** targets; **8** DIFFERENTIALLY_TESTED (retail oracle reached via aggregate tests); **66** PARTIALLY_TESTED (recompiled guest only); **201** NO_TEST.
 
 ## DIFFERENTIALLY_TESTED
 
@@ -73,7 +73,6 @@ Summary: **277** targets; **8** DIFFERENTIALLY_TESTED (retail oracle reached via
 - `TerraDrawTask_New`
 - `TextBox_Delete`
 - `TextWin_New`
-- `TextWin_Scroll`
 - `Timer_GetMs`
 - `Timer_Open`
 - `Train_LoadState`
@@ -136,7 +135,6 @@ Summary: **277** targets; **8** DIFFERENTIALLY_TESTED (retail oracle reached via
 - `ConditionalSound_Close`
 - `Config_Read`
 - `Config_Write`
-- `D3DTex_DeAllocPalette`
 - `Display_CallMethodCB`
 - `Display_DrawPrimitive`
 - `Display_EndFrame`

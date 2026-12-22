@@ -11,16 +11,16 @@
    "IGIRE_MENTION": 532,
    "IGIRE_SOURCE_ONLY": 63
   },
-  "us_native_test_files": 825,
+  "us_native_test_files": 827,
   "us_test_classification": {
    "ADAPTED_FIXTURE_OR_DEDICATED_FIXTURE": 1,
-   "DEDICATED_US_TEST": 20,
-   "GAP": 277,
+   "DEDICATED_US_TEST": 22,
+   "GAP": 275,
    "GENERIC_ARGUMENT_SWEEP": 804
   },
-  "gaps": 277,
+  "gaps": 275,
   "igire_direct_or_mention_targets": 1039,
-  "igire_direct_targets_with_us_test": 367,
+  "igire_direct_targets_with_us_test": 368,
   "igire_direct_gap_names": [
    "AIActivate_End",
    "AIClaim_Release",
@@ -152,7 +152,6 @@
    "TextBox_Delete",
    "TextWin_Free",
    "TextWin_New",
-   "TextWin_Scroll",
    "Text_Delete",
    "Text_Load",
    "Text_SetString",
@@ -5498,10 +5497,12 @@
    "igire_source_files": [
     "src/sysmisc/d3dtex.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_D3DTex_DeAllocPalette.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 33
   },
   {
    "name": "D3DTex_GetActiveTMU",
@@ -25640,10 +25641,12 @@
    "igire_source_files": [
     "src/viewport/debugtext.c"
    ],
-   "us_native_test": null,
-   "present": false,
-   "us_test_classification": "GAP",
-   "test_functions": 0
+   "us_native_test": "tests/native/test_TextWin_Scroll.py",
+   "present": true,
+   "us_test_classification": "DEDICATED_US_TEST",
+   "test_functions": 1,
+   "parametrize_decorators": 0,
+   "lines": 39
   },
   {
    "name": "TextWin_SetCursor",
