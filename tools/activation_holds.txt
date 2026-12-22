@@ -20,7 +20,6 @@ Heli_LoadState no fixture reaches the code under test: the body branches on obje
 Heli_SaveState no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Human_GetWeaponHandler dedicated test passes against retail but also passes for an empty body (vacuity proof in handoffs/PROJ-4); needs a fixture that reaches the code under test
 Human_RemoveRefs dedicated test passes against retail but also passes for an empty body (vacuity proof in handoffs/PROJ-4); needs a fixture that reaches the code under test
-Human_SetAttached no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Human_SetClimbObject no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 ParamEnum_Free no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Parse_Statement no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
