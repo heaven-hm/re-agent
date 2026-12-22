@@ -38,6 +38,10 @@ or EU-specific expected value is copied into `src/`.
 | `tests/native/test_ComputerMap_OnTab.py` | `tests/test_compmap_map.py` | `INDEPENDENT_IMPLEMENTATION` | `0x469D70` | `0x00469D70` | Same address and same screen mapping. |
 | `tests/native/test_ComputerObjectives_OnTab.py` | `tests/test_compmap_objectives.py` | `INDEPENDENT_IMPLEMENTATION` | `0x469030` | `0x00469030` | Same address; upstream's pressed sweep `{0, 0x10, 0x20, 0x30}` is a subset of ours. |
 
+| `tests/native/test_AnimData_ArgCount.py` | `tests/test_animcam_*.py` (no direct match) | `INDEPENDENT_IMPLEMENTATION` | — | `0x004F3610` | No upstream case covers this function; the fixture reuses the structure shapes established in the `Param*_Parse` adaptations. |
+| `tests/native/test_AnimSound_Parse.py` | `tests/test_animtrig.py` (module level) | `INDEPENDENT_IMPLEMENTATION` | — | `0x0051B4B0` | Upstream has no per-function case for this address; the argument fixture follows the adapted `ScriptArgs`/`Expr` shape. |
+| `tests/native/test_SplinePathGuide_Create.py` | `tests/test_splinepath*.py` (module level) | `INDEPENDENT_IMPLEMENTATION` | — | `0x0051AE50` | Upstream has no per-function case for this address. |
+
 ## Layout corroboration
 
 Upstream's `ParamCursor` fixture in `tests/test_level_param.py` (`cursor()` writes
