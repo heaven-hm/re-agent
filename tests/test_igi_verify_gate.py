@@ -881,6 +881,25 @@ def test_native_safety_flags_a_bridge_rule_change_without_a_measured_audit(tmp_p
     assert "measured activation audit" in check["detail"]
 
 
+def test_native_safety_accepts_a_measured_audit_of_zero_activations(tmp_path):
+    """A rule that only rejects still records its measurement.
+
+    The audit may change without adding records: "this rule activates nothing" is
+    an auditable outcome, so a touched audit file counts as the measurement.
+    """
+    base = _git_repo(tmp_path, {"tools/gen_src_bridge.py": "RULES_V1 = 1\n"})
+    (tmp_path / "tools" / "gen_src_bridge.py").write_text("RULES_V2 = 2\n")
+    (tmp_path / "tools" / "bridge_activation_audit.json").write_text(
+        json.dumps({"schema": 1, "activating": False, "records": {}})
+    )
+    _commit(tmp_path, "rejecting rule with a measured audit of zero activations")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.PASS, check["detail"]
+    assert check["evidence"]["newly_active"] == []
+    assert check["evidence"]["activation_routes"]["activation_audit_updated"] is True
+
+
 def test_native_safety_names_natives_the_audit_declares_newly_active(tmp_path):
     base = _git_repo(tmp_path, {"tools/gen_src_bridge.py": "RULES_V1 = 1\n"})
     (tmp_path / "tools" / "gen_src_bridge.py").write_text("RULES_V2 = 2\n")
