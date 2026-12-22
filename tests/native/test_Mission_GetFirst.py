@@ -15,7 +15,7 @@ def test_Mission_GetFirst(h) -> None:
     assert (res.eax & 0xFFFFFFFF) == EXPECTED_FIRST_MISSION, (
         f"eax={res.eax & 0xFFFFFFFF:#x}, expected {EXPECTED_FIRST_MISSION:#x}"
     )
-    assert (res.retail_eax & 0xFFFFFFFF) == EXPECTED_FIRST_MISSION, (
-        f"retail eax={res.retail_eax & 0xFFFFFFFF:#x}, "
+    assert (res.oracle_eax & 0xFFFFFFFF) == EXPECTED_FIRST_MISSION, (
+        f"retail eax={res.oracle_eax & 0xFFFFFFFF:#x}, "
         f"expected {EXPECTED_FIRST_MISSION:#x}"
     )

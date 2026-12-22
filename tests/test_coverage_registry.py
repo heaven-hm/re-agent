@@ -1,4 +1,12 @@
-"""Unit tests for the differential coverage ledger classification."""
+"""Unit tests for the differential coverage ledger classification.
+
+The registry is a process-global accumulator whose contents are published as
+``build/reports/diff_function_coverage.json`` at the end of a session, so a
+plain ``reset()`` here would truncate the published artifact. Each case runs on
+a clean registry inside ``_isolated_registry``, and
+``test_registry_state_survives_isolation`` pins that behaviour: it fails if the
+session's recorded comparisons do not come back afterwards.
+"""
 from __future__ import annotations
 
 import json
@@ -30,6 +38,20 @@ def _isolated_registry():
     yield
     cov.restore_state(saved)
 
+
+
+@pytest.fixture(autouse=True)
+def _preserve_session_ledger():
+    """Keep the session's recorded evidence across registry unit tests.
+
+    These cases reset the process-global registry to exercise reset semantics.
+    Without this, running them last truncates the published per-function ledger
+    that reports retail (oracle) evidence.
+    """
+    saved = cov.save_state()
+    yield
+    cov.reset()
+    cov.restore_state(saved)
 
 def test_not_tested_and_oracle_verified() -> None:
     fns = [_Fn("Alpha", 0x401000), _Fn("Beta", 0x401010)]
@@ -126,3 +148,27 @@ def test_write_report_is_atomic_json(tmp_path) -> None:
 
     cov.reset()
     assert cov.write_report(tmp_path / "empty.json") is None
+
+
+def test_registry_state_survives_isolation() -> None:
+    """Clearing the registry for a unit test must not cost the session its data."""
+    session_fn = _Fn("Theta", 0x407000)
+    cov.register_active([session_fn])
+    cov.set_current_test("tests/native/test_Theta.py::test_theta")
+    cov.record_call(session_fn, "IDENTICAL", "diff")
+    cov.record_oracle(session_fn, "OK")
+
+    saved = cov.save_state()
+    cov.reset()
+    assert cov.snapshot()["totals"]["active_functions"] == 0
+    cov.register_active([_Fn("Iota", 0x408000)])
+    cov.record_oracle(_Fn("Iota", 0x408000), "OK")
+    assert sorted(cov.snapshot()["functions"]) == ["Iota"]
+    cov.restore_state(saved)
+
+    after = cov.snapshot()
+    assert sorted(after["functions"]) == ["Theta"], "session ledger lost across a reset"
+    theta = after["functions"]["Theta"]
+    assert theta["status"] == "oracle_verified"
+    assert theta["counts"]["oracle_ok"] == 1
+    assert theta["tests"] == ["tests/native/test_Theta.py::test_theta"]

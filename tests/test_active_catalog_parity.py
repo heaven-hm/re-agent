@@ -1,4 +1,10 @@
-"""Exhaustive catalog differential test across all active src/ C11 functions."""
+"""Exhaustive guest-parity sweep across all active src/ C11 functions.
+
+Every call here goes through ``Emu.diff``, i.e. C11 against this project's own
+recompiled guest translation (see ``tests/emu.py``). It is a broad regression
+sweep, not retail-differential evidence: retail evidence comes from
+``tests.harness.Harness.check`` / ``tests/test_us_verified_igire.py`` only.
+"""
 from __future__ import annotations
 
 import unittest
@@ -19,7 +25,7 @@ class TestActiveCatalogParity(unittest.TestCase):
         if hasattr(cls, "emu"):
             cls.emu.close()
 
-    def test_retail_binary_and_active_count(self) -> None:
+    def test_active_count(self) -> None:
         funcs = self.emu.list_active()
         self.assertGreaterEqual(
             len(funcs),
@@ -27,9 +33,9 @@ class TestActiveCatalogParity(unittest.TestCase):
             f"Expected at least 550 active src/ C11 functions, got {len(funcs)}",
         )
 
-    def test_every_active_function_matches_retail_igi_exe(self) -> None:
-        """Run every active src/ C11 function against retail IGI.EXE with scratch buffers
-        and varied scalar arguments; zero functions may diverge."""
+    def test_every_active_function_matches_recompiled_guest(self) -> None:
+        """Compare every active C11 function with the recompiled guest using scratch
+        buffers and varied scalar arguments; zero functions may diverge."""
         funcs = self.emu.list_active()
         mismatches: list[str] = []
         identical_count = 0
@@ -47,7 +53,7 @@ class TestActiveCatalogParity(unittest.TestCase):
             if res.status == "DIFFERENT":
                 mismatches.append(
                     f"{fn.addr:08X} {fn.module}/{fn.name} (scratch args): "
-                    f"src=0x{res.eax:08X} retail=0x{res.retail_eax:08X} {res.detail}"
+                    f"src=0x{res.eax:08X} guest=0x{res.guest_eax:08X} {res.detail}"
                 )
                 continue
             if res.status == "IDENTICAL":
@@ -62,13 +68,13 @@ class TestActiveCatalogParity(unittest.TestCase):
                 if res2.status == "DIFFERENT":
                     mismatches.append(
                         f"{fn.addr:08X} {fn.module}/{fn.name} (scalar args {scalar_args}): "
-                        f"src=0x{res2.eax:08X} retail=0x{res2.retail_eax:08X} {res2.detail}"
+                        f"src=0x{res2.eax:08X} guest=0x{res2.guest_eax:08X} {res2.detail}"
                     )
 
         self.assertEqual(
             mismatches,
             [],
-            "src/ C11 functions diverged from retail IGI.EXE:\n  " + "\n  ".join(mismatches),
+            "src/ C11 functions diverged from the recompiled guest:\n  " + "\n  ".join(mismatches),
         )
         self.assertGreater(
             identical_count,

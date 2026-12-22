@@ -23,6 +23,6 @@ def test_Game_IsRaining(h) -> None:
         )
         # The 32-bit ABI return is fully defined, so compare every eax bit
         # against the Unicorn oracle instead of only the global's width.
-        assert res.eax == res.retail_eax, (
-            f"global={value:#02x}: eax={res.eax:#x} oracle={res.retail_eax:#x}"
+        assert res.eax == res.oracle_eax, (
+            f"global={value:#02x}: eax={res.eax:#x} oracle={res.oracle_eax:#x}"
         )

@@ -1,0 +1,1332 @@
+#!/usr/bin/env python3
+"""Strict centralized verification gate for US retail IGI v1.0 natives.
+
+This orchestrates the repository's existing verification infrastructure; it
+does not replace or duplicate the Unicorn emulator or the differential harness:
+
+  * tests/emu.py ........ retail exe discovery, the US-retail SHA-256 pin and
+                          built `igi1` discovery (IGI_EXE / IGI1_BIN).
+  * tools/verify_sources.py ... reconstructed source-tree consistency check.
+  * pytest + tests/harness.py + tests/unicorn_oracle.py ... the real original
+    x86-vs-actual-C11 differential, ABI, register, stack, memory, flag and x87
+    tests.  tests/conftest.py writes build/reports/test_report.json and
+    diff_function_coverage.json; this gate also records a JUnit XML.
+  * The three verified manifests and their existing batch/parity test modules.
+  * QVM / ILFF specialist tooling availability.
+
+Status vocabulary (AGENTS.md section 9): PASS, FAIL, SKIPPED, UNSUPPORTED,
+BLOCKED, NOT_IMPLEMENTED.  SKIPPED, BLOCKED, UNSUPPORTED and NOT_IMPLEMENTED
+are never counted as passed.
+
+Exit codes (fail-closed; there is no flag that turns a failure into a pass):
+
+  0  every required check actually ran and passed.
+  1  one or more checks FAILED: hash mismatch, a failed differential/test
+     run, missing or invalid evidence, an unregistered test, or a tree /
+     manifest / parity violation.
+  2  no hard failure, but verification is INCOMPLETE: a required leg is
+     BLOCKED / UNAVAILABLE (retail exe or built igi1 missing) or required
+     tests were skipped.  Non-zero so an incomplete gate can never be
+     mistaken for a pass.  The report states the exact input required.
+  3  gate usage / internal error.
+
+Path and test-selection overrides exist for hermetic self-tests only; the
+production trusted executable pin is tests.emu.RETAIL_US_SHA256 and is never
+overridden by a command-line option.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import json
+import os
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+# Reuse the established retail identity / discovery / hash validation.  The
+# pin itself is not redefined here (no invented hashes): it lives in tests/emu.py
+# and build_igi.sh and was verified against the real US retail IGI.EXE.
+try:  # pragma: no cover - import is stdlib-only; exercised by every run
+    from tests.emu import (  # type: ignore
+        RETAIL_US_SHA256,
+        find_igi1_binary,
+        find_retail_exe,
+        verify_retail_sha256,
+    )
+except Exception as _emu_exc:  # pragma: no cover
+    RETAIL_US_SHA256 = "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01"
+    _IMPORT_ERROR = repr(_emu_exc)
+else:
+    _IMPORT_ERROR = None
+
+PASS = "PASS"
+FAIL = "FAIL"
+SKIPPED = "SKIPPED"
+UNSUPPORTED = "UNSUPPORTED"
+BLOCKED = "BLOCKED"
+NOT_IMPLEMENTED = "NOT_IMPLEMENTED"
+
+# The authoritative verified manifests (AGENTS.md section 7 / issue #38).
+DEFAULT_MANIFESTS = [
+    "tools/us_verified_catalog.txt",
+    "tools/us_verified_native_batch.txt",
+    "tools/x87_verified_functions.txt",
+]
+
+# Existing parametric batch/parity test module that covers every row of each
+# manifest.  A manifest row is "registered" when it has either this batch
+# loader or a dedicated tests/native/test_<Name>.py file.
+MANIFEST_LOADERS = {
+    "us_verified_catalog.txt": "tests/test_us_catalog_guest_parity.py",
+    "us_verified_native_batch.txt": "tests/test_us_native_batch.py",
+    "x87_verified_functions.txt": "tests/test_x87_native_batch.py",
+}
+
+# Harness-recorded retail evidence and the explicit BLOCKED records.  The
+# manifests are the verified claim; the ledger is the only record of an actual
+# US retail x86-vs-C11 comparison, so registration alone can never back a claim.
+RETAIL_LEDGER_REL = Path("build/reports/diff_function_coverage.json")
+BLOCKED_RECORDS_REL = Path("docs/US_VERIFIED_BLOCKED.md")
+BLOCKED_HEADING = re.compile(
+    r"^##\s+([A-Za-z_]\w*)\s*[—–-]+\s*(0x[0-9A-Fa-f]{8})\s*[—–-]+\s*BLOCKED\s*$",
+    re.M,
+)
+
+# Specialist tooling / tests that already exist in the tree (issue #39 item 3).
+QVM_TESTS = [
+    "tests/modules/test_qvm.py",
+    "tests/native/test_QvmAsm_ParseHex.py",
+    "tests/native/test_AppContext_GetQvmOnly.py",
+]
+QVM_SOURCE_GLOB = "src/qtask/Qvm_*.c"
+ILFF_GLOBS = ["**/*ilff*", "**/*ILFF*"]
+
+ADDR_RE = re.compile(r"^0x[0-9A-Fa-f]{8}$")
+NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+
+# --------------------------------------------------------------------------- #
+# Small helpers
+# --------------------------------------------------------------------------- #
+
+def _now() -> str:
+    return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def make_check(check_id, title, status, *, required=True, detail="",
+               evidence=None, needed_input=""):
+    return {
+        "id": check_id,
+        "title": title,
+        "status": status,
+        "required": required,
+        "detail": detail,
+        "evidence": evidence or {},
+        "needed_input": needed_input,
+    }
+
+
+def parse_manifest(path: Path):
+    """Parse one ``address name source`` manifest.
+
+    Returns ``(entries, errors)`` where entries are
+    ``(addr_int, name, source_rel, lineno)`` and errors are human strings for
+    malformed/incomplete records (missing evidence).
+    """
+    entries = []
+    errors = []
+    try:
+        text = path.read_text(errors="replace")
+    except OSError as exc:
+        return [], [f"{path}: cannot read manifest: {exc}"]
+
+    for lineno, raw in enumerate(text.splitlines(), 1):
+        code = raw.split("#", 1)[0].strip()
+        if not code:
+            continue
+        parts = code.split()
+        loc = f"{path.name}:{lineno}"
+        if len(parts) != 3:
+            errors.append(
+                f"{loc}: invalid record (expected '0xADDR Name source.c'): {raw.strip()!r}"
+            )
+            continue
+        addr_s, name, source = parts
+        if not ADDR_RE.match(addr_s):
+            errors.append(f"{loc}: invalid address {addr_s!r}")
+            continue
+        if not NAME_RE.match(name):
+            errors.append(f"{loc}: invalid function name {name!r}")
+            continue
+        if not source.endswith(".c"):
+            errors.append(f"{loc}: source must be a .c path, got {source!r}")
+            continue
+        entries.append((int(addr_s, 16), name, source, lineno))
+    return entries, errors
+
+
+# --------------------------------------------------------------------------- #
+# Static / portable checks (no retail exe or built binary required)
+# --------------------------------------------------------------------------- #
+
+def check_manifests(root: Path, manifest_paths: list[Path]):
+    all_rows = []
+    errors = []
+    per_file = {}
+    seen_addr = {}
+
+    for mpath in manifest_paths:
+        rel = str(_rel(root, mpath))
+        if not mpath.is_file():
+            errors.append(f"{rel}: manifest file not found")
+            per_file[rel] = {"entries": 0, "missing": True}
+            continue
+        entries, parse_errors = parse_manifest(mpath)
+        errors.extend(parse_errors)
+        per_file[rel] = {"entries": len(entries), "missing": False}
+
+        for addr, name, source, lineno in entries:
+            src_path = root / source
+            if not src_path.is_file():
+                errors.append(
+                    f"{rel}:{lineno}: {addr:08X} {name}: evidence/source file missing: {source}"
+                )
+            if addr in seen_addr:
+                prev = seen_addr[addr]
+                errors.append(
+                    f"{rel}:{lineno}: duplicate address 0x{addr:08X} "
+                    f"(also {prev['manifest']}:{prev['lineno']} {prev['name']}); "
+                    "the verified manifest union must be deduplicated"
+                )
+            else:
+                seen_addr[addr] = {"manifest": rel, "name": name, "lineno": lineno}
+            all_rows.append({
+                "addr": addr, "name": name, "source": source,
+                "manifest": mpath.name, "lineno": lineno,
+            })
+
+    union = len({r["addr"] for r in all_rows})
+    evidence = {
+        "manifests": per_file,
+        "total_rows": len(all_rows),
+        "unique_addresses": union,
+        "duplicates": len(all_rows) - union,
+    }
+    if errors:
+        return make_check(
+            "manifests", "Verified manifests and evidence records", FAIL,
+            detail="; ".join(errors[:20]) + (f" ... (+{len(errors)-20} more)" if len(errors) > 20 else ""),
+            evidence={**evidence, "error_count": len(errors)},
+        ), all_rows
+    return make_check(
+        "manifests", "Verified manifests and evidence records", PASS,
+        detail=(f"{len(manifest_paths)} manifest(s), {union} unique manifest entries "
+                "(registration input only - retail evidence is the separate "
+                "manifest_retail_evidence check), sources present, no duplicates"),
+        evidence=evidence,
+    ), all_rows
+
+
+def parse_blocked_records(root: Path):
+    """Read explicit BLOCKED records from the BLOCKED-evidence document.
+
+    Returns ``{name: {"addr": int, "reason": str, "record": rel}}``.  A blocked
+    record with a stated reason is the only way a verified-manifest entry may
+    exist without a retail comparison; it is then excluded from the verified
+    count and reported as BLOCKED, never as verified.
+    """
+    path = root / BLOCKED_RECORDS_REL
+    try:
+        text = path.read_text(errors="replace")
+    except OSError:
+        return {}
+    matches = list(BLOCKED_HEADING.finditer(text))
+    records = {}
+    for index, match in enumerate(matches):
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        body = text[match.end():end]
+        why = re.search(r"\*\*Why:\*\*\s*(.+)", body)
+        if why:
+            reason = why.group(1).strip()
+        else:
+            lines = [line.strip("- *").strip() for line in body.splitlines() if line.strip()]
+            reason = " ".join(lines)
+        if not reason:
+            reason = "(no reason recorded)"
+        records[match.group(1)] = {
+            "addr": int(match.group(2), 16),
+            "reason": reason if len(reason) <= 400 else reason[:400] + "...",
+            "record": str(_rel(root, path)),
+        }
+    return records
+
+
+def load_retail_ledger(root: Path):
+    """Read the harness's per-function retail ledger; ``(data|None, rel)``."""
+    path = root / RETAIL_LEDGER_REL
+    rel = str(_rel(root, path))
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return None, rel
+    if not isinstance(data.get("functions"), dict):
+        return None, rel
+    return data, rel
+
+
+def check_manifest_retail_evidence(root: Path, rows: list[dict], run_started: float | None = None):
+    """Fail closed unless every verified-manifest entry has retail evidence.
+
+    The registration leg answers "is a test wired to this name".  This leg
+    answers a different question: "did the harness record an actual US retail
+    x86-vs-C11 comparison for it".  The two counts are reported in separately
+    labelled fields so a registration number can never be quoted as an
+    oracle-backed inventory.
+
+    A manifest entry with no passing retail comparison is a hard FAIL unless it
+    is explicitly BLOCKED in ``docs/US_VERIFIED_BLOCKED.md`` with a reason; such
+    an entry is excluded from the verified count and leaves the leg BLOCKED.
+
+    ``run_started`` (epoch seconds) makes the leg refuse a ledger left behind by
+    an earlier run: evidence has to be recorded *by this run*, so a stale
+    artifact cannot be quoted as a fresh retail comparison.
+    """
+    total = len(rows)
+    evidence = {
+        "count_kind": "retail_differential",
+        "manifest_entries": total,
+        "retail_evidenced": 0,
+        "verified_count": 0,
+        "excluded_blocked": 0,
+        "unbacked": 0,
+        "ledger": str(RETAIL_LEDGER_REL),
+    }
+    title = "Retail differential evidence for every verified-manifest entry"
+
+    ledger, ledger_rel = load_retail_ledger(root)
+    evidence["ledger"] = ledger_rel
+    if ledger is None:
+        return make_check(
+            "manifest_retail_evidence", title, BLOCKED,
+            detail=(
+                f"{total} manifest entr(ies) require a recorded US retail x86-vs-C11 "
+                f"comparison, but the retail evidence ledger {ledger_rel} is missing or "
+                "unreadable, so no entry can be counted as verified"
+            ),
+            evidence=evidence,
+            needed_input=(
+                "a live differential run (US retail IGI.EXE + built igi1) that writes "
+                f"{ledger_rel}"
+            ),
+        )
+
+    ledger_path = root / RETAIL_LEDGER_REL
+    if run_started is not None:
+        try:
+            ledger_mtime = ledger_path.stat().st_mtime
+        except OSError:
+            ledger_mtime = 0.0
+        if ledger_mtime + 60 < run_started:
+            return make_check(
+                "manifest_retail_evidence", title, BLOCKED,
+                detail=(
+                    f"{ledger_rel} predates this run, so its comparisons are not evidence "
+                    "for the current tree; no entry may be counted as verified"
+                ),
+                evidence={**evidence, "ledger_mtime": ledger_mtime},
+                needed_input=(
+                    "a live differential run in this invocation that rewrites "
+                    f"{RETAIL_LEDGER_REL}"
+                ),
+            )
+
+    functions = ledger["functions"]
+    blocked = parse_blocked_records(root)
+    evidenced: list[str] = []
+    excluded: list[dict] = []
+    unbacked: list[dict] = []
+    for row in rows:
+        name = row["name"]
+        record = functions.get(name)
+        oracle_ok = 0
+        status = None
+        if isinstance(record, dict):
+            counts = record.get("counts") if isinstance(record.get("counts"), dict) else {}
+            try:
+                oracle_ok = int(counts.get("oracle_ok", 0) or 0)
+            except (TypeError, ValueError):
+                oracle_ok = 0
+            status = record.get("status")
+        if oracle_ok >= 1:
+            evidenced.append(name)
+        elif name in blocked:
+            excluded.append({
+                "name": name,
+                "addr": f"0x{row['addr']:08X}",
+                "manifest": row["manifest"],
+                "reason": blocked[name]["reason"],
+                "record": blocked[name]["record"],
+            })
+        else:
+            unbacked.append({
+                "name": name,
+                "addr": f"0x{row['addr']:08X}",
+                "manifest": row["manifest"],
+                "reason": (
+                    "no record in the retail ledger"
+                    if record is None
+                    else f"ledger status {status!r} with 0 passing retail comparisons"
+                ),
+            })
+
+    evidence.update({
+        "retail_evidenced": len(evidenced),
+        "verified_count": len(evidenced),
+        "excluded_blocked": len(excluded),
+        "unbacked": len(unbacked),
+        "unbacked_entries": unbacked[:50],
+        "blocked_entries": excluded[:50],
+    })
+
+    if unbacked:
+        listed = ", ".join(f"{item['name']} ({item['addr']})" for item in unbacked[:10])
+        more = f" (+{len(unbacked) - 10} more)" if len(unbacked) > 10 else ""
+        return make_check(
+            "manifest_retail_evidence", title, FAIL,
+            detail=(
+                f"{len(unbacked)}/{total} verified-manifest entr(ies) have no passing US "
+                f"retail x86-vs-C11 comparison and no BLOCKED record: {listed}{more}"
+            ),
+            evidence=evidence,
+        )
+    if excluded:
+        listed = ", ".join(
+            f"{item['name']} ({item['reason'][:100]})" for item in excluded[:5]
+        )
+        return make_check(
+            "manifest_retail_evidence", title, BLOCKED,
+            detail=(
+                f"{len(evidenced)}/{total} verified-manifest entr(ies) carry a recorded "
+                f"retail comparison; {len(excluded)} excluded as BLOCKED and not counted "
+                f"as verified: {listed}"
+            ),
+            evidence=evidence,
+            needed_input=(
+                "retail fixture/oracle support for the BLOCKED entr(ies), or their removal "
+                "from the verified manifests"
+            ),
+        )
+    return make_check(
+        "manifest_retail_evidence", title, PASS,
+        detail=(
+            f"{len(evidenced)}/{total} verified-manifest entr(ies) carry at least one "
+            f"passing US retail x86-vs-C11 comparison recorded in {ledger_rel}; "
+            "registration is counted separately"
+        ),
+        evidence=evidence,
+    )
+
+
+def check_registration(root: Path, rows: list[dict]):
+    tests_dir = root / "tests"
+    test_files = []
+    if tests_dir.is_dir():
+        test_files = [p for p in tests_dir.rglob("test_*.py") if p.is_file()]
+    test_names_lower = [p.name.lower() for p in test_files]
+
+    unregistered = []
+    dedicated = 0
+    batch_covered = 0
+    loader_cache = {}
+
+    for row in rows:
+        name = row["name"]
+        manifest = row["manifest"]
+        loader_rel = MANIFEST_LOADERS.get(manifest)
+
+        if loader_rel not in loader_cache:
+            loader_path = root / loader_rel if loader_rel else None
+            ok = False
+            if loader_path is not None and loader_path.is_file():
+                try:
+                    ok = manifest in loader_path.read_text(errors="replace")
+                except OSError:
+                    ok = False
+            loader_cache[loader_rel] = ok
+        batch_loader_ok = loader_cache.get(loader_rel, False)
+
+        has_dedicated = (
+            f"test_{name.lower()}.py" in test_names_lower
+            or any(name.lower() in fname for fname in test_names_lower)
+        )
+
+        if has_dedicated:
+            dedicated += 1
+        if batch_loader_ok:
+            batch_covered += 1
+
+        if not (has_dedicated or batch_loader_ok):
+            unregistered.append(
+                f"0x{row['addr']:08X} {name} ({manifest}): no dedicated test and no "
+                f"parametric batch loader ({loader_rel or 'no loader mapped'})"
+            )
+
+    # Explicit regression tests that strict verification requires to exist and
+    # cover their function. These guard concrete fixed bugs (e.g. the VirModel
+    # 0x12 -> 0x48 record-stride regression, 9ffc4001 -> d43a120). A missing or
+    # token-incomplete file is a hard strict failure, not a skip.
+    required_regression_tests = [
+        {
+            "id": "virmodel-record-stride-0x48",
+            "function": "VirModel_Get",
+            "address": "0x004CEC40",
+            "test_file": "tests/native/test_VirModel_StrideRegression.py",
+            "must_contain": ["VirModel_Get", "RECORD_STRIDE"],
+        },
+    ]
+    required_missing: list[str] = []
+    required_present: list[str] = []
+    for entry in required_regression_tests:
+        rel = entry["test_file"]
+        test_path = root / rel
+        if not test_path.is_file():
+            required_missing.append(
+                f"{entry['id']}: required regression test missing: {rel}"
+            )
+            continue
+        file_text = test_path.read_text(errors="replace")
+        absent_tokens = [tok for tok in entry.get("must_contain", []) if tok not in file_text]
+        if absent_tokens:
+            required_missing.append(
+                f"{entry['id']}: {rel} missing coverage tokens {absent_tokens}"
+            )
+        else:
+            required_present.append(entry["id"])
+
+    evidence = {
+        # Registration only: this counts test wiring, never retail evidence.
+        # The oracle-backed count lives in the manifest_retail_evidence check.
+        "count_kind": "registration(test wiring only)",
+        "registration_count": len(rows) - len(unregistered),
+        "total": len(rows),
+        "dedicated_test_files_detected": dedicated,
+        "batch_loader_covered": batch_covered,
+        "unregistered": unregistered[:50],
+        "required_regression_present": required_present,
+        "required_regression_missing": required_missing,
+    }
+    if unregistered or required_missing:
+        problems: list[str] = []
+        if unregistered:
+            problems.append(
+                f"{len(unregistered)} manifest entr(ies) have no registered dedicated or batch test"
+            )
+        if required_missing:
+            problems.append(
+                "required regression test missing/unregistered: " + "; ".join(required_missing)
+            )
+        return make_check(
+            "registration", "Test registration for every verified function", FAIL,
+            detail="; ".join(problems),
+            evidence=evidence,
+        )
+    return make_check(
+        "registration", "Test registration for every verified function", PASS,
+        detail=f"{len(rows)}/{len(rows)} entries registered "
+               f"({dedicated} dedicated, {batch_covered} batch-loader); "
+               f"{len(required_present)} required regression test(s) present "
+               "(registration is test wiring only, not retail evidence)",
+        evidence=evidence,
+    )
+
+
+KUNA_INDEX_REL = Path("tools") / "kuna_evidence.json"
+KUNA_SCHEMA = "igi.kuna_evidence/1"
+_KUNA_STATIC = "VERIFIED_STATIC"
+_KUNA_INCONCLUSIVE = "INCONCLUSIVE"
+_KUNA_NOT_ANALYSED = "NOT_ANALYSED"
+_KUNA_OK = "decompiled"
+_KUNA_FAILED = "failed"
+_KUNA_ALLOWED_EVIDENCE = {_KUNA_STATIC, _KUNA_INCONCLUSIVE, _KUNA_NOT_ANALYSED}
+_KUNA_FORBIDDEN_PROMOTION = {"VERIFIED_DIFFERENTIAL", "VERIFIED_RUNTIME"}
+
+
+def check_kuna_evidence(root: Path, export_dir: str | None = None):
+    """Validate the committed Kuna static-evidence index (tools/kuna_evidence.json).
+
+    The deterministic index is the preserved evidence artifact and is validated
+    in every environment, including public CI (no retail exe / raw export).  Byte
+    re-hashing of the large raw Kuna export is an optional owner/local depth
+    (--kuna-export-dir); when that tree is absent it is reported UNSUPPORTED and
+    is never silently claimed as byte-verified.  Kuna is STATIC evidence only and
+    can never promote a mapping to differential or runtime verification.
+    """
+    index_path = root / KUNA_INDEX_REL
+    if not index_path.is_file():
+        return make_check(
+            "kuna_evidence", "Kuna static decompilation evidence index", UNSUPPORTED,
+            detail=f"{KUNA_INDEX_REL} not present in this root; Kuna evidence validation unavailable.",
+            needed_input=("Run tools/import_kuna_evidence.py on a completed Kuna project export and commit "
+                          "tools/kuna_evidence.json (owner/local long export; public CI has no exe/raw export)."),
+            evidence={"index_present": False, "raw_export_verification": "UNSUPPORTED"},
+        )
+
+    try:
+        data = json.loads(index_path.read_text(errors="replace"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return make_check(
+            "kuna_evidence", "Kuna static decompilation evidence index", FAIL,
+            detail=f"Kuna evidence index missing or malformed: {exc}",
+            evidence={"index_present": True, "parse_error": repr(exc)},
+        )
+
+    reasons: list[str] = []
+    if data.get("schema") != KUNA_SCHEMA:
+        reasons.append(f"schema {data.get('schema')!r} != {KUNA_SCHEMA!r}")
+    if data.get("exe_sha256") != RETAIL_US_SHA256:
+        reasons.append("exe_sha256 is not the pinned US retail IGI.EXE SHA-256")
+    if not str(data.get("kuna_version") or "").strip():
+        reasons.append("kuna_version missing")
+    if not str(data.get("source_revision") or "").strip():
+        reasons.append("source_revision missing")
+
+    den = data.get("denominators") or {}
+    counts = data.get("counts") or {}
+    records = data.get("retail_functions") or []
+    failures = data.get("failures") or []
+    mappings = data.get("c11_verified_mappings") or []
+    artifacts = data.get("export_artifacts") or {}
+
+    if not isinstance(records, list) or not records:
+        reasons.append("retail_functions inventory empty or malformed")
+    if not isinstance(mappings, list):
+        reasons.append("c11_verified_mappings malformed")
+        mappings = []
+
+    if isinstance(records, list) and records:
+        if den.get("kuna_streamed_functions") not in (None, len(records)):
+            reasons.append("denominator streamed count != retail_functions length")
+        if counts.get("retail_records") not in (None, len(records)):
+            reasons.append("counts.retail_records != retail_functions length")
+        if counts.get("duplicate_addresses") not in (None, 0):
+            reasons.append("index reports duplicate retail addresses")
+        if counts.get("invalid_slices") not in (None, 0):
+            reasons.append("index reports invalid C output slices")
+        if den.get("kuna_failed") not in (None, len(failures)):
+            reasons.append("denominator failed count != preserved failures length")
+
+    addrs = [str(r.get("addr", "")).lower() for r in records if isinstance(r, dict)]
+    if len(addrs) != len(set(addrs)):
+        reasons.append("duplicate retail addresses in retail_functions")
+
+    for r in records:
+        if not isinstance(r, dict) or not r.get("addr") or not r.get("kuna_status"):
+            reasons.append("retail record missing addr/kuna_status")
+            break
+        if not r.get("block_sha256") and r.get("kuna_status") == _KUNA_OK:
+            reasons.append(f"{r.get('addr')}: decompiled record missing block hash")
+            break
+
+    failed_addrs = {str(f.get("addr", "")).lower() for f in failures if isinstance(f, dict)}
+    for f in failures:
+        if not isinstance(f, dict) or not f.get("addr") or not f.get("error"):
+            reasons.append("failure record missing addr/error")
+            break
+    for r in records:
+        if isinstance(r, dict) and r.get("kuna_status") == _KUNA_FAILED:
+            if str(r.get("addr", "")).lower() not in failed_addrs:
+                reasons.append(f"failed function {r.get('addr')} not preserved in failures list")
+                break
+
+    for m in mappings:
+        if not isinstance(m, dict):
+            reasons.append("mapping entry malformed")
+            break
+        ev = m.get("evidence_status")
+        if ev in _KUNA_FORBIDDEN_PROMOTION:
+            reasons.append(f"{m.get('addr')}: illegal promotion of Kuna static evidence to {ev}")
+            break
+        if ev not in _KUNA_ALLOWED_EVIDENCE:
+            reasons.append(f"{m.get('addr')}: invalid evidence_status {ev!r}")
+            break
+        ks = m.get("kuna_status")
+        if ev == _KUNA_STATIC and ks != _KUNA_OK:
+            reasons.append(f"{m.get('addr')}: static evidence without successful Kuna decompile")
+            break
+        if ev == _KUNA_INCONCLUSIVE and ks != _KUNA_FAILED:
+            reasons.append(f"{m.get('addr')}: INCONCLUSIVE mapping without a Kuna failure")
+            break
+
+    raw_status = "UNSUPPORTED"
+    raw_detail = ("raw Kuna export directory / retail exe not provided to gate; committed block hashes are the "
+                  "preserved evidence and were not byte-rehashed in this environment.")
+    if export_dir:
+        exp = Path(export_dir)
+        if exp.is_dir() and (exp / "IGI.EXE.c").is_file():
+            mismatches = []
+            for fn, meta in artifacts.items():
+                p = exp / fn
+                if not p.is_file():
+                    mismatches.append(f"{fn}: missing in export dir")
+                    continue
+                if isinstance(meta, dict) and meta.get("sha256") and hashlib_sha256(p) != meta["sha256"]:
+                    mismatches.append(f"{fn}: hash mismatch")
+            if mismatches:
+                raw_status = "FAIL"
+                reasons.append("raw export verification failed: " + "; ".join(mismatches)[:600])
+            else:
+                raw_status = "PASS"
+                raw_detail = "raw Kuna export artifacts re-hashed and match the committed index."
+        else:
+            raw_detail = f"--kuna-export-dir {export_dir!r} not a completed export; raw byte reverify unavailable."
+
+    evidence = {
+        "index_present": True, "schema": data.get("schema"), "exe_sha256": data.get("exe_sha256"),
+        "kuna_version": data.get("kuna_version"), "source_revision": data.get("source_revision"),
+        "denominators": den, "counts": counts, "failures_preserved": len(failures),
+        "mappings": len(mappings), "raw_export_verification": raw_status, "evidence_class": "STATIC",
+    }
+
+    if reasons:
+        return make_check(
+            "kuna_evidence", "Kuna static decompilation evidence index", FAIL,
+            detail="Kuna evidence invalid/stale/inconsistent: " + "; ".join(reasons)[:1400],
+            evidence=evidence,
+        )
+
+    ms = sum(1 for m in mappings if m.get("evidence_status") == _KUNA_STATIC)
+    mi = sum(1 for m in mappings if m.get("evidence_status") == _KUNA_INCONCLUSIVE)
+    mn = sum(1 for m in mappings if m.get("evidence_status") == _KUNA_NOT_ANALYSED)
+    return make_check(
+        "kuna_evidence", "Kuna static decompilation evidence index", PASS,
+        detail=(f"Kuna index valid: {len(records)} retail funcs, {den.get('kuna_decompiled_ok')} decompiled, "
+                f"{len(failures)} failures preserved; {len(mappings)} C11 mappings ({ms} static, {mi} inconclusive, "
+                f"{mn} no Kuna record). STATIC only - not differential/runtime. Raw export reverify: {raw_status}."),
+        evidence={**evidence, "raw_export_detail": raw_detail},
+    )
+
+
+def check_tree(root: Path):
+    script = root / "tools" / "verify_sources.py"
+    if not script.is_file():
+        return make_check(
+            "tree_sources", "Reconstructed source-tree consistency", SKIPPED,
+            detail="tools/verify_sources.py not present in this root; tree check unavailable",
+            evidence={"script": str(_rel(root, script))},
+        )
+    proc = subprocess.run(
+        [sys.executable, str(script)], cwd=str(root),
+        capture_output=True, text=True, timeout=600,
+    )
+    tail = (proc.stdout or "").strip().splitlines()[-12:]
+    err = (proc.stderr or "").strip().splitlines()[-12:]
+    if proc.returncode != 0:
+        return make_check(
+            "tree_sources", "Reconstructed source-tree consistency", FAIL,
+            detail="verify_sources.py failed (rc=%d): %s" % (
+                proc.returncode, " | ".join(err or tail)[-1500:]),
+            evidence={"rc": proc.returncode, "stdout_tail": tail, "stderr_tail": err},
+        )
+    return make_check(
+        "tree_sources", "Reconstructed source-tree consistency", PASS,
+        detail="verify_sources.py rc=0; " + " / ".join(tail[-6:]),
+        evidence={"rc": 0, "stdout_tail": tail},
+    )
+
+
+# --------------------------------------------------------------------------- #
+# Executable identity and C11 build legs
+# --------------------------------------------------------------------------- #
+
+def check_exe(exe_override: str | None):
+    if exe_override:
+        p = Path(exe_override)
+        if not p.is_file():
+            return make_check(
+                "exe_identity", "US retail IGI v1.0 executable identity + SHA-256", BLOCKED,
+                detail=f"retail executable not found at --exe path: {p}",
+                needed_input=(
+                    "Provide the original US retail Project IGI v1.0 IGI.EXE via --exe, "
+                    "IGI_EXE, or ~/Downloads/IGI/IGI.EXE. Its SHA-256 must be "
+                    f"{RETAIL_US_SHA256}."
+                ),
+                evidence={"path": str(p), "expected_sha256": RETAIL_US_SHA256},
+            )
+        digest = hashlib_sha256(p)
+        if digest != RETAIL_US_SHA256:
+            return make_check(
+                "exe_identity", "US retail IGI v1.0 executable identity + SHA-256", FAIL,
+                detail=(
+                    f"{p} SHA-256 {digest} does NOT match the pinned US retail v1.0 "
+                    f"executable {RETAIL_US_SHA256}"
+                ),
+                evidence={"path": str(p), "actual_sha256": digest,
+                          "expected_sha256": RETAIL_US_SHA256},
+            )
+        return make_check(
+            "exe_identity", "US retail IGI v1.0 executable identity + SHA-256", PASS,
+            detail=f"{p} is the verified US retail IGI v1.0 executable (sha256 {digest})",
+            evidence={"path": str(p), "sha256": digest},
+        )
+
+    if _IMPORT_ERROR:
+        return make_check(
+            "exe_identity", "US retail IGI v1.0 executable identity + SHA-256", BLOCKED,
+            detail=f"could not import tests.emu for exe discovery: {_IMPORT_ERROR}",
+            needed_input="Run from the repository root with the test requirements installed.",
+        )
+    try:
+        exe = find_retail_exe()
+        verify_retail_sha256(exe)
+    except FileNotFoundError as exc:
+        return make_check(
+            "exe_identity", "US retail IGI v1.0 executable identity + SHA-256", BLOCKED,
+            detail=str(exc),
+            needed_input=(
+                "Place the original US retail Project IGI v1.0 IGI.EXE at "
+                "~/Downloads/IGI/IGI.EXE or set IGI_EXE to its full path. "
+                f"Expected SHA-256 {RETAIL_US_SHA256}."
+            ),
+            evidence={"expected_sha256": RETAIL_US_SHA256},
+        )
+    except AssertionError as exc:
+        return make_check(
+            "exe_identity", "US retail IGI v1.0 executable identity + SHA-256", FAIL,
+            detail=str(exc),
+            evidence={"expected_sha256": RETAIL_US_SHA256},
+        )
+    except Exception as exc:  # pragma: no cover - defensive at the boundary
+        return make_check(
+            "exe_identity", "US retail IGI v1.0 executable identity + SHA-256", BLOCKED,
+            detail=f"exe identity check could not complete: {exc!r}",
+            needed_input="Provide a readable US retail IGI.EXE via IGI_EXE.",
+        )
+    return make_check(
+        "exe_identity", "US retail IGI v1.0 executable identity + SHA-256", PASS,
+        detail=f"{exe} verified (sha256 {RETAIL_US_SHA256})",
+        evidence={"path": str(exe), "sha256": RETAIL_US_SHA256},
+    )
+
+
+def check_igi1(igi1_override: str | None):
+    if igi1_override:
+        p = Path(igi1_override)
+        if p.is_file():
+            return make_check(
+                "igi1_build", "Built C11 native host (igi1)", PASS,
+                detail=f"using --igi1 binary {p}", evidence={"path": str(p)},
+            )
+        return make_check(
+            "igi1_build", "Built C11 native host (igi1)", BLOCKED,
+            detail=f"igi1 binary not found at --igi1 path: {p}",
+            needed_input=(
+                "Build the C11 host from the repo root with the retail exe: "
+                "cmake -S . -B build -G Ninja -DIGI_EXE=\"$IGI_EXE\" && "
+                "cmake --build build --parallel  (produces build/igi1), or set IGI1_BIN."
+            ),
+            evidence={"path": str(p)},
+        )
+
+    if _IMPORT_ERROR:
+        return make_check(
+            "igi1_build", "Built C11 native host (igi1)", BLOCKED,
+            detail=f"could not import tests.emu for igi1 discovery: {_IMPORT_ERROR}",
+            needed_input="Run from the repository root with the test requirements installed.",
+        )
+    try:
+        binpath = find_igi1_binary()
+    except FileNotFoundError as exc:
+        return make_check(
+            "igi1_build", "Built C11 native host (igi1)", BLOCKED,
+            detail=str(exc),
+            needed_input=(
+                "Build build/igi1 (cmake -DIGI_EXE=<retail IGI.EXE> then cmake --build), "
+                "or set IGI1_BIN to an existing igi1 executable."
+            ),
+        )
+    return make_check(
+        "igi1_build", "Built C11 native host (igi1)", PASS,
+        detail=f"found {binpath}", evidence={"path": str(binpath)},
+    )
+
+
+def hashlib_sha256(p: Path) -> str:
+    import hashlib
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+# --------------------------------------------------------------------------- #
+# Specialist availability (QVM / ILFF) -- reported distinctly, never faked
+# --------------------------------------------------------------------------- #
+
+def specialist_status(root: Path):
+    qvm_tests = [t for t in QVM_TESTS if (root / t).is_file()]
+    qvm_src = list(root.glob(QVM_SOURCE_GLOB))
+    qvm_available = bool(qvm_tests or qvm_src)
+    qvm = {
+        "availability": "AVAILABLE" if qvm_available else "UNAVAILABLE",
+        "status": "INTEGRATED" if qvm_available else UNSUPPORTED,
+        "tests": qvm_tests,
+        "sources": [str(_rel(root, p)) for p in qvm_src][:20],
+        "detail": (
+            "QVM tooling/fixtures detected; QVM differential tests run as part of the "
+            "pytest leg (tests/modules/test_qvm.py, tests/native/test_QvmAsm_ParseHex.py)."
+            if qvm_available else
+            "No QVM tooling, source or fixtures found in this root."
+        ),
+        "needed_input": "" if qvm_available else "Add QVM tooling or fixtures.",
+    }
+
+    ilff_hits = []
+    for pattern in ILFF_GLOBS:
+        ilff_hits.extend(p for p in root.glob(pattern) if p.is_file())
+    # Symbol/string references are not tooling or fixtures; only real files count.
+    ilff_real = [p for p in ilff_hits if p.suffix.lower() in (".py", ".c", ".h", ".json", ".bin", ".dat", ".exe")]
+    if ilff_real:
+        ilff = {
+            "availability": "AVAILABLE",
+            "status": "INTEGRATED",
+            "tests": [str(_rel(root, p)) for p in ilff_real][:20],
+            "detail": "ILFF tooling/fixtures detected; wire them into the pytest leg.",
+            "needed_input": "",
+        }
+    else:
+        ilff = {
+            "availability": "UNAVAILABLE",
+            "status": UNSUPPORTED,
+            "tests": [],
+            "detail": (
+                "No ILFF parser/tool, test or sample fixture exists in the repository "
+                "(only symbol/string references such as symbols/symbols.tsv). ILFF "
+                "specialist verification cannot run and is NOT passed."
+            ),
+            "needed_input": (
+                "An ILFF tool or parser, a sample ILFF fixture, and a differential test "
+                "exercising it; then register the check in tools/igi_verify.py."
+            ),
+        }
+    return {"qvm": qvm, "ilff": ilff}
+
+
+# --------------------------------------------------------------------------- #
+# Pytest / real differential execution
+# --------------------------------------------------------------------------- #
+
+def parse_junit(junit_path: Path):
+    result = {
+        "ran": False, "rc": None, "total": 0, "passed": 0, "failed": 0,
+        "errors": 0, "skipped": 0, "skipped_items": [], "failed_items": [],
+        "xml": str(junit_path),
+    }
+    if not junit_path.is_file():
+        return result
+    try:
+        root = ET.parse(junit_path).getroot()
+    except ET.ParseError:
+        return result
+    result["ran"] = True
+    for tc in root.iter("testcase"):
+        result["total"] += 1
+        name = f"{tc.get('classname', '')}::{tc.get('name', '')}".strip(":")
+        failure = tc.find("failure")
+        error = tc.find("error")
+        skipped = tc.find("skipped")
+        if failure is not None or error is not None:
+            result["failed"] += 1
+            node = failure if failure is not None else error
+            msg = (node.get("message") or (node.text or ""))[:500]
+            result["failed_items"].append({"test": name, "message": msg})
+        elif skipped is not None:
+            result["skipped"] += 1
+            msg = (skipped.get("message") or (skipped.text or ""))[:300]
+            result["skipped_items"].append({"test": name, "reason": msg})
+        else:
+            result["passed"] += 1
+    return result
+
+
+def run_pytest(root: Path, targets: list[str], report_dir: Path, extra_args=None, timeout=1800):
+    report_dir.mkdir(parents=True, exist_ok=True)
+    junit_path = report_dir / "junit.xml"
+    log_path = report_dir / "pytest_output.log"
+    cmd = [sys.executable, "-m", "pytest", *targets, "-q",
+           f"--junitxml={junit_path}", "-rs"]
+    if extra_args:
+        cmd.extend(extra_args)
+    try:
+        proc = subprocess.run(
+            cmd, cwd=str(root), capture_output=True, text=True,
+            timeout=timeout, env=dict(os.environ),
+        )
+        rc = proc.returncode
+        output = (proc.stdout or "") + "\n" + (proc.stderr or "")
+    except subprocess.TimeoutExpired as exc:
+        rc = -1
+        output = f"pytest timed out after {timeout}s\n{exc}"
+    log_path.write_text(output[-200000:], errors="replace")
+    parsed = parse_junit(junit_path)
+    parsed["rc"] = rc
+    parsed["log"] = str(log_path)
+    parsed["output_tail"] = output.strip().splitlines()[-25:]
+    return parsed
+
+
+def read_json_ledgers(root: Path):
+    out = {}
+    for key, rel in (("test_report", "build/reports/test_report.json"),
+                     ("coverage", "build/reports/diff_function_coverage.json")):
+        p = root / rel
+        if p.is_file():
+            try:
+                out[key] = json.loads(p.read_text())
+            except Exception:
+                out[key] = None
+    return out
+
+
+def check_differential(root: Path, exe_ok: bool, igi1_ok: bool,
+                       explicit_targets: list[str] | None, report_dir: Path):
+    """Run the real differential suite, or report BLOCKED with the exact input."""
+    if explicit_targets:
+        # Hermmetic / selected run: execute exactly these pytest targets (real
+        # subprocess) regardless of exe preflight.  Used by the gate self-tests
+        # and focused re-runs; the gate still fails closed on any failure.
+        parsed = run_pytest(root, explicit_targets, report_dir)
+        return _differential_status_from_parsed(parsed, live=True,
+                                                targets=explicit_targets, root=root)
+
+    if not (exe_ok and igi1_ok):
+        missing = []
+        if not exe_ok:
+            missing.append("verified retail IGI.EXE")
+        if not igi1_ok:
+            missing.append("built igi1 (C11 host)")
+        return make_check(
+            "differential", "Original x86 vs actual C11 differential / ABI / x87 tests",
+            BLOCKED,
+            detail="differential leg not run; required input unavailable: " + ", ".join(missing),
+            needed_input=(
+                "Provide the US retail IGI.EXE (IGI_EXE / ~/Downloads/IGI/IGI.EXE) and a "
+                "built build/igi1 (cmake -DIGI_EXE=<exe> && cmake --build), then run "
+                "`python3 tools/igi_verify.py --strict`. Blocked/skipped tests are NOT passes."
+            ),
+            evidence={"exe_ok": exe_ok, "igi1_ok": igi1_ok},
+        )
+
+    # Full default regression: the project's own test command.
+    parsed = run_pytest(root, ["tests"], report_dir)
+    return _differential_status_from_parsed(parsed, live=True, targets=["tests"], root=root)
+
+
+def _differential_status_from_parsed(parsed: dict, *, live: bool, targets, root: Path):
+    ledgers = read_json_ledgers(root)
+    evidence = {
+        "targets": targets,
+        "pytest_rc": parsed.get("rc"),
+        "total": parsed.get("total", 0),
+        "passed": parsed.get("passed", 0),
+        "failed": parsed.get("failed", 0),
+        "errors": parsed.get("errors", 0),
+        "skipped": parsed.get("skipped", 0),
+        "failed_items": parsed.get("failed_items", [])[:20],
+        "skipped_items": parsed.get("skipped_items", [])[:30],
+        "junit": parsed.get("xml"),
+        "log": parsed.get("log"),
+        "ledgers": {k: (v is not None) for k, v in ledgers.items()},
+    }
+    if ledgers.get("coverage"):
+        cov = ledgers["coverage"]
+        if isinstance(cov, dict):
+            evidence["coverage_totals"] = cov.get("totals")
+            evidence["mismatches"] = cov.get("mismatches", [])[:20]
+            evidence["blocked_oracle"] = cov.get("blocked_oracle", [])[:20]
+    if ledgers.get("test_report"):
+        tr = ledgers["test_report"]
+        if isinstance(tr, dict):
+            evidence["test_report"] = {
+                k: tr.get(k) for k in (
+                    "native_tests_passed", "native_tests_failed", "native_tests_skipped",
+                    "unverified",
+                ) if k in tr
+            }
+
+    if not parsed.get("ran"):
+        return make_check(
+            "differential", "Original x86 vs actual C11 differential / ABI / x87 tests",
+            BLOCKED, detail="pytest did not produce a JUnit report",
+            evidence=evidence,
+        )
+
+    failed_items = parsed.get("failed_items", [])
+    active_sig = "is not in the active src/ C11 table"
+
+    def _item_message(item: dict) -> str:
+        return item.get("message") or ""
+
+    inactive_items = [it for it in failed_items if active_sig in _item_message(it)]
+    behavior_items = [it for it in failed_items if active_sig not in _item_message(it)]
+
+    if behavior_items:
+        return make_check(
+            "differential", "Original x86 vs actual C11 differential / ABI / x87 tests", FAIL,
+            detail=(
+                f"{parsed['failed']} differential/test failure(s), "
+                f"{parsed.get('errors', 0)} error(s); first: "
+                + "; ".join(f"{i['test']}: {i['message']}" for i in behavior_items[:5])
+            )[-1800:],
+            evidence={**evidence, "failure_class": "behavior_mismatch",
+                      "behavior_items": behavior_items, "inactive_items": inactive_items},
+        )
+
+    if inactive_items:
+        missing = []
+        for it in inactive_items:
+            m = re.search(r"([A-Za-z_]\w*)\s+is not in the active src/ C11 table", _item_message(it))
+            if m and m.group(1) not in missing:
+                missing.append(m.group(1))
+        return make_check(
+            "differential", "Original x86 vs actual C11 differential / ABI / x87 tests", BLOCKED,
+            detail=(
+                f"{parsed.get('passed', 0)} pytest passed; {len(inactive_items)} pytest error(s) are "
+                "host/active-table build-consistency (the built igi1 C11 host does not expose these "
+                f"manifest function(s)); 0 x86-vs-C11 behavior mismatches; {parsed.get('skipped', 0)} skipped. "
+                f"pytest still reports {parsed['failed']} failed/error test(s), which are NOT counted as passed. "
+                f"Missing from the active src/ table: {', '.join(missing) or '(see failed_items)'}."
+            ),
+            evidence={**evidence, "failure_class": "build_active_table_inactive",
+                      "inactive_items": inactive_items, "behavior_items": [],
+                      "missing_active_functions": missing},
+            needed_input=(
+                "Rebuild igi1 from a source revision whose bridge activates the missing verified manifest "
+                "functions (the generated build/gen/active_src_files.txt and the difftest LIST table exclude "
+                "them). Reconfigure and build against the retail exe, then point IGI1_BIN at the fresh binary: "
+                "cmake -S . -B build -G Ninja -DIGI_EXE=\"$IGI_EXE\" && cmake --build build --parallel. "
+                "AGENTS.md section 9 BLOCKED: required C11 host/build input is inconsistent/unavailable; not a pass."
+            ),
+        )
+
+    if parsed["failed"] > 0 or parsed.get("errors", 0) > 0:
+        return make_check(
+            "differential", "Original x86 vs actual C11 differential / ABI / x87 tests", FAIL,
+            detail=(
+                f"{parsed['failed']} differential/test failure(s), "
+                f"{parsed.get('errors', 0)} error(s); first: "
+                + "; ".join(f"{i['test']}: {i['message']}" for i in failed_items[:5])
+            )[-1800:],
+            evidence=evidence,
+        )
+
+    # A non-zero pytest exit with no recorded test failures means a collection,
+    # usage or internal error: fail closed rather than treating it as a pass.
+    if parsed.get("rc") not in (0, None):
+        return make_check(
+            "differential", "Original x86 vs actual C11 differential / ABI / x87 tests", FAIL,
+            detail=f"pytest exited rc={parsed['rc']}; see log tail: "
+                   + " | ".join(parsed.get("output_tail", []))[-1200:],
+            evidence=evidence,
+        )
+
+    if parsed["skipped"] > 0:
+        return make_check(
+            "differential", "Original x86 vs actual C11 differential / ABI / x87 tests", BLOCKED,
+            detail=(
+                f"{parsed['passed']} passed, {parsed['skipped']} skipped/blocked. "
+                "Skipped/blocked tests are NOT counted as verified; an explicitly reviewed "
+                "blocker must be recorded (AGENTS.md sections 8-9)."
+            ),
+            evidence=evidence,
+            needed_input="Resolve or record reviewed blockers for each skipped differential test; provide exe/igi1 if the skips are environmental.",
+        )
+
+    return make_check(
+        "differential", "Original x86 vs actual C11 differential / ABI / x87 tests", PASS,
+        detail=f"pytest rc=0: {parsed['passed']} passed, 0 failed, 0 skipped across {targets}",
+        evidence=evidence,
+    )
+
+
+# --------------------------------------------------------------------------- #
+# Aggregation / reporting
+# --------------------------------------------------------------------------- #
+
+def _rel(root: Path, p: Path) -> Path:
+    try:
+        return p.relative_to(root)
+    except ValueError:
+        return p
+
+
+def compute_verdict(checks: list[dict]):
+    if any(c["status"] == FAIL for c in checks):
+        return 1, "FAIL"
+    incomplete = [
+        c for c in checks
+        if c.get("required", True)
+        and c["status"] in (BLOCKED, NOT_IMPLEMENTED, SKIPPED, UNSUPPORTED)
+    ]
+    if incomplete:
+        return 2, "BLOCKED"
+    return 0, "PASS"
+
+
+def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
+             manifest_paths: list[Path] | None, pytest_targets: list[str] | None,
+             report_path: Path | None, kuna_export_dir: str | None = None):
+    root = root.resolve()
+    report_dir = (report_path.parent if report_path else root / "build" / "reports")
+    report_dir.mkdir(parents=True, exist_ok=True)
+    run_started = _dt.datetime.now(_dt.timezone.utc).timestamp()
+
+    if manifest_paths is None:
+        manifest_paths = [root / m for m in DEFAULT_MANIFESTS]
+    else:
+        manifest_paths = [Path(m) if Path(m).is_absolute() else root / m for m in manifest_paths]
+
+    checks = []
+
+    exe_check = check_exe(exe)
+    igi1_check = check_igi1(igi1)
+    checks.extend([exe_check, igi1_check])
+
+    tree_check = check_tree(root)
+    manifest_check, rows = check_manifests(root, manifest_paths)
+    registration_check = check_registration(root, rows)
+    checks.extend([tree_check, manifest_check, registration_check])
+
+    exe_ok = exe_check["status"] == PASS
+    igi1_ok = igi1_check["status"] == PASS
+    diff_check = check_differential(root, exe_ok, igi1_ok, pytest_targets, report_dir)
+    evidence_check = check_manifest_retail_evidence(root, rows, run_started)
+    checks.extend([evidence_check, diff_check])
+
+    kuna_check = check_kuna_evidence(root, kuna_export_dir)
+    checks.append(kuna_check)
+
+    specialists = specialist_status(root)
+
+    counts = {PASS: 0, FAIL: 0, SKIPPED: 0, UNSUPPORTED: 0, BLOCKED: 0, NOT_IMPLEMENTED: 0}
+    for c in checks:
+        counts[c["status"]] = counts.get(c["status"], 0) + 1
+
+    exit_code, overall = compute_verdict(checks)
+    if not strict:
+        # The gate is always fail-closed; --strict is the canonical documented
+        # invocation and this flag is accepted for explicitness.  There is no
+        # non-strict mode that hides a FAIL.
+        pass
+
+    report = {
+        "tool": "tools/igi_verify.py",
+        "schema": 1,
+        "generated_at": _now(),
+        "root": str(root),
+        "strict": True,
+        "trusted_exe_sha256": RETAIL_US_SHA256,
+        "overall_status": overall,
+        "exit_code": exit_code,
+        "counts": {
+            "passed": counts[PASS], "failed": counts[FAIL], "skipped": counts[SKIPPED],
+            "unsupported": counts[UNSUPPORTED], "blocked": counts[BLOCKED],
+            "not_implemented": counts[NOT_IMPLEMENTED], "total_checks": len(checks),
+        },
+        "note": (
+            "SKIPPED/BLOCKED/UNSUPPORTED/NOT_IMPLEMENTED are never counted as passed. "
+            "Exit 0 = all required checks passed; 1 = a check FAILED; 2 = verification "
+            "incomplete (required leg blocked/skipped)."
+        ),
+        "checks": checks,
+        "specialists": specialists,
+    }
+
+    if report_path is None:
+        report_path = report_dir / "igi_verify_report.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, indent=2) + "\n")
+
+    print_human(report, report_path)
+    return exit_code, report
+
+
+def print_human(report: dict, report_path: Path):
+    print("=" * 78)
+    print("Project IGI strict verification gate  (US retail IGI v1.0)")
+    print("=" * 78)
+    print(f"root: {report['root']}")
+    print(f"time: {report['generated_at']}   strict: yes   trusted sha256: {report['trusted_exe_sha256']}")
+    print("-" * 78)
+    order = [PASS, FAIL, BLOCKED, SKIPPED, UNSUPPORTED, NOT_IMPLEMENTED]
+    for c in report["checks"]:
+        print(f"[{c['status']:<15}] {c['title']}")
+        if c.get("detail"):
+            print(f"    {c['detail']}")
+        if c["status"] in (BLOCKED, UNSUPPORTED, SKIPPED, NOT_IMPLEMENTED) and c.get("needed_input"):
+            print(f"    REQUIRED INPUT: {c['needed_input']}")
+    print("-" * 78)
+    sp = report["specialists"]
+    print("Specialist checks (reported separately; not counted as passed):")
+    for key, label in (("qvm", "QVM"), ("ilff", "ILFF")):
+        s = sp[key]
+        print(f"  {label:<5} {s['status']:<12} {s['detail']}")
+        if s.get("needed_input"):
+            print(f"        REQUIRED INPUT: {s['needed_input']}")
+    print("-" * 78)
+    c = report["counts"]
+    print(
+        f"counts: {c['passed']} passed, {c['failed']} failed, {c['blocked']} blocked, "
+        f"{c['skipped']} skipped, {c['unsupported']} unsupported, "
+        f"{c['not_implemented']} not-implemented  (of {c['total_checks']} core checks)"
+    )
+    print(f"report: {report_path}")
+    if report["exit_code"] == 0:
+        print("VERDICT: PASS (exit 0) - all required checks actually passed.")
+    elif report["exit_code"] == 1:
+        print("VERDICT: FAIL (exit 1) - one or more required checks failed; not mergeable.")
+    else:
+        print("VERDICT: BLOCKED / INCOMPLETE (exit 2) - required verification did not run;")
+        print("         this is NOT a pass and must not be reported as verified.")
+    print("=" * 78)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Project IGI strict verification gate")
+    parser.add_argument("--strict", action="store_true",
+                        help="Fail-closed strict mode (the gate is always fail-closed; this is the canonical flag).")
+    parser.add_argument("--root", default=str(ROOT), help="Repository root (default: auto-detected).")
+    parser.add_argument("--exe", default=None, help="Override path to the US retail IGI.EXE (hermetic tests).")
+    parser.add_argument("--igi1", default=None, help="Override path to the built igi1 binary (hermetic tests).")
+    parser.add_argument("--manifests", nargs="+", default=None,
+                        help="Override manifest paths (hermetic tests); default: the three verified manifests.")
+    parser.add_argument("--pytest-targets", nargs="+", default=None,
+                        help="Override pytest targets (focused/hermetic runs); default: the full tests/ suite when live.")
+    parser.add_argument("--report", default=None, help="Write the JSON evidence report to this path.")
+    parser.add_argument("--kuna-export-dir", default=None,
+                        help="Optional owner/local completed Kuna project export directory for raw artifact byte reverification; UNSUPPORTED depth when absent.")
+    args = parser.parse_args(argv)
+
+    try:
+        root = Path(args.root).resolve()
+        report_path = Path(args.report).resolve() if args.report else None
+        manifest_paths = [Path(m) for m in args.manifests] if args.manifests else None
+        targets = args.pytest_targets if args.pytest_targets else None
+        exit_code, _ = run_gate(
+            root, strict=args.strict, exe=args.exe, igi1=args.igi1,
+            manifest_paths=manifest_paths, pytest_targets=targets,
+            report_path=report_path, kuna_export_dir=args.kuna_export_dir,
+        )
+        return exit_code
+    except SystemExit:
+        raise
+    except Exception as exc:  # pragma: no cover - top-level fail-closed
+        print(f"igi_verify: internal error: {exc!r}", file=sys.stderr)
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,9 +1,11 @@
-"""IGI-RE-style differential harness.
+"""IGI-RE-style retail differential harness.
 
-Original retail machine code runs in Unicorn; our src/ C11 code runs in igi1.
+Original US retail machine code runs in Unicorn; our src/ C11 code runs in igi1.
 Both get the same guest memory, the same callee fakes and the same arguments, and
 `check()` compares return value, callee-saved registers, watched memory and the
-log of faked calls.
+log of faked calls. This is the only path in the suite that produces
+retail-differential evidence; `tests.emu.Emu.diff` alone compares C11 against
+the project's own recompiled guest translation.
 
     h = harness()
     h.check("AmmoType_Find", args=[7], mem={0x5C10E4: u32(3)}, fakes={0x4017C0: (1, 0, 0x2A)})
@@ -139,8 +141,8 @@ class Harness:
         for a in regions:
             assert src_mem[a] == ref_mem[a], f"memory @{a:08X} differs\\n src={src_mem[a].hex()}\\n x86={ref_mem[a].hex()}"
         assert src_calls == ref.calls, f"faked-call log differs\\n src={src_calls}\\n x86={ref.calls}"
-        # Expose the oracle's ABI-masked return so tests can assert it directly.
-        return dataclasses.replace(res, retail_eax=ref.eax)
+        # Expose the retail x86 oracle's ABI-masked return so tests can assert it.
+        return dataclasses.replace(res, oracle_eax=ref.eax)
 
 
 _shared: Harness | None = None

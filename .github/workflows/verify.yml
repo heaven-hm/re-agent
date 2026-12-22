@@ -42,6 +42,7 @@ jobs:
             tools/recomp/x87_matrix.py \
             tools/resolve_us_names.py \
             tools/verify_sources.py \
+            tools/igi_verify.py \
             tests/emu.py \
             tests/coverage_registry.py \
             tests/test_coverage_registry.py \
@@ -135,6 +136,8 @@ jobs:
             tests/native/test_Anim_GetPosKey.py \
             tests/native/test_QCube_Clear.py \
             tests/native/test_QCube_Reset.py \
+            tests/native/test_VirModel_StrideRegression.py \
+            tests/native/test_VirModel_Add.py \
             tests/native/test_Human_ParamChangedHandler.py \
             tests/native/test_Viewport_SetFog.py \
             tests/native/test_Viewport_GetDrawWorld.py \
@@ -147,7 +150,8 @@ jobs:
             tests/native/test_WeaponType_GetCount.py \
             tests/native/test_Display_GetMode.py \
             tests/native/test_HumanPlayer_SetUnlimitedAmmo.py \
-            tests/test_native_method_logging.py
+            tests/test_native_method_logging.py \
+            tests/test_igi_verify_gate.py
 
       - name: Check the reconstructed tree
         run: python3 tools/verify_sources.py
