@@ -2,12 +2,12 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "summary": {
   "count": 1102,
-  "with_passing_retail_comparison": 845,
-  "without_passing_retail_comparison": 257,
+  "with_passing_retail_comparison": 855,
+  "without_passing_retail_comparison": 247,
   "without_dedicated_test_file": 264,
   "classes": {
-   "PARTIALLY_TESTED": 255,
-   "DIFFERENTIALLY_TESTED": 845,
+   "PARTIALLY_TESTED": 245,
+   "DIFFERENTIALLY_TESTED": 855,
    "NO_TEST": 2
   }
  },
@@ -21,9 +21,9 @@
   },
   {
    "name": "AIActivate_End",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/modules/test_ai_state.py"
   },
   {
@@ -203,9 +203,9 @@
   },
   {
    "name": "AlarmLight_Hit",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/modules/test_world_heightmap_area.py"
   },
   {
@@ -364,9 +364,9 @@
   },
   {
    "name": "AnimTask_Seek",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/native/test_anim.py"
   },
   {
@@ -2009,9 +2009,9 @@
   },
   {
    "name": "DynCube_UpdateSlotCounts",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/native/test_object.py"
   },
   {
@@ -2738,7 +2738,7 @@
   {
    "name": "GraphStream_ReadBlob",
    "classification": "NO_TEST",
-   "ledger_status": "not_tested",
+   "ledger_status": "fault",
    "retail_oracle_ok": false,
    "retail_oracle_tests": null
   },
@@ -3542,9 +3542,9 @@
   },
   {
    "name": "Human_IsPlayer",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/modules/test_human_handlers.py"
   },
   {
@@ -3774,7 +3774,7 @@
   {
    "name": "LevelLoad",
    "classification": "NO_TEST",
-   "ledger_status": "not_tested",
+   "ledger_status": "fault",
    "retail_oracle_ok": false,
    "retail_oracle_tests": null
   },
@@ -4747,7 +4747,7 @@
   {
    "name": "ParamBool8_Parse",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "harness_identical",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_script.py"
   },
@@ -5278,9 +5278,9 @@
   },
   {
    "name": "QTaskList_Add",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/modules/test_qtask_handlers.py"
   },
   {
@@ -5418,9 +5418,9 @@
   },
   {
    "name": "Qvm_OpPushB",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/modules/test_qvm.py"
   },
   {
@@ -5432,9 +5432,9 @@
   },
   {
    "name": "Qvm_OpPushW",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/modules/test_qvm.py"
   },
   {
@@ -5530,9 +5530,9 @@
   },
   {
    "name": "RainObj_AllocDrops",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/native/test_fx.py"
   },
   {
@@ -6678,9 +6678,9 @@
   },
   {
    "name": "StationaryGun_Release",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/modules/test_world_handlers.py"
   },
   {
@@ -6784,7 +6784,7 @@
   {
    "name": "SubLevel_Load",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "harness_identical",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_sublevel.py"
   },
@@ -6826,7 +6826,7 @@
   {
    "name": "SymbolTable_Destroy",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "harness_identical",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_script.py"
   },
