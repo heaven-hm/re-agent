@@ -128,8 +128,10 @@ be made, and then it leaves this list.
 
 The record is data, not prose, so it cannot drift from the tests:
 `tests/data/nonterminating_generic_sweep.json`, loaded through `tests/generic_sweep.py`
-by both the sweep and the proof module. The sweep skips those calls with an explicit
-`BLOCKED_NONTERMINATION` reason and the proof module prints the count as one line.
+by both the sweep and the proof module. The sweep, the harness and the gate all skip those calls with the single
+`declared-non-terminating` marker and the proof module prints the count as one line; the
+records are also the declaration the gate checks, so a hang cannot be counted in one
+vocabulary and excused in another.
 
 Repro of a single hang at a long budget:
 
