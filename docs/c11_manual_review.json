@@ -1,340 +1,391 @@
 {
- "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
- "reviewed_at": "2026-12-22",
  "functions": {
-  "Mission_GetFirst": {
-   "reviewed_at": "2026-12-22",
-   "test_node": "tests/native/test_Mission_GetFirst.py::test_Mission_GetFirst",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00417090 with the same arguments, buffers and fakes; the retail code is MOV EAX,1; RET.",
-   "fixture_provenance": "No fixture needed: no arguments, no memory access. The dedicated test calls h.check with no args and asserts both the C11 eax and the oracle eax.",
-   "observables": [
-    "eax vs retail (ret_mask 0xFFFFFFFF)"
-   ],
-   "side_effects": [
-    "none: no memory writes, no callees"
-   ],
-   "test_result": "passed (ledger oracle_ok=5, diff_identical=6)",
+  "AIDetection_Remove": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_AIDetection_Remove.py::test_AIDetection_Remove seeds the 0x005C8AC0 global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
    "limitations": [
-    "EFLAGS are not compared; irrelevant here because the function has no flag-dependent observable."
+    "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
+    "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
    ],
-   "notes": "Retail disassembly at the symbol address is a single constant return, matching the C11 body exactly.",
-   "accepted": true
+   "notes": "Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x005C8AC0, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.",
+   "observables": [
+    "the 0x005C8AC0 global word versus retail",
+    "list.count and all eight list.items entries after the call versus retail",
+    "watched span 0x00B00000..+0x30 byte for byte versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004896A0: 8b442404 mov eax,[esp+4]; 8b0dc08a5c00 mov ecx,[0x005C8AC0]; push eax; push ecx; e80f810300 call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x005C8AC0 holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+   "side_effects": [
+    "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AIDetection_Remove.py::test_AIDetection_Remove",
+   "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee."
   },
   "Flow_GetFps": {
-   "reviewed_at": "2026-12-22",
-   "test_node": "tests/native/test_Flow_GetFps.py::test_Flow_GetFps",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00402870 (MOV EAX,[0x567c8c]; MOV EAX,[EAX+0x3c]; RET) with the same seeded memory.",
+   "accepted": true,
    "fixture_provenance": "tests/native/test_Flow_GetFps.py seeds the guest Flow global 0x00567C8C with an allocated GuestFlow and writes the 0x3C fps field; both offsets match src/us_guest_types.h and the retail instructions. tests/modules/test_flow.py adds the zero-state variant.",
-   "observables": [
-    "eax vs retail for 0, 1, 0x7FFFFFFF, 0xFFFFFFFF",
-    "watched Flow object and global memory vs retail"
-   ],
-   "side_effects": [
-    "none: read-only function"
-   ],
-   "test_result": "passed (ledger oracle_ok=5, diff_identical=5, diff_fault=4 from the synthetic parity sweep)",
    "limitations": [
     "The generated parity sweep faults on unseeded state; it is not the evidence used here."
    ],
    "notes": "Global address and field offset independently confirmed against the retail instructions.",
-   "accepted": true
-  },
-  "Param_RGB": {
-   "reviewed_at": "2026-12-22",
-   "test_node": "tests/native/test_Param_RGB.py::test_Param_RGB",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0F40 (MOV EAX,[0xa71880]; RET) with the same global value.",
-   "fixture_provenance": "tests/native/test_Param_RGB.py plants 0x11223344 at 0x00A71880 and watches it; tests/modules/test_script_accessors.py covers edge values 0, 1, 0x7F and 0xFFFFFFFF. The address matches src/us_guest_types.h US_PARAM_TYPE_RGB_ADDR and the retail instruction.",
    "observables": [
-    "eax vs retail",
-    "global word at 0x00A71880 vs retail"
+    "eax vs retail for 0, 1, 0x7FFFFFFF, 0xFFFFFFFF",
+    "watched Flow object and global memory vs retail"
    ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00402870 (MOV EAX,[0x567c8c]; MOV EAX,[EAX+0x3c]; RET) with the same seeded memory.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
    "side_effects": [
     "none: read-only function"
    ],
-   "test_result": "passed (ledger oracle_ok=9, diff_identical=10, src_identical=1)",
-   "limitations": [],
-   "notes": "Simple global getter with boundary values covered.",
-   "accepted": true
-  },
-  "Vec3d_Equal": {
-   "reviewed_at": "2026-12-22",
-   "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal",
    "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B3360; retail loads the two pointers from the stack and compares +0, +8, +0x10 with FLD/FCOMP + FNSTSW/TEST AH,0x40, matching igi_x87_equal.",
-   "fixture_provenance": "tests/native/test_Vec3d_Equal.py packs two 3-double vectors into one allocated buffer and points the second argument at +24; cases cover equality, per-component differences, signed zero, NaN and infinities. tests/test_x87_native_batch.py repeats selected cases with separately allocated vectors.",
-   "observables": [
-    "eax vs retail for 13 cases",
-    "guest memory vs retail"
-   ],
-   "side_effects": [
-    "x87 stack is consumed internally; the observable return is eax"
-   ],
-   "test_result": "passed (ledger oracle_ok=22, diff_identical=20, src_identical=3)",
+   "test_node": "tests/native/test_Flow_GetFps.py::test_Flow_GetFps",
+   "test_result": "passed (ledger oracle_ok=5, diff_identical=5, diff_fault=4 from the synthetic parity sweep)"
+  },
+  "GunFlame_DeleteHandler": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_GunFlame_DeleteHandler.py points 0x00A54690 at a real QTaskList at 0x00B00000 with distinct entries and 0xC0FFEE00 padding and passes the node address as the only argument. Five cases place the node first, last, in the middle of three, and first and second of two. The C11 side, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
    "limitations": [
-    "ST values are not compared by the harness, but the function returns its result in EAX, which is compared."
+    "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop.",
+    "Camera_GetListeners is a one-instruction global read, so the list identity is pinned by the fixture's global word rather than by a deeper chain."
    ],
-   "notes": "The NaN-as-equal behaviour is derived from the retail C3 test and is exercised by the NaN cases.",
-   "accepted": true
+   "notes": "The recovered body keeps a decompiler local 'param' that the retail code does not need; it is unused and has no behavioural effect. The docstring in the test named src/ai/ for this file; the source lives at src/weapon/GunFlame_DeleteHandler.c, which I corrected on this branch.",
+   "observables": [
+    "the 0x00A54690 global word versus retail",
+    "list.count and all eight list.items entries after the call versus retail",
+    "watched span 0x00B00000..+0x30 byte for byte versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004776A0: 8b442404 mov eax,[esp+4]; 50 push eax; e8b6210600 call 0x004D9860 (Camera_GetListeners, whose whole body is a19046a500 mov eax,[0x00A54690]; c3 ret); 50 push eax; e810a10400 call 0x004C17C0; 83c408 add esp,8; c3 ret. So the list comes from the camera listener global and the entry is the unmodified argument.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+   "side_effects": [
+    "writes the count word and the vacated slot of the camera listener list; no other memory"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_GunFlame_DeleteHandler.py::test_GunFlame_DeleteHandler",
+   "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5, and the test fails when the shared QTaskList_Remove is mutated (checked with two mutants)."
   },
   "HeightMap_Delete": {
-   "reviewed_at": "2026-12-22",
-   "test_node": "tests/native/test_HeightMap_Delete.py::test_HeightMap_Delete",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00507340 with DynCube_Remove (0x004C7560) faked on both sides; the retail call sequence and runtime offsets were checked instruction by instruction.",
+   "accepted": true,
    "fixture_provenance": "The test builds GuestHeightMap objects with world@0x68, lastHmp@0xC0, isChild@0xE0, slot@0xF8 and seeds the present flags, owner/link tables and free index; all of these appear at the same offsets in the retail disassembly.",
+   "limitations": [
+    "The generated parity sweep faults; the three fixture cases are the evidence."
+   ],
+   "notes": "Offsets, tables and the cdecl faked callee were confirmed against the retail instructions.",
    "observables": [
     "eax vs retail",
     "allocated buffers and seeded globals vs retail",
     "faked DynCube_Remove call log vs retail"
    ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00507340 with DynCube_Remove (0x004C7560) faked on both sides; the retail call sequence and runtime offsets were checked instruction by instruction.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
    "side_effects": [
     "slot table unlink, owner back-pointer write, free-index decrement, faked cube removal"
    ],
-   "test_result": "passed (ledger oracle_ok=3, src_identical=3; diff_fault=5 comes from the synthetic parity sweep)",
-   "limitations": [
-    "The generated parity sweep faults; the three fixture cases are the evidence."
-   ],
-   "notes": "Offsets, tables and the cdecl faked callee were confirmed against the retail instructions.",
-   "accepted": true
-  },
-  "String_ToUpper": {
-   "reviewed_at": "2026-12-22",
-   "test_node": "tests/test_new_active_functions.py::test_string_toupper",
    "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B5AF0; retail copies the source to the destination calling 0x004AD73D for each character, NUL-terminates, and writes 0 for an empty source.",
-   "fixture_provenance": "tests/test_new_active_functions.py allocates dst/src buffers, writes 'Hello, IGI! 123', compares against retail and asserts the uppercased destination. tests/native/test_misc.py adds the generated sweep.",
-   "observables": [
-    "destination buffer contents vs retail",
-    "memory regions vs retail"
-   ],
-   "side_effects": [
-    "writes the uppercased string plus terminator to dst"
-   ],
-   "test_result": "passed (ledger oracle_ok=6, diff_identical=5, src_identical=3)",
-   "limitations": [
-    "void return: eax is not meaningful, the memory comparison is the evidence."
-   ],
-   "notes": "Retail loop structure and empty-string early exit match the C11 implementation.",
-   "accepted": true
-  },
-  "Reader_Free": {
-   "reviewed_at": "2026-12-22",
-   "status": "VERIFIED",
-   "test_node": "tests/native/test_Reader_Free.py::test_Reader_Free_real_block",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BEFC0 (reads [ESI+4], pushes it to Mem_Free 0x004B0D10, then zeroes [ESI+4]); the test fakes crt_free (0x004A6A50) on both sides.",
-   "fixture_provenance": "tests/fixtures/mem_block.py replays the real Mem_Alloc layout (base at user-4, List node header, list at 0x00A960F0, count 0x00942300) and tests/native/test_Reader_Free.py points Reader+4 at the block user pointer.",
-   "observables": [
-    "faked crt_free base pointer vs retail",
-    "allocator count and list head/prev/tail",
-    "guest memory vs retail"
-   ],
-   "side_effects": [
-    "block unlinked from the allocator list",
-    "Reader+4 cleared"
-   ],
-   "test_result": "passed (1 passed)",
-   "limitations": [],
-   "notes": "Root cause of the synthetic fault: the zeroed Reader makes Mem_Free dereference a null block header. The smallest valid retail-derived fixture is one real Mem block linked into the list.",
-   "accepted": true
+   "test_node": "tests/native/test_HeightMap_Delete.py::test_HeightMap_Delete",
+   "test_result": "passed (ledger oracle_ok=3, src_identical=3; diff_fault=5 comes from the synthetic parity sweep)"
   },
   "MenuManager_PlayMusic": {
-   "reviewed_at": "2026-12-22",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "test_node": "tests/native/test_menu.py::test_src_menu_MenuManager_PlayMusic",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle at 0x00418520 reaches an unmapped address in the Win32 bridge region (0x02002848); the oracle reports UNSUPPORTED.",
+   "accepted": false,
    "fixture_provenance": "Generated synthetic sweep plus aggregate menu fixtures; no fixture models the Win32 import the retail path calls.",
-   "observables": [
-    "none against retail: oracle cannot complete"
-   ],
-   "side_effects": [
-    "unknown"
-   ],
-   "test_result": "harness-identical only (C11 vs recompiled guest)",
    "limitations": [
     "The retail path calls an imported Win32 service that the Unicorn oracle does not model."
    ],
    "notes": "A genuine retail differential needs the oracle to stub the Win32 import region; a per-function fixture alone cannot fix an unmapped import call.",
-   "accepted": false
-  },
-  "Random_Int": {
-   "reviewed_at": "2026-12-22",
-   "test_node": "tests/native/test_misc.py::test_src_misc_Random_Int",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle at 0x004B47C0: calls Random_Next(0x004B4740) with the state pointer, then DIV by the second argument and returns EDX (remainder); the oracle succeeded on 5 cases.",
-   "fixture_provenance": "Generated synthetic sweep only: the pointer argument is a zero-filled scratch buffer, not a real Random object, and num can be 0.",
    "observables": [
-    "eax vs retail for the synthetic cases that completed"
+    "none against retail: oracle cannot complete"
    ],
+   "oracle_provenance": "UnicornOracle at 0x00418520 reaches an unmapped address in the Win32 bridge region (0x02002848); the oracle reports UNSUPPORTED.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
    "side_effects": [
-    "Random state mutated by Random_Next"
+    "unknown"
    ],
-   "test_result": "mixed: diff_identical=3, src_identical=3, oracle_ok=5, diff_fault=1, oracle_fault=1",
+   "source_inspected": true,
+   "status": "INSUFFICIENT_EVIDENCE",
+   "test_node": "tests/native/test_menu.py::test_src_menu_MenuManager_PlayMusic",
+   "test_result": "harness-identical only (C11 vs recompiled guest)"
+  },
+  "Mission_GetFirst": {
+   "accepted": true,
+   "fixture_provenance": "No fixture needed: no arguments, no memory access. The dedicated test calls h.check with no args and asserts both the C11 eax and the oracle eax.",
    "limitations": [
-    "No retail-derived Random object fixture.",
-    "The num=0 case faults (DIV by zero) on both sides and is skipped, not compared."
+    "EFLAGS are not compared; irrelevant here because the function has no flag-dependent observable."
    ],
-   "notes": "The C11 matches retail semantics for the completing cases, but the synthetic fixture and the skipped division-by-zero case leave this short of a verified review. Recommended: build a real Random object and compare a nonzero num, plus an explicit division-by-zero expectation.",
-   "accepted": false
+   "notes": "Retail disassembly at the symbol address is a single constant return, matching the C11 body exactly.",
+   "observables": [
+    "eax vs retail (ret_mask 0xFFFFFFFF)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00417090 with the same arguments, buffers and fakes; the retail code is MOV EAX,1; RET.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
+   "side_effects": [
+    "none: no memory writes, no callees"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Mission_GetFirst.py::test_Mission_GetFirst",
+   "test_result": "passed (ledger oracle_ok=5, diff_identical=6)"
+  },
+  "Param_RGB": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Param_RGB.py plants 0x11223344 at 0x00A71880 and watches it; tests/modules/test_script_accessors.py covers edge values 0, 1, 0x7F and 0xFFFFFFFF. The address matches src/us_guest_types.h US_PARAM_TYPE_RGB_ADDR and the retail instruction.",
+   "limitations": [],
+   "notes": "Simple global getter with boundary values covered.",
+   "observables": [
+    "eax vs retail",
+    "global word at 0x00A71880 vs retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0F40 (MOV EAX,[0xa71880]; RET) with the same global value.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
+   "side_effects": [
+    "none: read-only function"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Param_RGB.py::test_Param_RGB",
+   "test_result": "passed (ledger oracle_ok=9, diff_identical=10, src_identical=1)"
   },
   "QTaskList_Remove": {
-   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-   "reviewed_at": "2026-12-22",
-   "test_node": "tests/native/test_QTaskList_Remove.py::test_QTaskList_Remove",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C17C0, the smallest complete body: 004c17c0 push esi; 004c17c1 mov esi,[esp+8]; 004c17c5 xor eax,eax; 004c17c7 push edi; 004c17c8 mov ecx,[esi]; 004c17ca test ecx,ecx; 004c17cc jle 0x4c17e1; 004c17ce mov edi,[esp+0x10]; 004c17d2 lea edx,[esi+8]; 004c17d5 cmp [edx],edi; 004c17d7 je 0x4c17f0; 004c17d9 inc eax; 004c17da add edx,4; 004c17dd cmp eax,ecx; 004c17df jl 0x4c17d5; 004c17e1 push 0x547f08; 004c17e6 call 0x004AF7B0; add esp,4; jmp 0x4c17ee (self-loop); 004c17f0 dec ecx; pop edi; mov [esi],ecx; mov ecx,[esi+ecx*4+8]; mov [esi+eax*4+8],ecx; pop esi; ret. So retail walks list->items[] from list+8 comparing each entry against the argument (index in eax, signed bound on the count at [list]), and on a match stores count-1 at [list] and copies the element at index count-1 into the matched slot. The C11 body does exactly that, and its not-found path is the same 'Error_Show(0x00547F08) then spin' shape.",
+   "accepted": true,
    "fixture_provenance": "tests/native/test_QTaskList_Remove.py seeds a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and a 0xC0FFEE00 pad, and calls (list, task) as retail reads [esp+4]/[esp+8]. Nine cases remove a first, middle and last element from lists of 1, 2, 3, 4 and 8 entries, so a wrong index, a missing last-entry move and an off-by-one count all change observable memory. Nothing is faked.",
-   "observables": [
-    "list.count at 0x00B00000 versus retail",
-    "all eight list.items entries 0x00B00008..+0x20 versus retail, which is where the last-entry move shows",
-    "watched span 0x00B00000..+0x30 byte for byte versus retail",
-    "eax is masked to zero by the active table because the recovered return type is void, so the return is not an observable here"
-   ],
-   "side_effects": [
-    "writes the count word and the vacated item slot; no callee on the found path, and the not-found path calls Error_Show then never returns, which is why only the found path is swept"
-   ],
-   "test_result": "passed on d7010cc03: 9 dedicated cases green; the ledger records oracle_verified with oracle_ok=9 and the DIFF leg IDENTICAL on every case. Two mutants were rejected by all six tests in this PR: dropping the last-entry move and decrementing the count by two.",
    "limitations": [
     "The not-found path is not swept, because retail prints Error_Show and then loops forever, so there is no final state to compare; the C11 body mirrors that spin and nothing claims otherwise.",
     "The store order is not observable: retail writes the count before copying the last element, and the C11 body writes both before returning, which is indistinguishable in the final memory state.",
     "The return value is void in the active table, so no eax comparison is made."
    ],
    "notes": "This body replaces a rejected form ('ptrVal3 = length + 2', implicit-int-to-ptr-assign) with the GuestQTaskList idiom already used by the active QTaskList_Add. The element address in retail is [esi + eax*4 + 8] with the index added as an int, so the recovered self->items[index] indexing is the same computation.",
-   "accepted": true
-  },
-  "SplinePathGuide_Delete": {
-   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-   "reviewed_at": "2026-12-22",
-   "test_node": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0051AE90: 8b442404 mov eax,[esp+4]; 8b0d6037a800 mov ecx,[0x00A83760]; push eax; push ecx; e81f69faff call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x00A83760 holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.",
-   "fixture_provenance": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete seeds the 0x00A83760 global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
    "observables": [
-    "the 0x00A83760 global word versus retail",
-    "list.count and all eight list.items entries after the call versus retail",
-    "watched span 0x00B00000..+0x30 byte for byte versus retail"
+    "list.count at 0x00B00000 versus retail",
+    "all eight list.items entries 0x00B00008..+0x20 versus retail, which is where the last-entry move shows",
+    "watched span 0x00B00000..+0x30 byte for byte versus retail",
+    "eax is masked to zero by the active table because the recovered return type is void, so the return is not an observable here"
    ],
-   "side_effects": [
-    "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
-   ],
-   "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
-   "limitations": [
-    "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
-    "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
-   ],
-   "notes": "Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x00A83760, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.",
-   "accepted": true
-  },
-  "Sound_RemoveTask": {
-   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-   "reviewed_at": "2026-12-22",
-   "test_node": "tests/native/test_Sound_RemoveTask.py::test_Sound_RemoveTask",
-   "source_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C17C0, the smallest complete body: 004c17c0 push esi; 004c17c1 mov esi,[esp+8]; 004c17c5 xor eax,eax; 004c17c7 push edi; 004c17c8 mov ecx,[esi]; 004c17ca test ecx,ecx; 004c17cc jle 0x4c17e1; 004c17ce mov edi,[esp+0x10]; 004c17d2 lea edx,[esi+8]; 004c17d5 cmp [edx],edi; 004c17d7 je 0x4c17f0; 004c17d9 inc eax; 004c17da add edx,4; 004c17dd cmp eax,ecx; 004c17df jl 0x4c17d5; 004c17e1 push 0x547f08; 004c17e6 call 0x004AF7B0; add esp,4; jmp 0x4c17ee (self-loop); 004c17f0 dec ecx; pop edi; mov [esi],ecx; mov ecx,[esi+ecx*4+8]; mov [esi+eax*4+8],ecx; pop esi; ret. So retail walks list->items[] from list+8 comparing each entry against the argument (index in eax, signed bound on the count at [list]), and on a match stores count-1 at [list] and copies the element at index count-1 into the matched slot. The C11 body does exactly that, and its not-found path is the same 'Error_Show(0x00547F08) then spin' shape.",
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E6D40: 8b442404 mov eax,[esp+4]; 8b0d0ce6a500 mov ecx,[0x00A5E60C]; push eax; push ecx; e86faafdff call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x00A5E60C holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.",
-   "fixture_provenance": "tests/native/test_Sound_RemoveTask.py::test_Sound_RemoveTask seeds the 0x00A5E60C global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
-   "observables": [
-    "the 0x00A5E60C global word versus retail",
-    "list.count and all eight list.items entries after the call versus retail",
-    "watched span 0x00B00000..+0x30 byte for byte versus retail"
-   ],
-   "side_effects": [
-    "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
-   ],
-   "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
-   "limitations": [
-    "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
-    "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
-   ],
-   "notes": "Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x00A5E60C, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.",
-   "accepted": true
-  },
-  "AIDetection_Remove": {
-   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
    "reviewed_at": "2026-12-22",
-   "test_node": "tests/native/test_AIDetection_Remove.py::test_AIDetection_Remove",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004896A0: 8b442404 mov eax,[esp+4]; 8b0dc08a5c00 mov ecx,[0x005C8AC0]; push eax; push ecx; e80f810300 call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x005C8AC0 holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.",
-   "fixture_provenance": "tests/native/test_AIDetection_Remove.py::test_AIDetection_Remove seeds the 0x005C8AC0 global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
-   "observables": [
-    "the 0x005C8AC0 global word versus retail",
-    "list.count and all eight list.items entries after the call versus retail",
-    "watched span 0x00B00000..+0x30 byte for byte versus retail"
-   ],
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
    "side_effects": [
-    "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
+    "writes the count word and the vacated item slot; no callee on the found path, and the not-found path calls Error_Show then never returns, which is why only the found path is swept"
    ],
-   "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
+   "source_inspected": true,
+   "test_node": "tests/native/test_QTaskList_Remove.py::test_QTaskList_Remove",
+   "test_result": "passed on d7010cc03: 9 dedicated cases green; the ledger records oracle_verified with oracle_ok=9 and the DIFF leg IDENTICAL on every case. Two mutants were rejected by all six tests in this PR: dropping the last-entry move and decrementing the count by two."
+  },
+  "Random_Int": {
+   "accepted": false,
+   "fixture_provenance": "Generated synthetic sweep only: the pointer argument is a zero-filled scratch buffer, not a real Random object, and num can be 0.",
    "limitations": [
-    "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
-    "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
+    "No retail-derived Random object fixture.",
+    "The num=0 case faults (DIV by zero) on both sides and is skipped, not compared."
    ],
-   "notes": "Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x005C8AC0, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.",
-   "accepted": true
+   "notes": "The C11 matches retail semantics for the completing cases, but the synthetic fixture and the skipped division-by-zero case leave this short of a verified review. Recommended: build a real Random object and compare a nonzero num, plus an explicit division-by-zero expectation.",
+   "observables": [
+    "eax vs retail for the synthetic cases that completed"
+   ],
+   "oracle_provenance": "UnicornOracle at 0x004B47C0: calls Random_Next(0x004B4740) with the state pointer, then DIV by the second argument and returns EDX (remainder); the oracle succeeded on 5 cases.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
+   "side_effects": [
+    "Random state mutated by Random_Next"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_misc.py::test_src_misc_Random_Int",
+   "test_result": "mixed: diff_identical=3, src_identical=3, oracle_ok=5, diff_fault=1, oracle_fault=1"
+  },
+  "Reader_Free": {
+   "accepted": true,
+   "fixture_provenance": "tests/fixtures/mem_block.py replays the real Mem_Alloc layout (base at user-4, List node header, list at 0x00A960F0, count 0x00942300) and tests/native/test_Reader_Free.py points Reader+4 at the block user pointer.",
+   "limitations": [],
+   "notes": "Root cause of the synthetic fault: the zeroed Reader makes Mem_Free dereference a null block header. The smallest valid retail-derived fixture is one real Mem block linked into the list.",
+   "observables": [
+    "faked crt_free base pointer vs retail",
+    "allocator count and list head/prev/tail",
+    "guest memory vs retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BEFC0 (reads [ESI+4], pushes it to Mem_Free 0x004B0D10, then zeroes [ESI+4]); the test fakes crt_free (0x004A6A50) on both sides.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
+   "side_effects": [
+    "block unlinked from the allocator list",
+    "Reader+4 cleared"
+   ],
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_Reader_Free.py::test_Reader_Free_real_block",
+   "test_result": "passed (1 passed)"
+  },
+  "Script_GetArgInt": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Script_GetArgInt.py builds the real structures, not a mock: ScriptArgs {count, vm=0, argv} at 0x00B00120, an argv[] array at 0x00B00100 pointing at Expr constant nodes 0x20 bytes apart from 0x00B00000 (type=1 at +0, op=0 at +1, value at +8), and it passes (args, index) exactly as retail reads [esp+4]/[esp+8]. Eight cases cover value 0, 1, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF and multi-argument reads at index 0, 1 and 2, so a body that returned a constant or the wrong slot fails. Both sides then run the real Expr_EvalInt chain over that memory; nothing is faked.",
+   "limitations": [
+    "Only the expression branch (ScriptArgs.vm == 0) is exercised; no fixture sets vm != 0, so the Qvm_GetIntArg path at 0x004BCAB0 is covered by the disassembly and by the source's argument order, not by a differential case.",
+    "The harness compares only the faked-call log, and this test declares no fakes, so the fact that the callee is invoked is evidenced by the disassembly rather than by the test.",
+    "EFLAGS and callee-saved register state are not compared beyond what the igi1 DIFF leg checks for the compiled path."
+   ],
+   "notes": "Retail reads the discriminator at [args+4] and the array base at [args+8], which is the recovered ScriptArgs {int count; void *vm; Expr **argv} layout. The callee addresses come from the call rel32 operands at 0x004B8A31 (0x004BCAB0, Qvm_GetIntArg) and 0x004B8A45 (0x004B9120, Expr_EvalInt). A mutant restoring the v1 'discard the result' body fails this test.",
+   "observables": [
+    "eax versus retail for all 8 cases",
+    "guest memory 0x00B00000..+0x140 (ScriptArgs, argv, Expr nodes) versus retail",
+    "faked-call log versus retail (both empty: this test uses no fakes)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B8A20. The complete body is 8b442404 mov eax,[esp+4]; 8b4804 mov ecx,[eax+4]; 85c9 test ecx,ecx; 740f je 0x4b8a3a; 8b4c2408 mov ecx,[esp+8]; 51 push ecx; 50 push eax; e87a400000 call 0x004BCAB0; 83c408 add esp,8; c3 ret. The je target 0x4b8a3a is 8b5008 mov edx,[eax+8]; 8b442408 mov eax,[esp+8]; 8b0c82 mov ecx,[edx+eax*4]; 51 push ecx; e8d6060000 call 0x004B9120; 83c404 add esp,4; c3 ret. Both branches reach ret with the callee's eax untouched, so retail returns the callee value; the v1 'call then return 0' body threw it away.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+   "side_effects": [
+    "none: the function writes no memory, and its only callee, Expr_EvalInt on a constant node, returns the node value without writing"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Script_GetArgInt.py::test_Script_GetArgInt",
+   "test_result": "passed on 1eee622dd: full suite green (7297 passed, 1481 skipped, 0 failed, 9m39s); ledger records oracle_verified with oracle_ok=8, diff_identical=9 and 8 dedicated differential cases"
+  },
+  "Script_GetArgString": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Script_GetArgString.py builds the real chain: ScriptArgs {count, vm=0, argv} at 0x00B00120, argv[] at 0x00B00100, Expr string-constant nodes (type=2 at +0, string pointer at +8) at 0x00B00000, a 16-byte sentinel-filled destination at 0x00B00200 and the call shape (args, index, buffer, size) that retail reads from [esp+4]/[esp+8]/[esp+0xc]/[esp+0x10]. Eight cases cover empty, one-byte, 'hello, world', a 15-character string, an over-long string, non-ASCII bytes, and indices 0, 1 and 2 of multi-argument arrays; both sides run the real Expr_EvalString chain, with nothing faked.",
+   "limitations": [
+    "Only the expression branch (ScriptArgs.vm == 0) is exercised; no fixture sets vm != 0, so the Qvm_GetStringArg path at 0x004BD040 is covered by the disassembly, not by a differential case.",
+    "The harness compares only the faked-call log, and this test declares no fakes, so the callee invocation is evidenced by the disassembly rather than by the test.",
+    "The buffer comparison proves the copy; the argument order on the vm path rests on the disassembly's push sequence rather than on execution."
+   ],
+   "notes": "Retail's push order in the vm branch is arg0, arg1, arg2, arg3; it recomputes [esp+0xc] after each push, which is why the constant-branch reads look shifted. The C11 call Qvm_GetStringArg(args, index, buffer, size) matches it. Callee addresses come from the call rel32 operands at 0x004B8A9B (0x004BD040) and 0x004B8AB9 (0x004B8CE0).",
+   "observables": [
+    "eax versus retail for all 8 cases (the destination buffer address)",
+    "destination buffer 0x00B00200..+16 versus retail, byte for byte",
+    "guest memory 0x00B00000..+0x210 (ScriptArgs, argv, Expr nodes) versus retail",
+    "faked-call log versus retail (both empty: this test uses no fakes)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B8A80. The complete body is 8b442404 mov eax,[esp+4]; 8b4804 mov ecx,[eax+4]; 85c9 test ecx,ecx; 7419 je 0x4b8aa4; 8b4c2410 mov ecx,[esp+0x10]; 8b54240c mov edx,[esp+0xc]; 51 push ecx; 8b4c240c mov ecx,[esp+0xc]; 52 push edx; 51 push ecx; 50 push eax; e8a0450000 call 0x004BD040; 83c410 add esp,0x10; c3 ret. The je target 0x4b8aa4 is 8b542410 mov edx,[esp+0x10]; 8b4c240c mov ecx,[esp+0xc]; 52 push edx; 8b5008 mov edx,[eax+8]; 8b44240c mov eax,[esp+0xc]; 51 push ecx; 8b0c82 mov ecx,[edx+eax*4]; 51 push ecx; e8220200 call 0x004B8CE0; 83c40c add esp,0xc; c3 ret. Both branches tail-return the callee's eax, which is the destination buffer address.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+   "side_effects": [
+    "writes the caller buffer: retail zero-fills it and copies the value truncated to size-1, so the padding is NUL rather than the sentinel, which the test asserts explicitly"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Script_GetArgString.py::test_Script_GetArgString",
+   "test_result": "passed on 1eee622dd: full suite green (7297 passed, 1481 skipped, 0 failed, 9m39s); ledger records oracle_verified with oracle_ok=8, diff_identical=9 and 8 dedicated differential cases"
   },
   "SoundSysDef_Delete": {
-   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-   "reviewed_at": "2026-12-22",
-   "test_node": "tests/native/test_SoundSysDef_Delete.py::test_SoundSysDef_Delete",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E5F50: 8b442404 mov eax,[esp+4]; 8b0d10e6a500 mov ecx,[0x00A5E610]; push eax; push ecx; e85fb8fdff call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x00A5E610 holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.",
+   "accepted": true,
    "fixture_provenance": "tests/native/test_SoundSysDef_Delete.py::test_SoundSysDef_Delete seeds the 0x00A5E610 global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
-   "observables": [
-    "the 0x00A5E610 global word versus retail",
-    "list.count and all eight list.items entries after the call versus retail",
-    "watched span 0x00B00000..+0x30 byte for byte versus retail"
-   ],
-   "side_effects": [
-    "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
-   ],
-   "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
    "limitations": [
     "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
     "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
    ],
    "notes": "Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x00A5E610, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.",
-   "accepted": true
-  },
-  "GunFlame_DeleteHandler": {
-   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-   "reviewed_at": "2026-12-22",
-   "test_node": "tests/native/test_GunFlame_DeleteHandler.py::test_GunFlame_DeleteHandler",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004776A0: 8b442404 mov eax,[esp+4]; 50 push eax; e8b6210600 call 0x004D9860 (Camera_GetListeners, whose whole body is a19046a500 mov eax,[0x00A54690]; c3 ret); 50 push eax; e810a10400 call 0x004C17C0; 83c408 add esp,8; c3 ret. So the list comes from the camera listener global and the entry is the unmodified argument.",
-   "fixture_provenance": "tests/native/test_GunFlame_DeleteHandler.py points 0x00A54690 at a real QTaskList at 0x00B00000 with distinct entries and 0xC0FFEE00 padding and passes the node address as the only argument. Five cases place the node first, last, in the middle of three, and first and second of two. The C11 side, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
    "observables": [
-    "the 0x00A54690 global word versus retail",
+    "the 0x00A5E610 global word versus retail",
     "list.count and all eight list.items entries after the call versus retail",
     "watched span 0x00B00000..+0x30 byte for byte versus retail"
    ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E5F50: 8b442404 mov eax,[esp+4]; 8b0d10e6a500 mov ecx,[0x00A5E610]; push eax; push ecx; e85fb8fdff call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x00A5E610 holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
    "side_effects": [
-    "writes the count word and the vacated slot of the camera listener list; no other memory"
+    "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
    ],
-   "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5, and the test fails when the shared QTaskList_Remove is mutated (checked with two mutants).",
+   "source_inspected": true,
+   "test_node": "tests/native/test_SoundSysDef_Delete.py::test_SoundSysDef_Delete",
+   "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee."
+  },
+  "Sound_RemoveTask": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Sound_RemoveTask.py::test_Sound_RemoveTask seeds the 0x00A5E60C global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
    "limitations": [
-    "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop.",
-    "Camera_GetListeners is a one-instruction global read, so the list identity is pinned by the fixture's global word rather than by a deeper chain."
+    "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
+    "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
    ],
-   "notes": "The recovered body keeps a decompiler local 'param' that the retail code does not need; it is unused and has no behavioural effect. The docstring in the test named src/ai/ for this file; the source lives at src/weapon/GunFlame_DeleteHandler.c, which I corrected on this branch.",
-   "accepted": true
+   "notes": "Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x00A5E60C, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.",
+   "observables": [
+    "the 0x00A5E60C global word versus retail",
+    "list.count and all eight list.items entries after the call versus retail",
+    "watched span 0x00B00000..+0x30 byte for byte versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E6D40: 8b442404 mov eax,[esp+4]; 8b0d0ce6a500 mov ecx,[0x00A5E60C]; push eax; push ecx; e86faafdff call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x00A5E60C holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+   "side_effects": [
+    "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Sound_RemoveTask.py::test_Sound_RemoveTask",
+   "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee."
+  },
+  "SplinePathGuide_Delete": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete seeds the 0x00A83760 global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
+   "limitations": [
+    "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
+    "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
+   ],
+   "notes": "Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x00A83760, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.",
+   "observables": [
+    "the 0x00A83760 global word versus retail",
+    "list.count and all eight list.items entries after the call versus retail",
+    "watched span 0x00B00000..+0x30 byte for byte versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0051AE90: 8b442404 mov eax,[esp+4]; 8b0d6037a800 mov ecx,[0x00A83760]; push eax; push ecx; e81f69faff call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x00A83760 holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
+   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+   "side_effects": [
+    "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete",
+   "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee."
+  },
+  "String_ToUpper": {
+   "accepted": true,
+   "fixture_provenance": "tests/test_new_active_functions.py allocates dst/src buffers, writes 'Hello, IGI! 123', compares against retail and asserts the uppercased destination. tests/native/test_misc.py adds the generated sweep.",
+   "limitations": [
+    "void return: eax is not meaningful, the memory comparison is the evidence."
+   ],
+   "notes": "Retail loop structure and empty-string early exit match the C11 implementation.",
+   "observables": [
+    "destination buffer contents vs retail",
+    "memory regions vs retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B5AF0; retail copies the source to the destination calling 0x004AD73D for each character, NUL-terminates, and writes 0 for an empty source.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
+   "side_effects": [
+    "writes the uppercased string plus terminator to dst"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/test_new_active_functions.py::test_string_toupper",
+   "test_result": "passed (ledger oracle_ok=6, diff_identical=5, src_identical=3)"
+  },
+  "Vec3d_Equal": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Vec3d_Equal.py packs two 3-double vectors into one allocated buffer and points the second argument at +24; cases cover equality, per-component differences, signed zero, NaN and infinities. tests/test_x87_native_batch.py repeats selected cases with separately allocated vectors.",
+   "limitations": [
+    "ST values are not compared by the harness, but the function returns its result in EAX, which is compared."
+   ],
+   "notes": "The NaN-as-equal behaviour is derived from the retail C3 test and is exercised by the NaN cases.",
+   "observables": [
+    "eax vs retail for 13 cases",
+    "guest memory vs retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B3360; retail loads the two pointers from the stack and compares +0, +8, +0x10 with FLD/FCOMP + FNSTSW/TEST AH,0x40, matching igi_x87_equal.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-22",
+   "side_effects": [
+    "x87 stack is consumed internally; the observable return is eax"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal",
+   "test_result": "passed (ledger oracle_ok=22, diff_identical=20, src_identical=3)"
   }
- }
+ },
+ "reviewed_at": "2026-12-22",
+ "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)"
 }

@@ -117,6 +117,10 @@ uint32_t scratch_strdup(const char *s)
 
 static uint32_t heap_start, heap_end;
 static uint32_t bins[NBINS];
+/* Highest payload address this arena has ever handed out. The differential
+ * checker rolls the heap back by copying a fixed region of guest memory, so it
+ * needs to know whether the arena ever produced a block outside that region. */
+static uint32_t heap_high_water;
 
 static inline uint32_t b_size(uint32_t b) { return RD32(b) & ~15u; }
 static inline int b_used(uint32_t b) { return (int)(RD32(b) & 1u); }
@@ -193,6 +197,8 @@ uint32_t heap_alloc(uint32_t size)
             } else {
                 set_block(b, bs, 1);
             }
+            if (b + HDR + (need - HDR) > heap_high_water)
+                heap_high_water = b + HDR + (need - HDR);
             return b + HDR;
         }
     }
@@ -241,6 +247,8 @@ uint32_t heap_realloc(uint32_t ptr, uint32_t size)
     heap_free(ptr);
     return n;
 }
+
+uint32_t heap_high_water_mark(void) { return heap_high_water; }
 
 /* ---- state snapshot for differential tests ------------------------------ */
 void mem_state_save(void *buf)

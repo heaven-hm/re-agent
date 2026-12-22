@@ -2,10 +2,10 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "d03c236034ff73089de6c77f333cd997364df404",
-  "branch": "fix/qtasklist-remove-pointer-form",
-  "describe": "d03c23603 Merge pull request #53 from heaven-hm/feat/script-symbol-differentiation",
-  "base": "d03c236034ff73089de6c77f333cd997364df404",
+  "head": "d4b17f6d104175f8addc99505b057c6e527b1896",
+  "branch": "test/anim-coverage-batch3",
+  "describe": "d4b17f6d1 Merge remote-tracking branch 'origin/develop' into test/anim-coverage-batch3",
+  "base": "780daad85b0a9dedd47759011b507f9d3bf98370",
   "develop": "780daad85b0a9dedd47759011b507f9d3bf98370"
  },
  "artifacts": {
@@ -16,24 +16,24 @@
   "junit_present": true
  },
  "scope": {
-  "active_natives": 1693,
+  "active_natives": 1694,
   "manifest_entries": 183,
   "manifest_unique_names": 183,
   "manifest_unique_addresses": 183,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 1553,
+  "native_test_files": 1558,
   "module_test_files": 60,
   "runtime_test_files": 47,
-  "test_modules_total": 1660,
-  "test_modules_reaching_oracle": 1627
+  "test_modules_total": 1665,
+  "test_modules_reaching_oracle": 1632
  },
  "suite": {
-  "modules": 1664,
-  "passed": 7266,
+  "modules": 1669,
+  "passed": 7300,
   "failed": 0,
-  "skipped": 1508,
-  "total": 8774
+  "skipped": 1481,
+  "total": 8781
  },
  "verified_manifest": {
   "rows": [
@@ -46,7 +46,7 @@
     "dedicated_file": "tests/native/test_AITarget_CountState.py",
     "retail_oracle_test": "tests/native/test_AITarget_CountState.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 12
+    "oracle_ok": 13
    },
    {
     "name": "AITarget_GetState",
@@ -68,7 +68,7 @@
     "dedicated_file": "tests/native/test_AITarget_SetState.py",
     "retail_oracle_test": "tests/native/test_AITarget_SetState.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 17
+    "oracle_ok": 23
    },
    {
     "name": "AmbientArea_Create",
@@ -530,7 +530,7 @@
     "dedicated_file": "tests/native/test_ParamGraphEnvelope_Copy.py",
     "retail_oracle_test": "tests/modules/test_script_param_ops.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 3
+    "oracle_ok": 4
    },
    {
     "name": "ParamGraphEnvelope_Paste",
@@ -1553,7 +1553,7 @@
     "dedicated_file": "tests/native/test_DynCube_GetTree.py",
     "retail_oracle_test": "tests/modules/test_dyncube_tree.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 106
+    "oracle_ok": 107
    },
    {
     "name": "QCube_AddCallback",
@@ -1817,7 +1817,7 @@
     "dedicated_file": "tests/native/test_TextureModifier_Collect.py",
     "retail_oracle_test": "tests/native/test_TextureModifier_Collect.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 9
    },
    {
     "name": "HeightMap_Create",
@@ -1850,7 +1850,7 @@
     "dedicated_file": "tests/native/test_HeightMap_Collect.py",
     "retail_oracle_test": "tests/modules/test_world_heightmap_area.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 15
+    "oracle_ok": 14
    },
    {
     "name": "EditCamera_GetFilterEnum",
@@ -2057,12 +2057,12 @@
  },
  "targets": {
   "count": 1102,
-  "with_passing_retail_comparison": 860,
-  "without_passing_retail_comparison": 242,
-  "without_dedicated_test_file": 257,
+  "with_passing_retail_comparison": 864,
+  "without_passing_retail_comparison": 238,
+  "without_dedicated_test_file": 253,
   "classes": {
-   "PARTIALLY_TESTED": 240,
-   "DIFFERENTIALLY_TESTED": 860,
+   "PARTIALLY_TESTED": 236,
+   "DIFFERENTIALLY_TESTED": 864,
    "NO_TEST": 2
   },
   "gap_names": [
@@ -2073,13 +2073,12 @@
    "AIActivate_Check",
    "AIClaim_Release",
    "AIDetection_Add",
+   "AIDetection_Remove",
    "AIDetection_Shutdown",
    "AddAmmo_Changed",
    "AddAmmo_Run",
    "AnimCam_Run",
-   "AnimData_ArgCount",
    "AnimSound_Fire",
-   "AnimSound_Parse",
    "AnimTask_Close",
    "AnimTrigger_ParseConfigFile",
    "Anim_GetId",
@@ -2165,6 +2164,7 @@
    "GuardGenerator_Changed",
    "GuardGenerator_Close",
    "GuardTemplate_New",
+   "GunFlame_DeleteHandler",
    "GunHolder_Destroy",
    "Gunx2_Destroy",
    "HandiCamFilter_Delete",
@@ -2206,13 +2206,7 @@
    "Origo_Delete",
    "Palette_Free",
    "Palette_Load",
-   "ParamBool8_Parse",
    "ParamEnum_AddConstants",
-   "ParamInt16_Parse",
-   "ParamInt32_Parse",
-   "ParamString16_Parse",
-   "ParamString256_Parse",
-   "ParamString32_Parse",
    "Particle2D_Delete",
    "ParticleSystem_Delete",
    "PatrolPathCommand_Close",
@@ -2256,10 +2250,12 @@
    "SortRender_Submit",
    "SoundManager_Close",
    "SoundParams_New",
+   "SoundSysDef_Delete",
    "SoundSys_NewController",
    "SoundSys_NewDef",
    "Sound_AddTask",
-   "SplinePathGuide_Create",
+   "Sound_RemoveTask",
+   "SplinePathGuide_Delete",
    "SplinePathNode_Delete",
    "Sprite_Delete",
    "Sprite_Free",
@@ -2313,7 +2309,6 @@
   ],
   "differential_names": [
    "AIActivate_End",
-   "AIDetection_Remove",
    "AIEvent_GetCurrent",
    "AIGraph_AllocRoutes",
    "AIGraph_ClearRoutes",
@@ -2344,12 +2339,14 @@
    "AnimCam_GetInputInfo",
    "AnimCam_GetParams",
    "AnimCam_GetStateSize",
+   "AnimData_ArgCount",
    "AnimData_GetSize",
    "AnimObj_Close",
    "AnimObj_GetInputInfo",
    "AnimObj_GetStateSize",
    "AnimSound_Close",
    "AnimSound_GetSize",
+   "AnimSound_Parse",
    "AnimTask_GetParams",
    "AnimTask_Seek",
    "Anim_GetInst",
@@ -2622,7 +2619,6 @@
    "GuardGenerator_Create",
    "GuardGenerator_FreeTree",
    "GuardGenerator_GetParams",
-   "GunFlame_DeleteHandler",
    "GunHolder_GetDetection",
    "GunHolder_GetList",
    "GunHolder_GetParams",
@@ -2850,6 +2846,7 @@
    "Param32_Copy",
    "Param32_Paste",
    "ParamBool8_Copy",
+   "ParamBool8_Parse",
    "ParamBool8_Paste",
    "ParamCursor_Need",
    "ParamEnum_FreeTypes",
@@ -2857,7 +2854,9 @@
    "ParamGraphEnvelope_ArgCount",
    "ParamGraphEnvelope_Size",
    "ParamInt16_Copy",
+   "ParamInt16_Parse",
    "ParamInt16_Paste",
+   "ParamInt32_Parse",
    "ParamQTaskNote_Size",
    "ParamQuat32_Size",
    "ParamReal32x3_Paste",
@@ -2865,6 +2864,9 @@
    "ParamReal64_Copy",
    "ParamReal64_Paste",
    "ParamReal64x3_Size",
+   "ParamString16_Parse",
+   "ParamString256_Parse",
+   "ParamString32_Parse",
    "Param_Close",
    "Param_One",
    "Param_Three",
@@ -3029,7 +3031,6 @@
    "SoundManager_Create",
    "SoundManager_GetParams",
    "SoundParams_InitBasic",
-   "SoundSysDef_Delete",
    "Sound_GetDurationEvent",
    "Sound_GetFindEvent",
    "Sound_GetInfoEvent",
@@ -3042,14 +3043,13 @@
    "Sound_GetSetVolumeEvent",
    "Sound_GetStopEvent",
    "Sound_GetTasks",
-   "Sound_RemoveTask",
    "Sound_SetRate",
    "Sound_SetUpdateRate",
    "Spas12_Close",
    "SplineObjWaypoint_GetParams",
    "SplineObj_Create",
    "SplineObj_GetParams",
-   "SplinePathGuide_Delete",
+   "SplinePathGuide_Create",
    "SplinePathGuide_GetParamTable",
    "SplinePathNode_GetParamTable",
    "SplinePath_Close",
@@ -3208,11 +3208,11 @@
    },
    {
     "name": "AIDetection_Remove",
-    "classification": "DIFFERENTIALLY_TESTED",
-    "dedicated_file": "tests/native/test_AIDetection_Remove.py",
-    "ledger_status": "oracle_verified",
-    "retail_oracle_ok": true,
-    "retail_oracle_tests": "tests/native/test_AIDetection_Remove.py"
+    "classification": "PARTIALLY_TESTED",
+    "dedicated_file": null,
+    "ledger_status": "fault",
+    "retail_oracle_ok": false,
+    "retail_oracle_tests": "tests/native/test_ai.py"
    },
    {
     "name": "AIDetection_Shutdown",
@@ -3488,11 +3488,11 @@
    },
    {
     "name": "AnimData_ArgCount",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "harness_identical",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_anim.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_AnimData_ArgCount.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_AnimData_ArgCount.py"
    },
    {
     "name": "AnimData_GetSize",
@@ -3552,11 +3552,11 @@
    },
    {
     "name": "AnimSound_Parse",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "harness_identical",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_anim.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_AnimSound_Parse.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_AnimSound_Parse.py"
    },
    {
     "name": "AnimTask_Close",
@@ -6424,11 +6424,11 @@
    },
    {
     "name": "GunFlame_DeleteHandler",
-    "classification": "DIFFERENTIALLY_TESTED",
-    "dedicated_file": "tests/native/test_GunFlame_DeleteHandler.py",
-    "ledger_status": "oracle_verified",
-    "retail_oracle_ok": true,
-    "retail_oracle_tests": "tests/native/test_GunFlame_DeleteHandler.py"
+    "classification": "PARTIALLY_TESTED",
+    "dedicated_file": null,
+    "ledger_status": "fault",
+    "retail_oracle_ok": false,
+    "retail_oracle_tests": "tests/native/test_weapon.py"
    },
    {
     "name": "GunHolder_Destroy",
@@ -8584,11 +8584,11 @@
    },
    {
     "name": "ParamBool8_Parse",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ParamBool8_Parse.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ParamBool8_Parse.py"
    },
    {
     "name": "ParamBool8_Paste",
@@ -8656,11 +8656,11 @@
    },
    {
     "name": "ParamInt16_Parse",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ParamInt16_Parse.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ParamInt16_Parse.py"
    },
    {
     "name": "ParamInt16_Paste",
@@ -8672,11 +8672,11 @@
    },
    {
     "name": "ParamInt32_Parse",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ParamInt32_Parse.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ParamInt32_Parse.py"
    },
    {
     "name": "ParamQTaskNote_Size",
@@ -8736,27 +8736,27 @@
    },
    {
     "name": "ParamString16_Parse",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ParamString16_Parse.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ParamString16_Parse.py"
    },
    {
     "name": "ParamString256_Parse",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ParamString256_Parse.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ParamString256_Parse.py"
    },
    {
     "name": "ParamString32_Parse",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ParamString32_Parse.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ParamString32_Parse.py"
    },
    {
     "name": "Param_Close",
@@ -10416,11 +10416,11 @@
    },
    {
     "name": "SoundSysDef_Delete",
-    "classification": "DIFFERENTIALLY_TESTED",
-    "dedicated_file": "tests/native/test_SoundSysDef_Delete.py",
-    "ledger_status": "oracle_verified",
-    "retail_oracle_ok": true,
-    "retail_oracle_tests": "tests/native/test_SoundSysDef_Delete.py"
+    "classification": "PARTIALLY_TESTED",
+    "dedicated_file": null,
+    "ledger_status": "fault",
+    "retail_oracle_ok": false,
+    "retail_oracle_tests": "tests/native/test_sound.py"
    },
    {
     "name": "SoundSys_NewController",
@@ -10544,11 +10544,11 @@
    },
    {
     "name": "Sound_RemoveTask",
-    "classification": "DIFFERENTIALLY_TESTED",
-    "dedicated_file": "tests/native/test_Sound_RemoveTask.py",
-    "ledger_status": "oracle_verified",
-    "retail_oracle_ok": true,
-    "retail_oracle_tests": "tests/native/test_Sound_RemoveTask.py"
+    "classification": "PARTIALLY_TESTED",
+    "dedicated_file": null,
+    "ledger_status": "fault",
+    "retail_oracle_ok": false,
+    "retail_oracle_tests": "tests/native/test_sound.py"
    },
    {
     "name": "Sound_SetRate",
@@ -10600,19 +10600,19 @@
    },
    {
     "name": "SplinePathGuide_Create",
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_SplinePathGuide_Create.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_SplinePathGuide_Create.py"
+   },
+   {
+    "name": "SplinePathGuide_Delete",
     "classification": "PARTIALLY_TESTED",
     "dedicated_file": null,
     "ledger_status": "fault",
     "retail_oracle_ok": false,
     "retail_oracle_tests": "tests/native/test_anim.py"
-   },
-   {
-    "name": "SplinePathGuide_Delete",
-    "classification": "DIFFERENTIALLY_TESTED",
-    "dedicated_file": "tests/native/test_SplinePathGuide_Delete.py",
-    "ledger_status": "oracle_verified",
-    "retail_oracle_ok": true,
-    "retail_oracle_tests": "tests/native/test_SplinePathGuide_Delete.py"
    },
    {
     "name": "SplinePathGuide_GetParamTable",
@@ -11993,21 +11993,20 @@
   ]
  },
  "active_retail": {
-  "active_natives": 1693,
-  "with_passing_retail_comparison": 1439,
-  "without_passing_retail_comparison": 254,
+  "active_natives": 1694,
+  "with_passing_retail_comparison": 1444,
+  "without_passing_retail_comparison": 250,
   "without_names": [
    "AIActivate_Check",
    "AIClaim_Release",
    "AIDetection_Add",
+   "AIDetection_Remove",
    "AIDetection_Shutdown",
    "AddAmmo_Changed",
    "AddAmmo_Run",
    "Ammo_Init",
    "AnimCam_Run",
-   "AnimData_ArgCount",
    "AnimSound_Fire",
-   "AnimSound_Parse",
    "AnimTask_Close",
    "AnimTrigger_ParseConfigFile",
    "Anim_GetId",
@@ -12100,6 +12099,7 @@
    "GuardGenerator_Changed",
    "GuardGenerator_Close",
    "GuardTemplate_New",
+   "GunFlame_DeleteHandler",
    "GunHolder_Destroy",
    "Gunx2_Destroy",
    "HandiCamFilter_Delete",
@@ -12144,13 +12144,7 @@
    "Origo_Delete",
    "Palette_Free",
    "Palette_Load",
-   "ParamBool8_Parse",
    "ParamEnum_AddConstants",
-   "ParamInt16_Parse",
-   "ParamInt32_Parse",
-   "ParamString16_Parse",
-   "ParamString256_Parse",
-   "ParamString32_Parse",
    "Particle2D_Delete",
    "ParticleSystem_Delete",
    "PatrolPathCommand_Close",
@@ -12198,10 +12192,12 @@
    "SortRender_Submit",
    "SoundManager_Close",
    "SoundParams_New",
+   "SoundSysDef_Delete",
    "SoundSys_NewController",
    "SoundSys_NewDef",
    "Sound_AddTask",
-   "SplinePathGuide_Create",
+   "Sound_RemoveTask",
+   "SplinePathGuide_Delete",
    "SplinePathNode_Delete",
    "Sprite_Delete",
    "Sprite_Free",
@@ -12257,13 +12253,12 @@
   "AIActivate_Check",
   "AIClaim_Release",
   "AIDetection_Add",
+  "AIDetection_Remove",
   "AIDetection_Shutdown",
   "AddAmmo_Changed",
   "AddAmmo_Run",
   "AnimCam_Run",
-  "AnimData_ArgCount",
   "AnimSound_Fire",
-  "AnimSound_Parse",
   "AnimTask_Close",
   "AnimTrigger_ParseConfigFile",
   "Anim_GetId",
@@ -12350,6 +12345,7 @@
   "GuardGenerator_Changed",
   "GuardGenerator_Close",
   "GuardTemplate_New",
+  "GunFlame_DeleteHandler",
   "GunHolder_Destroy",
   "Gunx2_Destroy",
   "HandiCamFilter_Delete",
@@ -12392,13 +12388,7 @@
   "Origo_Delete",
   "Palette_Free",
   "Palette_Load",
-  "ParamBool8_Parse",
   "ParamEnum_AddConstants",
-  "ParamInt16_Parse",
-  "ParamInt32_Parse",
-  "ParamString16_Parse",
-  "ParamString256_Parse",
-  "ParamString32_Parse",
   "Particle2D_Delete",
   "ParticleSystem_Delete",
   "PatrolPathCommand_Close",
@@ -12442,10 +12432,12 @@
   "SortRender_Submit",
   "SoundManager_Close",
   "SoundParams_New",
+  "SoundSysDef_Delete",
   "SoundSys_NewController",
   "SoundSys_NewDef",
   "Sound_AddTask",
-  "SplinePathGuide_Create",
+  "Sound_RemoveTask",
+  "SplinePathGuide_Delete",
   "SplinePathNode_Delete",
   "Sprite_Delete",
   "Sprite_Free",
@@ -12637,60 +12629,5 @@
    "failed": 0
   }
  ],
- "absent_relative_to_base": [
-  {
-   "path": "tests/native/test_ParamBool8_Parse.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives"
-  },
-  {
-   "path": "tests/native/test_ParamInt16_Parse.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives"
-  },
-  {
-   "path": "tests/native/test_ParamInt32_Parse.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives"
-  },
-  {
-   "path": "tests/native/test_ParamString16_Parse.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives"
-  },
-  {
-   "path": "tests/native/test_ParamString256_Parse.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives"
-  },
-  {
-   "path": "tests/native/test_ParamString32_Parse.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives"
-  },
-  {
-   "path": "tests/native/test_Script_GetArgInt.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives"
-  },
-  {
-   "path": "tests/native/test_Script_GetArgString.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives"
-  },
-  {
-   "path": "tests/param_fixtures.py",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "1eee622dd fix(script): return the callee value from the two arg accessors, unblocking eight natives"
-  }
- ]
+ "absent_relative_to_base": []
 }

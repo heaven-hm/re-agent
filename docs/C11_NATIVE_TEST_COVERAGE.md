@@ -6,18 +6,18 @@ coverage ledger and the test tree.
 
 ## Summary
 
-- total_inventory: 1693
-- total_active_functions: 1693
-- oracle_verified_pending_review: 1426
+- total_inventory: 1694
+- total_active_functions: 1694
+- oracle_verified_pending_review: 1432
 - harness_identical_only: 67
-- with_python_test_evidence: 1693
-- fully_verified: 13
+- with_python_test_evidence: 1694
+- fully_verified: 9
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 13 |
-| TESTED_NOT_VERIFIED | 1493 |
-| FAILED | 187 |
+| VERIFIED | 9 |
+| TESTED_NOT_VERIFIED | 1499 |
+| FAILED | 186 |
 | BLOCKED | 0 |
 | MISSING_TEST | 0 |
 
@@ -25,14 +25,14 @@ coverage ledger and the test tree.
 
 | Counter | Value |
 |---|---:|
-| active_functions_registered | 1693 |
-| active_functions_executed | 1693 |
-| hook_entered | 11139 |
+| active_functions_registered | 1694 |
+| active_functions_executed | 1694 |
+| hook_entered | 11133 |
 | returned_ok | 4898 |
-| guest_fallback_invoked | 6241 |
+| guest_fallback_invoked | 6235 |
 | native_failed | 0 |
 | differential_mismatch | 0 |
-| trampolines_generated | 223 |
+| trampolines_generated | 224 |
 | trampolines_executed | 59 |
 | trampoline_calls | 240 |
 
@@ -41,14 +41,14 @@ reported separately from the per-function coverage classes above.
 
 ## Coverage percentages
 
-- VERIFIED: 13/1693 (0.8%)
-- TESTED_NOT_VERIFIED: 1493/1693 (88.2%)
-- FAILED: 187/1693 (11.0%)
-- BLOCKED: 0/1693 (0.0%)
-- MISSING_TEST: 0/1693 (0.0%)
+- VERIFIED: 9/1694 (0.5%)
+- TESTED_NOT_VERIFIED: 1499/1694 (88.5%)
+- FAILED: 186/1694 (11.0%)
+- BLOCKED: 0/1694 (0.0%)
+- MISSING_TEST: 0/1694 (0.0%)
 
-Denominator: the 1693 runtime-executed C11 natives in the fresh
-runtime inventory, not the 1693 registered hooks or the recovered
+Denominator: the 1694 runtime-executed C11 natives in the fresh
+runtime inventory, not the 1694 registered hooks or the recovered
 source-file count.
 
 ## Per-module coverage
@@ -57,9 +57,9 @@ source-file count.
 |---|---:|---:|---:|---:|---:|---:|
 | addammo | 4 | 0 | 3 | 1 | 0 | 0 |
 | afterburner | 1 | 0 | 1 | 0 | 0 | 0 |
-| ai | 43 | 1 | 35 | 7 | 0 | 0 |
+| ai | 43 | 0 | 35 | 8 | 0 | 0 |
 | ambientarea | 2 | 0 | 2 | 0 | 0 | 0 |
-| anim | 78 | 1 | 60 | 17 | 0 | 0 |
+| anim | 78 | 0 | 60 | 18 | 0 | 0 |
 | asm | 3 | 0 | 1 | 2 | 0 | 0 |
 | camera | 36 | 0 | 32 | 4 | 0 | 0 |
 | chunk | 5 | 0 | 5 | 0 | 0 | 0 |
@@ -128,7 +128,7 @@ source-file count.
 | physics | 25 | 0 | 19 | 6 | 0 | 0 |
 | placeexplosivetba | 3 | 0 | 3 | 0 | 0 | 0 |
 | proxmine | 1 | 0 | 1 | 0 | 0 | 0 |
-| qtask | 61 | 1 | 55 | 5 | 0 | 0 |
+| qtask | 60 | 0 | 55 | 5 | 0 | 0 |
 | radardish | 3 | 0 | 3 | 0 | 0 | 0 |
 | radio | 1 | 0 | 1 | 0 | 0 | 0 |
 | render | 98 | 0 | 89 | 9 | 0 | 0 |
@@ -137,11 +137,11 @@ source-file count.
 | scameracontrol | 1 | 0 | 1 | 0 | 0 | 0 |
 | scameralens | 2 | 0 | 2 | 0 | 0 | 0 |
 | screen | 3 | 0 | 3 | 0 | 0 | 0 |
-| script | 117 | 1 | 101 | 15 | 0 | 0 |
+| script | 119 | 3 | 107 | 9 | 0 | 0 |
 | simpointobj | 3 | 0 | 3 | 0 | 0 | 0 |
 | simpointobjgenerator | 1 | 0 | 1 | 0 | 0 | 0 |
 | sortrender | 3 | 0 | 2 | 1 | 0 | 0 |
-| sound | 82 | 2 | 73 | 7 | 0 | 0 |
+| sound | 82 | 0 | 73 | 9 | 0 | 0 |
 | sublevel | 4 | 0 | 3 | 1 | 0 | 0 |
 | sync | 4 | 0 | 4 | 0 | 0 | 0 |
 | tagitem | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -150,7 +150,7 @@ source-file count.
 | varstring | 3 | 0 | 3 | 0 | 0 | 0 |
 | vehicle | 80 | 0 | 68 | 12 | 0 | 0 |
 | virmodel | 3 | 0 | 2 | 1 | 0 | 0 |
-| weapon | 70 | 1 | 66 | 3 | 0 | 0 |
+| weapon | 70 | 0 | 66 | 4 | 0 | 0 |
 | world | 68 | 1 | 57 | 10 | 0 | 0 |
 
 ## Derivation rules
@@ -746,7 +746,7 @@ fixed derivation rules. In short:
 | `0x00476660` | `M203_Close` | `src/core/M203_Close.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_M203_Close.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x00476EA0` | `Grenade_HitHandler` | `src/weapon/Grenade_HitHandler.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Grenade_HitHandler.py,tests/native/test_weapon.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x00477030` | `Grenade_GetEvent` | `src/weapon/Grenade_GetEvent.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_weapon_accessors.py,tests/native/test_Grenade_GetEvent.py,tests/native/test_weapon.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
-| `0x004776A0` | `GunFlame_DeleteHandler` | `src/weapon/GunFlame_DeleteHandler.c` | 1 | VERIFIED | tests/native/test_GunFlame_DeleteHandler.py,tests/native/test_weapon.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
+| `0x004776A0` | `GunFlame_DeleteHandler` | `src/weapon/GunFlame_DeleteHandler.c` | 1 | FAILED | tests/native/test_weapon.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x00477BF0` | `Gun_GetType` | `src/weapon/Gun_GetType.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_weapon_accessors.py,tests/native/test_Gun_GetType.py,tests/native/test_weapon.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x00477C00` | `Gun_GetEvent0` | `src/weapon/Gun_GetEvent0.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_weapon_accessors.py,tests/native/test_Gun_GetEvent0.py,tests/native/test_weapon.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x00477C10` | `Gun_GetEvent1` | `src/weapon/Gun_GetEvent1.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_weapon_accessors.py,tests/native/test_Gun_GetEvent1.py,tests/native/test_weapon.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
@@ -829,7 +829,7 @@ fixed derivation rules. In short:
 | `0x00489620` | `AIDetection_GetEvent1` | `src/ai/AIDetection_GetEvent1.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_AIDetection_GetEvent1.py,tests/native/test_ai.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x00489630` | `AIDetection_GetEvent2` | `src/ai/AIDetection_GetEvent2.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_AIDetection_GetEvent2.py,tests/native/test_ai.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x00489680` | `AIDetection_Add` | `src/ai/AIDetection_Add.c` | 1 | FAILED | tests/native/test_ai.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
-| `0x004896A0` | `AIDetection_Remove` | `src/ai/AIDetection_Remove.c` | 1 | VERIFIED | tests/native/test_AIDetection_Remove.py,tests/native/test_ai.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
+| `0x004896A0` | `AIDetection_Remove` | `src/ai/AIDetection_Remove.c` | 1 | FAILED | tests/native/test_ai.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x00489E10` | `HumanDamage_GetZone` | `src/human/HumanDamage_GetZone.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_HumanDamage_GetZone.py,tests/native/test_human.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x00489F50` | `HumanPlayer_AnimDone` | `src/human/HumanPlayer_AnimDone.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_HumanPlayer_AnimDone.py,tests/native/test_human.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x0048A320` | `Human_EnableLook` | `src/human/Human_EnableLook.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Human_EnableLook.py,tests/native/test_human.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
@@ -1092,6 +1092,8 @@ fixed derivation rules. In short:
 | `0x004B89F0` | `Script_SetMaxArgs` | `src/script/Script_SetMaxArgs.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Script_SetMaxArgs.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004B8A00` | `Script_SetLineSize` | `src/script/Script_SetLineSize.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Script_SetLineSize.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004B8A10` | `Script_SetBreakEnabled` | `src/script/Script_SetBreakEnabled.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Script_SetBreakEnabled.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
+| `0x004B8A20` | `Script_GetArgInt` | `src/script/Script_GetArgInt.c` | 4 | VERIFIED | tests/native/test_Script_GetArgInt.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
+| `0x004B8A80` | `Script_GetArgString` | `src/script/Script_GetArgString.c` | 3 | VERIFIED | tests/native/test_Script_GetArgString.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004B8B00` | `Script_HasArg` | `src/script/Script_HasArg.c` | 8 | TESTED_NOT_VERIFIED | tests/native/test_Script_HasArg.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004BA380` | `Expr_IsLeftAssoc` | `src/script/Expr_IsLeftAssoc.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Expr_IsLeftAssoc.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004BA3D0` | `Expr_Precedence` | `src/script/Expr_Precedence.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_Expr_Precedence.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
@@ -1141,7 +1143,6 @@ fixed derivation rules. In short:
 | `0x004C1530` | `QvmDis_GetText` | `src/qtask/QvmDis_GetText.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_QvmDis_GetText.py,tests/native/test_qtask.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004C1780` | `Debug_Log` | `src/core/Debug_Log.c` | 16 | TESTED_NOT_VERIFIED | tests/native/test_Debug_Log.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004C1790` | `QTaskList_Add` | `src/qtask/QTaskList_Add.c` | 4 | TESTED_NOT_VERIFIED | tests/modules/test_qtask_handlers.py,tests/native/test_qtask.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
-| `0x004C17C0` | `QTaskList_Remove` | `src/qtask/QTaskList_Remove.c` | 13 | VERIFIED | tests/native/test_QTaskList_Remove.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004C1800` | `QTaskList_New` | `src/qtask/QTaskList_New.c` | 3 | TESTED_NOT_VERIFIED | tests/native/test_qtask.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004C1830` | `QTaskList_Free` | `src/qtask/QTaskList_Free.c` | 17 | TESTED_NOT_VERIFIED | tests/native/test_QTaskList_Free.py,tests/native/test_qtask.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004C3440` | `DynCubeObj_GetPosition` | `src/object/DynCubeObj_GetPosition.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_DynCubeObj_GetPosition.py,tests/native/test_object.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
@@ -1271,7 +1272,7 @@ fixed derivation rules. In short:
 | `0x004E5C90` | `CellMask_Enable` | `src/ai/CellMask_Enable.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_CellMask_Enable.py,tests/native/test_ai.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004E5CA0` | `CellMask_Disable` | `src/ai/CellMask_Disable.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_CellMask_Disable.py,tests/native/test_ai.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004E5EA0` | `QCube_FreeTables` | `src/object/QCube_FreeTables.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_QCube_FreeTables.py,tests/native/test_object.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
-| `0x004E5F50` | `SoundSysDef_Delete` | `src/sound/SoundSysDef_Delete.c` | 1 | VERIFIED | tests/native/test_SoundSysDef_Delete.py,tests/native/test_sound.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
+| `0x004E5F50` | `SoundSysDef_Delete` | `src/sound/SoundSysDef_Delete.c` | 1 | FAILED | tests/native/test_sound.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004E6030` | `Sound_SetRate` | `src/sound/Sound_SetRate.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Sound_SetRate.py,tests/native/test_sound.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004E6050` | `Sound_GetRate` | `src/sound/Sound_GetRate.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Sound_GetRate.py,tests/native/test_sound.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004E6290` | `SoundInst_Push` | `src/sound/SoundInst_Push.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_SoundInst_Push.py,tests/native/test_sound.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
@@ -1291,7 +1292,7 @@ fixed derivation rules. In short:
 | `0x004E6730` | `Sound_GetStopEvent` | `src/sound/Sound_GetStopEvent.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Sound_GetStopEvent.py,tests/native/test_sound.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004E6AB0` | `SoundParams_New` | `src/sound/SoundParams_New.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_sound.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004E6D20` | `Sound_AddTask` | `src/sound/Sound_AddTask.c` | 1 | FAILED | tests/native/test_sound.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
-| `0x004E6D40` | `Sound_RemoveTask` | `src/sound/Sound_RemoveTask.c` | 4 | VERIFIED | tests/native/test_Sound_RemoveTask.py,tests/native/test_sound.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
+| `0x004E6D40` | `Sound_RemoveTask` | `src/sound/Sound_RemoveTask.c` | 4 | FAILED | tests/native/test_sound.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004E6D60` | `SoundHandle_Play` | `src/sound/SoundHandle_Play.c` | 3 | TESTED_NOT_VERIFIED | tests/native/test_SoundHandle_Play.py,tests/native/test_sound.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004E6FA0` | `SoundHandle_IsPlaying` | `src/sound/SoundHandle_IsPlaying.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_SoundHandle_IsPlaying.py,tests/native/test_sound.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_new_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004E7330` | `Sound_GetTasks` | `src/sound/Sound_GetTasks.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_sound_handlers.py,tests/native/test_Sound_GetTasks.py,tests/native/test_sound.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
@@ -1422,20 +1423,20 @@ fixed derivation rules. In short:
 | `0x004F0060` | `ParamReal64x3_Copy` | `src/script/ParamReal64x3_Copy.c` | 1 | TESTED_NOT_VERIFIED | tests/modules/test_script_param_ops.py,tests/native/test_ParamReal64x3_Copy.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py,tests/test_us_catalog_guest_parity.py,tests/test_us_verified_igire.py |
 | `0x004F0080` | `ParamReal64x3_Paste` | `src/script/ParamReal64x3_Paste.c` | 1 | TESTED_NOT_VERIFIED | tests/modules/test_script_param_ops.py,tests/native/test_ParamReal64x3_Paste.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py,tests/test_us_catalog_guest_parity.py,tests/test_us_verified_igire.py |
 | `0x004F00A0` | `ParamReal64x3_Size` | `src/script/ParamReal64x3_Size.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_script_param_ops.py,tests/native/test_ParamReal64x3_Size.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
-| `0x004F00B0` | `ParamInt32_Parse` | `src/script/ParamInt32_Parse.c` | 1 | FAILED | tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
-| `0x004F0110` | `ParamInt16_Parse` | `src/script/ParamInt16_Parse.c` | 1 | FAILED | tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
+| `0x004F00B0` | `ParamInt32_Parse` | `src/script/ParamInt32_Parse.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_ParamInt32_Parse.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
+| `0x004F0110` | `ParamInt16_Parse` | `src/script/ParamInt16_Parse.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_ParamInt16_Parse.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F0170` | `ParamInt16_Copy` | `src/script/ParamInt16_Copy.c` | 1 | TESTED_NOT_VERIFIED | tests/modules/test_script_param_ops.py,tests/native/test_ParamInt16_Copy.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F0190` | `ParamInt16_Paste` | `src/script/ParamInt16_Paste.c` | 1 | TESTED_NOT_VERIFIED | tests/modules/test_script_param_ops.py,tests/native/test_ParamInt16_Paste.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F01B0` | `ParamInt16_Size` | `src/script/ParamInt16_Size.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_script_param_ops.py,tests/native/test_ParamInt16_Size.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F0270` | `ParamVarString_Copy` | `src/script/ParamVarString_Copy.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_ParamVarString_Copy.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py,tests/test_us_catalog_guest_parity.py,tests/test_us_verified_igire.py |
 | `0x004F02B0` | `ParamVarString_Paste` | `src/script/ParamVarString_Paste.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_ParamVarString_Paste.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py,tests/test_us_catalog_guest_parity.py,tests/test_us_verified_igire.py |
 | `0x004F0320` | `ParamVarString_Size` | `src/script/ParamVarString_Size.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_ParamVarString_Size.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py,tests/test_us_catalog_guest_parity.py,tests/test_us_verified_igire.py |
-| `0x004F0350` | `ParamString16_Parse` | `src/script/ParamString16_Parse.c` | 1 | FAILED | tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
+| `0x004F0350` | `ParamString16_Parse` | `src/script/ParamString16_Parse.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_ParamString16_Parse.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F0380` | `ParamString_Size` | `src/script/ParamString_Size.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_ParamString_Size.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_new_active_functions.py,tests/test_unicorn_parity.py |
-| `0x004F03A0` | `ParamString32_Parse` | `src/script/ParamString32_Parse.c` | 1 | FAILED | tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
+| `0x004F03A0` | `ParamString32_Parse` | `src/script/ParamString32_Parse.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_ParamString32_Parse.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F03D0` | `ParamString_Paste` | `src/script/ParamString_Paste.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_ParamString_Paste.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py,tests/test_us_catalog_guest_parity.py,tests/test_us_verified_igire.py |
-| `0x004F0400` | `ParamString256_Parse` | `src/script/ParamString256_Parse.c` | 1 | FAILED | tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
-| `0x004F0500` | `ParamBool8_Parse` | `src/script/ParamBool8_Parse.c` | 1 | FAILED | tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
+| `0x004F0400` | `ParamString256_Parse` | `src/script/ParamString256_Parse.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_ParamString256_Parse.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
+| `0x004F0500` | `ParamBool8_Parse` | `src/script/ParamBool8_Parse.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_ParamBool8_Parse.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F0560` | `ParamBool8_Copy` | `src/script/ParamBool8_Copy.c` | 1 | TESTED_NOT_VERIFIED | tests/modules/test_script_param_ops.py,tests/native/test_ParamBool8_Copy.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F0570` | `ParamBool8_Paste` | `src/script/ParamBool8_Paste.c` | 1 | TESTED_NOT_VERIFIED | tests/modules/test_script_param_ops.py,tests/native/test_ParamBool8_Paste.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F0600` | `Level_Create` | `src/core/Level_Create.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Level_Create.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
@@ -1754,7 +1755,7 @@ fixed derivation rules. In short:
 | `0x0051A240` | `SplinePath_Create` | `src/anim/SplinePath_Create.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_SplinePath_Create.py,tests/native/test_anim.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py,tests/test_us_catalog_guest_parity.py,tests/test_us_verified_igire.py |
 | `0x0051A260` | `SplinePath_Close` | `src/anim/SplinePath_Close.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_SplinePath_Close.py,tests/native/test_anim.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x0051AE50` | `SplinePathGuide_Create` | `src/anim/SplinePathGuide_Create.c` | 1 | FAILED | tests/native/test_anim.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
-| `0x0051AE90` | `SplinePathGuide_Delete` | `src/anim/SplinePathGuide_Delete.c` | 1 | VERIFIED | tests/native/test_SplinePathGuide_Delete.py,tests/native/test_anim.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
+| `0x0051AE90` | `SplinePathGuide_Delete` | `src/anim/SplinePathGuide_Delete.c` | 1 | FAILED | tests/native/test_anim.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x0051B390` | `SplinePathGuide_GetParamTable` | `src/anim/SplinePathGuide_GetParamTable.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_SplinePathGuide_GetParamTable.py,tests/native/test_anim.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x0051B4B0` | `AnimSound_Parse` | `src/anim/AnimSound_Parse.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_anim.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x0051B4E0` | `AnimSound_GetSize` | `src/anim/AnimSound_GetSize.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_AnimSound_GetSize.py,tests/native/test_anim.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
