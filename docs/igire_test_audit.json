@@ -2,18 +2,18 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "b7cd77155c4c6769007f0d32fdf892cf5898ad68",
-  "branch": "HEAD",
-  "describe": "b7cd77155 Merge origin/develop into feat/c11-independent-review",
-  "base": "03a353f4f325d83ff37b0846fa0a95ce7796466d",
-  "develop": "03a353f4f325d83ff37b0846fa0a95ce7796466d"
+  "head": "c6de94143cbddc4328e0eb23932fb4e8d4d3c86a",
+  "branch": "feat/menu-computer-differential-batch1",
+  "describe": "c6de94143 Merge remote-tracking branch 'origin/develop' into feat/menu-computer-differential-batch1",
+  "base": "2b4a878191f52a8e5cc362dc53e8692325ac6ed1",
+  "develop": "2b4a878191f52a8e5cc362dc53e8692325ac6ed1"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
   "coverage_json": "build/reports/diff_function_coverage.json",
   "junit_xml": "build/reports/junit.xml",
   "coverage_ledger_present": true,
-  "junit_present": false
+  "junit_present": true
  },
  "scope": {
   "active_natives": 1692,
@@ -22,13 +22,19 @@
   "manifest_unique_addresses": 183,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 1535,
+  "native_test_files": 1545,
   "module_test_files": 60,
-  "runtime_test_files": 45,
-  "test_modules_total": 1640,
-  "test_modules_reaching_oracle": 1608
+  "runtime_test_files": 47,
+  "test_modules_total": 1652,
+  "test_modules_reaching_oracle": 1619
  },
- "suite": null,
+ "suite": {
+  "modules": 1656,
+  "passed": 7273,
+  "failed": 0,
+  "skipped": 1477,
+  "total": 8750
+ },
  "verified_manifest": {
   "rows": [
    {
@@ -2051,12 +2057,12 @@
  },
  "targets": {
   "count": 1102,
-  "with_passing_retail_comparison": 847,
-  "without_passing_retail_comparison": 255,
-  "without_dedicated_test_file": 272,
+  "with_passing_retail_comparison": 855,
+  "without_passing_retail_comparison": 247,
+  "without_dedicated_test_file": 264,
   "classes": {
-   "PARTIALLY_TESTED": 253,
-   "DIFFERENTIALLY_TESTED": 847,
+   "PARTIALLY_TESTED": 245,
+   "DIFFERENTIALLY_TESTED": 855,
    "NO_TEST": 2
   },
   "gap_names": [
@@ -2104,18 +2110,10 @@
    "ComputerHilight_Delete",
    "ComputerLimit_Close",
    "ComputerLog_New",
-   "ComputerLog_OnTab",
    "ComputerMap_New",
-   "ComputerMap_OnTab",
-   "ComputerMenu_GetButtons",
-   "ComputerMenu_GetPanel",
-   "ComputerMenu_GetPressed",
-   "ComputerMenu_SetPanel",
-   "ComputerMenu_SetScreen",
    "ComputerObjective_Changed",
    "ComputerObjective_Close",
    "ComputerObjectives_New",
-   "ComputerObjectives_OnTab",
    "Computer_Delete",
    "ConditionalContainer_Changed",
    "ConditionalContainer_Close",
@@ -2438,19 +2436,27 @@
    "ComputerLimit_Get",
    "ComputerLimit_GetParams",
    "ComputerLog_OnScroll",
+   "ComputerLog_OnTab",
    "ComputerLog_Shutdown",
    "ComputerMap_Get",
    "ComputerMap_OnStatus",
+   "ComputerMap_OnTab",
    "ComputerMap_SetStartTask",
    "ComputerMap_Shutdown",
    "ComputerMenu_Get",
    "ComputerMenu_Get2",
+   "ComputerMenu_GetButtons",
+   "ComputerMenu_GetPanel",
+   "ComputerMenu_GetPressed",
+   "ComputerMenu_SetPanel",
+   "ComputerMenu_SetScreen",
    "ComputerMenu_Shutdown",
    "ComputerObjective_Create",
    "ComputerObjective_Delete",
    "ComputerObjective_Get",
    "ComputerObjective_GetParams",
    "ComputerObjectives_OnSelect",
+   "ComputerObjectives_OnTab",
    "ComputerObjectives_Shutdown",
    "ComputerStartup_SetCallback",
    "ComputerStartup_Start",
@@ -4442,11 +4448,11 @@
    },
    {
     "name": "ComputerLog_OnTab",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_menu.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ComputerLog_OnTab.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ComputerLog_OnTab.py"
    },
    {
     "name": "ComputerLog_Shutdown",
@@ -4482,11 +4488,11 @@
    },
    {
     "name": "ComputerMap_OnTab",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_menu.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ComputerMap_OnTab.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ComputerMap_OnTab.py"
    },
    {
     "name": "ComputerMap_SetStartTask",
@@ -4522,43 +4528,43 @@
    },
    {
     "name": "ComputerMenu_GetButtons",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_menu.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ComputerMenu_GetButtons.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ComputerMenu_GetButtons.py"
    },
    {
     "name": "ComputerMenu_GetPanel",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_menu.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ComputerMenu_GetPanel.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ComputerMenu_GetPanel.py"
    },
    {
     "name": "ComputerMenu_GetPressed",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_menu.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ComputerMenu_GetPressed.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ComputerMenu_GetPressed.py"
    },
    {
     "name": "ComputerMenu_SetPanel",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_menu.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ComputerMenu_SetPanel.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ComputerMenu_SetPanel.py"
    },
    {
     "name": "ComputerMenu_SetScreen",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_menu.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ComputerMenu_SetScreen.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ComputerMenu_SetScreen.py"
    },
    {
     "name": "ComputerMenu_Shutdown",
@@ -4634,11 +4640,11 @@
    },
    {
     "name": "ComputerObjectives_OnTab",
-    "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_menu.py"
+    "classification": "DIFFERENTIALLY_TESTED",
+    "dedicated_file": "tests/native/test_ComputerObjectives_OnTab.py",
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
+    "retail_oracle_tests": "tests/native/test_ComputerObjectives_OnTab.py"
    },
    {
     "name": "ComputerObjectives_Shutdown",
@@ -11988,8 +11994,8 @@
  },
  "active_retail": {
   "active_natives": 1692,
-  "with_passing_retail_comparison": 1425,
-  "without_passing_retail_comparison": 267,
+  "with_passing_retail_comparison": 1433,
+  "without_passing_retail_comparison": 259,
   "without_names": [
    "AIActivate_Check",
    "AIClaim_Release",
@@ -12036,18 +12042,10 @@
    "ComputerHilight_Delete",
    "ComputerLimit_Close",
    "ComputerLog_New",
-   "ComputerLog_OnTab",
    "ComputerMap_New",
-   "ComputerMap_OnTab",
-   "ComputerMenu_GetButtons",
-   "ComputerMenu_GetPanel",
-   "ComputerMenu_GetPressed",
-   "ComputerMenu_SetPanel",
-   "ComputerMenu_SetScreen",
    "ComputerObjective_Changed",
    "ComputerObjective_Close",
    "ComputerObjectives_New",
-   "ComputerObjectives_OnTab",
    "Computer_Delete",
    "ConditionalContainer_Changed",
    "ConditionalContainer_Close",
@@ -12301,18 +12299,10 @@
   "ComputerHilight_Delete",
   "ComputerLimit_Close",
   "ComputerLog_New",
-  "ComputerLog_OnTab",
   "ComputerMap_New",
-  "ComputerMap_OnTab",
-  "ComputerMenu_GetButtons",
-  "ComputerMenu_GetPanel",
-  "ComputerMenu_GetPressed",
-  "ComputerMenu_SetPanel",
-  "ComputerMenu_SetScreen",
   "ComputerObjective_Changed",
   "ComputerObjective_Close",
   "ComputerObjectives_New",
-  "ComputerObjectives_OnTab",
   "Computer_Delete",
   "ConditionalContainer_Changed",
   "ConditionalContainer_Close",
@@ -12517,6 +12507,145 @@
   "Wire_DrawIcon",
   "crt_remove"
  ],
- "oracle_free_pass_classes": [],
+ "oracle_free_pass_classes": [
+  {
+   "module": "tests/test_us_catalog_guest_parity.py",
+   "passed": 73,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_method_logging.py",
+   "passed": 12,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_c11_native_coverage.py",
+   "passed": 9,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_coverage_registry.py",
+   "passed": 7,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_harness_ret_mask.py",
+   "passed": 7,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_independent_review.py",
+   "passed": 7,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/native/test_ParamVarString_Paste.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_live_run_harness.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_leaf_dispatch.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_leaf_dispatch_appcontext.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_leaf_dispatch_batch2.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_leaf_dispatch_batch3.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_leaf_dispatch_batch5.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_trace.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_instrumentation.py",
+   "passed": 4,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_boot_sentinels.py",
+   "passed": 3,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_generated_retail_sha.py",
+   "passed": 3,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_inventory.py",
+   "passed": 3,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_verified_native_manifest_coverage.py",
+   "passed": 3,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_virmodel_stride.py",
+   "passed": 2,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/native/test_AppContext_IsActive_strict_native.py",
+   "passed": 1,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_leaf_dispatch_batch4.py",
+   "passed": 1,
+   "skipped": 5,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_scripted_input.py",
+   "passed": 1,
+   "skipped": 0,
+   "failed": 0
+  }
+ ],
  "absent_relative_to_base": []
 }

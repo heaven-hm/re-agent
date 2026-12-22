@@ -2,12 +2,12 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "summary": {
   "count": 1102,
-  "with_passing_retail_comparison": 847,
-  "without_passing_retail_comparison": 255,
-  "without_dedicated_test_file": 272,
+  "with_passing_retail_comparison": 855,
+  "without_passing_retail_comparison": 247,
+  "without_dedicated_test_file": 264,
   "classes": {
-   "PARTIALLY_TESTED": 253,
-   "DIFFERENTIALLY_TESTED": 847,
+   "PARTIALLY_TESTED": 245,
+   "DIFFERENTIALLY_TESTED": 855,
    "NO_TEST": 2
   }
  },
@@ -1127,10 +1127,10 @@
   },
   {
    "name": "ComputerLog_OnTab",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_menu.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ComputerLog_OnTab.py"
   },
   {
    "name": "ComputerLog_Shutdown",
@@ -1162,10 +1162,10 @@
   },
   {
    "name": "ComputerMap_OnTab",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_menu.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ComputerMap_OnTab.py"
   },
   {
    "name": "ComputerMap_SetStartTask",
@@ -1197,38 +1197,38 @@
   },
   {
    "name": "ComputerMenu_GetButtons",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_menu.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ComputerMenu_GetButtons.py"
   },
   {
    "name": "ComputerMenu_GetPanel",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_menu.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ComputerMenu_GetPanel.py"
   },
   {
    "name": "ComputerMenu_GetPressed",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_menu.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ComputerMenu_GetPressed.py"
   },
   {
    "name": "ComputerMenu_SetPanel",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_menu.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ComputerMenu_SetPanel.py"
   },
   {
    "name": "ComputerMenu_SetScreen",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_menu.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ComputerMenu_SetScreen.py"
   },
   {
    "name": "ComputerMenu_Shutdown",
@@ -1295,10 +1295,10 @@
   },
   {
    "name": "ComputerObjectives_OnTab",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_menu.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ComputerObjectives_OnTab.py"
   },
   {
    "name": "ComputerObjectives_Shutdown",
