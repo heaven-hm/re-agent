@@ -87139,6 +87139,73 @@
    "status": "INSUFFICIENT_EVIDENCE"
   },
   {
+   "symbol": "PolyList_Delete",
+   "address": "0x0049A350",
+   "module": "render",
+   "source": "src/render/PolyList_Delete.c",
+   "signature": "void PolyList_Delete(PolyList * polyList)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_PolyList_Delete.py::test_PolyList_Delete_unlinks_and_drops_the_ref"
+   ],
+   "test_files": [
+    "tests/native/test_PolyList_Delete.py"
+   ],
+   "disassembly": "0x0049A350: push esi; mov esi,[esp+8] (polyList); mov eax,[esi+0xa8]; test eax,eax; je 0x49A36E; mov eax,[esi+0x68]; push 0; push esi; push eax; call DynCube_ListRemove(0x4C6840); add esp,0xc; mov esi,[esi+0xb4]; test esi,esi; je 0x49A381; push esi; call TaskRef_Remove(0x401B20); add esp,4; pop esi; ret",
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "eflags": false
+   },
+   "dependencies": {
+    "DynCube_ListRemove": "active native (0x004C6840), executed for real on our side because fakes only reach guest dispatch. It reads [terrain+0x54]/[terrain+0x58] and writes [terrain + list*4 + 0xd1c], so the fixture supplies a real terrain object and zero object links; unlinking is a dependency, not the behaviour under test (AGENTS.md section 5.4).",
+    "TaskRef_Remove": "active native (0x00401B20); it keys its registry by the pointer-slot address, so the fixture seeds 0x00567C38/3C/40/48/4C through tests/fixtures/task_ref.py. Reference counting is a dependency, not the behaviour under test."
+   },
+   "defect_fixed": "none: the recovered body already matches the retail instructions",
+   "prior_test_vacuity": "The previous test for this native allocated one zeroed 256-byte buffer, set no watch and asserted nothing; both branches gate on fields at +0xa8 and +0xb4, so neither ran and the test passed even with the body replaced by an unconditional return. This record replaces it with one that seeds both fields and asserts the writes.",
+   "mutations": [
+    {
+     "body": "return; as the first statement (empty body)",
+     "observed": "mem@00567C40(src=00000001, retail=00000000) - the task-reference registry never drops",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "the +0xa8 gate read as +0xb0",
+     "observed": "mem@02000D2C(src=DEADBEEF, retail=00000000) - the terrain list slot keeps its poison, so the unlink never ran",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "reviewer": null,
+    "accepted": false,
+    "review_pending": true,
+    "note": "implemented and measured by Particle-1 (Capy agent, gate lane); per AGENTS.md section 11 an implementation agent cannot approve its own function, so this record carries the differential and mutation evidence and waits for independent review before it is called VERIFIED",
+    "reviewed_at": "2026-12-22",
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0049A350 with the same poly list and terrain objects; the same call is compared against the recompiled guest body through igi1 DIFF",
+    "fixture_provenance": "tests/native/test_PolyList_Delete.py declares a 0xC00-byte poly list with +0xa8 set, +0x68 pointing at a 0xE00-byte terrain and +0xb4 holding a task reference, through tests/fixtures/guest_layout.py, and seeds the task-reference registry with tests/fixtures/task_ref.py; the terrain list slot at +0xd1c is poisoned before the call so the unlink write is observable",
+    "observables": [
+     "eax against retail (ret_mask 0xffffffff)",
+     "the terrain list slot at terrain+0xd1c",
+     "the reference field at polyList+0xb4 (retail leaves it alone)",
+     "the task-reference registry live count",
+     "the object and terrain buffers through the harness comparison"
+    ],
+    "side_effects": [
+     "DynCube_ListRemove on (terrain, polyList, 0)",
+     "TaskRef_Remove on the reference"
+    ],
+    "limitations": [
+     "The object's own +0x54/+0x58 links are zero in the fixture, so the unlink takes the terrain-slot path; the neighbour-relinking path of DynCube_ListRemove is not exercised here.",
+     "Only the terrain slot, the reference field and the registry count are asserted directly; the rest of the two objects is compared through the harness buffer comparison."
+    ]
+   },
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
    "symbol": "PolyList_SetUnusedMode",
    "address": "0x0049A510",
    "module": "render",
