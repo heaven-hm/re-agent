@@ -98,16 +98,20 @@ jobs:
           diff_args=()
           gate_reason=""
           # A push to develop is judged by *develop's own previous rules* (HEAD^1), not by
-          # main. The gate tree and the diff base are two different things and this step
-          # had them share one variable: main is far behind develop, so the self-test step
-          # could not find tests/test_igi_verify_gate.py in the tree it was told to run from
-          # and every develop push went red (reproduced on 51166917688). The change set
-          # stays defined against main, which is what a develop push is reviewed as.
+          # main, and its change set is the same commit. The gate tree and the diff base are
+          # two different things this step had sharing one variable, and main is far behind
+          # develop, so both were wrong for a develop push:
+          #   * the self-test step could not find tests/test_igi_verify_gate.py in main's tree
+          #     (51166917688);
+          #   * and once that was fixed, diffing develop against main reported 381 changed
+          #     natives and 227 gaps in a push that changed three files (51171627611) --
+          #     develop's whole backlog read as this push's doing.
+          # The previous head is the only base for which "what this push changed" is true.
           if [ "$EVENT_NAME" = "push" ] && [ "$branch" = "develop" ]; then
             gate_commit="$(git rev-parse --verify --quiet 'HEAD^1')" || gate_commit=""
             if [ -n "$gate_commit" ]; then
-              gate_reason="push to develop: the rules in force before this push"
-              diff_args=(--base-ref "origin/main")
+              gate_reason="push to develop: the rules and the change set are both the previous head"
+              diff_args=(--base-ref "$gate_commit")
             fi
           fi
           if [ -z "$gate_commit" ] && [ -n "$base_branch" ] \
