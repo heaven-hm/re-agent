@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** detached HEAD at `1d63ad1e2` - 1d63ad1e2 Merge origin/develop into feat/igire-test-integration (PR #43)
-**Integration base:** `origin/develop` at `da468593c` (merge-base `da468593c`)
+**Branch:** detached HEAD at `b7cd77155` - b7cd77155 Merge origin/develop into feat/c11-independent-review
+**Integration base:** `origin/develop` at `03a353f4f` (merge-base `03a353f4f`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -16,13 +16,8 @@
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
 | `tests/native/test_*.py` files | 1535 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
-| `tests/test_*.py` files | 44 | tree |
-| Test modules reaching the retail oracle | 1608 of 1639 | static scan of oracle entry points |
-
-### Last full-suite session
-
-- `8690` cases: **7214 passed**, 0 failed, 1476 skipped (1643 modules).
-- Source: `--junit-xml` report of the run recorded in `reports/PROJ-5.md`.
+| `tests/test_*.py` files | 45 | tree |
+| Test modules reaching the retail oracle | 1608 of 1640 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -61,29 +56,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
-| Module | passed | skipped | failed |
-|---|---:|---:|---:|
-| `tests/test_us_catalog_guest_parity.py` | 73 | 0 | 0 |
-| `tests/test_native_method_logging.py` | 12 | 0 | 0 |
-| `tests/test_coverage_registry.py` | 7 | 0 | 0 |
-| `tests/test_harness_ret_mask.py` | 7 | 0 | 0 |
-| `tests/native/test_ParamVarString_Paste.py` | 6 | 0 | 0 |
-| `tests/test_c11_native_coverage.py` | 6 | 0 | 0 |
-| `tests/test_live_run_harness.py` | 6 | 0 | 0 |
-| `tests/test_native_leaf_dispatch.py` | 6 | 0 | 0 |
-| `tests/test_native_leaf_dispatch_appcontext.py` | 6 | 0 | 0 |
-| `tests/test_native_leaf_dispatch_batch2.py` | 6 | 0 | 0 |
-| `tests/test_native_leaf_dispatch_batch3.py` | 6 | 0 | 0 |
-| `tests/test_native_leaf_dispatch_batch5.py` | 6 | 0 | 0 |
-| `tests/test_native_trace.py` | 6 | 0 | 0 |
-| `tests/test_native_instrumentation.py` | 4 | 0 | 0 |
-| `tests/test_boot_sentinels.py` | 3 | 0 | 0 |
-| `tests/test_native_inventory.py` | 3 | 0 | 0 |
-| `tests/test_verified_native_manifest_coverage.py` | 3 | 0 | 0 |
-| `tests/test_virmodel_stride.py` | 2 | 0 | 0 |
-| `tests/native/test_AppContext_IsActive_strict_native.py` | 1 | 0 | 0 |
-| `tests/test_native_leaf_dispatch_batch4.py` | 1 | 5 | 0 |
-| `tests/test_scripted_input.py` | 1 | 0 | 0 |
+_No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xml` and regenerate to populate this table._
 
 4. **`src_fault_signal_14` flake.** `runtime/src/difftest.c:264` arms a 30 ms `arm_watchdog_ms(30)` watchdog around the differential pair. A slow host can trip it and surface as `src_fault_signal_14`, which the ledger classifies as a src fault. It is a harness timing artifact, not a native defect; the file belongs to the AppMain lane (#23) and is recorded here, not modified.
 
@@ -94,10 +67,10 @@ None: every test file that exists on the integration base exists here too (measu
 
 | Directory | modules | with test functions | reaching retail oracle |
 |---|---:|---:|---:|
-| `(root)` | 44 | 44 | 21 |
+| `(root)` | 45 | 45 | 21 |
 | `modules` | 60 | 60 | 60 |
 | `native` | 1535 | 1535 | 1527 |
-| **total** | **1639** | **1639** | **1608** |
+| **total** | **1640** | **1640** | **1608** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -1707,6 +1680,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/test_coverage_registry.py` | 7 | 7 | no |
 | `tests/test_harness_ret_mask.py` | 5 | 7 | no |
 | `tests/test_igire_assist.py` | 2 | 2 | yes |
+| `tests/test_independent_review.py` | 7 | 7 | no |
 | `tests/test_live_engine_boot.py` | 1 | 1 | yes |
 | `tests/test_live_run_harness.py` | 6 | 6 | no |
 | `tests/test_modules_igire_style.py` | 4 | 4 | yes |

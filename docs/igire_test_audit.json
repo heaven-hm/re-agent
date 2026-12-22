@@ -2,18 +2,18 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "1d63ad1e2a068bc37b55251c1287cb9f9ea28b7e",
+  "head": "b7cd77155c4c6769007f0d32fdf892cf5898ad68",
   "branch": "HEAD",
-  "describe": "1d63ad1e2 Merge origin/develop into feat/igire-test-integration (PR #43)",
-  "base": "da468593c4f39963a8ade237dbf24c32517e29b0",
-  "develop": "da468593c4f39963a8ade237dbf24c32517e29b0"
+  "describe": "b7cd77155 Merge origin/develop into feat/c11-independent-review",
+  "base": "03a353f4f325d83ff37b0846fa0a95ce7796466d",
+  "develop": "03a353f4f325d83ff37b0846fa0a95ce7796466d"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
   "coverage_json": "build/reports/diff_function_coverage.json",
   "junit_xml": "build/reports/junit.xml",
   "coverage_ledger_present": true,
-  "junit_present": true
+  "junit_present": false
  },
  "scope": {
   "active_natives": 1692,
@@ -24,17 +24,11 @@
   "targets": 1102,
   "native_test_files": 1535,
   "module_test_files": 60,
-  "runtime_test_files": 44,
-  "test_modules_total": 1639,
+  "runtime_test_files": 45,
+  "test_modules_total": 1640,
   "test_modules_reaching_oracle": 1608
  },
- "suite": {
-  "modules": 1643,
-  "passed": 7214,
-  "failed": 0,
-  "skipped": 1476,
-  "total": 8690
- },
+ "suite": null,
  "verified_manifest": {
   "rows": [
    {
@@ -12523,133 +12517,6 @@
   "Wire_DrawIcon",
   "crt_remove"
  ],
- "oracle_free_pass_classes": [
-  {
-   "module": "tests/test_us_catalog_guest_parity.py",
-   "passed": 73,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_native_method_logging.py",
-   "passed": 12,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_coverage_registry.py",
-   "passed": 7,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_harness_ret_mask.py",
-   "passed": 7,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/native/test_ParamVarString_Paste.py",
-   "passed": 6,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_c11_native_coverage.py",
-   "passed": 6,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_live_run_harness.py",
-   "passed": 6,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_native_leaf_dispatch.py",
-   "passed": 6,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_native_leaf_dispatch_appcontext.py",
-   "passed": 6,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_native_leaf_dispatch_batch2.py",
-   "passed": 6,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_native_leaf_dispatch_batch3.py",
-   "passed": 6,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_native_leaf_dispatch_batch5.py",
-   "passed": 6,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_native_trace.py",
-   "passed": 6,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_native_instrumentation.py",
-   "passed": 4,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_boot_sentinels.py",
-   "passed": 3,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_native_inventory.py",
-   "passed": 3,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_verified_native_manifest_coverage.py",
-   "passed": 3,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_virmodel_stride.py",
-   "passed": 2,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/native/test_AppContext_IsActive_strict_native.py",
-   "passed": 1,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_native_leaf_dispatch_batch4.py",
-   "passed": 1,
-   "skipped": 5,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_scripted_input.py",
-   "passed": 1,
-   "skipped": 0,
-   "failed": 0
-  }
- ],
+ "oracle_free_pass_classes": [],
  "absent_relative_to_base": []
 }

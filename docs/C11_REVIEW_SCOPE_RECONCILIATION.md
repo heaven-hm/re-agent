@@ -1,4 +1,27 @@
-# Review scope reconciliation: 1169 vs 1167 runtime-executed natives
+# Review scope reconciliation
+
+## Current state (PR #42 merged with develop `03a353f4f`)
+
+The review inventory is no longer the 1,167/1,169 snapshots described below.
+After PR #43 merged, the active native set generated from the retail `IGI.EXE`
+is **1,692** functions, and the differential ledger records:
+
+| Set | Count |
+|---|---:|
+| Active C11 natives (denominator) | 1,692 |
+| With retail-oracle evidence (`oracle_verified`) | 1,425 |
+| Harness-identical only (no oracle comparison) | 68 |
+| Faulted on synthetic input (`fault`) | 199 |
+| Mismatch | 0 |
+| Not tested | 0 |
+
+`docs/C11_NATIVE_INDEPENDENT_REVIEW.md` and `docs/c11_native_independent_review.json`
+are generated from those numbers; the 1,167 figures below are a historical
+record of the PR #41 review scope and are not current.
+
+---
+
+# Historical record: 1169 vs 1167 runtime-executed natives
 
 The runtime inventory is a snapshot of one hybrid game session and is not
 deterministic. Two reports were published on PR #41:
