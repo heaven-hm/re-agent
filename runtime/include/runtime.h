@@ -30,6 +30,7 @@ extern uint32_t g_guest_mem_size;
 
 void mem_init(void);
 uint32_t mem_heap_limit(void);
+uint32_t heap_high_water_mark(void);
 
 /* Host-side allocator state (heap free lists, scratch pointer) for differential
  * checks that run a guest function twice from the same guest memory image. */
