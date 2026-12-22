@@ -1,21 +1,53 @@
-"""Dedicated test for BandFilter_AddNoise (retail VA 0x004A2720).
+"""Dedicated record for ``BandFilter_AddNoise`` (``src/fx/BandFilter_AddNoise.c``).
 
-The recovered body is not compiled into the bridge: the source bridge rejects it at the
-`uses-x87` stage, so there is no active native to compare and no retail differential can
-exist today. This file therefore does two things: it skips with the reason while the
-native is inactive, and it runs the retail oracle through `h.check` the moment the bridge
-accepts the body - which is when the BLOCKED record in `docs/US_VERIFIED_BLOCKED.md` has
-to be replaced by a VERIFIED one. It never asserts a comparison it did not make.
+This native is not active: the source bridge rejects it at the ``uses-x87`` stage, so no
+differential comparison of its C11 body against the retail x86 is possible. Its honest
+status is BLOCKED, recorded in ``docs/US_VERIFIED_BLOCKED.md``.
+
+This file is a **tripwire, not evidence**: it is not a differential test and proves
+nothing about retail behaviour. It pins two facts about
+this one function so neither can drift silently:
+
+  1. the BLOCKED record still exists, and the function is not simultaneously claimed as
+     verified in a manifest;
+  2. the recovered body still has no unsigned pointer rewind -- the defect the sweep
+     fixed -- which is a property of this file, not a copy of the ledger.
 """
 from __future__ import annotations
 
-import pytest
+import re
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+BLOCKED = REPO_ROOT / "docs" / "US_VERIFIED_BLOCKED.md"
+SOURCE = REPO_ROOT / "src/fx/BandFilter_AddNoise.c"
+NAME = "BandFilter_AddNoise"
+REWIND = re.compile(r"\+\s*-[A-Za-z_]\w*")
+MANIFESTS = (
+    "tools/us_verified_catalog.txt",
+    "tools/us_verified_native_batch.txt",
+    "tools/x87_verified_functions.txt",
+)
 
 
-def test_BandFilter_AddNoise(h) -> None:
-    if not h.emu.has_func("BandFilter_AddNoise"):
-        pytest.skip(
-            "BandFilter_AddNoise has no active native: the source bridge rejects its body at the "
-            "`uses-x87` stage, recorded BLOCKED in docs/US_VERIFIED_BLOCKED.md"
-        )
-    h.check("BandFilter_AddNoise", [0x00B00000])
+def test_BandFilter_AddNoise_is_recorded_blocked_and_rewind_free() -> None:
+    assert BLOCKED.is_file(), f"{BLOCKED} is missing"
+    text = BLOCKED.read_text()
+    assert f"## {NAME} — " in text or f"## {NAME} - " in text, (
+        f"{NAME} has no BLOCKED record; if it now has a retail differential test, "
+        "delete this file and add the real test instead"
+    )
+    for rel in MANIFESTS:
+        path = REPO_ROOT / rel
+        if path.is_file() and NAME in path.read_text():
+            raise AssertionError(
+                f"{NAME} is BLOCKED but listed in {rel}; a manifest entry would claim "
+                "retail evidence that does not exist"
+            )
+    body = SOURCE.read_text(errors="ignore")
+    hits = [
+        f"{n}: {line.strip()}"
+        for n, line in enumerate(body.splitlines(), 1)
+        if REWIND.search(line) and not line.lstrip().startswith(("//", "*", "/*"))
+    ]
+    assert not hits, f"{NAME} rewinds a pointer with an unsigned negation: {hits[:4]}"
