@@ -1,4 +1,4 @@
-"""Dedicated differential test for SoundSysDef_Delete (retail VA 0x004E9E60).
+"""Dedicated differential test for SoundSysDef_Delete (retail VA 0x004E5F50).
 
 Exactly one src function under test: ``SoundSysDef_Delete`` (src/sound/SoundSysDef_Delete.c).
 It removes a sound system definition from the global list at 0x00A5E610.
