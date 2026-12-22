@@ -194,9 +194,29 @@ Both failure modes are pinned by the test, verified by mutation:
 # drop the byte remainder  ->  AssertionError: empty: C11 buffer differs ... c11=aaaa... retail=00aaaa...
 ```
 
-The same `+ -<unsigned>` shape appears in 690 recovered files, almost all integer
-arithmetic where it is harmless; a systematic audit of pointer-plus-unsigned-negation is a
-follow-up, and this function is the concrete evidence that it can be a real crash.
+The same shape is not confined to this function: measured across `src/`,
+
+```
+files matching  + -<identifier>;                    109
+of those, active natives                             0
+```
+
+None of the 109 is active — every one is rejected by an existing bridge check
+(`gate-fail` 29, `stack-frame-pseudo-locals` 24, `uses-x87` 14, `stack-struct-locals` 14,
+`local-stack-array` 10, and so on). That is a structural accident, not a guarantee: the
+defect bites exactly when one of those functions is activated. Two are on the AppMain
+chain and both are now fixed:
+
+| File | Retail | Fix |
+|---|---|---|
+| `src/core/AppContext_SetCountry.c:44` | `not ecx; sub edi, ecx` @ `0x0048F30D` | `charPtr4 - uintValue2` |
+| `src/core/AppMain_ParseCmdLineArgs.c:44` | `not ecx; sub edi, ecx` @ `0x0048F37D` | `cmdLine - uintValue5` |
+
+`tests/test_recovered_pointer_rewind.py` is the guard: it fails if the shape reappears
+anywhere on the AppMain chain or in any *active* native, so the next activation cannot
+silently reintroduce it. Verified by mutation — restoring `+ -uintValue2` fails with the
+offending file:line named.
+
 
 Two statuses, kept separate as they should be:
 
@@ -205,6 +225,41 @@ Two statuses, kept separate as they should be:
 | Behaviour (C11 vs retail x86, 8 fixtures) | **TESTED — retail-differential, `tests/test_direct_diff_setcountry.py`** |
 | Activation through the bridge | **BLOCKED** — `gate=FAIL` from the catalog; inputs not in this repository |
 | Independent review | **NOT REVIEWED** — AGENTS.md §11 |
+
+## What the callback adapter needs — measured, not guessed
+
+`AppMain_ParseCmdLineArgs @ 0x0048F360` is the function that owns the function-pointer
+edges. Its retail body invokes the callback it was handed:
+
+```
+0048F44E  ff942424020000     call dword ptr [esp + 0x224]
+```
+
+an **indirect call through the passed function address**, saved on its own frame. The
+recovered signature and body are wrong in a way that matters:
+
+```c
+uint32_t AppMain_ParseCmdLineArgs(char * param1, CodePointer * param2)
+...
+(*param2)(cmdLine + (~uintValue5 - 1));   /* calls the pointee of the *argument*, not the argument */
+```
+
+`CodePointer` is `uint32_t (*)()`, so `CodePointer *param2` means "pointer to a function
+pointer", and `(*param2)(x)` dereferences the callers' *value* before calling it. Every
+caller in `AppMain_WinMain` passes a bare function name, i.e. the address itself, so the
+dereference reads code bytes as a pointer. The correct representation is
+`CodePointer param2` with an indirect call *to that address through the runtime*, which is
+what the scoped adapter has to provide: a host-side
+`rt_callback_call(guest_addr, args, nargs)` that prefers a registered C11 native, fails
+closed with a distinct diagnostic under strict-native when there is none, and falls back to
+the guest path in hybrid mode. `shim/src/user32.c` already dispatches `lpfnWndProc` the same
+way (it stores the guest value and calls it with four stdcall arguments), so the adapter is
+one seam shared by the window proc and the command-line callbacks.
+
+Deliberately not shipped yet: adding the adapter alone would leave it dead code, and fixing
+the signature alone would change an inactive function with no test that can exercise it. The
+adapter, the signature and the `AppMain_WinMain` call-site representation belong in one
+slice, and that is the next pass's first item.
 
 ## Status
 
