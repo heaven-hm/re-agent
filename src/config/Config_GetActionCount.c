@@ -13,11 +13,13 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* Number of bindable actions the input configuration knows about. */
+#define CONFIG_ACTION_COUNT 0x1b
+
 #include "config.h"
 
 int Config_GetActionCount(void)
 {
   rt_native_method_enter(0x004062B0u, "Config_GetActionCount", 0u);
-  return (int)(0x1b);
-
+  return CONFIG_ACTION_COUNT;
 }

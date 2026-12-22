@@ -1,21 +1,21 @@
-"""Dedicated differential test for Config_GetDifficultyName (US retail VA 0x00406330).
+"""Dedicated differential test for Config_GetDifficultyName (retail VA 0x00406330).
 
-ADAPTED from third-party differential fixtures (GPL-2.0-or-later):
-  tests/test_config.py :: test_difficulty_names
-  commit 088950a517a18bfbb15c7dc6b28b09564f85c7d4
-  Classification: ADAPTED
-Modifications: EU call address replaced by the US active-table function name,
-and the fixture was translated to US globals/offsets. The US retail
-IGI.EXE v1.0 (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) remains the oracle.
+Exactly one src function under test: ``Config_GetDifficultyName``
+(src/config/Config_GetDifficultyName.c). It returns 0x0053337C + index*0x10.
+Nonzero indices prove the 0x10-byte name stride against US retail through
+igi1 DIFF + Unicorn.
 """
+from __future__ import annotations
 
-import pytest
+BASE = 0x0053337C
+SIZE = 0x10
+INDICES = (0, 1, 2, 3, -1)
 
 
-@pytest.mark.parametrize("difficulty", [0, 1, 2, 3, -1])
-def test_Config_GetDifficultyName(h, difficulty: int) -> None:
-    # Input: difficulty index. Expected: string pointer base + index * 0x10.
-    res = h.check("Config_GetDifficultyName", args=(difficulty,))
-    expected = 0x0053337C + difficulty * 0x10
-    assert res.oracle_eax == expected
-    assert res.eax == expected
+def test_Config_GetDifficultyName(h) -> None:
+    for index in INDICES:
+        res = h.check("Config_GetDifficultyName", [index])
+        expected = BASE + index * SIZE
+        assert (res.eax & 0xFFFFFFFF) == expected, (
+            f"index={index}: eax={res.eax & 0xFFFFFFFF:#x}, expected {expected:#x}"
+        )

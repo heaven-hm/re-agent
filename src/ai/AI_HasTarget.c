@@ -19,7 +19,6 @@
 int AI_HasTarget(HumanAI * humanAI)
 {
   rt_native_method_enter(0x004528F0u, "AI_HasTarget", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
-  GuestHumanAI *self = (GuestHumanAI *)igi_ptr((uintptr_t)(humanAI));
-  return (int)(self->target != 0);
-
+  const GuestHumanAI *self = (const GuestHumanAI *)igi_ptr((uintptr_t)(humanAI));
+  return self->target != 0;
 }

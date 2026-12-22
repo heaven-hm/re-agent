@@ -2,12 +2,12 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "summary": {
   "count": 1102,
-  "with_passing_retail_comparison": 848,
-  "without_passing_retail_comparison": 254,
+  "with_passing_retail_comparison": 847,
+  "without_passing_retail_comparison": 255,
   "without_dedicated_test_file": 272,
   "classes": {
-   "PARTIALLY_TESTED": 252,
-   "DIFFERENTIALLY_TESTED": 848,
+   "PARTIALLY_TESTED": 253,
+   "DIFFERENTIALLY_TESTED": 847,
    "NO_TEST": 2
   }
  },
@@ -4747,7 +4747,7 @@
   {
    "name": "ParamBool8_Parse",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "harness_identical",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_script.py"
   },
@@ -6748,9 +6748,9 @@
   },
   {
    "name": "Str_ToInt",
-   "classification": "DIFFERENTIALLY_TESTED",
-   "ledger_status": "oracle_verified",
-   "retail_oracle_ok": true,
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": null,
+   "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_Str_ToInt.py"
   },
   {
@@ -6784,7 +6784,7 @@
   {
    "name": "SubLevel_Load",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "harness_identical",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_sublevel.py"
   },

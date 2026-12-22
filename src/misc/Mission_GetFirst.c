@@ -18,6 +18,5 @@
 int Mission_GetFirst(void)
 {
   rt_native_method_enter(0x00417090u, "Mission_GetFirst", 0u);
-  return (int)(1);
-
+  return 1;
 }

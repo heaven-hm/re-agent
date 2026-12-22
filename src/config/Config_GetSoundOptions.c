@@ -13,11 +13,17 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* The sound options live at +0x224 of the active player profile; retail
+ * scales the profile index by 0x159 dwords (0x564 bytes). */
+#define US_PROFILE_INDEX_ADDR 0x00BC2384u
+#define US_PROFILE_STRIDE 0x564u
+#define US_SOUND_OPTIONS_BASE 0x00BC25ACu
+
 #include "config.h"
 
 SoundOptions * Config_GetSoundOptions(void)
 {
   rt_native_method_enter(0x00404A70u, "Config_GetSoundOptions", 0u);
-  return ((SoundOptions *)igi_ptr((uintptr_t)((&globalData_00bc25ac + globalData_00bc2384 * 0x564))));
-
+  uint32_t index = (uint32_t)*(const int32_t *)igi_ptr(US_PROFILE_INDEX_ADDR);
+  return (SoundOptions *)igi_ptr(US_SOUND_OPTIONS_BASE + index * US_PROFILE_STRIDE);
 }

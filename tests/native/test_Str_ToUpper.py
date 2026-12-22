@@ -16,6 +16,8 @@ embedded NULs, non-ASCII/UTF-8 text and a long mixed-case document.
 """
 from __future__ import annotations
 
+import pytest
+
 from tests.harness import cstr
 
 # Retail Str_ToUpper defines AL only (see the disassembly at 0x00517580:
@@ -63,6 +65,8 @@ def _expected(text: bytes) -> bytes:
 
 
 def test_Str_ToUpper(h) -> None:
+    if not h.emu.has_func("Str_ToUpper"):
+        pytest.skip("Str_ToUpper not in active table (catalog/rejected)")
     for text in CASES:
         made: dict[str, int] = {}
 

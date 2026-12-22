@@ -1,20 +1,33 @@
-"""Dedicated differential test for PatrolPathCommand_GetType (US retail VA 0x00453540).
+"""Dedicated differential test for PatrolPathCommand_GetType.
 
-Original differential test comparing the US retail IGI.EXE v1.0
-(SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) against C11 igi1.
+Exactly one src function under test: ``PatrolPathCommand_GetType``
+(src/patrolpathcommand/PatrolPathCommand_GetType.c, retail VA 0x00453540).
+It returns the 32-bit word at offset 0x20 of the pointed-to command and must
+leave the block untouched. The harness allocates a command-sized block, so the
+returned eax and the whole block are compared against US retail through igi1
+DIFF + Unicorn. Boundary values cover 0, 1, 0x7FFFFFFF, 0x80000000 and
+0xFFFFFFFF so sign handling of the ``int`` return is exercised.
 """
-import pytest
+from __future__ import annotations
+
+import struct
+
+TYPE_OFFSET = 0x20
+SIZE = 0x24
 
 
 def test_PatrolPathCommand_GetType(h) -> None:
-    # Input: zeroed argument buffers.
-    def setup(e):
-        out = []
-        for i in range(1):
-            if 1 & (1 << i):
-                out.append(e.alloc(bytes(0x100)))
-            else:
-                out.append(0)
-        return tuple(out)
+    for value in (0, 1, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF):
+        blob = bytearray(SIZE)
+        struct.pack_into("<I", blob, TYPE_OFFSET, value)
+        blob[0:4] = b"\xAA\xBB\xCC\xDD"  # unrelated field must stay untouched
+        made: dict[str, int] = {}
 
-    h.check("PatrolPathCommand_GetType", setup=setup)
+        def setup(harness, blob=bytes(blob), made=made):
+            made["command"] = harness.alloc(blob)
+            return [made["command"]]
+
+        res = h.check("PatrolPathCommand_GetType", setup=setup)
+        assert (res.eax & 0xFFFFFFFF) == value, (
+            f"value={value:#x}: eax={res.eax & 0xFFFFFFFF:#x}"
+        )

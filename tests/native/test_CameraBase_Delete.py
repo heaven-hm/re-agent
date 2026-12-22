@@ -1,20 +1,22 @@
-"""Dedicated differential test for CameraBase_Delete (US retail VA 0x004F0730).
+"""Dedicated differential test for CameraBase_Delete (retail VA 0x004F0730).
 
-Original differential test comparing the US retail IGI.EXE v1.0
-(SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) against C11 igi1.
+Exactly one src function under test: ``CameraBase_Delete``
+(src/camera/CameraBase_Delete.c). It clears the 32-bit CameraBase task slot at
+0x00A758B8 with a single dword store. This case seeds the slot with a nonzero
+guest address and compares the written slot against US retail through igi1
+DIFF + Unicorn.
 """
-import pytest
+from __future__ import annotations
+
+import struct
+
+GLOBAL_ADDR = 0x00A758B8
 
 
 def test_CameraBase_Delete(h) -> None:
-    # Input: zeroed argument buffers.
-    def setup(e):
-        out = []
-        for i in range(0):
-            if 0 & (1 << i):
-                out.append(e.alloc(bytes(0x100)))
-            else:
-                out.append(0)
-        return tuple(out)
-
-    h.check("CameraBase_Delete", setup=setup)
+    h.check(
+        "CameraBase_Delete",
+        mem={GLOBAL_ADDR: struct.pack("<I", 0xDEADBEEF)},
+        watch={GLOBAL_ADDR: 4},
+    )
+    assert h.emu.read(GLOBAL_ADDR, 4) == struct.pack("<I", 0), "CameraBase task slot was not cleared"

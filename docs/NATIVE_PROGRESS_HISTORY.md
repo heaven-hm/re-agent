@@ -1,3 +1,15 @@
+# Native C11 progress inventory (frozen historical record)
+
+This is the former root `native_progress.md`, preserved at its last update
+(2026-12-20, `develop`). It is a historical evidence record only: the current
+status is produced by the generated reports
+(`build/reports/native_runtime_coverage.json`,
+`build/reports/diff_function_coverage.json`,
+`docs/C11_NATIVE_TEST_COVERAGE.md`) and documented in `docs/NATIVE_PIPELINE.md`.
+The counts and per-function entries below are a snapshot and may be stale.
+
+---
+
 # Native C11 progress inventory
 
 This page is the persistent progress inventory for the C11 native catalogue
@@ -1504,3 +1516,54 @@ cmake -S . -B build (gen_src_bridge re-run)
 cmake --build build --target igi_src_catalog
 → exit 0 (AppMain_WinMain.c compiles)
 ```
+
+---
+
+## Continuous native loop: parallel agent batches + stride-bug fixes (2026-12-20, `develop`, Refs #19)
+
+Parallel work commenced on three disjoint agent batches over the 40
+`untyped-global-arith` catalog functions, while the coordinating session worked
+the active-without-dedicated-test queue. All build/test/git operations are
+serialized through one lock because the agents share one working tree.
+
+Bugs found and fixed by the differential loop (each with a dedicated Unicorn
+test; the nonzero index is what exposes them):
+
+- `Profile_GetKeys` `0x004061C0` (`src/core/Profile_GetKeys.c`): the recovered C
+  scaled the profile index by `0x159` **bytes** on a `uint8_t` base; retail
+  scales by `0x159` dwords (`0x564` bytes: `ecx*0x159; lea eax,[eax*4+0xbc25bc]`).
+  Fixed to the `0x564`-byte stride.
+- `Config_GetGraphicOptions` `0x00404590` (`src/config/Config_GetGraphicOptions.c`):
+  same byte-vs-dword stride defect; retail is
+  `lea eax,[eax*4 + 0xbc2394]` after `ecx*0x159`.
+
+Promoted/verified in this loop (readable rewrite + dedicated differential test,
+one small commit each):
+
+- `Graph_ReadNodeID` `0x004FAF50` - typed `GuestGraphNodeIdScratch` view; now
+  active (catalog -> active through the safety gate) with a Unicorn
+  differential test that pre-poisons the `0x240`-byte scratch block and fakes
+  the inactive `GraphStream_ReadValue`.
+- Active natives with new dedicated tests (behaviour preserved):
+  `StatusScreen_Get`, `Viewport_GetCurrent`, `Config_GetSoundOptions`,
+  `PhysicsObjType_Get`, `ComputerObjective_Get`, `Device_GetName`,
+  `Config_GetDifficultyName`, `Mine_GetList`, `DebugText_GetFont`,
+  `GunHolder_GetList`, `Graph_GetParamTable`, `Human_GetParamTable`,
+  `Game_GetCutsceneList`.
+
+Counts stay honest: these are differential-tested for the recorded fixtures,
+not gameplay-verified.
+
+## Integration sweep after the parallel batches (2026-12-20, `develop`, Refs #19)
+
+- Reviewed the 39 agent commits landed since `61dbab1e2`: every one carries a
+  dedicated test. Three tests use the honest catalog/rejected skip guard
+  (`Graph_ReadNodeCriteria`, `Ammo_Close`, `CubeModifier_Create`); none hides an
+  active failure.
+- Targeted Unicorn differential sweep over every test added in the range:
+  `63 passed, 2 skipped` against US retail.
+- Integration defect found and fixed: readable rewrites that placed `#define`s
+  between the include and the function signature were reclassified
+  `unparsed-source` by a later bridge regeneration (active 1668 -> 1648).
+  Moving the constant block above the include restored them; after
+  regeneration the active table is 1677. Fix commit `5844b993d`.

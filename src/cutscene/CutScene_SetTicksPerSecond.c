@@ -18,8 +18,7 @@
 void CutScene_SetTicksPerSecond(int intValue)
 {
   rt_native_method_enter(0x004F65D0u, "CutScene_SetTicksPerSecond", 1u, (uint64_t)(uint32_t)(intValue));
-  uint32_t ticks = (uint32_t)(intValue);
-  _globalData_00a76c54 = ticks;
+  _globalData_00a76c54 = (uint32_t)intValue;
   return;
 
 }

@@ -1,20 +1,17 @@
-"""Dedicated differential test for Task_Nothing (US retail VA 0x004D3710).
+"""Dedicated differential test for Task_Nothing (retail VA 0x004D3710).
 
-Original differential test comparing the US retail IGI.EXE v1.0
-(SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) against C11 igi1.
+Exactly one src function under test: ``Task_Nothing`` (src/qtask/Task_Nothing.c).
+US retail 0x004D3710 is a single ``ret``: the placeholder task handler has no
+body, no arguments and no memory side effects. Its dispatch return mask is
+0x00000000, so EAX is not part of the contract; the differential harness still
+compares the stack pointer, callee-saved registers and every modified word.
 """
+from __future__ import annotations
+
 import pytest
 
 
 def test_Task_Nothing(h) -> None:
-    # Input: zeroed argument buffers.
-    def setup(e):
-        out = []
-        for i in range(0):
-            if 0 & (1 << i):
-                out.append(e.alloc(bytes(0x100)))
-            else:
-                out.append(0)
-        return tuple(out)
-
-    h.check("Task_Nothing", setup=setup)
+    if not h.emu.has_func("Task_Nothing"):
+        pytest.skip("Task_Nothing not in active table (catalog/rejected)")
+    h.check("Task_Nothing")

@@ -18,8 +18,7 @@
 void ViewSlot_SetCurrent(int intValue)
 {
   rt_native_method_enter(0x00518230u, "ViewSlot_SetCurrent", 1u, (uint64_t)(uint32_t)(intValue));
-  uint32_t slot = (uint32_t)(intValue);
-  globalData_00a800bc = slot;
+  globalData_00a800bc = (uint32_t)intValue;
   return;
 
 }

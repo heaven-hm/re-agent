@@ -1,20 +1,29 @@
-"""Dedicated differential test for ComputerMenu_Get2 (US retail VA 0x0046B040).
+"""Dedicated differential test for ComputerMenu_Get2 (retail VA 0x0046B040).
 
-Original differential test comparing the US retail IGI.EXE v1.0
-(SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) against C11 igi1.
+Exactly one src function under test: ``ComputerMenu_Get2`` (src/menu/ComputerMenu_Get2.c).
+It resolves the 32-bit guest pointer stored at 0x005BE2B0 through igi_ptr and returns it.
+This case seeds zero, boundary and plausible guest addresses against US retail
+through igi1 DIFF + Unicorn and asserts eax plus that the slot is unchanged.
 """
-import pytest
+from __future__ import annotations
+
+import struct
+
+GLOBAL_ADDR = 0x005BE2B0
+VALUES = (0, 1, 0x80000000, 0x7FFFFFFF, 0xFFFFFFFF, 0x00A00000, 0xA5A5A5A5)
 
 
 def test_ComputerMenu_Get2(h) -> None:
-    # Input: zeroed argument buffers.
-    def setup(e):
-        out = []
-        for i in range(0):
-            if 0 & (1 << i):
-                out.append(e.alloc(bytes(0x100)))
-            else:
-                out.append(0)
-        return tuple(out)
-
-    h.check("ComputerMenu_Get2", setup=setup)
+    for value in VALUES:
+        res = h.check(
+            "ComputerMenu_Get2",
+            [],
+            mem={GLOBAL_ADDR: struct.pack("<I", value)},
+            watch={GLOBAL_ADDR: 4},
+        )
+        expected = value
+        assert (res.eax & 0xFFFFFFFF) == expected, (
+            f"seed={value:#x}: returned {res.eax & 0xFFFFFFFF:#x}, expected {expected:#x}"
+        )
+        stored = struct.unpack("<I", h.emu.read(GLOBAL_ADDR, 4))[0]
+        assert stored == value, f"global clobbered: {stored:#x}, expected {value:#x}"

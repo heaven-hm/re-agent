@@ -13,14 +13,19 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* Guest-pointer slot resolved by ComputerLimit_Get. */
+#define US_COMPUTERLIMIT_GET_ADDR 0x005BDC68u
+#define US_COMPUTERLIMIT_GET_OFFSET 0x20u
+
 #include "menu.h"
 
 Vec3d * ComputerLimit_Get(void)
 {
   rt_native_method_enter(0x00466F60u, "ComputerLimit_Get", 0u);
-  if (globalData_005bdc68 == 0) {
-    return ((Vec3d *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  uint32_t base = globalData_005bdc68;
+  if (base == 0) {
+    return NULL; /* retail returns 0 without applying the +0x20 offset */
   }
-  return ((Vec3d *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005bdc68 + 0x20)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return (Vec3d *)igi_ptr((uintptr_t)(base + US_COMPUTERLIMIT_GET_OFFSET));
 }

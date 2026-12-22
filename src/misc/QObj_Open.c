@@ -15,6 +15,8 @@
  */
 #include "misc.h"
 
+#define US_QOBJ_PARAM_TABLE 0x0054863Cu
+
 void QObj_Open(void)
 {
   uint32_t rootType;
@@ -25,7 +27,7 @@ void QObj_Open(void)
   TaskEvent_Set((uint16_t)(0), (uint8_t)(7));
   globalData_0054863a = TaskEvent_Alloc(0);
   rootType = Task_GetRootType(0,0);
-  globalData_00548638 = TaskType_New(&globalData_0054863c,0x50,rootType);
+  globalData_00548638 = TaskType_New((uint32_t *)igi_ptr((uintptr_t)US_QOBJ_PARAM_TABLE), 0x50, rootType);
   return;
 
 }

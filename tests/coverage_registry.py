@@ -21,7 +21,6 @@ runtime/test state simply yields an empty ledger.
 """
 from __future__ import annotations
 
-import contextlib
 import json
 import threading
 from pathlib import Path
@@ -288,13 +287,7 @@ def write_report(path: str | Path, merge: bool | None = None) -> dict | None:
 
 
 def reset() -> None:
-    """Drop all recorded data (used by unit tests).
-
-    Only safe inside ``isolated()``: the registry is a session-wide accumulator
-    and its contents are published as ``build/reports/diff_function_coverage.json``
-    at the end of the run, so clearing it mid-suite would undercount every
-    differential comparison the session already made.
-    """
+    """Drop all recorded data (used by unit tests)."""
     global _CURRENT_NODE
     with _LOCK:
         _ACTIVE.clear()
@@ -303,40 +296,42 @@ def reset() -> None:
         _CURRENT_NODE = None
 
 
-def _capture() -> tuple[dict, dict, dict, str | None]:
-    with _LOCK:
-        return (
-            dict(_ACTIVE),
-            dict(_ACTIVE_BY_ADDR),
-            {name: {**rec, "nodes": set(rec["nodes"])} for name, rec in _RECORDS.items()},
-            _CURRENT_NODE,
-        )
+def save_state() -> dict:
+    """Snapshot the live session state so unit tests can restore it.
 
-
-@contextlib.contextmanager
-def isolated():
-    """Run a block against a clean registry, then restore the session ledger.
-
-    Unit tests of this module need an empty registry. They must not delete what
-    the surrounding session recorded, so this swaps in a blank state and puts
-    the captured session state back afterwards.
+    The registry is process-global: a unit test that calls reset() while the
+    full pytest session is running would otherwise discard the coverage
+    recorded by every earlier test.
     """
+    with _LOCK:
+        return {
+            "active": {name: dict(meta) for name, meta in _ACTIVE.items()},
+            "active_by_addr": dict(_ACTIVE_BY_ADDR),
+            "records": {
+                name: {
+                    key: (set(value) if isinstance(value, set) else value)
+                    for key, value in rec.items()
+                }
+                for name, rec in _RECORDS.items()
+            },
+            "current_node": _CURRENT_NODE,
+        }
+
+
+def restore_state(state: dict) -> None:
+    """Restore a snapshot taken by save_state()."""
     global _CURRENT_NODE
-    saved = _capture()
     with _LOCK:
         _ACTIVE.clear()
+        _ACTIVE.update({name: dict(meta) for name, meta in state["active"].items()})
         _ACTIVE_BY_ADDR.clear()
+        _ACTIVE_BY_ADDR.update(state["active_by_addr"])
         _RECORDS.clear()
-        _CURRENT_NODE = None
-    try:
-        yield
-    finally:
-        active, by_addr, records, node = saved
-        with _LOCK:
-            _ACTIVE.clear()
-            _ACTIVE.update(active)
-            _ACTIVE_BY_ADDR.clear()
-            _ACTIVE_BY_ADDR.update(by_addr)
-            _RECORDS.clear()
-            _RECORDS.update(records)
-            _CURRENT_NODE = node
+        _RECORDS.update({
+            name: {
+                key: (set(value) if isinstance(value, set) else value)
+                for key, value in rec.items()
+            }
+            for name, rec in state["records"].items()
+        })
+        _CURRENT_NODE = state["current_node"]

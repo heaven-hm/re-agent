@@ -1,20 +1,33 @@
-"""Dedicated differential test for Texture_ResetColorParams (US retail VA 0x004B2740).
+"""Dedicated differential test for Texture_ResetColorParams.
 
-Original differential test comparing the US retail IGI.EXE v1.0
-(SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) against C11 igi1.
+Exactly one src function under test: ``Texture_ResetColorParams``
+(src/render/Texture_ResetColorParams.c, retail VA 0x004B2740). It fills seven
+32-bit words of the pointed-to block with the neutral colour (0, 0, 0, 1, 1,
+1, 1), so the whole block is watched against US retail through igi1 DIFF +
+Unicorn. Boundary inputs are an all-zero block, all-ones garbage and a block
+pre-loaded with unrelated float bits, proving the function overwrites every
+word it owns and leaves nothing beyond the seven words touched.
 """
-import pytest
+from __future__ import annotations
+
+import struct
+
+EXPECTED = struct.pack("<7I", 0, 0, 0, 0x3F800000, 0x3F800000, 0x3F800000, 0x3F800000)
 
 
 def test_Texture_ResetColorParams(h) -> None:
-    # Input: zeroed argument buffers.
-    def setup(e):
-        out = []
-        for i in range(1):
-            if 1 & (1 << i):
-                out.append(e.alloc(bytes(0x100)))
-            else:
-                out.append(0)
-        return tuple(out)
+    blocks = (
+        bytes(28),
+        b"\xff" * 28,
+        struct.pack("<7f", 0.5, -1.0, 3.25, 0.0, 1e10, -0.0, 2.0),
+    )
+    for block in blocks:
+        made: dict[str, int] = {}
 
-    h.check("Texture_ResetColorParams", setup=setup)
+        def setup(harness, block=block, made=made):
+            made["params"] = harness.alloc(block)
+            return [made["params"]]
+
+        h.check("Texture_ResetColorParams", setup=setup)
+        written = h.emu.read(made["params"], 28)
+        assert written == EXPECTED, f"params={written.hex()}, expected {EXPECTED.hex()}"

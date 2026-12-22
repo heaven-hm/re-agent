@@ -1,17 +1,37 @@
-"""Dedicated differential test for Device_SetEof (US retail VA 0x004B1D40).
+"""Dedicated differential test for Device_SetEof (retail VA 0x004B1D40).
 
-ADAPTED from third-party differential fixtures (GPL-2.0-or-later):
-  tests/test_file.py :: test_device_setters (Device_SetEof)
-  commit 088950a517a18bfbb15c7dc6b28b09564f85c7d4
-  Classification: ADAPTED
-Modifications: EU call address replaced by the US active-table function name,
-and the fixture was translated to US globals/offsets. The US retail
-IGI.EXE v1.0 (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01)
-remains the oracle.
+Exactly one src function under test: ``Device_SetEof``
+(src/device/Device_SetEof.c). It stores the ``dataPtr`` guest address as the EOF
+callback of device ``intValue``: the device table starts at 0x009436D4 with a
+0x8C-byte stride. This case seeds each slot with a sentinel, passes a real
+allocated callback address, and sweeps the first device slots against US retail
+through igi1 DIFF + Unicorn, comparing the slot.
 """
+from __future__ import annotations
+
+import struct
+
+DEVICE_TABLE = 0x009436D4
+ENTRY_SIZE = 0x8C
+SLOT_SENTINEL = 0xA5A5A5A5
+DEVICE_IDS = (0, 1, 2, 5)
 
 
 def test_Device_SetEof(h) -> None:
-    # Upstream fixture: device 3, callback 0xDEADBEEF.
-    h.check("Device_SetEof", args=(3, 0xDEADBEEF),
-            watch={0x009436B0: 0x8C * 4}, check_eax=False)
+    for device in DEVICE_IDS:
+        slot = DEVICE_TABLE + device * ENTRY_SIZE
+        made: list[int] = []
+
+        def setup(harness, device=device, made=made):
+            callback = harness.alloc(bytes(16))
+            made.append(callback)
+            return [device, callback]
+
+        h.check(
+            "Device_SetEof",
+            setup=setup,
+            mem={slot: struct.pack("<I", SLOT_SENTINEL)},
+            watch={slot: 4},
+        )
+        written = struct.unpack("<I", h.emu.read(slot, 4))[0]
+        assert written == made[0], f"device={device}: slot={written:#x}"

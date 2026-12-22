@@ -13,11 +13,15 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* Guest-pointer slot resolved by Computer_GetCamera. */
+#define US_COMPUTER_GETCAMERA_ADDR 0x005BE2CCu
+#define US_COMPUTER_GETCAMERA_OFFSET 0x138u
+
 #include "menu.h"
 
 void * Computer_GetCamera(void)
 {
   rt_native_method_enter(0x0046C090u, "Computer_GetCamera", 0u);
-  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005be2cc + 0x138)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return (void *)igi_ptr((uintptr_t)(globalData_005be2cc + US_COMPUTER_GETCAMERA_OFFSET));
 }

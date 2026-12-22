@@ -15,10 +15,13 @@
  */
 #include "fx.h"
 
+#define US_LIGHTMAP_RES_PATH 0x00A83B54u /* 256-byte resource path buffer */
+
 char * Lightmap_GetResPath(void)
 {
-  Game_DataSymbolLoad(&globalData_00a83b54,string_MISSION_s_s_0054f070,string_lightmaps_0054f064,
-                      string_lightmaps_res_0054f080);
-  return ((char *)igi_ptr((uintptr_t)((&globalData_00a83b54))));
+  char *path = (char *)igi_ptr((uintptr_t)US_LIGHTMAP_RES_PATH);
 
+  Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(path))), string_MISSION_s_s_0054f070, string_lightmaps_0054f064,
+                      string_lightmaps_res_0054f080);
+  return path;
 }

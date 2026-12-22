@@ -15,14 +15,36 @@
  */
 #include "graph.h"
 
+/* US guest globals this handler reads or fills. */
+#define US_GRAPH_LINK_ID1 0x00A77258u
+#define US_GRAPH_LINK_ID2 0x00A77254u
+#define US_GRAPH_LINK_TYPE 0x00A76D24u
+/* GraphStreamValue guest layout (graphnode/graphnodetypes.h:11). */
+typedef struct GuestGraphStreamValue {
+    uint32_t stream;    /* 0x00 */
+    uint32_t graph;     /* 0x04 */
+    uint32_t node;      /* 0x08 */
+    uint32_t link;      /* 0x0C */
+    int32_t type;       /* 0x10 */
+} GuestGraphStreamValue;
+
+_Static_assert(sizeof(GuestGraphStreamValue) == 0x14, "GuestGraphStreamValue");
+_Static_assert(offsetof(GuestGraphStreamValue, graph) == 0x04, "GuestGraphStreamValue.graph");
+_Static_assert(offsetof(GuestGraphStreamValue, link) == 0x0C, "GuestGraphStreamValue.link");
+
+
 void Graph_ReadLinkType(GraphStreamValue * graphStreamValue)
 {
-  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStreamValue)))));
-  uint32_t uintValue1;
+  rt_native_method_enter(0x004FB0D0u, "Graph_ReadLinkType", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStreamValue)));
+  GuestGraphStreamValue *value = (GuestGraphStreamValue *)igi_ptr((uintptr_t)(graphStreamValue));
+  uint32_t link;
 
-  GraphStream_ReadValue(((GraphStreamValue *)igi_ptr((uintptr_t)((vector)))), ((void *)igi_ptr((uintptr_t)((&globalData_00a76d24)))), (int)(0));
-  uintValue1 = Graph_AddLink(((Graph *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((vector + 4)))))))), (int)(globalData_00a77258), (int)(globalData_00a77254), (int)(globalData_00a76d24));
-  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc)))) = uintValue1;
+  GraphStream_ReadValue((GraphStreamValue *)igi_ptr((uintptr_t)(value)), (void *)igi_ptr((uintptr_t)(US_GRAPH_LINK_TYPE)), (int)(0));
+  link = (uint32_t)Graph_AddLink((Graph *)igi_ptr((uintptr_t)(value->graph)),
+                                (int)(*(int32_t *)igi_ptr((uintptr_t)(US_GRAPH_LINK_ID1))),
+                                (int)(*(int32_t *)igi_ptr((uintptr_t)(US_GRAPH_LINK_ID2))),
+                                (int)(*(int32_t *)igi_ptr((uintptr_t)(US_GRAPH_LINK_TYPE))));
+  value->link = link;
   return;
 
 }

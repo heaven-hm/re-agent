@@ -13,11 +13,15 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* Guest-pointer slot resolved by Script_GetSymbolTable. */
+#define US_SCRIPT_GETSYMBOLTABLE_ADDR 0x00A43E88u
+#define US_SCRIPT_GETSYMBOLTABLE_OFFSET 0x0u
+
 #include "script.h"
 
 SymbolTable * Script_GetSymbolTable(void)
 {
   rt_native_method_enter(0x004BABA0u, "Script_GetSymbolTable", 0u);
-  return ((SymbolTable *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_00a43e88)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return (SymbolTable *)igi_ptr((uintptr_t)(globalData_00a43e88 + US_SCRIPT_GETSYMBOLTABLE_OFFSET));
 }

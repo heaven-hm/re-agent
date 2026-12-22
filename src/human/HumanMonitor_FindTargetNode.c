@@ -15,36 +15,36 @@
  */
 #include "human.h"
 
+#define US_MONITOR_LIST      0x0058AA18u /* monitor graph list head */
+#define US_MONITOR_FREE_NODE 0x0057C748u /* spare node recycled on a miss */
+
 GraphNode * HumanMonitor_FindTargetNode(HumanAI * humanAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
-  int32_t * ptrVal1;
-  int32_t * ptrVal2;
-  int32_t * ptrVal3;
+  rt_native_method_enter(0x00453200u, "HumanMonitor_FindTargetNode", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  int32_t * freeNode = (int32_t *)igi_ptr((uintptr_t)US_MONITOR_FREE_NODE);
+  int32_t * monitorList = (int32_t *)igi_ptr((uintptr_t)US_MONITOR_LIST);
   uint32_t uintValue4;
-  int32_t * ptrVal5;
 
-  ptrVal2 = globalData_0057c748;
-  if ((int32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_0058aa18)) != (int32_t *)0x0) {
-    ptrVal1 = (int32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_0058aa18));
-    ptrVal5 = globalData_0058aa18;
-    do {
-      ptrVal3 = ptrVal1;
-      if (ptrVal5[2] == *((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3b6c))))) {
-        uintValue4 = HumanMonitor_Lookup((HumanAI *)(uintptr_t)(aiState), (MonitorGraph *)(uintptr_t)(ptrVal5));
-        return (GraphNode *)igi_guest_ptr((uint32_t)(uintValue4));
+  if (monitorList[0] != 0) {
+    int32_t * node = (int32_t *)igi_ptr((uintptr_t)monitorList[0]);
+    while (node != (int32_t *)0x0) {
+      if (node[2] == *((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3b6c))))) {
+        uintValue4 = HumanMonitor_Lookup(((HumanAI *)igi_ptr((uintptr_t)((aiState)))), ((MonitorGraph *)igi_ptr((uintptr_t)((node)))));
+        return ((GraphNode *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(uintValue4)))));
       }
-      ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)(*ptrVal3)));
-      ptrVal5 = ptrVal3;
-    } while (ptrVal1 != (int32_t *)0x0);
+      node = (int32_t *)igi_ptr((uintptr_t)(*node));
+    }
   }
-  if ((*(uint32_t *)igi_ptr((uintptr_t)globalData_0057c748)) == 0) {
-    return (GraphNode *)igi_guest_ptr((uint32_t)(0));
+  int32_t freeAddr = freeNode[0];
+  if (*((uint32_t *)igi_ptr((uintptr_t)freeAddr)) == 0) {
+    return ((GraphNode *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
   }
-  List_Remove((Node *)(uintptr_t)(globalData_0057c748));
-  List_AddTail((List *)(uintptr_t)(&globalData_0058aa18), (Node *)(uintptr_t)(ptrVal2));
-  ptrVal2[2] = *((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3b6c))));
-  uintValue4 = HumanMonitor_Lookup((HumanAI *)(uintptr_t)(aiState), (MonitorGraph *)(uintptr_t)(ptrVal2));
-  return (GraphNode *)igi_guest_ptr((uint32_t)(uintValue4));
+  List_Remove((Node *)igi_ptr((uintptr_t)freeAddr));
+  List_AddTail((List *)igi_ptr((uintptr_t)US_MONITOR_LIST), (Node *)igi_ptr((uintptr_t)freeAddr));
+  int32_t * moved = (int32_t *)igi_ptr((uintptr_t)freeAddr);
+  moved[2] = *((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3b6c))));
+  uintValue4 = HumanMonitor_Lookup(((HumanAI *)igi_ptr((uintptr_t)((aiState)))), ((MonitorGraph *)igi_ptr((uintptr_t)((moved)))));
+  return ((GraphNode *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(uintValue4)))));
 
 }

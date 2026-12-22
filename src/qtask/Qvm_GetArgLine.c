@@ -18,5 +18,7 @@
 uint32_t Qvm_GetArgLine(void)
 {
   rt_native_method_enter(0x004BD070u, "Qvm_GetArgLine", 0u);
+  /* US retail 0x004BD070 is `xor eax, eax; ret` (33 C0 C3): there is no
+   * argument line, so the result is always 0. */
   return 0;
 }

@@ -13,14 +13,18 @@
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* Device slots are 0x8C bytes apart; the EOF callback sits at slot offset 0. */
+#define DEVICE_ENTRY_SIZE 0x8C
+
 #include "device.h"
 
 void Device_SetEof(int intValue, void * dataPtr)
 {
   rt_native_method_enter(0x004B1D40u, "Device_SetEof", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
-  int32_t dev = (int32_t)(intValue);
-  uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
-  *((uint32_t *)igi_ptr((uintptr_t)((&globalData_009436d4 + dev * 0x8c)))) = callback;
-  return;
+  int32_t device = intValue;
+  /* The callback is the pointer argument itself; the guest roundtrip is a no-op. */
+  uint32_t callback = igi_guest_addr(dataPtr);
+  uint8_t *eofSlot = &globalData_009436d4 + device * DEVICE_ENTRY_SIZE;
 
+  *((uint32_t *)igi_ptr((uintptr_t)(eofSlot))) = callback;
 }

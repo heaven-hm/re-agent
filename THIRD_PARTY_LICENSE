@@ -1,0 +1,50 @@
+Third-party notices for project-igi-reversed
+=============================================
+
+This file records the third-party components adapted into this repository.
+
+The project's own source and tools are licensed under the GNU General Public
+License, version 2 only (GPL-2.0-only), as distributed in the top-level
+LICENSE file. They are released as version 2 only. The full GPL version 2 text is in
+LICENSE.
+
+--------------------------------------------------------------------------
+1. igi-recomp - Copyright (c) 2026 HenryKun55 - MIT License
+--------------------------------------------------------------------------
+
+Applies to the runtime, shim and recompiler files adapted from
+https://github.com/HenryKun55/igi-recomp. The MIT notice below is kept
+intact for those files.
+
+MIT License
+
+Copyright (c) 2026 HenryKun55
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------
+2. IGI-RE - Copyright (c) neonixmoddingteam - GPL-2.0
+--------------------------------------------------------------------------
+
+Attribution: reference material for function names, signatures and typed
+globals from https://github.com/neonixmoddingteam/IGI-RE (see
+docs/IGI_RE_SIGNATURE_AUDIT.md). IGI-RE is distributed under the GNU General
+Public License, version 2; its LICENSE and GPL notices are retained on the
+integration branch and are not removed by this project's GPL-2.0-only
+licensing of its own source.
