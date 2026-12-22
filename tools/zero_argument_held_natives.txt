@@ -1,26 +1,28 @@
-# Held natives whose only covering test passes zero arguments.
+# Held natives whose only covering test is a generated zeroed-argument fixture.
 #
-# A hold stops the harness comparing a return value; a fixture that passes only
-# zeroes cannot distinguish a body returning 0 from retail returning f(0). The
-# entries below are the measured debt the gate tolerates (check
-# `zero_argument_tests` in tools/igi_verify.py). Removing the defect from a
-# fixture makes its entry stale, which the gate rejects, so this list only shrinks;
-# the ceiling only moves down.
+# A hold stops the harness comparing a return value; a fixture that passes only zero then
+# makes the body's `return 0` and retail's `f(0)` the same number. Both defects together
+# leave a test that names the function and can never fail, which is how TaskEvent_Free2's
+# wrong return survived a dedicated test file.
 #
-# Generated from this tree on 2026-12-23 with the gate's own
-# analysis (load_ret_mask_holds / covering_test_files / test_is_zero_blind /
-# count_zeroed_argument_tests). Format: <name>\t<note>.
-
+# This is a debt register, not a licence. `tools/igi_verify.py` fails when a held native
+# with arguments has no covering test that shapes a non-zero input and is not listed here
+# (new debt), and fails when a listed native no longer qualifies (stale debt -- the entry
+# must go in the same change that fixes it). Argument-free natives are not listed: there
+# is no argument to shape, so their fixtures must seed guest state, which is a separate
+# audit.
+#
+# `zeroed_template_ceiling` is how many generated native tests still use the zeroed
+# template. It may only move down.
 zeroed_template_ceiling	623
-
-BoneMagicObj_IsOther	tests/native/test_BoneMagicObj_IsOther.py
-DebugText_VPrintf	tests/native/test_DebugText_VPrintf.py
-Direct3D_AddRestoreCallback	tests/native/test_Direct3D_AddRestoreCallback.py
-Direct3D_AddSetModeCallback	tests/native/test_Direct3D_AddSetModeCallback.py
-Direct3D_AddUnsetModeCallback	tests/native/test_Direct3D_AddUnsetModeCallback.py
-Direct3D_RemoveRestoreCallback	tests/native/test_Direct3D_RemoveRestoreCallback.py
-Display_RemoveFrameCallback	tests/native/test_Display_RemoveFrameCallback.py
-Display_RemoveSetModeCallback	tests/native/test_Display_RemoveSetModeCallback.py
-LocalDevice_Read	tests/native/test_LocalDevice_Read.py
-LocalDevice_Write	tests/native/test_LocalDevice_Write.py
-StatusMessage_Create	tests/native/test_StatusMessage_Create.py
+BoneMagicObj_IsOther	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
+DebugText_VPrintf	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAA00
+Direct3D_AddRestoreCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
+Direct3D_AddSetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
+Direct3D_AddUnsetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
+Direct3D_RemoveRestoreCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Display_RemoveFrameCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Display_RemoveSetModeCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+LocalDevice_Read	measured: FAULT with a full mask, so nothing was compared either way
+LocalDevice_Write	measured: FAULT with a full mask, so nothing was compared either way
+StatusMessage_Create	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000070
