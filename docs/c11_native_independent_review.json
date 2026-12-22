@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
- "reviewed_pr_commit": "9f5f46cac",
+ "reviewed_pr_commit": "95c20cf2b",
  "review_base_commit": "d03c23603",
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "scope": {
@@ -11,9 +11,9 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 50,
+  "VERIFIED": 51,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE": 1412,
+  "INSUFFICIENT_EVIDENCE": 1411,
   "BLOCKED": 0,
   "NOT_REVIEWED": 0
  },
@@ -24,12 +24,12 @@
   "INSUFFICIENT_EVIDENCE": 67
  },
  "headline": {
-  "VERIFIED_total": 50,
-  "VERIFIED_oracle_bucket": 50,
+  "VERIFIED_total": 51,
+  "VERIFIED_oracle_bucket": 51,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE_total": 1479,
-  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1412,
+  "INSUFFICIENT_EVIDENCE_total": 1478,
+  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1411,
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
@@ -52687,9 +52687,8 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "accepted": true,
-    "reviewed_at": "2026-12-22",
     "review_commit": "0e661b48f",
+    "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Error_SetExitHandler.py::test_Error_SetExitHandler",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -52707,7 +52706,8 @@
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
     ],
-    "notes": "Retail stores the raw argument value, not a dereference: 0x0093626C holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+    "notes": "Retail stores the raw argument value, not a dereference: 0x0093626C holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.",
+    "accepted": true
    },
    "status": "VERIFIED"
   },
@@ -52828,9 +52828,8 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "accepted": true,
-    "reviewed_at": "2026-12-22",
     "review_commit": "0e661b48f",
+    "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Error_SetHandler.py::test_Error_SetHandler",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -52848,7 +52847,8 @@
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
     ],
-    "notes": "Retail stores the raw argument value, not a dereference: 0x00936268 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+    "notes": "Retail stores the raw argument value, not a dereference: 0x00936268 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.",
+    "accepted": true
    },
    "status": "VERIFIED"
   },
@@ -52969,9 +52969,8 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "accepted": true,
-    "reviewed_at": "2026-12-22",
     "review_commit": "0e661b48f",
+    "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Error_SetMessageBoxHandler.py::test_Error_SetMessageBoxHandler",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -52989,7 +52988,8 @@
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
     ],
-    "notes": "Retail stores the raw argument value, not a dereference: 0x0093625C holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+    "notes": "Retail stores the raw argument value, not a dereference: 0x0093625C holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.",
+    "accepted": true
    },
    "status": "VERIFIED"
   },
@@ -53234,9 +53234,8 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "accepted": true,
-    "reviewed_at": "2026-12-22",
     "review_commit": "0e661b48f",
+    "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Error_SetUnusedHandler.py::test_Error_SetUnusedHandler",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -53254,7 +53253,8 @@
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
     ],
-    "notes": "Retail stores the raw argument value, not a dereference: 0x00936270 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+    "notes": "Retail stores the raw argument value, not a dereference: 0x00936270 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.",
+    "accepted": true
    },
    "status": "VERIFIED"
   },
@@ -93868,10 +93868,8 @@
    ],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "accepted": true,
-    "review_pending": false,
-    "reviewed_at": "2026-12-22",
     "review_commit": "3d0d665d6",
+    "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_List_Count.py::test_List_Count_counts_the_chain_below_the_header",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -93889,9 +93887,43 @@
      "The committed test sweeps one chain length (three nodes). The one-node case the docstring mentions is not asserted in the file, so I measured it separately: retail returns 0 on a one-node chain.",
      "The empty-body mutation is covered by the return 0 case, which is what an empty int body compiles to."
     ],
-    "notes": "Reconciles the two earlier notes rather than picking the newer one: retail skips the header node, so a two-node chain is 1 and a three-node chain is 2. The '0 versus retail 1 on a two-node chain' observation was the pre-fix body returning 0, and the pre-fix loop never ran on a one-node chain, which is why it looked like a counting quirk instead of the host-pointer/guest-address fault it was."
+    "notes": "Reconciles the two earlier notes rather than picking the newer one: retail skips the header node, so a two-node chain is 1 and a three-node chain is 2. The '0 versus retail 1 on a two-node chain' observation was the pre-fix body returning 0, and the pre-fix loop never ran on a one-node chain, which is why it looked like a counting quirk instead of the host-pointer/guest-address fault it was.",
+    "accepted": true
    },
-   "status": "VERIFIED"
+   "status": "VERIFIED",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004AF9B0: List_Count"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/list/List_Count.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node in 1 file (1 existing): tests/native/test_List_Count.py::test_List_Count_counts_the_chain_below_the_header"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "2 cases pass at head (a three-node chain counts 2, a one-node list counts 0); both return-changing mutants fail the comparison, so the C11 body is what the case measures"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "h.check runs the US retail code at 0x004AF9B0 with the same list header and compares masked eax; the recorded mutants report eax(mask=FFFFFFFF, src=00000000, retail=00000002) and (src=00000003, retail=00000002)"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "the test installs no fake hook for this native"
+    }
+   ],
+   "reasons": []
   },
   {
    "symbol": "List_Remove",
@@ -136403,6 +136435,9 @@
    ],
    "reasons": [
     "manual entry not accepted",
+    "manual entry not accepted",
+    "manual entry not accepted",
+    "manual entry not accepted",
     "manual entry not accepted"
    ],
    "manual_review": {
@@ -161354,7 +161389,40 @@
     "notes": "The whole body is the differential: a constant return, nothing to randomise.",
     "accepted": true
    },
-   "status": "VERIFIED"
+   "status": "VERIFIED",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004871A0: StatusScreen_GetPortraitNames"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/StatusScreen_GetPortraitNames.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node in 1 file (1 existing): tests/native/test_StatusScreen_GetPortraitNames.py::test_StatusScreen_GetPortraitNames"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "1 case passes at head; both mutants (return 0, and the address plus 1) fail the comparison"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "h.check runs the US retail code at 0x004871A0, a single `mov eax,0x540B60; ret`, with the same empty arguments and compares masked eax; the recorded mutants report retail=00540B60 against src=00000000 and src=00540B68"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "the test installs no fake hook for this native"
+    }
+   ],
+   "reasons": []
   },
   {
    "symbol": "Str_ToUpper",
@@ -164322,8 +164390,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "95c20cf2b",
+    "reviewed_at": "2026-12-23",
+    "test_node": "tests/native/test_TaskEvent_Free2.py::test_TaskEvent_Free2_returns_the_callee_result_not_its_argument",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004018E0. Retail bytes are `mov eax,[esp+4]; push eax; call 0x4018c0; pop ecx; ret`: the function is a wrapper, so eax is whatever the CALLEE left there, 3*(index & 0xff). The callee at 0x004018C0 is TaskEvent_Free, a separate certified function.",
+    "fixture_provenance": "Three cases. The first uses index 0x105, where the callee's result (3*(0x105&0xff) = 15) and the argument (261) cannot coincide, so a body returning the argument cannot pass. The second asserts the slot the callee picked is the one cleared, and the third uses 0xFF to pin the low byte as the whole index (last slot of a 256-entry table, not slot 255 of 16).",
+    "observables": [
+     "eax vs retail (ret_mask 0xFFFFFFFF)",
+     "guest memory write of the used byte at 0x54F930 + 6*(index & 0xff) + 2 vs retail"
+    ],
+    "side_effects": [
+     "clears the used byte of the task event slot the callee selects"
+    ],
+    "test_result": "3 passed at head 95c20cf2b. Mutation A, the effect mutation the defect class hides behind (call the callee, then `return index`): all 3 cases red on eax ALONE \u2014 writes=0 and no memory difference in the detail, eax(src=00000105,retail=0000000F) and eax(src=000000FF,retail=000002FD) \u2014 because the callee still ran and still cleared its slot, so every memory assertion passes and only the return comparison catches it. Mutation B (inline 3*(index&0xff) and skip the call): the mirror image, eax identical and memory different \u2014 mem@0054F950(src=BBAA7F01,retail=BBAA7F00) \u2014 so the fixture pins the callee's execution as well as the return. Mutation C (call the callee, `return 0`): 3 red. Activation check after every build: present in build/gen/src_dispatch.c, source_file absent from build/gen/src_native_rejections.json, failure detail carrying the mutant's own value.",
+    "limitations": [
+     "EFLAGS are not compared by the harness; the wrapper has no flag-dependent observable and the callee's flags are not propagated.",
+     "x87 state is not applicable: no floating-point instruction in the wrapper or the callee."
+    ],
+    "notes": "The record is independent of TaskEvent_Free's: different address (0x004018E0 vs 0x004018C0), different test file and node, and this entry names its own disassembly. Mutations A and B are the pair that matters here \u2014 A is invisible to memory and B is invisible to eax, so neither alone would prove the fixture. A test run was also seen skipping three cases with `Built igi1 binary not found` while the from-scratch build was still running; the skip was not read as a verdict and the suite was re-run after BUILD_EXIT=0.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "TaskEvent_ResetAll",
@@ -179807,9 +179898,8 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "accepted": true,
-    "reviewed_at": "2026-12-22",
     "review_commit": "0e661b48f",
+    "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Warning_SetHandler.py::test_Warning_SetHandler",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
@@ -179827,7 +179917,8 @@
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
     ],
-    "notes": "Retail stores the raw argument value, not a dereference: 0x00936274 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+    "notes": "Retail stores the raw argument value, not a dereference: 0x00936274 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.",
+    "accepted": true
    },
    "status": "VERIFIED"
   },
