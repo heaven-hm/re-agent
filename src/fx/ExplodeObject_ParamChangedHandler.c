@@ -50,7 +50,7 @@ void ExplodeObject_ParamChangedHandler(ExplodeObject * explodeObject)
       charPtr8 = charPtr11;
     } while (charValue2 != '\0');
     uintValue6 = ~uintValue6;
-    charPtr8 = charPtr11 + -uintValue6;
+    charPtr8 = charPtr11 - uintValue6;
     charPtr11 = acStack_100;
     for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
       *(uint32_t *)charPtr11 = *(uint32_t *)charPtr8;
@@ -78,7 +78,7 @@ void ExplodeObject_ParamChangedHandler(ExplodeObject * explodeObject)
       charPtr9 = charPtr8;
     } while (charValue2 != '\0');
     uintValue6 = ~uintValue6;
-    charPtr9 = charPtr8 + -uintValue6;
+    charPtr9 = charPtr8 - uintValue6;
     charPtr8 = acStack_100;
     for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
       *(uint32_t *)charPtr8 = *(uint32_t *)charPtr9;

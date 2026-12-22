@@ -60,7 +60,7 @@ void Script_Compile(const char * text)
       charPtr8 = charPtr9;
     } while (charValue1 != '\0');
     uintValue6 = ~uintValue6;
-    charPtr8 = charPtr9 + -uintValue6;
+    charPtr8 = charPtr9 - uintValue6;
     charPtr9 = alloc;
     for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
       *(uint32_t *)charPtr9 = *(uint32_t *)charPtr8;
@@ -83,7 +83,7 @@ void Script_Compile(const char * text)
       charPtr8 = charPtr9;
     } while (charValue1 != '\0');
     uintValue6 = ~uintValue6;
-    charPtr8 = charPtr9 + -uintValue6;
+    charPtr8 = charPtr9 - uintValue6;
     charPtr9 = localVar_80;
     for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
       *(uint32_t *)charPtr9 = *(uint32_t *)charPtr8;
@@ -109,7 +109,7 @@ void Script_Compile(const char * text)
       charPtr8 = charPtr9;
     } while (charValue1 != '\0');
     uintValue6 = ~uintValue6;
-    charPtr8 = charPtr9 + -uintValue6;
+    charPtr8 = charPtr9 - uintValue6;
     charPtr9 = localVar_100;
     for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
       *(uint32_t *)charPtr9 = *(uint32_t *)charPtr8;

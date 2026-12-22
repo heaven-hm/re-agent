@@ -34,7 +34,7 @@ void Model_SetAnimDir(const char * dir)
     direction = charPtr4;
   } while (charValue1 != '\0');
   uintValue2 = ~uintValue2;
-  charPtr4 = charPtr4 + -uintValue2;
+  charPtr4 = charPtr4 - uintValue2;
   charPtr5 = (char *)&globalData_00a4edf8;
   for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
     *(uint32_t *)charPtr5 = *(uint32_t *)charPtr4;
