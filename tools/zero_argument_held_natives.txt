@@ -1,0 +1,28 @@
+# Held natives whose only covering test is a generated zeroed-argument fixture.
+#
+# A hold stops the harness comparing a return value; a fixture that passes only zero then
+# makes the body's `return 0` and retail's `f(0)` the same number. Both defects together
+# leave a test that names the function and can never fail, which is how TaskEvent_Free2's
+# wrong return survived a dedicated test file.
+#
+# This is a debt register, not a licence. `tools/igi_verify.py` fails when a held native
+# with arguments has no covering test that shapes a non-zero input and is not listed here
+# (new debt), and fails when a listed native no longer qualifies (stale debt -- the entry
+# must go in the same change that fixes it). Argument-free natives are not listed: there
+# is no argument to shape, so their fixtures must seed guest state, which is a separate
+# audit.
+#
+# `zeroed_template_ceiling` is how many generated native tests still use the zeroed
+# template. It may only move down.
+zeroed_template_ceiling	623
+BoneMagicObj_IsOther	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
+DebugText_VPrintf	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAA00
+Direct3D_AddRestoreCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
+Direct3D_AddSetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
+Direct3D_AddUnsetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
+Direct3D_RemoveRestoreCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Display_RemoveFrameCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Display_RemoveSetModeCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+LocalDevice_Read	measured: FAULT with a full mask, so nothing was compared either way
+LocalDevice_Write	measured: FAULT with a full mask, so nothing was compared either way
+StatusMessage_Create	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000070

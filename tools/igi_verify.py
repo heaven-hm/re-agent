@@ -458,6 +458,109 @@ def body_returns_only_zero(text: str, name: str) -> bool:
     return all(_is_zero(expr) for expr in re.findall(r"\breturn\b([^;]*);", body))
 
 
+TOOLS_INPUT_LITERAL = re.compile(r'"tools/([A-Za-z0-9_./\-]+)"')
+TOOLS_INPUT_PATHJOIN = re.compile(r'Path\(\s*"tools"\s*\)\s*/\s*"([A-Za-z0-9_.\-]+)"')
+
+
+def declared_tool_inputs(root: Path) -> dict[str, list[str]]:
+    """Files under ``tools/`` that the tooling names in a string, and who names them.
+
+    Found by literal, which is the point: a gate that reads a file must name it somewhere,
+    and a name in the source that is not in the tree is the failure this check exists for.
+    """
+    found: dict[str, list[str]] = {}
+    tools_dir = root / "tools"
+    if not tools_dir.is_dir():
+        return found
+    for script in sorted(tools_dir.glob("*.py")):
+        text = script.read_text(errors="replace")
+        for path in TOOLS_INPUT_LITERAL.findall(text) + TOOLS_INPUT_PATHJOIN.findall(text):
+            rel = "tools/" + path
+            if "." not in Path(rel).name:
+                continue  # a directory, not an input file
+            found.setdefault(rel, []).append(script.name)
+    return found
+
+
+def check_declared_inputs(root: Path):
+    """Every file the tooling names under tools/ must exist in the tree, not just on disk.
+
+    This is the class fix for a mistake made three times: `.gitignore` carries a blanket
+    `*.txt`, so a data file a check reads can exist on the machine, be used by every local
+    run, and never be in the commit. `tools/zero_argument_held_natives.txt` landed alone
+    that way and turned develop red for everyone, and the red named a missing file rather
+    than the rule that hid it.
+
+    The check takes the file names from the tooling's own source, requires each on disk and
+    -- where the root is a git checkout -- in ``HEAD``, and reports the ignore rule that
+    hides it when there is one.
+    """
+    title = "Every file the tooling reads under tools/ exists in the tree"
+    inputs = declared_tool_inputs(root)
+    git_ok = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "--verify", "--quiet", "HEAD"],
+        capture_output=True, text=True,
+    ).returncode == 0
+    missing_disk, missing_head, hidden = [], [], []
+    for rel in sorted(inputs):
+        path = root / rel
+        if not path.is_file():
+            missing_disk.append(rel)
+            continue
+        if not git_ok:
+            continue
+        tracked = subprocess.run(
+            ["git", "-C", str(root), "cat-file", "-e", f"HEAD:{rel}"],
+            capture_output=True, text=True,
+        ).returncode == 0
+        if tracked:
+            continue
+        rule = subprocess.run(
+            ["git", "-C", str(root), "check-ignore", "-v", rel],
+            capture_output=True, text=True,
+        ).stdout.strip()
+        hidden.append(f"{rel} ({rule or 'untracked'})")
+        missing_head.append(rel)
+    evidence = {
+        "count_kind": "declared_tool_inputs",
+        "declared": sorted(inputs),
+        "named_by": {rel: sorted(set(names))[:4] for rel, names in sorted(inputs.items())},
+        "missing_on_disk": missing_disk[:20],
+        "in_the_tree": not git_ok,
+        "present_but_not_in_head": missing_head[:20],
+    }
+    if missing_disk:
+        return make_check(
+            "declared_tool_inputs", title, FAIL,
+            detail=(
+                "the tooling names file(s) that do not exist: " + ", ".join(missing_disk[:8])
+                + ". A gate cannot read a file that is not there; either add it or stop "
+                  "naming it"
+            ),
+            evidence=evidence,
+        )
+    if hidden:
+        return make_check(
+            "declared_tool_inputs", title, FAIL,
+            detail=(
+                "the tooling reads file(s) that exist on this machine but are not in HEAD: "
+                + ", ".join(hidden[:6])
+                + ". A file that is only on a developer's disk makes the gate green here and "
+                  "red on every branch; add it to the commit (git add -f for an ignored file) "
+                  "or except it in .gitignore"
+            ),
+            evidence=evidence,
+        )
+    return make_check(
+        "declared_tool_inputs", title, PASS,
+        detail=(
+            f"{len(inputs)} file(s) named under tools/ are present"
+            + (" and in HEAD" if git_ok else " (no git checkout here, so only disk was checked)")
+        ),
+        evidence=evidence,
+    )
+
+
 def check_ret_mask_holds(root: Path):
     """A body may not shrink its own return-value comparison.
 
@@ -541,6 +644,203 @@ def check_ret_mask_holds(root: Path):
             f"{measured_different} of them measured DIFFERENT from retail when the mask was full; "
             "each is an explicit recorded decision, and a new body that tries to shrink its own "
             "comparison is rejected at bridge time"
+        ),
+        evidence=evidence,
+    )
+
+
+ZERO_ARG_REGISTER_REL = Path("tools") / "zero_argument_held_natives.txt"
+# The generator writes this line above a setup that passes only zeroes. Its presence is
+# the marker that the test cannot distinguish any return value derived from an argument:
+# a body returning the broken constant 0 and retail returning f(0) agree.
+ZERO_ARG_TEMPLATE_MARKER = "# Input: zeroed argument buffers"
+
+
+def load_zero_argument_register(root: Path):
+    """Read the known zero-blind fixtures; ``(names|None, ceiling|None, rel, error)``.
+
+    ``zeroed_template_ceiling<TAB><n>`` records how many generated native tests still use
+    the zeroed-argument template, so the number cannot drift back up. Every other line
+    names a held native whose only covering test is one of those templates.
+    """
+    path = root / ZERO_ARG_REGISTER_REL
+    rel = str(_rel(root, path))
+    if not path.is_file():
+        return None, None, rel, f"{rel} is missing"
+    names: dict[str, str] = {}
+    ceiling = None
+    for lineno, line in enumerate(path.read_text().splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        parts = line.split("\t")
+        key = parts[0].strip()
+        note = parts[1].strip() if len(parts) > 1 else ""
+        if key == "zeroed_template_ceiling":
+            try:
+                ceiling = int(note)
+            except ValueError:
+                return None, None, rel, f"{rel}:{lineno}: ceiling '{note}' is not a number"
+            continue
+        if not key:
+            return None, None, rel, f"{rel}:{lineno}: empty native name"
+        names[key] = note
+    if ceiling is None:
+        return None, None, rel, f"{rel} has no zeroed_template_ceiling line"
+    return names, ceiling, rel, ""
+
+
+def covering_test_files(root: Path, name: str) -> list[Path]:
+    """Every test file that exercises ``name``: its own file plus any `h.check("<name>")`."""
+    tests = root / "tests"
+    if not tests.is_dir():
+        return []
+    call = re.compile(r'check\(\s*"%s"' % re.escape(name))
+    out = []
+    for path in sorted(tests.rglob("*.py")):
+        if path.name == f"test_{name}.py" or call.search(path.read_text(errors="replace")):
+            out.append(path)
+    return out
+
+
+def test_is_zero_blind(path: Path, name: str) -> bool:
+    """A test that shapes no non-zero input cannot distinguish a return derived from it.
+
+    Three forms count, all of which pass zero or nothing at all: the generator's own
+    template, an ``args=[...]`` list whose literals are all zero, and a bare
+    ``h.check("<name>")`` with no arguments, ``mem``, ``watch`` or ``setup`` to shape state.
+    Anything else is treated as a real fixture -- the rule is deliberately conservative in
+    that direction, because a false accusation here would spend a reviewer's time.
+    """
+    text = path.read_text(errors="replace")
+    if ZERO_ARG_TEMPLATE_MARKER in text:
+        return True
+    non_zero = re.compile(r"(?<![\w.])(?:[1-9]\d*|0[xX][0-9a-fA-F]*[1-9a-fA-F]\w*)\b")
+    lists = re.findall(r"args\s*=\s*\[([^\]]*)\]", text)
+    if lists:
+        return not any(non_zero.search(item) for item in lists)
+    bare = re.search(
+        r'check\(\s*"%s"\s*\)' % re.escape(name), text
+    )
+    return bare is not None
+
+
+def native_parameter_count(root: Path, name: str) -> int | None:
+    """Number of parameters in the recovered C signature, or None when it cannot be read."""
+    for path in (root / "src").rglob(f"{name}.c"):
+        text = path.read_text(errors="replace")
+        match = re.search(r"\b%s\s*\(([^)]*)\)" % re.escape(name), text.split("{", 1)[0])
+        if match:
+            params = match.group(1).strip()
+            if params in ("", "void"):
+                return 0
+            return len([p for p in params.split(",") if p.strip()])
+    return None
+
+
+def count_zeroed_argument_tests(root: Path) -> int:
+    native = root / "tests" / "native"
+    if not native.is_dir():
+        return 0
+    return sum(
+        1 for path in native.glob("test_*.py")
+        if ZERO_ARG_TEMPLATE_MARKER in path.read_text(errors="replace")
+    )
+
+
+def check_zero_argument_tests(root: Path):
+    """A held native may not be covered only by a fixture that passes zero.
+
+    A hold stops the harness comparing a return value. If the only test that names the
+    native also passes an all-zero argument, the two defects line up: the body's
+    ``return 0`` and retail's ``f(0)`` are the same number, so the test names the function
+    and can never fail. `TaskEvent_Free2` was exactly that -- argument 0 against a body
+    returning 0, with the return masked out.
+
+    The set is a debt register, not a licence: an entry that no longer qualifies fails the
+    check, so fixing a native forces its removal, and the recorded ceiling only moves down.
+    """
+    title = "No held native is covered only by a test that passes zero"
+    names, ceiling, rel, error = load_zero_argument_register(root)
+    total = count_zeroed_argument_tests(root)
+    evidence = {
+        "count_kind": "zero_argument_tests",
+        "registry": rel,
+        "zeroed_template_tests": total,
+        "ceiling": ceiling,
+        "recorded": sorted(names or [])[:80],
+    }
+    if names is None:
+        return make_check("zero_argument_tests", title, FAIL,
+                          detail=f"the zero-argument register cannot be used: {error}",
+                          evidence=evidence)
+    holds, holds_rel, holds_error = load_ret_mask_holds(root)
+    if holds is None:
+        return make_check("zero_argument_tests", title, FAIL,
+                          detail=f"the return-mask hold list cannot be used: {holds_error}",
+                          evidence=evidence)
+    new_debt, stale, covered, argument_free, untested = [], [], [], [], []
+    for name in sorted(holds):
+        if native_parameter_count(root, name) == 0:
+            # No argument exists to shape, so the zero-argument form is the only form it
+            # can have: the fixture has to seed guest state instead, which is a different
+            # audit and is recorded here rather than pretended to be covered.
+            argument_free.append(name)
+            if name in names:
+                stale.append(name)
+            continue
+        files = covering_test_files(root, name)
+        if not files:
+            # No test at all is a different debt: the dedicated-test evidence check owns it,
+            # and the unmeasurable holds cannot gain a fixture until their fault is fixed.
+            untested.append(name)
+            if name in names:
+                stale.append(name)
+            continue
+        if any(not test_is_zero_blind(path, name) for path in files):
+            covered.append(name)
+            if name in names:
+                stale.append(name)
+            continue
+        if name not in names:
+            new_debt.append((name, [str(_rel(root, p)) for p in files][:3]))
+    stale += sorted(n for n in names if n not in holds)
+    evidence.update({
+        "held": len(holds),
+        "argument_free": argument_free[:20],
+        "held_without_any_test": untested[:20],
+        "held_with_a_real_fixture": len(covered),
+        "new": [n for n, _ in new_debt][:20],
+        "stale": stale[:20],
+    })
+    problems = []
+    if new_debt:
+        problems.append(
+            "held native(s) whose only covering test passes zero, so no test of theirs can "
+            "catch a wrong return: "
+            + ", ".join(f"{n} ({files[0] if files else 'no test'})" for n, files in new_debt[:6])
+        )
+    if stale:
+        problems.append(
+            "recorded as zero-blind but no longer true, so the register overstates the debt: "
+            + ", ".join(stale[:6])
+        )
+    if ceiling is not None and total > ceiling:
+        problems.append(
+            f"{total} generated native tests still pass only zeroes, above the recorded "
+            f"ceiling of {ceiling}: new zero-argument fixtures may not be added"
+        )
+    if problems:
+        return make_check("zero_argument_tests", title, FAIL,
+                          detail="; ".join(problems) + ". Fix the fixture (pass a non-zero, "
+                                 "argument-following value and assert the effect) or record the "
+                                 f"debt in {rel}; the ceiling only moves down",
+                          evidence=evidence)
+    return make_check(
+        "zero_argument_tests", title, PASS,
+        detail=(
+            f"{len(holds)} held native(s), {len(covered)} with a covering test that can fail; "
+            f"{total} generated native tests still pass only zeroes (ceiling {ceiling}); "
+            f"{len(names)} recorded as zero-blind debt"
         ),
         evidence=evidence,
     )
@@ -1085,7 +1385,12 @@ def activation_state(root: Path, base: str) -> dict:
     """
     head_hooks = _hooks_at(root, "HEAD")
     base_hooks = _hooks_at(root, base)
-    head_audit = _audit_records((root / ACTIVATION_AUDIT_REL).read_text()) if (root / ACTIVATION_AUDIT_REL).is_file() else {}
+    # Both sides come from git. Reading the head audit from the working tree made the
+    # comparison asymmetric: a bridge run rewrites ``tools/bridge_activation_audit.json``
+    # in place, so a local build could add records that the commit never had and every
+    # entry then read as newly active. The hook scan was fixed this way already; the audit
+    # had the same shape.
+    head_audit = _audit_at(root, "HEAD")
     base_audit = _audit_at(root, base)
     bridge_diff = _git(root, "diff", "--name-only", base, "HEAD", "--", str(BRIDGE_SCRIPT_REL))
     bridge_changed = bridge_diff.returncode == 0 and bool(bridge_diff.stdout.strip())
@@ -1383,10 +1688,19 @@ def check_native_safety(root: Path, base_ref: str | None):
     evidence["failures"] = failures
     if failures:
         total = len(changed) + len(newly_active)
+        changed_with_body = changed
+        activation_hooks = activation.get("hooks") or []
+        activation_audit = activation.get("audit") or []
+        # The three counts are named separately on purpose: a single
+        # "381 new/changed/newly-active" hid that every one of them came from the
+        # activation comparison and none from the diff (51171627611).
         return make_check(
             "native_safety", title, FAIL,
             detail=(
-                f"{len(failures)} gap(s) across {total} new/changed/newly-active native(s): "
+                f"{len(failures)} gap(s) across {total} native(s): "
+                f"{len(changed_with_body)} changed by this diff, "
+                f"{len(newly_active)} newly active from the activation comparison "
+                f"({len(activation_hooks)} by hook, {len(activation_audit)} by audit): "
                 + "; ".join(failures[:15])
             ),
             evidence=evidence,
@@ -2430,6 +2744,8 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         checks.append(check_declared_non_terminating(root, rows))
         checks.append(check_generated_markers(root))
         checks.append(check_ret_mask_holds(root))
+        checks.append(check_declared_inputs(root))
+        checks.append(check_zero_argument_tests(root))
         # Always included: without a base reference this check FAILS rather than
         # silently disappearing from the verdict.
         checks.append(check_native_safety(root, base_ref))
