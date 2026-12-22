@@ -47,9 +47,6 @@ Display_AddSetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000
 Display_RemoveFrameCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 Display_RemoveSetModeCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 Display_SetClearColor	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000004/0x00000005
-Error_SetExitHandler	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000002/0x00000007
-Error_SetHandler	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000002
-Error_SetMessageBoxHandler	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000002/0x00000004
 FadeOutEnd_New	measured: FAULT with a full mask, so nothing was compared either way
 File_CompareTime	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001/0xFFFFFFFF
 Flow_DeleteHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
@@ -98,4 +95,3 @@ Vehicle_CreateHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing wa
 Vehicle_DeleteHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
 Vehicle_RunHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
 Viewport_AddCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000003
-Warning_SetHandler	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000003/0x00000007
