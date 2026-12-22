@@ -153,6 +153,22 @@ def _modelled_setup(name, rng):
             switch_obj: bytes(0x1C4) + bytes(2) + bytes(2) + _u32(0x1111) + bytes(0x5B),
         }
         return (switch_obj,), mem, {switch_obj: 0x228}
+    # Sprite_SetFixed: GuestSpriteFrame is 0x24 bytes, so with nframes = 1 the body ORs
+    # FRAME_FIXED (0x10000) into frame[1].flags at frames+0x28. The offset was read off a
+    # byte-level before/after probe of both executions, not assumed: the first fixture
+    # watched +0x24, compared IDENTICAL, and never saw the write.
+    if name == "Sprite_SetFixed":
+        import struct
+
+        frames, sprite = 0x00C10000, 0x00C10100
+        blob = bytearray(0x60)
+        struct.pack_into("<H", blob, 0x0C, 0x1234)   # frame 0 .w
+        struct.pack_into("<H", blob, 0x30, 0x2345)   # frame 1 .w (0x24 + 0x0C)
+        mem = {
+            frames: bytes(blob),
+            sprite: bytes(8) + _u32(frames) + bytes(8) + _u16(1) + bytes(2),
+        }
+        return (sprite, 1), mem, {frames: 0x60}
     # OffscreenBuffer_DeAllocPalette: GuestPalette.slot at +0x04 selects a byte in the slot
     # array at US_PALETTE_SLOTS_BASE; the body clears it. Two neighbouring slot bytes are
     # seeded differently (0xFF and 0x01) so writing the wrong slot changes a watched byte.
