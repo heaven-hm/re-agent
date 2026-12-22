@@ -24,6 +24,18 @@
  "summary_harness": {
   "INSUFFICIENT_EVIDENCE": 65
  },
+ "headline": {
+  "VERIFIED_total": 7,
+  "VERIFIED_oracle_bucket": 6,
+  "VERIFIED_fault_bucket": 1,
+  "REVIEW_FAILED": 0,
+  "INSUFFICIENT_EVIDENCE_total": 1021,
+  "INSUFFICIENT_EVIDENCE_oracle_bucket": 956,
+  "INSUFFICIENT_EVIDENCE_harness_bucket": 65,
+  "BLOCKED": 139,
+  "NOT_REVIEWED": 0,
+  "total_records": 1167
+ },
  "findings": {
   "review candidates (retail oracle evidence)": 962,
   "x87 return value not compared": 0,

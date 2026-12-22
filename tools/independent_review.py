@@ -390,8 +390,36 @@ def summarize_other(records: list[dict]) -> dict:
     return dict(sorted(counts.items()))
 
 
+def build_headline(functions: list[dict], faults: list[dict], harness: list[dict]) -> dict:
+    """One rollup across all three buckets, with the bucket split kept explicit.
+
+    The oracle bucket (functions) and the fault bucket are reported
+    separately on purpose: a VERIFIED in the fault bucket means a faulted
+    function was investigated and given a valid retail-derived fixture, which
+    is different evidence from a VERIFIED function in the oracle bucket.
+    """
+    fn = summarize(functions)
+    ft = Counter(r["status"] for r in faults)
+    hs = Counter(r["status"] for r in harness)
+    return {
+        "VERIFIED_total": fn["VERIFIED"] + ft.get("VERIFIED", 0),
+        "VERIFIED_oracle_bucket": fn["VERIFIED"],
+        "VERIFIED_fault_bucket": ft.get("VERIFIED", 0),
+        "REVIEW_FAILED": fn["REVIEW_FAILED"],
+        "INSUFFICIENT_EVIDENCE_total": (
+            fn["INSUFFICIENT_EVIDENCE"] + hs.get("INSUFFICIENT_EVIDENCE", 0)
+        ),
+        "INSUFFICIENT_EVIDENCE_oracle_bucket": fn["INSUFFICIENT_EVIDENCE"],
+        "INSUFFICIENT_EVIDENCE_harness_bucket": hs.get("INSUFFICIENT_EVIDENCE", 0),
+        "BLOCKED": ft.get("BLOCKED", 0),
+        "NOT_REVIEWED": fn["NOT_REVIEWED"],
+        "total_records": len(functions) + len(faults) + len(harness),
+    }
+
+
 def build_markdown(data: dict) -> str:
     s = data["summary"]
+    h = data["headline"]
     lines = [
         "# C11 Native Independent Review",
         "",
@@ -425,6 +453,24 @@ def build_markdown(data: dict) -> str:
         "in ST(0) is unverified unless the test also checks memory.",
         "",
         "## Review status",
+        "",
+        "Headline across all three buckets (the oracle/fault split is kept",
+        "explicit; a VERIFIED in the fault bucket comes from a valid",
+        "retail-derived fixture built for a function that used to fault):",
+        "",
+        "| Rollup | Count |",
+        "|---|---:|",
+        f"| VERIFIED (total) | {h['VERIFIED_total']} |",
+        f"| - oracle bucket | {h['VERIFIED_oracle_bucket']} |",
+        f"| - fault bucket | {h['VERIFIED_fault_bucket']} |",
+        f"| INSUFFICIENT_EVIDENCE (total) | {h['INSUFFICIENT_EVIDENCE_total']} |",
+        f"| - oracle bucket | {h['INSUFFICIENT_EVIDENCE_oracle_bucket']} |",
+        f"| - harness bucket | {h['INSUFFICIENT_EVIDENCE_harness_bucket']} |",
+        f"| BLOCKED | {h['BLOCKED']} |",
+        f"| NOT_REVIEWED | {h['NOT_REVIEWED']} |",
+        f"| REVIEW_FAILED | {h['REVIEW_FAILED']} |",
+        "",
+        "Oracle bucket (962 retail-evidenced functions):",
         "",
         "| Status | Count |",
         "|---|---:|",
@@ -640,6 +686,7 @@ def main() -> int:
         "summary": summarize(functions),
         "summary_faults": summarize_other(faults),
         "summary_harness": summarize_other(harness),
+        "headline": build_headline(functions, faults, harness),
         "findings": findings,
         "fault_categories": dict(Counter(f["category"] for f in faults)),
         "harness_categories": dict(Counter(f["category"] for f in harness)),
