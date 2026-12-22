@@ -37,7 +37,11 @@ def test_function_matches_retail_x86(h, fn_ref, seed):
         out = []
         for i in range(fn.nargs):
             if fn.arg_is_ptr & (1 << i):
-                out.append(hh.alloc(bytes(rng.getrandbits(8) if j % 4 else 0 for j in range(256))))
+                # 1 KiB, not 256 bytes: a function may write past the first 256 bytes of a
+                # pointer argument (GraphNode_AddLink stores at +0x13c), and bytes the
+                # fixture never seeds are not guaranteed to match between the C11 run and
+                # the oracle, which makes an out-of-region effect look like a defect.
+                out.append(hh.alloc(bytes(rng.getrandbits(8) if j % 4 else 0 for j in range(0x400))))
             else:
                 out.append(rng.randrange(0, 8))
         return out
