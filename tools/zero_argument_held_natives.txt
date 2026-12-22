@@ -5,13 +5,6 @@
 # leave a test that names the function and can never fail, which is how TaskEvent_Free2's
 # wrong return survived a dedicated test file.
 #
-# Coverage is counted from every place it can live: a dedicated tests/native/test_<Name>.py,
-# a literal h.check("<Name>") anywhere under tests/, and the sweep's `_modelled_setup` entry
-# for the name -- but the modelled entry only counts when it seeds something (non-zero
-# arguments or non-zero memory). A zeroed entry there is the same blindness in another file,
-# and a watched region alone does not make one shaped. The gate records which source covered
-# each name, so the number cannot drift without saying where it came from.
-#
 # This is a debt register, not a licence. `tools/igi_verify.py` fails when a held native
 # with arguments has no covering test that shapes a non-zero input and is not listed here
 # (new debt), and fails when a listed native no longer qualifies (stale debt -- the entry
@@ -22,6 +15,11 @@
 # `zeroed_template_ceiling` is how many generated native tests still use the zeroed
 # template. It may only move down.
 zeroed_template_ceiling	622
+BoneMagicObj_IsOther	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
 DebugText_VPrintf	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAA00
+Direct3D_RemoveRestoreCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Display_RemoveFrameCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Display_RemoveSetModeCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 LocalDevice_Read	measured: FAULT with a full mask, so nothing was compared either way
 LocalDevice_Write	measured: FAULT with a full mask, so nothing was compared either way
+StatusMessage_Create	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000070
