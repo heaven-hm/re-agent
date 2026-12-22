@@ -1,7 +1,18 @@
-"""Unit tests for the differential coverage ledger classification."""
+"""Unit tests for the differential coverage ledger classification.
+
+These tests drive the real module, but the registry is a session-wide
+accumulator whose contents are published as
+``build/reports/diff_function_coverage.json`` at the end of the run. Calling
+``reset()`` directly here would delete every comparison the surrounding suite
+already recorded and publish a truncated ledger, so each case runs inside
+``cov.isolated()``, which swaps in a blank registry and restores the session
+state afterwards.
+"""
 from __future__ import annotations
 
 import json
+
+import pytest
 
 from tests import coverage_registry as cov
 
@@ -16,8 +27,10 @@ class _Fn:
         self.arg_is_ptr = 0
 
 
-def setup_function() -> None:
-    cov.reset()
+@pytest.fixture(autouse=True)
+def _blank_registry():
+    with cov.isolated():
+        yield
 
 
 def test_not_tested_and_oracle_verified() -> None:
@@ -115,3 +128,25 @@ def test_write_report_is_atomic_json(tmp_path) -> None:
 
     cov.reset()
     assert cov.write_report(tmp_path / "empty.json") is None
+
+
+def test_isolation_preserves_the_session_ledger() -> None:
+    """A unit-test block must not delete what the surrounding suite recorded."""
+    session_fn = _Fn("Theta", 0x407000)
+    cov.register_active([session_fn])
+    cov.set_current_test("tests/native/test_Theta.py::test_theta")
+    cov.record_call(session_fn, "IDENTICAL", "diff")
+    cov.record_oracle(session_fn, "OK")
+
+    with cov.isolated():
+        assert cov.snapshot()["totals"]["active_functions"] == 0
+        cov.register_active([_Fn("Iota", 0x408000)])
+        cov.record_oracle(_Fn("Iota", 0x408000), "OK")
+        assert sorted(cov.snapshot()["functions"]) == ["Iota"]
+
+    after = cov.snapshot()
+    assert sorted(after["functions"]) == ["Theta"]
+    theta = after["functions"]["Theta"]
+    assert theta["status"] == "oracle_verified"
+    assert theta["counts"]["oracle_ok"] == 1
+    assert theta["tests"] == ["tests/native/test_Theta.py::test_theta"]

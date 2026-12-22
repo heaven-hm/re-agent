@@ -21,6 +21,7 @@ runtime/test state simply yields an empty ledger.
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import threading
 from pathlib import Path
@@ -287,10 +288,55 @@ def write_report(path: str | Path, merge: bool | None = None) -> dict | None:
 
 
 def reset() -> None:
-    """Drop all recorded data (used by unit tests)."""
+    """Drop all recorded data (used by unit tests).
+
+    Only safe inside ``isolated()``: the registry is a session-wide accumulator
+    and its contents are published as ``build/reports/diff_function_coverage.json``
+    at the end of the run, so clearing it mid-suite would undercount every
+    differential comparison the session already made.
+    """
     global _CURRENT_NODE
     with _LOCK:
         _ACTIVE.clear()
         _ACTIVE_BY_ADDR.clear()
         _RECORDS.clear()
         _CURRENT_NODE = None
+
+
+def _capture() -> tuple[dict, dict, dict, str | None]:
+    with _LOCK:
+        return (
+            dict(_ACTIVE),
+            dict(_ACTIVE_BY_ADDR),
+            {name: {**rec, "nodes": set(rec["nodes"])} for name, rec in _RECORDS.items()},
+            _CURRENT_NODE,
+        )
+
+
+@contextlib.contextmanager
+def isolated():
+    """Run a block against a clean registry, then restore the session ledger.
+
+    Unit tests of this module need an empty registry. They must not delete what
+    the surrounding session recorded, so this swaps in a blank state and puts
+    the captured session state back afterwards.
+    """
+    global _CURRENT_NODE
+    saved = _capture()
+    with _LOCK:
+        _ACTIVE.clear()
+        _ACTIVE_BY_ADDR.clear()
+        _RECORDS.clear()
+        _CURRENT_NODE = None
+    try:
+        yield
+    finally:
+        active, by_addr, records, node = saved
+        with _LOCK:
+            _ACTIVE.clear()
+            _ACTIVE.update(active)
+            _ACTIVE_BY_ADDR.clear()
+            _ACTIVE_BY_ADDR.update(by_addr)
+            _RECORDS.clear()
+            _RECORDS.update(records)
+            _CURRENT_NODE = node
