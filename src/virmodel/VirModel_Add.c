@@ -17,6 +17,7 @@
 
 VirModel * VirModel_Add(const char * text)
 {
+  rt_native_method_enter(0x004CEBA0u, "VirModel_Add", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   char * name = (char *)igi_ptr((uintptr_t)(text));
   uint32_t ___d_00548210;
   char charValue1;
