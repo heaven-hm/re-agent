@@ -8,15 +8,15 @@ coverage ledger and the test tree.
 
 - total_inventory: 1692
 - total_active_functions: 1692
-- oracle_verified_pending_review: 1425
+- oracle_verified_pending_review: 1418
 - harness_identical_only: 68
 - with_python_test_evidence: 1692
-- fully_verified: 0
+- fully_verified: 7
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 0 |
-| TESTED_NOT_VERIFIED | 1493 |
+| VERIFIED | 7 |
+| TESTED_NOT_VERIFIED | 1486 |
 | FAILED | 199 |
 | BLOCKED | 0 |
 | MISSING_TEST | 0 |
@@ -41,8 +41,8 @@ reported separately from the per-function coverage classes above.
 
 ## Coverage percentages
 
-- VERIFIED: 0/1692 (0.0%)
-- TESTED_NOT_VERIFIED: 1493/1692 (88.2%)
+- VERIFIED: 7/1692 (0.4%)
+- TESTED_NOT_VERIFIED: 1486/1692 (87.8%)
 - FAILED: 199/1692 (11.8%)
 - BLOCKED: 0/1692 (0.0%)
 - MISSING_TEST: 0/1692 (0.0%)
@@ -64,7 +64,7 @@ source-file count.
 | camera | 36 | 0 | 32 | 4 | 0 | 0 |
 | chunk | 5 | 0 | 5 | 0 | 0 | 0 |
 | config | 14 | 0 | 12 | 2 | 0 | 0 |
-| core | 151 | 0 | 140 | 11 | 0 | 0 |
+| core | 151 | 2 | 138 | 11 | 0 | 0 |
 | cursor | 5 | 0 | 5 | 0 | 0 | 0 |
 | cutscene | 9 | 0 | 9 | 0 | 0 | 0 |
 | d3d | 13 | 0 | 13 | 0 | 0 | 0 |
@@ -112,7 +112,7 @@ source-file count.
 | lzss | 1 | 0 | 1 | 0 | 0 | 0 |
 | mem | 6 | 0 | 5 | 1 | 0 | 0 |
 | menu | 164 | 0 | 142 | 22 | 0 | 0 |
-| misc | 103 | 0 | 91 | 12 | 0 | 0 |
+| misc | 103 | 3 | 88 | 12 | 0 | 0 |
 | model | 5 | 0 | 4 | 1 | 0 | 0 |
 | modelfile | 2 | 0 | 1 | 1 | 0 | 0 |
 | modelviewbox | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -137,7 +137,7 @@ source-file count.
 | scameracontrol | 1 | 0 | 1 | 0 | 0 | 0 |
 | scameralens | 2 | 0 | 2 | 0 | 0 | 0 |
 | screen | 3 | 0 | 3 | 0 | 0 | 0 |
-| script | 117 | 0 | 103 | 14 | 0 | 0 |
+| script | 117 | 1 | 102 | 14 | 0 | 0 |
 | simpointobj | 3 | 0 | 3 | 0 | 0 | 0 |
 | simpointobjgenerator | 1 | 0 | 1 | 0 | 0 | 0 |
 | sortrender | 3 | 0 | 2 | 1 | 0 | 0 |
@@ -151,7 +151,7 @@ source-file count.
 | vehicle | 80 | 0 | 68 | 12 | 0 | 0 |
 | virmodel | 3 | 0 | 2 | 1 | 0 | 0 |
 | weapon | 70 | 0 | 66 | 4 | 0 | 0 |
-| world | 68 | 0 | 58 | 10 | 0 | 0 |
+| world | 68 | 1 | 57 | 10 | 0 | 0 |
 
 ## Derivation rules
 
@@ -164,7 +164,8 @@ fixed derivation rules. In short:
 - `return_checked`, `registers_checked` and `memory_checked` are true when at least one compared case exists.
 - `stack_checked`, `flags_checked`, `x87_checked` and `side_effects_checked` are false; no recorded evidence says the differential comparison covers them.
 - `FAILED` covers ledger `fault` records: the C11 implementation faulted on every synthetic attempt. It does not prove a behavioural mismatch, but it does prove the function is not covered; a dedicated fixture (or a fix) is required.
-- `independent_review` is `pending` for every record.
+- `independent_review` is `verified` for records the independent review ledger (`docs/c11_native_independent_review.json`) classifies as VERIFIED, and `pending` for every other record.
+- `fully_verified` counts exactly those `verified` records, i.e. review-ledger promotions. This coverage ledger never promotes a record on its own: a record can be `oracle_verified` with no review and stays `TESTED_NOT_VERIFIED`.
 
 ## Records
 
@@ -193,7 +194,7 @@ fixed derivation rules. In short:
 | `0x004027E0` | `Flow_Close` | `src/core/Flow_Close.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Flow_Close.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004027F0` | `Flow_GetType` | `src/core/Flow_GetType.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_core_accessors.py,tests/native/test_Flow_GetType.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x00402800` | `Flow_New` | `src/core/Flow_New.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
-| `0x00402870` | `Flow_GetFps` | `src/core/Flow_GetFps.c` | 1 | TESTED_NOT_VERIFIED | tests/modules/test_flow.py,tests/native/test_Flow_GetFps.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
+| `0x00402870` | `Flow_GetFps` | `src/core/Flow_GetFps.c` | 1 | VERIFIED | tests/modules/test_flow.py,tests/native/test_Flow_GetFps.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x00402880` | `Flow_Get` | `src/core/Flow_Get.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Flow_Get.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x00402890` | `Flow_GetScreen` | `src/core/Flow_GetScreen.c` | 1 | TESTED_NOT_VERIFIED | tests/modules/test_flow.py,tests/native/test_Flow_GetScreen.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004028A0` | `Flow_SetRequest` | `src/core/Flow_SetRequest.c` | 1 | TESTED_NOT_VERIFIED | tests/modules/test_flow.py,tests/native/test_Flow_SetRequest.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
@@ -295,7 +296,7 @@ fixed derivation rules. In short:
 | `0x00416D50` | `Game_IsPaused` | `src/core/Game_IsPaused.c` | 1 | TESTED_NOT_VERIFIED | tests/modules/test_core_state.py,tests/native/test_Game_IsPaused.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x00416D80` | `PlayerXPHit` | `src/human/PlayerXPHit.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_PlayerXPHit.py,tests/native/test_human.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x00416FB0` | `Game_IsRaining` | `src/core/Game_IsRaining.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_core_accessors.py,tests/native/test_Game_IsRaining.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
-| `0x00417090` | `Mission_GetFirst` | `src/misc/Mission_GetFirst.c` | 3 | TESTED_NOT_VERIFIED | tests/native/test_Mission_GetFirst.py,tests/native/test_misc.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_all_missions.py,tests/test_unicorn_parity.py |
+| `0x00417090` | `Mission_GetFirst` | `src/misc/Mission_GetFirst.c` | 3 | VERIFIED | tests/native/test_Mission_GetFirst.py,tests/native/test_misc.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_all_missions.py,tests/test_unicorn_parity.py |
 | `0x00418070` | `MenuManager_GetParams` | `src/menu/MenuManager_GetParams.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_MenuManager_GetParams.py,tests/native/test_menu.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x00418520` | `MenuManager_PlayMusic` | `src/menu/MenuManager_PlayMusic.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_menu.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x00418580` | `MenuManager_ReadInput` | `src/menu/MenuManager_ReadInput.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_menu.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
@@ -1037,13 +1038,13 @@ fixed derivation rules. In short:
 | `0x004B2710` | `Texture_GetSetLODId` | `src/render/Texture_GetSetLODId.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_render_accessors.py,tests/native/test_Texture_GetSetLODId.py,tests/native/test_render.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004B2740` | `Texture_ResetColorParams` | `src/render/Texture_ResetColorParams.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_render_handlers.py,tests/native/test_Texture_ResetColorParams.py,tests/native/test_render.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004B3320` | `Vec3d_IsZero` | `src/core/Vec3d_IsZero.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Vec3d_IsZero.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py,tests/test_x87_native_batch.py |
-| `0x004B3360` | `Vec3d_Equal` | `src/core/Vec3d_Equal.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Vec3d_Equal.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py,tests/test_x87_native_batch.py |
+| `0x004B3360` | `Vec3d_Equal` | `src/core/Vec3d_Equal.c` | 2 | VERIFIED | tests/native/test_Vec3d_Equal.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py,tests/test_x87_native_batch.py |
 | `0x004B4720` | `Random_Init` | `src/misc/Random_Init.c` | 7 | TESTED_NOT_VERIFIED | tests/native/test_Random_Init.py,tests/native/test_misc.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004B4740` | `Random_Next` | `src/misc/Random_Next.c` | 3 | TESTED_NOT_VERIFIED | tests/native/test_Random_Next.py,tests/native/test_misc.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004B47C0` | `Random_Int` | `src/misc/Random_Int.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_misc.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004B47E0` | `Random_Seed` | `src/misc/Random_Seed.c` | 5 | TESTED_NOT_VERIFIED | tests/native/test_Random_Seed.py,tests/native/test_misc.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004B59D0` | `QVertex_Shutdown` | `src/render/QVertex_Shutdown.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_QVertex_Shutdown.py,tests/native/test_render.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
-| `0x004B5AF0` | `String_ToUpper` | `src/misc/String_ToUpper.c` | 14 | TESTED_NOT_VERIFIED | tests/native/test_String_ToUpper.py,tests/native/test_misc.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_new_active_functions.py,tests/test_unicorn_parity.py |
+| `0x004B5AF0` | `String_ToUpper` | `src/misc/String_ToUpper.c` | 14 | VERIFIED | tests/native/test_String_ToUpper.py,tests/native/test_misc.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_new_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004B5B30` | `Resource_Hash` | `src/core/Resource_Hash.c` | 14 | TESTED_NOT_VERIFIED | tests/native/test_Resource_Hash.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py,tests/test_us_catalog_guest_parity.py,tests/test_us_verified_igire.py |
 | `0x004B5E70` | `Resource_Init` | `src/core/Resource_Init.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Resource_Init.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004B5EC0` | `Resource_Shutdown` | `src/core/Resource_Shutdown.c` | 1 | FAILED | tests/native/test_Resource_Shutdown.py,tests/native/test_core.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
@@ -1126,7 +1127,7 @@ fixed derivation rules. In short:
 | `0x004BEC70` | `Qvm_OpNop` | `src/qtask/Qvm_OpNop.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_qvm.py,tests/native/test_Qvm_OpNop.py,tests/native/test_qtask.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004BEC80` | `Qvm_OpBrk` | `src/qtask/Qvm_OpBrk.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_qvm.py,tests/native/test_Qvm_OpBrk.py,tests/native/test_qtask.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004BEC90` | `Qvm_OpIllegal` | `src/qtask/Qvm_OpIllegal.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_qvm.py,tests/native/test_Qvm_OpIllegal.py,tests/native/test_qtask.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
-| `0x004BEFC0` | `Reader_Free` | `src/misc/Reader_Free.c` | 9 | TESTED_NOT_VERIFIED | tests/native/test_Reader_Free.py,tests/native/test_misc.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
+| `0x004BEFC0` | `Reader_Free` | `src/misc/Reader_Free.c` | 9 | VERIFIED | tests/native/test_Reader_Free.py,tests/native/test_misc.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
 | `0x004BF390` | `Lexer_Line` | `src/script/Lexer_Line.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_Lexer_Line.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004C0230` | `Lexer_TextLine` | `src/script/Lexer_TextLine.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_Lexer_TextLine.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004C0240` | `Lexer_LineText` | `src/script/Lexer_LineText.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_Lexer_LineText.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
@@ -1457,7 +1458,7 @@ fixed derivation rules. In short:
 | `0x004F0F10` | `Param_ScriptFile` | `src/script/Param_ScriptFile.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_script_accessors.py,tests/native/test_Param_ScriptFile.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F0F20` | `Param_Angle` | `src/script/Param_Angle.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_script_accessors.py,tests/native/test_Param_Angle.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F0F30` | `Param_Degrees` | `src/script/Param_Degrees.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_script_accessors.py,tests/native/test_Param_Degrees.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
-| `0x004F0F40` | `Param_RGB` | `src/script/Param_RGB.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_script_accessors.py,tests/native/test_Param_RGB.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
+| `0x004F0F40` | `Param_RGB` | `src/script/Param_RGB.c` | 2 | VERIFIED | tests/modules/test_script_accessors.py,tests/native/test_Param_RGB.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F0F50` | `Param_Real32` | `src/script/Param_Real32.c` | 4 | TESTED_NOT_VERIFIED | tests/modules/test_script_accessors.py,tests/native/test_Param_Real32.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F0F60` | `Param_Real32x3` | `src/script/Param_Real32x3.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_script_accessors.py,tests/native/test_Param_Real32x3.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x004F0F70` | `Param_Real32x9` | `src/script/Param_Real32x9.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_script_accessors.py,tests/native/test_Param_Real32x9.py,tests/native/test_script.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
@@ -1673,7 +1674,7 @@ fixed derivation rules. In short:
 | `0x00506DE0` | `HeightMap_Create` | `src/world/HeightMap_Create.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_HeightMap_Create.py,tests/native/test_world.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py,tests/test_us_native_batch.py,tests/test_us_verified_igire.py |
 | `0x00506F00` | `HeightMap_Enter` | `src/world/HeightMap_Enter.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_HeightMap_Enter.py,tests/native/test_world.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x00506F60` | `HeightMap_Leave` | `src/world/HeightMap_Leave.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_world_heightmap_area.py,tests/native/test_HeightMap_Leave.py,tests/native/test_world.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py,tests/test_us_native_batch.py,tests/test_us_verified_igire.py |
-| `0x00507340` | `HeightMap_Delete` | `src/world/HeightMap_Delete.c` | 1 | TESTED_NOT_VERIFIED | tests/native/test_HeightMap_Delete.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
+| `0x00507340` | `HeightMap_Delete` | `src/world/HeightMap_Delete.c` | 1 | VERIFIED | tests/native/test_HeightMap_Delete.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x00507400` | `HeightMap_GetParams` | `src/world/HeightMap_GetParams.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_world_heightmap_area.py,tests/native/test_HeightMap_GetParams.py,tests/native/test_world.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py |
 | `0x00507D00` | `HeightMap_Collect` | `src/world/HeightMap_Collect.c` | 2 | TESTED_NOT_VERIFIED | tests/modules/test_world_heightmap_area.py,tests/native/test_HeightMap_Collect.py,tests/native/test_world.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_modules_igire_style.py,tests/test_unicorn_parity.py,tests/test_us_native_batch.py,tests/test_us_verified_igire.py |
 | `0x00507E70` | `Controller_Init` | `src/misc/Controller_Init.c` | 2 | TESTED_NOT_VERIFIED | tests/native/test_Controller_Init.py,tests/native/test_misc.py,tests/test_active_catalog_parity.py,tests/test_all_active_functions.py,tests/test_unicorn_parity.py |
