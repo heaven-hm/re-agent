@@ -809,6 +809,53 @@ def test_check_tree_hands_the_helper_the_tree_under_review(tmp_path):
     assert "review" in check["detail"]
 
 
+NOOP_GENERATOR = "import sys\nprint('no rewrite')\n"
+REWRITING_GENERATOR = (
+    "import pathlib\n"
+    "root = pathlib.Path.cwd()\n"
+    "(root / 'src' / 'thing' / 'Thing_New.c').write_text('/* regenerated */\\n')\n"
+)
+
+
+def _generated_root(tmp_path, generator: str):
+    _git_repo(tmp_path, {
+        "tools/gen_src_bridge.py": generator,
+        "src/thing/Thing_New.c": NATIVE_BASE,
+    })
+    exe = tmp_path / "IGI.EXE"
+    exe.write_bytes(b"MZ")
+    return tmp_path, str(exe)
+
+
+def test_generated_sources_passes_when_regeneration_changes_nothing(tmp_path):
+    root, exe = _generated_root(tmp_path, NOOP_GENERATOR)
+    check = igi.check_generated_sources(root, exe)
+    assert check["status"] == igi.PASS, check["detail"]
+    assert check["evidence"]["dirty_count"] == 0
+
+
+def test_generated_sources_names_a_file_the_generator_would_rewrite(tmp_path):
+    root, exe = _generated_root(tmp_path, REWRITING_GENERATOR)
+    check = igi.check_generated_sources(root, exe)
+    assert check["status"] == igi.FAIL, check["detail"]
+    assert "src/thing/Thing_New.c" in check["detail"]
+    assert check["evidence"]["dirty_count"] == 1
+
+
+def test_generated_sources_is_blocked_without_the_retail_executable(tmp_path):
+    root, _exe = _generated_root(tmp_path, NOOP_GENERATOR)
+    check = igi.check_generated_sources(root, None)
+    assert check["status"] == igi.BLOCKED, check["detail"]
+    assert check.get("needed_input")
+
+
+def test_generated_sources_fails_when_the_bridge_itself_fails(tmp_path):
+    root, exe = _generated_root(tmp_path, "import sys\nsys.exit(3)\n")
+    check = igi.check_generated_sources(root, exe)
+    assert check["status"] == igi.FAIL, check["detail"]
+    assert "bridge failed" in check["detail"]
+
+
 def test_native_safety_flags_a_new_native_without_proof(tmp_path):
     base = _git_repo(tmp_path, {"src/thing/Thing_New.c": NATIVE_BASE})
     (tmp_path / "src" / "thing" / "Thing_New.c").write_text(

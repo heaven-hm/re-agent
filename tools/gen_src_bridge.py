@@ -763,6 +763,7 @@ def main() -> int:
         parsed_by_name[name] = (addr, ret_type, params, p)
 
     active_files: list[Path] = []
+    rewritten_originals: dict[Path, str] = {}
     catalog_files: list[Path] = []
     catalog_added: set[Path] = set()
     active_entries: list[tuple[int, str, str, list[tuple[str, str]]]] = []
@@ -923,6 +924,12 @@ def main() -> int:
         wrapped_body = wrap_guest_pointer_casts("{" + body_part, parsed_by_name, params)
         new_txt = head_inc + inc_line + "\n" + sig_part + "\n" + wrapped_body
         if new_txt != txt:
+            # Remember the committed text: a file can still be rejected by a
+            # later stage (unsafe-callee-abi, dependency pruning), and a rejected
+            # file must be left exactly as it was - otherwise the working tree
+            # carries a rewrite for a native that is not active, which reads as
+            # drift and buries the real change.
+            rewritten_originals[p] = txt
             p.write_text(new_txt)
 
         active_files.append(p)
@@ -1045,6 +1052,11 @@ def main() -> int:
                         ev_call["call_sites"] = sites[:4]
                 reject(p, "dependency-pruning", "unsafe-callee-abi", ev_call)
                 changed = True
+        for kept_path in {path for path in kept_files}:
+            rewritten_originals.pop(kept_path, None)
+        for restored_path, original in list(rewritten_originals.items()):
+            restored_path.write_text(original)
+            rewritten_originals.pop(restored_path)
         active_files, active_entries = kept_files, kept_entries
 
     # Instrument every active recovered C11 function at entry so direct
