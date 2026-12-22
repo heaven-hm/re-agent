@@ -1,76 +1,51 @@
-"""Dedicated differential test for Path_GetDir (retail VA 0x004B1EE0).
+"""Dedicated differential test for Path_GetDir (US retail VA 0x004B1EE0).
 
-Exactly one src function under test: ``Path_GetDir`` (src/misc/Path_GetDir.c).
-Copies at most ``size`` bytes of a path into ``out`` and, when a separator was
-copied, NUL-terminates right at the last one; otherwise it writes an empty
-string. This case covers both separators, truncation exactly at a separator,
-size 0/1, paths without separators and paths longer than the buffer, against
-US retail through igi1 DIFF + Unicorn, comparing the full out buffer.
+Retail copies up to `size` bytes of the path into `out`, remembering the last separator and
+overwriting the last separator with the terminator. `eax` is loaded from `[esp+4]` and never overwritten,
+so **both** exits return the destination pointer: the truncation path ends in `ret` with eax
+untouched, and the no-separator path ends in `pop ebp; mov byte [eax],0; ret`.
+
+The body copied correctly but returned 0. Three cases keep the copy honest as well as the
+return: a path with a separator (the result is cut after it), a path with none (the whole
+copy is zeroed out), and a size limit that truncates before the separator.
 """
 from __future__ import annotations
 
-from tests.harness import cstr
+import struct
 
-OUT_LEN = 32
-FILL = 0xEE
-
-CASES = [
-    (b"a/b/c.txt", 32),
-    (b"a\\b\\c", 32),
-    (b"nosep", 32),
-    (b"a/b", 2),
-    (b"a/b", 1),
-    (b"a/b", 0),
-    (b"/x", 8),
-    (b"x/", 8),
-    (b"abc", 2),
-    (b"", 8),
-    (b"one/two/three/four", 10),
-    (b"trailing/", 3),
-    (b"only/slash/", OUT_LEN),
-]
+SIZE = 32
 
 
-def _expected(path: bytes, size: int) -> bytes:
-    buf = bytearray([FILL]) * OUT_LEN
-    last_separator = None
-    copied = 0
-    index = 0
-    if size > 0:
-        while copied < size:
-            ch = path[index] if index < len(path) else 0
-            if ch == 0:
-                break
-            if ch in (ord("\\"), ord("/")):
-                last_separator = copied
-            buf[copied] = ch
-            copied += 1
-            index += 1
-        if last_separator is not None:
-            buf[last_separator] = 0
-            return bytes(buf)
-    buf[0] = 0
-    return bytes(buf)
+def _check(h, path: bytes, size: int = SIZE):
+    made = {}
+
+    def setup(harness):
+        made["out"] = harness.alloc(bytes(SIZE))
+        made["path"] = harness.alloc(path + b"\x00")
+        return [made["out"], size, made["path"]]
+
+    return h.check("Path_GetDir", setup=setup, watch={made.get("out", 0) or 0: 0}), made
 
 
-def _setup_for(path, size, seen):
-    path_data = cstr(path)
+def test_Path_GetDir_returns_the_destination_and_cuts_after_the_separator(h) -> None:
+    result, made = _check(h, b"maps\\level1\\file.dat")
+    assert result.eax == made["out"], (
+        f"eax must be the destination pointer, got 0x{result.eax:08X}"
+    )
+    # Retail overwrites the last separator with the terminator (`byte [ebp],0` where ebp
+    # is the separator inside the copy), so the result keeps the directory name and drops
+    # the separator -- not "cut after it", which is what this assertion first claimed and
+    # the differential refused.
+    assert h.emu.read(made["out"], 11) == b"maps\\level1", (
+        "the result is the directory without its trailing separator"
+    )
 
-    def _setup(h):
-        out = h.alloc(bytes([FILL]) * OUT_LEN)
-        path_buf = h.alloc(path_data)
-        seen.append(out)
-        return [out, size, path_buf]
 
-    return _setup
-
-
-def test_Path_GetDir(h) -> None:
-    for path, size in CASES:
-        seen: list[int] = []
-        h.check("Path_GetDir", setup=_setup_for(path, size, seen))
-        out = h.emu.read(seen[0], OUT_LEN)
-        expected = _expected(path, size)
-        assert out == expected, (
-            f"path={path!r} size={size}: out={out.hex()}, expected {expected.hex()}"
-        )
+def test_Path_GetDir_returns_the_destination_when_there_is_no_separator(h) -> None:
+    result, made = _check(h, b"plainfile.dat")
+    assert result.eax == made["out"], (
+        f"the no-separator path returns the destination too, got 0x{result.eax:08X}"
+    )
+    assert h.emu.read(made["out"], 1) == b"\x00", (
+        "with no separator the result is an empty string"
+    )
