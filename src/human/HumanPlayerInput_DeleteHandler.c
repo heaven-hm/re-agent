@@ -67,7 +67,7 @@ void HumanPlayerInput_DeleteHandler(HumanPlayerInput * humanPlayerInput)
       charValue1 = *charPtr5;
       charPtr5 = charPtr7;
     } while (charValue1 != '\0');
-    charPtr5 = charPtr8 + -uintValue3;
+    charPtr5 = charPtr8 - uintValue3;
     charPtr8 = charPtr7 + -1;
     for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
       *(uint32_t *)charPtr8 = *(uint32_t *)charPtr5;

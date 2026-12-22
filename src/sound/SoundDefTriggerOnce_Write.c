@@ -53,7 +53,7 @@ void SoundDefTriggerOnce_Write(SoundDefTriggerOnce * soundDefTriggerOnce, SoundW
         charValue1 = *charPtr6;
         charPtr6 = charPtr8;
       } while (charValue1 != '\0');
-      charPtr6 = charPtr2 + -uintValue3;
+      charPtr6 = charPtr2 - uintValue3;
       charPtr2 = charPtr8 + -1;
       for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
         *(uint32_t *)charPtr2 = *(uint32_t *)charPtr6;
@@ -107,7 +107,7 @@ void SoundDefTriggerOnce_Write(SoundDefTriggerOnce * soundDefTriggerOnce, SoundW
     charValue1 = *charPtr6;
     charPtr6 = charPtr8;
   } while (charValue1 != '\0');
-  charPtr6 = charPtr2 + -uintValue3;
+  charPtr6 = charPtr2 - uintValue3;
   charPtr2 = charPtr8 + -1;
   for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)charPtr2 = *(uint32_t *)charPtr6;
@@ -151,7 +151,7 @@ void SoundDefTriggerOnce_Write(SoundDefTriggerOnce * soundDefTriggerOnce, SoundW
     charValue1 = *charPtr6;
     charPtr6 = charPtr8;
   } while (charValue1 != '\0');
-  charPtr6 = charPtr2 + -uintValue3;
+  charPtr6 = charPtr2 - uintValue3;
   charPtr2 = charPtr8 + -1;
   for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)charPtr2 = *(uint32_t *)charPtr6;
