@@ -1,20 +1,29 @@
 """Dedicated differential test for DiscardTerrain_MaskVisible (US retail VA 0x0052BFE0).
 
-Original differential test comparing the US retail IGI.EXE v1.0
-(SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) against C11 igi1.
+Retail is `mov eax,[esp+8]; mov [eax],0; ret`: the second argument is the out-pointer, it
+zeroes the word it points at, and **eax is the out-pointer itself**. The body returned 0.
+The fixture seeds the output word with a non-zero sentinel, so a body that skips the store
+is caught, and asserts the returned pointer.
 """
-import pytest
+from __future__ import annotations
+
+import struct
+
+SENTINEL = 0xFFFFFFFF
 
 
-def test_DiscardTerrain_MaskVisible(h) -> None:
-    # Input: zeroed argument buffers.
-    def setup(e):
-        out = []
-        for i in range(2):
-            if 2 & (1 << i):
-                out.append(e.alloc(bytes(0x100)))
-            else:
-                out.append(0)
-        return tuple(out)
+def test_DiscardTerrain_MaskVisible_returns_the_out_pointer_it_zeroes(h) -> None:
+    made = {}
 
-    h.check("DiscardTerrain_MaskVisible", setup=setup)
+    def setup(harness):
+        made["out"] = harness.alloc(struct.pack("<I", SENTINEL))
+        made["task"] = harness.alloc(bytes(0x40))
+        return [made["task"], made["out"]]
+
+    result = h.check("DiscardTerrain_MaskVisible", setup=setup)
+    assert result.eax == made["out"], (
+        f"eax must be the out-pointer, got 0x{result.eax:08X} (expected 0x{made['out']:08X})"
+    )
+    assert h.emu.read(made["out"], 4) == struct.pack("<I", 0), (
+        "the out word must be zeroed"
+    )
