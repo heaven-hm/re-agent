@@ -2,12 +2,12 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "summary": {
   "count": 1102,
-  "with_passing_retail_comparison": 864,
-  "without_passing_retail_comparison": 238,
-  "without_dedicated_test_file": 253,
+  "with_passing_retail_comparison": 868,
+  "without_passing_retail_comparison": 234,
+  "without_dedicated_test_file": 248,
   "classes": {
-   "PARTIALLY_TESTED": 236,
-   "DIFFERENTIALLY_TESTED": 864,
+   "PARTIALLY_TESTED": 232,
+   "DIFFERENTIALLY_TESTED": 868,
    "NO_TEST": 2
   }
  },
@@ -42,10 +42,10 @@
   },
   {
    "name": "AIDetection_Remove",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_ai.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_AIDetection_Remove.py"
   },
   {
    "name": "AIDetection_Shutdown",
@@ -1478,7 +1478,7 @@
   {
    "name": "Config_Write",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "not_tested",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_config.py"
   },
@@ -2346,7 +2346,7 @@
   {
    "name": "File_Exists",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "not_tested",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_core.py"
   },
@@ -2430,7 +2430,7 @@
   {
    "name": "Flow_DeleteHandler",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "not_tested",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_core.py"
   },
@@ -2758,9 +2758,9 @@
   },
   {
    "name": "Graph_ClearNodes",
-   "classification": "DIFFERENTIALLY_TESTED",
-   "ledger_status": "oracle_verified",
-   "retail_oracle_ok": true,
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
+   "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_Graph_ClearNodes.py"
   },
   {
@@ -2856,10 +2856,10 @@
   },
   {
    "name": "GunFlame_DeleteHandler",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_weapon.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_GunFlame_DeleteHandler.py"
   },
   {
    "name": "GunHolder_Destroy",
@@ -4256,16 +4256,16 @@
   },
   {
    "name": "MenuManager_PlayMusic",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/native/test_menu.py"
   },
   {
    "name": "MenuManager_ReadInput",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/native/test_menu.py"
   },
   {
@@ -4879,9 +4879,9 @@
   },
   {
    "name": "ParamString16_Parse",
-   "classification": "DIFFERENTIALLY_TESTED",
-   "ledger_status": "oracle_verified",
-   "retail_oracle_ok": true,
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "fault",
+   "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_ParamString16_Parse.py"
   },
   {
@@ -5069,14 +5069,14 @@
   {
    "name": "PhysicsObj_CreateHandler",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "not_tested",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_physics.py"
   },
   {
    "name": "PhysicsObj_DeleteHandler",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "not_tested",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_physics.py"
   },
@@ -5090,7 +5090,7 @@
   {
    "name": "PhysicsObj_RunHandler",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "not_tested",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_physics.py"
   },
@@ -5391,15 +5391,15 @@
   {
    "name": "Qvm_OpNotImplemented",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "not_tested",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_qtask.py"
   },
   {
    "name": "Qvm_OpPop",
-   "classification": "DIFFERENTIALLY_TESTED",
-   "ledger_status": "oracle_verified",
-   "retail_oracle_ok": true,
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "fault",
+   "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/modules/test_qvm.py"
   },
   {
@@ -6349,10 +6349,10 @@
   },
   {
    "name": "SoundSysDef_Delete",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_sound.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_SoundSysDef_Delete.py"
   },
   {
    "name": "SoundSys_NewController",
@@ -6461,10 +6461,10 @@
   },
   {
    "name": "Sound_RemoveTask",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_sound.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_Sound_RemoveTask.py"
   },
   {
    "name": "Sound_SetRate",
@@ -6517,10 +6517,10 @@
   },
   {
    "name": "SplinePathGuide_Delete",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_SplinePathGuide_Delete.py"
   },
   {
    "name": "SplinePathGuide_GetParamTable",
@@ -6784,7 +6784,7 @@
   {
    "name": "SubLevel_Load",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
+   "ledger_status": "fault",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_sublevel.py"
   },
@@ -7421,7 +7421,7 @@
   {
    "name": "Vehicle_Close",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "not_tested",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_vehicle.py"
   },
@@ -7435,14 +7435,14 @@
   {
    "name": "Vehicle_CreateHandler",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "not_tested",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_vehicle.py"
   },
   {
    "name": "Vehicle_DeleteHandler",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "not_tested",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_vehicle.py"
   },
@@ -7491,7 +7491,7 @@
   {
    "name": "Vehicle_RunHandler",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
+   "ledger_status": "not_tested",
    "retail_oracle_ok": false,
    "retail_oracle_tests": "tests/native/test_vehicle.py"
   },
