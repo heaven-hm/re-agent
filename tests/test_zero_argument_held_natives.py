@@ -132,3 +132,57 @@ def test_the_gate_fails_a_missing_or_unusable_register(tmp_path, gate):
     check = gate.check_zero_argument_tests(root)
     assert check["status"] == gate.FAIL
     assert "no zeroed_template_ceiling" in check["detail"]
+
+MODELLED_SWEEP = """import random
+
+
+def _modelled_setup(name, rng):
+    if name == "Thing_Held":
+        return {args}
+    return None
+"""
+
+
+def _root_with_modelled(tmp_path: Path, *, shaped: bool, register: str) -> Path:
+    root = _root(tmp_path, body="{\n  return 0;\n}\n", test_text=None, register=register)
+    (root / "tests").mkdir(parents=True, exist_ok=True)
+    sweep = root / "tests" / "test_all_active_functions.py"
+    (root / "tests" / "__init__.py").write_text("")
+    if shaped:
+        return_args = "(0x00401000,)"
+        mem = "{0x00B00000: bytes([1, 2, 3, 4])}"
+    else:
+        return_args = "(0,)"
+        mem = "{0x00B00000: bytes(4)}"
+    sweep.write_text(
+        "import random\n\n\ndef _modelled_setup(name, rng):\n"
+        '    if name == "Thing_Held":\n'
+        f"        return {return_args}, {mem}, {{0x00B00000: 4}}\n"
+        "    return None\n"
+    )
+    return root
+
+
+def test_a_shaped_modelled_sweep_entry_counts_as_coverage(tmp_path, gate):
+    """PROJ-6's case: real shaped coverage in the sweep must satisfy the rule."""
+    root = _root_with_modelled(tmp_path, shaped=True, register=CEILING)
+    check = gate.check_zero_argument_tests(root)
+    assert check["status"] == gate.PASS, check["detail"]
+    assert check["evidence"]["covering_source"]["Thing_Held"]["kind"] == "modelled_sweep"
+
+
+def test_a_zeroed_modelled_sweep_entry_does_not_count(tmp_path, gate):
+    """The must-fail: a zeroed template in the sweep is the same blindness elsewhere."""
+    root = _root_with_modelled(tmp_path, shaped=False, register=CEILING)
+    check = gate.check_zero_argument_tests(root)
+    assert check["status"] == gate.FAIL, check["detail"]
+    assert "only covering test passes zero" in check["detail"]
+    assert "modelled sweep" not in check["detail"]
+
+
+def test_a_record_that_the_modelled_sweep_now_covers_must_come_off(tmp_path, gate):
+    root = _root_with_modelled(tmp_path, shaped=True,
+                               register=CEILING + "Thing_Held\tknown\n")
+    check = gate.check_zero_argument_tests(root)
+    assert check["status"] == gate.FAIL
+    assert "no longer true" in check["detail"]

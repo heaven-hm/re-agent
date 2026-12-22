@@ -737,6 +737,80 @@ def native_parameter_count(root: Path, name: str) -> int | None:
     return None
 
 
+MODELLED_SWEEP_REL = Path("tests") / "test_all_active_functions.py"
+
+
+def modelled_sweep_entry(root: Path, name: str) -> dict | None:
+    """The sweep's `_modelled_setup` entry for ``name``, or None when the sweep has none.
+
+    Run out-of-process because the sweep module imports pytest and the emulator: the gate
+    must not depend on being importable inside a test session, and a syntax error in the
+    sweep should surface as "no modelled coverage", not as a crash in the gate.
+    """
+    if not (root / MODELLED_SWEEP_REL).is_file():
+        return None
+    script = (
+        "import json, random, sys\n"
+        "sys.path.insert(0, sys.argv[1])\n"
+        "from tests.test_all_active_functions import _modelled_setup\n"
+        "got = _modelled_setup(sys.argv[2], random.Random(1))\n"
+        "if got is None:\n"
+        "    print(json.dumps(None)); raise SystemExit(0)\n"
+        "args, mem, watch = got\n"
+        "print(json.dumps({\n"
+        "  'args': list(args),\n"
+        "  'mem_regions': len(mem or {}),\n"
+        "  'watch_regions': len(watch or {}),\n"
+        "  'nonzero_mem': any(any(b for b in v) for v in (mem or {}).values()),\n"
+        "  'nonzero_args': any(a for a in args),\n"
+        "}))\n"
+    )
+    proc = subprocess.run(
+        [sys.executable, "-c", script, str(root), name],
+        capture_output=True, text=True, cwd=str(root), timeout=120,
+    )
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return None
+    try:
+        return json.loads(proc.stdout)
+    except ValueError:
+        return None
+
+
+def modelled_entry_is_shaped(entry: dict | None) -> bool:
+    """A modelled entry counts only when it seeds something: the point is shaped input.
+
+    An entry that returns zeroed arguments and zeroed memory is the zero-argument template
+    in a different file -- it names the function and cannot distinguish a return derived
+    from its input, which is the whole reason the register exists.
+    """
+    if not entry:
+        return False
+    # A watched region alone is not shaped input: it says the case compares that memory,
+    # not that anything non-zero was put there. Only seeded values count.
+    return bool(entry.get("nonzero_mem") or entry.get("nonzero_args"))
+
+
+def coverage_sources(root: Path, name: str) -> list[dict]:
+    """Every source that covers ``name``, with enough detail to show which one did it."""
+    sources = []
+    for path in covering_test_files(root, name):
+        sources.append({
+            "kind": "test",
+            "path": str(_rel(root, path)),
+            "shaped": not test_is_zero_blind(path, name),
+        })
+    entry = modelled_sweep_entry(root, name)
+    if entry is not None:
+        sources.append({
+            "kind": "modelled_sweep",
+            "path": str(MODELLED_SWEEP_REL),
+            "shaped": modelled_entry_is_shaped(entry),
+            "detail": entry,
+        })
+    return sources
+
+
 def count_zeroed_argument_tests(root: Path) -> int:
     native = root / "tests" / "native"
     if not native.is_dir():
@@ -779,6 +853,7 @@ def check_zero_argument_tests(root: Path):
                           detail=f"the return-mask hold list cannot be used: {holds_error}",
                           evidence=evidence)
     new_debt, stale, covered, argument_free, untested = [], [], [], [], []
+    covering_source: dict[str, dict] = {}
     for name in sorted(holds):
         if native_parameter_count(root, name) == 0:
             # No argument exists to shape, so the zero-argument form is the only form it
@@ -788,27 +863,30 @@ def check_zero_argument_tests(root: Path):
             if name in names:
                 stale.append(name)
             continue
-        files = covering_test_files(root, name)
-        if not files:
-            # No test at all is a different debt: the dedicated-test evidence check owns it,
-            # and the unmeasurable holds cannot gain a fixture until their fault is fixed.
+        sources = coverage_sources(root, name)
+        shaped = [s for s in sources if s["shaped"]]
+        if shaped:
+            covered.append(name)
+            covering_source[name] = shaped[0]
+            if name in names:
+                stale.append(name)
+            continue
+        if not sources:
+            # No coverage at all is a different debt: the dedicated-test evidence check owns
+            # it, and the unmeasurable holds cannot gain a fixture until their fault is fixed.
             untested.append(name)
             if name in names:
                 stale.append(name)
             continue
-        if any(not test_is_zero_blind(path, name) for path in files):
-            covered.append(name)
-            if name in names:
-                stale.append(name)
-            continue
         if name not in names:
-            new_debt.append((name, [str(_rel(root, p)) for p in files][:3]))
+            new_debt.append((name, [s["path"] for s in sources][:3]))
     stale += sorted(n for n in names if n not in holds)
     evidence.update({
         "held": len(holds),
         "argument_free": argument_free[:20],
         "held_without_any_test": untested[:20],
         "held_with_a_real_fixture": len(covered),
+        "covering_source": covering_source,
         "new": [n for n, _ in new_debt][:20],
         "stale": stale[:20],
     })
