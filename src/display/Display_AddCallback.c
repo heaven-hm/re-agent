@@ -28,7 +28,7 @@ uint32_t Display_AddCallback(uint32_t callback, int32_t * listHead)
       callbacks[index * 2] = (uint32_t)(*listHead);
       callbacks[index * 2 + 1] = callback;
       *listHead = (int32_t)(DISPLAY_CALLBACKS_BASE + (uint32_t)index * DISPLAY_CALLBACK_STRIDE);
-      return 0;
+      return DISPLAY_CALLBACKS_BASE + (uint32_t)index * DISPLAY_CALLBACK_STRIDE;
     }
   }
   Error_Show(((const char *)igi_ptr((uintptr_t)((string_No_more_Display_callbacks_availa_00542344)))));
