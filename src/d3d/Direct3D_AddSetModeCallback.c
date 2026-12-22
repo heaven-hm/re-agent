@@ -18,6 +18,7 @@
 uint32_t Direct3D_AddSetModeCallback(uint32_t param1)
 {
   rt_native_method_enter(0x00495170u, "Direct3D_AddSetModeCallback", 1u, (uint64_t)(uint32_t)(param1));
-  Direct3D_AddCallback(param1,&globalData_005ca118);
-  return 0;
+  /* Retail pushes the table head and this argument, calls <callee> and returns, so
+   * eax is the pool slot the callee handed back -- not a value of this body's own. */
+  return Direct3D_AddCallback(param1,&globalData_005ca118);
 }
