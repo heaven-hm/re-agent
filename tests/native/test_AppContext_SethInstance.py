@@ -1,20 +1,25 @@
 """Dedicated differential test for AppContext_SethInstance (US retail VA 0x0048F0D0).
 
-Original differential test comparing the US retail IGI.EXE v1.0
-(SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) against C11 igi1.
+Retail is `mov eax,[esp+4]; mov [0x5c8bc0],eax; ret`: it stores the instance handle and
+returns it. The body returned 0. A pointer-shaped handle is used so a constant return
+cannot coincide with retail.
 """
-import pytest
+from __future__ import annotations
+
+import struct
+
+HINSTANCE = 0x00400000
+CONTEXT_GLOBAL = 0x005C8BC0
 
 
-def test_AppContext_SethInstance(h) -> None:
-    # Input: zeroed argument buffers.
-    def setup(e):
-        out = []
-        for i in range(1):
-            if 0 & (1 << i):
-                out.append(e.alloc(bytes(0x100)))
-            else:
-                out.append(0)
-        return tuple(out)
+def test_AppContext_SethInstance_returns_the_handle_it_stores(h) -> None:
+    result = h.check("AppContext_SethInstance", setup=lambda harness: [HINSTANCE])
+    assert result.eax == HINSTANCE, f"eax must be the stored handle, got 0x{result.eax:08X}"
+    assert h.emu.read(CONTEXT_GLOBAL, 4) == struct.pack("<I", HINSTANCE)
 
-    h.check("AppContext_SethInstance", setup=setup)
+
+def test_AppContext_SethInstance_returns_a_second_handle(h) -> None:
+    other = 0x10000000
+    result = h.check("AppContext_SethInstance", setup=lambda harness: [other])
+    assert result.eax == other
+    assert h.emu.read(CONTEXT_GLOBAL, 4) == struct.pack("<I", other)
