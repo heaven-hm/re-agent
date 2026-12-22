@@ -47,6 +47,10 @@ or EU-specific expected value is copied into `src/`.
 | `tests/native/test_ParamString32_Parse.py` | `tests/test_level_param.py` (`test_string_parse`) | `ADAPTED` | `0x4F03A0` | `0x004F03A0` | Same address, same 32-byte buffer. |
 | `tests/native/test_ParamString256_Parse.py` | `tests/test_level_param.py` (`test_string_parse`) | `ADAPTED` | `0x4F0400` | `0x004F0400` | Same address, same 256-byte buffer; upstream's `empty` / `short` / `long` case split is kept and extended. |
 
+| `tests/native/test_AnimData_ArgCount.py` | `tests/test_animcam_*.py` (module level) | `INDEPENDENT_IMPLEMENTATION` | — | `0x004F3610` | No upstream case covers this function; the fixture reuses the structure shapes established in the `Param*_Parse` adaptations. |
+| `tests/native/test_AnimSound_Parse.py` | `tests/test_animtrig.py` (module level) | `INDEPENDENT_IMPLEMENTATION` | — | `0x0051B4B0` | Upstream has no per-function case for this address; the argument fixture follows the adapted `ScriptArgs`/`Expr` shape. |
+| `tests/native/test_SplinePathGuide_Create.py` | `tests/test_splinepath*.py` (module level) | `INDEPENDENT_IMPLEMENTATION` | — | `0x0051AE50` | Upstream has no per-function case for this address. |
+
 ## Layout corroboration
 
 Upstream's `ParamCursor` fixture in `tests/test_level_param.py` (`cursor()` writes

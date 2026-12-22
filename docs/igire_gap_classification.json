@@ -2,12 +2,12 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "summary": {
   "count": 1102,
-  "with_passing_retail_comparison": 861,
-  "without_passing_retail_comparison": 241,
-  "without_dedicated_test_file": 256,
+  "with_passing_retail_comparison": 864,
+  "without_passing_retail_comparison": 238,
+  "without_dedicated_test_file": 253,
   "classes": {
-   "PARTIALLY_TESTED": 239,
-   "DIFFERENTIALLY_TESTED": 861,
+   "PARTIALLY_TESTED": 236,
+   "DIFFERENTIALLY_TESTED": 864,
    "NO_TEST": 2
   }
  },
@@ -287,10 +287,10 @@
   },
   {
    "name": "AnimData_ArgCount",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_AnimData_ArgCount.py"
   },
   {
    "name": "AnimData_GetSize",
@@ -343,10 +343,10 @@
   },
   {
    "name": "AnimSound_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_AnimSound_Parse.py"
   },
   {
    "name": "AnimTask_Close",
@@ -6510,10 +6510,10 @@
   },
   {
    "name": "SplinePathGuide_Create",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_SplinePathGuide_Create.py"
   },
   {
    "name": "SplinePathGuide_Delete",
