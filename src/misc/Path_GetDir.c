@@ -41,7 +41,7 @@ uint32_t Path_GetDir(uint8_t * out, int32_t size, char * path)
     if (lastSeparator != (char *)0x0) {
       *lastSeparator = '\0';
       /* Retail leaves eax untouched on this path as well, so it returns the pointer. */
-      return (uint32_t)igi_guest_addr((const void *)(out));
+      return (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((out)))));
     }
   }
   *out = 0;
