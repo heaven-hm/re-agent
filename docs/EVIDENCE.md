@@ -202,6 +202,10 @@ sentinel, compares it with retail through the Unicorn oracle (`oracle_ok=1`) and
 additionally asserts that exactly one word per `0x94`-byte entry was cleared.
 
 Neither address is blocked by the source gate: `symbols/symbols.tsv` records
-`gate=PASS, confidence=5/6, verification=callgraph` for both. Their `origin` column
-is `reference-placeholder-resolution`, which labels how the name was resolved, not
-whether the function was accepted.
+`gate=PASS, confidence=5/6, verification=callgraph` for both, which is what
+`tools/gen_src_bridge.py` requires for activation. Their `origin` column is
+`reference-placeholder-resolution`, which labels how the name was resolved, not
+whether the function was accepted. The `gate` column is itself an external
+build-time artifact that this repository cannot recompute (see §3a of
+`docs/STRICT_VERIFY_GATE.md`); the retail evidence for these two entries comes from
+the differential tests above, not from that column.
