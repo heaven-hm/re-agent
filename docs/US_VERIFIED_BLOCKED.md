@@ -98,6 +98,9 @@ zero passing retail evidence:
 - **Status:** BLOCKED — the recovered C11 body is not an active native, so no
   retail differential comparison of it exists.
 - **Source:** `src/core/AppContext_SetCountry.c`.
+- **Stage:** gate-fail
+  The bridge rejection stage that keeps this native inactive, read from
+  `build/gen/src_native_rejections.json`.
 - **Why:** the source bridge rejects this function at the `gate-fail` stage, so it
   has no active native hook; the runtime's differential engine can only reach
   bridged functions. The pointer-rewind rewrite in this change is mechanical and
@@ -117,6 +120,9 @@ zero passing retail evidence:
 - **Status:** BLOCKED — the recovered C11 body is not an active native, so no
   retail differential comparison of it exists.
 - **Source:** `src/core/AppMain_ParseCmdLineArgs.c`.
+- **Stage:** local-stack-array
+  The bridge rejection stage that keeps this native inactive, read from
+  `build/gen/src_native_rejections.json`.
 - **Why:** the source bridge rejects this function at the `local-stack-array` stage, so it
   has no active native hook; the runtime's differential engine can only reach
   bridged functions. The pointer-rewind rewrite in this change is mechanical and
