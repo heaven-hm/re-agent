@@ -24,7 +24,6 @@ Human_RemoveRefs dedicated test passes against retail but also passes for an emp
 Human_SetAttached no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Human_SetClimbObject no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Human_SetGround no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
-List_Count no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 ParamEnum_Free no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Parse_Statement no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Plane_SaveState no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
