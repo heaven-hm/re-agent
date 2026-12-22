@@ -311,47 +311,61 @@ def load_retail_ledger(root: Path):
 
 
 
-DECLARED_NON_TERMINATING_REL = Path("tests") / "declared_non_terminating.txt"
+DECLARED_NON_TERMINATING_REL = Path("tests") / "data" / "nonterminating_generic_sweep.json"
 
 
 def load_declared_non_terminating(root: Path):
-    """Parse the declared-hang registry; ``(records|None, rel, error)``."""
+    """Read the declared-hang registry; ``(records|None, rel, error)``.
+
+    One registry, one vocabulary: this is the file the sweep and the harness both
+    read, so a function cannot be declared non-terminating in one place and not in
+    the other.
+    """
     path = root / DECLARED_NON_TERMINATING_REL
     rel = str(_rel(root, path))
     if not path.is_file():
         # No registry is the normal state of a tree that declares no hangs.
         return {}, rel, ""
     try:
-        lines = path.read_text().splitlines()
-    except OSError as exc:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError) as exc:
         return None, rel, f"cannot read the registry: {exc}"
     records = {}
-    for lineno, raw in enumerate(lines, 1):
-        if raw.strip().startswith("#") or not raw.strip():
-            continue
-        parts = [part.strip() for part in raw.split("|")]
-        if len(parts) != 5:
-            return None, rel, f"{rel}:{lineno}: expected 5 fields, got {len(parts)}"
-        name, address, waits_on, repro, record = parts
+    for index, record in enumerate(data.get("records", []), 1):
+        name = str(record.get("function", "")).strip()
+        if not name:
+            return None, rel, f"{rel}: record {index} has no function name"
+        address = str(record.get("address", "")).strip()
         if not re.fullmatch(r"0x[0-9A-Fa-f]{8}", address):
-            return None, rel, f"{rel}:{lineno}: address must be 0x-prefixed, got {address!r}"
-        if not repro.startswith("Repro:"):
-            return None, rel, f"{rel}:{lineno}: fourth field must name a repro command"
-        records[name] = {"name": name, "address": address, "waits_on": waits_on,
-                         "repro": repro, "record": record}
+            return None, rel, f"{rel}: {name}: address must be 0x-prefixed, got {address!r}"
+        seeds = record.get("seeds")
+        if not isinstance(seeds, list) or not seeds:
+            return None, rel, f"{rel}: {name}: seeds must be a non-empty list"
+        records[name] = {
+            "name": name,
+            "address": address,
+            "seeds": sorted(int(seed) for seed in seeds),
+            "waits_on": str(record.get("waits_on", "")).strip(),
+            "repro": str(record.get("repro", "")).strip(),
+            "record": str(record.get("record", "")).strip(),
+            "blocked_record": bool(record.get("blocked_record")),
+        }
     return records, rel, ""
 
 
-def check_declared_non_terminating(root: Path):
+def check_declared_non_terminating(root: Path, rows: list[dict] | None = None):
     """A declared hang must resolve to a BLOCKED record that says why and how.
 
-    Skipping a case because it hangs is an accounting decision, not evidence, so
-    it can only stand when a BLOCKED record explains the hang and gives the
-    command that reproduces it. Same rule as an activation hold: the declaration
-    and the record must both exist, or the gate fails closed.
+    Skipping a case because it hangs is an accounting decision, not evidence, so it
+    can only stand when the declaration names what it waits on, gives the command
+    that reproduces the hang, and is backed either by a BLOCKED record with a phase
+    and a repro, or -- for a function whose own targeted differential test already
+    covers it -- by a verified-manifest row. Same rule as an activation hold: the
+    declaration and its backing must both exist, or the gate fails closed.
     """
-    title = "Every declared non-terminating case resolves to a BLOCKED record"
-    evidence = {"count_kind": "declared_non_terminating", "registry": str(DECLARED_NON_TERMINATING_REL)}
+    title = "Every declared non-terminating case resolves to evidence that says why and how"
+    evidence = {"count_kind": "declared_non_terminating",
+                "registry": str(DECLARED_NON_TERMINATING_REL)}
     records, rel, error = load_declared_non_terminating(root)
     evidence["registry"] = rel
     if records is None:
@@ -366,41 +380,70 @@ def check_declared_non_terminating(root: Path):
             detail=f"no case is declared non-terminating ({rel})", evidence=evidence,
         )
     blocked = parse_blocked_records(root)
-    missing = [name for name in records if name not in blocked]
-    unphased = [name for name in records
+    manifest_names = {row.get("name", "") for row in (rows or [])}
+    unreasoned = [name for name, rec in records.items() if not rec["waits_on"]]
+    unreproed = [name for name, rec in records.items() if not rec["repro"]]
+    needs_record = [name for name, rec in records.items() if rec["blocked_record"]]
+    missing = [name for name in needs_record if name not in blocked]
+    unphased = [name for name in needs_record
                 if name in blocked and not blocked[name].get("phase")]
-    unreproed = [name for name in records
-                 if name in blocked and not blocked[name].get("repro")]
-    evidence.update({"declared": len(records), "missing_records": missing[:50],
-                     "without_phase": unphased[:50], "without_repro": unreproed[:50]})
+    no_record_repro = [name for name in needs_record
+                       if name in blocked and not blocked[name].get("repro")]
+    unbacked = [name for name, rec in records.items()
+                if not rec["blocked_record"] and name not in manifest_names]
+    blocked_backed = [name for name in needs_record if name in blocked]
+    evidence.update({
+        "declared": len(records),
+        "blocked_backed": len(blocked_backed),
+        "manifest_backed": len(records) - len(needs_record),
+        "without_waits_on": unreasoned[:50],
+        "without_repro": unreproed[:50],
+        "missing_records": missing[:50],
+        "without_phase": unphased[:50],
+        "record_without_repro": no_record_repro[:50],
+        "no_backing_evidence": unbacked[:50],
+    })
     problems = []
+    if unreasoned:
+        problems.append("declared without a waits_on reason: " + ", ".join(unreasoned[:8]))
+    if unreproed:
+        problems.append("declared without a repro command: " + ", ".join(unreproed[:8]))
     if missing:
         problems.append(
-            f"{len(missing)} declared case(s) have no BLOCKED record in {BLOCKED_RECORDS_REL}: "
-            + ", ".join(missing[:8])
+            f"{len(missing)} declared case(s) claim a BLOCKED record but {BLOCKED_RECORDS_REL} "
+            "has none: " + ", ".join(missing[:8])
         )
     if unphased:
         problems.append("their BLOCKED records lack a **Phase:** stamp: " + ", ".join(unphased[:8]))
-    if unreproed:
-        problems.append("their BLOCKED records lack a **Repro:** command: " + ", ".join(unreproed[:8]))
+    if no_record_repro:
+        problems.append("their BLOCKED records lack a **Repro:** command: "
+                        + ", ".join(no_record_repro[:8]))
+    if unbacked:
+        problems.append(
+            f"{len(unbacked)} declared case(s) have neither a BLOCKED record nor a "
+            "verified-manifest row: " + ", ".join(unbacked[:8])
+        )
     if problems:
         return make_check(
             "declared_non_terminating", title, FAIL,
             detail=(
                 "; ".join(problems)
-                + ". A hang may not be declared into a skip without a record that says why it hangs "
-                  "and how to reproduce it"
+                + ". A hang may not be declared into a skip without evidence of why it hangs, how "
+                  "to reproduce it, and what backs it"
             ),
             evidence=evidence,
         )
     return make_check(
         "declared_non_terminating", title, PASS,
         detail=(
-            f"{len(records)} declared non-terminating case(s) each resolve to a BLOCKED record with a "
-            "phase and a repro; they are counted as declared-non-terminating, never as verified"
+            f"{len(records)} declared non-terminating case(s): {len(blocked_backed)} backed by a "
+            f"BLOCKED record with a phase and a repro, {len(records) - len(needs_record)} backed by "
+            "their own verified-manifest row; all counted as declared-non-terminating, never as "
+            "verified"
         ),
         evidence=evidence,
     )
+
 
 def check_manifest_retail_evidence(root: Path, rows: list[dict], run_started: float | None = None):
     """Fail closed unless every verified-manifest entry has retail evidence.
@@ -2048,7 +2091,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
     if scope in ("static", "all"):
         # Deterministic, no retail binary required.
         checks.append(check_manifest_evidence_index(root, rows))
-        checks.append(check_declared_non_terminating(root))
+        checks.append(check_declared_non_terminating(root, rows))
         # Always included: without a base reference this check FAILS rather than
         # silently disappearing from the verdict.
         checks.append(check_native_safety(root, base_ref))

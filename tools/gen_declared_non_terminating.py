@@ -1,16 +1,23 @@
-"""Regenerate tests/declared_non_terminating.txt from the retail bodies.
+"""Regenerate the declared non-terminating annotations from the retail bodies.
 
-A declared non-terminating case has to say what the retail body waits on, not
-just that it hangs. For each declared function this walks the retail body, finds
-the backward jump that closes its loop and reports the memory operand the loop
-re-reads on every pass; when the body has no loop it reports the call it blocks
-in. The reason is therefore mechanical and reproducible rather than a note.
+A declared non-terminating case has to say what the retail body waits on, not just
+that it hangs. For each record in ``tests/data/nonterminating_generic_sweep.json``
+this walks the retail body, finds the backward jump that closes its loop and reports
+the memory operand the loop re-reads on every pass; when the body has no loop it
+reports the call it blocks in. The reason is therefore mechanical and reproducible
+rather than a note, and the record it points at is the BLOCKED entry when one exists.
+
+The seeds and the ``blocked_record`` flag belong to the sweep that observed the
+hang and are preserved verbatim; only ``waits_on``, ``repro`` and ``record`` are
+regenerated.
 
     python3 tools/gen_declared_non_terminating.py --exe ~/Downloads/IGI/IGI.EXE
+    python3 tools/gen_declared_non_terminating.py --check   # exits 1 if stale
 """
 from __future__ import annotations
 
 import argparse
+import json
 import pathlib
 import re
 import sys
@@ -21,19 +28,11 @@ from pe import PE  # noqa: E402
 import capstone  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REGISTRY = ROOT / "tests" / "declared_non_terminating.txt"
+REGISTRY = ROOT / "tests" / "data" / "nonterminating_generic_sweep.json"
 SYMBOLS = ROOT / "symbols" / "symbols.tsv"
 BLOCKED = "docs/US_VERIFIED_BLOCKED.md"
 FUNC_LIMIT = 0x300
-
-
-def declared_names() -> list[str]:
-    names = []
-    for line in REGISTRY.read_text().splitlines():
-        line = line.split("#", 1)[0].strip()
-        if line:
-            names.append(line.split("|")[0].strip())
-    return names
+VOCABULARY = "declared-non-terminating"
 
 
 def symbols() -> dict[str, tuple[int, str]]:
@@ -84,36 +83,57 @@ def waits_on(md, insns):
     return "no loop and no call"
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--exe", default=str(pathlib.Path.home() / "Downloads/IGI/IGI.EXE"))
-    args = ap.parse_args()
-
+def annotate(exe: str) -> tuple[dict, int]:
+    data = json.loads(REGISTRY.read_text())
     sym = symbols()
-    pe = PE(args.exe)
+    pe = PE(exe)
     text = pe.section(".text")
     code = pe.read(text.va, text.vsize)
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     md.detail = True
 
-    comment = [l for l in REGISTRY.read_text().splitlines() if l.startswith("#")]
-    header = "\n".join(comment)
-    names = list(dict.fromkeys(declared_names()))
-    lines = []
-    for name in names:
+    changed = 0
+    for record in data["records"]:
+        name = record["function"]
         if name not in sym:
             raise SystemExit(f"{name}: no retail address in symbols/symbols.tsv")
         addr, module = sym[name]
+        record["module"] = module
+        record["address"] = f"0x{addr:08X}"
         reason = waits_on(md, body(md, code, text.va, addr))
         repro = (
             'python3 -m pytest "tests/test_all_active_functions.py::'
             f'test_function_matches_retail_x86[{module}/{name}-1]" -q'
         )
-        lines.append(f"{name} | 0x{addr:08X} | {reason} | Repro: {repro} | {BLOCKED}#{name}")
-    unique = list(dict.fromkeys(lines))
-    REGISTRY.write_text(header + "\n\n" + "\n".join(unique) + "\n")
-    print(f"{len(lines)} declared case(s) rewritten with their retail wait")
+        record["record"] = f"{BLOCKED}#{name}" if record.get("blocked_record") else ""
+        if record.get("waits_on") != reason or record.get("repro") != repro:
+            changed += 1
+        record["waits_on"] = reason
+        record["repro"] = repro
+    data["vocabulary"] = VOCABULARY
+    return data, changed
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--exe", default=str(pathlib.Path.home() / "Downloads/IGI/IGI.EXE"))
+    ap.add_argument("--check", action="store_true",
+                    help="exit 1 if the committed annotations are stale")
+    args = ap.parse_args()
+
+    data, changed = annotate(args.exe)
+    rendered = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+    if args.check:
+        if REGISTRY.read_text() != rendered:
+            print(f"{REGISTRY.relative_to(ROOT)} is stale: rerun without --check")
+            return 1
+        print(f"{REGISTRY.relative_to(ROOT)} matches the retail bodies")
+        return 0
+    REGISTRY.write_text(rendered)
+    print(f"{len(data['records'])} declared case(s) rewritten with their retail wait "
+          f"({changed} changed)")
     return 0
 
 
-main()
+if __name__ == "__main__":
+    raise SystemExit(main())

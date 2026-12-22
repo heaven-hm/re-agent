@@ -1,15 +1,19 @@
 """Declared non-terminating differential cases.
 
-Some retail bodies wait on state a synthetic fixture cannot advance -- a loop
-that re-reads a global, or a call into the CRT. Each such case burns its watchdog
-budget on every suite run, and a suite that pays that cost repeatedly is a suite
-people start deselecting by hand.
+One registry, one vocabulary. A retail body that waits on state no synthetic
+fixture can advance burns its watchdog budget on every suite run, and a suite that
+pays that cost repeatedly is a suite people start deselecting by hand. Those cases
+are declared, so the harness skips them immediately and *says why*.
 
-`tests/declared_non_terminating.txt` declares them with the reason read off the
-retail instructions, so the harness can skip them immediately and *say why*, and
-`tools/igi_verify.py` refuses an entry that does not resolve to a BLOCKED record.
+The declaration lives in ``tests/data/nonterminating_generic_sweep.json`` -- the same
+file the per-active-function sweep reads for its per-seed skips -- so a function
+cannot be declared non-terminating in one place and not in the other. Each record
+carries the reason read off the retail instructions (``waits_on``), the command that
+reproduces the hang (``repro``), and whether a BLOCKED record covers it
+(``blocked_record``) or its own targeted differential test does; ``tools/igi_verify.py``
+refuses an entry that resolves to neither.
 
-The skip reason is deliberately distinct: `declared-non-terminating` is counted
+The skip reason is deliberately distinct: ``declared-non-terminating`` is counted
 apart from every other skip, so a declaration can never be mistaken for evidence.
 """
 from __future__ import annotations
@@ -19,7 +23,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-REGISTRY = Path(__file__).with_name("declared_non_terminating.txt")
+REGISTRY = Path(__file__).with_name("data") / "nonterminating_generic_sweep.json"
 REPORT_ENV = "IGI_DECLARED_NON_TERMINATING_REPORT"
 SKIP_PREFIX = "declared-non-terminating"
 
@@ -28,35 +32,38 @@ SKIP_PREFIX = "declared-non-terminating"
 class Entry:
     name: str
     address: int
+    seeds: tuple[int, ...]
     waits_on: str
     repro: str
     record: str
+    blocked_record: bool
 
 
 def load(path: Path | None = None) -> dict[str, Entry]:
-    """Parse the registry; a malformed line is an error, not a silent skip."""
+    """Read the registry; a record without a reason or a repro is an error."""
     registry = Path(path or REGISTRY)
     entries: dict[str, Entry] = {}
     if not registry.is_file():
         return entries
-    for lineno, raw in enumerate(registry.read_text().splitlines(), 1):
-        if raw.strip().startswith("#") or not raw.strip():
-            continue
-        line = raw.strip()
-        parts = [part.strip() for part in line.split("|")]
-        if len(parts) != 5:
-            raise ValueError(f"{registry.name}:{lineno}: expected 5 fields, got {len(parts)}")
-        name, address, waits_on, repro, record = parts
-        if not address.startswith("0x"):
-            raise ValueError(f"{registry.name}:{lineno}: address must be 0x-prefixed, got {address!r}")
-        if not repro.startswith("Repro:"):
-            raise ValueError(f"{registry.name}:{lineno}: fourth field must be 'Repro: <command>'")
+    data = json.loads(registry.read_text())
+    for lineno, record in enumerate(data.get("records", []), 1):
+        name = record.get("function", "")
+        if not name:
+            raise ValueError(f"{registry.name}: record {lineno} has no function name")
+        waits_on = str(record.get("waits_on", "")).strip()
+        repro = str(record.get("repro", "")).strip()
+        if not waits_on:
+            raise ValueError(f"{registry.name}: {name} has no waits_on reason")
+        if not repro:
+            raise ValueError(f"{registry.name}: {name} has no repro command")
         entries[name] = Entry(
             name=name,
-            address=int(address, 16),
+            address=int(str(record["address"]), 16),
+            seeds=tuple(sorted(int(seed) for seed in record.get("seeds", ()))),
             waits_on=waits_on,
-            repro=repro[len("Repro:"):].strip(),
-            record=record,
+            repro=repro,
+            record=str(record.get("record", "")),
+            blocked_record=bool(record.get("blocked_record")),
         )
     return entries
 
