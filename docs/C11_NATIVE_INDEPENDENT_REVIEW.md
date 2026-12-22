@@ -1,22 +1,22 @@
 # C11 Native Independent Review
 
 Independent review of the C11 native differential evidence for the
-runtime-executed functions in the 1700-function active native
-inventory (1450 carry retail oracle evidence).
+runtime-executed functions in the 1694-function active native
+inventory (1441 carry retail oracle evidence).
 
 - Reviewer: Particle-1 (AI agent, Capy) - independent review lane
-- Reviewed PR commit: `3fe4d0dc4`
-- Review base commit: `origin/develop`
+- Reviewed PR commit: `798734b86`
+- Review base commit: `d03c23603`
 - Retail executable SHA-256: `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 
 ## Scope
 
 | Set | Count |
 |---|---:|
-| Runtime-executed, source-mapped natives (denominator) | 1700 |
-| With retail-oracle evidence (review candidates) | 1450 |
-| Faulted on synthetic input | 174 |
-| Harness-identical only | 65 |
+| Runtime-executed, source-mapped natives (denominator) | 1694 |
+| With retail-oracle evidence (review candidates) | 1441 |
+| Faulted on synthetic input | 186 |
+| Harness-identical only | 67 |
 
 ## Evidence model
 
@@ -38,23 +38,23 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 15 |
-| - oracle bucket | 15 |
+| VERIFIED (total) | 28 |
+| - oracle bucket | 28 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1500 |
-| - oracle bucket | 1435 |
-| - harness bucket | 65 |
-| BLOCKED | 174 |
+| INSUFFICIENT_EVIDENCE (total) | 1501 |
+| - oracle bucket | 1434 |
+| - harness bucket | 67 |
+| BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
 | REVIEW_FAILED | 0 |
 
-Oracle bucket (1450 retail-evidenced functions):
+Oracle bucket (1462 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 15 |
+| VERIFIED | 28 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1435 |
+| INSUFFICIENT_EVIDENCE | 1434 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 
@@ -62,7 +62,7 @@ Oracle bucket (1450 retail-evidenced functions):
 
 | Finding | Functions |
 |---|---:|
-| review candidates (retail oracle evidence) | 1450 |
+| review candidates (retail oracle evidence) | 1441 |
 | x87 return value not compared | 0 |
 | 64-bit return: EDX not compared | 0 |
 | test uses check_eax=False | 81 |
@@ -70,8 +70,8 @@ Oracle bucket (1450 retail-evidenced functions):
 | no C11 execution recorded | 0 |
 | no retail oracle execution | 0 |
 | identity/provenance failures | 0 |
-| with fixture markers (setup/mem/watch) | 1450 |
-| handwritten test only (no generated sweep) | 1 |
+| with fixture markers (setup/mem/watch) | 1441 |
+| handwritten test only (no generated sweep) | 0 |
 
 ## Manually reviewed functions
 
@@ -98,6 +98,246 @@ Oracle bucket (1450 retail-evidenced functions):
 - Test result: passed (ledger oracle_ok=5, diff_identical=6)
 - Limitations: EFLAGS are not compared; irrelevant here because the function has no flag-dependent observable.
 - Notes: Retail disassembly at the symbol address is a single constant return, matching the C11 body exactly.
+
+### `StatusScreen_GetPortraitNames` @ `0x004871A0`
+
+- Source: `src/menu/StatusScreen_GetPortraitNames.c`
+- Test: `tests/native/test_StatusScreen_GetPortraitNames.py::test_StatusScreen_GetPortraitNames`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004871A0. The complete body is b8600b5400 mov eax,0x540B60; c3 ret: no reads, no writes, no callees, one constant return.
+- Fixture provenance: tests/native/test_StatusScreen_GetPortraitNames.py calls h.check with no arguments, so there is no fixture to construct; the harness compares the returned eax (mask 0xffffffff) against the retail x86.
+- Observables compared: eax versus retail (ret_mask 0xffffffff)
+- Side effects: none: no memory writes and no callees
+- Test result: passed on f3ae2b8ab (1 case); the body replaced with `return 0;` fails the same test, so the comparison is not vacuous
+- Limitations: Only the returned address is compared; the contents of the table at 0x00540B60 are not part of this native and are not verified here.; The committed body is the generator's output, including the rt_native_method_enter(0x004871A0u, ...) line the bridge emits; it is what tests/test_source_bridge.py and the generated-sources gate compare against.
+- Notes: The whole body is the differential: a constant return, nothing to randomise.
+
+### `AppContext_SethInstance` @ `0x0048F0D0`
+
+- Source: `src/core/AppContext_SethInstance.c`
+- Test: `tests/native/test_AppContext_SethInstance.py::test_AppContext_SethInstance_returns_the_handle_it_stores`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x0048F0D0. Retail stores the first argument into 0x5C8BC0 and returns it in eax.
+- Fixture provenance: Two cases with non-zero handles (0x00400000, 0x10000000) that follow the argument; the test asserts masked eax and the 0x5C8BC0 write.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write to 0x5C8BC0 vs retail
+- Side effects: stores the hInstance argument into globalData_005c8bc0
+- Test result: 10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=00400000) and eax(src=00000001,retail=10000000). 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: Body returns the handle it stores, matching retail at 0x0048F0D0.
+
+### `AppContext_SethWnd` @ `0x0048F0E0`
+
+- Source: `src/core/AppContext_SethWnd.c`
+- Test: `tests/native/test_AppContext_SethWnd.py::test_AppContext_SethWnd_returns_the_handle_it_stores`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x0048F0E0. Retail bytes are `mov eax,[esp+4]; mov [0x5C8BC4],eax; ret`: the callee stores the first argument in the global slot and returns it in eax, so eax is the first argument, not a status code.
+- Fixture provenance: Two cases in the dedicated test pass non-zero handles that follow the argument (0x00ABCDEF, 0x00123456). h.check runs the C11 body and the recompiled guest from the same state, then the retail oracle with the same argument, and asserts masked eax plus the 0x5C8BC4 slot write.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF, mask actually applied in the detail: eax(mask=FFFFFFFF,...)), guest memory write to 0x5C8BC4 vs retail
+- Side effects: stores the hWnd argument into globalData_005c8bc4
+- Test result: 10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=00ABCDEF) and eax(src=00000001,retail=00123456). 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: Retail `mov eax,[esp+4]; mov [0x5C8BC4],eax; ret` and the C11 body (store then `return hWnd;`) agree on both the stored slot and eax. The old test for this function passed hWnd=0, which the broken `return 0` matched; the new fixtures use non-zero, argument-following handles.
+
+### `AppContext_SetActiveCallback` @ `0x0048F180`
+
+- Source: `src/core/AppContext_SetActiveCallback.c`
+- Test: `tests/native/test_AppContext_SetActiveCallback.py::test_AppContext_SetActiveCallback_returns_the_first_argument`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x0048F180. Retail bytes are `mov eax,[esp+4]; mov ecx,[esp+8]; mov [0x5C8C18],eax; mov [0x5C8C1C],ecx; ret`: eax keeps the first argument and the second goes to ecx and to 0x5C8C1C, so eax is the first argument.
+- Fixture provenance: Two cases pass distinct non-zero argument pairs whose eax values differ (0x1111AAAA/0x2222BBBB and 7/9). Because the two arguments differ, returning the second argument is detectable; the test asserts masked eax and both slot writes (0x5C8C18, 0x5C8C1C).
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory writes to 0x5C8C18 and 0x5C8C1C vs retail
+- Side effects: stores the two arguments into globalData_005c8c18 and globalData_005c8c1c
+- Test result: 10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=2222BBBB,retail=1111AAAA) and eax(src=00000009,retail=00000007) when the body returned the second argument. 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: Checked explicitly that eax is the first argument, not the second: retail loads eax from [esp+4] before ecx from [esp+8] and never reloads eax, and the mutation that returns param2 fails both cases.
+
+### `AppContext_SetPlayIntro` @ `0x0048F210`
+
+- Source: `src/core/AppContext_SetPlayIntro.c`
+- Test: `tests/native/test_AppContext_SetPlayIntro.py::test_AppContext_SetPlayIntro_returns_the_flag_it_stores`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x0048F210. Retail stores the first argument into 0x5C8C08 and returns it in eax.
+- Fixture provenance: Two cases with non-zero, argument-following flags (0x1234ABCD and 3) so a `return 0` body cannot match retail; the test asserts masked eax and the 0x5C8C08 write.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write to 0x5C8C08 vs retail
+- Side effects: stores the flag argument into globalData_005c8c08
+- Test result: 10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=1234ABCD) and eax(src=00000001,retail=00000003). 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: Body returns the flag it stores, matching the retail `mov [0x5C8C08],eax`-style store-and-return at 0x0048F210.
+
+### `List_Count` @ `0x004AF9B0`
+
+- Source: `src/list/List_Count.c`
+- Test: `tests/native/test_List_Count.py::test_List_Count_counts_the_chain_below_the_header`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004AF9B0. The complete body is 8b4c2404 mov ecx,[esp+4]; 33c0 xor eax,eax; 8b11 mov edx,[ecx]; 8b0a mov ecx,[edx]; 85c9 test ecx,ecx; 7407 je 0x4af9c5; then the loop 8b09 mov ecx,[ecx]; 40 inc eax; 85c9 test ecx,ecx; 75f9 jne; c3 ret. The head node loaded from the header is never counted, so an n-node chain counts n-1. Measured through this harness: 1 node -> 0, 2 -> 1, 3 -> 2, 4 -> 3.
+- Fixture provenance: tests/native/test_List_Count.py allocates three real 8-byte nodes, links them forward with a 0xDEADBEEF payload word, and allocates a header holding the first node's guest address, then calls h.check with the header. Each allocated node and the header are registered with the harness, so all of them are compared byte for byte against retail; the test also asserts the chain is unmodified after the count.
+- Observables compared: eax versus retail (ret_mask 0xFFFFFFFF): the test asserts 2 on a three-node chain, every node word and the header versus retail
+- Side effects: none: no writes and no callees on either side
+- Test result: passed on a from-scratch build of 3d0d665d6 (1696 active). Mutations rerun by the reviewer, each with the mutated body confirmed on disk after the build: return 0 -> eax(src=0, retail=2); off-by-one (return intValue2 + 1) -> eax(src=3, retail=2); the develop pre-fix body -> src_fault_signal_11 on a three-node chain.
+- Limitations: The committed test sweeps one chain length (three nodes). The one-node case the docstring mentions is not asserted in the file, so I measured it separately: retail returns 0 on a one-node chain.; The empty-body mutation is covered by the return 0 case, which is what an empty int body compiles to.
+- Notes: Reconciles the two earlier notes rather than picking the newer one: retail skips the header node, so a two-node chain is 1 and a three-node chain is 2. The '0 versus retail 1 on a two-node chain' observation was the pre-fix body returning 0, and the pre-fix loop never ran on a one-node chain, which is why it looked like a counting quirk instead of the host-pointer/guest-address fault it was.
+
+### `Vec3d_Equal` @ `0x004B3360`
+
+- Source: `src/core/Vec3d_Equal.c`
+- Test: `tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B3360; retail loads the two pointers from the stack and compares +0, +8, +0x10 with FLD/FCOMP + FNSTSW/TEST AH,0x40, matching igi_x87_equal.
+- Fixture provenance: tests/native/test_Vec3d_Equal.py packs two 3-double vectors into one allocated buffer and points the second argument at +24; cases cover equality, per-component differences, signed zero, NaN and infinities. tests/test_x87_native_batch.py repeats selected cases with separately allocated vectors.
+- Observables compared: eax vs retail for 13 cases, guest memory vs retail
+- Side effects: x87 stack is consumed internally; the observable return is eax
+- Test result: passed (ledger oracle_ok=22, diff_identical=20, src_identical=3)
+- Limitations: ST values are not compared by the harness, but the function returns its result in EAX, which is compared.
+- Notes: The NaN-as-equal behaviour is derived from the retail C3 test and is exercised by the NaN cases.
+
+### `String_ToUpper` @ `0x004B5AF0`
+
+- Source: `src/misc/String_ToUpper.c`
+- Test: `tests/test_new_active_functions.py::test_string_toupper`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B5AF0; retail copies the source to the destination calling 0x004AD73D for each character, NUL-terminates, and writes 0 for an empty source.
+- Fixture provenance: tests/test_new_active_functions.py allocates dst/src buffers, writes 'Hello, IGI! 123', compares against retail and asserts the uppercased destination. tests/native/test_misc.py adds the generated sweep.
+- Observables compared: destination buffer contents vs retail, memory regions vs retail
+- Side effects: writes the uppercased string plus terminator to dst
+- Test result: passed (ledger oracle_ok=6, diff_identical=5, src_identical=3)
+- Limitations: void return: eax is not meaningful, the memory comparison is the evidence.
+- Notes: Retail loop structure and empty-string early exit match the C11 implementation.
+
+### `Script_GetArgInt` @ `0x004B8A20`
+
+- Source: `src/script/Script_GetArgInt.c`
+- Test: `tests/native/test_Script_GetArgInt.py::test_Script_GetArgInt`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B8A20. The complete body is 8b442404 mov eax,[esp+4]; 8b4804 mov ecx,[eax+4]; 85c9 test ecx,ecx; 740f je 0x4b8a3a; 8b4c2408 mov ecx,[esp+8]; 51 push ecx; 50 push eax; e87a400000 call 0x004BCAB0; 83c408 add esp,8; c3 ret. The je target 0x4b8a3a is 8b5008 mov edx,[eax+8]; 8b442408 mov eax,[esp+8]; 8b0c82 mov ecx,[edx+eax*4]; 51 push ecx; e8d6060000 call 0x004B9120; 83c404 add esp,4; c3 ret. Both branches reach ret with the callee's eax untouched, so retail returns the callee value; the v1 'call then return 0' body threw it away.
+- Fixture provenance: tests/native/test_Script_GetArgInt.py builds the real structures, not a mock: ScriptArgs {count, vm=0, argv} at 0x00B00120, an argv[] array at 0x00B00100 pointing at Expr constant nodes 0x20 bytes apart from 0x00B00000 (type=1 at +0, op=0 at +1, value at +8), and it passes (args, index) exactly as retail reads [esp+4]/[esp+8]. Eight cases cover value 0, 1, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF and multi-argument reads at index 0, 1 and 2, so a body that returned a constant or the wrong slot fails. Both sides then run the real Expr_EvalInt chain over that memory; nothing is faked.
+- Observables compared: eax versus retail for all 8 cases, guest memory 0x00B00000..+0x140 (ScriptArgs, argv, Expr nodes) versus retail, faked-call log versus retail (both empty: this test uses no fakes)
+- Side effects: none: the function writes no memory, and its only callee, Expr_EvalInt on a constant node, returns the node value without writing
+- Test result: passed on 1eee622dd: full suite green (7297 passed, 1481 skipped, 0 failed, 9m39s); ledger records oracle_verified with oracle_ok=8, diff_identical=9 and 8 dedicated differential cases
+- Limitations: Only the expression branch (ScriptArgs.vm == 0) is exercised; no fixture sets vm != 0, so the Qvm_GetIntArg path at 0x004BCAB0 is covered by the disassembly and by the source's argument order, not by a differential case.; The harness compares only the faked-call log, and this test declares no fakes, so the fact that the callee is invoked is evidenced by the disassembly rather than by the test.; EFLAGS and callee-saved register state are not compared beyond what the igi1 DIFF leg checks for the compiled path.
+- Notes: Retail reads the discriminator at [args+4] and the array base at [args+8], which is the recovered ScriptArgs {int count; void *vm; Expr **argv} layout. The callee addresses come from the call rel32 operands at 0x004B8A31 (0x004BCAB0, Qvm_GetIntArg) and 0x004B8A45 (0x004B9120, Expr_EvalInt). A mutant restoring the v1 'discard the result' body fails this test.
+
+### `Script_GetArgString` @ `0x004B8A80`
+
+- Source: `src/script/Script_GetArgString.c`
+- Test: `tests/native/test_Script_GetArgString.py::test_Script_GetArgString`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B8A80. The complete body is 8b442404 mov eax,[esp+4]; 8b4804 mov ecx,[eax+4]; 85c9 test ecx,ecx; 7419 je 0x4b8aa4; 8b4c2410 mov ecx,[esp+0x10]; 8b54240c mov edx,[esp+0xc]; 51 push ecx; 8b4c240c mov ecx,[esp+0xc]; 52 push edx; 51 push ecx; 50 push eax; e8a0450000 call 0x004BD040; 83c410 add esp,0x10; c3 ret. The je target 0x4b8aa4 is 8b542410 mov edx,[esp+0x10]; 8b4c240c mov ecx,[esp+0xc]; 52 push edx; 8b5008 mov edx,[eax+8]; 8b44240c mov eax,[esp+0xc]; 51 push ecx; 8b0c82 mov ecx,[edx+eax*4]; 51 push ecx; e8220200 call 0x004B8CE0; 83c40c add esp,0xc; c3 ret. Both branches tail-return the callee's eax, which is the destination buffer address.
+- Fixture provenance: tests/native/test_Script_GetArgString.py builds the real chain: ScriptArgs {count, vm=0, argv} at 0x00B00120, argv[] at 0x00B00100, Expr string-constant nodes (type=2 at +0, string pointer at +8) at 0x00B00000, a 16-byte sentinel-filled destination at 0x00B00200 and the call shape (args, index, buffer, size) that retail reads from [esp+4]/[esp+8]/[esp+0xc]/[esp+0x10]. Eight cases cover empty, one-byte, 'hello, world', a 15-character string, an over-long string, non-ASCII bytes, and indices 0, 1 and 2 of multi-argument arrays; both sides run the real Expr_EvalString chain, with nothing faked.
+- Observables compared: eax versus retail for all 8 cases (the destination buffer address), destination buffer 0x00B00200..+16 versus retail, byte for byte, guest memory 0x00B00000..+0x210 (ScriptArgs, argv, Expr nodes) versus retail, faked-call log versus retail (both empty: this test uses no fakes)
+- Side effects: writes the caller buffer: retail zero-fills it and copies the value truncated to size-1, so the padding is NUL rather than the sentinel, which the test asserts explicitly
+- Test result: passed on 1eee622dd: full suite green (7297 passed, 1481 skipped, 0 failed, 9m39s); ledger records oracle_verified with oracle_ok=8, diff_identical=9 and 8 dedicated differential cases
+- Limitations: Only the expression branch (ScriptArgs.vm == 0) is exercised; no fixture sets vm != 0, so the Qvm_GetStringArg path at 0x004BD040 is covered by the disassembly, not by a differential case.; The harness compares only the faked-call log, and this test declares no fakes, so the callee invocation is evidenced by the disassembly rather than by the test.; The buffer comparison proves the copy; the argument order on the vm path rests on the disassembly's push sequence rather than on execution.
+- Notes: Retail's push order in the vm branch is arg0, arg1, arg2, arg3; it recomputes [esp+0xc] after each push, which is why the constant-branch reads look shifted. The C11 call Qvm_GetStringArg(args, index, buffer, size) matches it. Callee addresses come from the call rel32 operands at 0x004B8A9B (0x004BD040) and 0x004B8AB9 (0x004B8CE0).
+
+### `Reader_Free` @ `0x004BEFC0`
+
+- Source: `src/misc/Reader_Free.c`
+- Test: `tests/native/test_Reader_Free.py::test_Reader_Free_real_block`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BEFC0 (reads [ESI+4], pushes it to Mem_Free 0x004B0D10, then zeroes [ESI+4]); the test fakes crt_free (0x004A6A50) on both sides.
+- Fixture provenance: tests/fixtures/mem_block.py replays the real Mem_Alloc layout (base at user-4, List node header, list at 0x00A960F0, count 0x00942300) and tests/native/test_Reader_Free.py points Reader+4 at the block user pointer.
+- Observables compared: faked crt_free base pointer vs retail, allocator count and list head/prev/tail, guest memory vs retail
+- Side effects: block unlinked from the allocator list, Reader+4 cleared
+- Test result: passed (1 passed)
+- Limitations: none recorded
+- Notes: Root cause of the synthetic fault: the zeroed Reader makes Mem_Free dereference a null block header. The smallest valid retail-derived fixture is one real Mem block linked into the list.
+
+### `BoneObj_SetRoot` @ `0x004D38A0`
+
+- Source: `src/anim/BoneObj_SetRoot.c`
+- Test: `tests/native/test_BoneObj_SetRoot.py::test_BoneObj_SetRoot_returns_the_matrix_argument`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004D38A0. Retail bytes are `mov eax,[esp+4]; mov ecx,[esp+8]; mov [0xA538EC],eax; mov [0xA538E8],ecx; ret`: the stores are crossed relative to the globals but eax returns the first argument (the matrix), not the second (the quat).
+- Fixture provenance: Two cases pass distinct non-zero pairs (0x03000010/0x03000040 and 0x04000010/0x04000080) so first-vs-second argument is distinguishable; the test asserts masked eax and both slot writes (0xA538EC, 0xA538E8).
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory writes to 0xA538EC and 0xA538E8 vs retail
+- Side effects: stores the matrix argument into 0xA538EC and the quat argument into 0xA538E8
+- Test result: 10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=03000040,retail=03000010) and eax(src=04000080,retail=04000010) when the body returned the quat. 
+- Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
+- Notes: Checked explicitly that eax is the first argument: retail's eax load precedes the two stores and is not rewritten, so the crossed stores do not make the second argument the return value.
+
+### `Param_RGB` @ `0x004F0F40`
+
+- Source: `src/script/Param_RGB.c`
+- Test: `tests/native/test_Param_RGB.py::test_Param_RGB`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F0F40 (MOV EAX,[0xa71880]; RET) with the same global value.
+- Fixture provenance: tests/native/test_Param_RGB.py plants 0x11223344 at 0x00A71880 and watches it; tests/modules/test_script_accessors.py covers edge values 0, 1, 0x7F and 0xFFFFFFFF. The address matches src/us_guest_types.h US_PARAM_TYPE_RGB_ADDR and the retail instruction.
+- Observables compared: eax vs retail, global word at 0x00A71880 vs retail
+- Side effects: none: read-only function
+- Test result: passed (ledger oracle_ok=9, diff_identical=10, src_identical=1)
+- Limitations: none recorded
+- Notes: Simple global getter with boundary values covered.
+
+### `HeightMap_Delete` @ `0x00507340`
+
+- Source: `src/world/HeightMap_Delete.c`
+- Test: `tests/native/test_HeightMap_Delete.py::test_HeightMap_Delete`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00507340 with DynCube_Remove (0x004C7560) faked on both sides; the retail call sequence and runtime offsets were checked instruction by instruction.
+- Fixture provenance: The test builds GuestHeightMap objects with world@0x68, lastHmp@0xC0, isChild@0xE0, slot@0xF8 and seeds the present flags, owner/link tables and free index; all of these appear at the same offsets in the retail disassembly.
+- Observables compared: eax vs retail, allocated buffers and seeded globals vs retail, faked DynCube_Remove call log vs retail
+- Side effects: slot table unlink, owner back-pointer write, free-index decrement, faked cube removal
+- Test result: passed (ledger oracle_ok=3, src_identical=3; diff_fault=5 comes from the synthetic parity sweep)
+- Limitations: The generated parity sweep faults; the three fixture cases are the evidence.
+- Notes: Offsets, tables and the cdecl faked callee were confirmed against the retail instructions.
+
+### `GunFlame_DeleteHandler` @ `0x004776A0`
+
+- Source: `src/weapon/GunFlame_DeleteHandler.c`
+- Test: `tests/native/test_GunFlame_DeleteHandler.py::test_GunFlame_DeleteHandler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004776A0: 8b442404 mov eax,[esp+4]; 50 push eax; e8b6210600 call 0x004D9860 (Camera_GetListeners, whose whole body is a19046a500 mov eax,[0x00A54690]; c3 ret); 50 push eax; e810a10400 call 0x004C17C0; 83c408 add esp,8; c3 ret. So the list comes from the camera listener global and the entry is the unmodified argument.
+- Fixture provenance: tests/native/test_GunFlame_DeleteHandler.py points 0x00A54690 at a real QTaskList at 0x00B00000 with distinct entries and 0xC0FFEE00 padding and passes the node address as the only argument. Five cases place the node first, last, in the middle of three, and first and second of two. The C11 side, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.
+- Observables compared: the 0x00A54690 global word versus retail, list.count and all eight list.items entries after the call versus retail, watched span 0x00B00000..+0x30 byte for byte versus retail
+- Side effects: writes the count word and the vacated slot of the camera listener list; no other memory
+- Test result: passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5, and the test fails when the shared QTaskList_Remove is mutated (checked with two mutants).
+- Limitations: Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop.; Camera_GetListeners is a one-instruction global read, so the list identity is pinned by the fixture's global word rather than by a deeper chain.
+- Notes: The recovered body keeps a decompiler local 'param' that the retail code does not need; it is unused and has no behavioural effect. The docstring in the test named src/ai/ for this file; the source lives at src/weapon/GunFlame_DeleteHandler.c, which I corrected on this branch.
+
+### `AIDetection_Remove` @ `0x004896A0`
+
+- Source: `src/ai/AIDetection_Remove.c`
+- Test: `tests/native/test_AIDetection_Remove.py::test_AIDetection_Remove`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004896A0: 8b442404 mov eax,[esp+4]; 8b0dc08a5c00 mov ecx,[0x005C8AC0]; push eax; push ecx; e80f810300 call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x005C8AC0 holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.
+- Fixture provenance: tests/native/test_AIDetection_Remove.py::test_AIDetection_Remove seeds the 0x005C8AC0 global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.
+- Observables compared: the 0x005C8AC0 global word versus retail, list.count and all eight list.items entries after the call versus retail, watched span 0x00B00000..+0x30 byte for byte versus retail
+- Side effects: writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee
+- Test result: passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.
+- Limitations: Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.; This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation.
+- Notes: Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x005C8AC0, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.
+
+### `QTaskList_Remove` @ `0x004C17C0`
+
+- Source: `src/qtask/QTaskList_Remove.c`
+- Test: `tests/native/test_QTaskList_Remove.py::test_QTaskList_Remove`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004C17C0, the smallest complete body: 004c17c0 push esi; 004c17c1 mov esi,[esp+8]; 004c17c5 xor eax,eax; 004c17c7 push edi; 004c17c8 mov ecx,[esi]; 004c17ca test ecx,ecx; 004c17cc jle 0x4c17e1; 004c17ce mov edi,[esp+0x10]; 004c17d2 lea edx,[esi+8]; 004c17d5 cmp [edx],edi; 004c17d7 je 0x4c17f0; 004c17d9 inc eax; 004c17da add edx,4; 004c17dd cmp eax,ecx; 004c17df jl 0x4c17d5; 004c17e1 push 0x547f08; 004c17e6 call 0x004AF7B0; add esp,4; jmp 0x4c17ee (self-loop); 004c17f0 dec ecx; pop edi; mov [esi],ecx; mov ecx,[esi+ecx*4+8]; mov [esi+eax*4+8],ecx; pop esi; ret. So retail walks list->items[] from list+8 comparing each entry against the argument (index in eax, signed bound on the count at [list]), and on a match stores count-1 at [list] and copies the element at index count-1 into the matched slot. The C11 body does exactly that, and its not-found path is the same 'Error_Show(0x00547F08) then spin' shape.
+- Fixture provenance: tests/native/test_QTaskList_Remove.py seeds a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and a 0xC0FFEE00 pad, and calls (list, task) as retail reads [esp+4]/[esp+8]. Nine cases remove a first, middle and last element from lists of 1, 2, 3, 4 and 8 entries, so a wrong index, a missing last-entry move and an off-by-one count all change observable memory. Nothing is faked.
+- Observables compared: list.count at 0x00B00000 versus retail, all eight list.items entries 0x00B00008..+0x20 versus retail, which is where the last-entry move shows, watched span 0x00B00000..+0x30 byte for byte versus retail, eax is masked to zero by the active table because the recovered return type is void, so the return is not an observable here
+- Side effects: writes the count word and the vacated item slot; no callee on the found path, and the not-found path calls Error_Show then never returns, which is why only the found path is swept
+- Test result: passed on d7010cc03: 9 dedicated cases green; the ledger records oracle_verified with oracle_ok=9 and the DIFF leg IDENTICAL on every case. Two mutants were rejected by all six tests in this PR: dropping the last-entry move and decrementing the count by two.
+- Limitations: The not-found path is not swept, because retail prints Error_Show and then loops forever, so there is no final state to compare; the C11 body mirrors that spin and nothing claims otherwise.; The store order is not observable: retail writes the count before copying the last element, and the C11 body writes both before returning, which is indistinguishable in the final memory state.; The return value is void in the active table, so no eax comparison is made.
+- Notes: This body replaces a rejected form ('ptrVal3 = length + 2', implicit-int-to-ptr-assign) with the GuestQTaskList idiom already used by the active QTaskList_Add. The element address in retail is [esi + eax*4 + 8] with the index added as an int, so the recovered self->items[index] indexing is the same computation.
+
+### `SoundSysDef_Delete` @ `0x004E5F50`
+
+- Source: `src/sound/SoundSysDef_Delete.c`
+- Test: `tests/native/test_SoundSysDef_Delete.py::test_SoundSysDef_Delete`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E5F50: 8b442404 mov eax,[esp+4]; 8b0d10e6a500 mov ecx,[0x00A5E610]; push eax; push ecx; e85fb8fdff call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x00A5E610 holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.
+- Fixture provenance: tests/native/test_SoundSysDef_Delete.py::test_SoundSysDef_Delete seeds the 0x00A5E610 global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.
+- Observables compared: the 0x00A5E610 global word versus retail, list.count and all eight list.items entries after the call versus retail, watched span 0x00B00000..+0x30 byte for byte versus retail
+- Side effects: writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee
+- Test result: passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.
+- Limitations: Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.; This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation.
+- Notes: Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x00A5E610, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.
+
+### `Sound_RemoveTask` @ `0x004E6D40`
+
+- Source: `src/sound/Sound_RemoveTask.c`
+- Test: `tests/native/test_Sound_RemoveTask.py::test_Sound_RemoveTask`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E6D40: 8b442404 mov eax,[esp+4]; 8b0d0ce6a500 mov ecx,[0x00A5E60C]; push eax; push ecx; e86faafdff call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x00A5E60C holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.
+- Fixture provenance: tests/native/test_Sound_RemoveTask.py::test_Sound_RemoveTask seeds the 0x00A5E60C global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.
+- Observables compared: the 0x00A5E60C global word versus retail, list.count and all eight list.items entries after the call versus retail, watched span 0x00B00000..+0x30 byte for byte versus retail
+- Side effects: writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee
+- Test result: passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.
+- Limitations: Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.; This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation.
+- Notes: Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x00A5E60C, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.
+
+### `SplinePathGuide_Delete` @ `0x0051AE90`
+
+- Source: `src/anim/SplinePathGuide_Delete.c`
+- Test: `tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0051AE90: 8b442404 mov eax,[esp+4]; 8b0d6037a800 mov ecx,[0x00A83760]; push eax; push ecx; e81f69faff call 0x004C17C0; add esp,8; ret. The whole function is that single tail call, so it observes no state of its own: it passes global 0x00A83760 holds the task-list pointer as the list and its argument as the entry to QTaskList_Remove.
+- Fixture provenance: tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete seeds the 0x00A83760 global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.
+- Observables compared: the 0x00A83760 global word versus retail, list.count and all eight list.items entries after the call versus retail, watched span 0x00B00000..+0x30 byte for byte versus retail
+- Side effects: writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee
+- Test result: passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.
+- Limitations: Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.; This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation.
+- Notes: Reached from the recovered call graph; retail reads the list pointer as a 32-bit global at 0x00A83760, which matches the recovered globalData accessor of the same width. The dependent only becomes comparable now that QTaskList_Remove is native, because before that the src side ran our C11 callee while the oracle ran retail's.
 
 ### `AppContext_SetFullscreen` @ `0x0048F120`
 
@@ -171,97 +411,13 @@ Oracle bucket (1450 retail-evidenced functions):
 - Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.
 - Notes: Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F63D; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.
 
-### `Vec3d_Equal` @ `0x004B3360`
-
-- Source: `src/core/Vec3d_Equal.c`
-- Test: `tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B3360; retail loads the two pointers from the stack and compares +0, +8, +0x10 with FLD/FCOMP + FNSTSW/TEST AH,0x40, matching igi_x87_equal.
-- Fixture provenance: tests/native/test_Vec3d_Equal.py packs two 3-double vectors into one allocated buffer and points the second argument at +24; cases cover equality, per-component differences, signed zero, NaN and infinities. tests/test_x87_native_batch.py repeats selected cases with separately allocated vectors.
-- Observables compared: eax vs retail for 13 cases, guest memory vs retail
-- Side effects: x87 stack is consumed internally; the observable return is eax
-- Test result: passed (ledger oracle_ok=22, diff_identical=20, src_identical=3)
-- Limitations: ST values are not compared by the harness, but the function returns its result in EAX, which is compared.
-- Notes: The NaN-as-equal behaviour is derived from the retail C3 test and is exercised by the NaN cases.
-
-### `String_ToUpper` @ `0x004B5AF0`
-
-- Source: `src/misc/String_ToUpper.c`
-- Test: `tests/test_new_active_functions.py::test_string_toupper`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B5AF0; retail copies the source to the destination calling 0x004AD73D for each character, NUL-terminates, and writes 0 for an empty source.
-- Fixture provenance: tests/test_new_active_functions.py allocates dst/src buffers, writes 'Hello, IGI! 123', compares against retail and asserts the uppercased destination. tests/native/test_misc.py adds the generated sweep.
-- Observables compared: destination buffer contents vs retail, memory regions vs retail
-- Side effects: writes the uppercased string plus terminator to dst
-- Test result: passed (ledger oracle_ok=6, diff_identical=5, src_identical=3)
-- Limitations: void return: eax is not meaningful, the memory comparison is the evidence.
-- Notes: Retail loop structure and empty-string early exit match the C11 implementation.
-
-### `Script_GetArgInt` @ `0x004B8A20`
-
-- Source: `src/script/Script_GetArgInt.c`
-- Test: `tests/native/test_Script_GetArgInt.py::test_Script_GetArgInt`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B8A20. The complete body is 8b442404 mov eax,[esp+4]; 8b4804 mov ecx,[eax+4]; 85c9 test ecx,ecx; 740f je 0x4b8a3a; 8b4c2408 mov ecx,[esp+8]; 51 push ecx; 50 push eax; e87a400000 call 0x004BCAB0; 83c408 add esp,8; c3 ret. The je target 0x4b8a3a is 8b5008 mov edx,[eax+8]; 8b442408 mov eax,[esp+8]; 8b0c82 mov ecx,[edx+eax*4]; 51 push ecx; e8d6060000 call 0x004B9120; 83c404 add esp,4; c3 ret. Both branches reach ret with the callee's eax untouched, so retail returns the callee value; the v1 'call then return 0' body threw it away.
-- Fixture provenance: tests/native/test_Script_GetArgInt.py builds the real structures, not a mock: ScriptArgs {count, vm=0, argv} at 0x00B00120, an argv[] array at 0x00B00100 pointing at Expr constant nodes 0x20 bytes apart from 0x00B00000 (type=1 at +0, op=0 at +1, value at +8), and it passes (args, index) exactly as retail reads [esp+4]/[esp+8]. Eight cases cover value 0, 1, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF and multi-argument reads at index 0, 1 and 2, so a body that returned a constant or the wrong slot fails. Both sides then run the real Expr_EvalInt chain over that memory; nothing is faked.
-- Observables compared: eax versus retail for all 8 cases, guest memory 0x00B00000..+0x140 (ScriptArgs, argv, Expr nodes) versus retail, faked-call log versus retail (both empty: this test uses no fakes)
-- Side effects: none: the function writes no memory, and its only callee, Expr_EvalInt on a constant node, returns the node value without writing
-- Test result: passed on 1eee622dd: full suite green (7297 passed, 1481 skipped, 0 failed, 9m39s); ledger records oracle_verified with oracle_ok=8, diff_identical=9 and 8 dedicated differential cases
-- Limitations: Only the expression branch (ScriptArgs.vm == 0) is exercised; no fixture sets vm != 0, so the Qvm_GetIntArg path at 0x004BCAB0 is covered by the disassembly and by the source's argument order, not by a differential case.; The harness compares only the faked-call log, and this test declares no fakes, so the fact that the callee is invoked is evidenced by the disassembly rather than by the test.; EFLAGS and callee-saved register state are not compared beyond what the igi1 DIFF leg checks for the compiled path.
-- Notes: Retail reads the discriminator at [args+4] and the array base at [args+8], which is the recovered ScriptArgs {int count; void *vm; Expr **argv} layout. The callee addresses come from the call rel32 operands at 0x004B8A31 (0x004BCAB0, Qvm_GetIntArg) and 0x004B8A45 (0x004B9120, Expr_EvalInt). A mutant restoring the v1 'discard the result' body fails this test.
-
-### `Script_GetArgString` @ `0x004B8A80`
-
-- Source: `src/script/Script_GetArgString.c`
-- Test: `tests/native/test_Script_GetArgString.py::test_Script_GetArgString`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B8A80. The complete body is 8b442404 mov eax,[esp+4]; 8b4804 mov ecx,[eax+4]; 85c9 test ecx,ecx; 7419 je 0x4b8aa4; 8b4c2410 mov ecx,[esp+0x10]; 8b54240c mov edx,[esp+0xc]; 51 push ecx; 8b4c240c mov ecx,[esp+0xc]; 52 push edx; 51 push ecx; 50 push eax; e8a0450000 call 0x004BD040; 83c410 add esp,0x10; c3 ret. The je target 0x4b8aa4 is 8b542410 mov edx,[esp+0x10]; 8b4c240c mov ecx,[esp+0xc]; 52 push edx; 8b5008 mov edx,[eax+8]; 8b44240c mov eax,[esp+0xc]; 51 push ecx; 8b0c82 mov ecx,[edx+eax*4]; 51 push ecx; e8220200 call 0x004B8CE0; 83c40c add esp,0xc; c3 ret. Both branches tail-return the callee's eax, which is the destination buffer address.
-- Fixture provenance: tests/native/test_Script_GetArgString.py builds the real chain: ScriptArgs {count, vm=0, argv} at 0x00B00120, argv[] at 0x00B00100, Expr string-constant nodes (type=2 at +0, string pointer at +8) at 0x00B00000, a 16-byte sentinel-filled destination at 0x00B00200 and the call shape (args, index, buffer, size) that retail reads from [esp+4]/[esp+8]/[esp+0xc]/[esp+0x10]. Eight cases cover empty, one-byte, 'hello, world', a 15-character string, an over-long string, non-ASCII bytes, and indices 0, 1 and 2 of multi-argument arrays; both sides run the real Expr_EvalString chain, with nothing faked.
-- Observables compared: eax versus retail for all 8 cases (the destination buffer address), destination buffer 0x00B00200..+16 versus retail, byte for byte, guest memory 0x00B00000..+0x210 (ScriptArgs, argv, Expr nodes) versus retail, faked-call log versus retail (both empty: this test uses no fakes)
-- Side effects: writes the caller buffer: retail zero-fills it and copies the value truncated to size-1, so the padding is NUL rather than the sentinel, which the test asserts explicitly
-- Test result: passed on 1eee622dd: full suite green (7297 passed, 1481 skipped, 0 failed, 9m39s); ledger records oracle_verified with oracle_ok=8, diff_identical=9 and 8 dedicated differential cases
-- Limitations: Only the expression branch (ScriptArgs.vm == 0) is exercised; no fixture sets vm != 0, so the Qvm_GetStringArg path at 0x004BD040 is covered by the disassembly, not by a differential case.; The harness compares only the faked-call log, and this test declares no fakes, so the callee invocation is evidenced by the disassembly rather than by the test.; The buffer comparison proves the copy; the argument order on the vm path rests on the disassembly's push sequence rather than on execution.
-- Notes: Retail's push order in the vm branch is arg0, arg1, arg2, arg3; it recomputes [esp+0xc] after each push, which is why the constant-branch reads look shifted. The C11 call Qvm_GetStringArg(args, index, buffer, size) matches it. Callee addresses come from the call rel32 operands at 0x004B8A9B (0x004BD040) and 0x004B8AB9 (0x004B8CE0).
-
-### `Reader_Free` @ `0x004BEFC0`
-
-- Source: `src/misc/Reader_Free.c`
-- Test: `tests/native/test_Reader_Free.py::test_Reader_Free_real_block`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BEFC0 (reads [ESI+4], pushes it to Mem_Free 0x004B0D10, then zeroes [ESI+4]); the test fakes crt_free (0x004A6A50) on both sides.
-- Fixture provenance: tests/fixtures/mem_block.py replays the real Mem_Alloc layout (base at user-4, List node header, list at 0x00A960F0, count 0x00942300) and tests/native/test_Reader_Free.py points Reader+4 at the block user pointer.
-- Observables compared: faked crt_free base pointer vs retail, allocator count and list head/prev/tail, guest memory vs retail
-- Side effects: block unlinked from the allocator list, Reader+4 cleared
-- Test result: passed (1 passed)
-- Limitations: none recorded
-- Notes: Root cause of the synthetic fault: the zeroed Reader makes Mem_Free dereference a null block header. The smallest valid retail-derived fixture is one real Mem block linked into the list.
-
-### `Param_RGB` @ `0x004F0F40`
-
-- Source: `src/script/Param_RGB.c`
-- Test: `tests/native/test_Param_RGB.py::test_Param_RGB`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F0F40 (MOV EAX,[0xa71880]; RET) with the same global value.
-- Fixture provenance: tests/native/test_Param_RGB.py plants 0x11223344 at 0x00A71880 and watches it; tests/modules/test_script_accessors.py covers edge values 0, 1, 0x7F and 0xFFFFFFFF. The address matches src/us_guest_types.h US_PARAM_TYPE_RGB_ADDR and the retail instruction.
-- Observables compared: eax vs retail, global word at 0x00A71880 vs retail
-- Side effects: none: read-only function
-- Test result: passed (ledger oracle_ok=9, diff_identical=10, src_identical=1)
-- Limitations: none recorded
-- Notes: Simple global getter with boundary values covered.
-
-### `HeightMap_Delete` @ `0x00507340`
-
-- Source: `src/world/HeightMap_Delete.c`
-- Test: `tests/native/test_HeightMap_Delete.py::test_HeightMap_Delete`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00507340 with DynCube_Remove (0x004C7560) faked on both sides; the retail call sequence and runtime offsets were checked instruction by instruction.
-- Fixture provenance: The test builds GuestHeightMap objects with world@0x68, lastHmp@0xC0, isChild@0xE0, slot@0xF8 and seeds the present flags, owner/link tables and free index; all of these appear at the same offsets in the retail disassembly.
-- Observables compared: eax vs retail, allocated buffers and seeded globals vs retail, faked DynCube_Remove call log vs retail
-- Side effects: slot table unlink, owner back-pointer write, free-index decrement, faked cube removal
-- Test result: passed (ledger oracle_ok=3, src_identical=3; diff_fault=5 comes from the synthetic parity sweep)
-- Limitations: The generated parity sweep faults; the three fixture cases are the evidence.
-- Notes: Offsets, tables and the cdecl faked callee were confirmed against the retail instructions.
-
 ## Faulted functions
 
-Review status counts: {"BLOCKED": 174}
+Review status counts: {"BLOCKED": 186}
 
 | Category | Count |
 |---|---:|
-| src_fault_all_strategies | 162 |
+| src_fault_all_strategies | 174 |
 | src_fault | 8 |
 | unclassified | 4 |
 
@@ -278,7 +434,7 @@ None.
 These have C11-vs-recompiled-guest results only, never a successful
 retail oracle comparison, so they are not retail differential evidence.
 
-Review status counts: {"INSUFFICIENT_EVIDENCE": 65}
+Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 | Symbol | Address | Oracle blocked cases |
 |---|---|---:|
@@ -334,6 +490,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 65}
 | `FadeOutEnd_New` | `0x004E9460` | 2 |
 | `GlowTask_New` | `0x004E9500` | 1 |
 | `ParamEnum_AddConstants` | `0x004F1DB0` | 1 |
+| `AnimData_ArgCount` | `0x004F3610` | 2 |
 | `Vehicle_ParseArgs` | `0x004F43B0` | 1 |
 | `Vehicle_Init` | `0x004F4680` | 3 |
 | `Vehicle_NewParts` | `0x004F4800` | 3 |
@@ -343,6 +500,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 65}
 | `LocalDevice_Delete` | `0x0050A040` | 6 |
 | `crt_remove` | `0x00516C67` | 6 |
 | `SplinePathNode_Delete` | `0x00519B80` | 1 |
+| `AnimSound_Parse` | `0x0051B4B0` | 1 |
 | `EditorMagicObj_Delete` | `0x0051B940` | 2 |
 | `Origo_Delete` | `0x005209E0` | 1 |
 | `DiscardTerrain_WorldRemove` | `0x0052C580` | 1 |
@@ -355,7 +513,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 65}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1450 retail-evidenced functions; only the entries
+1. Manually inspect the 1462 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

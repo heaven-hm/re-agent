@@ -16,15 +16,10 @@
 # native whose mask is zero, so the list cannot rot.
 AIActivate_End	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 Anim_GetPosKey	measured: FAULT with a full mask, so nothing was compared either way
-AppContext_SetActiveCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001/0x00000005
-AppContext_SetPlayIntro	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000002
-AppContext_SethInstance	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000004/0x00000006
-AppContext_SethWnd	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001/0x00000003
 AppMain_AddWinProcCallback	measured: FAULT with a full mask, so nothing was compared either way
 AreaActivate_RemoveCriteria	measured: FAULT with a full mask, so nothing was compared either way
 BoneMagicObj_IsOther	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
 BoneObj_ParentOrientationCB	measured: FAULT with a full mask, so nothing was compared either way
-BoneObj_SetRoot	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
 CameraControl_AddListener	measured: FAULT with a full mask, so nothing was compared either way
 Coll_SendEventAll	measured: FAULT with a full mask, so nothing was compared either way
 ComputerLog_New	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0200403C
