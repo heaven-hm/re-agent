@@ -77,11 +77,11 @@ def test_Str_ToUpper(h) -> None:
         res = h.check("Str_ToUpper", setup=setup, ret_mask=ABI_RET_MASK)
         # Exact ABI return from the Unicorn oracle: AL is the character that
         # ended the walk, always the terminating NUL.
-        assert res.retail_eax == 0, (
-            f"input={text!r}: oracle AL={res.retail_eax:#x}, expected 0"
+        assert res.oracle_eax == 0, (
+            f"input={text!r}: oracle AL={res.oracle_eax:#x}, expected 0"
         )
-        assert res.eax == res.retail_eax, (
-            f"input={text!r}: eax={res.eax:#x}, oracle AL={res.retail_eax:#x}"
+        assert res.eax == res.oracle_eax, (
+            f"input={text!r}: eax={res.eax:#x}, oracle AL={res.oracle_eax:#x}"
         )
         written = h.emu.read(made["buf"], len(text) + 1)
         expected = _expected(text) + b"\x00"
