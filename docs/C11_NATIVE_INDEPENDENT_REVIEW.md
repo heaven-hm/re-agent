@@ -31,6 +31,24 @@ in ST(0) is unverified unless the test also checks memory.
 
 ## Review status
 
+Headline across all three buckets (the oracle/fault split is kept
+explicit; a VERIFIED in the fault bucket comes from a valid
+retail-derived fixture built for a function that used to fault):
+
+| Rollup | Count |
+|---|---:|
+| VERIFIED (total) | 7 |
+| - oracle bucket | 6 |
+| - fault bucket | 1 |
+| INSUFFICIENT_EVIDENCE (total) | 1021 |
+| - oracle bucket | 956 |
+| - harness bucket | 65 |
+| BLOCKED | 139 |
+| NOT_REVIEWED | 0 |
+| REVIEW_FAILED | 0 |
+
+Oracle bucket (962 retail-evidenced functions):
+
 | Status | Count |
 |---|---:|
 | VERIFIED | 6 |

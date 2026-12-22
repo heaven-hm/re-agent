@@ -61,3 +61,27 @@ def test_complete_entry_is_accepted() -> None:
 def test_addr_key_normalises_hex() -> None:
     assert review.addr_key("0x004BEFC0") == "004BEFC0"
     assert review.addr_key("4befc0") == "004BEFC0"
+
+
+def test_headline_keeps_bucket_split_explicit() -> None:
+    functions = [{"status": "VERIFIED"}, {"status": "INSUFFICIENT_EVIDENCE"}]
+    faults = [{"status": "VERIFIED"}, {"status": "BLOCKED"}]
+    harness = [{"status": "INSUFFICIENT_EVIDENCE"}]
+    headline = review.build_headline(functions, faults, harness)
+    assert headline["VERIFIED_total"] == 2
+    assert headline["VERIFIED_oracle_bucket"] == 1
+    assert headline["VERIFIED_fault_bucket"] == 1
+    assert headline["INSUFFICIENT_EVIDENCE_total"] == 2
+    assert headline["INSUFFICIENT_EVIDENCE_oracle_bucket"] == 1
+    assert headline["INSUFFICIENT_EVIDENCE_harness_bucket"] == 1
+    assert headline["BLOCKED"] == 1
+    assert headline["REVIEW_FAILED"] == 0
+    assert headline["NOT_REVIEWED"] == 0
+    assert headline["total_records"] == 5
+
+
+def test_headline_does_not_hide_a_fault_bucket_verified() -> None:
+    headline = review.build_headline([], [{"status": "VERIFIED"}], [])
+    assert headline["VERIFIED_total"] == 1
+    assert headline["VERIFIED_oracle_bucket"] == 0
+    assert headline["VERIFIED_fault_bucket"] == 1
