@@ -813,6 +813,62 @@ def test_native_safety_ignores_provenance_only_edits(tmp_path):
     assert check["evidence"]["changed"] == []
 
 
+HOOK_LINE = '  rt_native_method_enter(0x004014E0u, "Thing_New", 0u);\n'
+AUDIT = {"schema": 1, "records": {"Thing_New": {"address": "0x004014E0", "activated_by": "bridge rule change"}}}
+
+
+def test_activation_state_sees_a_newly_committed_hook(tmp_path):
+    """The active set is read from committed hooks, not only from changed files."""
+    base = _git_repo(tmp_path, {"src/thing/Thing_New.c": NATIVE_BASE})
+    (tmp_path / "src" / "thing" / "Thing_New.c").write_text(
+        NATIVE_BASE.replace("{\n", "{\n" + HOOK_LINE)
+    )
+    _commit(tmp_path, "activate a native")
+
+    state = igi.activation_state(tmp_path, base)
+    assert state["hooks"] == ["Thing_New"]
+    assert state["bridge_changed"] is False
+
+
+def test_native_safety_flags_a_bridge_rule_change_without_a_measured_audit(tmp_path):
+    """A rule change activates natives without touching src/: it must be measured."""
+    base = _git_repo(tmp_path, {"tools/gen_src_bridge.py": "RULES_V1 = 1\n"})
+    (tmp_path / "tools" / "gen_src_bridge.py").write_text("RULES_V2 = 2\n")
+    _commit(tmp_path, "bridge rule change")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.FAIL, check["detail"]
+    assert "measured activation audit" in check["detail"]
+
+
+def test_native_safety_names_natives_the_audit_declares_newly_active(tmp_path):
+    base = _git_repo(tmp_path, {"tools/gen_src_bridge.py": "RULES_V1 = 1\n"})
+    (tmp_path / "tools" / "gen_src_bridge.py").write_text("RULES_V2 = 2\n")
+    (tmp_path / "tools" / "bridge_activation_audit.json").write_text(json.dumps(AUDIT))
+    _commit(tmp_path, "bridge rule change with a measured audit")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.FAIL, check["detail"]
+    assert check["evidence"]["newly_active"] == ["Thing_New"]
+    assert "Thing_New (newly active)" in check["detail"]
+    assert "no dedicated differential test" in check["detail"]
+
+
+def test_native_safety_passes_when_newly_active_natives_carry_proof(tmp_path):
+    base = _git_repo(tmp_path, {"tools/gen_src_bridge.py": "RULES_V1 = 1\n"})
+    (tmp_path / "tools" / "gen_src_bridge.py").write_text("RULES_V2 = 2\n")
+    (tmp_path / "tools" / "bridge_activation_audit.json").write_text(json.dumps(AUDIT))
+    test = tmp_path / "tests" / "native" / "test_Thing_New.py"
+    test.parent.mkdir(parents=True, exist_ok=True)
+    test.write_text("def test_Thing_New():\n    assert True\n")
+    _write_index(tmp_path, ["Thing_New"])
+    _commit(tmp_path, "bridge rule change with audit and proof")
+
+    check = igi.check_native_safety(tmp_path, base)
+    assert check["status"] == igi.PASS, check["detail"]
+    assert check["evidence"]["newly_active"] == ["Thing_New"]
+
+
 def test_native_safety_without_a_base_ref_fails_closed(tmp_path):
     """An unprovable state must never produce a pass."""
     check = igi.check_native_safety(tmp_path, None)
