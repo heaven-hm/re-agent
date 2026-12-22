@@ -5,7 +5,7 @@ runtime-executed functions in the 1694-function active native
 inventory (1441 carry retail oracle evidence).
 
 - Reviewer: Particle-1 (AI agent, Capy) - independent review lane
-- Reviewed PR commit: `95c20cf2b`
+- Reviewed PR commit: `d45a0e1ae`
 - Review base commit: `d03c23603`
 - Retail executable SHA-256: `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 
@@ -38,11 +38,11 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 51 |
-| - oracle bucket | 51 |
+| VERIFIED (total) | 56 |
+| - oracle bucket | 56 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1478 |
-| - oracle bucket | 1411 |
+| INSUFFICIENT_EVIDENCE (total) | 1473 |
+| - oracle bucket | 1406 |
 | - harness bucket | 67 |
 | BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
@@ -52,9 +52,9 @@ Oracle bucket (1462 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 51 |
+| VERIFIED | 56 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1411 |
+| INSUFFICIENT_EVIDENCE | 1406 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 
@@ -255,6 +255,42 @@ Oracle bucket (1462 retail-evidenced functions):
 - Limitations: EFLAGS are not compared by the harness; the loop bodies use only cmp/jl on eax against constants, and the compared observables are eax and the pool writes.; x87 state is not applicable: no floating-point instruction in the retail body.; The full-table path calls Error_Show and then spins forever on both sides; it is not exercised, and the Viewport full-table path is the only one of the four that returns instead of hanging.
 - Notes: The base-return mutation is the one that proves the pre-marking matters: with an empty pool a body returning the pool base is right, so only the slot-2 case discriminates.
 
+### `Direct3D_AddRestoreCallback` @ `0x00495200`
+
+- Source: `src/d3d/Direct3D_AddRestoreCallback.c`
+- Test: `tests/native/test_Direct3D_AddRestoreCallback.py::test_Direct3D_AddRestoreCallback_returns_the_pool_slot_the_callee_filled`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00495200 with the same arguments and seeded guest state; retail is `mov eax,[esp+4]; push 0x5ca120; push eax; call 0x495190; add esp,8; ret`.
+- Fixture provenance: Pool at 0x00BCAD20 (first 2 slots occupied by sentinels), head 0x005CA120 seeded 0x005CA2F0, callback 0x00401000. Direct3D_AddCallback(callback, &head) fills the first free 8-byte slot of the ten-slot pool at 0x00BCAD20 and returns its address.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), eax = 0x00BCAD30 (base + 2*8); slot holds (0x005CA2F0, 0x00401000); head moves.
+- Side effects: the callee fills one pool slot and moves the head; both are watched and asserted
+- Test result: passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences — eax(src=00BCAD20,retail=00BCAD30); mutation 2 (return the argument) 7/7 red with writes=0 — eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.
+- Limitations: EFLAGS not compared; not an observable here
+- Notes: Drafted by the implementation lane with all measured evidence; the two `*_inspected` flags and `accepted` are deliberately left for the independent reviewer, per AGENTS.md section 11.
+
+### `Direct3D_AddSetModeCallback` @ `0x00495170`
+
+- Source: `src/d3d/Direct3D_AddSetModeCallback.c`
+- Test: `tests/native/test_Direct3D_AddSetModeCallback.py::test_Direct3D_AddSetModeCallback_returns_the_pool_slot_the_callee_filled`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00495170 with the same arguments and seeded guest state; retail is `mov eax,[esp+4]; push 0x5ca118; push eax; call 0x495190; add esp,8; ret`.
+- Fixture provenance: Pool at 0x00BCAD20 (first slot occupied), head 0x005CA118 seeded 0x005CA2F0. Same callee and pool with head 0x005CA118; eax at ret is the filled slot address.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), eax = 0x00BCAD28; slot holds (0x005CA2F0, 0x00401000); head moves.
+- Side effects: the callee fills one pool slot and moves the head; both are watched and asserted
+- Test result: passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences — eax(src=00BCAD20,retail=00BCAD28); mutation 2 (return the argument) 7/7 red with writes=0 — eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.
+- Limitations: EFLAGS not compared; not an observable here
+- Notes: Drafted by the implementation lane with all measured evidence; the two `*_inspected` flags and `accepted` are deliberately left for the independent reviewer, per AGENTS.md section 11.
+
+### `Direct3D_AddUnsetModeCallback` @ `0x004951E0`
+
+- Source: `src/d3d/Direct3D_AddUnsetModeCallback.c`
+- Test: `tests/native/test_Direct3D_AddUnsetModeCallback.py::test_Direct3D_AddUnsetModeCallback_returns_the_pool_slot_the_callee_filled`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004951E0 with the same arguments and seeded guest state; retail is `mov eax,[esp+4]; push 0x5ca11c; push eax; call 0x495190; add esp,8; ret`.
+- Fixture provenance: Pool at 0x00BCAD20 (first 3 slots occupied), head 0x005CA11C seeded 0x005CA2F0. Same callee and pool with head 0x005CA11C; eax at ret is the filled slot address.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), eax = 0x00BCAD38 (base + 3*8); slot holds (0x005CA2F0, 0x00401000); head moves.
+- Side effects: the callee fills one pool slot and moves the head; both are watched and asserted
+- Test result: passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences — eax(src=00BCAD20,retail=00BCAD38); mutation 2 (return the argument) 7/7 red with writes=0 — eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.
+- Limitations: EFLAGS not compared; not an observable here
+- Notes: Drafted by the implementation lane with all measured evidence; the two `*_inspected` flags and `accepted` are deliberately left for the independent reviewer, per AGENTS.md section 11.
+
 ### `DiscardTerrain_MaskVisible` @ `0x0052BFE0`
 
 - Source: `src/discardterrain/DiscardTerrain_MaskVisible.c`
@@ -278,6 +314,30 @@ Oracle bucket (1462 retail-evidenced functions):
 - Test result: 8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the base 0xC28A40 instead of the slot): the seeded case is red — eax(src=00C28A40,retail=00C28A58) — and the empty-pool case passes because slot 0 is the base.
 - Limitations: EFLAGS are not compared by the harness; the loop bodies use only cmp/jl on eax against constants, and the compared observables are eax and the pool writes.; x87 state is not applicable: no floating-point instruction in the retail body.; The full-table path calls Error_Show and then spins forever on both sides; it is not exercised, and the Viewport full-table path is the only one of the four that returns instead of hanging.
 - Notes: Same base-return lesson as Direct3D: the seeded case carries the discrimination, the empty case documents the legitimate coincidence.
+
+### `Display_AddFrameCallback` @ `0x004916C0`
+
+- Source: `src/display/Display_AddFrameCallback.c`
+- Test: `tests/native/test_Display_AddFrameCallback.py::test_Display_AddFrameCallback_returns_the_slot_the_callee_filled`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004916C0 with the same arguments and seeded guest state; retail is `mov eax,[esp+4]; push 0xbcae00; push eax; call 0x491650; add esp,8; ret`.
+- Fixture provenance: Table at 0x00C28A40 (32 slots seeded, first occupied by sentinels), head 0x00BCAE00 seeded 0x00C2FF00, callback 0x00401000. Display_AddCallback(callback, &head) fills the first free 8-byte slot of the 32-slot table at 0x00C28A40 and returns its address; eax at ret is that address.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), eax = 0x00C28A58 (base + 3*8); slot 3 holds (0x00C2FF00, 0x00401000); head moves to 0x00C28A58; occupied slots unchanged.
+- Side effects: the callee fills one pool slot and moves the head; both are watched and asserted
+- Test result: passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences — eax(src=00C28A40,retail=00C28A58); mutation 2 (return the argument) 7/7 red with writes=0 — eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.
+- Limitations: EFLAGS not compared; not an observable here
+- Notes: Drafted by the implementation lane with all measured evidence; the two `*_inspected` flags and `accepted` are deliberately left for the independent reviewer, per AGENTS.md section 11.
+
+### `Display_AddSetModeCallback` @ `0x00491630`
+
+- Source: `src/display/Display_AddSetModeCallback.c`
+- Test: `tests/native/test_Display_AddSetModeCallback.py::test_Display_AddSetModeCallback_returns_the_slot_the_callee_filled`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00491630 with the same arguments and seeded guest state; retail is `mov eax,[esp+4]; push 0xbcadec; push eax; call 0x491650; add esp,8; ret`.
+- Fixture provenance: Table at 0x00C28A40 (first 2 slots occupied), head 0x00BCADEC seeded 0x00C2FF00, callback 0x00401000. Same callee and table as Display_AddFrameCallback with a different head pointer; eax at ret is the filled slot address.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), eax = 0x00C28A50 (base + 2*8); slot 2 holds (0x00C2FF00, 0x00401000); head moves.
+- Side effects: the callee fills one pool slot and moves the head; both are watched and asserted
+- Test result: passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences — eax(src=00C28A40,retail=00C28A50); mutation 2 (return the argument) 7/7 red with writes=0 — eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.
+- Limitations: EFLAGS not compared; not an observable here
+- Notes: Drafted by the implementation lane with all measured evidence; the two `*_inspected` flags and `accepted` are deliberately left for the independent reviewer, per AGENTS.md section 11.
 
 ### `Display_SetClearColor` @ `0x00491E70`
 
