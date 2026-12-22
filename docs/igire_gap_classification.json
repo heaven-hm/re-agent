@@ -1,8 +1,8 @@
 {
  "summary": {
-  "count": 277,
-  "no_test": 202,
-  "partially_tested": 67,
+  "count": 275,
+  "no_test": 201,
+  "partially_tested": 66,
   "differentially_tested": 8
  },
  "targets": [
@@ -401,12 +401,6 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"
-  },
-  {
-   "name": "D3DTex_DeAllocPalette",
-   "classification": "NO_TEST",
-   "ledger_status": "fault",
-   "igire_classification": "IGIRE_MENTION"
   },
   {
    "name": "DiscardTerrain_WorldRemove",
@@ -1508,12 +1502,6 @@
   },
   {
    "name": "TextWin_New",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "igire_classification": "IGIRE_DIRECT_TEST"
-  },
-  {
-   "name": "TextWin_Scroll",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "harness_identical",
    "igire_classification": "IGIRE_DIRECT_TEST"

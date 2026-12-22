@@ -25,9 +25,9 @@ No IGI-RE EU address or expected value is treated as US evidence: every US test 
 - Target functions: **1102**
 - Targets referenced by IGI-RE tests (direct or mention): **1039 / 1102**
 - Targets with an IGI-RE direct differential test: **507 / 1102**
-- Targets with a dedicated US test file now: **825 / 1102**
-- Remaining gaps (no dedicated US test file): **277**
-- IGI-RE-direct targets with a US test file: **367**; direct gaps: **140**
+- Targets with a dedicated US test file now: **827 / 1102**
+- Remaining gaps (no dedicated US test file): **275**
+- IGI-RE-direct targets with a US test file: **368**; direct gaps: **139**
 
 ### IGI-RE reference classification
 
@@ -42,8 +42,8 @@ No IGI-RE EU address or expected value is treated as US evidence: every US test 
 | Classification | Targets |
 |---|---:|
 | ADAPTED_FIXTURE_OR_DEDICATED_FIXTURE | 1 |
-| DEDICATED_US_TEST | 20 |
-| GAP | 277 |
+| DEDICATED_US_TEST | 22 |
+| GAP | 275 |
 | GENERIC_ARGUMENT_SWEEP | 804 |
 
 ## Reuse gaps by target
@@ -118,7 +118,6 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `Config_Read` | IGIRE_MENTION | — | src/flow/flow.c<br>src/profile/profile.c |
 | `Config_Write` | IGIRE_MENTION | — | src/config/configtypes.h<br>src/flow/flow.c<br>src/game/game.c |
 | `CutScene_ControlHandler` | IGIRE_DIRECT_TEST | tests/test_cutscene.py::test_control | src/cutscene/cutscene.c |
-| `D3DTex_DeAllocPalette` | IGIRE_MENTION | — | src/sysmisc/d3dtex.c |
 | `DiscardTerrain_WorldRemove` | IGIRE_DIRECT_TEST | tests/test_terredit_discard.py::test_world_events | src/terredit/discard.c |
 | `Display_CallMethodCB` | IGIRE_MENTION | — | src/win/display.c |
 | `Display_DrawPrimitive` | IGIRE_MENTION | — | src/editcam/sync.c<br>src/loadscreen/loadscreen.c<br>src/win/display.c |
@@ -303,7 +302,6 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `TextBox_Delete` | IGIRE_DIRECT_TEST | tests/test_ui_textbox.py::test_delete | src/menu/textbox.c<br>src/ui/textbox.c |
 | `TextWin_Free` | IGIRE_DIRECT_TEST | tests/test_viewport.py::test_textwin_new_free | src/viewport/debugtext.c |
 | `TextWin_New` | IGIRE_DIRECT_TEST | tests/test_viewport.py::test_textwin_new_free | src/viewport/debugtext.c |
-| `TextWin_Scroll` | IGIRE_DIRECT_TEST | tests/test_viewport.py::test_textwin_small | src/viewport/debugtext.c |
 | `Text_Delete` | IGIRE_DIRECT_TEST | tests/test_res_sprite.py::test_text_load | src/loadscreen/loadscreen.c<br>src/menu/menumanager.c<br>src/res/text.c |
 | `Text_Load` | IGIRE_DIRECT_TEST | tests/test_res_sprite.py::test_text_load | src/loadscreen/loadscreen.c<br>src/menu/menumanager.c<br>src/res/text.c |
 | `Text_SetString` | IGIRE_DIRECT_TEST | tests/test_res_sprite.py::test_text_set_string | src/ammotype/gun.c<br>src/binocular/overlay.c<br>src/compmap/objectives.c |
@@ -560,7 +558,7 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `CutScene_SetCamera` | IGIRE_DIRECT_TEST | tests/test_cutscene.py::test_small | `tests/native/test_CutScene_SetCamera.py` | GENERIC_ARGUMENT_SWEEP |
 | `CutScene_SetFilterParent` | IGIRE_DIRECT_TEST | tests/test_cutscene.py::test_small | `tests/native/test_CutScene_SetFilterParent.py` | GENERIC_ARGUMENT_SWEEP |
 | `CutScene_SetTicksPerSecond` | IGIRE_DIRECT_TEST | tests/test_cutscene.py::test_small | `tests/native/test_CutScene_SetTicksPerSecond.py` | GENERIC_ARGUMENT_SWEEP |
-| `D3DTex_DeAllocPalette` | IGIRE_MENTION | — | — | GAP |
+| `D3DTex_DeAllocPalette` | IGIRE_MENTION | — | `tests/native/test_D3DTex_DeAllocPalette.py` | DEDICATED_US_TEST |
 | `D3DTex_GetActiveTMU` | IGIRE_MENTION | — | `tests/native/test_D3DTex_GetActiveTMU.py` | GENERIC_ARGUMENT_SWEEP |
 | `D3DTex_SetActiveTMU` | IGIRE_MENTION | — | `tests/native/test_D3DTex_SetActiveTMU.py` | GENERIC_ARGUMENT_SWEEP |
 | `D3DTex_SetLOD` | IGIRE_MENTION | — | `tests/native/test_D3DTex_SetLOD.py` | GENERIC_ARGUMENT_SWEEP |
@@ -1359,7 +1357,7 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `TextWin_New` | IGIRE_DIRECT_TEST | tests/test_viewport.py::test_textwin_new_free | — | GAP |
 | `TextWin_NewLine` | IGIRE_DIRECT_TEST | tests/test_viewport.py::test_textwin_newline | `tests/native/test_TextWin_NewLine.py` | GENERIC_ARGUMENT_SWEEP |
 | `TextWin_Print` | IGIRE_DIRECT_TEST | tests/test_viewport.py::test_textwin_print | `tests/native/test_TextWin_Print.py` | GENERIC_ARGUMENT_SWEEP |
-| `TextWin_Scroll` | IGIRE_DIRECT_TEST | tests/test_viewport.py::test_textwin_small | — | GAP |
+| `TextWin_Scroll` | IGIRE_DIRECT_TEST | tests/test_viewport.py::test_textwin_small | `tests/native/test_TextWin_Scroll.py` | DEDICATED_US_TEST |
 | `TextWin_SetCursor` | IGIRE_DIRECT_TEST | tests/test_viewport.py::test_textwin_small | `tests/native/test_TextWin_SetCursor.py` | GENERIC_ARGUMENT_SWEEP |
 | `Text_Delete` | IGIRE_DIRECT_TEST | tests/test_res_sprite.py::test_text_load | — | GAP |
 | `Text_Draw` | IGIRE_MENTION | — | `tests/native/test_Text_Draw.py` | GENERIC_ARGUMENT_SWEEP |
