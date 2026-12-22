@@ -114,11 +114,15 @@ as blocked, because they already carry real differential evidence:
 
 What is established, and what is not: the call does not terminate on this input, so the
 comparison cannot complete (re-proven live at a 1 s CPU budget every run by
-`tests/test_nonterminating_generic_sweep.py`). It is **not** established whether the
-non-termination is in the recovered C11 body or in the input itself — the input is
-256 pseudo-random bytes behind a pointer argument, which is not a call shape any of
-these functions expects. Each needs a targeted terminating fixture before any claim
-about its retail behaviour can be made, and then it leaves this list.
+`tests/test_nonterminating_generic_sweep.py`). **Which side stops is measured, not
+assumed: all 36 calls trip in `phase=oracle`, i.e. the retail x86 bytes inside the
+Unicorn oracle are the side that fails to return, and the C11 body is never reached.**
+A claim that "the C11 body spins" would be wrong here, and this document previously made
+that claim; the recorded phase is now part of the data file and the proof module fails if
+it changes. What is not established is why the input is not a valid call shape — it is
+256 pseudo-random bytes behind a pointer argument, which no function in this list expects.
+Each needs a targeted terminating fixture before any claim about its retail behaviour can
+be made, and then it leaves this list.
 
 The record is data, not prose, so it cannot drift from the tests:
 `tests/data/nonterminating_generic_sweep.json`, loaded through `tests/generic_sweep.py`

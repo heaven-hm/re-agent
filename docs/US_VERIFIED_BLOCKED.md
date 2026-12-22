@@ -1,3 +1,48 @@
+# Natives that are explicitly BLOCKED
+
+A record here is the only honest status for a native whose recovered C11 body exists but
+which has no completed US retail comparison. It is never a pass, never a skip, and it never
+counts toward verified coverage.
+
+**What a record in this file is not.** The evidence gate treats a BLOCKED record as a reason
+to *exclude* a native from a claim, so a change that touches many inactive bodies could
+manufacture excuses for itself by writing records. Two rules keep that honest:
+
+1. Every record names **one function**, the stage that rejects *that* function, and a repro
+   command that reproduces the rejection. The reasons are not uniform — the ledger currently
+   distributes them as:
+
+| Bridge rejection stage | Records |
+| --- | --- |
+| `gate-fail` | 32 |
+| `recorded separately` | 26 |
+| `stack-frame-pseudo-locals` | 25 |
+| `uses-x87` | 15 |
+| `stack-struct-locals` | 15 |
+| `local-stack-array` | 10 |
+| `uses-CodePointer` | 4 |
+| `implicit-int-to-ptr-assign` | 4 |
+| `crt-or-reserved` | 3 |
+| `stdcall-ret-imm` | 2 |
+| `takes-host-stack-addr` | 2 |
+| `narrow-stack-param` | 2 |
+| `weak-verification` | 1 |
+| `uses-extraOut` | 1 |
+| `host-width-type` | 1 |
+| `uses-igi_subpiece` | 1 |
+
+2. A record is only for a function the bridge **actually rejects**; it is derived from
+   `build/gen/src_native_rejections.json`, not written by hand, and
+   `tools/gen_blocked_evidence.py` regenerates it. A function whose body is not rejected must
+   carry a real differential test instead.
+
+**Where the per-function evidence for a blocked native lives.** In `tests/native/test_<Name>.py`
+for that one function. Where that file's docstring says it is *not* a differential test, the
+file is a tripwire: it pins that the BLOCKED record exists, that the function is not also
+claimed in a verified manifest, and that its body still has no unsigned pointer rewind. A
+tripwire proves the record and the claim have not drifted apart. It proves nothing about
+retail behaviour, and no aggregate count of tripwires is evidence.
+
 # BLOCKED verified-manifest candidates
 
 Entries removed from, or held out of, `tools/us_verified_catalog.txt` because no
@@ -1715,7 +1760,10 @@ zero passing retail evidence:
 - **Source:** `src/anim/BoneObj_DeleteBlendNodeBranch.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1735,7 +1783,10 @@ zero passing retail evidence:
 - **Source:** `src/config/Config_Write.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1755,7 +1806,10 @@ zero passing retail evidence:
 - **Source:** `src/core/File_Exists.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1775,7 +1829,10 @@ zero passing retail evidence:
 - **Source:** `src/core/Flow_DeleteHandler.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1795,7 +1852,10 @@ zero passing retail evidence:
 - **Source:** `src/graph/Graph_ClearNodes.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1815,7 +1875,10 @@ zero passing retail evidence:
 - **Source:** `src/menu/MenuManager_CollectItems.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1835,7 +1898,10 @@ zero passing retail evidence:
 - **Source:** `src/physics/PhysicsObj_CreateHandler.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1855,7 +1921,10 @@ zero passing retail evidence:
 - **Source:** `src/physics/PhysicsObj_DeleteHandler.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1875,7 +1944,10 @@ zero passing retail evidence:
 - **Source:** `src/physics/PhysicsObj_RunHandler.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1895,7 +1967,10 @@ zero passing retail evidence:
 - **Source:** `src/qtask/Qvm_OpNotImplemented.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1915,7 +1990,10 @@ zero passing retail evidence:
 - **Source:** `src/qtask/Qvm_OpPop.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1935,7 +2013,10 @@ zero passing retail evidence:
 - **Source:** `src/script/ParamString16_Parse.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1955,7 +2036,10 @@ zero passing retail evidence:
 - **Source:** `src/script/Script_PushWarningLevel.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1975,7 +2059,10 @@ zero passing retail evidence:
 - **Source:** `src/vehicle/Vehicle_Close.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -1995,7 +2082,10 @@ zero passing retail evidence:
 - **Source:** `src/vehicle/Vehicle_CreateHandler.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -2015,7 +2105,10 @@ zero passing retail evidence:
 - **Source:** `src/vehicle/Vehicle_DeleteHandler.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts
@@ -2035,7 +2128,10 @@ zero passing retail evidence:
 - **Source:** `src/vehicle/Vehicle_RunHandler.c` (active native).
 - **Why:** the generic synthetic input that `tests/test_all_active_functions.py` builds
   for every active function does not terminate in this one, so the differential
-  comparison cannot complete and the function is unverified *on that input*. Recorded
+  comparison cannot complete and the function is unverified *on that input*. The side
+  that stops is the retail x86 execution in the Unicorn oracle (`phase=oracle`, measured
+  for all 36 calls), so the C11 body is never reached and nothing is claimed about it.
+  Recorded
   seeds: 1, 2. The record lives in `tests/data/nonterminating_generic_sweep.json`
   and is re-proven live on every run by
   `tests/test_nonterminating_generic_sweep.py`, which fails if the call starts

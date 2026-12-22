@@ -60,6 +60,13 @@ def test_generic_input_still_does_not_terminate(probe_emu, name, seed) -> None:
         f"and let tests/test_all_active_functions.py compare it again."
     )
     assert "budget_ms=" in res.detail, f"trip without a budget: {res.detail}"
+    record = next(r for r in RECORDS if r["function"] == name)
+    observed = "oracle" if "phase=oracle" in res.detail else (
+        "src" if "phase=src" in res.detail else "?")
+    assert observed == record["observed_phase"], (
+        f"{name} seed {seed} now trips in phase {observed!r}, recorded as "
+        f"{record['observed_phase']!r}: which side fails to return has changed, so the "
+        f"record in tests/data/nonterminating_generic_sweep.json is stale")
 
 
 def _buffer(emu, data: bytes) -> int:
