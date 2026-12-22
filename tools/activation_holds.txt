@@ -1,0 +1,33 @@
+# Natives held out of activation.
+#
+# A line is `Name<space>reason`. The bridge rejects a held native with
+# `activation-hold`, so it stays on guest code and shows up in the rejection
+# ledger like any other refusal. Release a name only with an independent
+# evidence record in docs/c11_native_independent_review.json.
+AIDetector_RemoveSlot no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+AIKickGrenade_End no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+AISetCombat_End no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+AITarget_Free no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+AlarmLight_Destroy no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+AmbientArea_Delete dedicated test passes against retail but also passes for an empty body (vacuity proof in handoffs/PROJ-4); needs a fixture that reaches the code under test
+Car_SaveState no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+ComputerItem_AddToList no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+ComputerMap_ClearTarget dedicated test passes against retail but also passes for an empty body (vacuity proof in handoffs/PROJ-4); needs a fixture that reaches the code under test
+ComputerMap_Delete dedicated test passes against retail but also passes for an empty body (vacuity proof in handoffs/PROJ-4); needs a fixture that reaches the code under test
+Expr_Parse no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+Gun_ParamChangedHandler no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+Heli_LoadState no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+Heli_SaveState no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+Human_GetWeaponHandler dedicated test passes against retail but also passes for an empty body (vacuity proof in handoffs/PROJ-4); needs a fixture that reaches the code under test
+Human_RemoveRefs dedicated test passes against retail but also passes for an empty body (vacuity proof in handoffs/PROJ-4); needs a fixture that reaches the code under test
+Human_SetClimbObject no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+ParamEnum_Free no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+Parse_Statement no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+Plane_SaveState no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+RadarDish_Delete no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+Resource_Exists no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+RotatingObject_Delete no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+SCameraLens_Delete no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+Soldier_EnsureWeapon dedicated test passes against retail but also passes for an empty body (vacuity proof in handoffs/PROJ-4); needs a fixture that reaches the code under test
+SoundManager_Delete dedicated test passes against retail but also passes for an empty body (vacuity proof in handoffs/PROJ-4); needs a fixture that reaches the code under test
+SymbolTable_Lookup no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes

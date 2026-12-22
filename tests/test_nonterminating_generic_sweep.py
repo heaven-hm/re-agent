@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import pytest
 
+from tests import declared_non_terminating
 from tests.emu import Emu
 from tests.generic_sweep import blocked_pairs, load_records, seed_arguments
 
@@ -60,12 +61,45 @@ def test_generic_input_still_does_not_terminate(probe_emu, name, seed) -> None:
         f"and let tests/test_all_active_functions.py compare it again."
     )
     assert "budget_ms=" in res.detail, f"trip without a budget: {res.detail}"
+    record = next(r for r in RECORDS if r["function"] == name)
+    observed = "oracle" if "phase=oracle" in res.detail else (
+        "src" if "phase=src" in res.detail else "?")
+    assert observed == record["observed_phase"], (
+        f"{name} seed {seed} now trips in phase {observed!r}, recorded as "
+        f"{record['observed_phase']!r}: which side fails to return has changed, so the "
+        f"record in tests/data/nonterminating_generic_sweep.json is stale")
 
 
 def _buffer(emu, data: bytes) -> int:
     addr = emu.alloc(len(data))
     emu.write(addr, data)
     return addr
+
+
+def test_the_registry_and_this_record_declare_the_same_calls() -> None:
+    """Two lists of the same fact drift apart; one list does not.
+
+    ``tests/declared_non_terminating.txt`` is what the harness and the gate read, and
+    this module's data file is what the sweep skips on. If they name different
+    functions, a skip counted as declared would not be declared anywhere the gate
+    looks, which is how a skip count stops meaning "we did not compare this".
+    """
+    declared = declared_non_terminating.load()
+    assert declared, "tests/declared_non_terminating.txt declares nothing"
+    recorded = {r["function"]: int(r["address"], 16) for r in RECORDS}
+    assert set(declared) == set(recorded), (
+        f"the registry and tests/data/nonterminating_generic_sweep.json disagree: only in the "
+        f"registry {sorted(set(declared) - set(recorded))}, only in the sweep record "
+        f"{sorted(set(recorded) - set(declared))}"
+    )
+    wrong_address = {
+        name: (hex(entry.address), hex(recorded[name]))
+        for name, entry in declared.items()
+        if entry.address != recorded[name]
+    }
+    assert not wrong_address, (
+        f"registry address and sweep-record address differ: {wrong_address}"
+    )
 
 
 def test_the_sweep_skips_exactly_the_recorded_calls() -> None:

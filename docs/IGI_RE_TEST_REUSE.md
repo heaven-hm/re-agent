@@ -38,6 +38,19 @@ or EU-specific expected value is copied into `src/`.
 | `tests/native/test_ComputerMap_OnTab.py` | `tests/test_compmap_map.py` | `INDEPENDENT_IMPLEMENTATION` | `0x469D70` | `0x00469D70` | Same address and same screen mapping. |
 | `tests/native/test_ComputerObjectives_OnTab.py` | `tests/test_compmap_objectives.py` | `INDEPENDENT_IMPLEMENTATION` | `0x469030` | `0x00469030` | Same address; upstream's pressed sweep `{0, 0x10, 0x20, 0x30}` is a subset of ours. |
 
+| `tests/native/test_Script_GetArgInt.py` | `tests/test_script_symbol.py`, `tests/test_level_param.py` (fixture shapes) | `ADAPTED` | `0x4B8A20` | `0x004B8A20` | Same address and same branch structure. Upstream fakes this callee on both sides; we build the real `ScriptArgs` + `Expr` constant node instead, so no mock is involved. |
+| `tests/native/test_Script_GetArgString.py` | `tests/test_script_symbol.py`, `tests/test_level_param.py` (fixture shapes) | `ADAPTED` | `0x4B8A80` | `0x004B8A80` | Same address. Same substitution of real structures for upstream's fakes. |
+| `tests/native/test_ParamBool8_Parse.py` | `tests/test_level_param.py` (`test_bool8`) | `ADAPTED` | `0x4F0500` | `0x004F0500` | Same address. Upstream's `cursor()` fixture (16 bytes `[index, args, file, line]`) is reproduced verbatim in `tests/param_fixtures.py`; the arg source is a real `Expr` node rather than a Python fake. |
+| `tests/native/test_ParamInt16_Parse.py` | `tests/test_level_param.py` | `ADAPTED` | — | `0x004F0110` | Same family and fixture shape; upstream has no separate case file for this address. |
+| `tests/native/test_ParamInt32_Parse.py` | `tests/test_physobj_paramops.py` | `ADAPTED` | `0x4F00B0` | `0x004F00B0` | Same address and the same four-byte destination width. |
+| `tests/native/test_ParamString16_Parse.py` | `tests/test_level_param.py` (`test_string_parse`) | `ADAPTED` | `0x4F0350` | `0x004F0350` | Same address, same 16-byte buffer. |
+| `tests/native/test_ParamString32_Parse.py` | `tests/test_level_param.py` (`test_string_parse`) | `ADAPTED` | `0x4F03A0` | `0x004F03A0` | Same address, same 32-byte buffer. |
+| `tests/native/test_ParamString256_Parse.py` | `tests/test_level_param.py` (`test_string_parse`) | `ADAPTED` | `0x4F0400` | `0x004F0400` | Same address, same 256-byte buffer; upstream's `empty` / `short` / `long` case split is kept and extended. |
+
+| `tests/native/test_AnimData_ArgCount.py` | `tests/test_animcam_*.py` (module level) | `INDEPENDENT_IMPLEMENTATION` | — | `0x004F3610` | No upstream case covers this function; the fixture reuses the structure shapes established in the `Param*_Parse` adaptations. |
+| `tests/native/test_AnimSound_Parse.py` | `tests/test_animtrig.py` (module level) | `INDEPENDENT_IMPLEMENTATION` | — | `0x0051B4B0` | Upstream has no per-function case for this address; the argument fixture follows the adapted `ScriptArgs`/`Expr` shape. |
+| `tests/native/test_SplinePathGuide_Create.py` | `tests/test_splinepath*.py` (module level) | `INDEPENDENT_IMPLEMENTATION` | — | `0x0051AE50` | Upstream has no per-function case for this address. |
+
 ## Layout corroboration
 
 Upstream's `ParamCursor` fixture in `tests/test_level_param.py` (`cursor()` writes
@@ -51,4 +64,4 @@ size, not a copied assumption.
 | Item | Upstream | US retail / ours | Consequence |
 | --- | --- | --- | --- |
 | `Script_InitSymbols` address | `0x4B0BA0` (called in `script_setup`) | `0x004BACD0` | Upstream's helper calls a different address than the function our manifest names `Script_InitSymbols`. Not adopted; our VA comes from our own entry. |
-| Fake-able callees | `Script_GetArgInt` (0x4B8A20) and `Script_GetArgString` (0x4B8A80) are faked with Python callbacks on both sides | Neither is an active native here, and `tests/harness.py` can only fake a callee that is an active src function | Blocks the `Param*_Parse` family; recorded in `docs/NATIVE_COVERAGE_BLOCKED.md`. |
+| Fake-able callees | `Script_GetArgInt` (0x4B8A20) and `Script_GetArgString` (0x4B8A80) are faked with Python callbacks on both sides | Both were recovered as `return 0` and rejected by the bridge as `misdecompiled-ret-eax`; the retail disassembly shows both branches tail-return the callee's eax. With the return restored they are active natives and are exercised with real structures instead of fakes. | Resolved; the `Param*_Parse` family is covered, not blocked. |
