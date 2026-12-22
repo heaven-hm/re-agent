@@ -1,0 +1,24 @@
+# Held natives whose only covering test passes an all-zero argument buffer.
+#
+# The defect: a hold stops the harness comparing the return value, and a zeroed fixture
+# passes argument 0, so the body's `return 0` and retail's `f(0)` are the same number and
+# the test cannot fail. Every entry here is debt with a name on it, not a licence.
+#
+# Derived from the tree rather than written by hand -- for each name in
+# tools/ret_mask_holds.txt that takes arguments, collect its covering tests (its own
+# tests/test_<Name>.py plus any file calling h.check("<Name>")) and keep the name only when
+# *every* one carries the generator's "# Input: zeroed argument buffers" marker. An entry
+# that stops qualifying fails the gate, so fixing a fixture forces its removal. The ceiling
+# is the number of zeroed-argument templates in the tree and may only move down.
+zeroed_template_ceiling	623
+BoneMagicObj_IsOther	zeroed-argument template is its only covering test
+DebugText_VPrintf	zeroed-argument template is its only covering test
+Direct3D_AddRestoreCallback	zeroed-argument template is its only covering test
+Direct3D_AddSetModeCallback	zeroed-argument template is its only covering test
+Direct3D_AddUnsetModeCallback	zeroed-argument template is its only covering test
+Direct3D_RemoveRestoreCallback	zeroed-argument template is its only covering test
+Display_RemoveFrameCallback	zeroed-argument template is its only covering test
+Display_RemoveSetModeCallback	zeroed-argument template is its only covering test
+LocalDevice_Read	zeroed-argument template is its only covering test
+LocalDevice_Write	zeroed-argument template is its only covering test
+StatusMessage_Create	zeroed-argument template is its only covering test
