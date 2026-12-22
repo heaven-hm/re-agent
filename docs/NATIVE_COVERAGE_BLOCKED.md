@@ -1,6 +1,6 @@
 # Active natives that cannot be differentially verified yet
 
-Scope: the 1,692 active C11 natives generated from the US retail `IGI.EXE`
+Scope: the 1,694 active C11 natives generated from the US retail `IGI.EXE`
 (`build/gen/active_src_files.txt`). A native is *covered* only when a test runs
 the C11 body and the original US retail x86 through `tests/harness.py` and the
 Unicorn oracle, and the comparison passes. Anything that cannot reach that bar is
@@ -40,40 +40,37 @@ of the callee's value), which `tools/gen_src_bridge.py` rejected as
 natives and the six `Param*_Parse` natives now have passing differential tests, so
 they are no longer listed here.
 
-## Blocked by allocator-state modelling (2)
+## Blocked by a directly-called active callee over unmodelled allocator state (2)
 
-Both free a pointer held in a global through the active chain
-`QTaskList_Free` → `Mem_Free`. The pointer value has to be a live allocation on
-each side, and the two allocators are different implementations, so there is no
-single fixture value that is a valid allocation for both the C11 heap and the
-retail heap. A symmetric allocator mock (the pattern recorded for
-`RainObj_AllocDrops` in `docs/US_VERIFIED_BLOCKED.md`) is the way forward; the
-harness does not model the free path symmetrically yet.
+Both free a pointer held in a global through `QTaskList_Free` -> `Mem_Free`. All
+three of `QTaskList_Free` (0x004C1830), `TaskType_Free` (0x00401A20) and `Mem_Free`
+(0x004B0D10) are active natives, and a C11 native body calls its callee **directly in
+C**, not through the guest dispatcher that `tests/harness.py` `fakes` installs. A
+symmetric allocator mock is therefore not expressible here: `fakes` only intercepts
+calls that arrive through the dispatcher, which is why the recorded
+`RainObj_AllocDrops` mock works (its callee `Mem_Alloc` 0x004B0C60 is *not* an
+active native) and why `SectorObject_Create` is blocked for the same reason
+(`docs/US_VERIFIED_BLOCKED.md`).
 
 | Native | VA | Chain |
 | --- | --- | --- |
-| `ComputerLimit_Close` | 0x00466F40 | `TaskType_Free`(0x005BDC60), `QTaskList_Free`(0x005BDC5C) → `Mem_Free` |
-| `ComputerObjective_Close` | 0x00467570 | `TaskType_Free`(0x005BDC70), `QTaskList_Free`(0x005BDC6C) → `Mem_Free` |
+| `ComputerLimit_Close` | 0x00466F40 | `TaskType_Free`(0x005BDC60), `QTaskList_Free`(0x005BDC5C) -> `Mem_Free` |
+| `ComputerObjective_Close` | 0x00467570 | `TaskType_Free`(0x005BDC70), `QTaskList_Free`(0x005BDC6C) -> `Mem_Free` |
 
-Measured repro of the blocker: seed the list pointer with a plausible guest
-address and watch it, then with NULL, and observe the harness outcome:
+Measured, three ways:
 
-```python
-from tests.harness import Harness, u32
-h = Harness()
-for seed in (0x00B00000, 0):
-    try:
-        h.check("ComputerLimit_Close", [],
-                mem={0x005BDC5C: u32(seed), 0x005BDC60: u32(0)},
-                watch={0x005BDC5C: 4})
-    except BaseException as exc:
-        print(f"seed={seed:#x}: {type(exc).__name__}: {str(exc)[:120]}")
-```
+1. `Mem_Free` alone on a block it never allocated faults the src side:
+   `h.check("Mem_Free", [0x00B00040], mem={0x00B00040: ...})` -> `igi1 faulted on
+   synthetic input: signal_10`.
+2. `QTaskList_Free` with `Mem_Free` faked still faults the same way
+   (`fakes={0x004B0D10: (1, 4, 0)}` -> `status='DIFFERENT', detail='src_fault_signal_10'`),
+   which proves the fake does not reach the direct C call.
+3. `TaskType_Free` on its own is `IDENTICAL` for types 0 and 3, so the task-type
+   half of these two natives is not the problem; the unmodelled free is.
 
-Observed on the current head: `seed=0xb00000: Skipped: igi1 faulted on synthetic
-input: signal_10`, and the same for `seed=0x0`. The C11 side faults inside
-`Mem_Free` because the pointer was never allocated by it, so the oracle
-comparison is never reached. That is the recorded state, not a passing test.
+Unblocking requires either activation of a symmetric free path in the harness
+runtime (a shared decision, not a fixture change) or a mock seam that intercepts
+direct C calls. Until then these two stay uncovered and are not counted anywhere.
 
 ## What is *not* blocked
 
