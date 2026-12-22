@@ -17,10 +17,9 @@
 
 uint32_t Script_GetArgString(int32_t args, int32_t index, uint32_t buffer, uint32_t size)
 {
-  if (*(int32_t *)(args + 4) == 0) {
-    Expr_EvalString((Expr *)(uintptr_t)(*(uint32_t *)(*(int32_t *)(args + 8) + index * 4)), (char *)(uintptr_t)(buffer), (int)(size));
-    return 0;
+  rt_native_method_enter(0x004B8A80u, "Script_GetArgString", 4u, (uint64_t)(uint32_t)(args), (uint64_t)(uint32_t)(index), (uint64_t)(uint32_t)(buffer), (uint64_t)(uint32_t)(size));
+  if (*((int32_t *)igi_ptr((uintptr_t)((args + 4)))) == 0) {
+    return (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(Expr_EvalString(((Expr *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((args + 8)))) + index * 4)))))))), ((char *)igi_ptr((uintptr_t)((buffer)))), (int)(size))))));
   }
-  Qvm_GetStringArg((QvmArgs *)(uintptr_t)(args), (int)(index), (char *)(uintptr_t)(buffer), (int)(size));
-  return 0;
+  return (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(Qvm_GetStringArg(((QvmArgs *)igi_ptr((uintptr_t)((args)))), (int)(index), ((char *)igi_ptr((uintptr_t)((buffer)))), (int)(size))))));
 }

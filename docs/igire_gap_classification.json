@@ -2,12 +2,12 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "summary": {
   "count": 1102,
-  "with_passing_retail_comparison": 858,
-  "without_passing_retail_comparison": 244,
-  "without_dedicated_test_file": 259,
+  "with_passing_retail_comparison": 861,
+  "without_passing_retail_comparison": 241,
+  "without_dedicated_test_file": 256,
   "classes": {
-   "PARTIALLY_TESTED": 242,
-   "DIFFERENTIALLY_TESTED": 858,
+   "PARTIALLY_TESTED": 239,
+   "DIFFERENTIALLY_TESTED": 861,
    "NO_TEST": 2
   }
  },
@@ -287,10 +287,10 @@
   },
   {
    "name": "AnimData_ArgCount",
-   "classification": "DIFFERENTIALLY_TESTED",
-   "ledger_status": "oracle_verified",
-   "retail_oracle_ok": true,
-   "retail_oracle_tests": "tests/native/test_AnimData_ArgCount.py"
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
+   "retail_oracle_ok": false,
+   "retail_oracle_tests": "tests/native/test_anim.py"
   },
   {
    "name": "AnimData_GetSize",
@@ -343,10 +343,10 @@
   },
   {
    "name": "AnimSound_Parse",
-   "classification": "DIFFERENTIALLY_TESTED",
-   "ledger_status": "oracle_verified",
-   "retail_oracle_ok": true,
-   "retail_oracle_tests": "tests/native/test_AnimSound_Parse.py"
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "harness_identical",
+   "retail_oracle_ok": false,
+   "retail_oracle_tests": "tests/native/test_anim.py"
   },
   {
    "name": "AnimTask_Close",
@@ -4746,10 +4746,10 @@
   },
   {
    "name": "ParamBool8_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ParamBool8_Parse.py"
   },
   {
    "name": "ParamBool8_Paste",
@@ -4809,10 +4809,10 @@
   },
   {
    "name": "ParamInt16_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ParamInt16_Parse.py"
   },
   {
    "name": "ParamInt16_Paste",
@@ -4823,10 +4823,10 @@
   },
   {
    "name": "ParamInt32_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ParamInt32_Parse.py"
   },
   {
    "name": "ParamQTaskNote_Size",
@@ -4879,24 +4879,24 @@
   },
   {
    "name": "ParamString16_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ParamString16_Parse.py"
   },
   {
    "name": "ParamString256_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ParamString256_Parse.py"
   },
   {
    "name": "ParamString32_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_script.py"
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
+   "retail_oracle_tests": "tests/native/test_ParamString32_Parse.py"
   },
   {
    "name": "Param_Close",
@@ -6510,10 +6510,10 @@
   },
   {
    "name": "SplinePathGuide_Create",
-   "classification": "DIFFERENTIALLY_TESTED",
-   "ledger_status": "oracle_verified",
-   "retail_oracle_ok": true,
-   "retail_oracle_tests": "tests/native/test_SplinePathGuide_Create.py"
+   "classification": "PARTIALLY_TESTED",
+   "ledger_status": "fault",
+   "retail_oracle_ok": false,
+   "retail_oracle_tests": "tests/native/test_anim.py"
   },
   {
    "name": "SplinePathGuide_Delete",
