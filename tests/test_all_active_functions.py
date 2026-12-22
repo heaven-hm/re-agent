@@ -105,6 +105,35 @@ def _modelled_setup(name, rng):
             data: bytes(0x10),
         }
         return (ptr_list, data), mem, {ptr_list: 0x24}
+    # Sprite_Width / Sprite_Advance (render): GuestSprite {frames +0x08, nframes +0x14} and
+    # GuestSpriteFrame {w +0x0C, h +0x0E, advance +0x10}. nframes selects frame 1, whose
+    # fields are distinct from frame 0's, so a body reading the wrong index or the wrong
+    # field cannot pass.
+    if name in ("Sprite_Width", "Sprite_Advance"):
+        import struct
+
+        frames, sprite = 0x00C06000, 0x00C06100
+        blob = bytearray(0x40)
+        struct.pack_into("<H", blob, 0x0C, 0x1234)   # frame 0 .w
+        struct.pack_into("<H", blob, 0x0E, 0xAAAA)   # frame 0 .h
+        struct.pack_into("<H", blob, 0x10, 5)        # frame 0 .advance
+        struct.pack_into("<H", blob, 0x2C, 0x2345)   # frame 1 .w
+        struct.pack_into("<H", blob, 0x2E, 0xBBBB)   # frame 1 .h
+        struct.pack_into("<H", blob, 0x30, 9)        # frame 1 .advance
+        mem = {
+            frames: bytes(blob),
+            sprite: bytes(8) + _u32(frames) + bytes(8) + _u16(1) + bytes(2),
+        }
+        return (sprite,), mem, {}
+    # Chunk_Find: GuestChunk {id +0x00, size +0x04, align +0x08, next +0x0C}; the first
+    # chunk matches, so the body returns its address rather than walking the chain.
+    if name == "Chunk_Find":
+        first, second = 0x00C09000, 0x00C09100
+        mem = {
+            first: _u32(0x1111) + _u32(0x20) + _u32(1) + _u32(second) + _u32(0),
+            second: _u32(0x2222) + _u32(0x20) + _u32(1) + _u32(0) + _u32(0),
+        }
+        return (first, 0x1111), mem, {}
     return None
 
 
@@ -112,6 +141,12 @@ def _u32(*values):
     import struct
 
     return struct.pack("<%dI" % len(values), *values)
+
+
+def _u16(*values):
+    import struct
+
+    return struct.pack("<%dH" % len(values), *values)
 
 
 def _active():
