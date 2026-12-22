@@ -1,3 +1,15 @@
+# Native C11 progress inventory (frozen historical record)
+
+This is the former root `native_progress.md`, preserved at its last update
+(2026-12-20, `develop`). It is a historical evidence record only: the current
+status is produced by the generated reports
+(`build/reports/native_runtime_coverage.json`,
+`build/reports/diff_function_coverage.json`,
+`docs/C11_NATIVE_TEST_COVERAGE.md`) and documented in `docs/NATIVE_PIPELINE.md`.
+The counts and per-function entries below are a snapshot and may be stale.
+
+---
+
 # Native C11 progress inventory
 
 This page is the persistent progress inventory for the C11 native catalogue
