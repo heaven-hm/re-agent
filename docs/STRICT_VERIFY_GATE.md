@@ -318,3 +318,35 @@ address-indexed JSON is tracked.
   and repository-admin branch protection remain external/pending; AI
   sub-review and green portable CI are not human approval, and report-only
   public CI is not a retail differential or strict-native pass.
+
+### 184-function retail differential campaign (US retail IGI.EXE)
+
+Command (retail exe pinned SHA-256
+`dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`;
+`igi1` from the local build):
+
+```sh
+export IGI_EXE=/Users/haseeb-mir/Downloads/IGI/IGI.EXE
+export IGI1_BIN=/Users/haseeb-mir/Documents/Code/project-igi-reversed/build/igi1
+python3 -m pytest tests/test_us_native_batch.py tests/test_us_verified_catalog.py tests/test_x87_native_batch.py -q
+```
+
+Inputs: `tools/us_verified_catalog.txt` (68), `tools/us_verified_native_batch.txt` (113),
+`tools/x87_verified_functions.txt` (3) → 184 manifest functions; 199 collected items
+(extra aggregate/edge tests).
+
+Observed result: **196 passed, 3 failed, 0 skipped** in 3.13s.
+
+Failures (all in `tests/test_us_verified_catalog.py`):
+- `test_manifest_matches_verified_suite` — KeyError: `Alias_Clear is not in the
+  active src/ C11 table`.
+- `test_default_scratch_parity[Alias_Clear]` — same KeyError
+  (`Alias_Clear` @ `0x004B12D0` is inactive).
+- `test_default_scratch_parity[Str_ToUpper]` — same KeyError
+  (`Str_ToUpper` @ `0x00517580` is inactive).
+
+Interpretation: 182 of the 184 manifest functions have executed retail
+differential evidence (pass). `Alias_Clear` (`0x004B12D0`) and
+`Str_ToUpper` (`0x00517580`) are inactive (not registered C11 natives), so
+no differential proof exists for them; the aggregate test fails as a
+downstream effect of those two inactive names.
