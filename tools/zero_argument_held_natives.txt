@@ -14,7 +14,7 @@
 #
 # `zeroed_template_ceiling` is how many generated native tests still use the zeroed
 # template. It may only move down.
-zeroed_template_ceiling	623
+zeroed_template_ceiling	622
 BoneMagicObj_IsOther	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
 DebugText_VPrintf	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAA00
 Direct3D_AddRestoreCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
