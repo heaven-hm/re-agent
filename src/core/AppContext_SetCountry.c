@@ -34,7 +34,10 @@ void AppContext_SetCountry(const char * text)
     country = charPtr4;
   } while (charValue1 != '\0');
   uintValue2 = ~uintValue2;
-  charPtr4 = charPtr4 + -uintValue2;
+  /* Retail is `sub edi, ecx`. uintValue2 is unsigned, so `-uintValue2` would
+   * be promoted to a large positive offset on a 64-bit host and walk off the
+   * string; subtract it instead. */
+  charPtr4 = charPtr4 - uintValue2;
   charPtr5 = (char *)&globalData_005c8c20;
   for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
     *(uint32_t *)charPtr5 = *(uint32_t *)charPtr4;

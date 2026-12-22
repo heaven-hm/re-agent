@@ -156,6 +156,17 @@ else()
     target_link_libraries(igi1 PRIVATE m pthread)
 endif()
 
+# ---- direct differential harness -----------------------------------------
+# Calls a compiled src/ C11 body directly, for functions the bridge rejects and
+# so cannot serve through its own differential engine. See
+# tests/direct_diff/direct_c11.c and docs/APPCONTEXT_CALLEE_ABI.md.
+if(TARGET igi_src_catalog)
+    add_executable(igi_direct_diff tests/direct_diff/direct_c11.c)
+    target_include_directories(igi_direct_diff PRIVATE "${CMAKE_SOURCE_DIR}/src")
+    target_compile_options(igi_direct_diff PRIVATE -Wall -Wextra ${IGI_COMMON_FLAGS})
+    target_link_libraries(igi_direct_diff PRIVATE igi_src_catalog)
+endif()
+
 # AVI cutscenes use the target's FFmpeg when it is present.
 if(NOT CMAKE_CROSSCOMPILING OR DEFINED ENV{PKG_CONFIG_SYSROOT_DIR})
     find_package(PkgConfig QUIET)
