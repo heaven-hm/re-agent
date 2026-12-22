@@ -90,7 +90,14 @@ def test_runtime_report_path_writes_at_exit(tmp_path: Path) -> None:
     assert row["returned_ok"] == 1
 
 
-def test_instrumentation_is_disabled_by_default(tmp_path: Path) -> None:
+def test_instrumentation_is_disabled_by_default(tmp_path: Path, monkeypatch) -> None:
+    # `Emu` inherits the caller's environment, and the evidence runs set
+    # IGI_RUNTIME_REPORT (or IGI_NATIVE_STATS) to have igi1 write a runtime report.
+    # Either one switches the counters on, so a session that measures coverage
+    # would fail this test for the only reason that it is measuring. Clear both so
+    # the assertion is about the default, not about who invoked pytest.
+    monkeypatch.delenv("IGI_RUNTIME_REPORT", raising=False)
+    monkeypatch.delenv("IGI_NATIVE_STATS", raising=False)
     with Emu() as e:
         fn = e.by_name(NAME)
         task = e.alloc(256)
