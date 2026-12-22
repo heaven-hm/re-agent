@@ -17,6 +17,7 @@
 
 const char ** StatusScreen_GetPortraitNames(void)
 {
-  return (const char **)(&globalPointer_string_STATUSSCREEN_anya_spr_00540b60);
+  rt_native_method_enter(0x004871A0u, "StatusScreen_GetPortraitNames", 0u);
+  return ((const char **)igi_ptr((uintptr_t)((&globalPointer_string_STATUSSCREEN_anya_spr_00540b60))));
 
 }

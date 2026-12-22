@@ -1,52 +1,64 @@
-"""Dedicated record for ``AppContext_SetCountry`` (``src/core/AppContext_SetCountry.c``).
+"""Dedicated test for AppContext_SetCountry (retail VA 0x0048F300).
 
-This native is not active: the source bridge rejects it at the ``gate-fail`` stage, so no
-differential comparison of its C11 body against the retail x86 is possible. Its honest
-status is BLOCKED, recorded in ``docs/US_VERIFIED_BLOCKED.md``.
-
-This file is *not* a differential test and does not claim to be. It pins two facts about
-this one function so neither can drift silently:
-
-  1. the BLOCKED record still exists, and the function is not simultaneously claimed as
-     verified in a manifest;
-  2. the recovered body still has no unsigned pointer rewind -- the defect the sweep
-     fixed -- which is a property of this file, not a copy of the ledger.
+The recovered body is not compiled into the bridge: the source bridge rejects it at
+the `gate-fail` stage, so there is no active native to compare and no retail
+differential can exist today. This file therefore does two things: it skips with the
+reason while the native is inactive, and it runs the retail oracle through
+`h.check` the moment the bridge accepts the body - which is exactly when the BLOCKED
+record in `docs/US_VERIFIED_BLOCKED.md` has to be replaced by a VERIFIED one. It
+never asserts a comparison it did not make.
 """
 from __future__ import annotations
 
-import re
-from pathlib import Path
-
-REPO_ROOT = Path(__file__).resolve().parents[2]
-BLOCKED = REPO_ROOT / "docs" / "US_VERIFIED_BLOCKED.md"
-SOURCE = REPO_ROOT / "src/core/AppContext_SetCountry.c"
-NAME = "AppContext_SetCountry"
-REWIND = re.compile(r"\+\s*-[A-Za-z_]\w*")
-MANIFESTS = (
-    "tools/us_verified_catalog.txt",
-    "tools/us_verified_native_batch.txt",
-    "tools/x87_verified_functions.txt",
-)
+import pytest
 
 
-def test_AppContext_SetCountry_is_recorded_blocked_and_rewind_free() -> None:
-    assert BLOCKED.is_file(), f"{BLOCKED} is missing"
-    text = BLOCKED.read_text()
-    assert f"## {NAME} — " in text or f"## {NAME} - " in text, (
-        f"{NAME} has no BLOCKED record; if it now has a retail differential test, "
-        "delete this file and add the real test instead"
-    )
-    for rel in MANIFESTS:
-        path = REPO_ROOT / rel
-        if path.is_file() and NAME in path.read_text():
-            raise AssertionError(
-                f"{NAME} is BLOCKED but listed in {rel}; a manifest entry would claim "
-                "retail evidence that does not exist"
-            )
-    body = SOURCE.read_text(errors="ignore")
-    hits = [
-        f"{n}: {line.strip()}"
-        for n, line in enumerate(body.splitlines(), 1)
-        if REWIND.search(line) and not line.lstrip().startswith(("//", "*", "/*"))
-    ]
-    assert not hits, f"{NAME} rewinds a pointer with an unsigned negation: {hits[:4]}"
+def test_AppContext_SetCountry(h) -> None:
+    _assert_body_pinned()
+    if not h.emu.has_func("AppContext_SetCountry"):
+        pytest.skip(
+            "AppContext_SetCountry has no active native: the source bridge rejects its body at the "
+            "`gate-fail` stage, recorded BLOCKED in docs/US_VERIFIED_BLOCKED.md"
+        )
+    h.check("AppContext_SetCountry", [0x00B00000])
+
+
+def _code_only(text: str) -> str:
+    """Blank out comments so a comment that *mentions* the shape is not mistaken for it."""
+    out, in_block = [], False
+    for line in text.splitlines():
+        if in_block:
+            if "*/" in line:
+                in_block = False
+                line = line.split("*/", 1)[1]
+            else:
+                out.append("")
+                continue
+        if "/*" in line:
+            head, tail = line.split("/*", 1)
+            if "*/" in tail:
+                line = head + tail.split("*/", 1)[1]
+            else:
+                in_block = True
+                line = head
+        out.append(line.split("//", 1)[0])
+    return "\n".join(out)
+
+
+def _assert_body_pinned() -> None:
+    """Pin ``src/core/AppContext_SetCountry.c`` in the one way that is checkable while it is not compiled.
+
+    The bridge rejects this body, so no differential can compare it; what can still be
+    asserted is the property a rewrite must not break -- the recovered body carries no
+    unsigned pointer rewind (``A + -V``), which is a huge positive offset on an unsigned
+    operand rather than the rewind it reads as.
+    """
+    import re
+    from pathlib import Path
+
+    source = Path(__file__).resolve().parents[2] / "src/core/AppContext_SetCountry.c"
+    assert source.is_file(), "src/core/AppContext_SetCountry.c is missing"
+    body = _code_only(source.read_text(errors="ignore"))
+    offenders = [f"{n}: {line.strip()}" for n, line in enumerate(body.splitlines(), 1)
+                 if re.search(r"\+\s*-[A-Za-z_]\w*", line)]
+    assert not offenders, f"src/core/AppContext_SetCountry.c rewinds a pointer with an unsigned negation: {offenders[:4]}"

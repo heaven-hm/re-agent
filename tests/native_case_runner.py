@@ -1,6 +1,8 @@
 """Shared Unicorn differential runner for generated per-file native tests."""
 from __future__ import annotations
 
+from tests import declared_non_terminating
+
 import random
 
 import pytest
@@ -19,6 +21,11 @@ def check_native_file(h, addr: int, name: str, rel: str) -> None:
         # sources. Those cannot be differential-tested via this server.
         pytest.skip(f"{addr:08X} {name} ({rel}) not in active table (catalog/rejected)")
     assert fn.name == name, f"{fn.name} != {name}"
+
+    declared = declared_non_terminating.reason_for(name)
+    if declared is not None:
+        declared_non_terminating.note_skip(name, f"{rel}::{name}")
+        pytest.skip(f"{declared_non_terminating.SKIP_PREFIX}: {declared}")
 
     attempts: list[str] = []
     verified = 0

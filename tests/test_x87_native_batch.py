@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import random
 from pathlib import Path
+from pathlib import Path
 
 import pytest
 
@@ -179,7 +180,30 @@ def test_MipMapControl_Create_copies_global_state(h) -> None:
 
 
 def test_FPU_SetTruncate_sets_truncate_rounding(h) -> None:
-    """fnstcw/or/fldcw: the guest control word and its saved copy get RC=11."""
+    """fnstcw/or/fldcw: the guest control word and its saved copy get RC=11.
+
+    FPU_SetTruncate is withdrawn from tools/x87_verified_functions.txt pending the
+    independent review AGENTS.md section 11 requires, and the bridge rejects its body at
+    stage=abi (uses-x87) unless that row is present, so while it is withdrawn the
+    function is not in the active table and there is nothing to compare. In that state
+    this test asserts the withdrawal itself instead of pretending to compare, so it
+    cannot pass by describing a function that is not there. Restoring the manifest row
+    restores the behavioural comparison below with no edit needed here.
+    """
+    if "FPU_SetTruncate" not in h.emu._funcs_by_name:
+        repo = Path(__file__).resolve().parent.parent
+        assert "FPU_SetTruncate" not in (repo / "tools" / "x87_verified_functions.txt").read_text(), (
+            "FPU_SetTruncate is not active although its x87 manifest row is present: the "
+            "bridge should have accepted it, so the withdrawal guard is masking a real "
+            "bridge failure"
+        )
+        assert "## FPU_SetTruncate — 0x00498460 — BLOCKED" in (
+            repo / "docs" / "US_VERIFIED_BLOCKED.md").read_text(), (
+            "FPU_SetTruncate is inactive and withdrawn from the manifest, but it has no "
+            "BLOCKED record: an inactive native that no record accounts for is exactly "
+            "what the evidence gate exists to catch"
+        )
+        return
     mem = {0x006E5BC4: struct.pack("<H", 0x037F)}
     h.check(0x00498460, [], mem=mem, watch={0x006E5BC4: 2})
     assert h.emu.read(0x006E5BC4, 2) == struct.pack("<H", 0x0F7F)

@@ -42,8 +42,9 @@ This native is not active: the source bridge rejects it at the ``{reason}`` stag
 differential comparison of its C11 body against the retail x86 is possible. Its honest
 status is BLOCKED, recorded in ``docs/US_VERIFIED_BLOCKED.md``.
 
-This file is *not* a differential test and does not claim to be. It pins two facts about
-this one function so neither can drift silently:
+This file is a **tripwire, not evidence**: it is not a differential test and proves
+nothing about retail behaviour. It pins two facts about this one function so neither can
+drift silently:
 
   1. the BLOCKED record still exists, and the function is not simultaneously claimed as
      verified in a manifest;
