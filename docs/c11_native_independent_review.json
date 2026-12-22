@@ -11,9 +11,9 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 10,
+  "VERIFIED": 28,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE": 1431,
+  "INSUFFICIENT_EVIDENCE": 1434,
   "BLOCKED": 0,
   "NOT_REVIEWED": 0
  },
@@ -88313,8 +88313,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "accepted": true,
+    "reviewed_at": "2026-12-22",
+    "review_commit": "0e661b48f",
+    "test_node": "tests/native/test_Error_SetHandler.py::test_Error_SetHandler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004AF860. The complete body is 8b442404 mov eax,[esp+4]; a368629300 mov [0x00936268],eax; c3 ret - ten bytes, no callee, no branch: the argument is stored at 0x00936268 and left in eax, so the function returns what it stores. The v1 body stored the argument and returned 0, which is why the generator inferred a void return and pinned ret_mask=0.",
+    "fixture_provenance": "tests/native/test_Error_SetHandler.py seeds 0x00936268 with zeros and calls the native with four distinctive non-zero callbacks (0x00498930, 0x11111111, 0x7FFFFFFF, 0xFFFFFFFF), then checks both the store and eax against the retail x86 with ret_mask widened to 0xFFFFFFFF. Passing 0 - all the older test did - cannot distinguish 'stores the argument and returns it' from 'stores nothing and returns 0', which is exactly the hole this closes.",
+    "observables": [
+     "the handler global 0x00936268 (4 bytes) versus retail",
+     "eax versus retail with mask 0xFFFFFFFF (widened from the table's 0)"
+    ],
+    "side_effects": [
+     "writes the one handler global; no callee, no other memory"
+    ],
+    "test_result": "passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
+    "limitations": [
+     "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
+     "The global is written before the return, so a fault between the two is not observable; retail has the same order."
+    ],
+    "notes": "Retail stores the raw argument value, not a dereference: 0x00936268 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "Error_SetUnusedHandler",
@@ -88431,8 +88454,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "accepted": true,
+    "reviewed_at": "2026-12-22",
+    "review_commit": "0e661b48f",
+    "test_node": "tests/native/test_Error_SetUnusedHandler.py::test_Error_SetUnusedHandler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004AF870. The complete body is 8b442404 mov eax,[esp+4]; a370629300 mov [0x00936270],eax; c3 ret - ten bytes, no callee, no branch: the argument is stored at 0x00936270 and left in eax, so the function returns what it stores. The v1 body stored the argument and returned 0, which is why the generator inferred a void return and pinned ret_mask=0.",
+    "fixture_provenance": "tests/native/test_Error_SetUnusedHandler.py seeds 0x00936270 with zeros and calls the native with four distinctive non-zero callbacks (0x00498930, 0x11111111, 0x7FFFFFFF, 0xFFFFFFFF), then checks both the store and eax against the retail x86 with ret_mask widened to 0xFFFFFFFF. Passing 0 - all the older test did - cannot distinguish 'stores the argument and returns it' from 'stores nothing and returns 0', which is exactly the hole this closes.",
+    "observables": [
+     "the handler global 0x00936270 (4 bytes) versus retail",
+     "eax versus retail with mask 0xFFFFFFFF (widened from the table's 0)"
+    ],
+    "side_effects": [
+     "writes the one handler global; no callee, no other memory"
+    ],
+    "test_result": "passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
+    "limitations": [
+     "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
+     "The global is written before the return, so a fault between the two is not observable; retail has the same order."
+    ],
+    "notes": "Retail stores the raw argument value, not a dereference: 0x00936270 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "Warning_SetHandler",
@@ -88549,8 +88595,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "accepted": true,
+    "reviewed_at": "2026-12-22",
+    "review_commit": "0e661b48f",
+    "test_node": "tests/native/test_Warning_SetHandler.py::test_Warning_SetHandler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004AF880. The complete body is 8b442404 mov eax,[esp+4]; a374629300 mov [0x00936274],eax; c3 ret - ten bytes, no callee, no branch: the argument is stored at 0x00936274 and left in eax, so the function returns what it stores. The v1 body stored the argument and returned 0, which is why the generator inferred a void return and pinned ret_mask=0.",
+    "fixture_provenance": "tests/native/test_Warning_SetHandler.py seeds 0x00936274 with zeros and calls the native with four distinctive non-zero callbacks (0x00498930, 0x11111111, 0x7FFFFFFF, 0xFFFFFFFF), then checks both the store and eax against the retail x86 with ret_mask widened to 0xFFFFFFFF. Passing 0 - all the older test did - cannot distinguish 'stores the argument and returns it' from 'stores nothing and returns 0', which is exactly the hole this closes.",
+    "observables": [
+     "the handler global 0x00936274 (4 bytes) versus retail",
+     "eax versus retail with mask 0xFFFFFFFF (widened from the table's 0)"
+    ],
+    "side_effects": [
+     "writes the one handler global; no callee, no other memory"
+    ],
+    "test_result": "passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
+    "limitations": [
+     "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
+     "The global is written before the return, so a fault between the two is not observable; retail has the same order."
+    ],
+    "notes": "Retail stores the raw argument value, not a dereference: 0x00936274 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "Error_SetMessageBoxHandler",
@@ -88667,8 +88736,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "accepted": true,
+    "reviewed_at": "2026-12-22",
+    "review_commit": "0e661b48f",
+    "test_node": "tests/native/test_Error_SetMessageBoxHandler.py::test_Error_SetMessageBoxHandler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004AF890. The complete body is 8b442404 mov eax,[esp+4]; a35c629300 mov [0x0093625C],eax; c3 ret - ten bytes, no callee, no branch: the argument is stored at 0x0093625C and left in eax, so the function returns what it stores. The v1 body stored the argument and returned 0, which is why the generator inferred a void return and pinned ret_mask=0.",
+    "fixture_provenance": "tests/native/test_Error_SetMessageBoxHandler.py seeds 0x0093625C with zeros and calls the native with four distinctive non-zero callbacks (0x00498930, 0x11111111, 0x7FFFFFFF, 0xFFFFFFFF), then checks both the store and eax against the retail x86 with ret_mask widened to 0xFFFFFFFF. Passing 0 - all the older test did - cannot distinguish 'stores the argument and returns it' from 'stores nothing and returns 0', which is exactly the hole this closes.",
+    "observables": [
+     "the handler global 0x0093625C (4 bytes) versus retail",
+     "eax versus retail with mask 0xFFFFFFFF (widened from the table's 0)"
+    ],
+    "side_effects": [
+     "writes the one handler global; no callee, no other memory"
+    ],
+    "test_result": "passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
+    "limitations": [
+     "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
+     "The global is written before the return, so a fault between the two is not observable; retail has the same order."
+    ],
+    "notes": "Retail stores the raw argument value, not a dereference: 0x0093625C holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "Error_SetExitHandler",
@@ -88785,8 +88877,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "accepted": true,
+    "reviewed_at": "2026-12-22",
+    "review_commit": "0e661b48f",
+    "test_node": "tests/native/test_Error_SetExitHandler.py::test_Error_SetExitHandler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004AF8A0. The complete body is 8b442404 mov eax,[esp+4]; a36c629300 mov [0x0093626C],eax; c3 ret - ten bytes, no callee, no branch: the argument is stored at 0x0093626C and left in eax, so the function returns what it stores. The v1 body stored the argument and returned 0, which is why the generator inferred a void return and pinned ret_mask=0.",
+    "fixture_provenance": "tests/native/test_Error_SetExitHandler.py seeds 0x0093626C with zeros and calls the native with four distinctive non-zero callbacks (0x00498930, 0x11111111, 0x7FFFFFFF, 0xFFFFFFFF), then checks both the store and eax against the retail x86 with ret_mask widened to 0xFFFFFFFF. Passing 0 - all the older test did - cannot distinguish 'stores the argument and returns it' from 'stores nothing and returns 0', which is exactly the hole this closes.",
+    "observables": [
+     "the handler global 0x0093626C (4 bytes) versus retail",
+     "eax versus retail with mask 0xFFFFFFFF (widened from the table's 0)"
+    ],
+    "side_effects": [
+     "writes the one handler global; no callee, no other memory"
+    ],
+    "test_result": "passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
+    "limitations": [
+     "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
+     "The global is written before the return, so a fault between the two is not observable; retail has the same order."
+    ],
+    "notes": "Retail stores the raw argument value, not a dereference: 0x0093626C holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail."
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "Error_SetUnusedFlag",
