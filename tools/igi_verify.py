@@ -251,6 +251,25 @@ def parse_blocked_records(root: Path):
         text = path.read_text(errors="replace")
     except OSError:
         return {}
+    return parse_blocked_text(text, str(_rel(root, path)))
+
+
+BLOCKED_STAMP = re.compile(r"\*\*(Phase|Repro|Reviewed-by|Evidence):\*\*\s*(.+)")
+NON_DIFFERENTIAL_DECLARATION = re.compile(
+    r"not\s+(?:a\s+)?(?:real\s+)?(?:retail\s+)?differential"
+    r"|non-?differential"
+    r"|generated\s+stub"
+    r"|\bstub\s+test\b"
+    r"|placeholder\s+(?:test|stub)",
+    re.I,
+)
+DIFFERENTIAL_CALL = re.compile(
+    r"\bh\.check\(|\bharness\(\)|\bHarness\(|\bemu\.diff\(|\boracle\.run\("
+)
+
+
+def parse_blocked_text(text: str, rel: str) -> dict:
+    """Parse the BLOCKED document body, keeping the stamps a record carries."""
     matches = list(BLOCKED_HEADING.finditer(text))
     records = {}
     for index, match in enumerate(matches):
@@ -264,10 +283,15 @@ def parse_blocked_records(root: Path):
             reason = " ".join(lines)
         if not reason:
             reason = "(no reason recorded)"
+        stamps = {key.lower(): value.strip() for key, value in BLOCKED_STAMP.findall(body)}
         records[match.group(1)] = {
             "addr": int(match.group(2), 16),
             "reason": reason if len(reason) <= 400 else reason[:400] + "...",
-            "record": str(_rel(root, path)),
+            "record": rel,
+            "phase": stamps.get("phase", ""),
+            "repro": stamps.get("repro", ""),
+            "reviewed_by": stamps.get("reviewed-by", ""),
+            "evidence": stamps.get("evidence", ""),
         }
     return records
 
@@ -794,38 +818,78 @@ def check_native_safety(root: Path, base_ref: str | None):
     index, _rel = load_evidence_index(root)
     index_records = (index or {}).get("records", {})
     blocked = parse_blocked_records(root)
+    blocked_show = _git(root, "show", f"{base}:{BLOCKED_RECORDS_REL}")
+    blocked_base = (
+        parse_blocked_text(blocked_show.stdout, str(BLOCKED_RECORDS_REL))
+        if blocked_show.returncode == 0 else {}
+    )
+    evidence["blocked_records"] = len(blocked)
+    evidence["blocked_added_by_this_change"] = sorted(set(blocked) - set(blocked_base))
 
-    def proof_failure(name: str, where: str) -> str | None:
-        test_path = root / NATIVE_TEST_DIR / f"test_{name}.py"
+    def proof_issues(name: str, where: str) -> list[str]:
+        """Every reason this native lacks proof, not just the first one found."""
+        issues: list[str] = []
+        test_rel = NATIVE_TEST_DIR / f"test_{name}.py"
+        test_path = root / test_rel
         if not test_path.is_file():
-            return (
-                f"{name} ({where}): no dedicated differential test at "
-                f"{NATIVE_TEST_DIR / ('test_' + name + '.py')}"
-            )
-        ids, error = _collected_test_ids(root, test_path)
-        if ids is None:
-            return f"{name} ({where}): dedicated test does not collect: {error}"
-        if not ids:
-            return f"{name} ({where}): dedicated test collects no test cases"
+            issues.append(f"{name} ({where}): no dedicated differential test at {test_rel}")
+        else:
+            try:
+                text = test_path.read_text(errors="replace")
+            except OSError:
+                text = ""
+            if NON_DIFFERENTIAL_DECLARATION.search(text):
+                issues.append(
+                    f"{name} ({where}): {test_rel} declares itself non-differential, so it "
+                    "is not a retail comparison and cannot back this native"
+                )
+            if not DIFFERENTIAL_CALL.search(text):
+                issues.append(
+                    f"{name} ({where}): {test_rel} never runs the differential harness "
+                    "(h.check / harness() / emu.diff / oracle.run), so it compares nothing"
+                )
+            ids, error = _collected_test_ids(root, test_path)
+            if ids is None:
+                issues.append(f"{name} ({where}): dedicated test does not collect: {error}")
+            elif not ids:
+                issues.append(f"{name} ({where}): dedicated test collects no test cases")
         record = index_records.get(name)
-        evidenced = isinstance(record, dict) and record.get("retail_sha256") == RETAIL_US_SHA256
-        if not evidenced and name not in blocked:
-            return (
+        if isinstance(record, dict) and record.get("retail_sha256") == RETAIL_US_SHA256:
+            return issues
+        excused = blocked.get(name)
+        if excused is None:
+            issues.append(
                 f"{name} ({where}): no committed retail evidence record in "
                 f"{EVIDENCE_INDEX_REL} and no BLOCKED record with a reason in "
                 f"{BLOCKED_RECORDS_REL}"
             )
-        return None
+            return issues
+        if name in blocked_base:
+            return issues
+        missing = [
+            label
+            for key, label in (
+                ("phase", "a **Phase:** oracle|native stamp"),
+                ("repro", "a **Repro:** command"),
+                ("reviewed_by", "an independent **Reviewed-by:** stamp"),
+            )
+            if not excused.get(key)
+        ]
+        if missing:
+            issues.append(
+                f"{name} ({where}): its BLOCKED record is added by this same change and "
+                f"lacks {', '.join(missing)}; a change cannot excuse the native it "
+                "activates, so the record must arrive reviewed, with a phase and a repro "
+                "(send it through its own reviewed change instead)"
+            )
+        return issues
+    
 
     for item in changed:
-        failure = proof_failure(item["name"], item["path"])
-        if failure:
-            failures.append(failure)
+        failures.extend(proof_issues(item["name"], item["path"]))
 
     for name in newly_active:
-        failure = proof_failure(name, "newly active")
-        if failure:
-            failures.append(failure)
+        failures.extend(proof_issues(name, "newly active"))
 
     evidence["failures"] = failures
     if failures:
