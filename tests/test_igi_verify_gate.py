@@ -68,6 +68,12 @@ def build_root(tmp: Path, *, row: str = DEFAULT_ROW, source_rel: str = DEFAULT_S
         loader.parent.mkdir(parents=True, exist_ok=True)
         loader.write_text(f'MANIFEST = "tools/{manifest_name}"\n')
 
+    # Satisfy the gate's zero-argument debt register for hermetic temp roots: no held native
+    # is described here, so the check has nothing to accuse.
+    (tools / "zero_argument_held_natives.txt").write_text(
+        "# hermetic root: no held natives\nzeroed_template_ceiling\t0\n"
+    )
+
     # Satisfy the gate's required-regression registry for hermetic temp roots.
     reg_stub = tmp / "tests" / "native" / "test_VirModel_StrideRegression.py"
     reg_stub.parent.mkdir(parents=True, exist_ok=True)
