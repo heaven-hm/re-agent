@@ -440,6 +440,16 @@ Mutate to a wrong-but-non-zero value when the zero form would be rejected, and n
 `cmake --build` alone does not re-run the bridge: a mutation test that skips the
 reconfigure is testing a table that no longer matches the tree.
 
+Step 3 has its own measured cases, because a stale binary's output is worse than an
+error -- it looks like a result. Twice in one afternoon a mutation pass reported numbers
+from the *previous* build: once because `cmake --build` had failed on an undefined
+identifier introduced by the mutation, and once because a reconfigure had not been run and
+the old dispatch table still masked the mutated body. Both times the numbers were
+plausible, self-consistent and wrong -- in the first case the compiler error sat two lines
+above output that read like an ordinary failure list. Read the build's last lines before
+reading a single test result, and chain the steps so a non-zero build exit stops the test
+step from running against a stale binary at all.
+
 ### "The value looked like garbage" is not evidence; the call sites are
 
 A held return value whose retail reading looks meaningless -- `0xAAAAAAAA` on every
