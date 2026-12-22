@@ -63,6 +63,20 @@
    "record": "docs/US_VERIFIED_BLOCKED.md#Config_Write"
   },
   {
+   "function": "DynCube_GetTree",
+   "module": "object",
+   "address": "0x004C7290",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": false,
+   "observed_phase": "oracle",
+   "waits_on": "no loop and no call",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[object/DynCube_GetTree-1]\" -q",
+   "record": ""
+  },
+  {
    "function": "File_Exists",
    "module": "core",
    "address": "0x004B1FC0",
@@ -133,18 +147,17 @@
    "record": "docs/US_VERIFIED_BLOCKED.md#MenuManager_CollectItems"
   },
   {
-   "function": "DynCube_GetTree",
-   "module": "object",
-   "address": "0x004C7290",
+   "function": "ParamString16_Parse",
+   "module": "script",
+   "address": "0x004F0350",
    "seeds": [
-    1,
     2
    ],
-   "blocked_record": false,
+   "blocked_record": true,
    "observed_phase": "oracle",
-   "waits_on": "no loop and no call",
-   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[object/DynCube_GetTree-1]\" -q",
-   "record": ""
+   "waits_on": "no loop; blocks inside the call to 0x004F1C20",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamString16_Parse-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#ParamString16_Parse"
   },
   {
    "function": "PhysicsObj_CreateHandler",
@@ -189,6 +202,20 @@
    "record": "docs/US_VERIFIED_BLOCKED.md#PhysicsObj_RunHandler"
   },
   {
+   "function": "QTaskList_Remove",
+   "module": "qtask",
+   "address": "0x004C17C0",
+   "seeds": [
+    1,
+    2
+   ],
+   "blocked_record": true,
+   "observed_phase": "oracle",
+   "waits_on": "loops on `cmp dword ptr [edx], edi` (reads [edx+0x0])",
+   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/QTaskList_Remove-1]\" -q",
+   "record": "docs/US_VERIFIED_BLOCKED.md#QTaskList_Remove"
+  },
+  {
    "function": "Qvm_OpNotImplemented",
    "module": "qtask",
    "address": "0x004BC950",
@@ -214,19 +241,6 @@
    "waits_on": "no loop; blocks inside the call to 0x004BCCC0",
    "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpPop-1]\" -q",
    "record": "docs/US_VERIFIED_BLOCKED.md#Qvm_OpPop"
-  },
-  {
-   "function": "ParamString16_Parse",
-   "module": "script",
-   "address": "0x004F0350",
-   "seeds": [
-    2
-   ],
-   "blocked_record": true,
-   "observed_phase": "oracle",
-   "waits_on": "no loop; blocks inside the call to 0x004F1C20",
-   "repro": "python3 -m pytest \"tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamString16_Parse-1]\" -q",
-   "record": "docs/US_VERIFIED_BLOCKED.md#ParamString16_Parse"
   },
   {
    "function": "Script_PushWarningLevel",

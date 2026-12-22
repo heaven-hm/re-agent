@@ -176,7 +176,7 @@ class Harness:
             self._bufs[addr + off] = chunk
 
     def check(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
-              ptr_args=None, setup=None, ret_mask=None):
+              ptr_args=None, setup=None, ret_mask=None, unrecorded_input_ok=False):
         """Compare the C11 native with US retail for this call.
 
         Registered buffers are compared directly. Beyond them, the pages around
@@ -200,9 +200,14 @@ class Harness:
         ret_mask: explicit ABI return mask for both igi1 DIFF and the Unicorn
                   oracle. Defaults to the active table's mask. It may only widen
                   that mask (an ABI return the table under-describes); narrowing
-                  is rejected so a test can never silently weaken the default check."""
+                  is rejected so a test can never silently weaken the default check.
+        unrecorded_input_ok: the caller knows which inputs the non-termination
+                  record covers and this call is not one of them, so the skip must
+                  not suppress it. Without this the function-level declaration hides
+                  every input, including the ones the sweep would otherwise compare
+                  (Qvm_OpPop and ParamString16_Parse record only seed 2)."""
         declared = declared_non_terminating.reason_for(name) if isinstance(name, str) else None
-        if declared is not None:
+        if declared is not None and not unrecorded_input_ok:
             declared_non_terminating.note_skip(name, f"h.check({name})")
             pytest.skip(f"{declared_non_terminating.SKIP_PREFIX}: {declared}")
         emu = self.emu
