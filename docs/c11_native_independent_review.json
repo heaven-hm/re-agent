@@ -88955,6 +88955,71 @@
    "status": "INSUFFICIENT_EVIDENCE"
   },
   {
+   "symbol": "List_Count",
+   "address": "0x004AF9B0",
+   "module": "list",
+   "source": "src/list/List_Count.c",
+   "signature": "int List_Count(List * list2)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_List_Count.py::test_List_Count_counts_the_chain_below_the_header"
+   ],
+   "test_files": [
+    "tests/native/test_List_Count.py"
+   ],
+   "disassembly": "0x004AF9B0: mov ecx,[esp+4]; xor eax,eax; mov edx,[ecx]; mov ecx,[edx]; test ecx,ecx; je 0x4AF9C5; loop{ mov ecx,[ecx]; inc eax; test ecx,ecx; jne }  ret -- the head node loaded from the list header is not counted, so an n-node chain counts n-1",
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "eflags": false
+   },
+   "fakes": "none: retail loads the header, walks the forward links and returns eax without calling out, so this native is compared whole with no dependency substituted on either side",
+   "defect_fixed": "The recovered body kept the forward link as a host pointer after the first translation (uintPtr1 = (uint32_t *)igi_ptr(*uintPtr1)) while still comparing and dereferencing it as a guest address, so every chain longer than one node dereferenced a host address as guest and the C11 side faulted (src_fault_signal_11 in the differential harness). A one-node chain never entered the loop and passed, which is why the earlier 0-vs-1 observation was read as a counting quirk. The body now keeps guest addresses and translates at each load, matching mov ecx,[ecx].",
+   "mutations": [
+    {
+     "body": "return 0;",
+     "observed": "eax(mask=FFFFFFFF, src=00000000, retail=00000002)",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "intValue2 = 1; (off-by-one start)",
+     "observed": "eax(mask=FFFFFFFF, src=00000003, retail=00000002)",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "pre-fix recovered body (host pointer kept in the chain walk)",
+     "observed": "src_fault_signal_11 on a three-node chain, one-node chain returns 0",
+     "result": "test fails",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "reviewer": null,
+    "accepted": false,
+    "review_pending": true,
+    "note": "implemented and measured by Particle-1 (Capy agent, gate lane); per AGENTS.md section 11 an implementation agent cannot approve its own function, so this record carries the differential and mutation evidence and waits for independent review before it is called VERIFIED",
+    "reviewed_at": "2026-12-22",
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004AF9B0 with the same three-node chain; the same call is also compared against the recompiled guest body through igi1 DIFF",
+    "fixture_provenance": "tests/native/test_List_Count.py allocates the header and the three nodes inside the check, so the emulator reset cannot free them first; the header holds the first node and each node's first word is the forward link, the second a sentinel the walk must not touch",
+    "observables": [
+     "eax against retail (ret_mask 0xffffffff)",
+     "cell contents of the counted chain"
+    ],
+    "side_effects": [
+     "none: the walk reads only"
+    ],
+    "limitations": [
+     "Only the chain reachable from the header's first node is exercised; a list whose header holds a null first node (a retail fault on the same input) is not covered.",
+     "Only the returned count and the visited cells are compared; the list object beyond its first word is not part of this native."
+    ]
+   },
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
    "symbol": "Regex_ClassHas",
    "address": "0x004B0670",
    "module": "script",
