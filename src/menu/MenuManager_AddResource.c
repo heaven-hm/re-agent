@@ -88,7 +88,7 @@ void MenuManager_AddResource(ResourceInfo * resourceInfo, MenuManager * menuMana
       charPtr9 = charPtr11;
     } while (charValue8 != '\0');
     uintValue6 = ~uintValue6;
-    charPtr9 = charPtr11 - uintValue6;
+    charPtr9 = charPtr11 + -uintValue6;
     charPtr11 = charPtr10;
     for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
       *(uint32_t *)charPtr11 = *(uint32_t *)charPtr9;
@@ -116,7 +116,7 @@ void MenuManager_AddResource(ResourceInfo * resourceInfo, MenuManager * menuMana
         charPtr9 = charPtr10;
       } while (charValue8 != '\0');
       uintValue6 = ~uintValue6;
-      charPtr9 = charPtr10 - uintValue6;
+      charPtr9 = charPtr10 + -uintValue6;
       charPtr10 = charPtr11;
       for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
         *(uint32_t *)charPtr10 = *(uint32_t *)charPtr9;
@@ -145,7 +145,7 @@ void MenuManager_AddResource(ResourceInfo * resourceInfo, MenuManager * menuMana
         charPtr9 = charPtr10;
       } while (charValue8 != '\0');
       uintValue6 = ~uintValue6;
-      charPtr9 = charPtr10 - uintValue6;
+      charPtr9 = charPtr10 + -uintValue6;
       charPtr10 = charPtr1;
       for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
         *(uint32_t *)charPtr10 = *(uint32_t *)charPtr9;

@@ -91,7 +91,7 @@ Expr * Expr_New(int intValue, void * dataPtr, int intValue2, Expr * expr)
         charPtr7 = charPtr10;
       } while (charValue1 != '\0');
       uintValue4 = ~uintValue4;
-      charPtr7 = charPtr10 - uintValue4;
+      charPtr7 = charPtr10 + -uintValue4;
       charPtr10 = (char *)(alloc + 10);
       for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
         *(uint32_t *)charPtr10 = *(uint32_t *)charPtr7;
@@ -123,7 +123,7 @@ Expr * Expr_New(int intValue, void * dataPtr, int intValue2, Expr * expr)
         charValue1 = *charPtr10;
         charPtr10 = charPtr9;
       } while (charValue1 != '\0');
-      charPtr7 = charPtr7 - uintValue4;
+      charPtr7 = charPtr7 + -uintValue4;
       charPtr10 = charPtr9 + -1;
       for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
         *(uint32_t *)charPtr10 = *(uint32_t *)charPtr7;
@@ -201,7 +201,7 @@ Expr * Expr_New(int intValue, void * dataPtr, int intValue2, Expr * expr)
     data = charPtr7;
   } while (charValue1 != '\0');
   uintValue4 = ~uintValue4;
-  charPtr7 = charPtr7 - uintValue4;
+  charPtr7 = charPtr7 + -uintValue4;
   charPtr10 = (char *)(alloc + 10);
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)charPtr10 = *(uint32_t *)charPtr7;

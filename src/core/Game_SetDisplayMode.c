@@ -62,7 +62,7 @@ void Game_SetDisplayMode(void)
     charPtr3 = charPtr9;
   } while (charValue1 != '\0');
   uintValue6 = ~uintValue6;
-  charPtr3 = charPtr9 - uintValue6;
+  charPtr3 = charPtr9 + -uintValue6;
   charPtr9 = localVar_80;
   for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
     *(uint32_t *)charPtr9 = *(uint32_t *)charPtr3;
@@ -88,7 +88,7 @@ void Game_SetDisplayMode(void)
     charPtr4 = charPtr3;
   } while (charValue1 != '\0');
   uintValue6 = ~uintValue6;
-  charPtr3 = charPtr3 - uintValue6;
+  charPtr3 = charPtr3 + -uintValue6;
   charPtr9 = localVar_100;
   for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
     *(uint32_t *)charPtr9 = *(uint32_t *)charPtr3;

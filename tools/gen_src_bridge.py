@@ -519,6 +519,59 @@ def wrap_guest_pointer_casts(body: str, callee_sigs: dict | None = None, own_par
     return body
 
 
+STORE_TARGET_POINTER_TO_POINTER = re.compile(
+    r"^\*{1,2}\s*\(\s*\(\s*(?:const\s+)?[A-Za-z_]\w*\s*\*\s*\*\s*\)"
+)
+PLAIN_ASSIGNMENT = re.compile(r"(?<![=!<>+\-*/%&|^])=(?![=])")
+
+
+def body_stores_through_pointer_cast(body: str) -> str | None:
+    """Return the statement when the body *stores* through a pointer-to-pointer cast.
+
+    ``*((int32_t **)igi_ptr(x)) = node;`` assigns through a cast whose pointed-to
+    type is itself a pointer, so the store is a host pointer wide (8 bytes) while
+    the guest slot is 4: it overwrites the neighbouring word with the top half of
+    the host address, which is run-dependent garbage. The retail code stores the
+    32-bit guest address and leaves that word alone.
+
+    The check deliberately looks only at statement *targets* -- a line that begins
+    with the dereference-cast -- so a comparison (``if (*((int32_t **)igi_ptr(x)))
+    != 0``) and a read into an integer (``v = **((int32_t **)igi_ptr(x))``) are not
+    over-reached into: neither stores a host pointer. A 4-byte store through a
+    single-pointer cast and a genuine 8-byte scalar store both pass.
+    """
+    for line in body.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("*"):
+            continue
+        if not STORE_TARGET_POINTER_TO_POINTER.match(stripped):
+            continue
+        if PLAIN_ASSIGNMENT.search(stripped):
+            return stripped[:160]
+    return None
+
+
+_POINTER_CAST = re.compile(
+    r"\(\s*(?:(?:const|volatile|unsigned|signed|struct|union|enum)\s+)*"
+    r"[A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*\s*\*+\s*\)"
+)
+
+
+def body_has_multi_level_deref(body: str) -> bool:
+    """True when the body dereferences through two pointer levels.
+
+    ``(T *)`` and ``(T **)`` spell a pointer as a *type* inside a cast; they are
+    not dereferences. Those casts are removed first, so a guest 32-bit address
+    passed as a pointer-to-pointer parameter -- the shape retail executes, e.g.
+    ``TaskRef_Remove((Task **)(uintptr_t)(self->refs[index]))`` -- no longer looks
+    like a host-width nested dereference, while a real ``**name`` or
+    ``**(uint32_t **)x`` is still detected. A cast that is *stored through*
+    (``*((int32_t **)igi_ptr(x)) = node``) is a store-width defect and is caught
+    separately by ``body_stores_through_pointer_cast``.
+    """
+    return re.search(r"\*\s*\*", _POINTER_CAST.sub("()", body)) is not None
+
+
 def body_has_indirect_call(body: str) -> bool:
     """True when `body` contains a call through an expression, like
     `(*fn)(args)` or `(*(CodePointer *)(expr))(args)`.
@@ -669,8 +722,13 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
     # Guest pointers are 32-bit addresses stored in 32-bit slots.  A multi-level
     # pointer dereference would read/write host pointer width (64-bit) unless it
     # has an explicit guest-memory adapter; keep rejecting until that exists.
-    multi = re.search(r"\*\s*\*", body)
-    if multi:
+    store_through_pointer_cast = body_stores_through_pointer_cast(body)
+    if store_through_pointer_cast:
+        return fail(
+            "guest-store-width", store_through_pointer_cast,
+            expression=store_through_pointer_cast,
+        )
+    if body_has_multi_level_deref(body):
         return fail("multi-level-ptr", "nested pointer dereference")
     # The explicit guest-pointer adapter uses uintptr_t safely; ignore those
     # casts (including multi-line formatting) when checking for raw host-width
@@ -774,6 +832,7 @@ def main() -> int:
         parsed_by_name[name] = (addr, ret_type, params, p)
 
     active_files: list[Path] = []
+    rewritten_originals: dict[Path, str] = {}
     catalog_files: list[Path] = []
     catalog_added: set[Path] = set()
     active_entries: list[tuple[int, str, str, list[tuple[str, str]]]] = []
@@ -846,6 +905,19 @@ def main() -> int:
                     except ValueError:
                         pass
 
+    # Natives held out of activation until an independent evidence record exists.
+    # Holding is a policy decision, recorded as a rejection like any other, so a
+    # wave of activation can be one function and still be measured.
+    activation_holds: dict[str, str] = {}
+    holds_path = root / "tools" / "activation_holds.txt"
+    if holds_path.is_file():
+        for raw in holds_path.read_text().splitlines():
+            line = raw.split("#", 1)[0].strip()
+            if not line:
+                continue
+            parts = line.split(None, 1)
+            activation_holds[parts[0]] = parts[1] if len(parts) > 1 else "held without a stated reason"
+
     # Functions whose x87 use has been verified against the US retail code.
     # The ledger is the evidence: every entry has a differential test in
     # tests/test_x87_native_batch.py, and the x87 support matrix
@@ -897,6 +969,10 @@ def main() -> int:
             continue
         if addr in reserved or (0x004A5000 <= addr < 0x004AF7B0):
             reject(p, "reserved", "crt-or-reserved", {"address": f"0x{addr:08X}"})
+            continue
+        if name in activation_holds:
+            reject(p, "policy", "activation-hold",
+                   {"detail": activation_holds[name], "reason": "held until an independent evidence record exists"})
             continue
         stack_pseudo = re.findall(r"\bstack[A-Z][A-Za-z0-9]*_[0-9a-f]+\b", body)
         if stack_pseudo and (
@@ -959,6 +1035,12 @@ def main() -> int:
         wrapped_body = wrap_guest_pointer_casts("{" + body_part, parsed_by_name, params)
         new_txt = head_inc + inc_line + "\n" + sig_part + "\n" + wrapped_body
         if new_txt != txt:
+            # Remember the committed text: a file can still be rejected by a
+            # later stage (unsafe-callee-abi, dependency pruning), and a rejected
+            # file must be left exactly as it was - otherwise the working tree
+            # carries a rewrite for a native that is not active, which reads as
+            # drift and buries the real change.
+            rewritten_originals[p] = txt
             p.write_text(new_txt)
 
         active_files.append(p)
@@ -1081,6 +1163,11 @@ def main() -> int:
                         ev_call["call_sites"] = sites[:4]
                 reject(p, "dependency-pruning", "unsafe-callee-abi", ev_call)
                 changed = True
+        for kept_path in {path for path in kept_files}:
+            rewritten_originals.pop(kept_path, None)
+        for restored_path, original in list(rewritten_originals.items()):
+            restored_path.write_text(original)
+            rewritten_originals.pop(restored_path)
         active_files, active_entries = kept_files, kept_entries
 
     # Instrument every active recovered C11 function at entry so direct

@@ -48,7 +48,7 @@ void Door_ParamsChanged(Door * door, char * text)
       charPtr8 = charPtr11;
     } while (charValue1 != '\0');
     changedEvent = ~changedEvent;
-    charPtr8 = charPtr11 - changedEvent;
+    charPtr8 = charPtr11 + -changedEvent;
     charPtr11 = acStack_100;
     for (uintValue7 = changedEvent >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
       *(uint32_t *)charPtr11 = *(uint32_t *)charPtr8;

@@ -58,7 +58,7 @@ char * SymbolTable_Add(SymbolTable * symbolTable, const char * text, void * data
     charPtr6 = charPtr7;
   } while (find != '\0');
   uintValue4 = ~uintValue4;
-  charPtr6 = charPtr7 - uintValue4;
+  charPtr6 = charPtr7 + -uintValue4;
   charPtr7 = *(char **)((int32_t)name + 8);
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *((uint32_t *)igi_ptr((uintptr_t)(charPtr7))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr6)));

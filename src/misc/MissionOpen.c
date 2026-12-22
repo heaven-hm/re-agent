@@ -38,7 +38,7 @@ void MissionOpen(DirEntry * dirEntry)
       charPtr6 = charPtr5;
     } while (charValue1 != '\0');
     uintValue3 = ~uintValue3;
-    charPtr6 = charPtr5 - uintValue3;
+    charPtr6 = charPtr5 + -uintValue3;
     charPtr5 = acStack_104;
     for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
       *(uint32_t *)charPtr5 = *(uint32_t *)charPtr6;

@@ -51,7 +51,7 @@ int32_t Mine_New(uint32_t parent, uint32_t * position, uint32_t * matrix, char *
     sound = charPtr6;
   } while (charValue1 != '\0');
   uintValue4 = ~uintValue4;
-  charPtr6 = charPtr6 - uintValue4;
+  charPtr6 = charPtr6 + -uintValue4;
   charPtr8 = (char *)(intValue2 + 0x170);
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;

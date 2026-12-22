@@ -50,7 +50,7 @@ int Lexer_Next(Lexer * lexer, Token * token)
       charPtr8 = charPtr10;
     } while (charValue1 != '\0');
     uintValue6 = ~uintValue6;
-    charPtr8 = charPtr10 - uintValue6;
+    charPtr8 = charPtr10 + -uintValue6;
     charPtr10 = (char *)tok[5];
     for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
       *(uint32_t *)charPtr10 = *(uint32_t *)charPtr8;

@@ -14,22 +14,9 @@ manufacture excuses for itself by writing records. Two rules keep that honest:
 
 | Bridge rejection stage | Records |
 | --- | --- |
-| `gate-fail` | 32 |
 | `recorded separately` | 26 |
-| `stack-frame-pseudo-locals` | 25 |
-| `uses-x87` | 15 |
-| `stack-struct-locals` | 15 |
-| `local-stack-array` | 10 |
-| `uses-CodePointer` | 4 |
-| `implicit-int-to-ptr-assign` | 4 |
-| `crt-or-reserved` | 3 |
-| `stdcall-ret-imm` | 2 |
-| `takes-host-stack-addr` | 2 |
-| `narrow-stack-param` | 2 |
-| `weak-verification` | 1 |
-| `uses-extraOut` | 1 |
-| `host-width-type` | 1 |
-| `uses-igi_subpiece` | 1 |
+| `gate-fail` | 1 |
+| `local-stack-array` | 1 |
 
 2. A record is only for a function the bridge **actually rejects**; it is derived from
    `build/gen/src_native_rejections.json`, not written by hand, and
@@ -164,6 +151,102 @@ zero passing retail evidence:
 - **Reviewed-by:** Particle-1 (AI agent, Capy) — independent review lane, 2026-12-22. No C11 implementation is compiled for this native: it is withdrawn from `tools/x87_verified_functions.txt`,
   and the source bridge rejects the body on the `uses-x87` stage, so no differential can exist. Its dedicated
   test now fails only on the stamp requirement, which is why this record, not a test, is the evidence.
+## AppContext_SetCompileScripts — 0x0048F1C0 — BLOCKED
+
+- **Status:** BLOCKED — pending independent review (AGENTS.md §11). *Not* blocked on
+  evidence: this native is active, and a committed US retail differential test exists for
+  it in this change.
+- **Source:** `src/core/AppContext_SetCompileScripts.c` (active; `tools/narrow_param_verified.txt`).
+- **Disassembly:** `# movsx eax, byte [esp+4]; mov [0x5C8BEC], eax; ret`.
+- **Why:** `tests/native/test_AppContext_SetCompileScripts.py` runs the retail bytes at `0x0048F1C0` through the
+  Unicorn oracle against the C11 body and compares the return state and the watched
+  global `0x5C8BEC`. A mechanism-verified native still may not enter a verified manifest
+  without an independent reviewer, and an implementation agent may not review its own
+  work; `docs/c11_native_independent_review.json` therefore carries no record for this
+  function. Requested review of the seven `AppContext_Set*` functions is with the
+  integration coordinator.
+- **Repro:** `python3 -m pytest tests/native/test_AppContext_SetCompileScripts.py -q`
+
+## AppContext_SetDebugText — 0x0048F1E0 — BLOCKED
+
+- **Status:** BLOCKED — pending independent review (AGENTS.md §11). *Not* blocked on
+  evidence: this native is active, and a committed US retail differential test exists for
+  it in this change.
+- **Source:** `src/core/AppContext_SetDebugText.c` (active; `tools/narrow_param_verified.txt`).
+- **Disassembly:** `# movsx eax, byte [esp+4]; mov [0x5C8BF4], eax; ret`.
+- **Why:** `tests/native/test_AppContext_SetDebugText.py` runs the retail bytes at `0x0048F1E0` through the
+  Unicorn oracle against the C11 body and compares the return state and the watched
+  global `0x5C8BF4`. A mechanism-verified native still may not enter a verified manifest
+  without an independent reviewer, and an implementation agent may not review its own
+  work; `docs/c11_native_independent_review.json` therefore carries no record for this
+  function. Requested review of the seven `AppContext_Set*` functions is with the
+  integration coordinator.
+- **Repro:** `python3 -m pytest tests/native/test_AppContext_SetDebugText.py -q`
+
+## AppContext_SetDebugged — 0x0048F1A0 — BLOCKED
+
+- **Status:** BLOCKED — pending independent review (AGENTS.md §11). *Not* blocked on
+  evidence: this native is active, and a committed US retail differential test exists for
+  it in this change.
+- **Source:** `src/core/AppContext_SetDebugged.c` (active; `tools/narrow_param_verified.txt`).
+- **Disassembly:** `# movsx eax, byte [esp+4]; mov [0x5C8BF8], eax; ret`.
+- **Why:** `tests/native/test_AppContext_SetDebugged.py` runs the retail bytes at `0x0048F1A0` through the
+  Unicorn oracle against the C11 body and compares the return state and the watched
+  global `0x5C8BF8`. A mechanism-verified native still may not enter a verified manifest
+  without an independent reviewer, and an implementation agent may not review its own
+  work; `docs/c11_native_independent_review.json` therefore carries no record for this
+  function. Requested review of the seven `AppContext_Set*` functions is with the
+  integration coordinator.
+- **Repro:** `python3 -m pytest tests/native/test_AppContext_SetDebugged.py -q`
+
+## AppContext_SetFullscreen — 0x0048F120 — BLOCKED
+
+- **Status:** BLOCKED — pending independent review (AGENTS.md §11). *Not* blocked on
+  evidence: this native is active, and a committed US retail differential test exists for
+  it in this change.
+- **Source:** `src/core/AppContext_SetFullscreen.c` (active; `tools/narrow_param_verified.txt`).
+- **Disassembly:** `# movsx eax, byte [esp+4]; mov [0x5C8C00], eax; ret`.
+- **Why:** `tests/native/test_AppContext_SetFullscreen.py` runs the retail bytes at `0x0048F120` through the
+  Unicorn oracle against the C11 body and compares the return state and the watched
+  global `0x5C8C00`. A mechanism-verified native still may not enter a verified manifest
+  without an independent reviewer, and an implementation agent may not review its own
+  work; `docs/c11_native_independent_review.json` therefore carries no record for this
+  function. Requested review of the seven `AppContext_Set*` functions is with the
+  integration coordinator.
+- **Repro:** `python3 -m pytest tests/native/test_AppContext_SetFullscreen.py -q`
+
+## AppContext_SetLightmapsUsed — 0x0048F240 — BLOCKED
+
+- **Status:** BLOCKED — pending independent review (AGENTS.md §11). *Not* blocked on
+  evidence: this native is active, and a committed US retail differential test exists for
+  it in this change.
+- **Source:** `src/core/AppContext_SetLightmapsUsed.c` (active; `tools/narrow_param_verified.txt`).
+- **Disassembly:** `# movsx eax, byte [esp+4]; mov [0x5C8BE4], eax; ret`.
+- **Why:** `tests/native/test_AppContext_SetLightmapsUsed.py` runs the retail bytes at `0x0048F240` through the
+  Unicorn oracle against the C11 body and compares the return state and the watched
+  global `0x5C8BE4`. A mechanism-verified native still may not enter a verified manifest
+  without an independent reviewer, and an implementation agent may not review its own
+  work; `docs/c11_native_independent_review.json` therefore carries no record for this
+  function. Requested review of the seven `AppContext_Set*` functions is with the
+  integration coordinator.
+- **Repro:** `python3 -m pytest tests/native/test_AppContext_SetLightmapsUsed.py -q`
+
+## AppContext_SetTerrainLightmapsUsed — 0x0048F260 — BLOCKED
+
+- **Status:** BLOCKED — pending independent review (AGENTS.md §11). *Not* blocked on
+  evidence: this native is active, and a committed US retail differential test exists for
+  it in this change.
+- **Source:** `src/core/AppContext_SetTerrainLightmapsUsed.c` (active; `tools/narrow_param_verified.txt`).
+- **Disassembly:** `# movsx eax, byte [esp+4]; mov [0x5C8BE8], eax; ret`.
+- **Why:** `tests/native/test_AppContext_SetTerrainLightmapsUsed.py` runs the retail bytes at `0x0048F260` through the
+  Unicorn oracle against the C11 body and compares the return state and the watched
+  global `0x5C8BE8`. A mechanism-verified native still may not enter a verified manifest
+  without an independent reviewer, and an implementation agent may not review its own
+  work; `docs/c11_native_independent_review.json` therefore carries no record for this
+  function. Requested review of the seven `AppContext_Set*` functions is with the
+  integration coordinator.
+- **Repro:** `python3 -m pytest tests/native/test_AppContext_SetTerrainLightmapsUsed.py -q`
+
 ## BoneObj_DeleteBlendNodeBranch — 0x004D3440 — BLOCKED
 
 - **Status:** BLOCKED_NONTERMINATION — no completed retail comparison exists for the

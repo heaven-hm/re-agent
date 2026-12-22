@@ -301,7 +301,7 @@ label_00501472:
         charPtr26 = charPtr27;
       } while (charValue4 != '\0');
       uintValue12 = ~uintValue12;
-      floatPtr16 = (float *)(charPtr27 - uintValue12);
+      floatPtr16 = (float *)(charPtr27 + -uintValue12);
       floatPtr23 = afStack_38;
       for (uintValue13 = uintValue12 >> 2; uintValue13 != 0; uintValue13 = uintValue13 - 1) {
         *floatPtr23 = *floatPtr16;

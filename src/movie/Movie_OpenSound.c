@@ -55,7 +55,7 @@ char Movie_OpenSound(Movie * movie, const char * text)
       ready = *charPtr7;
       charPtr7 = charPtr8;
     } while (ready != '\0');
-    charPtr7 = charPtr9 - uintValue4;
+    charPtr7 = charPtr9 + -uintValue4;
     charPtr9 = charPtr8 + -1;
     for (uintValue6 = uintValue4 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
       *((uint32_t *)igi_ptr((uintptr_t)(charPtr9))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr7)));

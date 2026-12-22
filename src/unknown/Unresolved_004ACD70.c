@@ -145,8 +145,8 @@ uint32_t * Unresolved_004ACD70(uint32_t * param1, uint32_t * param2, uint32_t pa
       uintPtr2[2 - uintValue1] = param2[2 - uintValue1];
     case 1:
       uintPtr2[1 - uintValue1] = param2[1 - uintValue1];
-      param2 = param2 - uintValue1;
-      uintPtr2 = uintPtr2 - uintValue1;
+      param2 = param2 + -uintValue1;
+      uintPtr2 = uintPtr2 + -uintValue1;
     }
     switch(param3) {
     case 1:

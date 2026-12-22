@@ -63,7 +63,7 @@ void ParamGraphEnvelope_Format(float * floatPtr, ParamText * paramText)
       charValue1 = *charPtr6;
       charPtr6 = charPtr7;
     } while (charValue1 != '\0');
-    charPtr6 = charPtr8 - uintValue2;
+    charPtr6 = charPtr8 + -uintValue2;
     charPtr8 = charPtr7 + -1;
     for (uintValue4 = uintValue2 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
       *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;
@@ -97,7 +97,7 @@ void ParamGraphEnvelope_Format(float * floatPtr, ParamText * paramText)
         charValue1 = *charPtr6;
         charPtr6 = charPtr7;
       } while (charValue1 != '\0');
-      charPtr6 = charPtr8 - uintValue2;
+      charPtr6 = charPtr8 + -uintValue2;
       charPtr8 = charPtr7 + -1;
       for (uintValue4 = uintValue2 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
         *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;
