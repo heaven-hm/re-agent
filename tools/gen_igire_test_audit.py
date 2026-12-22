@@ -716,7 +716,9 @@ def render_markdown(data: dict, modules: dict, junit: dict | None) -> str:
     add("")
     absent = data["absent_relative_to_base"]
     if not absent:
-        add("_None detected (or the base branch is not available in this checkout)._")
+        add("None: every test file that exists on the integration base exists here too "
+            "(measured with `git diff --diff-filter=D <base> HEAD -- tests/`). A file that "
+            "disappears from the base branch will be listed here with its reason.")
     else:
         per_fn = [a for a in absent if a["kind"] == "per-function test"]
         mods = [a for a in absent if a["kind"] == "test module"]
