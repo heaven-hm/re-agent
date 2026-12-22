@@ -470,6 +470,38 @@ def wrap_guest_pointer_casts(body: str, callee_sigs: dict | None = None, own_par
     return body
 
 
+STORE_TARGET_POINTER_TO_POINTER = re.compile(
+    r"^\*{1,2}\s*\(\s*\(\s*(?:const\s+)?[A-Za-z_]\w*\s*\*\s*\*\s*\)"
+)
+PLAIN_ASSIGNMENT = re.compile(r"(?<![=!<>+\-*/%&|^])=(?![=])")
+
+
+def body_stores_through_pointer_cast(body: str) -> str | None:
+    """Return the statement when the body *stores* through a pointer-to-pointer cast.
+
+    ``*((int32_t **)igi_ptr(x)) = node;`` assigns through a cast whose pointed-to
+    type is itself a pointer, so the store is a host pointer wide (8 bytes) while
+    the guest slot is 4: it overwrites the neighbouring word with the top half of
+    the host address, which is run-dependent garbage. The retail code stores the
+    32-bit guest address and leaves that word alone.
+
+    The check deliberately looks only at statement *targets* -- a line that begins
+    with the dereference-cast -- so a comparison (``if (*((int32_t **)igi_ptr(x)))
+    != 0``) and a read into an integer (``v = **((int32_t **)igi_ptr(x))``) are not
+    over-reached into: neither stores a host pointer. A 4-byte store through a
+    single-pointer cast and a genuine 8-byte scalar store both pass.
+    """
+    for line in body.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("*"):
+            continue
+        if not STORE_TARGET_POINTER_TO_POINTER.match(stripped):
+            continue
+        if PLAIN_ASSIGNMENT.search(stripped):
+            return stripped[:160]
+    return None
+
+
 def body_has_indirect_call(body: str) -> bool:
     """True when `body` contains a call through an expression, like
     `(*fn)(args)` or `(*(CodePointer *)(expr))(args)`.
@@ -620,6 +652,12 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
     # Guest pointers are 32-bit addresses stored in 32-bit slots.  A multi-level
     # pointer dereference would read/write host pointer width (64-bit) unless it
     # has an explicit guest-memory adapter; keep rejecting until that exists.
+    store_through_pointer_cast = body_stores_through_pointer_cast(body)
+    if store_through_pointer_cast:
+        return fail(
+            "guest-store-width", store_through_pointer_cast,
+            expression=store_through_pointer_cast,
+        )
     multi = re.search(r"\*\s*\*", body)
     if multi:
         return fail("multi-level-ptr", "nested pointer dereference")
