@@ -9,7 +9,7 @@ from __future__ import annotations
 
 BASE = 0x00A5EFE0
 SIZE = 0x2D8
-INDICES = (0, 1, 2, 15, 91)
+INDICES = (0, 1, 2, 15, 37, 91, 255, -1)
 
 
 def test_PhysicsObjType_Get(h) -> None:

@@ -1,0 +1,452 @@
+{
+ "schema": 1,
+ "snapshot_1169": {
+  "artifact": "docs/C11_NATIVE_TEST_COVERAGE.md",
+  "commit": "06f66b0d622215b6c0da8266154224355ecc6075",
+  "inventory": 1169,
+  "hint": "last published report before the final regeneration"
+ },
+ "snapshot_1167": {
+  "artifact": "docs/C11_NATIVE_TEST_COVERAGE.md",
+  "commit": "ea6f55073885338dd0036e6e6809531cb1ed779f",
+  "inventory": 1167,
+  "hint": "frozen review input for PR #42"
+ },
+ "intersection": 1125,
+ "only_in_1169": [
+  {
+   "symbol": "AIEvent_GetCurrent",
+   "address": "0x0044C8C0",
+   "source": "src/ai/AIEvent_GetCurrent.c"
+  },
+  {
+   "symbol": "AITarget_Add",
+   "address": "0x00451080",
+   "source": "src/ai/AITarget_Add.c"
+  },
+  {
+   "symbol": "AITarget_CountState",
+   "address": "0x00451270",
+   "source": "src/ai/AITarget_CountState.c"
+  },
+  {
+   "symbol": "AITarget_SetState",
+   "address": "0x004511F0",
+   "source": "src/ai/AITarget_SetState.c"
+  },
+  {
+   "symbol": "AnimSound_Fire",
+   "address": "0x0051B4F0",
+   "source": "src/anim/AnimSound_Fire.c"
+  },
+  {
+   "symbol": "Anim_GetPosKey",
+   "address": "0x004D6FC0",
+   "source": "src/anim/Anim_GetPosKey.c"
+  },
+  {
+   "symbol": "BoneObj_GetRoot",
+   "address": "0x004D4190",
+   "source": "src/anim/BoneObj_GetRoot.c"
+  },
+  {
+   "symbol": "ComputerLog_Add",
+   "address": "0x00468DE0",
+   "source": "src/menu/ComputerLog_Add.c"
+  },
+  {
+   "symbol": "Game_GetRandom2",
+   "address": "0x00416D30",
+   "source": "src/core/Game_GetRandom2.c"
+  },
+  {
+   "symbol": "GlassShatter_Delete",
+   "address": "0x0044A1A0",
+   "source": "src/glassshatter/GlassShatter_Delete.c"
+  },
+  {
+   "symbol": "GuardGenerator_Changed",
+   "address": "0x00488200",
+   "source": "src/ai/GuardGenerator_Changed.c"
+  },
+  {
+   "symbol": "GuardGenerator_Create",
+   "address": "0x00487EB0",
+   "source": "src/ai/GuardGenerator_Create.c"
+  },
+  {
+   "symbol": "GuardGenerator_FreeTree",
+   "address": "0x00488140",
+   "source": "src/ai/GuardGenerator_FreeTree.c"
+  },
+  {
+   "symbol": "GuardGenerator_GetParams",
+   "address": "0x004881F0",
+   "source": "src/ai/GuardGenerator_GetParams.c"
+  },
+  {
+   "symbol": "GuardGenerator_GetType",
+   "address": "0x00488610",
+   "source": "src/ai/GuardGenerator_GetType.c"
+  },
+  {
+   "symbol": "GuardTemplate_New",
+   "address": "0x004883C0",
+   "source": "src/ai/GuardTemplate_New.c"
+  },
+  {
+   "symbol": "GunShot_Release",
+   "address": "0x0047B170",
+   "source": "src/weapon/GunShot_Release.c"
+  },
+  {
+   "symbol": "HumanMonitor_FindTargetNode",
+   "address": "0x00453200",
+   "source": "src/human/HumanMonitor_FindTargetNode.c"
+  },
+  {
+   "symbol": "HumanPlayer_AnimDone",
+   "address": "0x00489F50",
+   "source": "src/human/HumanPlayer_AnimDone.c"
+  },
+  {
+   "symbol": "HumanPlayer_GetType",
+   "address": "0x00413A70",
+   "source": "src/human/HumanPlayer_GetType.c"
+  },
+  {
+   "symbol": "HumanViewCam",
+   "address": "0x00463760",
+   "source": "src/human/HumanViewCam.c"
+  },
+  {
+   "symbol": "HumanView_LockPitch",
+   "address": "0x00464700",
+   "source": "src/human/HumanView_LockPitch.c"
+  },
+  {
+   "symbol": "HumanView_SetZoomed",
+   "address": "0x004659D0",
+   "source": "src/human/HumanView_SetZoomed.c"
+  },
+  {
+   "symbol": "Human_ClearResult",
+   "address": "0x0045E3D0",
+   "source": "src/human/Human_ClearResult.c"
+  },
+  {
+   "symbol": "Human_DeadRun",
+   "address": "0x0045C740",
+   "source": "src/human/Human_DeadRun.c"
+  },
+  {
+   "symbol": "Human_EnableLook",
+   "address": "0x0048A320",
+   "source": "src/human/Human_EnableLook.c"
+  },
+  {
+   "symbol": "Human_FreezeView",
+   "address": "0x004635F0",
+   "source": "src/human/Human_FreezeView.c"
+  },
+  {
+   "symbol": "Human_GetSoundInfoHandler",
+   "address": "0x004606D0",
+   "source": "src/human/Human_GetSoundInfoHandler.c"
+  },
+  {
+   "symbol": "Param32_Copy",
+   "address": "0x004EFA90",
+   "source": "src/script/Param32_Copy.c"
+  },
+  {
+   "symbol": "ParamInt16_Copy",
+   "address": "0x004F0170",
+   "source": "src/script/ParamInt16_Copy.c"
+  },
+  {
+   "symbol": "ParamInt16_Size",
+   "address": "0x004F01B0",
+   "source": "src/script/ParamInt16_Size.c"
+  },
+  {
+   "symbol": "ParamReal64x3_Copy",
+   "address": "0x004F0060",
+   "source": "src/script/ParamReal64x3_Copy.c"
+  },
+  {
+   "symbol": "ParamReal64x3_Size",
+   "address": "0x004F00A0",
+   "source": "src/script/ParamReal64x3_Size.c"
+  },
+  {
+   "symbol": "ParamString_Size",
+   "address": "0x004F0380",
+   "source": "src/script/ParamString_Size.c"
+  },
+  {
+   "symbol": "PlayerXPHit",
+   "address": "0x00416D80",
+   "source": "src/human/PlayerXPHit.c"
+  },
+  {
+   "symbol": "RainEffect_Create",
+   "address": "0x00436950",
+   "source": "src/fx/RainEffect_Create.c"
+  },
+  {
+   "symbol": "RainEffect_GetParams",
+   "address": "0x00436A40",
+   "source": "src/fx/RainEffect_GetParams.c"
+  },
+  {
+   "symbol": "Script_EvalConst",
+   "address": "0x0047CDA0",
+   "source": "src/script/Script_EvalConst.c"
+  },
+  {
+   "symbol": "SoundDefGraph_GetType",
+   "address": "0x004EAD10",
+   "source": "src/sound/SoundDefGraph_GetType.c"
+  },
+  {
+   "symbol": "SoundDefGroup_GetType",
+   "address": "0x004EBA80",
+   "source": "src/sound/SoundDefGroup_GetType.c"
+  },
+  {
+   "symbol": "SoundDefTriggerOnce_GetType",
+   "address": "0x004E9EB0",
+   "source": "src/sound/SoundDefTriggerOnce_GetType.c"
+  },
+  {
+   "symbol": "StationaryGun_DeleteHandler",
+   "address": "0x00474960",
+   "source": "src/world/StationaryGun_DeleteHandler.c"
+  },
+  {
+   "symbol": "StationaryGun_GetParams",
+   "address": "0x00474F50",
+   "source": "src/world/StationaryGun_GetParams.c"
+  },
+  {
+   "symbol": "VehiclePart_CollFilter",
+   "address": "0x00426D30",
+   "source": "src/vehicle/VehiclePart_CollFilter.c"
+  }
+ ],
+ "only_in_1167": [
+  {
+   "symbol": "AIStationaryGun_GetType",
+   "address": "0x00470400",
+   "source": "src/ai/AIStationaryGun_GetType.c"
+  },
+  {
+   "symbol": "AlarmControl_GetParams",
+   "address": "0x004409E0",
+   "source": "src/world/AlarmControl_GetParams.c"
+  },
+  {
+   "symbol": "AlarmControl_IsAlarm",
+   "address": "0x00440C00",
+   "source": "src/world/AlarmControl_IsAlarm.c"
+  },
+  {
+   "symbol": "AlarmControl_IsLastAlarm",
+   "address": "0x00440C10",
+   "source": "src/world/AlarmControl_IsLastAlarm.c"
+  },
+  {
+   "symbol": "AmmoPickup_GetParams",
+   "address": "0x0046D7C0",
+   "source": "src/weapon/AmmoPickup_GetParams.c"
+  },
+  {
+   "symbol": "AmmoPickup_Run",
+   "address": "0x0046D740",
+   "source": "src/weapon/AmmoPickup_Run.c"
+  },
+  {
+   "symbol": "AmmoType_Find",
+   "address": "0x0047CD40",
+   "source": "src/weapon/AmmoType_Find.c"
+  },
+  {
+   "symbol": "Car_Create",
+   "address": "0x0042E160",
+   "source": "src/vehicle/Car_Create.c"
+  },
+  {
+   "symbol": "Car_GetParamTable",
+   "address": "0x0042EA00",
+   "source": "src/vehicle/Car_GetParamTable.c"
+  },
+  {
+   "symbol": "Car_GetSoundParams",
+   "address": "0x0042F850",
+   "source": "src/vehicle/Car_GetSoundParams.c"
+  },
+  {
+   "symbol": "CellMask_Test",
+   "address": "0x004E5580",
+   "source": "src/ai/CellMask_Test.c"
+  },
+  {
+   "symbol": "ConditionalSound_Play",
+   "address": "0x00425200",
+   "source": "src/sound/ConditionalSound_Play.c"
+  },
+  {
+   "symbol": "Door_IsPickable",
+   "address": "0x00447D50",
+   "source": "src/world/Door_IsPickable.c"
+  },
+  {
+   "symbol": "Elevator_GetType",
+   "address": "0x0043E4E0",
+   "source": "src/world/Elevator_GetType.c"
+  },
+  {
+   "symbol": "ExplodeObject_GetParamTableHandler",
+   "address": "0x00481C30",
+   "source": "src/fx/ExplodeObject_GetParamTableHandler.c"
+  },
+  {
+   "symbol": "Fence_GetParams",
+   "address": "0x0043FE90",
+   "source": "src/world/Fence_GetParams.c"
+  },
+  {
+   "symbol": "Game_CollFilterSkip",
+   "address": "0x00416AB0",
+   "source": "src/core/Game_CollFilterSkip.c"
+  },
+  {
+   "symbol": "GunPickup_GetParams",
+   "address": "0x0046D040",
+   "source": "src/weapon/GunPickup_GetParams.c"
+  },
+  {
+   "symbol": "HeightMap_Create",
+   "address": "0x00506DE0",
+   "source": "src/world/HeightMap_Create.c"
+  },
+  {
+   "symbol": "HeightMap_Delete",
+   "address": "0x00507340",
+   "source": "src/world/HeightMap_Delete.c"
+  },
+  {
+   "symbol": "HeightMap_Enter",
+   "address": "0x00506F00",
+   "source": "src/world/HeightMap_Enter.c"
+  },
+  {
+   "symbol": "HeightMap_GetParams",
+   "address": "0x00507400",
+   "source": "src/world/HeightMap_GetParams.c"
+  },
+  {
+   "symbol": "HeightMap_Leave",
+   "address": "0x00506F60",
+   "source": "src/world/HeightMap_Leave.c"
+  },
+  {
+   "symbol": "SCameraControl_GetParams",
+   "address": "0x00440E40",
+   "source": "src/scameracontrol/SCameraControl_GetParams.c"
+  },
+  {
+   "symbol": "SCamera_GetDetectMask",
+   "address": "0x00443670",
+   "source": "src/scamera/SCamera_GetDetectMask.c"
+  },
+  {
+   "symbol": "SCamera_GetParams",
+   "address": "0x00442730",
+   "source": "src/scamera/SCamera_GetParams.c"
+  },
+  {
+   "symbol": "Smoke_Create",
+   "address": "0x00437B90",
+   "source": "src/fx/Smoke_Create.c"
+  },
+  {
+   "symbol": "Smoke_GetParams",
+   "address": "0x00437DA0",
+   "source": "src/fx/Smoke_GetParams.c"
+  },
+  {
+   "symbol": "SoundDefGroup_Stop",
+   "address": "0x004EB460",
+   "source": "src/sound/SoundDefGroup_Stop.c"
+  },
+  {
+   "symbol": "SoundDef_SetGlobal",
+   "address": "0x004EAC20",
+   "source": "src/sound/SoundDef_SetGlobal.c"
+  },
+  {
+   "symbol": "SplineCache_Remove",
+   "address": "0x0049A010",
+   "source": "src/anim/SplineCache_Remove.c"
+  },
+  {
+   "symbol": "SplineObjWaypoint_GetParams",
+   "address": "0x00502F90",
+   "source": "src/anim/SplineObjWaypoint_GetParams.c"
+  },
+  {
+   "symbol": "SplineObj_Create",
+   "address": "0x005026E0",
+   "source": "src/anim/SplineObj_Create.c"
+  },
+  {
+   "symbol": "SplineObj_GetParams",
+   "address": "0x00502E80",
+   "source": "src/anim/SplineObj_GetParams.c"
+  },
+  {
+   "symbol": "Switch_GetParams",
+   "address": "0x004452E0",
+   "source": "src/world/Switch_GetParams.c"
+  },
+  {
+   "symbol": "Terminal_GetParamsHandler",
+   "address": "0x00443A00",
+   "source": "src/terminal/Terminal_GetParamsHandler.c"
+  },
+  {
+   "symbol": "Train_GetParams",
+   "address": "0x0042B030",
+   "source": "src/vehicle/Train_GetParams.c"
+  },
+  {
+   "symbol": "Train_GetSoundSource",
+   "address": "0x0042B220",
+   "source": "src/vehicle/Train_GetSoundSource.c"
+  },
+  {
+   "symbol": "Train_GetType",
+   "address": "0x0042BC20",
+   "source": "src/vehicle/Train_GetType.c"
+  },
+  {
+   "symbol": "Voice_ReadPcm",
+   "address": "0x00496D80",
+   "source": "src/sound/Voice_ReadPcm.c"
+  },
+  {
+   "symbol": "Wire_GetParams",
+   "address": "0x0043F3C0",
+   "source": "src/render/Wire_GetParams.c"
+  },
+  {
+   "symbol": "Wire_Run",
+   "address": "0x0043F340",
+   "source": "src/render/Wire_Run.c"
+  }
+ ],
+ "net_difference": 2,
+ "conclusion": "The two reports are snapshots of different hybrid game sessions of the same build; the runtime-executed set is not deterministic. 1169 and 1167 are not nested: 44 functions executed only in the 1169 session and 42 only in the 1167 session, with 1125 in common. No function is missing from the review: the review ledger partitions the frozen 1167 report exactly once per function. The 1169 figure is not the frozen input."
+}
