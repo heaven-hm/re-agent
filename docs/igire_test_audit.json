@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "c6de94143cbddc4328e0eb23932fb4e8d4d3c86a",
-  "branch": "feat/menu-computer-differential-batch1",
-  "describe": "c6de94143 Merge remote-tracking branch 'origin/develop' into feat/menu-computer-differential-batch1",
-  "base": "2b4a878191f52a8e5cc362dc53e8692325ac6ed1",
-  "develop": "2b4a878191f52a8e5cc362dc53e8692325ac6ed1"
+  "head": "6ecbc7135c496cb8929f607950bac45f591317ac",
+  "branch": "feat/script-symbol-differentiation",
+  "describe": "6ecbc7135 Merge remote-tracking branch 'origin/develop' into feat/script-symbol-differentiation",
+  "base": "094c5d67260367f3849b8e9060c2c29cc37a9c5e",
+  "develop": "094c5d67260367f3849b8e9060c2c29cc37a9c5e"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -22,18 +22,18 @@
   "manifest_unique_addresses": 183,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 1545,
+  "native_test_files": 1547,
   "module_test_files": 60,
   "runtime_test_files": 47,
-  "test_modules_total": 1652,
-  "test_modules_reaching_oracle": 1619
+  "test_modules_total": 1654,
+  "test_modules_reaching_oracle": 1621
  },
  "suite": {
-  "modules": 1656,
-  "passed": 7273,
+  "modules": 1658,
+  "passed": 7289,
   "failed": 0,
   "skipped": 1477,
-  "total": 8750
+  "total": 8766
  },
  "verified_manifest": {
   "rows": [
@@ -2059,7 +2059,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 855,
   "without_passing_retail_comparison": 247,
-  "without_dedicated_test_file": 264,
+  "without_dedicated_test_file": 262,
   "classes": {
    "PARTIALLY_TESTED": 245,
    "DIFFERENTIALLY_TESTED": 855,
@@ -5745,10 +5745,10 @@
    {
     "name": "Expr_Precedence",
     "classification": "DIFFERENTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_Expr_Precedence.py",
     "ledger_status": "oracle_verified",
     "retail_oracle_ok": true,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "retail_oracle_tests": "tests/native/test_Expr_Precedence.py"
    },
    {
     "name": "FadeOutEnd_Draw",
@@ -10969,10 +10969,10 @@
    {
     "name": "SymbolTable_Hash",
     "classification": "DIFFERENTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_SymbolTable_Hash.py",
     "ledger_status": "oracle_verified",
     "retail_oracle_ok": true,
-    "retail_oracle_tests": "tests/native/test_script.py"
+    "retail_oracle_tests": "tests/native/test_SymbolTable_Hash.py"
    },
    {
     "name": "Sync_Create",

@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `feat/menu-computer-differential-batch1` at `c6de94143` - c6de94143 Merge remote-tracking branch 'origin/develop' into feat/menu-computer-differential-batch1
-**Integration base:** `origin/develop` at `2b4a87819` (merge-base `2b4a87819`)
+**Branch:** branch `feat/script-symbol-differentiation` at `6ecbc7135` - 6ecbc7135 Merge remote-tracking branch 'origin/develop' into feat/script-symbol-differentiation
+**Integration base:** `origin/develop` at `094c5d672` (merge-base `094c5d672`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -14,14 +14,14 @@
 | Active C11 natives | 1692 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 183 (183 names, 183 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 1545 | tree |
+| `tests/native/test_*.py` files | 1547 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 47 | tree |
-| Test modules reaching the retail oracle | 1619 of 1652 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 1621 of 1654 | static scan of oracle entry points |
 
 ### Last full-suite session
 
-- `8750` cases: **7273 passed**, 0 failed, 1477 skipped (1656 modules).
+- `8766` cases: **7289 passed**, 0 failed, 1477 skipped (1658 modules).
 - Source: the `--junit-xml` report passed to this generator for the run above.
 
 ## Verified manifests: what actually backs each entry
@@ -48,14 +48,14 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 `docs/igire_gap_classification.json` carries the per-name classification; `docs/igire_test_audit.json` carries the same entries with their ledger status.
 
-- Targets with their own `tests/native/test_<Name>.py`: **838**; without: **264** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
-- Those 264 gap targets: DIFFERENTIALLY_TESTED 18, NO_TEST 2, PARTIALLY_TESTED 244; with a passing retail comparison anywhere: **18**.
+- Targets with their own `tests/native/test_<Name>.py`: **840**; without: **262** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
+- Those 262 gap targets: DIFFERENTIALLY_TESTED 16, NO_TEST 2, PARTIALLY_TESTED 244; with a passing retail comparison anywhere: **16**.
 
 - Targets with a passing retail-verified execution anywhere: **855 / 1102**; without: **247** (named in the JSON ledger).
 
 ## Documented limits (recorded, not fixed)
 
-1. **264 campaign targets have no dedicated test.** 247 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
+1. **262 campaign targets have no dedicated test.** 247 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
 2. **259 of 1692 active hooks have no passing retail comparison** in the last recorded session: 1433 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
@@ -98,8 +98,8 @@ None: every test file that exists on the integration base exists here too (measu
 |---|---:|---:|---:|
 | `(root)` | 47 | 47 | 22 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 1545 | 1545 | 1537 |
-| **total** | **1652** | **1652** | **1619** |
+| `native` | 1547 | 1547 | 1539 |
+| **total** | **1654** | **1654** | **1621** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -582,6 +582,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Explosion_CreateHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Expr_IsLeftAssoc.py` | 1 | 1 | yes |
 | `tests/native/test_Expr_IsUnary.py` | 1 | 1 | yes |
+| `tests/native/test_Expr_Precedence.py` | 3 | 3 | yes |
 | `tests/native/test_FadeOutStart_Draw.py` | 1 | 1 | yes |
 | `tests/native/test_Fence_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_File_GetExpandedPath.py` | 1 | 3 | yes |
@@ -1431,6 +1432,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Switch_Destroy.py` | 1 | 1 | yes |
 | `tests/native/test_Switch_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Switch_Press.py` | 1 | 1 | yes |
+| `tests/native/test_SymbolTable_Hash.py` | 1 | 1 | yes |
 | `tests/native/test_Sync_Create.py` | 1 | 1 | yes |
 | `tests/native/test_Sync_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_Sync_GetEvent0.py` | 1 | 1 | yes |
