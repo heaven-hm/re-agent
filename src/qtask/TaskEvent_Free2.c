@@ -18,6 +18,7 @@
 uint32_t TaskEvent_Free2(uint32_t index)
 {
   rt_native_method_enter(0x004018E0u, "TaskEvent_Free2", 1u, (uint64_t)(uint32_t)(index));
-  TaskEvent_Free(index);
-  return 0;
+  /* Retail is `push index; call <callee>; ret`, so eax is the callee's result --
+   * 3*(index & 0xff) -- not a value of this function's own. */
+  return TaskEvent_Free(index);
 }

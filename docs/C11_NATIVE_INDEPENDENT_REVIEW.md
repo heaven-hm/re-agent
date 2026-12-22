@@ -5,7 +5,7 @@ runtime-executed functions in the 1694-function active native
 inventory (1441 carry retail oracle evidence).
 
 - Reviewer: Particle-1 (AI agent, Capy) - independent review lane
-- Reviewed PR commit: `9f5f46cac`
+- Reviewed PR commit: `95c20cf2b`
 - Review base commit: `d03c23603`
 - Retail executable SHA-256: `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 
@@ -38,11 +38,11 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 50 |
-| - oracle bucket | 50 |
+| VERIFIED (total) | 51 |
+| - oracle bucket | 51 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1479 |
-| - oracle bucket | 1412 |
+| INSUFFICIENT_EVIDENCE (total) | 1478 |
+| - oracle bucket | 1411 |
 | - harness bucket | 67 |
 | BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
@@ -52,9 +52,9 @@ Oracle bucket (1462 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 50 |
+| VERIFIED | 51 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1412 |
+| INSUFFICIENT_EVIDENCE | 1411 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 
@@ -626,6 +626,18 @@ Oracle bucket (1462 retail-evidenced functions):
 - Test result: 6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (drop the mask, `return 3u * index;`): the 0x1FF case is red — eax(src=000005FD,retail=000002FD) — while the low-index case stays green, which is the correct value there and is why the masked case exists. Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) 
 - Limitations: EFLAGS are not compared by the harness; irrelevant here because the bodies are straight-line arithmetic with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
 - Notes: GuestTaskEvent is 6 bytes with used at 0x02 (both pinned by _Static_assert), so the body's 0x54F930 + 6*i + 2 is retail's 0x54F932 + 6*i; the half-offset subtlety in retail's `byte [eax*2 + ...]` is reproduced by making eax 3*index rather than 6*index.
+
+### `TaskEvent_Free2` @ `0x004018E0`
+
+- Source: `src/qtask/TaskEvent_Free2.c`
+- Test: `tests/native/test_TaskEvent_Free2.py::test_TaskEvent_Free2_returns_the_callee_result_not_its_argument`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004018E0. Retail bytes are `mov eax,[esp+4]; push eax; call 0x4018c0; pop ecx; ret`: the function is a wrapper, so eax is whatever the CALLEE left there, 3*(index & 0xff). The callee at 0x004018C0 is TaskEvent_Free, a separate certified function.
+- Fixture provenance: Three cases. The first uses index 0x105, where the callee's result (3*(0x105&0xff) = 15) and the argument (261) cannot coincide, so a body returning the argument cannot pass. The second asserts the slot the callee picked is the one cleared, and the third uses 0xFF to pin the low byte as the whole index (last slot of a 256-entry table, not slot 255 of 16).
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF), guest memory write of the used byte at 0x54F930 + 6*(index & 0xff) + 2 vs retail
+- Side effects: clears the used byte of the task event slot the callee selects
+- Test result: 3 passed at head 95c20cf2b. Mutation A, the effect mutation the defect class hides behind (call the callee, then `return index`): all 3 cases red on eax ALONE — writes=0 and no memory difference in the detail, eax(src=00000105,retail=0000000F) and eax(src=000000FF,retail=000002FD) — because the callee still ran and still cleared its slot, so every memory assertion passes and only the return comparison catches it. Mutation B (inline 3*(index&0xff) and skip the call): the mirror image, eax identical and memory different — mem@0054F950(src=BBAA7F01,retail=BBAA7F00) — so the fixture pins the callee's execution as well as the return. Mutation C (call the callee, `return 0`): 3 red. Activation check after every build: present in build/gen/src_dispatch.c, source_file absent from build/gen/src_native_rejections.json, failure detail carrying the mutant's own value.
+- Limitations: EFLAGS are not compared by the harness; the wrapper has no flag-dependent observable and the callee's flags are not propagated.; x87 state is not applicable: no floating-point instruction in the wrapper or the callee.
+- Notes: The record is independent of TaskEvent_Free's: different address (0x004018E0 vs 0x004018C0), different test file and node, and this entry names its own disassembly. Mutations A and B are the pair that matters here — A is invisible to memory and B is invisible to eax, so neither alone would prove the fixture. A test run was also seen skipping three cases with `Built igi1 binary not found` while the from-scratch build was still running; the skip was not read as a verdict and the suite was re-run after BUILD_EXIT=0.
 
 ### `Task_ClearPair` @ `0x00401F40`
 
