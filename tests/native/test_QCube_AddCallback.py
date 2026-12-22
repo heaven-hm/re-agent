@@ -1,28 +1,49 @@
 """Dedicated differential test for QCube_AddCallback (US retail VA 0x004D2B80).
 
-ADAPTED from third-party differential fixtures (GPL-2.0-or-later):
-  tests/test_lod_qcube.py :: test_add_callback
-  commit 088950a517a18bfbb15c7dc6b28b09564f85c7d4
-  Classification: ADAPTED
-Modifications: EU call address replaced by the US active-table function name,
-and the fixture was translated to US globals/offsets. The US retail
-IGI.EXE v1.0 (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) remains the oracle.
+Ten 8-byte slots from `0x00A4EEA8`; retail stores the previous head from the global
+`0x00A538E4` into the slot, updates that global to the slot address, stores the callback,
+and **returns the slot address** (`lea eax,[ecx*8 + 0xa4eea8]` survives to the `ret`).
+The body returned 0. Two slots are pre-used and the list global is seeded, so a body that
+returns the old head, the global, or the base cannot pass.
 """
+from __future__ import annotations
 
-import pytest
-from tests.harness import u32
+import struct
+
+BASE = 0x00A4EEA8
+SLOTS = 10
+STRIDE = 8
+CALLBACK = 0x004D2B11
+OLD_HEAD = 0x03000300
+HEAD_GLOBAL = 0x00A538E4
 
 
-@pytest.mark.parametrize("head_init", [0, 0x4321])
-@pytest.mark.parametrize("used", [0, 3, 9])
-def test_QCube_AddCallback(h, used: int, head_init: int) -> None:
-    # Input: 10-slot QCube callback pool with the first `used` slots busy and
-    # a list-head global. Expected: first free slot links to old head.
-    def setup(e, n=used, h0=head_init):
-        e.write(0x00A4EEA8, bytes(0x54))
-        e.write(0x00A538E4, u32(h0))
-        for i in range(n):
-            e.write(0x00A4EEAC + 8 * i, u32(0x100 + i))
-        return 0x777,
+def _bytes(used: int) -> bytes:
+    buf = bytearray(SLOTS * STRIDE)
+    for slot in range(used):
+        struct.pack_into("<II", buf, slot * STRIDE, 0x03000000 + slot, 0x004D0000 + slot)
+    return bytes(buf)
 
-    h.check("QCube_AddCallback", setup=setup, check_eax=False)
+
+def test_QCube_AddCallback_returns_the_slot_it_fills(h) -> None:
+    expected = BASE + 2 * STRIDE
+    result = h.check(
+        "QCube_AddCallback", setup=lambda harness: [CALLBACK],
+        mem={BASE: _bytes(2), HEAD_GLOBAL: struct.pack("<I", OLD_HEAD)},
+        watch={BASE: SLOTS * STRIDE, HEAD_GLOBAL: 4},
+    )
+    assert result.eax == expected, f"eax must be slot 2, got 0x{result.eax:08X}"
+    assert h.emu.read(expected, 8) == struct.pack("<II", OLD_HEAD, CALLBACK)
+    assert h.emu.read(HEAD_GLOBAL, 4) == struct.pack("<I", expected), (
+        "the list global must be advanced to the new slot"
+    )
+
+
+def test_QCube_AddCallback_returns_slot_zero_when_empty(h) -> None:
+    result = h.check(
+        "QCube_AddCallback", setup=lambda harness: [CALLBACK],
+        mem={BASE: _bytes(0), HEAD_GLOBAL: struct.pack("<I", OLD_HEAD)},
+        watch={BASE: SLOTS * STRIDE, HEAD_GLOBAL: 4},
+    )
+    assert result.eax == BASE, f"an empty pool returns slot 0, got 0x{result.eax:08X}"
+    assert h.emu.read(HEAD_GLOBAL, 4) == struct.pack("<I", BASE)

@@ -28,7 +28,7 @@ uint32_t QCube_AddCallback(uint32_t callback)
       callbacks[index * 2] = globalData_00a538e4;
       globalData_00a538e4 = QCUBE_CALLBACKS_BASE + (uint32_t)index * QCUBE_CALLBACK_STRIDE;
       callbacks[index * 2 + 1] = callback;
-      return 0;
+      return QCUBE_CALLBACKS_BASE + (uint32_t)index * QCUBE_CALLBACK_STRIDE;
     }
   }
   Error_Show((const char *)igi_ptr((uintptr_t)(string_No_more_QCube_callbacks_availabl_005484dc)));

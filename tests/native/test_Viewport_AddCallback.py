@@ -1,24 +1,43 @@
 """Dedicated differential test for Viewport_AddCallback (US retail VA 0x004E8290).
 
-ADAPTED from third-party differential fixtures (GPL-2.0-or-later):
-  tests/test_viewport.py :: test_viewport_add_callback
-  commit 088950a517a18bfbb15c7dc6b28b09564f85c7d4
-  Classification: ADAPTED
-Modifications: EU call address replaced by the US active-table function name,
-and the fixture was translated to US globals/offsets. The US retail
-IGI.EXE v1.0 (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01)
-remains the oracle.
+Different from the other three callback pools: retail walks 15 *four-byte* slots from
+`0x00A5EBE0`, stores the callback, and **returns the callback argument itself** — the
+found path is `mov eax,[esp+4]; mov [ecx*4+0xa5ebe0],eax; ret`, so eax is the argument,
+not a slot address. When the table is full it falls out of the loop with eax at the
+table's end (`0x00A5EC1C`). The body returned 0 on both paths.
 """
+from __future__ import annotations
 
-import pytest
-from tests.harness import u32
+import struct
+
+BASE = 0x00A5EBE0
+SLOTS = 15
+STRIDE = 4
+END = BASE + SLOTS * STRIDE
+CALLBACK = 0x004E8211
 
 
-@pytest.mark.parametrize("used", [0, 3, 14, 15])
-def test_Viewport_AddCallback(h, used: int) -> None:
-    # Upstream test_viewport.py::test_viewport_add_callback.
-    vals = [0x1111] * used + [0] * (15 - used)
-    if used == 14:
-        vals[1] = 0
-    h.check("Viewport_AddCallback", args=(0x2222,),
-            mem={0x00A5EBE0: u32(*vals)})
+def _bytes(used: int) -> bytes:
+    buf = bytearray(SLOTS * STRIDE)
+    for slot in range(used):
+        struct.pack_into("<I", buf, slot * STRIDE, 0x004E0000 + slot)
+    return bytes(buf)
+
+
+def test_Viewport_AddCallback_returns_the_callback_argument(h) -> None:
+    result = h.check("Viewport_AddCallback", setup=lambda harness: [CALLBACK],
+                     mem={BASE: _bytes(2)}, watch={BASE: SLOTS * STRIDE})
+    assert result.eax == CALLBACK, (
+        f"eax must be the callback argument, got 0x{result.eax:08X}"
+    )
+    assert h.emu.read(BASE + 2 * STRIDE, 4) == struct.pack("<I", CALLBACK), (
+        "the first free slot must receive the callback"
+    )
+
+
+def test_Viewport_AddCallback_returns_the_table_end_when_full(h) -> None:
+    result = h.check("Viewport_AddCallback", setup=lambda harness: [CALLBACK],
+                     mem={BASE: _bytes(SLOTS)}, watch={BASE: SLOTS * STRIDE})
+    assert result.eax == END, (
+        f"a full table leaves eax at the table end 0x{END:08X}, got 0x{result.eax:08X}"
+    )

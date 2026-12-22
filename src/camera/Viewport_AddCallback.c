@@ -15,6 +15,8 @@
  */
 #include "camera.h"
 
+#define US_VIEWPORT_CALLBACKS_END 0x00A5EC1Cu
+
 uint32_t Viewport_AddCallback(uint32_t callback)
 {
   rt_native_method_enter(0x004E8290u, "Viewport_AddCallback", 1u, (uint64_t)(uint32_t)(callback));
@@ -22,8 +24,9 @@ uint32_t Viewport_AddCallback(uint32_t callback)
   for (int32_t slot = 0; slot < 15; slot++) {
     if (callbacks[slot] == 0) {
       callbacks[slot] = callback;
-      return 0;
+      return callback;
     }
   }
-  return 0;
+  /* Retail leaves eax at the loop's terminal value: the end of the table. */
+  return US_VIEWPORT_CALLBACKS_END;
 }

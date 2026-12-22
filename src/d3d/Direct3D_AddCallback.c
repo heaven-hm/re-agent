@@ -25,7 +25,7 @@ uint32_t Direct3D_AddCallback(uint32_t param1, uint32_t * param2)
       pool[i].next = *param2;
       pool[i].fn = param1;
       *param2 = US_D3D_CALLBACK_POOL_BASE + (uint32_t)i * sizeof(GuestD3DCallback);
-      return 0;
+      return US_D3D_CALLBACK_POOL_BASE + (uint32_t)i * sizeof(GuestD3DCallback);
     }
   }
   Error_Show(((const char *)igi_ptr((uintptr_t)((string_No_more_Direct3D_callbacks_avail_005438d8)))));
