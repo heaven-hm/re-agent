@@ -28,12 +28,7 @@ ComputerObjectives_New	measured: FAULT with a full mask, so nothing was compared
 CutScene_Cleanup	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 DebugText_VPrintf	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAA00
 Debug_Log	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void by call-site evidence: 49 direct call sites in .text, none consumes eax after the call (the two hits are `fnstsw ax`, which writes AX from the x87 status word -- a write, not a read of the return value); e.g. call sites 0x40294E, 0x402B6F, 0x402CF9. Keep the hold: no caller can observe the difference
-Direct3D_AddRestoreCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
-Direct3D_AddSetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
-Direct3D_AddUnsetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00BCAD20
 Direct3D_RemoveRestoreCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
-Display_AddFrameCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00C28A40
-Display_AddSetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00C28A40
 Display_RemoveFrameCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 Display_RemoveSetModeCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 FadeOutEnd_New	measured: FAULT with a full mask, so nothing was compared either way
