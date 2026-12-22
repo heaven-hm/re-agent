@@ -471,6 +471,38 @@ Watching more memory does not distinguish these: in both cases the watch already
 field the source says is written. Only the probe separates a fixture that looks in the wrong
 place from a source the native never consumes.
 
+### `globalData_X` is the value stored at X, so any arithmetic on it is a pointer
+
+Three natives in this batch faulted `signal_10` with every field the body reads apparently
+seeded. Two of the three were the fixture's fault, and the shape is worth recognising because
+the source text hides it: `src/globals.h` defines every `globalData_...` name as a load from
+guest memory, so `globalData_00bcade8 + 4` is not "the field four bytes past a known address"
+-- it is *the dword at that address, used as an address, plus four*.
+
+| C text | What it is | What the fixture must seed |
+| --- | --- | --- |
+| `_globalData_00a84620` | the dword at that guest address | nothing; the body writes the field itself |
+| `globalData_00a84630` | also a load, but the body only writes it | the field |
+| `globalData_00bcade8 + 4` | a *pointer* loaded from that address, plus 4 | the base pointer at `0x00BCADE8`, then the target at `base+4` |
+| `globalData_00bcabe4 + queue * 0xc` | the ring base pointer plus a stride | the base at `0x00BCABE4`, the head at `base+queue*0xc` |
+
+Left unseeded, the slot still holds the fixture's sentinel, so the store lands at guest
+address `0x1004`: an unmapped page, which is where the `signal_10` came from. The fixture
+looks complete -- every named field has a sentinel -- and the fault reads like a body defect.
+`Direct3D_ResetLists` and `RenderQueue_Add` both resolved to `IDENTICAL` once each base
+pointer was seeded, and both then held two mutations (value and stride/offset).
+
+The third fault was the mirror error, and it is in the body text itself: `igi_guest_addr(igi_ptr(p))`
+is a round trip that returns `p`, not a dereference. `TransparencyList_Start` takes its frame
+record from `node + 0x0C`, so a fixture that seeds a pointer *at* `node+0x00` and leaves
+`node+0x0C` zero sends the body to `0x74` and faults. Reading the two conversions in the
+generated source -- `igi_guest_addr(((const void *)igi_ptr((uintptr_t)((x)))))` -- tells you
+which one you have before a single test run.
+
+**The rule: before blaming a body for a fault, check whether each `globalData_...` in it is
+a field or an address. A `signal_10` with every named field seeded means one of those two
+mistakes, not a misdecompiled function.**
+
 ### Four measured ways a second mutation fails to mean anything
 
 The second mutation (branch vs address) is only evidence when it can *distinguish* the
