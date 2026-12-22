@@ -125,6 +125,59 @@ def _modelled_setup(name, rng):
             sprite: bytes(8) + _u32(frames) + bytes(8) + _u16(1) + bytes(2),
         }
         return (sprite,), mem, {}
+    # The store-style natives below write two different fields of a visited object, so
+    # every candidate field is seeded with a *different* sentinel. A fixture that leaves
+    # both zero cannot tell a store to the wrong field from a store to the right one, and
+    # the address mutation stays green (this is what held these two back in the previous
+    # batch). Where two fields would have to hold the same value for the native to behave,
+    # the fixture cannot distinguish them and needs a different shape rather than a pass.
+    if name in ("Terminal_Use", "Terminal_SetHacked"):
+        terminal, blob = 0x00C0A000, 0x00C0A200
+        mem = {
+            0x00BC2360: _u32(blob),
+            blob: bytes(0x68) + _u32(0x3333) + bytes(0x14),
+            terminal: bytes(0x238) + bytes(1) + b"\x00" + bytes(2)
+            + _u32(0x1111)  # use_tick sentinel
+            + bytes(4)
+            + _u32(0x2222)  # hack_tick sentinel
+            + bytes(4),
+        }
+        return (terminal,), mem, {terminal: 0x248}
+    # Switch_Press: GuestSwitch {isPressed +0x1C4, isLastPressed +0x1C5, pressTick +0x1C8}
+    # from GuestLevelFlow.nTick +0x68, with eDifficulty holding a different value.
+    if name == "Switch_Press":
+        switch_obj, flow = 0x00C0C000, 0x00C0B200
+        mem = {
+            0x00BC2360: _u32(flow),
+            flow: bytes(0x64) + _u32(0x0BAD) + _u32(0xBEEF),
+            switch_obj: bytes(0x1C4) + bytes(2) + bytes(2) + _u32(0x1111) + bytes(0x5B),
+        }
+        return (switch_obj,), mem, {switch_obj: 0x228}
+    # OffscreenBuffer_DeAllocPalette: GuestPalette.slot at +0x04 selects a byte in the slot
+    # array at US_PALETTE_SLOTS_BASE; the body clears it. Two neighbouring slot bytes are
+    # seeded differently (0xFF and 0x01) so writing the wrong slot changes a watched byte.
+    if name == "OffscreenBuffer_DeAllocPalette":
+        palette, slot_no = 0x00C11000, 3
+        base = 0x00A7CEC8
+        mem = {
+            palette: bytes(4) + _u32(slot_no),
+            base + slot_no - 2: b"\xFF",
+            base + slot_no - 1: b"\x01",
+            base + slot_no: b"\x7F",
+        }
+        return (palette,), mem, {base + slot_no - 2: 3}
+    # Lexer_LineText: returns the guest pointer at (*(lexer) + 4), i.e. two hops. lexer+4 and
+    # lexer+8 hold pointers to two *different* strings, so reading the wrong hop changes the
+    # returned pointer rather than returning the same one.
+    if name == "Lexer_LineText":
+        lexer, inner, first, second = 0x00C14000, 0x00C14100, 0x00C14200, 0x00C14210
+        mem = {
+            lexer: _u32(inner),
+            inner: _u32(0) + _u32(first) + _u32(second),
+            first: b"the line\x00",
+            second: b"other\x00",
+        }
+        return (lexer,), mem, {}
     # Chunk_Find: GuestChunk {id +0x00, size +0x04, align +0x08, next +0x0C}; the first
     # chunk matches, so the body returns its address rather than walking the chain.
     if name == "Chunk_Find":
