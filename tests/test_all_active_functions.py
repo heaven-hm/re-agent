@@ -38,6 +38,17 @@ def _modelled_setup(name, rng):
             _BONES: bytes(bones),
         }
         return (0x00B10000, _BONEOBJ), mem, {_BONES: len(bones)}
+    # QTaskList_Remove: the generic case passes a random scalar as the task, so
+    # retail takes the not-found branch into Error_Show and never returns (measured:
+    # diff_fault signal_14, a watchdog rather than a comparison). This seeds a real
+    # QTaskList {count +0x0, max +0x4, items +0x8 ..} and asks for an entry that is
+    # present, so both sides take the found path. 0x30 spans count, max and eight
+    # item slots, the width the recovered body indexes.
+    if name == "QTaskList_Remove":
+        entries = (0x11, 0x22, 0x33)
+        items = entries + (0xC0FFEE00,) * (8 - len(entries))
+        mem = {0x00B00000: _u32(len(entries)) + _u32(8) + _u32(*items)}
+        return (0x00B00000, entries[1]), mem, {0x00B00000: 0x30}
     return None
 
 
