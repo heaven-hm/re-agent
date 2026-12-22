@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
- "reviewed_pr_commit": "9f5f46cac",
+ "reviewed_pr_commit": "95c20cf2b",
  "review_base_commit": "d03c23603",
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "scope": {
@@ -11,9 +11,9 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 50,
+  "VERIFIED": 51,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE": 1412,
+  "INSUFFICIENT_EVIDENCE": 1411,
   "BLOCKED": 0,
   "NOT_REVIEWED": 0
  },
@@ -24,12 +24,12 @@
   "INSUFFICIENT_EVIDENCE": 67
  },
  "headline": {
-  "VERIFIED_total": 50,
-  "VERIFIED_oracle_bucket": 50,
+  "VERIFIED_total": 51,
+  "VERIFIED_oracle_bucket": 51,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE_total": 1479,
-  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1412,
+  "INSUFFICIENT_EVIDENCE_total": 1478,
+  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1411,
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
@@ -164322,8 +164322,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "95c20cf2b",
+    "reviewed_at": "2026-12-23",
+    "test_node": "tests/native/test_TaskEvent_Free2.py::test_TaskEvent_Free2_returns_the_callee_result_not_its_argument",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004018E0. Retail bytes are `mov eax,[esp+4]; push eax; call 0x4018c0; pop ecx; ret`: the function is a wrapper, so eax is whatever the CALLEE left there, 3*(index & 0xff). The callee at 0x004018C0 is TaskEvent_Free, a separate certified function.",
+    "fixture_provenance": "Three cases. The first uses index 0x105, where the callee's result (3*(0x105&0xff) = 15) and the argument (261) cannot coincide, so a body returning the argument cannot pass. The second asserts the slot the callee picked is the one cleared, and the third uses 0xFF to pin the low byte as the whole index (last slot of a 256-entry table, not slot 255 of 16).",
+    "observables": [
+     "eax vs retail (ret_mask 0xFFFFFFFF)",
+     "guest memory write of the used byte at 0x54F930 + 6*(index & 0xff) + 2 vs retail"
+    ],
+    "side_effects": [
+     "clears the used byte of the task event slot the callee selects"
+    ],
+    "test_result": "3 passed at head 95c20cf2b. Mutation A, the effect mutation the defect class hides behind (call the callee, then `return index`): all 3 cases red on eax ALONE \u2014 writes=0 and no memory difference in the detail, eax(src=00000105,retail=0000000F) and eax(src=000000FF,retail=000002FD) \u2014 because the callee still ran and still cleared its slot, so every memory assertion passes and only the return comparison catches it. Mutation B (inline 3*(index&0xff) and skip the call): the mirror image, eax identical and memory different \u2014 mem@0054F950(src=BBAA7F01,retail=BBAA7F00) \u2014 so the fixture pins the callee's execution as well as the return. Mutation C (call the callee, `return 0`): 3 red. Activation check after every build: present in build/gen/src_dispatch.c, source_file absent from build/gen/src_native_rejections.json, failure detail carrying the mutant's own value.",
+    "limitations": [
+     "EFLAGS are not compared by the harness; the wrapper has no flag-dependent observable and the callee's flags are not propagated.",
+     "x87 state is not applicable: no floating-point instruction in the wrapper or the callee."
+    ],
+    "notes": "The record is independent of TaskEvent_Free's: different address (0x004018E0 vs 0x004018C0), different test file and node, and this entry names its own disassembly. Mutations A and B are the pair that matters here \u2014 A is invisible to memory and B is invisible to eax, so neither alone would prove the fixture. A test run was also seen skipping three cases with `Built igi1 binary not found` while the from-scratch build was still running; the skip was not read as a verdict and the suite was re-run after BUILD_EXIT=0.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "TaskEvent_ResetAll",
