@@ -173,6 +173,58 @@ def _modelled_setup(name, rng):
             second: _u32(0) + _u32(9),
         }
         return (7, slot), mem, {slot: 4, first: 8, second: 8}
+    # Direct3D_RemoveRestoreCallback: forwards (key, &ring) to Direct3D_RemoveCallback with
+    # the restore ring at 0x005CA120. The key matches the head node, so the head slot moves
+    # to the second node; forwarding the wrong key or the wrong ring leaves it unchanged.
+    if name == "Direct3D_RemoveRestoreCallback":
+        head_slot, first, second = 0x005CA120, 0x00C30000, 0x00C30100
+        mem = {
+            head_slot: _u32(first),
+            first: _u32(second) + _u32(0x1234),
+            second: _u32(0) + _u32(0x5678),
+        }
+        return (0x1234,), mem, {head_slot: 4, first: 8}
+    # Display_RemoveFrameCallback: the same forwarding to the frame ring at 0x00BCAE00, with
+    # its own key, so the two wrappers cannot be satisfied by the other's ring.
+    if name == "Display_RemoveFrameCallback":
+        head_slot, first, second = 0x00BCAE00, 0x00C30200, 0x00C30300
+        mem = {
+            head_slot: _u32(first),
+            first: _u32(second) + _u32(0x2345),
+            second: _u32(0) + _u32(0x6789),
+        }
+        return (0x2345,), mem, {head_slot: 4, first: 8}
+    # Display_RemoveSetModeCallback: the set-mode ring at 0x00BCADEC, third distinct key.
+    if name == "Display_RemoveSetModeCallback":
+        head_slot, first, second = 0x00BCADEC, 0x00C30400, 0x00C30500
+        mem = {
+            head_slot: _u32(first),
+            first: _u32(second) + _u32(0x3456),
+            second: _u32(0) + _u32(0x789A),
+        }
+        return (0x3456,), mem, {head_slot: 4, first: 8}
+    # BoneMagicObj_IsOther: sets the caller's byte from two comparisons -- the object pointer
+    # against *(+4), and the dword at object+0x118 against the same. The pointer comparison is
+    # false by construction, the +0x118 one true, so the byte lands at 0 and a wrong offset
+    # leaves the sentinel 1 in place.
+    if name == "BoneMagicObj_IsOther":
+        bone, args = 0x00C32000, 0x00C32100
+        mem = {
+            bone: bytes(0x118) + _u32(0x1111) + bytes(0x8),
+            args: _u32(0xDEADBEEF) + _u32(0x1111) + bytes(0x8),
+        }
+        return (bone, args), mem, {args: 0x10, bone + 0x118: 4}
+    # StatusMessage_Create: initialises a large message object -- a VarString at +0x60 plus
+    # constants at +0xB0, +0x1C8 (0xfffe7960), +0x1CC (0xffffffff), +0x1D8 (0x40000000) and
+    # byte flags throughout. Every field is seeded with a sentinel first, so a wrong offset or
+    # a wrong constant changes a watched byte.
+    if name == "StatusMessage_Create":
+        obj = 0x00C33000
+        blob = bytearray(b"\xcc" * 0x1DC)
+        for off in (0x60, 0xB0, 0x1C8, 0x1CC, 0x1D0, 0x1D8):
+            blob[off:off + 4] = _u32(0xAAAAAAAA)
+        mem = {obj: bytes(blob)}
+        return (obj,), mem, {obj: 0x1DC}
     # Sprite_SetFixed: GuestSpriteFrame is 0x24 bytes, so with nframes = 1 the body ORs
     # FRAME_FIXED (0x10000) into frame[1].flags at frames+0x28. The offset was read off a
     # byte-level before/after probe of both executions, not assumed: the first fixture
