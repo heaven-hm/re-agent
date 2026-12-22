@@ -25,9 +25,9 @@ No IGI-RE EU address or expected value is treated as US evidence: every US test 
 - Target functions: **1102**
 - Targets referenced by IGI-RE tests (direct or mention): **1039 / 1102**
 - Targets with an IGI-RE direct differential test: **507 / 1102**
-- Targets with a dedicated US test file now: **809 / 1102**
-- Remaining gaps (no dedicated US test file): **293**
-- IGI-RE-direct targets with a US test file: **362**; direct gaps: **145**
+- Targets with a dedicated US test file now: **821 / 1102**
+- Remaining gaps (no dedicated US test file): **281**
+- IGI-RE-direct targets with a US test file: **365**; direct gaps: **142**
 
 ### IGI-RE reference classification
 
@@ -42,8 +42,8 @@ No IGI-RE EU address or expected value is treated as US evidence: every US test 
 | Classification | Targets |
 |---|---:|
 | ADAPTED_FIXTURE_OR_DEDICATED_FIXTURE | 1 |
-| DEDICATED_US_TEST | 4 |
-| GAP | 293 |
+| DEDICATED_US_TEST | 16 |
+| GAP | 281 |
 | GENERIC_ARGUMENT_SWEEP | 804 |
 
 ## Reuse gaps by target
@@ -58,7 +58,6 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `AIDetection_Add` | IGIRE_MENTION | — | src/levelflow/aidetect.c<br>src/scamera/scamera.c<br>src/soldier/human.c |
 | `AIDetection_Remove` | IGIRE_MENTION | — | src/levelflow/aidetect.c<br>src/scamera/scamera.c<br>src/soldier/human.c |
 | `AIDetection_Shutdown` | IGIRE_DIRECT_TEST | tests/test_levelflow_aidetect.py::test_shutdown | src/flow/modules.c<br>src/levelflow/aidetect.c |
-| `AI_HasTarget` | IGIRE_DIRECT_TEST | tests/test_patrol_grid.py::test_has_unk3aa8 | src/comprun/knifestab.c<br>src/patrol/grid.c<br>src/pistol/soldier.c |
 | `AddAmmo_Changed` | IGIRE_DIRECT_TEST | tests/test_comprun_pickup.py::test_addammo_changed | src/comprun/pickup.c |
 | `AddAmmo_Run` | IGIRE_DIRECT_TEST | tests/test_comprun_pickup.py::test_addammo_run | src/comprun/pickup.c |
 | `AlarmLight_Hit` | IGIRE_MENTION | — | src/elevator/alarmlight.c<br>src/fxobj/alarm.c |
@@ -178,7 +177,6 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `HumanAIConfigItem_Update` | IGIRE_MENTION | — | src/profile/humanai.c |
 | `HumanAI_FreeParam` | IGIRE_MENTION | — | src/humanai/humanai.c<br>src/humanai/humanai.h |
 | `HumanAI_InPose` | IGIRE_MENTION | — | src/aitask/aitask.c<br>src/loadscreen/aicombat.c |
-| `HumanAI_PopRoute` | IGIRE_MENTION | — | src/aitask/aitask.c<br>src/humanai/move.c |
 | `HumanAI_UnregisterFunctions` | IGIRE_MENTION | — | src/humanai/humanai.c<br>src/humanai/humanai.h |
 | `HumanPlayer_LoadParameters` | IGIRE_DIRECT_TEST | tests/test_weapon_humanplayer.py::test_load_parameters | src/flow/flow.c<br>src/weapon/humanplayer.c |
 | `HumanPlayer_MapMarkerHandler` | IGIRE_DIRECT_TEST | tests/test_weapon_humanplayer.py::test_shape_query | src/humanplayer/humanplayer.c<br>src/weapon/humanplayer.c |
@@ -194,13 +192,8 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `LocalDevice_Unregister` | IGIRE_MENTION | — | src/core/file.c<br>src/sysmisc/localdev.c |
 | `Mem_Free` | IGIRE_DIRECT_TEST | tests/test_core.py::test_mem_free | src/animtrig/animtrig.c<br>src/animtrig/animtrig.h<br>src/animtrig/body.c |
 | `MenuButton_Run` | IGIRE_DIRECT_TEST | tests/test_menuscreen_screen.py::test_button_run | src/menuscreen/menubutton.c |
-| `MenuManager_Activate` | IGIRE_MENTION | — | src/game/menumanager.c<br>src/menu/menumanager.c |
 | `MenuManager_CollectItems` | IGIRE_DIRECT_TEST | tests/test_menu_manager.py::test_collect_items | src/menu/menumanager.c |
-| `MenuManager_Deactivate` | IGIRE_MENTION | — | src/game/menumanager.c<br>src/menu/menumanager.c |
-| `MenuManager_DisableInput` | IGIRE_MENTION | — | src/menu/menumanager.c<br>src/ui/scrolllistbox.c<br>src/ui/ui.h |
-| `MenuManager_EnableInput` | IGIRE_MENTION | — | src/menu/menumanager.c<br>src/ui/scrolllistbox.c<br>src/ui/ui.h |
 | `MenuManager_Free` | IGIRE_DIRECT_TEST | tests/test_menu_manager.py::test_free | src/levelflow/levelflow.c<br>src/menu/menumanager.c<br>src/menuscreen/listbox.c |
-| `MenuManager_MarkBusy` | IGIRE_MENTION | — | src/menu/menu.h<br>src/menu/menumanager.c<br>src/menu/typewriterbox.c |
 | `MenuManager_PlayMusic` | IGIRE_DIRECT_TEST | tests/test_menu_manager.py::test_play_music | src/menu/menumanager.c |
 | `MenuManager_ReadInput` | IGIRE_DIRECT_TEST | tests/test_menu_manager.py::test_read_input | src/menu/menumanager.c |
 | `MineField_Changed` | IGIRE_MENTION | — | src/elevator/minefield.c |
@@ -251,18 +244,13 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `Qvm_OpPushM` | IGIRE_MENTION | — | src/qsc/qvmop.c<br>src/qvm/qvm.c |
 | `Qvm_OpPushW` | IGIRE_MENTION | — | src/qsc/qvmop.c<br>src/qvm/qvm.c |
 | `Qvm_Pop` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_pop<br>tests/test_qvm.py::test_qvm_pop_word_types | src/qvm/qvm.c |
-| `Qvm_PushAddress` | IGIRE_MENTION | — | src/qsc/qvmop.c |
-| `Qvm_PushInt` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_push_int | src/qsc/qvmop.c<br>src/qvm/qvm.c |
-| `Qvm_PushSymbol` | IGIRE_MENTION | — | src/qsc/qvmop.c |
 | `RainObj_AllocDrops` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_param_changed | src/cutscene/rain.c |
 | `RainObj_QueueDraw` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_queue_draw | src/cutscene/rain.c |
-| `RainObj_RemoveDrop` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_remove_drop | src/cutscene/rain.c |
 | `Random_Int` | IGIRE_DIRECT_TEST | tests/test_math.py::test_random_int | src/aiaction/aiaction.c<br>src/aiaction/aiaction.h<br>src/ammotype/bullets.c |
 | `Resource_FreeAll` | IGIRE_DIRECT_TEST | tests/test_res_resource.py::test_resource_free_all_and_shutdown | src/res/resource.c |
 | `Resource_Register` | IGIRE_DIRECT_TEST | tests/test_res_resource.py::test_resource_register | src/res/resource.c<br>src/viewport/debugtext.c |
 | `RigidDynCubeObj_ParseConfigFile` | IGIRE_DIRECT_TEST | tests/test_magicobj.py::test_parse_config_file | src/magicobj/magicobj.c<br>src/magicobj/magicobj.h<br>src/qasm/qvmdir.c |
 | `RocketPod_ParseArgs` | IGIRE_MENTION | — | src/vehicle/parts.c |
-| `SCameraLens_IsOther` | IGIRE_MENTION | — | src/scamera/scamera.c<br>src/scamera/scameralens.c |
 | `Script_EvalConst` | IGIRE_DIRECT_TEST | tests/test_ammotype.py::test_eval_const | src/ammotype/ammotype.c<br>src/game/game.c<br>src/humanplayer/humanplayer.c |
 | `Script_Free` | IGIRE_MENTION | — | src/ammotype/ammotype.c<br>src/animtrig/animtrig.c<br>src/animtrig/animtrig.h |
 | `Script_FreeRefBlock` | IGIRE_DIRECT_TEST | tests/test_script.py::test_free_ref_block | src/core/file.c<br>src/file/file.c<br>src/script/symbol.c |
@@ -367,7 +355,7 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `AIStationaryGun_Close` | IGIRE_MENTION | — | `tests/native/test_AIStationaryGun_Close.py` | GENERIC_ARGUMENT_SWEEP |
 | `AIStationaryGun_GetDefSize` | IGIRE_MENTION | — | `tests/native/test_AIStationaryGun_GetDefSize.py` | GENERIC_ARGUMENT_SWEEP |
 | `AIType_GetName` | IGIRE_DIRECT_TEST | tests/test_patrol_grid.py::test_aitype_name | `tests/native/test_AIType_GetName.py` | GENERIC_ARGUMENT_SWEEP |
-| `AI_HasTarget` | IGIRE_DIRECT_TEST | tests/test_patrol_grid.py::test_has_unk3aa8 | — | GAP |
+| `AI_HasTarget` | IGIRE_DIRECT_TEST | tests/test_patrol_grid.py::test_has_unk3aa8 | `tests/native/test_AI_HasTarget.py` | DEDICATED_US_TEST |
 | `AddAmmo_Changed` | IGIRE_DIRECT_TEST | tests/test_comprun_pickup.py::test_addammo_changed | — | GAP |
 | `AddAmmo_Create` | IGIRE_DIRECT_TEST | tests/test_comprun_pickup.py::test_addammo_create | `tests/native/test_AddAmmo_Create.py` | GENERIC_ARGUMENT_SWEEP |
 | `AddAmmo_GetParams` | IGIRE_MENTION | — | `tests/native/test_AddAmmo_GetParams.py` | GENERIC_ARGUMENT_SWEEP |
@@ -800,7 +788,7 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `HumanAI_FreeParam` | IGIRE_MENTION | — | — | GAP |
 | `HumanAI_GetParams` | IGIRE_MENTION | — | `tests/native/test_HumanAI_GetParams.py` | GENERIC_ARGUMENT_SWEEP |
 | `HumanAI_InPose` | IGIRE_MENTION | — | — | GAP |
-| `HumanAI_PopRoute` | IGIRE_MENTION | — | — | GAP |
+| `HumanAI_PopRoute` | IGIRE_MENTION | — | `tests/native/test_HumanAI_PopRoute.py` | DEDICATED_US_TEST |
 | `HumanAI_PushAction` | IGIRE_MENTION | — | `tests/native/test_HumanAI_PushAction.py` | GENERIC_ARGUMENT_SWEEP |
 | `HumanAI_UnregisterFunctions` | IGIRE_MENTION | — | — | GAP |
 | `HumanAttach_Close` | IGIRE_DIRECT_TEST | tests/test_computer_attach.py::test_close | `tests/native/test_HumanAttach_Close.py` | GENERIC_ARGUMENT_SWEEP |
@@ -944,17 +932,17 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `MenuLoader_Changed` | IGIRE_DIRECT_TEST | tests/test_menu_manager.py::test_loader_changed | `tests/native/test_MenuLoader_Changed.py` | GENERIC_ARGUMENT_SWEEP |
 | `MenuLoader_Create` | IGIRE_DIRECT_TEST | tests/test_menu_manager.py::test_loader_create | `tests/native/test_MenuLoader_Create.py` | GENERIC_ARGUMENT_SWEEP |
 | `MenuLoader_GetParams` | IGIRE_DIRECT_TEST | tests/test_menu_manager.py::test_loader_get_params | `tests/native/test_MenuLoader_GetParams.py` | GENERIC_ARGUMENT_SWEEP |
-| `MenuManager_Activate` | IGIRE_MENTION | — | — | GAP |
+| `MenuManager_Activate` | IGIRE_MENTION | — | `tests/native/test_MenuManager_Activate.py` | DEDICATED_US_TEST |
 | `MenuManager_ClosePopup` | IGIRE_DIRECT_TEST | tests/test_menu_manager.py::test_close_popup | `tests/native/test_MenuManager_ClosePopup.py` | GENERIC_ARGUMENT_SWEEP |
 | `MenuManager_CollectItems` | IGIRE_DIRECT_TEST | tests/test_menu_manager.py::test_collect_items | — | GAP |
-| `MenuManager_Deactivate` | IGIRE_MENTION | — | — | GAP |
-| `MenuManager_DisableInput` | IGIRE_MENTION | — | — | GAP |
-| `MenuManager_EnableInput` | IGIRE_MENTION | — | — | GAP |
+| `MenuManager_Deactivate` | IGIRE_MENTION | — | `tests/native/test_MenuManager_Deactivate.py` | DEDICATED_US_TEST |
+| `MenuManager_DisableInput` | IGIRE_MENTION | — | `tests/native/test_MenuManager_DisableInput.py` | DEDICATED_US_TEST |
+| `MenuManager_EnableInput` | IGIRE_MENTION | — | `tests/native/test_MenuManager_EnableInput.py` | DEDICATED_US_TEST |
 | `MenuManager_Free` | IGIRE_DIRECT_TEST | tests/test_menu_manager.py::test_free | — | GAP |
 | `MenuManager_GetFade` | IGIRE_MENTION | — | `tests/native/test_MenuManager_GetFade.py` | GENERIC_ARGUMENT_SWEEP |
 | `MenuManager_GetInput` | IGIRE_MENTION | — | `tests/native/test_MenuManager_GetInput.py` | GENERIC_ARGUMENT_SWEEP |
 | `MenuManager_GetParams` | IGIRE_DIRECT_TEST | tests/test_menu_manager.py::test_get_params | `tests/native/test_MenuManager_GetParams.py` | GENERIC_ARGUMENT_SWEEP |
-| `MenuManager_MarkBusy` | IGIRE_MENTION | — | — | GAP |
+| `MenuManager_MarkBusy` | IGIRE_MENTION | — | `tests/native/test_MenuManager_MarkBusy.py` | DEDICATED_US_TEST |
 | `MenuManager_Pause` | IGIRE_MENTION | — | `tests/native/test_MenuManager_Pause.py` | GENERIC_ARGUMENT_SWEEP |
 | `MenuManager_PlayMusic` | IGIRE_DIRECT_TEST | tests/test_menu_manager.py::test_play_music | — | GAP |
 | `MenuManager_ReadInput` | IGIRE_DIRECT_TEST | tests/test_menu_manager.py::test_read_input | — | GAP |
@@ -1126,9 +1114,9 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `Qvm_OpPushM` | IGIRE_MENTION | — | — | GAP |
 | `Qvm_OpPushW` | IGIRE_MENTION | — | — | GAP |
 | `Qvm_Pop` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_pop<br>tests/test_qvm.py::test_qvm_pop_word_types | — | GAP |
-| `Qvm_PushAddress` | IGIRE_MENTION | — | — | GAP |
-| `Qvm_PushInt` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_push_int | — | GAP |
-| `Qvm_PushSymbol` | IGIRE_MENTION | — | — | GAP |
+| `Qvm_PushAddress` | IGIRE_MENTION | — | `tests/native/test_Qvm_PushAddress.py` | DEDICATED_US_TEST |
+| `Qvm_PushInt` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_push_int | `tests/native/test_Qvm_PushInt.py` | DEDICATED_US_TEST |
+| `Qvm_PushSymbol` | IGIRE_MENTION | — | `tests/native/test_Qvm_PushSymbol.py` | DEDICATED_US_TEST |
 | `Qvm_RestoreStack` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_save_restore | `tests/native/test_Qvm_RestoreStack.py` | GENERIC_ARGUMENT_SWEEP |
 | `Qvm_SaveStack` | IGIRE_DIRECT_TEST | tests/test_qvm.py::test_qvm_save_restore | `tests/native/test_Qvm_SaveStack.py` | GENERIC_ARGUMENT_SWEEP |
 | `RadarDish_Close` | IGIRE_MENTION | — | `tests/native/test_RadarDish_Close.py` | GENERIC_ARGUMENT_SWEEP |
@@ -1141,7 +1129,7 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `RainObj_AllocDrops` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_param_changed | — | GAP |
 | `RainObj_GetParamTableHandler` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_small | `tests/native/test_RainObj_GetParamTableHandler.py` | GENERIC_ARGUMENT_SWEEP |
 | `RainObj_QueueDraw` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_queue_draw | — | GAP |
-| `RainObj_RemoveDrop` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_remove_drop | — | GAP |
+| `RainObj_RemoveDrop` | IGIRE_DIRECT_TEST | tests/test_cutscene_rain.py::test_remove_drop | `tests/native/test_RainObj_RemoveDrop.py` | DEDICATED_US_TEST |
 | `Rain_Close` | IGIRE_MENTION | — | `tests/native/test_Rain_Close.py` | GENERIC_ARGUMENT_SWEEP |
 | `Rain_Enable` | IGIRE_DIRECT_TEST | tests/test_dxinit_rain.py::test_rain_enable | `tests/native/test_Rain_Enable.py` | GENERIC_ARGUMENT_SWEEP |
 | `Random_Init` | IGIRE_DIRECT_TEST | tests/test_math.py::test_random_init | `tests/native/test_Random_Init.py` | GENERIC_ARGUMENT_SWEEP |
@@ -1170,7 +1158,7 @@ Targets without a dedicated US test file are listed below with the IGI-RE source
 | `Rudder_Close` | IGIRE_SOURCE_ONLY | — | `tests/native/test_Rudder_Close.py` | GENERIC_ARGUMENT_SWEEP |
 | `SCameraControl_GetParams` | IGIRE_MENTION | — | `tests/native/test_SCameraControl_GetParams.py` | GENERIC_ARGUMENT_SWEEP |
 | `SCameraLens_GetList` | IGIRE_DIRECT_TEST | tests/test_scamera_lens.py::test_camera_small | `tests/native/test_SCameraLens_GetList.py` | GENERIC_ARGUMENT_SWEEP |
-| `SCameraLens_IsOther` | IGIRE_MENTION | — | — | GAP |
+| `SCameraLens_IsOther` | IGIRE_MENTION | — | `tests/native/test_SCameraLens_IsOther.py` | DEDICATED_US_TEST |
 | `SCamera_GetParams` | IGIRE_MENTION | — | `tests/native/test_SCamera_GetParams.py` | GENERIC_ARGUMENT_SWEEP |
 | `Scene_Free` | IGIRE_DIRECT_TEST | tests/test_transctx_scene.py::test_scene_free | `tests/native/test_Scene_Free.py` | DEDICATED_US_TEST |
 | `Scene_SetBounds` | IGIRE_DIRECT_TEST | tests/test_transctx_scene.py::test_set_bounds | `tests/native/test_Scene_SetBounds.py` | GENERIC_ARGUMENT_SWEEP |
