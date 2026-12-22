@@ -21,6 +21,23 @@ and seed the registry that callee reads:
 ``checked`` refuses a dependency that was declared but never seeded, which is
 how a fixture stops looking isolated when it is not.
 
+A mutation is not evidence until the mutated native is still compiled. A `return 0;`
+mutation on a native whose return value the mask covers is refused by the bridge at
+`unrecorded-ret-mask-shrink` when the tree is reconfigured: the native leaves the active
+table, and a test that then "fails" is failing on a missing implementation rather than a
+compared difference -- and one that passes is passing on the guest, not the C11 body.
+After every rebuild check three things, in this order: the mutated text is still on disk,
+the function is present in `build/gen/src_dispatch.c` and absent from
+`src_native_rejections.json`, and the failure is a comparison (`eax(mask=..., src=...,
+retail=...)`). Mutate to a wrong-but-non-zero value when the zero form would be rejected,
+which is what the "return the wrong argument" pass does.
+
+A fixture with the wrong layout agrees with retail on the same wrong value. Put a field at
+`0x48` where retail reads `0x2C` and both sides read the same zeros, so the comparison is
+identical and every mutation looks uncaught: a false 5/12 came from exactly that. A
+fixture is only evidence once a mutation against it fails; if two mutations both pass, the
+suspicion belongs to the layout before the body.
+
 A fixture must not pass the value the broken body returns. `AppContext_SethWnd`
 stored its argument and returned 0, and its test passed `hWnd = 0`, so retail's
 eax and the broken body's eax agreed under a full mask and the defect was invisible
