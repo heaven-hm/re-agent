@@ -826,43 +826,46 @@ def check_native_safety(root: Path, base_ref: str | None):
     evidence["blocked_records"] = len(blocked)
     evidence["blocked_added_by_this_change"] = sorted(set(blocked) - set(blocked_base))
 
-    def proof_failure(name: str, where: str) -> str | None:
+    def proof_issues(name: str, where: str) -> list[str]:
+        """Every reason this native lacks proof, not just the first one found."""
+        issues: list[str] = []
         test_rel = NATIVE_TEST_DIR / f"test_{name}.py"
         test_path = root / test_rel
         if not test_path.is_file():
-            return f"{name} ({where}): no dedicated differential test at {test_rel}"
-        try:
-            text = test_path.read_text(errors="replace")
-        except OSError:
-            text = ""
-        if NON_DIFFERENTIAL_DECLARATION.search(text):
-            return (
-                f"{name} ({where}): {test_rel} declares itself non-differential, so it "
-                "is not a retail comparison and cannot back this native"
-            )
-        if not DIFFERENTIAL_CALL.search(text):
-            return (
-                f"{name} ({where}): {test_rel} never runs the differential harness "
-                "(h.check / harness() / emu.diff / oracle.run), so it compares nothing"
-            )
-        ids, error = _collected_test_ids(root, test_path)
-        if ids is None:
-            return f"{name} ({where}): dedicated test does not collect: {error}"
-        if not ids:
-            return f"{name} ({where}): dedicated test collects no test cases"
+            issues.append(f"{name} ({where}): no dedicated differential test at {test_rel}")
+        else:
+            try:
+                text = test_path.read_text(errors="replace")
+            except OSError:
+                text = ""
+            if NON_DIFFERENTIAL_DECLARATION.search(text):
+                issues.append(
+                    f"{name} ({where}): {test_rel} declares itself non-differential, so it "
+                    "is not a retail comparison and cannot back this native"
+                )
+            if not DIFFERENTIAL_CALL.search(text):
+                issues.append(
+                    f"{name} ({where}): {test_rel} never runs the differential harness "
+                    "(h.check / harness() / emu.diff / oracle.run), so it compares nothing"
+                )
+            ids, error = _collected_test_ids(root, test_path)
+            if ids is None:
+                issues.append(f"{name} ({where}): dedicated test does not collect: {error}")
+            elif not ids:
+                issues.append(f"{name} ({where}): dedicated test collects no test cases")
         record = index_records.get(name)
-        evidenced = isinstance(record, dict) and record.get("retail_sha256") == RETAIL_US_SHA256
-        if evidenced:
-            return None
+        if isinstance(record, dict) and record.get("retail_sha256") == RETAIL_US_SHA256:
+            return issues
         excused = blocked.get(name)
         if excused is None:
-            return (
+            issues.append(
                 f"{name} ({where}): no committed retail evidence record in "
                 f"{EVIDENCE_INDEX_REL} and no BLOCKED record with a reason in "
                 f"{BLOCKED_RECORDS_REL}"
             )
+            return issues
         if name in blocked_base:
-            return None
+            return issues
         missing = [
             label
             for key, label in (
@@ -873,24 +876,20 @@ def check_native_safety(root: Path, base_ref: str | None):
             if not excused.get(key)
         ]
         if missing:
-            return (
+            issues.append(
                 f"{name} ({where}): its BLOCKED record is added by this same change and "
                 f"lacks {', '.join(missing)}; a change cannot excuse the native it "
                 "activates, so the record must arrive reviewed, with a phase and a repro "
                 "(send it through its own reviewed change instead)"
             )
-        return None
+        return issues
     
 
     for item in changed:
-        failure = proof_failure(item["name"], item["path"])
-        if failure:
-            failures.append(failure)
+        failures.extend(proof_issues(item["name"], item["path"]))
 
     for name in newly_active:
-        failure = proof_failure(name, "newly active")
-        if failure:
-            failures.append(failure)
+        failures.extend(proof_issues(name, "newly active"))
 
     evidence["failures"] = failures
     if failures:
