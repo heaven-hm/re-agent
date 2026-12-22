@@ -38,7 +38,6 @@ Display_AddFrameCallback	measured: DIFFERENT with a full mask, eax src=0x0000000
 Display_AddSetModeCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00C28A40
 Display_RemoveFrameCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 Display_RemoveSetModeCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
-Display_SetClearColor	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000004/0x00000005
 FadeOutEnd_New	measured: FAULT with a full mask, so nothing was compared either way
 File_CompareTime	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001/0xFFFFFFFF
 Flow_DeleteHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
@@ -60,11 +59,9 @@ MeshBatch_Add	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x
 ModelLODSettingsContainer_PreDelete	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void: the retail image contains no reference to 0x004EDC50 (no call, no jmp, no address taken). Keep the hold
 Particle2D_SetLevel	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
 Path_GetDir	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000010
-Pool_Init	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000003/0x00000005
 QCube_AddCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00A4EEA8
 QObj_SetRenderData	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000003/0x00000006
 RainDynCubeObj_SetCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001/0x00000007
-RenderMode_SetMethod	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000084/0x00000188
 Resource_Register	measured: FAULT with a full mask, so nothing was compared either way
 Script_RegisterFunction	measured: FAULT with a full mask, so nothing was compared either way
 Sector_MoveObject	measured: FAULT with a full mask, so nothing was compared either way
@@ -75,7 +72,6 @@ StatusMessage_Changed	measured: FAULT with a full mask, so nothing was compared 
 StatusMessage_Create	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000070
 SubLevel_Create	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000010
 Sync_Delete	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void: the retail image contains no reference to 0x00508E30 (no call, no jmp, no address taken). Keep the hold
-TaskEvent_Free	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0000000C/0x0000000F
 TaskEvent_Free2	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0000000F
 Task_ClearPair	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000010
 Task_Nothing	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void by call-site evidence: 3 direct call sites (0x482784, 0x4827DD, 0x4827E6), none consumes eax after the call. Keep the hold
@@ -85,3 +81,4 @@ Vehicle_CreateHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing wa
 Vehicle_DeleteHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
 Vehicle_RunHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
 Viewport_AddCallback	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000003
+Pool_Init	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000003/0x00000005

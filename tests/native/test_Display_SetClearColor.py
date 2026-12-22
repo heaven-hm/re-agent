@@ -1,38 +1,35 @@
-"""Dedicated differential test for Display_SetClearColor (retail VA 0x00491E70).
+"""Dedicated differential test for Display_SetClearColor (US retail VA 0x00491E70).
 
-Exactly one src function under test: ``Display_SetClearColor``
-(src/display/Display_SetClearColor.c). Stores the low byte of each of the
-three arguments into the globals at 0x00BCADF0 / F4 / F8 and returns 0. This
-case seeds the three words with sentinels and sweeps boundary channel values
-(including values whose high bits must be masked off) against US retail
-through igi1 DIFF + Unicorn, comparing eax and the watched globals.
+Retail masks each channel to its low byte, stores all three, and **returns the masked red
+channel in eax**, because eax is loaded from `[esp+4]` and never reloaded. The body
+returned 0. The red argument carries high bits that must be discarded, so a body returning
+the raw argument fails as well as one returning 0.
 """
 from __future__ import annotations
 
 import struct
 
-COLOR_GLOBALS = 0x00BCADF0
-SENTINELS = (0xDEADBEEF, 0xCAFEBABE, 0x11111111)
-
-CASES = (
-    (0, 0, 0),
-    (0xFF, 0xFF, 0xFF),
-    (0x100, 0x1FF, 0x12345678),
-    (0xFFFFFFFF, 0x80000000, 0x7FFFFFFF),
-)
+RED_GLOBAL = 0x00BCADF0
+GREEN_GLOBAL = 0x00BCADF4
+BLUE_GLOBAL = 0x00BCADF8
 
 
-def test_Display_SetClearColor(h) -> None:
-    for red, green, blue in CASES:
-        mem = {COLOR_GLOBALS: struct.pack("<3I", *SENTINELS)}
-        res = h.check(
-            "Display_SetClearColor",
-            [red, green, blue],
-            mem=mem,
-            watch={COLOR_GLOBALS: 12},
-        )
-        assert (res.eax & 0xFFFFFFFF) == 0, f"eax={res.eax & 0xFFFFFFFF:#x}"
-        words = struct.unpack("<3I", h.emu.read(COLOR_GLOBALS, 12))
-        assert words == (red & 0xFF, green & 0xFF, blue & 0xFF), (
-            f"args=({red:#x},{green:#x},{blue:#x}): globals={tuple(hex(w) for w in words)}"
-        )
+def _check(h, red: int, green: int, blue: int):
+    return h.check(
+        "Display_SetClearColor", setup=lambda harness: [red, green, blue],
+        watch={RED_GLOBAL: 4, GREEN_GLOBAL: 4, BLUE_GLOBAL: 4},
+    )
+
+
+def test_Display_SetClearColor_returns_the_masked_red_channel(h) -> None:
+    result = _check(h, 0x1234, 0x5678, 0x9ABC)
+    assert result.eax == 0x34, f"eax must be red & 0xff, got 0x{result.eax:02X}"
+    assert h.emu.read(RED_GLOBAL, 4) == struct.pack("<I", 0x34)
+    assert h.emu.read(GREEN_GLOBAL, 4) == struct.pack("<I", 0x78)
+    assert h.emu.read(BLUE_GLOBAL, 4) == struct.pack("<I", 0xBC)
+
+
+def test_Display_SetClearColor_returns_a_second_red_value(h) -> None:
+    result = _check(h, 0x7F, 0x01, 0x02)
+    assert result.eax == 0x7F, f"eax must follow the red argument, got 0x{result.eax:02X}"
+    assert h.emu.read(RED_GLOBAL, 4) == struct.pack("<I", 0x7F)
