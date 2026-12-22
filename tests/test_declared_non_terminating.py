@@ -162,7 +162,7 @@ def test_a_sweep_only_declaration_needs_its_own_verified_row(tmp_path):
 
     backed = gate.check_declared_non_terminating(root, [{"name": "Thing_Wait"}])
     assert backed["status"] == gate.PASS, backed["detail"]
-    assert backed["evidence"]["manifest_backed"] == 1
+    assert backed["evidence"]["manifest_registered_only"] == 1
 
 
 def test_the_gate_fails_on_a_malformed_registry(tmp_path):
