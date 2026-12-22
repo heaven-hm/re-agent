@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
- "reviewed_pr_commit": "1eee622ddff2bf0063ac04544dc199439637fb3d",
+ "reviewed_pr_commit": "798734b86",
  "review_base_commit": "d03c23603",
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "scope": {
@@ -11,9 +11,9 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 10,
+  "VERIFIED": 28,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE": 1431,
+  "INSUFFICIENT_EVIDENCE": 1434,
   "BLOCKED": 0,
   "NOT_REVIEWED": 0
  },
@@ -24,16 +24,16 @@
   "INSUFFICIENT_EVIDENCE": 67
  },
  "headline": {
-  "VERIFIED_total": 9,
-  "VERIFIED_oracle_bucket": 9,
+  "VERIFIED_total": 28,
+  "VERIFIED_oracle_bucket": 28,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE_total": 1499,
-  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1432,
+  "INSUFFICIENT_EVIDENCE_total": 1501,
+  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1434,
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 1694
+  "total_records": 1715
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -73892,8 +73892,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "798734b86",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_AppContext_SethInstance.py::test_AppContext_SethInstance_returns_the_handle_it_stores",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x0048F0D0. Retail stores the first argument into 0x5C8BC0 and returns it in eax.",
+    "fixture_provenance": "Two cases with non-zero handles (0x00400000, 0x10000000) that follow the argument; the test asserts masked eax and the 0x5C8BC0 write.",
+    "observables": [
+     "eax vs retail (ret_mask 0xFFFFFFFF)",
+     "guest memory write to 0x5C8BC0 vs retail"
+    ],
+    "side_effects": [
+     "stores the hInstance argument into globalData_005c8bc0"
+    ],
+    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=00400000) and eax(src=00000001,retail=10000000). ",
+    "limitations": [
+     "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
+     "x87 state is not applicable: no floating-point instruction in the retail body."
+    ],
+    "notes": "Body returns the handle it stores, matching retail at 0x0048F0D0.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "AppContext_SethWnd",
@@ -74010,8 +74033,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "798734b86",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_AppContext_SethWnd.py::test_AppContext_SethWnd_returns_the_handle_it_stores",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x0048F0E0. Retail bytes are `mov eax,[esp+4]; mov [0x5C8BC4],eax; ret`: the callee stores the first argument in the global slot and returns it in eax, so eax is the first argument, not a status code.",
+    "fixture_provenance": "Two cases in the dedicated test pass non-zero handles that follow the argument (0x00ABCDEF, 0x00123456). h.check runs the C11 body and the recompiled guest from the same state, then the retail oracle with the same argument, and asserts masked eax plus the 0x5C8BC4 slot write.",
+    "observables": [
+     "eax vs retail (ret_mask 0xFFFFFFFF, mask actually applied in the detail: eax(mask=FFFFFFFF,...))",
+     "guest memory write to 0x5C8BC4 vs retail"
+    ],
+    "side_effects": [
+     "stores the hWnd argument into globalData_005c8bc4"
+    ],
+    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=00ABCDEF) and eax(src=00000001,retail=00123456). ",
+    "limitations": [
+     "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
+     "x87 state is not applicable: no floating-point instruction in the retail body."
+    ],
+    "notes": "Retail `mov eax,[esp+4]; mov [0x5C8BC4],eax; ret` and the C11 body (store then `return hWnd;`) agree on both the stored slot and eax. The old test for this function passed hWnd=0, which the broken `return 0` matched; the new fixtures use non-zero, argument-following handles.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "AppContext_SetFileSysCfg",
@@ -74622,8 +74668,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "798734b86",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_AppContext_SetActiveCallback.py::test_AppContext_SetActiveCallback_returns_the_first_argument",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x0048F180. Retail bytes are `mov eax,[esp+4]; mov ecx,[esp+8]; mov [0x5C8C18],eax; mov [0x5C8C1C],ecx; ret`: eax keeps the first argument and the second goes to ecx and to 0x5C8C1C, so eax is the first argument.",
+    "fixture_provenance": "Two cases pass distinct non-zero argument pairs whose eax values differ (0x1111AAAA/0x2222BBBB and 7/9). Because the two arguments differ, returning the second argument is detectable; the test asserts masked eax and both slot writes (0x5C8C18, 0x5C8C1C).",
+    "observables": [
+     "eax vs retail (ret_mask 0xFFFFFFFF)",
+     "guest memory writes to 0x5C8C18 and 0x5C8C1C vs retail"
+    ],
+    "side_effects": [
+     "stores the two arguments into globalData_005c8c18 and globalData_005c8c1c"
+    ],
+    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=2222BBBB,retail=1111AAAA) and eax(src=00000009,retail=00000007) when the body returned the second argument. ",
+    "limitations": [
+     "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
+     "x87 state is not applicable: no floating-point instruction in the retail body."
+    ],
+    "notes": "Checked explicitly that eax is the first argument, not the second: retail loads eax from [esp+4] before ecx from [esp+8] and never reloads eax, and the mutation that returns param2 fails both cases.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "AppContext_IsDebugged",
@@ -75275,8 +75344,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "798734b86",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_AppContext_SetPlayIntro.py::test_AppContext_SetPlayIntro_returns_the_flag_it_stores",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x0048F210. Retail stores the first argument into 0x5C8C08 and returns it in eax.",
+    "fixture_provenance": "Two cases with non-zero, argument-following flags (0x1234ABCD and 3) so a `return 0` body cannot match retail; the test asserts masked eax and the 0x5C8C08 write.",
+    "observables": [
+     "eax vs retail (ret_mask 0xFFFFFFFF)",
+     "guest memory write to 0x5C8C08 vs retail"
+    ],
+    "side_effects": [
+     "stores the flag argument into globalData_005c8c08"
+    ],
+    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=1234ABCD) and eax(src=00000001,retail=00000003). ",
+    "limitations": [
+     "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
+     "x87 state is not applicable: no floating-point instruction in the retail body."
+    ],
+    "notes": "Body returns the flag it stores, matching the retail `mov [0x5C8C08],eax`-style store-and-return at 0x0048F210.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "AppContext_GetPlayIntro",
@@ -113167,8 +113259,31 @@
     }
    ],
    "reasons": [],
-   "manual_review": null,
-   "status": "INSUFFICIENT_EVIDENCE"
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
+    "review_commit": "798734b86",
+    "reviewed_at": "2026-12-22",
+    "test_node": "tests/native/test_BoneObj_SetRoot.py::test_BoneObj_SetRoot_returns_the_matrix_argument",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004D38A0. Retail bytes are `mov eax,[esp+4]; mov ecx,[esp+8]; mov [0xA538EC],eax; mov [0xA538E8],ecx; ret`: the stores are crossed relative to the globals but eax returns the first argument (the matrix), not the second (the quat).",
+    "fixture_provenance": "Two cases pass distinct non-zero pairs (0x03000010/0x03000040 and 0x04000010/0x04000080) so first-vs-second argument is distinguishable; the test asserts masked eax and both slot writes (0xA538EC, 0xA538E8).",
+    "observables": [
+     "eax vs retail (ret_mask 0xFFFFFFFF)",
+     "guest memory writes to 0xA538EC and 0xA538E8 vs retail"
+    ],
+    "side_effects": [
+     "stores the matrix argument into 0xA538EC and the quat argument into 0xA538E8"
+    ],
+    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=03000040,retail=03000010) and eax(src=04000080,retail=04000010) when the body returned the quat. ",
+    "limitations": [
+     "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
+     "x87 state is not applicable: no floating-point instruction in the retail body."
+    ],
+    "notes": "Checked explicitly that eax is the first argument: retail's eax load precedes the two stores and is not rewritten, so the crossed stores do not make the second argument the return value.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "BoneObj_GetRoot",
