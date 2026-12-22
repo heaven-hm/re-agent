@@ -153,6 +153,26 @@ def _modelled_setup(name, rng):
             switch_obj: bytes(0x1C4) + bytes(2) + bytes(2) + _u32(0x1111) + bytes(0x5B),
         }
         return (switch_obj,), mem, {switch_obj: 0x228}
+    # Viewport_GetCurrentCamera: returns GuestViewport.camera at +0x50 of the object in the
+    # global at 0x00A5EC68. Readback: the returned pointer is the camera the fixture seeded.
+    if name == "Viewport_GetCurrentCamera":
+        viewport, camera = 0x00C20000, 0x00C20100
+        mem = {
+            0x00A5EC68: _u32(viewport),
+            viewport: bytes(0x50) + _u32(camera) + bytes(0x40),
+        }
+        return (), mem, {}
+    # Direct3D_RemoveCallback: walks the list whose head is at *param2 ({next +0x0, key +0x4})
+    # and unlinks the entry whose key matches. Two entries with different keys, so unlinking
+    # the wrong one leaves the head unchanged; the watch covers the slot and both nodes.
+    if name == "Direct3D_RemoveCallback":
+        slot, first, second = 0x00C21000, 0x00C21100, 0x00C21200
+        mem = {
+            slot: _u32(first),
+            first: _u32(second) + _u32(7),
+            second: _u32(0) + _u32(9),
+        }
+        return (7, slot), mem, {slot: 4, first: 8, second: 8}
     # Sprite_SetFixed: GuestSpriteFrame is 0x24 bytes, so with nframes = 1 the body ORs
     # FRAME_FIXED (0x10000) into frame[1].flags at frames+0x28. The offset was read off a
     # byte-level before/after probe of both executions, not assumed: the first fixture
@@ -203,6 +223,82 @@ def _modelled_setup(name, rng):
             second: _u32(0x2222) + _u32(0x20) + _u32(1) + _u32(0) + _u32(0),
         }
         return (first, 0x1111), mem, {}
+    # Direct3D_ResetLists: each of the four `globalData_...` names is a *pointer-valued*
+    # global (the macro reads g_mem+addr), so the body stores 0xffffffff at base+4 of the
+    # pointer each one holds. Every base is distinct and its +0 and +4 words are seeded, so
+    # a write to the wrong ring, or a write to the pointer slot instead of through it, is
+    # visible.
+    if name == "Direct3D_ResetLists":
+        bases = [0x00C2A000, 0x00C2A100, 0x00C2A200, 0x00C2A300]
+        mem = {}
+        for i, (slot, base) in enumerate(zip((0x00BCAD7C, 0x00BCADAC, 0x00BCADC4, 0x00BCADE8), bases)):
+            mem[slot] = _u32(base)
+            mem[base] = _u32(0x2000 + i) + _u32(0x3000 + i) + _u32(0x4000 + i)
+        watch = {base: 8 for base in bases}
+        return (), mem, watch
+    # GlobalLightKeyframe_Delete: the holder pointer is read at keyframe+0x14 and 0xff7fffff
+    # (a float bit pattern, not -0.0) is stored at that holder's +0x194.
+    if name == "GlobalLightKeyframe_Delete":
+        keyframe, holder = 0x00C22000, 0x00C22100
+        mem = {
+            keyframe: bytes(0x14) + _u32(holder) + bytes(0x8),
+            holder: bytes(0x194) + _u32(0x12345678) + bytes(0x4),
+        }
+        return (keyframe,), mem, {holder + 0x194: 4}
+    # TransparencyList_Start: the frame record is the dword at node+0x0C, and the four
+    # globals at 0x00A84620 are combinations of that record's +0x6C..+0x78 fields. Each
+    # field is a different sentinel so a wrong offset changes a watched dword:
+    # 0x20 = 0x20+0x30, 0x24 = 0x30 + 0x2*8, 0x2c = frame+0x70, 0x30 = frame+0x6C.
+    if name == "TransparencyList_Start":
+        node, frame = 0x00C28000, 0x00C28200
+        mem = {
+            node: bytes(0xC) + _u32(frame) + bytes(0x8),
+            frame: bytes(0x6C) + _u32(0x2) + _u32(0x10) + _u32(0x20) + _u32(0x30),
+        }
+        return (node,), mem, {0x00A84620: 0x14}
+    # Qvm_PushAddress: decrements sp and tsp, writes QVM_ADDRESS (5) to types[tsp] and the
+    # value to stack[sp]. Both stacks are seeded with sentinels at the slots the body should
+    # not touch, so an off-by-one in either index changes a watched dword.
+    if name == "Qvm_PushAddress":
+        qvm, stack, types = 0x00C29000, 0x00C29100, 0x00C29200
+        mem = {
+            qvm: bytes(4) + _u32(0x400) + _u32(0x400) + _u32(0x400) + _u32(0)
+                 + _u32(0x14) + _u32(3) + _u32(2) + _u32(0)
+                 + _u32(stack) + _u32(types) + bytes(0x10),
+            stack: _u32(0x11111111) + _u32(0x22222222) + _u32(0x33333333),
+            types: _u32(0x44444444) + _u32(0x55555555) + _u32(0x66666666),
+        }
+        return (qvm, 0x0CAFE), mem, {stack: 0xC, types: 0xC, qvm + 0x18: 8}
+    # RenderQueue_Add: 0x00BCABE4 holds the ring base, so the node takes the previous head
+    # at base+queue*0xc and then becomes that head. The stride and the order are separate
+    # watched dwords, so a mutation of either changes one of them.
+    if name == "RenderQueue_Add":
+        queue, base, node, old_head = 2, 0x00C23000, 0x00C23100, 0x00C23200
+        head_slot = base + queue * 0xC
+        mem = {
+            0x00BCABE4: _u32(base),
+            head_slot: _u32(old_head),
+            node: _u32(0x11111111),
+        }
+        return (queue, node), mem, {head_slot: 4, node: 4}
+    # Param32_Copy: writes the dword at *uintPtr through the caller's pointer-to-pointer.
+    # The slot holds the target, so a mutation that stores into the slot rather than through
+    # it leaves the target's sentinel in place and changes a watched slot.
+    if name == "Param32_Copy":
+        source, slot, target = 0x00C24000, 0x00C24100, 0x00C24200
+        mem = {source: _u32(0xA5A5A5A5), slot: _u32(target), target: _u32(0x11111111)}
+        return (source, slot), mem, {target: 4, slot: 4}
+    # ParamBool8_Copy: an 8-bit store into the dword at *(*dst). The three bytes after it
+    # are seeded non-zero, so a 32-bit-store mutant passes a naive readback and fails the
+    # watched window.
+    if name == "ParamBool8_Copy":
+        field, slot, target = 0x00C25000, 0x00C25100, 0x00C25200
+        mem = {
+            field: bytes([0x5A]) + _u32(0xAAAAAAAA),
+            slot: _u32(target),
+            target: _u32(0x11111111),
+        }
+        return (field, slot), mem, {target: 4}
     return None
 
 

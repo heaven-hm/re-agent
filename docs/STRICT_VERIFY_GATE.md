@@ -450,6 +450,59 @@ above output that read like an ordinary failure list. Read the build's last line
 reading a single test result, and chain the steps so a non-zero build exit stops the test
 step from running against a stale binary at all.
 
+### When a case is green and the readback disagrees: probe both sides
+
+The readback tells you the effect is missing; it does not tell you whose fault that is.
+The pair that does:
+
+1. **Seed, call, read the stored value back** and compare it with what the fixture seeded.
+   If the readback disagrees, the case is green for a reason other than the effect.
+2. **Probe both executions** -- the C11 body and the oracle -- byte by byte, before and
+   after the call, and compare *where each side wrote*.
+
+The probe result says which of two things happened, and they need different responses:
+
+| Probe result | Meaning | Response |
+| --- | --- | --- |
+| Both sides write at an offset the fixture does not watch | wrong fixture offset | fix the fixture (`Sprite_SetFixed`: watched `frames+0x24`, both sides wrote `frames+0x2A` because `GuestSpriteFrame` is 0x24 bytes) |
+| Neither side writes the seeded value; both write the same default | the source is never read | the fixture cannot be made to bind by watching; it needs the real construction path, or the native stays characterised (`GenericTBA_Use`: both sides wrote `0` to `useTick` and left the seeded `0xBEEF` unread, with `levelFlow` watched) |
+
+Watching more memory does not distinguish these: in both cases the watch already covers the
+field the source says is written. Only the probe separates a fixture that looks in the wrong
+place from a source the native never consumes.
+
+### `globalData_X` is the value stored at X, so any arithmetic on it is a pointer
+
+Three natives in this batch faulted `signal_10` with every field the body reads apparently
+seeded. Two of the three were the fixture's fault, and the shape is worth recognising because
+the source text hides it: `src/globals.h` defines every `globalData_...` name as a load from
+guest memory, so `globalData_00bcade8 + 4` is not "the field four bytes past a known address"
+-- it is *the dword at that address, used as an address, plus four*.
+
+| C text | What it is | What the fixture must seed |
+| --- | --- | --- |
+| `_globalData_00a84620` | the dword at that guest address | nothing; the body writes the field itself |
+| `globalData_00a84630` | also a load, but the body only writes it | the field |
+| `globalData_00bcade8 + 4` | a *pointer* loaded from that address, plus 4 | the base pointer at `0x00BCADE8`, then the target at `base+4` |
+| `globalData_00bcabe4 + queue * 0xc` | the ring base pointer plus a stride | the base at `0x00BCABE4`, the head at `base+queue*0xc` |
+
+Left unseeded, the slot still holds the fixture's sentinel, so the store lands at guest
+address `0x1004`: an unmapped page, which is where the `signal_10` came from. The fixture
+looks complete -- every named field has a sentinel -- and the fault reads like a body defect.
+`Direct3D_ResetLists` and `RenderQueue_Add` both resolved to `IDENTICAL` once each base
+pointer was seeded, and both then held two mutations (value and stride/offset).
+
+The third fault was the mirror error, and it is in the body text itself: `igi_guest_addr(igi_ptr(p))`
+is a round trip that returns `p`, not a dereference. `TransparencyList_Start` takes its frame
+record from `node + 0x0C`, so a fixture that seeds a pointer *at* `node+0x00` and leaves
+`node+0x0C` zero sends the body to `0x74` and faults. Reading the two conversions in the
+generated source -- `igi_guest_addr(((const void *)igi_ptr((uintptr_t)((x)))))` -- tells you
+which one you have before a single test run.
+
+**The rule: before blaming a body for a fault, check whether each `globalData_...` in it is
+a field or an address. A `signal_10` with every named field seeded means one of those two
+mistakes, not a misdecompiled function.**
+
 ### Four measured ways a second mutation fails to mean anything
 
 The second mutation (branch vs address) is only evidence when it can *distinguish* the
