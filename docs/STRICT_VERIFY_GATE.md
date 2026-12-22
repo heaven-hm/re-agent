@@ -48,9 +48,9 @@ hash pin and never turn a failure or blocked run into a pass.
 ## 3. Checks
 
 Core legs (counted in the verdict): `exe_identity`, `igi1_build`,
-`tree_sources`, `manifests`, `registration`, `differential`. Specialist
-availability (`qvm`, `ilff`) is reported in its own section and is not folded
-into the passed count.
+`tree_sources`, `manifests`, `registration`, `manifest_retail_evidence`,
+`differential`. Specialist availability (`qvm`, `ilff`) is reported in its own
+section and is not folded into the passed count.
 
 - **exe_identity** — locate the retail exe (`IGI_EXE`, `IGI_DIR`/`IGI_PATH`,
   `~/Downloads/IGI/IGI.EXE`, `gamedata/`, `build/CMakeCache.txt`) and hash it
@@ -63,7 +63,26 @@ into the passed count.
   addresses/names, and duplicate addresses across the union (dedup, issue #38).
 - **registration** — every manifest row must have either a dedicated
   `tests/native/test_<Name>.py` file or an existing parametric batch loader
-  (`MANIFEST_LOADERS`). Rows with neither are `FAIL`.
+  (`MANIFEST_LOADERS`). Rows with neither are `FAIL`. This leg counts test
+  wiring only: its evidence carries `count_kind:
+  registration(test wiring only)` and `registration_count`, and it is never an
+  oracle-backed inventory figure.
+- **manifest_retail_evidence** — every verified-manifest entry must have at
+  least one **passing US retail x86-vs-C11 comparison recorded by the harness**
+  (`build/reports/diff_function_coverage.json`, written by `tests/conftest.py`
+  from the `Harness.check`/`UnicornOracle` path), or be explicitly recorded
+  `BLOCKED` with a reason in `docs/US_VERIFIED_BLOCKED.md`. An entry with
+  neither is a hard `FAIL`; a `BLOCKED` entry is excluded from the verified
+  count and leaves the leg `BLOCKED`; when the ledger is missing or predates
+  the run the leg is `BLOCKED` (evidence has to be recorded by this run, never
+  quoted from an older artifact). Its evidence
+  carries `count_kind: retail_differential` and `verified_count`, kept in
+  separate labelled fields from the registration count so a registration number
+  can never be quoted as oracle-backed coverage. This closes the reachable
+  false positive where `manifests` and `registration` were green while an entry
+  had no retail comparison at all; `tests/test_igi_verify_gate.py` proves it
+  with a negative test that drives a green differential leg with an unbacked
+  entry and asserts exit 1.
 - **differential** — with exe + `igi1` available, run the real pytest suite
   (default `tests/`; or `--pytest-targets`) and parse JUnit + the conftest JSON
   ledgers. Failures/errors → `FAIL`; unexpected skips → `BLOCKED` (skips are not
@@ -369,7 +388,7 @@ SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`:
 
 ```
 $ python3 -m pytest tests/ -q
-7237 passed, 1478 skipped, 17 subtests passed in 667.84s
+7249 passed, 1477 skipped, 17 subtests passed
 ```
 
 No failures. The 1478 skips are fixture/engine-state blocks, not passes: 833
@@ -398,6 +417,26 @@ count.
 
 `fault` (199) is a synthetic-input src-phase fault bucket, distinct from
 `mismatch` (0); it is not counted as verified anywhere.
+
+Live gate on this tree (`IGI_EXE=~/Downloads/IGI/IGI.EXE python3
+tools/igi_verify.py --strict`, exit 2):
+
+```
+[PASS] exe_identity | igi1_build | tree_sources | manifests | registration
+[PASS] manifest_retail_evidence  183/183 verified-manifest entries carry at
+       least one passing US retail x86-vs-C11 comparison recorded in
+       build/reports/diff_function_coverage.json
+[PASS] kuna_evidence (STATIC only)
+[BLOCKED] differential  7249 passed, 1477 skipped/blocked
+counts: 7 passed, 0 failed, 1 blocked (of 8 core checks)
+```
+
+The overall verdict stays BLOCKED, not PASS, because 1477 differential cases
+are fixture/engine-state skips and this branch's policy is that a skip is never
+a pass. That is pre-existing behaviour of the differential leg on the full
+suite, unchanged here; the per-entry retail evidence leg above is the new
+guarantee that no manifest entry is counted verified without a recorded
+comparison.
 
 ### VirModel record-stride regression and VirModel_Add status
 
