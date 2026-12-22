@@ -61,6 +61,10 @@ dist
 
 *.csv
 *.txt
+# ...except the gate's own registries: a rule that reads a data file must not ship
+# without it. tools/ret_mask_holds.txt was force-added for the same reason, and
+# tools/zero_argument_held_natives.txt was silently ignored on its first commit.
+!tools/*.txt
 /bench
 *.log
 /logs
