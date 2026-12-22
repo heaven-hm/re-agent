@@ -1,0 +1,33 @@
+# Cases that are declared non-terminating under synthetic input.
+#
+# A differential case whose retail body waits on state a synthetic fixture cannot
+# advance burns its watchdog budget on every suite run. Declaring it here means
+# the harness skips it immediately with this reason, counted separately as
+# `declared-non-terminating` so it can never inflate a pass count -- and every
+# entry must resolve to a BLOCKED record, so a hang cannot be declared without a
+# record that says why it hangs and how to reproduce it.
+#
+# Format: one case per line, fields separated by " | "
+#   Name | 0xADDRESS | what the retail body waits on | Repro: <command> | <blocked record path>
+# The reason is mechanical: the loop operand the retail body re-reads, or the
+# callee it blocks in. Regenerate it with tools/gen_declared_non_terminating.py.
+
+Flow_DeleteHandler | 0x00402740 | no loop; blocks inside the call to 0x0048F180 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/Flow_DeleteHandler-1]" -q | docs/US_VERIFIED_BLOCKED.md#Flow_DeleteHandler
+Config_Write | 0x00405BD0 | loops on `mov eax, dword ptr [0xbc2380]` (reads [+0xbc2380]) | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[config/Config_Write-1]" -q | docs/US_VERIFIED_BLOCKED.md#Config_Write
+MenuManager_CollectItems | 0x004187F0 | no loop; blocks inside the call to 0x00418840 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuManager_CollectItems-1]" -q | docs/US_VERIFIED_BLOCKED.md#MenuManager_CollectItems
+File_Exists | 0x004B1FC0 | no loop; blocks inside the call to 0x004B1510 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/File_Exists-1]" -q | docs/US_VERIFIED_BLOCKED.md#File_Exists
+Script_PushWarningLevel | 0x004B8980 | no loop; blocks inside the call to 0x004B8970 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Script_PushWarningLevel-1]" -q | docs/US_VERIFIED_BLOCKED.md#Script_PushWarningLevel
+Qvm_OpNotImplemented | 0x004BC950 | loops on `mov eax, dword ptr [edi + 0x28]` (reads [edi+0x28]) | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpNotImplemented-1]" -q | docs/US_VERIFIED_BLOCKED.md#Qvm_OpNotImplemented
+Qvm_OpPop | 0x004BD860 | no loop; blocks inside the call to 0x004BCCC0 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/Qvm_OpPop-1]" -q | docs/US_VERIFIED_BLOCKED.md#Qvm_OpPop
+DynCube_GetTree | 0x004C7290 | no loop and no call | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[object/DynCube_GetTree-1]" -q | docs/US_VERIFIED_BLOCKED.md#DynCube_GetTree
+BoneObj_DeleteBlendNodeBranch | 0x004D3440 | no loop; blocks inside the call to 0x004D3720 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/BoneObj_DeleteBlendNodeBranch-1]" -q | docs/US_VERIFIED_BLOCKED.md#BoneObj_DeleteBlendNodeBranch
+ParamString16_Parse | 0x004F0350 | no loop; blocks inside the call to 0x004F1C20 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamString16_Parse-1]" -q | docs/US_VERIFIED_BLOCKED.md#ParamString16_Parse
+Vehicle_CreateHandler | 0x004F4160 | no loop; blocks inside the call to 0x004AF7B0 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_CreateHandler-1]" -q | docs/US_VERIFIED_BLOCKED.md#Vehicle_CreateHandler
+Vehicle_DeleteHandler | 0x004F4170 | no loop; blocks inside the call to 0x004AF7B0 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_DeleteHandler-1]" -q | docs/US_VERIFIED_BLOCKED.md#Vehicle_DeleteHandler
+Vehicle_RunHandler | 0x004F4180 | no loop; blocks inside the call to 0x004AF7B0 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_RunHandler-1]" -q | docs/US_VERIFIED_BLOCKED.md#Vehicle_RunHandler
+Vehicle_Close | 0x004F45B0 | no loop; blocks inside the call to 0x00401A20 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[vehicle/Vehicle_Close-1]" -q | docs/US_VERIFIED_BLOCKED.md#Vehicle_Close
+Graph_GetNodeSize | 0x004F94D0 | loops on `cmp dx, word ptr [eax]` (reads [eax+0x0]) | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_GetNodeSize-1]" -q | docs/US_VERIFIED_BLOCKED.md#Graph_GetNodeSize
+Graph_ClearNodes | 0x004F96E0 | loops on `mov edi, dword ptr [esi + 0x6c]` (reads [esi+0x6c]) | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[graph/Graph_ClearNodes-1]" -q | docs/US_VERIFIED_BLOCKED.md#Graph_ClearNodes
+PhysicsObj_CreateHandler | 0x004FB290 | no loop; blocks inside the call to 0x004AF7B0 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_CreateHandler-1]" -q | docs/US_VERIFIED_BLOCKED.md#PhysicsObj_CreateHandler
+PhysicsObj_DeleteHandler | 0x004FB2A0 | no loop; blocks inside the call to 0x004AF7B0 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_DeleteHandler-1]" -q | docs/US_VERIFIED_BLOCKED.md#PhysicsObj_DeleteHandler
+PhysicsObj_RunHandler | 0x004FB2B0 | no loop; blocks inside the call to 0x004AF7B0 | Repro: python3 -m pytest "tests/test_all_active_functions.py::test_function_matches_retail_x86[physics/PhysicsObj_RunHandler-1]" -q | docs/US_VERIFIED_BLOCKED.md#PhysicsObj_RunHandler
