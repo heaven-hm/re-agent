@@ -11,6 +11,7 @@ Verifies that src/ and symbols/ describe the same set of functions:
 
 Exit status is non-zero when a check fails.
 """
+import argparse
 import re
 import sys
 from collections import Counter
@@ -133,8 +134,16 @@ def load_symbols(path: Path):
     return symbols
 
 
-def main() -> int:
-    root = Path(__file__).resolve().parent.parent
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Reconstructed source-tree consistency check")
+    parser.add_argument(
+        "--root", default=None,
+        help=("Repository root to check (default: the tree this script lives in). The strict "
+              "gate passes the tree under review explicitly, because the gate itself runs "
+              "from the base branch's tree and must judge the pull request, not itself."),
+    )
+    args = parser.parse_args(argv)
+    root = Path(args.root).resolve() if args.root else Path(__file__).resolve().parent.parent
     sources = sorted((root / "src").glob("*/*.c"))
     if not sources:
         print("no sources found under src/", file=sys.stderr)

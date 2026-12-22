@@ -26,6 +26,65 @@ except ImportError:
     UnicornOracle = None
 
 WATCH = 256   # bytes compared at the start of every pointer-argument buffer
+PAGE = 0x1000
+# Pages of extra window compared on either side of every registered buffer. The
+# buffer comparison alone cannot see a write that lands just past a buffer, which
+# is exactly where an 8-byte store into a 4-byte slot puts its clobber.
+EFFECT_WINDOW_PAGES = 0
+
+
+def effect_mismatches(*, regions: dict[int, bytes], src_before_pages: dict[int, bytes],
+                      src_after_pages: dict[int, bytes], oracle_after_pages: dict[int, bytes],
+                      page_size: int = PAGE) -> list[str]:
+    """Compare the *effects* of the C11 run and the retail run inside the window.
+
+    State cannot be compared directly: the C11 side's heap holds allocator
+    metadata and earlier allocations, while the oracle starts from a fresh image
+    with the buffers written in and zeroes elsewhere. So a byte is only compared
+    when one of the two runs changed it from its own pre-call value; then the two
+    runs must agree on what it became. Untouched differences between the two heaps
+    are ignored, which is why this is noise-free.
+
+    Returns a list of human-readable mismatches; an empty list means the effects
+    agree.
+    """
+    problems: list[str] = []
+    for page, oracle_after in oracle_after_pages.items():
+        src_before = src_before_pages.get(page)
+        src_after = src_after_pages.get(page)
+        if src_before is None or src_after is None:
+            continue
+        if src_after == oracle_after:
+            continue      # fast path: identical pages cannot disagree
+        oracle_before = bytearray(oracle_after)
+        for addr, data in regions.items():
+            if page <= addr and addr + len(data) <= page + page_size:
+                oracle_before[addr - page:addr - page + len(data)] = data
+        for offset in range(page_size):
+            retail_changed = oracle_after[offset] != oracle_before[offset]
+            src_changed = src_after[offset] != src_before[offset]
+            if not (retail_changed or src_changed):
+                continue
+            if src_after[offset] == oracle_after[offset]:
+                continue
+            problems.append(
+                f"out-of-region effect @{page + offset:08X}: "
+                f"src {src_before[offset]:02x}->{src_after[offset]:02x}, "
+                f"retail {oracle_before[offset]:02x}->{oracle_after[offset]:02x}"
+            )
+    return problems
+
+
+def window_pages(regions: dict[int, bytes], *, page_size: int = PAGE,
+                 pages_either_side: int = EFFECT_WINDOW_PAGES) -> list[int]:
+    """Pages to snapshot: the buffers' own pages, extended by the window."""
+    pages: set[int] = set()
+    for addr, data in regions.items():
+        lo = (addr - pages_either_side * page_size) & ~(page_size - 1)
+        hi = (addr + len(data) + pages_either_side * page_size + page_size - 1) & ~(page_size - 1)
+        pages.update(range(lo, hi, page_size))
+    return sorted(pages)
+
 
 
 class WatchdogTripped(RuntimeError):
@@ -116,6 +175,20 @@ class Harness:
 
     def check(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
               ptr_args=None, setup=None, ret_mask=None):
+        """Compare the C11 native with US retail for this call.
+
+        Registered buffers are compared directly. Beyond them, the pages around
+        every buffer are compared by *effect*: a byte is checked only when one of
+        the two runs changed it from its own pre-call value, so a write that lands
+        just past a buffer is caught while the two starting heaps (the C11 side's
+        live heap versus the oracle's zeroed pages) are never compared as state.
+
+        Limitation: the retail oracle lazily backs an unmapped access with zero
+        pages and returns UNSUPPORTED ("touched unmodelled memory"), so a write
+        outside the loaded image can never be verified here - the oracle refuses
+        rather than passing. For a function that reaches such memory, the whole-
+        heap diff leg (`emu.diff`) is the stronger evidence for memory effects.
+        """
         """name: function name or address. args may contain results of alloc().
         mem:   {guest_addr: bytes} written to both sides before the call (globals!).
         watch: {guest_addr: length} extra regions compared afterwards.
@@ -148,6 +221,8 @@ class Harness:
             regions[addr] = data
         for addr, length in (watch or {}).items():
             regions.setdefault(addr, emu.read(addr, length))
+        window = window_pages(regions)
+        src_before_pages = {p: emu.read(p, PAGE) for p in window}
         if all_fakes_active:
             res = emu.diff(fn, *args, ret_mask=mask)
             _reject_watchdog_trip(emu, fn.name, res)
@@ -161,10 +236,12 @@ class Harness:
                 pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")
             assert res.status == "IDENTICAL", f"src execution failed: {res}"
         src_mem = {a: emu.read(a, len(d)) for a, d in regions.items()}
+        src_after_pages = {p: emu.read(p, PAGE) for p in window}
         src_calls = emu.calls(1)
         emu.unfake()
 
-        ref, ref_mem = self.oracle.run(fn.addr, list(args), regions, mask, fakes)
+        oracle_pages: dict[int, bytes] = {}
+        ref, ref_mem = self.oracle.run(fn.addr, list(args), regions, mask, fakes, oracle_pages)
         if ref.status != "OK":
             pytest.skip(f"Unicorn oracle: {ref.status} {ref.detail}")
         if check_eax:
@@ -176,6 +253,11 @@ class Harness:
         for a in regions:
             assert src_mem[a] == ref_mem[a], f"memory @{a:08X} differs\\n src={src_mem[a].hex()}\\n x86={ref_mem[a].hex()}"
         assert src_calls == ref.calls, f"faked-call log differs\\n src={src_calls}\\n x86={ref.calls}"
+        effects = effect_mismatches(
+            regions=regions, src_before_pages=src_before_pages,
+            src_after_pages=src_after_pages, oracle_after_pages=oracle_pages,
+        )
+        assert not effects, "memory effects differ outside the buffers:\\n " + "\\n ".join(effects[:5])
         # Expose the retail x86 oracle's ABI-masked return so tests can assert it.
         return dataclasses.replace(res, oracle_eax=ref.eax)
 
