@@ -5,7 +5,7 @@ runtime-executed functions in the 1694-function active native
 inventory (1441 carry retail oracle evidence).
 
 - Reviewer: Particle-1 (AI agent, Capy) - independent review lane
-- Reviewed PR commit: `d45a0e1ae`
+- Reviewed PR commit: `338754ced`
 - Review base commit: `d03c23603`
 - Retail executable SHA-256: `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 
@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 56 |
-| - oracle bucket | 56 |
+| VERIFIED (total) | 57 |
+| - oracle bucket | 57 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1473 |
 | - oracle bucket | 1406 |
@@ -48,11 +48,11 @@ retail-derived fixture built for a function that used to fault):
 | NOT_REVIEWED | 0 |
 | REVIEW_FAILED | 0 |
 
-Oracle bucket (1462 retail-evidenced functions):
+Oracle bucket (1463 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 56 |
+| VERIFIED | 57 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1406 |
 | BLOCKED | 0 |
@@ -747,6 +747,18 @@ Oracle bucket (1462 retail-evidenced functions):
 - Limitations: The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.; The global is written before the return, so a fault between the two is not observable; retail has the same order.
 - Notes: Retail stores the raw argument value, not a dereference: 0x00936274 holds the code pointer. Error_SetUnusedHandler's recovered signature takes a void pointer but the body round-trips it through igi_guest_addr(igi_ptr(x)), which yields the same address, so the stored value matches retail.
 
+### `Expr_IsUnary` @ `0x004BA340`
+
+- Source: `src/script/Expr_IsUnary.c`
+- Test: `tests/native/test_Expr_IsUnary.py::test_Expr_IsUnary`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004BA340 with the same argument. Read from the binary: `mov eax,[esp+4]; add eax,-3; cmp eax,0x11; ja 0x4ba361; xor ecx,ecx; mov cl,byte [eax+0x4ba36c]; jmp [ecx*4+0x4ba364]`, with 0x004BA35B `mov eax,1; ret` and 0x004BA361 `xor eax,eax; ret`. The reviewer decoded both tables from the image: the 18-byte selector table at 0x004BA36C reads 00 00 01 01 01 01 01 01 01 01 00 01 01 01 01 01 01 00 and the dword table at 0x004BA364 holds exactly two targets, [0]=0x004BA35B and [1]=0x004BA361. Selector 0 appears at indices 0, 1, 10 and 17, i.e. opcodes 3, 4, 0x0D and 0x14; opcodes 0..2 underflow the `add eax,-3` and opcodes 0x15+ are `ja` on the unsigned compare, both to xor eax,eax.
+- Fixture provenance: tests/native/test_Expr_IsUnary.py sweeps 68 inputs — the whole low range 0..0x3F plus 0x7FFFFFFF, 0x80000000 and 0xFFFFFFFF — through h.check and asserts eax == 1 exactly for {3,4,0x0D,0x14}. That covers both table edges in both directions: 0x13 in range but not unary, 0x14 in range and unary (the last selector slot), 0x15 out of range via `ja`, 0..2 underflowing the subtract, and the 32-bit extremes where `add eax,-3` wraps. The test skips when the native is absent from the active table, which is why its green result before this PR proved nothing: the native was rejected, so no case ran.
+- Observables compared: eax vs retail (ret_mask 0xFFFFFFFF) across 68 opcode inputs, covering the four unary opcodes, both edges of the table (0x14 in range, 0x15 out), the underflow range 0..2, and the 32-bit extremes
+- Side effects: none: no memory writes, no callees
+- Test result: 1 passed (68 compared cases) on a from-scratch build of fix/takes-func-ptr-comments at 338754ced, where the native is active for the first time — the reviewer confirmed `"Expr_IsUnary"` in build/gen/src_dispatch.c and 44 takes-func-ptr rejections in build/gen/src_native_rejections.json, matching the audit's 1694->1695 and 45->44. The activation was reproduced at the scan itself, on the PARSED body the bridge actually scans (hook line stripped): the old raw-token scan returns 'Expr_Precedence' from the comment on line 22 and the new one returns None, so the comment alone was what held this native out. Two mutations, mutant text re-read on disk and the native still active in build/gen/src_dispatch.c after each build: dropping `case 0x14:` fails with eax(mask=FFFFFFFF,src=00000000,retail=00000001) — the in-range upper boundary where retail returns 1 — and adding `case 0x15:` fails at the out-of-range boundary, where retail returns 0. Both boundaries are therefore pinned by the test, not by the table.
+- Limitations: EFLAGS are not compared, and this is a real limitation rather than a formality: retail leaves the flags of `cmp eax,0x11` and the C switch need not reproduce them, so a caller that consumed flags after this call would be unverified. No caller in this tree does, and the harness does not compare flags anywhere, so the record is defensible — but the limitation is inherent to the evidence model, not dissolved by this function's shape.; The jump-table bytes were read from the image (the authoritative source per AGENTS.md section 2), not from a runtime trace. A trace would corroborate the image rather than supersede it, so this is a corroboration gap, not an evidence gap.
+- Notes: Every claim in the draft held when checked at the address, including the two things that are easy to get wrong from a written note: the selector table is 18 bytes while the dword table has only two entries (a read from the wrong base still yields four plausible opcodes), and the C switch on the unsigned value agrees with `add eax,-3` wrapping for the 32-bit extremes. The activation is legitimate: the rule change strips comments and string literals before the function-pointer scan and is accompanied by a measured activation audit (1694->1695, 45->44), and nothing else in the diff relaxes a check. Self-correction worth recording: my first reproduction of the old scan ran on the whole file and matched 'Expr_IsUnary' in the header comment and the rt_native_method_enter string; the bridge scans the PARSED body with the hook line stripped, where the only remaining hit is 'Expr_Precedence' in the comment — so the draft's attribution is right and my first measurement was of the wrong text.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -849,7 +861,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1462 retail-evidenced functions; only the entries
+1. Manually inspect the 1463 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

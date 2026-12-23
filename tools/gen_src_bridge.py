@@ -587,6 +587,28 @@ def body_reads_through_pointer_to_pointer(body: str) -> str | None:
     return match.group(0)[:160] if match else None
 
 
+def takes_function_pointer(body: str, known_names: set[str]) -> str | None:
+    """Return a function name the body mentions bare, i.e. as a value rather than a call.
+
+    Comments and string literals are stripped first: a body that *documents* a call used to
+    be read as taking that function's address, and the native silently left the active set
+    (a comment mentioning `TaskEvent_Free` was rejected at
+    dependency-pruning/takes-func-ptr). A name followed by `(` is a direct call and passes;
+    a bare name in code is a function pointer and is rejected.
+    """
+    code = re.sub(
+        r"/\*.*?\*/|//[^\n]*|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'",
+        " ", body, flags=re.S,
+    )
+    for match in re.finditer(r"\b([A-Za-z_]\w*)\b", code):
+        token = match.group(1)
+        if token not in known_names:
+            continue
+        if not code[match.end():].lstrip().startswith("("):
+            return token
+    return None
+
+
 def body_stores_through_pointer_cast(body: str) -> str | None:
     """Return the statement when the body *stores* through a pointer-to-pointer cast.
 
@@ -1163,14 +1185,7 @@ def main() -> int:
             continue
 
     def body_takes_func_ptr(body: str) -> str | None:
-        for tm in tok_re.finditer(body):
-            tok = tm.group(1)
-            if tok in parsed_by_name or tok in sym_by_name:
-                # Must be followed by '(' to be a direct call, not a function pointer value
-                rest = body[tm.end() :].lstrip()
-                if not rest.startswith("("):
-                    return tok
-        return None
+        return takes_function_pointer(body, set(parsed_by_name) | set(sym_by_name))
 
     # Filter out active functions that take function pointers first
     kept_fp_files = []
