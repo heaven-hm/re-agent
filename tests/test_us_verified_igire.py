@@ -18,6 +18,9 @@ from pathlib import Path
 import pytest
 
 from tests.harness import cstr, u32
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFESTS = (

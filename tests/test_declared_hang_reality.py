@@ -49,7 +49,6 @@ import pytest
 from tests import declared_non_terminating
 from tests.emu import Emu
 from tests.generic_sweep import load_records, seed_arguments
-
 ENABLED = os.environ.get("IGI_HANG_REALITY") == "1"
 FULL = os.environ.get("IGI_HANG_REALITY_FULL") == "1"
 BUDGET_MS = 1000
@@ -68,9 +67,12 @@ CLAIMS_HANG = re.compile(
     r"never returns|does not return|does not terminate|declared-non-terminating", re.I
 )
 
-pytestmark = pytest.mark.skipif(
-    not ENABLED, reason="reality check is opt-in: set IGI_HANG_REALITY=1 to run it"
-)
+# Needs the retail IGI.EXE and a built igi1 (exe-gated suite), and is opt-in on top of that. Both marks
+# live in one list: a second `pytestmark = ...` assignment would replace the first instead of adding to it.
+pytestmark = [
+    pytest.mark.retail,
+    pytest.mark.skipif(not ENABLED, reason="reality check is opt-in: set IGI_HANG_REALITY=1 to run it"),
+]
 
 RECORDS = load_records()
 

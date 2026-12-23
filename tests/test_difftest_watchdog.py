@@ -10,6 +10,9 @@ from __future__ import annotations
 import pytest
 
 from tests.emu import Emu
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 DEFAULT = 10000
 

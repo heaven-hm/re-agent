@@ -14,6 +14,31 @@ def h():
     return harness()
 
 
+_RETAIL_DIRS = ("tests/native/", "tests/modules/")
+
+
+def pytest_configure(config) -> None:
+    config.addinivalue_line(
+        "markers",
+        "retail: needs the retail IGI.EXE and a built igi1, so it runs only in the exe-gated suite",
+    )
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_collection_modifyitems(items) -> None:
+    """Mark everything under the differential suites as `retail`.
+
+    The exe-dependent suites are whole directories, so the mark belongs to the path rather than to
+    1,600 generated modules: the sweep is regenerated, and a marker that a regeneration drops is a
+    marker that silently stops applying. `tryfirst` because pytest's own `-m` filter runs later in
+    the same hook chain, and a mark added after that filter has no effect on selection.
+    """
+    for item in items:
+        path = str(item.fspath).replace("\\", "/")
+        if any(directory in path for directory in _RETAIL_DIRS):
+            item.add_marker(pytest.mark.retail)
+
+
 _RECORD: dict[str, dict[str, str]] = {}
 
 

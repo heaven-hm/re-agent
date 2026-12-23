@@ -147,6 +147,9 @@ def test_x87_native_matches_retail_x86(emu: Emu, oracle, addr: int, name: str, r
 # `setup`, which runs after the harness resets guest memory.
 
 import struct  # noqa: E402
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 
 def _vec3(x: float, y: float, z: float) -> bytes:

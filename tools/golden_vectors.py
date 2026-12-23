@@ -32,7 +32,18 @@ DEBT_REGISTER = "tools/golden_vector_debt.txt"
 NON_TERMINATING_REGISTRY = "tests/data/nonterminating_generic_sweep.json"
 
 REPLAYED_OBSERVABLES = frozenset({"status", "eax", "mem", "x87"})
-NOT_REPLAYED = frozenset({"esp_delta", "callee_saved_intact"})
+
+# Observables AGENTS.md section 5.1 requires that nothing on the host side reports yet: neither `igi1`'s
+# DIFF result nor the Unicorn oracle exposes a stack pointer or the callee-saved registers. They are
+# therefore allowed in a vector only in the explicit `uncompared` state with a reason recorded per case --
+# never as a number or a boolean, because a concrete value here would be a comparison nobody made. Two
+# vectors carrying `callee_saved_intact: true` were written by a recorder that assumed the answer; the
+# reader accepted them until this rule, which is the fabricated pass the whole file exists to prevent.
+UNCOMPARED_OBSERVABLES = frozenset({"esp_delta", "callee_saved_intact"})
+UNCOMPARED = "uncompared"
+
+# Kept under its old name so an out-of-tree reader does not silently stop refusing these fields.
+NOT_REPLAYED = UNCOMPARED_OBSERVABLES
 
 
 def canonical_json(obj) -> str:
@@ -281,15 +292,28 @@ def validate_vector(
                 f"only an IDENTICAL comparison is an expectation, found {expected.get('status')!r}",
                 case_id,
             )
+        uncompared_reasons = case.get("uncompared") or {}
         for name in expected:
             if name in REPLAYED_OBSERVABLES:
                 continue
-            if name in NOT_REPLAYED:
-                fail(
-                    "unreplayable",
-                    f"{name} is recorded but no host-side reader compares it; record only what can be replayed",
-                    case_id,
-                )
+            if name in UNCOMPARED_OBSERVABLES:
+                if expected[name] != UNCOMPARED:
+                    fail(
+                        "unreplayable",
+                        f"{name} carries the value {expected[name]!r}, but nothing on the host side reports "
+                        f"it; record {UNCOMPARED!r} and a reason in the case's `uncompared` map, because a "
+                        "value here is a comparison nobody made",
+                        case_id,
+                    )
+                    continue
+                reason = str(uncompared_reasons.get(name) or "").strip()
+                if not reason:
+                    fail(
+                        "uncompared",
+                        f"{name} is recorded as {UNCOMPARED!r} without a reason; an uncompared observable "
+                        "must name what would have to exist to compare it",
+                        case_id,
+                    )
                 continue
             fail("observable", f"unknown observable {name!r} in expected", case_id)
         for name in ("eflags",):
@@ -415,6 +439,27 @@ def read_debt_entries(root: Path) -> tuple[dict[str, int], dict[str, dict], list
     return ceilings, entries, problems
 
 
+def uncompared_totals(corpus: Corpus) -> dict[str, object]:
+    """How many recorded cases carry an observable nothing on the host side compares.
+
+    Printed rather than hidden: an `uncompared` field is honest, but a corpus where most cases carry two
+    of them is a corpus that compares less than its case count suggests, and the gate's report should say
+    so in the same breath as the vector count.
+    """
+    cases = 0
+    observables: dict[str, int] = {}
+    for vector in corpus.vectors.values():
+        for case in vector.cases:
+            recorded = case.get("expected") or {}
+            names = sorted(name for name in recorded if name in UNCOMPARED_OBSERVABLES)
+            if not names:
+                continue
+            cases += 1
+            for name in names:
+                observables[name] = observables.get(name, 0) + 1
+    return {"cases": cases, "observables": observables}
+
+
 def coverage(root: Path, active: set[str]) -> dict[str, object]:
     """Counts the gate prints: active natives with a vector, and the ones still in debt."""
     corpus = load_vectors(root)
@@ -426,6 +471,7 @@ def coverage(root: Path, active: set[str]) -> dict[str, object]:
         symbol for symbol in without if symbol in entries and entries[symbol]["class"] == "missing"
     )
     unreasoned = sorted(symbol for symbol in without if symbol not in entries)
+    uncompared = uncompared_totals(corpus)
     return {
         "active": len(active),
         "with_vector": len(with_vector),
@@ -436,6 +482,8 @@ def coverage(root: Path, active: set[str]) -> dict[str, object]:
         "debt_skipped_symbols": skipped,
         "debt_unreasoned": len(unreasoned),
         "exempt": len(entries),
+        "uncompared_cases": uncompared["cases"],
+        "uncompared_observables": uncompared["observables"],
         "problems": len(corpus.problems) + len(register_problems),
         "register_problems": [str(problem) for problem in register_problems],
         "duplicates": len(corpus.duplicates),

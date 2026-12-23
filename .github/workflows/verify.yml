@@ -190,9 +190,11 @@ jobs:
           done
 
   pytest:
-    # The full pytest needs the retail IGI.EXE (differential harness) and a
-    # built igi1 (cmake -DIGI_EXE + build). On public CI (no IGI.EXE) the
-    # game-dependent tests are reported unavailable, not run.
+    # Two suites, because they need different things. The portable suite needs neither the retail
+    # IGI.EXE nor a built igi1, so it runs unconditionally and a green job means it ran -- it used to
+    # be skipped whole on public CI and the job still reported success on an echo. The exe-gated suite
+    # (`-m retail`) holds everything that compares against the retail executable and runs only when one
+    # is present. `tools/ci_suite_counts.py` fails the job if either suite collects nothing.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -233,13 +235,32 @@ jobs:
         if: steps.exe.outputs.found == 'true'
         run: test -x build/igi1
 
-      - name: Run the full pytest suite (requires build/igi1 and the retail IGI.EXE)
-        if: steps.exe.outputs.found == 'true'
-        run: python3 -m pytest tests/ -q
+      - name: Run the portable pytest suite (no IGI.EXE, no build/igi1 required)
+        run: |
+          set -euo pipefail
+          mkdir -p build/reports
+          python3 -m pytest tests -m "not retail" -q -rs \
+            --junitxml=build/reports/ci-portable.xml
 
-      - name: Full pytest unavailable (retail IGI.EXE not found)
+      - name: Assert the portable suite ran
+        run: python3 tools/ci_suite_counts.py --junit build/reports/ci-portable.xml --label portable --floor 300
+
+      - name: Run the exe-gated pytest suite (requires build/igi1 and the retail IGI.EXE)
+        if: steps.exe.outputs.found == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p build/reports
+          python3 -m pytest tests -m retail -q -rs \
+            --junitxml=build/reports/ci-exe-gated.xml
+
+      - name: Assert the exe-gated suite ran
+        if: steps.exe.outputs.found == 'true'
+        run: python3 tools/ci_suite_counts.py --junit build/reports/ci-exe-gated.xml --label exe-gated --floor 1000
+
+      - name: Exe-gated suite unavailable (retail IGI.EXE not found)
         if: steps.exe.outputs.found != 'true'
-        run: echo "US retail IGI.EXE not found; game-dependent differential tests unavailable (skipped)."
+        run: |
+          echo "US retail IGI.EXE not found: the exe-gated suite (-m retail) did not run." | tee -a "$GITHUB_STEP_SUMMARY"
 
   windows-mingw:
     name: host-compile (windows-mingw64)

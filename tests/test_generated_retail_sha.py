@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 
 from tools.retail_identity import RETAIL_US_SHA256
+import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 HEADER_SHA = re.compile(r"^\s*\*\s*Binary\s*:\s*SHA-256\s+([0-9a-fA-F]{64})\s*$", re.M)
