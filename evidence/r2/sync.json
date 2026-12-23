@@ -1,0 +1,86 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00508E00": {
+   "addr": "0x00508E00",
+   "blocks": [
+    {
+     "addr": "0x00508E00",
+     "bytes": 36,
+     "last": "ret",
+     "n_instr": 9,
+     "succ": []
+    }
+   ],
+   "body_sha256": "03042cfdd336c4462dc50bfb1e65efd4c76fd027fc876c65b0e006c3b6fb587e",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "sync",
+   "n_instr": 9,
+   "size": 36,
+   "symbol": "Sync_Create"
+  },
+  "0x00508E30": {
+   "addr": "0x00508E30",
+   "blocks": [
+    {
+     "addr": "0x00508E30",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "b90cd1ab54595c02d7e3e23e3800de26236edc8612d9ffbe47321569f040d960",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "sync",
+   "n_instr": 2,
+   "size": 11,
+   "symbol": "Sync_Delete"
+  },
+  "0x00508F60": {
+   "addr": "0x00508F60",
+   "blocks": [
+    {
+     "addr": "0x00508F60",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "54c3e6bb288910a2236abcdad169021cd9e3ed86dd0b73d159ec1e5910c639bb",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "sync",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Sync_GetEvent0"
+  },
+  "0x00508F70": {
+   "addr": "0x00508F70",
+   "blocks": [
+    {
+     "addr": "0x00508F70",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "1e7796abd6890cc61b9f2218bbe03abeafb5d61433846b42650250f65b6cc574",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "sync",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Sync_GetEvent1"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "sync",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

@@ -1,0 +1,46 @@
+{
+ "angr_version": "10.0.9",
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004F80E0": {
+   "active": 0,
+   "addr": "0x004F80E0",
+   "angr_version": "10.0.9",
+   "arg_is_ptr": [],
+   "argc": 1,
+   "block_count": 1,
+   "body_sha256": "3ad04b0d96f6b8e342d666bf90ec4c539bc7f9de6b8d78300624b95a11a033e1",
+   "deadended": 0,
+   "detail": "all paths errored: No bytes in memory for block starting at 0x11.",
+   "eax": [],
+   "entry_distance": null,
+   "errored_paths": 1,
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "first_error": "No bytes in memory for block starting at 0x11.",
+   "in_callgraph": true,
+   "module": "fx",
+   "predecessor_count": 2,
+   "predecessors": [
+    "0x00415D3B",
+    "0x004F80D5"
+   ],
+   "python": "3.13.7",
+   "reachable_from_entry": false,
+   "seconds_budget": 6.0,
+   "seconds_spent": 0.01,
+   "status": "errored",
+   "steps_budget": 300,
+   "steps_taken": 3,
+   "symbol": "RainDynCubeObj_SetCallback",
+   "unconstrained": 0,
+   "venv": "/Users/haseeb-mir/.capy/work/angr-env"
+  }
+ },
+ "generated_by": "tools/gen_angr_evidence.py",
+ "module": "fx",
+ "schema": 1,
+ "seconds_budget": 6.0,
+ "steps_budget": 300,
+ "tool": "angr",
+ "venv": "/Users/haseeb-mir/.capy/work/angr-env"
+}

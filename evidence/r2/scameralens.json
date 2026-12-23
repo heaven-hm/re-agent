@@ -1,0 +1,87 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004423C0": {
+   "addr": "0x004423C0",
+   "blocks": [
+    {
+     "addr": "0x004423C0",
+     "bytes": 21,
+     "last": "je",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004423DE"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004423D5"
+      }
+     ]
+    },
+    {
+     "addr": "0x004423D5",
+     "bytes": 5,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004423DE"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004423DA"
+      }
+     ]
+    },
+    {
+     "addr": "0x004423DA",
+     "bytes": 4,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x004423DE",
+     "bytes": 4,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "6822af2f35ac2bc2b033d39a5a58433584e22337e283c925e976d6b7279ffe4c",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "scameralens",
+   "n_instr": 12,
+   "size": 34,
+   "symbol": "SCameraLens_IsOther"
+  },
+  "0x00443660": {
+   "addr": "0x00443660",
+   "blocks": [
+    {
+     "addr": "0x00443660",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "0080d1797019e6e763a93465b542111c1ab1919bef7e2d70de19402ae1e6614b",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "scameralens",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "SCameraLens_GetList"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "scameralens",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}
