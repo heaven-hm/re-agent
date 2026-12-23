@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REJECTIONS = ROOT / "build" / "gen" / "src_native_rejections.json"
 ACTIVE = ROOT / "build" / "gen" / "active_src_files.txt"
 BLOCKED_DOC = ROOT / "docs" / "US_VERIFIED_BLOCKED.md"
+ENTRY_POINT_REGISTER = ROOT / "tools" / "entry_point_natives.txt"
 NATIVE_TESTS = ROOT / "tests" / "native"
 
 TEST_TEMPLATE = '''"""Dedicated record for ``{name}`` (``{rel}``).
@@ -109,6 +110,42 @@ RECORD_TEMPLATE = """
 """
 
 
+ENTRY_POINT_TEMPLATE = """
+## {name} — {addr} — BLOCKED
+
+- **Status:** BLOCKED — an active native that cannot be compared by any fixture.
+- **Source:** `{rel}`.
+- **Why:** {why}
+- **Unblock:** {unblock}
+- **Register:** `tools/entry_point_natives.txt`.
+"""
+
+
+def entry_point_rows() -> list[tuple[str, str, str, str]]:
+    """Rows of the entry-point register: ``(name, addr, why, unblock)``.
+
+    The register is the committed statement that a native is active-but-not-differentially-provable, and
+    this function is what makes its BLOCKED record exist by construction. A hand-written record for an
+    active native is erased the next time the document is regenerated, which is how `AppMain_WinMain` lost
+    the record the manifest-wide evidence check reads: the register still named it, the record was gone, and
+    only a live gate run noticed. Generating the record from the register removes that failure mode -- the
+    two files cannot disagree, because one is written from the other.
+    """
+    rows: list[tuple[str, str, str, str]] = []
+    if not ENTRY_POINT_REGISTER.is_file():
+        return rows
+    for raw in ENTRY_POINT_REGISTER.read_text(errors="replace").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [part.strip() for part in raw.split("\t")]
+        if len(parts) < 4:
+            continue
+        address, name, why, unblock = parts[0], parts[1], parts[2], parts[3]
+        rows.append((name, address, why, unblock))
+    return rows
+
+
 def _git(*args: str) -> str:
     out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
     return out.stdout if out.returncode == 0 else ""
@@ -140,6 +177,25 @@ def main() -> int:
     ap.add_argument("--records-only", action="store_true")
     args = ap.parse_args()
 
+    text = BLOCKED_DOC.read_text() if BLOCKED_DOC.is_file() else ""
+    registered = 0
+    for name, address, why, unblock in entry_point_rows():
+        if f"## {name} — " in text or f"## {name} - " in text:
+            continue
+        source = f"src/{_module_of(name)}/{name}.c"
+        if args.write:
+            text += ENTRY_POINT_TEMPLATE.format(name=name, addr=address, rel=source,
+                                                why=why, unblock=unblock)
+        registered += 1
+    if args.write and registered:
+        BLOCKED_DOC.write_text(text)
+    print(f"entry-point record(s) missing from the BLOCKED document: {registered}")
+
+    if not REJECTIONS.is_file():
+        print(f"{REJECTIONS.relative_to(ROOT)} is absent, so no inactive-native records were derived; "
+              "configure the build (cmake -S . -B build -DIGI_EXE=...) to regenerate those")
+        return 0
+
     active = (
         {line.strip() for line in ACTIVE.read_text().splitlines() if line.strip()}
         if ACTIVE.is_file()
@@ -164,7 +220,6 @@ def main() -> int:
         print("  ... (use --write)")
         return 0
 
-    text = BLOCKED_DOC.read_text() if BLOCKED_DOC.is_file() else ""
     added = 0
     for name, rel, reason, addr in todo:
         if f"## {name} — " in text or f"## {name} - " in text:
@@ -190,6 +245,13 @@ def main() -> int:
         stubbed += 1
     print(f"test files written: {stubbed}")
     return 0
+
+
+def _module_of(name: str) -> str:
+    """The src/ module directory a native lives in, from the file that declares it."""
+    for path in (ROOT / "src").glob(f"*/{name}.c"):
+        return path.parent.name
+    return "core"
 
 
 if __name__ == "__main__":

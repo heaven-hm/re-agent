@@ -4112,3 +4112,11 @@ Members (1):
   independent review, not a missing comparison (AGENTS.md §11).
 - **Repro:** `python3 -m pytest tests/native/test_Error_SetExitHandler.py -q`
 
+
+## AppMain_WinMain — 0x0048F530 — BLOCKED
+
+- **Status:** BLOCKED — an active native that cannot be compared by any fixture.
+- **Source:** `src/core/AppMain_WinMain.c`.
+- **Why:** Process entry point (WinMain). Reached only by the loader at process start, so no fixture can call it in isolation and no differential of its C11 body against the retail x86 exists; its two x87 instructions are proven only in instruction scope, and its 185-instruction setup path is transcribed but not compared.
+- **Unblock:** AppContext_SetActive (0x0048F140) given a native implementation that models the guest code pointer at 0x005C8C18 and its context at 0x005C8C1C, then the setup path compared region by region and the mode=native boot re-run. The earlier Game_DataSymbolLoad fault is cleared and is no longer the frontier.
+- **Register:** `tools/entry_point_natives.txt`.
