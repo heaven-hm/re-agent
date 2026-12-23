@@ -17,13 +17,13 @@
 
 uint32_t EditRigidObjAttachedToBone_Create(int32_t object)
 {
-  long double radius;
-  uint32_t localVar_18;
-  uint32_t localVar_14;
-  uint32_t localVar_10;
-  uint32_t localVar_c;
-  uint32_t localVar_8;
-  uint32_t localVar_4;
+  long double model_radius;
+  uint32_t position_x_low;
+  uint32_t position_x_high;
+  uint32_t position_y_low;
+  uint32_t position_y_high;
+  uint32_t position_z_low;
+  uint32_t position_z_high;
 
   *(uint32_t *)(object + 0xf0) = 0;
   *(uint32_t *)(object + 0xf4) = 0;
@@ -40,14 +40,14 @@ uint32_t EditRigidObjAttachedToBone_Create(int32_t object)
   *(uint32_t *)(object + 0x120) = 0;
   *(uint32_t *)(object + 0x124) = 0;
   *(uint16_t *)(object + 0x128) = globalData_0054e6e8;
-  localVar_18 = 0;
-  localVar_14 = 0;
-  localVar_10 = 0;
-  localVar_c = 0;
-  localVar_8 = 0;
-  localVar_4 = 0;
+  position_x_low = 0;
+  position_x_high = 0;
+  position_y_low = 0;
+  position_y_high = 0;
+  position_z_low = 0;
+  position_z_high = 0;
   RigidDynCubeObj_Init(globalData_00a44344,object,0);
-  radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c),2);
-  DynCube_Add(*(uint32_t *)(object + 0x68),object,&localVar_18,(float)radius);
+  model_radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c),2);
+  DynCube_Add(*(uint32_t *)(object + 0x68),object,&position_x_low,(float)model_radius);
   return 0;
 }

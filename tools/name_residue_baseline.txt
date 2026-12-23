@@ -23,9 +23,9 @@ display	485
 dragunov	117
 draw	628
 editcamera	194
-editormagicobj	58
+editormagicobj	0
 editrigidobj	458
-editrigidobjattachedtobone	48
+editrigidobjattachedtobone	0
 editvariable	0
 error	0
 fadeout	63
@@ -72,11 +72,11 @@ nodegrid	246
 noiseqtask	98
 object	5152
 offscreen	0
-origo	51
+origo	0
 patrolpath	0
 patrolpathcommand	0
 physics	5512
-placeexplosivetba	60
+placeexplosivetba	0
 proxmine	129
 qtask	2467
 radardish	144
@@ -86,7 +86,7 @@ rotatingobject	158
 scamera	174
 scameracontrol	0
 scameralens	617
-screen	57
+screen	0
 script	4045
 simpointobj	0
 simpointobjgenerator	67
