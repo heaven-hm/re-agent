@@ -232,7 +232,8 @@ class Harness:
             )
 
     def check(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
-              ptr_args=None, setup=None, ret_mask=None, unrecorded_input_ok=False):
+              ptr_args=None, setup=None, ret_mask=None, import_stubs=None,
+              unrecorded_input_ok=False):
         """Compare one call, and keep a lost session to one case.
 
         The guard has to cover the whole case, not only the src call: the child dies
@@ -244,7 +245,7 @@ class Harness:
         try:
             return self._check_case(name, args, mem=mem, watch=watch, fakes=fakes,
                                     check_eax=check_eax, ptr_args=ptr_args, setup=setup,
-                                    ret_mask=ret_mask,
+                                    ret_mask=ret_mask, import_stubs=import_stubs,
                                     unrecorded_input_ok=unrecorded_input_ok)
         except SessionLost as lost:
             self.session_losses.append({"native": str(name), "detail": str(lost)})
@@ -255,7 +256,8 @@ class Harness:
             )
 
     def _check_case(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
-                    ptr_args=None, setup=None, ret_mask=None, unrecorded_input_ok=False):
+                    ptr_args=None, setup=None, ret_mask=None, import_stubs=None,
+                    unrecorded_input_ok=False):
         """Compare the C11 native with US retail for this call.
 
         Registered buffers are compared directly. Beyond them, the pages around
@@ -280,6 +282,10 @@ class Harness:
                   oracle. Defaults to the active table's mask. It may only widen
                   that mask (an ABI return the table under-describes); narrowing
                   is rejected so a test can never silently weaken the default check.
+        import_stubs: {IAT slot: ImportStub} answered instead of the platform, for a
+                  retail path that calls Win32 before it compares (see
+                  `tests.unicorn_oracle.HEAP_IMPORT_STUBS`). Opt-in per fixture, because
+                  a stub answers with something the real process would not.
         unrecorded_input_ok: the caller knows which inputs the non-termination
                   record covers and this call is not one of them, so the skip must
                   not suppress it. Without this the function-level declaration hides
@@ -337,7 +343,8 @@ class Harness:
         emu.unfake()
 
         oracle_pages: dict[int, bytes] = {}
-        ref, ref_mem = self.oracle.run(fn.addr, list(args), regions, mask, fakes, oracle_pages)
+        ref, ref_mem = self.oracle.run(fn.addr, list(args), regions, mask, fakes, oracle_pages,
+                                       import_stubs)
         if ref.status != "OK":
             pytest.skip(f"Unicorn oracle: {ref.status} {ref.detail}")
         if check_eax:
