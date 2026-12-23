@@ -26,3 +26,4 @@
 # today would be an invented number rather than a measurement, and `read_debt_register` reports
 # `ceiling: null` until the recorder measures one. The count the gate prints comes from the tree, not
 # from here.
+AppMain_WinMain	0x0048F530	entry point cannot be replayed in isolation; proven by instruction-scope harness tests/test_x87_pair_appmain_winmain.py (46 cases) plus per-region instruction equivalence

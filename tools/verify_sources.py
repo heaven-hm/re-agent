@@ -46,6 +46,10 @@ TYPE_NAMES = {
 EXTERNAL_CALLS = {
     # Runtime guest-memory allocator (runtime/src/memory.c).
     "scratch_alloc",
+    # Win32 imports resolved by the shim/host bridge rather than by a recovered
+    # function: declared in src/win32.h and implemented in the shim, reached by the
+    # message loop of AppMain_WinMain (0x0048F822 Sleep, 0x0048F836 DestroyWindow).
+    "Sleep", "DestroyWindow",
     # Inline guest-memory helper declared in src/us_guest_types.h.
     "us_guest_read_u32_global",
     # Runtime guest-stack frame helpers and native-method entry logging hook
