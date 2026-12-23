@@ -8,7 +8,22 @@
 #   * runtime/, shim/      portable runtime and SDL2/OpenGL Win32 boundary
 #   * tools/recomp/        Capstone x86-to-C recompiler for IGI.EXE
 cmake_minimum_required(VERSION 3.20)
-project(igi_decomp C)
+
+# The port version is single-sourced from the repository's VERSION file, which is
+# the only place it is written (see docs/VERSIONING.md).  A file is the authority
+# rather than the CMake project version because configuring this project requires
+# the retail IGI.EXE, so release tooling must be able to read the version on a
+# machine that has no copy of the game.
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" IGI_PORT_VERSION LIMIT_COUNT 1)
+string(STRIP "${IGI_PORT_VERSION}" IGI_PORT_VERSION)
+if(NOT IGI_PORT_VERSION MATCHES "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$")
+    message(FATAL_ERROR
+        "VERSION must hold a semver MAJOR.MINOR.PATCH[-PRERELEASE] value; "
+        "got '${IGI_PORT_VERSION}'")
+endif()
+string(REGEX REPLACE "[-+].*$" "" IGI_VERSION_CORE "${IGI_PORT_VERSION}")
+
+project(igi_decomp VERSION ${IGI_VERSION_CORE} LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
@@ -37,8 +52,6 @@ if(NOT EXISTS "${IGI_EXE}")
         "to the game folder that contains IGI.EXE.")
 endif()
 
-set(IGI_PORT_VERSION "0.6.0")
-
 # ---- compiler flags -------------------------------------------------------
 set(IGI_COMMON_FLAGS -O2 -fwrapv -fno-strict-aliasing -fsigned-char)
 if(MSVC)
@@ -60,6 +73,7 @@ find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(GEN_DIR "${CMAKE_BINARY_DIR}/gen")
 file(GLOB RECOMP_TOOLS "${CMAKE_SOURCE_DIR}/tools/recomp/*.py")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${CMAKE_SOURCE_DIR}/VERSION"
     ${RECOMP_TOOLS}
     "${CMAKE_SOURCE_DIR}/tools/gen_src_bridge.py"
     "${CMAKE_SOURCE_DIR}/tools/abi_analysis.py"
