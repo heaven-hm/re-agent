@@ -91,3 +91,19 @@ def test_Lexer_IsNumber_dollar_prefix_accepts_f_and_rejects_g(h) -> None:
         assert result.eax == expected, (
             f"{text[:2].decode()} must compare as {expected}, eax={result.eax}"
         )
+
+def test_Lexer_IsNumber_digit_range_upper_bound(h) -> None:
+    """Retail's digit test is `('/' < first) && (first < ':')`, so ':' (0x3A) is NOT a digit.
+
+    This case exists because a mutant that widened the range to `first < ';'` survived the fixture:
+    every case here had a first byte well inside or well outside 0x30..0x39, so nothing pinned the
+    boundary itself. ':' is the first byte retail excludes and a widened test accepts.
+    """
+    result = _check(h, b":\x00")
+    assert result.eax == 0, f"':' (0x3A) is past the digit range and must not be a number, eax={result.eax}"
+
+
+def test_Lexer_IsNumber_digit_range_lower_bound(h) -> None:
+    """The lower comparison is strict too: '/' (0x2F) is not a digit in retail."""
+    result = _check(h, b"/\x00")
+    assert result.eax == 0, f"'/' (0x2F) is below the digit range and must not be a number, eax={result.eax}"
