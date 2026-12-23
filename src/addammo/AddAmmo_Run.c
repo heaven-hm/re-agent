@@ -3,7 +3,7 @@
  *
  * Name      : AddAmmo_Run
  * Module    : addammo
- * Signature : void AddAmmo_Run(AddAmmo * taskPtr)
+ * Signature : void AddAmmo_Run(AddAmmo * task_object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "addammo.h"
 
-void AddAmmo_Run(AddAmmo * taskPtr)
+void AddAmmo_Run(AddAmmo * task_object)
 {
-  rt_native_method_enter(0x0046DC40u, "AddAmmo_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(taskPtr)));
-  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((taskPtr)))));
-  int32_t intValue1;
-  char charValue2;
-  uint32_t type;
-  int32_t find;
+  rt_native_method_enter(0x0046DC40u, "AddAmmo_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task_object)));
+  int32_t task_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task_object)))));
+  int32_t human;
+  char is_human;
+  uint32_t human_type;
+  int32_t ammo_index;
 
-  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((task + 0x14))));
-  type = Human_GetType();
-  charValue2 = TaskType_IsA((uint16_t)(*((uint16_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c))))), (uint16_t)(type));
-  if (charValue2 != '\0') {
-    find = AmmoType_Find((int)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20))))));
-    if (find != 0) {
-      AmmoList_Add(((AmmoList *)igi_ptr((uintptr_t)((intValue1 + 0x340)))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20))))), (int)((int32_t)*((int16_t *)igi_ptr((uintptr_t)((task + 0x44))))));
+  human = *((int32_t *)igi_ptr((uintptr_t)((task_address + 0x14))));
+  human_type = Human_GetType();
+  is_human = TaskType_IsA((uint16_t)(*((uint16_t *)igi_ptr((uintptr_t)((human + 0x1c))))), (uint16_t)(human_type));
+  if (is_human != '\0') {
+    ammo_index = AmmoType_Find((int)(*((uint32_t *)igi_ptr((uintptr_t)((task_address + 0x20))))));
+    if (ammo_index != 0) {
+      AmmoList_Add(((AmmoList *)igi_ptr((uintptr_t)((human + 0x340)))), (int)(*((uint32_t *)igi_ptr((uintptr_t)((task_address + 0x20))))), (int)((int32_t)*((int16_t *)igi_ptr((uintptr_t)((task_address + 0x44))))));
     }
   }
-  Task_Delete(((Task *)igi_ptr((uintptr_t)((task)))));
+  Task_Delete(((Task *)igi_ptr((uintptr_t)((task_address)))));
   return;
 
 }

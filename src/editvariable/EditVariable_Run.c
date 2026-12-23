@@ -3,7 +3,7 @@
  *
  * Name      : EditVariable_Run
  * Module    : editvariable
- * Signature : void EditVariable_Run(EditVariable * editVariable)
+ * Signature : void EditVariable_Run(EditVariable * edit_variable)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "editvariable.h"
 
-void EditVariable_Run(EditVariable * editVariable)
+void EditVariable_Run(EditVariable * edit_variable)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(editVariable));
-  char expr;
-  long double floatValue2;
-  int32_t stackInt_8;
+  int32_t variable_address = (int32_t)igi_guest_addr((const void *)(edit_variable));
+  char has_expression;
+  long double expression_value;
+  int32_t rounded_value;
 
-  expr = VarString_HasExpr((VarString *)(uintptr_t)(vector + 0x38));
-  if (expr != '\0') {
-    floatValue2 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(vector + 0x38), (Task *)(uintptr_t)(vector));
-    stackInt_8 = (int32_t)(int64_t)ROUND(floatValue2);
-    *(int32_t *)(vector + 0xd8) = *(int32_t *)(vector + 0xd8) + stackInt_8;
+  has_expression = VarString_HasExpr((VarString *)(uintptr_t)(variable_address + 0x38));
+  if (has_expression != '\0') {
+    expression_value = (long double)VarString_EvalReal((VarString *)(uintptr_t)(variable_address + 0x38), (Task *)(uintptr_t)(variable_address));
+    rounded_value = (int32_t)(int64_t)ROUND(expression_value);
+    *(int32_t *)(variable_address + 0xd8) = *(int32_t *)(variable_address + 0xd8) + rounded_value;
   }
-  expr = VarString_HasExpr((VarString *)(uintptr_t)(vector + 0x88));
-  if (expr != '\0') {
-    floatValue2 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(vector + 0x88), (Task *)(uintptr_t)(vector));
-    stackInt_8 = (int32_t)(int64_t)ROUND(floatValue2);
-    *(int32_t *)(vector + 0xd8) = *(int32_t *)(vector + 0xd8) - stackInt_8;
+  has_expression = VarString_HasExpr((VarString *)(uintptr_t)(variable_address + 0x88));
+  if (has_expression != '\0') {
+    expression_value = (long double)VarString_EvalReal((VarString *)(uintptr_t)(variable_address + 0x88), (Task *)(uintptr_t)(variable_address));
+    rounded_value = (int32_t)(int64_t)ROUND(expression_value);
+    *(int32_t *)(variable_address + 0xd8) = *(int32_t *)(variable_address + 0xd8) - rounded_value;
   }
   return;
 

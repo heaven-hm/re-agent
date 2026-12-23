@@ -3,7 +3,7 @@
  *
  * Name      : Chunk_GetInfo
  * Module    : chunk
- * Signature : void Chunk_GetInfo(unsigned int * uintPtr, unsigned int * uintPtr2, Chunk * chunk)
+ * Signature : void Chunk_GetInfo(unsigned int * out_size, unsigned int * out_align, Chunk * block)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,18 +16,18 @@
 #include "chunk.h"
 #include "../us_guest_types.h"
 
-void Chunk_GetInfo(unsigned int * uintPtr, unsigned int * uintPtr2, Chunk * chunk)
+void Chunk_GetInfo(unsigned int * out_size, unsigned int * out_align, Chunk * block)
 {
-  rt_native_method_enter(0x004B7540u, "Chunk_GetInfo", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(uintPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(uintPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(chunk)));
-  GuestChunk *self = (GuestChunk *)igi_ptr((uintptr_t)(chunk));
+  rt_native_method_enter(0x004B7540u, "Chunk_GetInfo", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(out_size)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(out_align)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(block)));
+  GuestChunk *self = (GuestChunk *)igi_ptr((uintptr_t)(block));
   if (self == 0) {
     return;
   }
-  if (uintPtr != 0) {
-    *uintPtr = self->size;
+  if (out_size != 0) {
+    *out_size = self->size;
   }
-  if (uintPtr2 != 0) {
-    *uintPtr2 = self->align;
+  if (out_align != 0) {
+    *out_align = self->align;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_MapHandler
  * Module    : terminal
- * Signature : void Terminal_MapHandler(RigidDynCubeObj * rigidDynCubeObj, char * text)
+ * Signature : void Terminal_MapHandler(RigidDynCubeObj * terminal_object, char * map_query)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "terminal.h"
 
-void Terminal_MapHandler(RigidDynCubeObj * rigidDynCubeObj, char * text)
+void Terminal_MapHandler(RigidDynCubeObj * terminal_object, char * map_query)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(rigidDynCubeObj));
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(text));
-  float floatValue1;
-  long double radius;
+  int32_t object_address = (int32_t)igi_guest_addr((const void *)(terminal_object));
+  int32_t query_address = (int32_t)igi_guest_addr((const void *)(map_query));
+  float marker_scale;
+  long double model_radius;
 
-  *(int32_t *)(arg + 0xc) = object + 0x20;
-  *(int32_t *)(arg + 0x10) = object + 0x70;
-  if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
-    floatValue1 = *(float *)(object + 0xa0);
+  *(int32_t *)(query_address + 0xc) = object_address + 0x20;
+  *(int32_t *)(query_address + 0x10) = object_address + 0x70;
+  if (*(float *)(object_address + 0x9c) <= *(float *)(object_address + 0xa0)) {
+    marker_scale = *(float *)(object_address + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(object + 0x9c);
+    marker_scale = *(float *)(object_address + 0x9c);
   }
-  if (*(float *)(object + 0x98) <= floatValue1) {
-    if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
-      floatValue1 = *(float *)(object + 0xa0);
+  if (*(float *)(object_address + 0x98) <= marker_scale) {
+    if (*(float *)(object_address + 0x9c) <= *(float *)(object_address + 0xa0)) {
+      marker_scale = *(float *)(object_address + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(object + 0x9c);
+      marker_scale = *(float *)(object_address + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(object + 0x98);
+    marker_scale = *(float *)(object_address + 0x98);
   }
-  radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c));
-  *(float *)(arg + 0x14) = (float)(radius * (long double)floatValue1);
-  ComputerObject_DrawSprite((MapQuery *)(uintptr_t)(arg));
-  ComputerObject_DrawMarker((MapQuery *)(uintptr_t)(arg));
-  ComputerObject_DrawText((MapQuery *)(uintptr_t)(arg));
+  model_radius = (long double)VirModel_GetRadius(*(uint32_t *)(object_address + 0x6c));
+  *(float *)(query_address + 0x14) = (float)(model_radius * (long double)marker_scale);
+  ComputerObject_DrawSprite((MapQuery *)(uintptr_t)(query_address));
+  ComputerObject_DrawMarker((MapQuery *)(uintptr_t)(query_address));
+  ComputerObject_DrawText((MapQuery *)(uintptr_t)(query_address));
   return;
 
 }

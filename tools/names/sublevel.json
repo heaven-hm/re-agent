@@ -1,0 +1,85 @@
+{
+  "module": "sublevel",
+  "functions": {
+    "SubLevel_Run": {
+      "address": "00488700",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "subLevel",
+          "type": "SubLevel *",
+          "name": "sub_level"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "text",
+          "type": "int32_t",
+          "name": "sub_level_address"
+        },
+        {
+          "index": 1,
+          "original": "ptrVal1",
+          "type": "int32_t *",
+          "name": "first_child"
+        },
+        {
+          "index": 2,
+          "original": "uintValue2",
+          "type": "uint32_t",
+          "name": "child_address"
+        },
+        {
+          "index": 3,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "current_node"
+        }
+      ],
+      "body_digest": "05c005639d86cbd146b2fe75e5575139499db7cb36426081eaee1f68aeb5a4e0"
+    },
+    "SubLevel_Init": {
+      "address": "00488620",
+      "locals": [
+        {
+          "index": 0,
+          "original": "rootType",
+          "type": "uint32_t",
+          "name": "call_result"
+        },
+        {
+          "index": 1,
+          "original": "extraOutVar",
+          "type": "uint16_t",
+          "name": "handler_high_a"
+        },
+        {
+          "index": 2,
+          "original": "extraOutVar00",
+          "type": "uint16_t",
+          "name": "handler_high_b"
+        },
+        {
+          "index": 3,
+          "original": "extraOutVar01",
+          "type": "uint16_t",
+          "name": "handler_high_c"
+        },
+        {
+          "index": 4,
+          "original": "localVar_120",
+          "type": "uint8_t",
+          "name": "param_name"
+        },
+        {
+          "index": 5,
+          "original": "localVar_100",
+          "type": "uint8_t",
+          "name": "param_value_text"
+        }
+      ],
+      "body_digest": "a6a86f4af9c18e61d1e4c7b9b7547b97b27c8c666d73e49c70de66d2c74e86d1"
+    }
+  }
+}
