@@ -18,23 +18,23 @@
 void TransparencyList_Render(TransparencyList * transparencyList)
 {
   rt_native_method_enter(0x00532140u, "TransparencyList_Render", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(transparencyList)));
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((transparencyList)))));
-  uint32_t uintValue1;
-  int32_t alloc;
+  int32_t list_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((transparencyList)))));
+  uint32_t pass_handle;
+  int32_t frame_record;
 
-  alloc = Frame_Alloc((int)(0x10));
-  *((uint32_t *)igi_ptr((uintptr_t)((alloc + 4)))) = globalData_00c28f90;
-  *((int32_t *)igi_ptr((uintptr_t)((alloc + 0xc)))) = length;
-  RenderQueue_Add((int)(0), ((void *)igi_ptr((uintptr_t)((alloc)))));
-  alloc = Frame_Alloc((int)(0x10));
-  uintValue1 = globalData_00c28f94;
-  *((int32_t *)igi_ptr((uintptr_t)((alloc + 0xc)))) = length;
-  *((uint32_t *)igi_ptr((uintptr_t)((alloc + 4)))) = uintValue1;
-  RenderQueue_Add((int)(globalData_00bcabe0 + -1), ((void *)igi_ptr((uintptr_t)((alloc)))));
-  _globalData_00a84620 = *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74))));
-  _globalData_00a8462c = ((uint32_t *)igi_ptr((uintptr_t)((length + 0x70))));
-  _globalData_00a84624 = *((uint32_t *)igi_ptr((uintptr_t)((length + 0x78))));
-  globalData_00a84630 = ((uint32_t *)igi_ptr((uintptr_t)((length + 0x6c))));
+  frame_record = Frame_Alloc((int)(0x10));
+  *((uint32_t *)igi_ptr((uintptr_t)((frame_record + 4)))) = globalData_00c28f90;
+  *((int32_t *)igi_ptr((uintptr_t)((frame_record + 0xc)))) = list_address;
+  RenderQueue_Add((int)(0), ((void *)igi_ptr((uintptr_t)((frame_record)))));
+  frame_record = Frame_Alloc((int)(0x10));
+  pass_handle = globalData_00c28f94;
+  *((int32_t *)igi_ptr((uintptr_t)((frame_record + 0xc)))) = list_address;
+  *((uint32_t *)igi_ptr((uintptr_t)((frame_record + 4)))) = pass_handle;
+  RenderQueue_Add((int)(globalData_00bcabe0 + -1), ((void *)igi_ptr((uintptr_t)((frame_record)))));
+  _globalData_00a84620 = *((uint32_t *)igi_ptr((uintptr_t)((list_address + 0x74))));
+  _globalData_00a8462c = ((uint32_t *)igi_ptr((uintptr_t)((list_address + 0x70))));
+  _globalData_00a84624 = *((uint32_t *)igi_ptr((uintptr_t)((list_address + 0x78))));
+  globalData_00a84630 = ((uint32_t *)igi_ptr((uintptr_t)((list_address + 0x6c))));
   (*(uint32_t *)igi_ptr((uintptr_t)_globalData_00a8462c)) = 0;
   (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a84630)) = 0;
   return;

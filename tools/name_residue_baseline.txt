@@ -10,7 +10,7 @@ asm	205
 camera	1553
 chunk	33
 config	942
-core	7356
+core	7343
 cursor	0
 cutscene	800
 d3d	2626
@@ -41,7 +41,7 @@ glass	81
 glassshatter	1224
 globallight	346
 graph	636
-graphnode	44
+graphnode	0
 graphstream	310
 handicamfilter	195
 hatch	155
@@ -50,7 +50,7 @@ human	13525
 iff	94
 importthunk	0
 inputport	128
-introscreen	38
+introscreen	0
 joystick	209
 keyboard	57
 keys	0
@@ -65,7 +65,7 @@ menu	6720
 misc	8645
 model	89
 modelfile	221
-modelviewbox	30
+modelviewbox	0
 movie	645
 mp	47
 nodegrid	246
@@ -73,7 +73,7 @@ noiseqtask	98
 object	5152
 offscreen	54
 origo	51
-patrolpath	46
+patrolpath	0
 patrolpathcommand	0
 physics	5512
 placeexplosivetba	60
@@ -96,7 +96,7 @@ sublevel	23
 sync	47
 tagitem	113
 terminal	24
-transparencylist	43
+transparencylist	0
 unknown	5343
 varstring	171
 vehicle	5550
