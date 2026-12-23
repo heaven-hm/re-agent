@@ -559,6 +559,92 @@ def test_a_test_id_row_with_no_cause_fails_the_static_scope(tmp_path):
     assert "golden_vector_debt.txt:2" in detail
 
 
+# --------------------------------------------------------------------------- #
+# Callee cleanup: an activation must declare the cleanup retail performs
+#
+# `AppMain_WinMain` is `ret 0x10` in retail and was declared with three parameters and no
+# `__stdcall`, and nothing refused it: the bridge checks `ret imm16 == 4 x params` only when the
+# marker is already present, and `stdcall_validation` iterates what the bridge *rejected* at
+# `stdcall-ret-imm`, so a function refused earlier never reached it. These cases drive the activation
+# path itself, using that function's real retail bytes.
+# --------------------------------------------------------------------------- #
+
+APPMAIN_SIGNATURE_CDECL_3 = "uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)"
+APPMAIN_SIGNATURE_STDCALL_4 = (
+    "uint32_t __stdcall AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3, int param4)"
+)
+APPMAIN_ROW = (
+    "AppMain_WinMain\t0x0048F530\tstdcall:0x10\tc2 10 00 at 0x0048F8DE -- ret 0x10 at the retail tail\n"
+)
+
+
+def _abi_cleanup_tree(tmp_path: Path, signature: str, register_body: str | None):
+    """A tree whose *diff* activates AppMain_WinMain, with a declaration and an optional record."""
+    man = build_root(tmp_path)
+    symbols = tmp_path / "symbols"
+    symbols.mkdir(exist_ok=True)
+    (symbols / "symbols.tsv").write_text(
+        f"0048F530\tAppMain_WinMain\t{signature}\tcore\tPASS\t5/6\tcallgraph\t0.800\t"
+        "FX_Igimutex\tAppMain_WinMain\tus-multisignal-verified\n"
+    )
+    source = tmp_path / "src" / "core" / "AppMain_WinMain.c"
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.write_text("/* decompiled function 0048F530 */\nint AppMain_WinMain(void) { return 0; }\n")
+    if register_body is not None:
+        (tmp_path / "tools" / "abi_cleanup_evidence.txt").write_text("# register\n" + register_body)
+    _git_repo(tmp_path, {})
+    source.write_text(
+        "/* decompiled function 0048F530 */\n"
+        "int AppMain_WinMain(void) {\n"
+        "  rt_native_method_enter(0x0048F530u, \"AppMain_WinMain\", 3u);\n"
+        "  return 0;\n"
+        "}\n"
+    )
+    _commit(tmp_path, "activate AppMain_WinMain")
+    return man
+
+
+def test_an_activation_whose_declaration_ignores_ret_0x10_fails(tmp_path):
+    """The real case: retail pops four dwords, the declaration names three arguments and cdecl."""
+    man = _abi_cleanup_tree(tmp_path, APPMAIN_SIGNATURE_CDECL_3, APPMAIN_ROW)
+    proc, data = run_cli(
+        tmp_path, "--scope", "static",
+        "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD~1", "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    check = find_check(data, "callee_cleanup")
+    assert check["status"] == "FAIL"
+    assert "ret 0x10" in check["detail"]
+    assert "AppMain_WinMain" in check["detail"]
+
+
+def test_an_activation_whose_declaration_describes_ret_0x10_passes(tmp_path):
+    man = _abi_cleanup_tree(tmp_path, APPMAIN_SIGNATURE_STDCALL_4, APPMAIN_ROW)
+    proc, data = run_cli(
+        tmp_path, "--scope", "static",
+        "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD~1", "--manifests", str(man),
+    )
+    check = find_check(data, "callee_cleanup")
+    assert check["status"] == "PASS", check["detail"]
+    assert "stdcall" in check["detail"]
+
+
+def test_an_activation_with_no_recorded_cleanup_is_unsupported_not_passed(tmp_path):
+    man = _abi_cleanup_tree(tmp_path, APPMAIN_SIGNATURE_STDCALL_4, None)
+    proc, data = run_cli(
+        tmp_path, "--scope", "static",
+        "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD~1", "--manifests", str(man),
+    )
+    check = find_check(data, "callee_cleanup")
+    assert check["status"] == "UNSUPPORTED", check["detail"]
+    assert "abi_cleanup_evidence.txt" in check["detail"]
+    passed = {c["id"] for c in data["checks"] if c["status"] == "PASS"}
+    assert "callee_cleanup" not in passed
+
+
 def test_stale_active_test_row_fails(tmp_path):
     """A row for a native that has since gained a test would mask a future regression."""
     man = build_root(tmp_path)
