@@ -148,6 +148,17 @@ int main(void)
             printf("OK\n");
             continue;
         }
+        if (strncmp(line, "CALLKIND ", 9) == 0) {
+            /* The decision half of igi_call_guest: which side would execute a call
+             * to this guest address. The execution half needs a runtime context, so
+             * it is exercised by the consumer's differential test; this answers the
+             * question a reviewer asks first -- can the adapter tell them apart. */
+            char *p = line + 9;
+            uint32_t addr = (uint32_t)strtoul(p, &p, 16);
+            int native_active = (int)strtoul(p, NULL, 10);
+            printf("KIND %08X %u\n", addr, igi_call_kind(addr, native_active));
+            continue;
+        }
         if (strncmp(line, "DUMP ", 5) == 0) {
             char *p = line + 5;
             uint32_t addr = (uint32_t)strtoul(p, &p, 16);

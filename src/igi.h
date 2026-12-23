@@ -57,6 +57,44 @@ static inline uint32_t igi_guest_addr(const void *pointer) {
     return (uint32_t)(uintptr_t)pointer;
 }
 
+/* ---- calls through a guest address -----------------------------------------
+ *
+ * A recovered body sometimes has to call a function whose address it knows only
+ * as a guest value: a callback stored in a global, a virtual method, the window
+ * procedure USER32 invokes. `igi_call_guest` is the one place such a call may be
+ * made, because every such call has to say which side executed it:
+ *
+ *   IGI_CALL_NATIVE    a registered C11 native ran
+ *   IGI_CALL_GUEST     the guest implements it and the interpreter ran it
+ *   IGI_CALL_REFUSED   nothing ran: the target was null, or strict native mode
+ *                      refused a guest target (AGENTS.md section 13)
+ *
+ * A guest resolution is never reported as native execution. A refused call
+ * returns 0 with the reason logged, so a caller never continues with a stale EAX.
+ *
+ * `tools/abi_model.resolve_guest_call` is the build-time form of the same
+ * predicate -- NATIVE when the address has a registered hook, GUEST otherwise --
+ * and `igi_call_kind` here is its runtime witness, so both sides answer one
+ * question rather than two.
+ */
+#define IGI_CALL_NATIVE 1u
+#define IGI_CALL_GUEST 2u
+#define IGI_CALL_REFUSED 3u
+
+static inline uint32_t igi_call_kind(uint32_t guest_address, int native_active) {
+    if (guest_address == 0u) {
+        return IGI_CALL_REFUSED;
+    }
+    return native_active ? IGI_CALL_NATIVE : IGI_CALL_GUEST;
+}
+
+/* Call `guest_address` with `argument_count` dword arguments; returns its EAX. */
+uint32_t igi_call_guest(uint32_t guest_address, uint32_t argument_count,
+                        const uint32_t *argument_words);
+
+/* How the most recent igi_call_guest resolved: NATIVE, GUEST or REFUSED. */
+uint32_t igi_call_guest_last_kind(void);
+
 /* Per-entry logging hook called at the start of every active recovered C11 function.
  * The definition lives in runtime/src/main.c and follows [logging] native_methods. */
 void rt_native_method_enter(uint32_t addr, const char *name, unsigned arg_count, ...);
