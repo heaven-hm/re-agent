@@ -17,58 +17,58 @@
 
 void ProxMine_Move(Gun * gun, GunMoveMsg * gunMoveMsg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
-  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(gunMoveMsg));
-  float floatValue1;
+  int32_t mine_object = (int32_t)igi_guest_addr((const void *)(gun));
+  uint32_t * move_msg = (uint32_t *)igi_ptr((uintptr_t)(gunMoveMsg));
+  float max_extent;
   uint32_t world;
-  int32_t intValue3;
-  uint32_t * uintPtr4;
-  uint32_t * uintPtr5;
-  long double radius;
+  int32_t word_count;
+  uint32_t * source_word;
+  uint32_t * target_word;
+  long double model_radius;
 
-  if (*(char *)(group + 0xf0) == '\0') {
-    uintPtr4 = (uint32_t *)*matrix;
-    uintPtr5 = (uint32_t *)(group + 0x20);
-    for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
-      *uintPtr5 = *uintPtr4;
-      uintPtr4 = uintPtr4 + 1;
-      uintPtr5 = uintPtr5 + 1;
+  if (*(char *)(mine_object + 0xf0) == '\0') {
+    source_word = (uint32_t *)*move_msg;
+    target_word = (uint32_t *)(mine_object + 0x20);
+    for (word_count = 6; word_count != 0; word_count = word_count + -1) {
+      *target_word = *source_word;
+      source_word = source_word + 1;
+      target_word = target_word + 1;
     }
-    uintPtr4 = (uint32_t *)matrix[1];
-    uintPtr5 = (uint32_t *)(group + 0x70);
-    for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
-      *uintPtr5 = *uintPtr4;
-      uintPtr4 = uintPtr4 + 1;
-      uintPtr5 = uintPtr5 + 1;
+    source_word = (uint32_t *)move_msg[1];
+    target_word = (uint32_t *)(mine_object + 0x70);
+    for (word_count = 10; word_count != 0; word_count = word_count + -1) {
+      *target_word = *source_word;
+      source_word = source_word + 1;
+      target_word = target_word + 1;
     }
     return;
   }
-  if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
-    floatValue1 = *(float *)(group + 0xa0);
+  if (*(float *)(mine_object + 0x9c) <= *(float *)(mine_object + 0xa0)) {
+    max_extent = *(float *)(mine_object + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(group + 0x9c);
+    max_extent = *(float *)(mine_object + 0x9c);
   }
-  if (*(float *)(group + 0x98) <= floatValue1) {
-    if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
-      floatValue1 = *(float *)(group + 0xa0);
+  if (*(float *)(mine_object + 0x98) <= max_extent) {
+    if (*(float *)(mine_object + 0x9c) <= *(float *)(mine_object + 0xa0)) {
+      max_extent = *(float *)(mine_object + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(group + 0x9c);
+      max_extent = *(float *)(mine_object + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(group + 0x98);
+    max_extent = *(float *)(mine_object + 0x98);
   }
-  radius = (long double)VirModel_GetRadius(*(uint32_t *)(group + 0x6c));
-  world = Game_GetWorld(group,*matrix,(float)(radius * (long double)floatValue1));
+  model_radius = (long double)VirModel_GetRadius(*(uint32_t *)(mine_object + 0x6c));
+  world = Game_GetWorld(mine_object,*move_msg,(float)(model_radius * (long double)max_extent));
   DynCube_Move(world);
-  uintPtr4 = (uint32_t *)matrix[1];
-  uintPtr5 = (uint32_t *)(group + 0x70);
-  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
-    *uintPtr5 = *uintPtr4;
-    uintPtr4 = uintPtr4 + 1;
-    uintPtr5 = uintPtr5 + 1;
+  source_word = (uint32_t *)move_msg[1];
+  target_word = (uint32_t *)(mine_object + 0x70);
+  for (word_count = 10; word_count != 0; word_count = word_count + -1) {
+    *target_word = *source_word;
+    source_word = source_word + 1;
+    target_word = target_word + 1;
   }
   return;
 
