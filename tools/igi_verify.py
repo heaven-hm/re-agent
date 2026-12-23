@@ -1807,6 +1807,13 @@ def golden_coverage(root: Path) -> dict:
         active, denominator_kind = hooks, "activation hooks (no dispatch table in this tree)"
     corpus = golden_vectors.validate_corpus(root, active)
     ceilings, debt_entries, register_problems = golden_vectors.read_debt_entries(root)
+    # The register carries two row kinds and `read_debt_entries` reads only the symbol rows, so the
+    # `test:` rows have to be validated here too. Without this they were checked only in the live leg,
+    # which means a malformed `test:` row -- one with no measured cause -- passed the deterministic gate
+    # on every tree that had no retail run that day. "No oracle today" is not an exemption from the rule
+    # that a skip with no measured cause is not a pass.
+    _id_rows, id_row_problems = golden_vectors.read_test_id_rows(root)
+    register_problems = list(register_problems) + list(id_row_problems)
     exemptions = {symbol: entry["reason"] for symbol, entry in debt_entries.items()}
     with_vector = sorted(s for s in corpus.vectors if s in active)
     missing = sorted(s for s in active if s not in corpus.vectors and s not in exemptions)
