@@ -40,7 +40,12 @@ def test_QTaskList_Remove(h) -> None:
     for entries, task in CASES:
         items = entries + [0xC0FFEE00] * (MAX - len(entries))
         mem = {LIST: u32(len(entries)) + u32(MAX) + u32(*items)}
-        h.check("QTaskList_Remove", [LIST, task], mem=mem, watch={LIST: SPAN})
+        # The non-termination record covers the *generic sweep* seed, where a random
+        # task value takes retail into Error_Show and never returns. Every case here
+        # asks for an entry that is present, so the found path is taken and the call
+        # returns; the declaration must not hide them.
+        h.check("QTaskList_Remove", [LIST, task], mem=mem, watch={LIST: SPAN},
+                unrecorded_input_ok=True)
 
         expected = list(items)
         index = entries.index(task)
