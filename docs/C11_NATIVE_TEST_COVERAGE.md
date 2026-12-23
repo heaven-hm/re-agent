@@ -61,8 +61,8 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | surface | VERIFIED |
 |---|---:|
 | this page | 10 |
-| review ledger records (`functions[]`, 1467 entries) | 64 |
-| review ledger `summary` block | 64 |
+| review ledger records (`functions[]`, 1470 entries) | 67 |
+| review ledger `summary` block | 67 |
 | this page, as last committed | 10 |
 | the page published on `origin/develop` | 15 |
 
@@ -79,7 +79,7 @@ These figures come from one full-suite run on a from-scratch build, with
 | build | from scratch (rm -rf build build/gen), cmake configure + ninja, IGI_EXE=US retail IGI.EXE |
 | runtime report | `build/reports/native_runtime_coverage.json` |
 
-The active-native sweep raised `NameError: name 'entry_point_skip_reason' is not defined` from `8cac40996` until the entry-point lookup was restored, so no earlier run on this branch compared an active native at all. These figures are the first census whose sweep reached the harness and the first with a sweep-and-parity comparison behind them.
+The active-native sweep raised `NameError: name 'entry_point_skip_reason' is not defined` from `8cac40996` until the entry-point lookup was restored, so no earlier run on this branch compared an active native at all. These figures are the first census whose sweep reached the harness. The review ledger's figure is read when this page is generated, so it can be newer than the inventory counts, which stay those of the measured run.
 
 The tree named above is the commit the run measured; this page rides one
 commit later, which is why the name is not the commit that carries it. A page

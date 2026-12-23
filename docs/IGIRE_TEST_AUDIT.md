@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `docs/coverage-regen` at `4c50cfcc7` - 4c50cfcc7 Restore the entry-point lookup the sweep calls, so the sweep compares again
-**Integration base:** `origin/develop` at `1d4d960a5` (merge-base `1d4d960a5`)
+**Branch:** branch `docs/coverage-regen` at `3e30eaec6` - 3e30eaec6 Merge remote-tracking branch 'origin/develop' into docs/coverage-regen
+**Integration base:** `origin/develop` at `4f93d15c3` (merge-base `4f93d15c3`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -14,10 +14,10 @@
 | Active C11 natives | 1710 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 183 (183 names, 183 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 1699 | tree |
+| `tests/native/test_*.py` files | 1702 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
-| `tests/test_*.py` files | 90 | tree |
-| Test modules reaching the retail oracle | 1673 of 1849 | static scan of oracle entry points |
+| `tests/test_*.py` files | 91 | tree |
+| Test modules reaching the retail oracle | 1676 of 1853 | static scan of oracle entry points |
 
 ### Last full-suite session
 
@@ -238,10 +238,10 @@ None: every test file that exists on the integration base exists here too (measu
 
 | Directory | modules | with test functions | reaching retail oracle |
 |---|---:|---:|---:|
-| `(root)` | 90 | 90 | 39 |
+| `(root)` | 91 | 91 | 39 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 1699 | 1699 | 1574 |
-| **total** | **1849** | **1849** | **1673** |
+| `native` | 1702 | 1702 | 1577 |
+| **total** | **1853** | **1853** | **1676** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -827,6 +827,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Game_GetEvent7.py` | 1 | 1 | yes |
 | `tests/native/test_Game_GetEvent8.py` | 1 | 1 | yes |
 | `tests/native/test_Game_GetEvent9.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetPlayer.py` | 4 | 4 | yes |
 | `tests/native/test_Game_GetRandom.py` | 1 | 1 | yes |
 | `tests/native/test_Game_GetRandom2.py` | 1 | 1 | yes |
 | `tests/native/test_Game_GetTaskList0.py` | 1 | 1 | yes |
@@ -1097,6 +1098,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Level_SetModels.py` | 1 | 1 | yes |
 | `tests/native/test_Lex_ReadToken.py` | 1 | 1 | yes |
 | `tests/native/test_Lexer_Init.py` | 1 | 1 | yes |
+| `tests/native/test_Lexer_IsNumber.py` | 8 | 8 | yes |
 | `tests/native/test_Lexer_Line.py` | 1 | 1 | yes |
 | `tests/native/test_Lexer_LineText.py` | 1 | 1 | yes |
 | `tests/native/test_Lexer_Next.py` | 1 | 1 | no |
@@ -1629,6 +1631,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_SoundInst_Push.py` | 1 | 1 | yes |
 | `tests/native/test_SoundInst_Unlink.py` | 1 | 1 | yes |
 | `tests/native/test_SoundList_Add.py` | 1 | 1 | yes |
+| `tests/native/test_SoundList_Find.py` | 4 | 4 | yes |
 | `tests/native/test_SoundList_Remove.py` | 1 | 1 | yes |
 | `tests/native/test_SoundManager_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SoundManager_GetParams.py` | 1 | 1 | yes |
@@ -2042,7 +2045,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/test_harness_ret_mask.py` | 5 | 7 | no |
 | `tests/test_harness_session_restart.py` | 2 | 2 | yes |
 | `tests/test_igi_call_guest.py` | 4 | 4 | no |
-| `tests/test_igi_verify_gate.py` | 62 | 62 | yes |
+| `tests/test_igi_verify_gate.py` | 66 | 66 | yes |
 | `tests/test_igire_assist.py` | 2 | 2 | yes |
 | `tests/test_independent_review.py` | 9 | 9 | no |
 | `tests/test_live_engine_boot.py` | 1 | 1 | yes |
@@ -2079,6 +2082,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/test_skip_classes.py` | 9 | 9 | no |
 | `tests/test_source_bridge.py` | 39 | 39 | yes |
 | `tests/test_stdcall_validation.py` | 6 | 6 | no |
+| `tests/test_sweep_entry_point_lookup.py` | 2 | 2 | no |
 | `tests/test_typed_globals.py` | 4 | 4 | no |
 | `tests/test_unicorn_parity.py` | 1 | 1 | yes |
 | `tests/test_us_catalog_guest_parity.py` | 10 | 13 | no |
