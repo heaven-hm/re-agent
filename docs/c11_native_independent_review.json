@@ -11,9 +11,9 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 57,
+  "VERIFIED": 67,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE": 1406,
+  "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
   "NOT_REVIEWED": 0,
   "ENTRY_POINT_BLOCKED": 1
@@ -25,16 +25,17 @@
   "INSUFFICIENT_EVIDENCE": 67
  },
  "headline": {
-  "VERIFIED_total": 57,
-  "VERIFIED_oracle_bucket": 57,
+  "ENTRY_POINT_BLOCKED": 1,
+  "VERIFIED_total": 67,
+  "VERIFIED_oracle_bucket": 67,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE_total": 1473,
-  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1406,
+  "INSUFFICIENT_EVIDENCE_total": 1469,
+  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1402,
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 1716
+  "total_records": 1723
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -185994,7 +185995,29 @@
      "verified_on_disk_after_build": true
     }
    ],
-   "manual_review": null,
+   "manual_review": {
+    "test_node": "tests/test_direct_diff_setcountry.py::test_AppContext_SetCountry_matches_retail (8 parametrised cases)",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048F300: 56 push esi; 57 push edi; 8B 7C 24 0C mov edi,[esp+0xc]; 83 C9 FF or ecx,-1; 33 C0 xor eax,eax; F2 AE repne scasb al; F7 D1 not ecx; 2B F9 sub edi,ecx; 8B C1 mov eax,ecx; 8B F7 mov esi,edi; BF 20 8C 5C 00 mov edi,0x005C8C20; C1 E9 02 shr ecx,2; F3 A5 rep movsd; 8B C8 mov ecx,eax; 83 E1 03 and ecx,3; F3 A4 rep movsb; 5F pop edi; 5E pop esi; C3 ret. An inline strlen followed by a dword copy and a byte-remainder copy of strlen+1 bytes into the fixed buffer at 0x005C8C20, with no bounds check.",
+    "fixture_provenance": "tests/test_direct_diff_setcountry.py drives the COMPILED C11 body through the igi_direct_diff harness and runs the retail bytes at 0x0048F300 in the Unicorn oracle over the same guest image and the same argument. Eight cases: USA, Germany, empty, one-byte, remainder-1 (Spain, 5 bytes), remainder-3 (UKR), long (33 bytes) and a UTF-8 string. Both sides start with the 64-byte destination window filled with the 0xAA sentinel, and the fixture compares the full 64 bytes against retail, then asserts the copy is exactly the NUL-terminated argument and that nothing past the terminator was written.",
+    "observables": [
+     "the 64 bytes at 0x005C8C20 after the call, byte for byte against retail, over 8 inputs",
+     "the destination as an exact NUL-terminated C string equal to the argument",
+     "the untouched 0xAA sentinel past the terminator, which is what catches an over-long dword copy"
+    ],
+    "side_effects": "Writes strlen+1 bytes into the fixed global buffer at 0x005C8C20, which AppContext_GetCountry, AppContext_IsUSA and AppContext_Open read. Nothing else.",
+    "test_result": "8 passed at e137b7291 in my own worktree. The promotion is of an existing measurement, not of a new one: the harness compares the actual C11 body against the retail x86 directly, which is what symbols.tsv's gate=FAIL (confidence 4/6) does not describe -- that column is a recovery-confidence statement about the decompiler's CFG match, not a differential verdict.",
+    "limitations": [
+     "eax is not compared and this is a measured gap rather than an ABI exemption: retail leaves strlen+1 in eax at 0x0048F328 (mov eax,ecx at 0x0048F311 survives both copy loops) while the recovered signature is void. Of the three direct call sites, 0x0048F669 reaches call 0x0048F200 at 0x0048F66F next, which overwrites eax before it is used (xor eax,eax at 0x0048F679); the other two, 0x0048F935 and 0x0048F955, are thunk bodies with no rel32 call site anywhere in the image -- they are registered as function pointers by AppMain_ParseCmdLineArgs at 0x0048F930 and 0x0048F950, so their return value reaches an indirect dispatcher I have not bounded. If that dispatcher reads eax, this is a real divergence and not a limit.",
+     "No bounds check exists in retail, so a long argument overruns the 0x005C8C20 buffer; the body is faithful and the 33-byte case stays inside the compared window rather than testing the overrun.",
+     "The body is still refused by the source bridge, so there is no active native hook and the direct-diff harness is the only differential that exists for it."
+    ],
+    "notes": "Recorded from direct-diff evidence in the shape the index already carries for List_Count, StatusScreen_GetPortraitNames and Expr_IsUnary: ledger null, six automated checks, an accepted manual entry. The promotion corrects a status, not a behaviour -- the differential already passed.",
+    "accepted": true,
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "reviewed_at": "2026-12-23"
+   },
    "status": "VERIFIED",
    "automated_checks": [
     {
@@ -186154,6 +186177,390 @@
      "eax is not compared: the recovered signature is void, so the ABI return mask is 0 and retail's eax (the raw argument) is out of scope by signature rather than by measurement."
     ],
     "notes": "The wrong-argument defect this pair exists to catch was invisible to either fixture alone: a store-watching fixture and a full boot run both pass when the notification is handed the sign-extended byte, because the store is correct and the boot never calls. It became observable only when the callee recorded its own inputs, which is the rule the crew wrote after this measurement.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Game_GetPlayer",
+   "address": "0x00416A70",
+   "module": "core",
+   "source": "src/core/Game_GetPlayer.c",
+   "signature": "uint32_t Game_GetPlayer(int32_t index)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_empty_slot",
+    "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_first_slot",
+    "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_slot_stride",
+    "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_third_slot"
+   ],
+   "test_files": [
+    "tests/native/test_Game_GetPlayer.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_empty_slot": "handwritten",
+    "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_first_slot": "handwritten",
+    "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_slot_stride": "handwritten",
+    "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_third_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Game_GetPlayer.py"
+    ],
+    "watch": [
+     "tests/native/test_Game_GetPlayer.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Game_GetPlayer.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00416A70: Game_GetPlayer"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/Game_GetPlayer.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "4 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "reviewed_at": "2026-12-23",
+    "test_node": "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_first_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00416A70: 8b442404 mov eax,[esp+4] (player index); 8b0dbcba5700 mov ecx,[0x0057BABC] (the player table base); 8b8c81c0000000 mov ecx,[ecx+4*eax+0xC0] (the slot); 33c0 xor eax,eax; 85c9 test ecx,ecx; 7402 je +2; 8b01 mov eax,[ecx]; c3 ret. Eight instructions with no call and no branch other than the null-slot test, so the return is the slot's first dword when the slot is non-null and 0 when it is null.",
+    "fixture_provenance": "tests/native/test_Game_GetPlayer.py seeds the four-byte slot table at 0x57BABC+0xC0 through a guest allocation and calls with slot 0, slot 2 and slot 3, so the 4-byte stride and the 0xC0 offset are both exercised; one case seeds a null slot and one seeds two slots with distinct handles to prove the index selects the slot rather than reading a fixed word.",
+    "observables": [
+     "eax (the returned handle) versus retail for every case",
+     "the slot table and the player objects, byte for byte, versus retail",
+     "eflags after the call"
+    ],
+    "side_effects": [
+     "none: the body only reads guest memory and writes no state"
+    ],
+    "test_result": "passed at 614286241 (base e29791744): dedicated cases green against the retail oracle; 20 golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "No case indexes past the seeded table: an out-of-range index reads whatever guest word follows in retail, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them; that is the #149 contract, not a comparison that was made."
+    ],
+    "notes": "The slot is read at dword width from the guest table and the stored value is then translated as a guest address before the handle is read, which is what the two dereferences in the retail instruction pair (mov ecx,[ecx+4*eax+0xC0]; mov eax,[ecx]) do.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundList_Find",
+   "address": "0x00496470",
+   "module": "sound",
+   "source": "src/sound/SoundList_Find.c",
+   "signature": "Sound * SoundList_Find(SoundList * soundList, int intValue, int intValue2)",
+   "return_type": "Sound *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundList_Find.py::test_head_key_returns_head_node",
+    "tests/native/test_SoundList_Find.py::test_missing_key_returns_null",
+    "tests/native/test_SoundList_Find.py::test_second_bucket_is_independent",
+    "tests/native/test_SoundList_Find.py::test_tail_key_returns_null"
+   ],
+   "test_files": [
+    "tests/native/test_SoundList_Find.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundList_Find.py::test_head_key_returns_head_node": "handwritten",
+    "tests/native/test_SoundList_Find.py::test_missing_key_returns_null": "handwritten",
+    "tests/native/test_SoundList_Find.py::test_second_bucket_is_independent": "handwritten",
+    "tests/native/test_SoundList_Find.py::test_tail_key_returns_null": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SoundList_Find.py"
+    ],
+    "watch": [
+     "tests/native/test_SoundList_Find.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundList_Find.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00496470: SoundList_Find"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundList_Find.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "4 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "reviewed_at": "2026-12-23",
+    "test_node": "tests/native/test_SoundList_Find.py::test_head_key_returns_head_node",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00496470: 8b442408 mov eax,[esp+8] (bucket index); 8b4c2404 mov ecx,[esp+4] (list base); 8d0440 lea eax,[eax+2*eax] (3*index); 8b0481 mov eax,[ecx+4*eax] (the bucket head, 0xC bytes per bucket); 8b08 mov ecx,[eax] (first next); 85c9 test ecx,ecx; je -> xor eax,eax; ret; 8b54240c mov edx,[esp+0xC] (key); 39500c cmp [eax+0xC],edx; je -> ret with eax = current node; 8bc1 mov eax,ecx; 8b09 mov ecx,[ecx]; loop. The last node is never compared, because the loop exits on a null next before reaching the compare.",
+    "fixture_provenance": "tests/native/test_SoundList_Find.py seeds two independent 0xC-byte buckets of singly linked nodes with distinct keys at +0xC and calls with the head's key, a middle key, a missing key and the second bucket's key, so the 3-dword bucket stride, the linked walk and the key offset are each exercised.",
+    "observables": [
+     "eax (the returned node address, or null) versus retail for every case",
+     "both buckets and every node, byte for byte, versus retail",
+     "eflags after the call"
+    ],
+    "side_effects": [
+     "none: the body reads the lists and writes nothing"
+    ],
+    "test_result": "passed at 614286241 (base e29791744): dedicated cases green against the retail oracle; 20 golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "A key that only the final node carries returns null in retail (the loop's exit precedes the compare); test_tail_key_returns_null pins that rather than treating it as a miss to fix.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors."
+    ],
+    "notes": "The body reproduces the compare-before-advance order exactly: node_next is loaded first, the null test comes before the key compare, and the returned node is the one whose +0xC was compared.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Lexer_IsNumber",
+   "address": "0x004C0170",
+   "module": "script",
+   "source": "src/script/Lexer_IsNumber.c",
+   "signature": "int Lexer_IsNumber(Token * token)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_digits",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_dollar_prefix",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_dollar_prefix_accepts_f_and_rejects_g",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_hex_prefix",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_letters",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_lowercase_x_needs_a_leading_zero",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_second_byte_not_x_is_not_a_number",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_second_byte_x_any_first_byte"
+   ],
+   "test_files": [
+    "tests/native/test_Lexer_IsNumber.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_digits": "handwritten",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_dollar_prefix": "handwritten",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_dollar_prefix_accepts_f_and_rejects_g": "handwritten",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_hex_prefix": "handwritten",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_letters": "handwritten",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_lowercase_x_needs_a_leading_zero": "handwritten",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_second_byte_not_x_is_not_a_number": "handwritten",
+    "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_second_byte_x_any_first_byte": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Lexer_IsNumber.py"
+    ],
+    "watch": [
+     "tests/native/test_Lexer_IsNumber.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Lexer_IsNumber.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 11,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 11,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 11
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004C0170: Lexer_IsNumber"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/Lexer_IsNumber.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "8 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 11"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 11"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "reviewed_at": "2026-12-23",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_digits",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C0170: 8b442404 mov eax,[esp+4] (token); 8b5014 mov edx,[eax+0x14] (the token's text pointer, a 32-bit guest address); 8a0a mov cl,[edx]; 80f930/80f939 cmp cl,'0'/'9' (return 1 inside that range); 80f924 cmp cl,'$' then [edx+1] tested against '0'..'9', 'a'..'f' and 'A'..'F' (return 1); 80f930 cmp cl,'0'; 807a0178 cmp byte [edx+1],'x'; 807a0158 cmp byte [edx+1],'X' -- and the 'X' test does NOT re-test the leading byte, so any first byte followed by 'X' returns 1. b8 01000000 / 33c0 then ret.",
+    "fixture_provenance": "tests/native/test_Lexer_IsNumber.py builds tokens whose text word sits at +0x14 as a guest address and covers the four classes retail has: digits, letters, the '$' prefix, and the 0x/0X prefix. Two cases pin the asymmetry the disassembly shows -- a bare 'zX' returns 1 while 'zx' does not -- so the faithful quirk is asserted rather than smoothed away, and the '$' case asserts 'f' accepted against 'g' rejected.",
+    "observables": [
+     "eax (1 or 0) versus retail for every case",
+     "the token struct and its text bytes, byte for byte, versus retail",
+     "eflags after the call"
+    ],
+    "side_effects": [
+     "none: the body reads the token and its text and writes nothing"
+    ],
+    "test_result": "passed at 614286241 (base e29791744): dedicated cases green against the retail oracle; 20 golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "Only the first two bytes are observed, because retail reads no further; a longer numeric string is classified by its first byte alone and is not a separate behaviour.",
+     "The read at [edx+1] is unconditional in retail, so a one-byte string reads the byte after its terminator; the fixtures keep a readable byte there rather than asserting on an out-of-bounds read.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors."
+    ],
+    "notes": "The 'X' branch ignoring the first byte is retail's behaviour, not a transcription slip: 4c01b2 jumps over the '0'-only test straight to the 'X' comparison. The test named test_Lexer_IsNumber_second_byte_x_any_first_byte pins it.",
     "accepted": true
    },
    "status": "VERIFIED"

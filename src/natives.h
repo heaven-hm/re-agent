@@ -5743,9 +5743,13 @@ void crt_swap(char * text, char * text2, unsigned uintValue);
  * and its static inlines, and the Win32 shim signatures in src/win32.h are not enough. */
 uint32_t Sleep(uint32_t milliseconds);
 uint32_t DestroyWindow(void *window_handle);
-/* A fortified <stdio.h> can define sprintf as a macro that expands a declaration
- * into __builtin___sprintf_chk; undefining first keeps this a plain declaration. */
+#if defined(__APPLE__)
+/* macOS <stdio.h> reaches sprintf through its fortify macro (__builtin___sprintf_chk), so a
+ * plain redeclaration of that name cannot compile there; the undef restores the identifier
+ * the guest body calls through, which is the same libc function. tools/generate_sources.py
+ * emits this guard with the declaration so a regeneration keeps both. */
 #undef sprintf
+#endif
 int sprintf(char *destination, const char *format, ...);
 
 /* Calls through a guest address from a recovered body (runtime/src/main.c). */

@@ -1,6 +1,7 @@
 """Unit tests for tools/independent_review.py promotion rules."""
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -8,6 +9,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import independent_review as review  # noqa: E402
+
+REVIEW_JSON = ROOT / "docs" / "c11_native_independent_review.json"
 
 
 def _record(oracle_ok: bool = True) -> dict:
@@ -85,3 +88,33 @@ def test_headline_does_not_hide_a_fault_bucket_verified() -> None:
     assert headline["VERIFIED_total"] == 1
     assert headline["VERIFIED_oracle_bucket"] == 0
     assert headline["VERIFIED_fault_bucket"] == 1
+
+
+def test_the_published_counters_equal_a_recount_of_the_records() -> None:
+    """`functions` is the evidence; `summary` is a claim about it, and the two must agree.
+
+    The committed file carried `VERIFIED: 57` beside 64 `VERIFIED` records — records unioned in by a merge,
+    counters never regenerated. A summary that contradicts its own evidence is worse than no summary, because
+    a reader has no reason to doubt it. This check needs nothing but the committed file, so it runs in the
+    portable suite where the build-gated tests do not.
+    """
+    data = json.loads(REVIEW_JSON.read_text())
+
+    assert data["summary"] == review.summarize(data["functions"])
+    assert data["summary_faults"] == review.summarize_other(data["faults"])
+    assert data["summary_harness"] == review.summarize_other(data["harness"])
+    assert data["headline"] == review.build_headline(
+        data["functions"], data["faults"], data["harness"])
+
+
+def test_no_status_in_the_records_is_missing_from_the_summary() -> None:
+    """A counter that only knows some statuses reports a complete-looking table with a class invisible."""
+    data = json.loads(REVIEW_JSON.read_text())
+    listed = set(data["summary"])
+
+    present = {record["status"] for record in data["functions"] + data["faults"] + data["harness"]}
+
+    assert present <= listed | set(data["summary_faults"]) | set(data["summary_harness"]), (
+        f"records carry {sorted(present)}, but the counters do not name: "
+        f"{sorted(present - listed - set(data['summary_faults']) - set(data['summary_harness']))}"
+    )

@@ -83,6 +83,15 @@ def build_root(tmp: Path, *, row: str = DEFAULT_ROW, source_rel: str = DEFAULT_S
         "# hermetic root: no held natives\nzeroed_template_ceiling\t0\n"
     )
 
+    # Satisfy the gate's active-native test register for hermetic temp roots. The gate fails an
+    # active native with no dedicated test unless it has a row here, and the ceiling is the
+    # measurement, so a root with no active hooks declares zero. Without this file every hermetic
+    # run reports that check as a failure and the self-tests read it as a gate defect.
+    (tools / "active_test_debt.txt").write_text(
+        "# hermetic root: no active natives\n"
+        "ceiling_active_untested\t0\n"
+    )
+
     # Satisfy the gate's required-regression registry for hermetic temp roots.
     reg_stub = tmp / "tests" / "native" / "test_VirModel_StrideRegression.py"
     reg_stub.parent.mkdir(parents=True, exist_ok=True)
@@ -329,6 +338,192 @@ def test_cli_unavailable_exe_is_blocked_and_never_passes(tmp_path):
             assert check.get("needed_input"), f"{check['id']} must state the required input"
 
     assert "never counted as passed" in data["note"].lower() or "not counted as passed" in data["note"].lower()
+
+
+# --------------------------------------------------------------------------- #
+# Active-native test register, proven in both directions
+#
+# The check fails an active native with no dedicated test unless it has a row in
+# tools/active_test_debt.txt whose ceiling is the measurement. A hermetic root can therefore pass
+# for the wrong reason -- because it has no active hooks at all -- so these tests give it hooks:
+# one with a harness-calling test, one covered by a reasoned row, and, in the failing cases, one
+# with neither.
+# --------------------------------------------------------------------------- #
+
+ACTIVE_TEST_DEBT_REL = Path("tools") / "active_test_debt.txt"
+
+
+def _active_hook_source(name: str, address: str) -> str:
+    return (
+        f"/* decompiled function {address} */\n"
+        f"int {name}(void)\n"
+        "{\n"
+        f"  rt_native_method_enter({address}u, \"{name}\", 0u);\n"
+        "  return 0;\n"
+        "}\n"
+    )
+
+
+def _with_active_natives(tmp_path: Path, *, tested: dict[str, str], untested: dict[str, str],
+                         register_ceiling: int, register_rows: dict[str, str]) -> None:
+    """Give the hermetic root compiled-looking bodies and the register the gate reads."""
+    for name, address in {**tested, **untested}.items():
+        source = tmp_path / "src" / "core" / f"{name}.c"
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text(_active_hook_source(name, address))
+    for name in tested:
+        test = tmp_path / "tests" / "native" / f"test_{name}.py"
+        test.parent.mkdir(parents=True, exist_ok=True)
+        test.write_text(f"def test_{name}(h):\n    h.check('{name}')\n")
+    register = tmp_path / ACTIVE_TEST_DEBT_REL
+    register.parent.mkdir(parents=True, exist_ok=True)
+    rows = "".join(f"{name}\t{reason}\n" for name, reason in register_rows.items())
+    register.write_text(
+        "# hermetic root\n"
+        f"ceiling_active_untested\t{register_ceiling}\n"
+        f"{rows}"
+    )
+
+
+def test_active_test_register_covers_the_tree_it_declares(tmp_path):
+    man = build_root(tmp_path)
+    _with_active_natives(
+        tmp_path,
+        tested={"Thing_New": "0x004014E0"},
+        untested={"Thing_Old": "0x004014F0"},
+        register_ceiling=1,
+        register_rows={"Thing_Old": "no fixture yet: the body is not reachable from a synthetic case"},
+    )
+    _write_index(tmp_path, ["TaskType_GetMask"])
+    _git_repo(tmp_path, {})
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD", "--manifests", str(man),
+    )
+    check = find_check(data, "active_native_tests")
+    assert check["status"] == "PASS", proc.stdout + proc.stderr
+    assert check["evidence"]["measured"] == 1
+    assert check["evidence"]["ceiling"] == 1
+
+
+def test_active_test_register_missing_fails_loudly(tmp_path):
+    man = build_root(tmp_path)
+    source = tmp_path / "src" / "core" / "Thing_New.c"
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.write_text(_active_hook_source("Thing_New", "0x004014E0"))
+    (tmp_path / ACTIVE_TEST_DEBT_REL).unlink()
+    _write_index(tmp_path, ["TaskType_GetMask"])
+    _git_repo(tmp_path, {})
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD", "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    check = find_check(data, "active_native_tests")
+    assert check["status"] == "FAIL"
+    assert "active_test_debt.txt" in check["detail"]
+    assert check.get("needed_input")
+
+
+def test_unregistered_untested_active_native_fails(tmp_path):
+    """The register is a ratchet, not a blanket exemption."""
+    man = build_root(tmp_path)
+    _with_active_natives(
+        tmp_path,
+        tested={"Thing_New": "0x004014E0"},
+        untested={"Thing_Old": "0x004014F0", "Thing_Extra": "0x00401500"},
+        register_ceiling=1,
+        register_rows={"Thing_Old": "no fixture yet: the body is not reachable from a synthetic case"},
+    )
+    _write_index(tmp_path, ["TaskType_GetMask"])
+    _git_repo(tmp_path, {})
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD", "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    check = find_check(data, "active_native_tests")
+    assert check["status"] == "FAIL"
+    assert "Thing_Extra" in check["detail"]
+    assert "Thing_Old" not in check["detail"], "a reasoned row must not also be reported as missing"
+
+
+def test_ceiling_below_its_own_rows_fails(tmp_path):
+    """A ceiling of 1 beside two rows says "at most one" beside two exemptions."""
+    man = build_root(tmp_path)
+    _with_active_natives(
+        tmp_path,
+        tested={},
+        untested={"Thing_Old": "0x004014F0", "Thing_Extra": "0x00401500"},
+        register_ceiling=1,
+        register_rows={
+            "Thing_Old": "no fixture yet: the body is not reachable from a synthetic case",
+            "Thing_Extra": "no fixture yet: the body is not reachable from a synthetic case",
+        },
+    )
+    _write_index(tmp_path, ["TaskType_GetMask"])
+    _git_repo(tmp_path, {})
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD", "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    check = find_check(data, "active_native_tests")
+    assert check["status"] == "FAIL"
+    assert "declares ceiling_active_untested 1" in check["detail"]
+    assert "2 debt row(s)" in check["detail"]
+
+
+def test_ceiling_above_its_own_rows_fails(tmp_path):
+    """A ceiling of 3 beside one row is slack the reader cannot see without counting."""
+    man = build_root(tmp_path)
+    _with_active_natives(
+        tmp_path,
+        tested={},
+        untested={"Thing_Old": "0x004014F0"},
+        register_ceiling=3,
+        register_rows={"Thing_Old": "no fixture yet: the body is not reachable from a synthetic case"},
+    )
+    _write_index(tmp_path, ["TaskType_GetMask"])
+    _git_repo(tmp_path, {})
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD", "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    check = find_check(data, "active_native_tests")
+    assert check["status"] == "FAIL"
+    assert "declares ceiling_active_untested 3" in check["detail"]
+    assert "1 debt row(s)" in check["detail"]
+
+
+def test_stale_active_test_row_fails(tmp_path):
+    """A row for a native that has since gained a test would mask a future regression."""
+    man = build_root(tmp_path)
+    _with_active_natives(
+        tmp_path,
+        tested={"Thing_New": "0x004014E0"},
+        untested={},
+        register_ceiling=1,
+        register_rows={"Thing_New": "no fixture yet: the body is not reachable from a synthetic case"},
+    )
+    _write_index(tmp_path, ["TaskType_GetMask"])
+    _git_repo(tmp_path, {})
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD", "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    check = find_check(data, "active_native_tests")
+    assert check["status"] == "FAIL"
+    assert "Thing_New" in check["detail"]
+    assert "now carries a dedicated test" in check["detail"]
 
 
 # --------------------------------------------------------------------------- #

@@ -104,6 +104,11 @@ def shim_arities() -> dict[str, int]:
     return arities
 
 
+def bridge_names(family: str) -> list[str]:
+    """The wrapper names declared with one macro family (``INT``, ``PTR``, ...)."""
+    return re.findall(r"BRIDGE_\d+_" + family + r"\(\s*(\w+)", BRIDGE.read_text())
+
+
 def bridge_arities() -> dict[str, int]:
     """Import name -> the number of arguments the C bridge passes."""
     text = BRIDGE.read_text()
@@ -131,3 +136,24 @@ def test_every_bridge_wrapper_passes_the_arguments_its_shim_pops() -> None:
         if name in shims and shims[name] != count
     ]
     assert not mismatches, "bridge/shim arity disagreement:\n  " + "\n  ".join(mismatches)
+
+
+def test_every_return_family_is_swept() -> None:
+    """A half-guard is still a hole: the sweep must cover `_PTR` slots as well as `_INT`.
+
+    The defect this file exists for is an argument count, and a count does not depend on
+    what the slot returns — so a pointer-returning wrapper that passes one argument too few
+    would be the same bug with the same silence. The families are counted from the source
+    and asserted here, because a future `BRIDGE_*_VOID` or similar must fail this test
+    rather than sit outside the sweep.
+    """
+    families: dict[str, int] = {}
+    for match in re.finditer(r"BRIDGE_\d+_([A-Z]+)\(\s*\w+\s*,\s*\"", BRIDGE.read_text()):
+        families[match.group(1)] = families.get(match.group(1), 0) + 1
+    assert families, "no BRIDGE_* macros were found"
+    assert families.get("INT", 0) > 50, families
+    assert families.get("PTR", 0) > 10, families
+    swept = bridge_arities()
+    for family in families:
+        assert any(name in swept for name in bridge_names(family)), (
+            f"no wrapper of family {family} reached the sweep")

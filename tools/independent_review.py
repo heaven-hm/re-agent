@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import re
 from collections import Counter
 from pathlib import Path
@@ -73,6 +74,14 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--reviewer", default="SubQ Savant 1.4 Free (AI agent, OpenCode)")
     ap.add_argument("--reviewed-pr-commit", default="ea6f55073885338dd0036e6e6809531cb1ed779f")
     ap.add_argument("--review-base-commit", default="8eefb3c0c55191bf06bfde30fc8aee93737aadd2")
+    ap.add_argument(
+        "--resummarize",
+        action="store_true",
+        help="recompute only the counter blocks (`summary`, `summary_faults`, `summary_harness`, "
+             "`headline`) from the records already in --json-out, and rewrite the JSON and markdown. "
+             "No review is performed and no record changes: counters are a claim about the records "
+             "beside them, so they must be regenerated, never hand-merged.",
+    )
     ap.add_argument(
         "--check-manual-coverage",
         action="store_true",
@@ -545,7 +554,18 @@ def apply_entry_points(functions: list[dict], manual: dict, root: Path, reviewer
 
 
 def summarize(records: list[dict]) -> dict:
-    return {st: sum(1 for r in records if r["status"] == st) for st in STATUS_ORDER}
+    """Status counts, including every status a record actually carries.
+
+    Counting only the statuses in `STATUS_ORDER` silently dropped `ENTRY_POINT_BLOCKED` from the summary
+    while a record with that status sat in the same file -- the same silent-drop defect as a regex that
+    cannot match a name: the counter looks complete and one class is invisible. A status that is not in the
+    order list is appended rather than ignored.
+    """
+    counts = {status: 0 for status in (*STATUS_ORDER, ENTRY_POINT_STATUS)}
+    for record in records:
+        status = record["status"]
+        counts[status] = counts.get(status, 0) + 1
+    return counts
 
 
 def summarize_other(records: list[dict]) -> dict:
@@ -566,6 +586,7 @@ def build_headline(functions: list[dict], faults: list[dict], harness: list[dict
     ft = Counter(r["status"] for r in faults)
     hs = Counter(r["status"] for r in harness)
     return {
+        "ENTRY_POINT_BLOCKED": fn.get(ENTRY_POINT_STATUS, 0),
         "VERIFIED_total": fn["VERIFIED"] + ft.get("VERIFIED", 0),
         "VERIFIED_oracle_bucket": fn["VERIFIED"],
         "VERIFIED_fault_bucket": ft.get("VERIFIED", 0),
@@ -766,11 +787,51 @@ def build_markdown(data: dict) -> str:
     return "\n".join(lines)
 
 
+def resummarize(json_path: Path, md_path: Path, manual_review_rel: str = "docs/c11_manual_review.json") -> int:
+    """Rewrite the counter blocks from the records in the file, changing nothing else.
+
+    A generated summary that disagrees with its own records is worse than no summary: a reader has no
+    reason to doubt it. That is how `VERIFIED: 57` sat beside 64 `VERIFIED` entries -- records unioned in
+    by a merge, counters never regenerated -- so the counters get their own entry point rather than
+    depending on a full review run that needs the retail ledger.
+    """
+    data = json.loads(json_path.read_text())
+    functions = data.get("functions") or []
+    faults = data.get("faults") or []
+    harness = data.get("harness") or []
+
+    # A promoted record carries its manual entry; one promoted by a merge may not, and the page cannot be
+    # rebuilt without it. Attaching it from the manual-review file is regeneration, not invention: the entry
+    # is the evidence that promoted the record in the first place.
+    manual_path = Path(manual_review_rel)
+    manual = {}
+    if manual_path.is_file():
+        manual = json.loads(manual_path.read_text()).get("functions") or {}
+    attached = 0
+    for record in functions:
+        if not record.get("manual_review") and record.get("symbol") in manual:
+            record["manual_review"] = manual[record["symbol"]]
+            attached += 1
+    data["summary"] = summarize(functions)
+    data["summary_faults"] = summarize_other(faults)
+    data["summary_harness"] = summarize_other(harness)
+    data["headline"] = build_headline(functions, faults, harness)
+    json_path.write_text(json.dumps(data, indent=1) + "\n")
+    data["headline"] = build_headline(functions, faults, harness)
+    json_path.write_text(json.dumps(data, indent=1) + "\n")
+    md_path.write_text(build_markdown(data))
+    print(json.dumps({"summary": data["summary"], "headline": data["headline"],
+                      "manual_entries_attached": attached}))
+    return 0
+
+
 def main() -> int:
     args = parse_args()
     root = Path.cwd()
     if args.check_manual_coverage:
         return check_manual_coverage(Path(args.json_out), Path(args.manual_review))
+    if args.resummarize:
+        return resummarize(Path(args.json_out), Path(args.md_out), args.manual_review)
     if not args.coverage_report or not args.ledger:
         print("--coverage-report and --ledger are required unless --check-manual-coverage is used")
         return 2

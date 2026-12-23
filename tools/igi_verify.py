@@ -2346,6 +2346,219 @@ GENERATED_MARKERS_TITLE = (
 )
 
 
+ACTIVE_TEST_DEBT_REL = Path("tools") / "active_test_debt.txt"
+ACTIVE_TEST_DEBT_TITLE = (
+    "Every active native has a dedicated differential test, or a debt line that can only fall"
+)
+
+
+def native_test_proof(root: Path, name: str) -> str:
+    """Why ``tests/native/test_<name>.py`` does not prove this native, or ``''`` if it does.
+
+    Two accepted forms, matching what ``check_native_safety`` demands: for a native with a compiled
+    body, a test that actually runs the differential harness; for one the bridge refused, a test that
+    pins ``src/<module>/<name>.c`` and asserts on its mechanical form. Which of the two applies cannot
+    be decided statically -- the rejection list is a build artifact -- so the test may supply either,
+    and a test that supplies neither is not a test of this native in any state.
+    """
+    path = root / NATIVE_TEST_DIR / f"test_{name}.py"
+    if not path.is_file():
+        return f"no dedicated test at {NATIVE_TEST_DIR / f'test_{name}.py'}"
+    text = path.read_text(errors="replace")
+    if DIFFERENTIAL_CALL.search(text) and not NON_DIFFERENTIAL_DECLARATION.search(text):
+        return ""
+    if re.search(r"src/[a-z0-9_]+/" + re.escape(name) + r"\.c", text):
+        return ""
+    return (
+        f"{NATIVE_TEST_DIR / f'test_{name}.py'} neither runs the differential harness nor names "
+        f"src/<module>/{name}.c, so it proves nothing about this body"
+    )
+
+
+def read_active_test_debt(root: Path, text: str | None = None) -> tuple[int | None, dict[str, str], list[str]]:
+    """The register's ceiling, its debt rows, and the problems that make a row not a debt line.
+
+    Shape, shared with the other registers under ``tools/``: a comment header, one
+    ``ceiling_active_untested<TAB><n>`` line, then one ``Symbol<TAB>reason`` line per native that has
+    no dedicated test. A row without a reason is a register problem, not an exemption -- "untested" is
+    the state, the reason is the cause the next lane needs.
+    """
+    path = root / ACTIVE_TEST_DEBT_REL
+    if text is None:
+        if not path.is_file():
+            return None, {}, []
+        text = path.read_text(errors="replace")
+    ceiling: int | None = None
+    rows: dict[str, str] = {}
+    problems: list[str] = []
+    for number, raw in enumerate(text.splitlines(), start=1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("ceiling_"):
+            name, _, value = line.partition("\t")
+            try:
+                ceiling = int(value.strip())
+            except ValueError:
+                problems.append(f"{ACTIVE_TEST_DEBT_REL}:{number} has a non-numeric ceiling")
+            continue
+        parts = [item.strip() for item in raw.split("\t")]
+        symbol = parts[0] if parts else ""
+        reason = " ".join(item for item in parts[1:] if item)
+        if not symbol:
+            problems.append(f"{ACTIVE_TEST_DEBT_REL}:{number} does not name a native")
+            continue
+        if not reason:
+            problems.append(f"{ACTIVE_TEST_DEBT_REL}:{number} ({symbol}) is an exemption without a reason")
+            continue
+        if symbol in rows:
+            problems.append(f"{ACTIVE_TEST_DEBT_REL}:{number} repeats {symbol}")
+            continue
+        rows[symbol] = reason
+    return ceiling, rows, problems
+
+
+def active_untested_natives(root: Path) -> tuple[dict[str, str], dict[str, list[str]]]:
+    """Active natives with no dedicated test, keyed by name, beside the reasons per native.
+
+    The denominator is every activation hook committed at HEAD. That is deliberately the larger set:
+    a hook the bridge refuses still names a body that exists in ``src/`` and is one bridge rule away
+    from being dispatched, and a rule that only counts what a build happens to dispatch would go quiet
+    exactly when the tree changes shape.
+    """
+    entry_points, _errors = parse_entry_point_register(root)
+    residual: dict[str, str] = {}
+    reasons: dict[str, list[str]] = {}
+    for name in sorted(_hooks_at(root, "HEAD")):
+        if name in entry_points:
+            continue
+        reason = native_test_proof(root, name)
+        if reason:
+            residual[name] = reason
+            module = next((p.parent.name for p in sorted((root / "src").glob(f"*/{name}.c"))), "unfiled")
+            reasons.setdefault(module, []).append(name)
+    return residual, reasons
+
+
+def check_active_native_tests(root: Path, base_ref: str | None):
+    """Every active native carries a test whether or not the diff mentions it.
+
+    ``check_native_safety`` asks the narrower question -- does the native *this diff changes* have a
+    test -- so a native that reached the dispatch table by any other route never had to prove itself,
+    and the green number could not see it. This is the complementary rule: the active set is read from
+    ``src/`` at HEAD, independently of the diff, and every member needs a dedicated test or a row on
+    the debt register.
+
+    The register is a ratchet, not a permission slip: the ceiling must equal the measured count (a
+    ceiling with slack is an invented number) and may never be raised above the base revision's, so the
+    number of untested active natives can only fall. A row for a native that now has a test is a
+    problem too, because a stale exemption would mask a future regression on a native that is covered.
+    """
+    title = ACTIVE_TEST_DEBT_TITLE
+    if not base_ref:
+        return make_check(
+            "active_native_tests", title, FAIL,
+            detail=(
+                "no diff base was supplied, so the register's ceiling cannot be compared against the "
+                "base revision and an upward move would go unnoticed; pass --base-ref"
+            ),
+            evidence={"count_kind": "active_untested"},
+            needed_input="--base-ref <base commit or branch>",
+        )
+
+    residual, by_module = active_untested_natives(root)
+    ceiling, rows, register_problems = read_active_test_debt(root)
+    base_ceiling: int | None = None
+    base_show = _git(root, "show", f"{base_ref}:{ACTIVE_TEST_DEBT_REL}")
+    if base_show.returncode == 0:
+        base_ceiling, _base_rows, _base_problems = read_active_test_debt(root, base_show.stdout)
+
+    evidence = {
+        "count_kind": "active_untested",
+        "measured": len(residual),
+        "ceiling": ceiling,
+        "base_ceiling": base_ceiling,
+        "registered": len(rows),
+        "largest_modules": sorted(
+            ((module, len(names)) for module, names in by_module.items()),
+            key=lambda item: (-item[1], item[0]),
+        )[:10],
+    }
+    failures = list(register_problems)
+    unregistered = sorted(set(residual) - set(rows))
+    stale = sorted(set(rows) - set(residual))
+    for name in unregistered[:20]:
+        failures.append(
+            f"{name}: is active and has {residual[name]}; add the test, or a row in "
+            f"{ACTIVE_TEST_DEBT_REL} naming why it cannot have one"
+        )
+    if len(unregistered) > 20:
+        failures.append(f"...and {len(unregistered) - 20} further unregistered untested native(s)")
+    for name in stale[:10]:
+        failures.append(
+            f"{name}: has a row in {ACTIVE_TEST_DEBT_REL} but now carries a dedicated test, so remove "
+            "the row -- the debt cannot be claimed for a native that is covered"
+        )
+    if not (root / ACTIVE_TEST_DEBT_REL).is_file():
+        failures.append(f"there is no {ACTIVE_TEST_DEBT_REL}, so no active native may be untested")
+    else:
+        # The ceiling and the rows it governs are the same number or the register contradicts
+        # itself. Checked against the rows *as read*, before anything is compared to the tree:
+        # a ceiling below its own row count says "at most N" beside N+1 exemptions, and a
+        # ceiling above it is slack. Both are the register lying about its own contents, which
+        # is worse than a stale row because a reader has no way to see it without counting.
+        if ceiling is None:
+            failures.append(f"{ACTIVE_TEST_DEBT_REL} declares no ceiling; the count cannot ratchet without one")
+        elif ceiling != len(rows):
+            failures.append(
+                f"{ACTIVE_TEST_DEBT_REL} declares ceiling_active_untested {ceiling} beside "
+                f"{len(rows)} debt row(s): the ceiling governs the rows, so the two are the same "
+                "number, and the measured count decides both"
+            )
+        if ceiling is not None and ceiling > len(residual):
+            failures.append(
+                f"the ceiling says {ceiling} but only {len(residual)} active native(s) still have no "
+                f"dedicated test; a ceiling with slack is an invented number, so lower it to {len(residual)}"
+            )
+        elif ceiling is not None and ceiling < len(residual):
+            failures.append(
+                f"{len(residual)} active native(s) have no dedicated test but the ceiling says {ceiling}; "
+                "the register may not grow, so the fix is a test for each newly active native, not a "
+                "larger ceiling"
+            )
+        if base_ceiling is not None and ceiling is not None and ceiling > base_ceiling:
+            failures.append(
+                f"the ceiling rose from {base_ceiling} to {ceiling}: untested active natives may only "
+                "be removed, so an increase means a native went active without a test"
+            )
+
+    entry_points, _entry_errors = parse_entry_point_register(root)
+    active_total = len(_hooks_at(root, "HEAD") - set(entry_points))
+    detail = (
+        f"{len(residual)} of {active_total} active native(s) outside the entry-point register have no "
+        "dedicated test"
+        if residual else f"all {active_total} active native(s) have a dedicated test"
+    )
+    if failures:
+        return make_check(
+            "active_native_tests", title, FAIL,
+            detail="; ".join(failures[:12]) + (f"; ...and {len(failures) - 12} more" if len(failures) > 12 else ""),
+            evidence=evidence,
+            needed_input=(
+                "A dedicated differential test per untested active native, or a reasoned row in "
+                f"{ACTIVE_TEST_DEBT_REL}; either way the ceiling follows the measured count"
+            ),
+        )
+    return make_check(
+        "active_native_tests", title, PASS,
+        detail=(
+            f"{detail}; the register's ceiling matches the measurement and did not rise above the base "
+            "revision, so no active native is untested without a recorded cause"
+        ),
+        evidence=evidence,
+    )
+
+
 def check_generated_markers(root: Path):
     """Static backstop for the generated-source hole.
 
@@ -3533,6 +3746,9 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         # Always included: without a base reference this check FAILS rather than
         # silently disappearing from the verdict.
         checks.append(check_native_safety(root, base_ref))
+        # The complementary question, asked of the whole active set instead of the diff: a native that
+        # was already live never had to prove itself, and a green gate could not see the gap.
+        checks.append(check_active_native_tests(root, base_ref))
 
     if scope in ("live", "all"):
         exe_ok = exe_check["status"] == PASS

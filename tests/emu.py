@@ -74,6 +74,13 @@ class DiffResult:
     writes: int = 0
     detail: str = ""
     fcw: int | None = None   # live x87 control word after the C11 call (CALL_SRC only)
+    # The inputs `Harness.check` actually ran on, recorded from the call rather
+    # than from what the test wrote: a fixture that builds its state and its
+    # arguments in a `setup` callback has no other place those appear. A golden
+    # vector pins exactly this pair, so such a fixture is recordable and the
+    # recorder never has to reconstruct seeding it did not see.
+    compared_args: tuple[int, ...] | None = None
+    compared_regions: dict[int, bytes] | None = None
 
 
 def find_igi1_binary() -> Path:
