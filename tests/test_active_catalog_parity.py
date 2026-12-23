@@ -10,6 +10,7 @@ from __future__ import annotations
 import unittest
 
 from tests.emu import Emu, find_retail_exe, verify_retail_sha256
+from tests.entry_points import registered_names
 import pytest
 
 # Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
@@ -41,7 +42,14 @@ class TestActiveCatalogParity(unittest.TestCase):
     def test_every_active_function_matches_recompiled_guest(self) -> None:
         """Compare every active C11 function with the recompiled guest using scratch
         buffers and varied scalar arguments; zero functions may diverge."""
-        funcs = self.emu.list_active()
+        # A registered entry point cannot be called from a fixture, and calling one kills the
+        # shared difftest process -- every later case in the session then fails with SessionLost
+        # (measured 2026-12-23). They are excluded from the sweep and counted as excluded, never
+        # as identical.
+        registered = registered_names()
+        all_funcs = self.emu.list_active()
+        funcs = [fn for fn in all_funcs if fn.name not in registered]
+        excluded = [fn.name for fn in all_funcs if fn.name in registered]
         mismatches: list[str] = []
         identical_count = 0
 
@@ -81,6 +89,11 @@ class TestActiveCatalogParity(unittest.TestCase):
             [],
             "src/ C11 functions diverged from the recompiled guest:\n  " + "\n  ".join(mismatches),
         )
+        if excluded:
+            print(
+                f"\ncatalog parity: {len(excluded)} registered entry point(s) not called: "
+                + ", ".join(sorted(excluded))
+            )
         self.assertGreater(
             identical_count,
             500,
