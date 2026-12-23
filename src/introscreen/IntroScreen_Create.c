@@ -19,7 +19,7 @@ void IntroScreen_Create(IntroScreen * introScreen, IntroArgs * introArgs)
 {
   int32_t text = (int32_t)igi_guest_addr((const void *)(introScreen));
   uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(introArgs));
-  uint32_t * uintPtr1;
+  uint32_t * movie_list;
   int32_t active;
   uint32_t open;
 
@@ -38,9 +38,9 @@ void IntroScreen_Create(IntroScreen * introScreen, IntroArgs * introArgs)
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x24)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x20)))) = *valueA;
   *((uint8_t *)igi_ptr((uintptr_t)((text + 0x34)))) = *((uint8_t *)igi_ptr((uintptr_t)((valueA + 2))));
-  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(valueA[1])));
-  *((uint32_t **)igi_ptr((uintptr_t)((text + 0x28)))) = uintPtr1;
-  open = *uintPtr1;
+  movie_list = ((uint32_t *)igi_ptr((uintptr_t)(valueA[1])));
+  *((uint32_t **)igi_ptr((uintptr_t)((text + 0x28)))) = movie_list;
+  open = *movie_list;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x24)))) = 1;
   open = Movie_Open(open,IntroScreen_LoadSubtitles,0);
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x2c)))) = open;
