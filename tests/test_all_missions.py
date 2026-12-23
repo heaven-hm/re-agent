@@ -12,6 +12,11 @@ import unittest
 from pathlib import Path
 
 from tests.emu import Emu, find_retail_exe
+import pytest
+
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 
 class TestAll14Missions(unittest.TestCase):

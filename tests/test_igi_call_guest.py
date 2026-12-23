@@ -24,6 +24,9 @@ from pathlib import Path
 
 import pytest
 
+# Needs the built igi_direct_diff target and therefore the exe-gated build: portable CI cannot run it.
+pytestmark = pytest.mark.retail
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 NATIVE = 1

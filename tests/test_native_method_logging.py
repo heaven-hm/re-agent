@@ -6,6 +6,11 @@ import time
 from pathlib import Path
 
 from tests.emu import Emu
+import pytest
+
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 METHOD_RE = re.compile(r"^\[\s*[0-9]+\.[0-9]{3}\] C11: (\S+) @ ([0-9A-F]{8})(?: args=\[([^\]]*)\])?$")
 

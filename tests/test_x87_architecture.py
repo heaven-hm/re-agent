@@ -126,7 +126,9 @@ def test_x87_helper_architecture(tmp_path: Path) -> None:
     src.write_text(C_SOURCE)
     exe = tmp_path / "x87_arch"
     subprocess.run(
-        ["cc", "-std=c11", "-O1", "-o", str(exe), str(src), f"-I{ROOT / 'runtime' / 'include'}"],
+        # `-lm` explicitly: glibc keeps libm separate, so a program using `nextafterf`/`sqrt` links on
+        # macOS (where libm is part of libSystem) and fails on Linux without it.
+        ["cc", "-std=c11", "-O1", "-o", str(exe), str(src), f"-I{ROOT / 'runtime' / 'include'}", "-lm"],
         check=True,
     )
     proc = subprocess.run([str(exe)], capture_output=True, text=True)

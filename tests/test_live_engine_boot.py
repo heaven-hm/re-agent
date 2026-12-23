@@ -21,6 +21,11 @@ from pathlib import Path
 
 from tests.emu import find_igi1_binary, find_retail_exe, verify_retail_sha256
 from tests.helpers.boot_sentinels import decode_output, find_fatal_lines
+import pytest
+
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 
 class TestLiveEngineBootParity(unittest.TestCase):
