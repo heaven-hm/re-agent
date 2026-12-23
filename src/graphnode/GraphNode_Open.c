@@ -19,12 +19,12 @@ void GraphNode_Open(void)
 {
   uint32_t type;
   uint16_t extraOutVar;
-  uint32_t * uintPtr2;
+  uint32_t * table_cursor;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
-  uint8_t localVar_118 [56];
-  uint8_t localVar_e0 [224];
+  uint8_t param_name [56];
+  uint8_t param_value_int [224];
 
   type = EditorRigidObj_GetType(0,0);
   type = TaskType_New(string_GraphNode_0054ed0c,0x118,type);
@@ -39,15 +39,15 @@ void GraphNode_Open(void)
   type = Graph_GetUnusedEvent1(Task_Nothing);
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),type);
   _globalData_00a800f0 = VirModel_Add((const char *)(uintptr_t)(string_1703_01_1_0054ed00));
-  uintPtr2 = &globalData_00a800fc;
+  table_cursor = &globalData_00a800fc;
   do {
-    *(uint8_t *)(uintPtr2 + -1) = 0;
-    *uintPtr2 = 0;
-    uintPtr2 = uintPtr2 + 2;
-  } while ((int32_t)uintPtr2 < 0xa801fc);
+    *(uint8_t *)(table_cursor + -1) = 0;
+    *table_cursor = 0;
+    table_cursor = table_cursor + 2;
+  } while ((int32_t)table_cursor < 0xa801fc);
   globalData_00a801fc = ParamTable_New((int)(1));
   type = Param_Int32(2,0);
-  ParamTable_Add(globalData_00a801fc,localVar_118,localVar_e0,type);
+  ParamTable_Add(globalData_00a801fc,param_name,param_value_int,type);
   return;
 
 }
