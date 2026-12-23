@@ -2778,10 +2778,16 @@ def check_callee_cleanup(root: Path, base_ref: str | None):
                     f"{len(rows)} retail cleanup form(s) are recorded for future activations"),
             evidence=evidence,
         )
+    # Built with %-formatting rather than a nested f-string: same quotes inside an f-string are a
+    # SyntaxError before Python 3.12, and CI runs 3.11 while this box runs 3.15.
+    described = ", ".join(
+        "%s: %s 0x%02X" % (symbol, rows[symbol]["cleanup"], rows[symbol]["immediate"])
+        for symbol in newly_active
+    )
     return make_check(
         "callee_cleanup", title, PASS,
         detail=(f"{checked} newly active native(s) declare the callee cleanup retail performs "
-                f"({', '.join(f'{s}: {rows[s]['cleanup']} 0x{rows[s]['immediate']:02X}' for s in newly_active)})"),
+                f"({described})"),
         evidence=evidence,
     )
 
