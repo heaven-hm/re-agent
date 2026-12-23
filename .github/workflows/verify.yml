@@ -8,9 +8,16 @@ name: verify
 #   and a built igi1 (cmake -DIGI_EXE + build); when the exe is absent the
 #   game-dependent tests are reported unavailable (skipped), not run.
 # - windows-mingw: MinGW64 host syntax compile checks (portable).
+#
+# `push` is limited to the protected branches on purpose. Without the branch filter, every push to a branch
+# that also has an open pull request starts a *second* run of this workflow on the same head, so each
+# required context appears twice and branch protection waits for every run of it -- a merge sat blocked for
+# ten minutes on duplicate `pytest` entries (measured 2026-12-23), and every push spent double the minutes.
+# A feature branch gets its run from `pull_request`; `develop` and `main` still get push runs after a merge.
 
 on:
   push:
+    branches: [develop, main]
   pull_request:
 
 permissions:
