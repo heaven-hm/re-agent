@@ -49,6 +49,10 @@ from unicorn.x86_const import (  # noqa: E402
     UC_X86_REG_FPCW,
 )
 
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
+
 ROOT = Path(__file__).resolve().parent.parent
 PAIR_VA = 0x0048F7F5
 PAIR_BYTES = bytes.fromhex("d9442410df7c2450")  # fld m32 [esp+0x10]; fistp m64 [esp+0x50]
