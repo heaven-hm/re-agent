@@ -1,0 +1,83 @@
+{
+  "module": "graphnode",
+  "functions": {
+    "GraphNode_AddLink": {
+      "address": "004F9C10",
+      "locals": [
+        {
+          "index": 2,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "slot_index"
+        },
+        {
+          "index": 3,
+          "original": "ptrVal2",
+          "type": "int32_t *",
+          "name": "link_slot"
+        }
+      ],
+      "body_digest": "13166005217a9c04b383c8457556ca5f7c65fc12c55d5726921bd2f81246c548"
+    },
+    "GraphNode_Delete": {
+      "address": "005188D0",
+      "locals": [
+        {
+          "index": 1,
+          "original": "ptrVal1",
+          "type": "int32_t *",
+          "name": "text_slot"
+        },
+        {
+          "index": 2,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "text_count"
+        }
+      ],
+      "body_digest": "30c7b859a2290b24fcad7af295c3654a5fdd1b8c03972c58cdd10301a9a89b98"
+    },
+    "GraphNode_Open": {
+      "address": "00518760",
+      "locals": [
+        {
+          "index": 2,
+          "original": "uintPtr2",
+          "type": "uint32_t *",
+          "name": "table_cursor"
+        },
+        {
+          "index": 6,
+          "original": "localVar_118",
+          "type": "uint8_t",
+          "name": "param_name"
+        },
+        {
+          "index": 7,
+          "original": "localVar_e0",
+          "type": "uint8_t",
+          "name": "param_value_int"
+        }
+      ],
+      "body_digest": "4d65244920614c91ae084f7f7326feec2e74b6b11ab5fa3823ec6c526edc54b6"
+    },
+    "GraphNode_RemoveLink": {
+      "address": "004F9CA0",
+      "locals": [
+        {
+          "index": 2,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "slot_index"
+        },
+        {
+          "index": 3,
+          "original": "ptrVal2",
+          "type": "int32_t *",
+          "name": "link_slot"
+        }
+      ],
+      "body_digest": "370d17b6d772f3b8eb5b72d1af7d178abf8105f790566f676922c7372424adb0"
+    }
+  }
+}
