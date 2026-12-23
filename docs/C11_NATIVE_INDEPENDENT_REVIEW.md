@@ -38,25 +38,26 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 57 |
-| - oracle bucket | 57 |
+| VERIFIED (total) | 64 |
+| - oracle bucket | 64 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1473 |
-| - oracle bucket | 1406 |
+| INSUFFICIENT_EVIDENCE (total) | 1469 |
+| - oracle bucket | 1402 |
 | - harness bucket | 67 |
 | BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
 | REVIEW_FAILED | 0 |
 
-Oracle bucket (1463 retail-evidenced functions):
+Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 57 |
+| VERIFIED | 64 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1406 |
+| INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
+| ENTRY_POINT_BLOCKED (register, never promoted) | 1 |
 
 ## Automated findings across the reviewed set
 
@@ -207,6 +208,18 @@ Oracle bucket (1463 retail-evidenced functions):
 - Limitations: EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.; x87 state is not applicable: no floating-point instruction in the retail body.
 - Notes: Retail `mov eax,[esp+4]; mov [0x5C8BC4],eax; ret` and the C11 body (store then `return hWnd;`) agree on both the stored slot and eax. The old test for this function passed hWnd=0, which the broken `return 0` matched; the new fixtures use non-zero, argument-following handles.
 
+### `BoneMagicObj_IsOther` @ `0x00531CA0`
+
+- Source: `src/anim/BoneMagicObj_IsOther.c`
+- Test: `tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/BoneMagicObj_IsOther-1]`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00531CA0, read from the binary: `mov ecx,[esp+8]; mov edx,[esp+4]; mov eax,[ecx+4]; cmp edx,eax; je 0x531cc3; mov esi,[edx+0x118]; cmp esi,eax; je 0x531cc3; mov eax,1; mov [ecx],al; ret`, with `xor eax,eax` on the equal paths. So the miss path returns 1 and writes 1 to the caller's byte; both equal paths return 0 and write 0.
+- Fixture provenance: Sweep fixture `_modelled_setup` with the seed choosing the path through the word at object+0x118, which is the word retail itself compares at 0x00531CB0: seed 1 seeds 0x9999 (miss), seed 2 seeds 0x1111 (equal). Reviewer forced ret_mask=0xFFFFFFFF.
+- Observables compared: eax vs retail under a full return mask (ret_mask 0xFFFFFFFF) on both exits, the caller's byte at args+0 in both writes, the dword at object+0x118
+- Side effects: writes the comparison result into the caller's byte and returns it
+- Test result: Reviewer-measured, full mask: seed 1 (miss path) OLD body -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00000001); NEW body -> IDENTICAL, eax 0x00000001. Seed 2 (equal path) -> IDENTICAL before and after, eax 0, which is the expected both-ways result and is why the old body's 0 looked correct at all. Of the reviewer's 8 full-mask probe cases, 7 failed on the old bodies and the single pass was exactly seed 2. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare — measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. Active in this branch's build.
+- Limitations: EFLAGS are not compared by the harness; neither body has a flag-dependent observable.; The remove callee runs as real C on our side and as real retail code in the oracle, and both return the same value here, which is what makes the wrapper's own return comparable at all.
+- Notes: The path split is genuine rather than hoped for: the failing case is seed 1, whose seeded +0x118 word differs from *(args+4), and the assertion lands on the miss path's 1. The hold `BoneMagicObj_IsOther	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001` is released here because the body now returns what that measurement demanded.
+
 ### `BoneObj_SetRoot` @ `0x004D38A0`
 
 - Source: `src/anim/BoneObj_SetRoot.c`
@@ -291,6 +304,18 @@ Oracle bucket (1463 retail-evidenced functions):
 - Limitations: EFLAGS not compared; not an observable here
 - Notes: Drafted by the implementation lane with all measured evidence; the two `*_inspected` flags and `accepted` are deliberately left for the independent reviewer, per AGENTS.md section 11.
 
+### `Direct3D_RemoveRestoreCallback` @ `0x00495260`
+
+- Source: `src/d3d/Direct3D_RemoveRestoreCallback.c`
+- Test: `tests/test_all_active_functions.py::test_function_matches_retail_x86[d3d/Direct3D_RemoveRestoreCallback-1]`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x00495260, read from the binary: `mov eax,[esp+4]; push 0x5ca120; push eax; call 0x495220; add esp,8; ret`. Nothing between the call and the ret writes eax, so eax is Direct3D_RemoveCallback's return value and the wrapper must return the callee's result rather than a constant.
+- Fixture provenance: Sweep fixture `_modelled_setup` with the two-node modelled ring for this wrapper and no seeds that skip it; the reviewer additionally forced ret_mask=0xFFFFFFFF (widening, which the harness permits) so the return is compared in full. Ring key 0x1234.
+- Observables compared: eax vs retail under a full return mask (ret_mask 0xFFFFFFFF), guest memory at the ring head slot and both nodes, which the sweep watches
+- Side effects: the callee unlinks a node from the ring and advances the head
+- Test result: Reviewer-measured, full mask: OLD body `return 0;` -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30001). NEW body -> IDENTICAL, eax 0x00C30001 (the unlinked head 0x00C30000 | 1). The five committed sweep cases for the batch pass (5 passed) and the reviewer's own full-mask probe passes 8/8 across the four natives and both IsOther seeds. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare — measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. The native is active in this branch's build (source_file absent from src_native_rejections.json).
+- Limitations: EFLAGS are not compared by the harness; neither body has a flag-dependent observable.; The remove callee runs as real C on our side and as real retail code in the oracle, and both return the same value here, which is what makes the wrapper's own return comparable at all.
+- Notes: The hold `Direct3D_RemoveRestoreCallback	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only` is released in this same change, which is correct: the old fixture's ring did not make the remover return a distinct value, so a body returning 0 matched it. The new modelled ring returns 0x00C30001, which is what makes the return falsifiable.
+
 ### `DiscardTerrain_MaskVisible` @ `0x0052BFE0`
 
 - Source: `src/discardterrain/DiscardTerrain_MaskVisible.c`
@@ -338,6 +363,30 @@ Oracle bucket (1463 retail-evidenced functions):
 - Test result: passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences — eax(src=00C28A40,retail=00C28A50); mutation 2 (return the argument) 7/7 red with writes=0 — eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.
 - Limitations: EFLAGS not compared; not an observable here
 - Notes: Drafted by the implementation lane with all measured evidence; the two `*_inspected` flags and `accepted` are deliberately left for the independent reviewer, per AGENTS.md section 11.
+
+### `Display_RemoveFrameCallback` @ `0x004916E0`
+
+- Source: `src/display/Display_RemoveFrameCallback.c`
+- Test: `tests/test_all_active_functions.py::test_function_matches_retail_x86[display/Display_RemoveFrameCallback-1]`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004916E0: `mov eax,[esp+4]; push 0xbcae00; push eax; call 0x495220; add esp,8; ret`. Nothing after the call writes eax. Note the callee is Direct3D_RemoveCallback (0x00495220), not a Display-named remover — the original really does share the remover between the two tables, and the body preserves that instead of substituting a Display function.
+- Fixture provenance: Sweep fixture `_modelled_setup`, ring 0x00BCAE00, key 0x2345 (distinct from the other wrappers' rings and keys, so no wrapper can be satisfied by another's ring). Reviewer forced ret_mask=0xFFFFFFFF.
+- Observables compared: eax vs retail under a full return mask (ret_mask 0xFFFFFFFF), guest memory at the ring head slot and both nodes, which the sweep watches
+- Side effects: the callee unlinks a node from the display frame ring
+- Test result: Reviewer-measured, full mask: OLD body -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30201). NEW body -> IDENTICAL, eax 0x00C30201. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare — measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. Active in this branch's build.
+- Limitations: EFLAGS are not compared by the harness; neither body has a flag-dependent observable.; The remove callee runs as real C on our side and as real retail code in the oracle, and both return the same value here, which is what makes the wrapper's own return comparable at all.
+- Notes: Same released hold as its siblings, and the same reason: the previous fixture did not distinguish a constant 0 from the callee's value. The shared Direct3D_RemoveCallback callee is the detail worth keeping — a reader who 'fixed' it to a Display-named remover would change behaviour.
+
+### `Display_RemoveSetModeCallback` @ `0x004916A0`
+
+- Source: `src/display/Display_RemoveSetModeCallback.c`
+- Test: `tests/test_all_active_functions.py::test_function_matches_retail_x86[display/Display_RemoveSetModeCallback-1]`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004916A0: `mov eax,[esp+4]; push 0xbcadec; push eax; call 0x495220; add esp,8; ret`. Nothing after the call writes eax; the callee is again Direct3D_RemoveCallback.
+- Fixture provenance: Sweep fixture `_modelled_setup`, ring 0x00BCADEC, key 0x3456 (distinct from the other two wrappers). Reviewer forced ret_mask=0xFFFFFFFF.
+- Observables compared: eax vs retail under a full return mask (ret_mask 0xFFFFFFFF), guest memory at the ring head slot and both nodes, which the sweep watches
+- Side effects: the callee unlinks a node from the display mode ring
+- Test result: Reviewer-measured, full mask: OLD body -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30401). NEW body -> IDENTICAL, eax 0x00C30401. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare — measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. Active in this branch's build.
+- Limitations: EFLAGS are not compared by the harness; neither body has a flag-dependent observable.; The remove callee runs as real C on our side and as real retail code in the oracle, and both return the same value here, which is what makes the wrapper's own return comparable at all.
+- Notes: Third of the three wrappers whose hold said IDENTICAL with a full mask; all three were only accidentally right on the old fixture, and all three now have a ring whose removal makes the callee return a distinct value.
 
 ### `Display_SetClearColor` @ `0x00491E70`
 
@@ -759,6 +808,42 @@ Oracle bucket (1463 retail-evidenced functions):
 - Limitations: EFLAGS are not compared, and this is a real limitation rather than a formality: retail leaves the flags of `cmp eax,0x11` and the C switch need not reproduce them, so a caller that consumed flags after this call would be unverified. No caller in this tree does, and the harness does not compare flags anywhere, so the record is defensible — but the limitation is inherent to the evidence model, not dissolved by this function's shape.; The jump-table bytes were read from the image (the authoritative source per AGENTS.md section 2), not from a runtime trace. A trace would corroborate the image rather than supersede it, so this is a corroboration gap, not an evidence gap.
 - Notes: Every claim in the draft held when checked at the address, including the two things that are easy to get wrong from a written note: the selector table is 18 bytes while the dword table has only two entries (a read from the wrong base still yields four plausible opcodes), and the C switch on the unsigned value agrees with `add eax,-3` wrapping for the 32-bit extremes. The activation is legitimate: the rule change strips comments and string literals before the function-pointer scan and is accompanied by a measured activation audit (1694->1695, 45->44), and nothing else in the diff relaxes a check. Self-correction worth recording: my first reproduction of the old scan ran on the whole file and matched 'Expr_IsUnary' in the header comment and the rt_native_method_enter string; the bridge scans the PARSED body with the hook line stripped, where the only remaining hit is 'Expr_Precedence' in the comment — so the draft's attribution is right and my first measurement was of the wrong text.
 
+### `File_FindLoaded` @ `0x004B1A90`
+
+- Source: `src/core/File_FindLoaded.c`
+- Test: `tests/native/test_File_FindLoaded.py::test_File_FindLoaded`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B1A90: a1 70 39 94 00 mov eax,[0x00943970]; 8b 54 24 04 mov edx,[esp+4]; 8b 08 mov ecx,[eax]; 85 c9 test ecx,ecx; 74 0d je 0x004B1AAC; 39 50 18 cmp [eax+0x18],edx; 74 18 je 0x004B1ABC; 8b c1 mov eax,ecx; 8b 09 mov ecx,[ecx]; 85 c9 test ecx,ecx; 75 f3 jne 0x004B1A9F; and the not-found path at 0x004B1AAC: 52 push edx; 68 70 6f 54 00 push 0x00546F70; e8 f9 dc ff ff call 0x004AF7B0; 83 c4 08 add esp,8; eb fe jmp itself. Two consequences the fixture depends on: at every iteration the null test on the current node's successor precedes the payload compare of that node (the first pass at 0x004B1A9B, later passes by the 0x75F3 edge into 0x004B1A9F only when ecx is non-zero, since a zero falls through to the error path), so a node with no successor takes the error path even when its payload matches; and the found path returns eax itself at 0x004B1ABC (c3 ret), which is the matching node address, not a payload field and not a constant. Bytes re-read with capstone on 2026-12-23 from the retail image whose SHA-256 is recorded above.
+- Fixture provenance: tests/native/test_File_FindLoaded.py allocates four 0x40-byte guest nodes through the harness allocator, writes each node's successor at +0x00 and its payload at +0x18, writes 0xDEADBEEF at +0x1C so a wrong-offset read cannot accidentally match, and points the 0x00943970 global at the head. Payloads are 0xAAAA0000, 0x11223344, 0x55667788, 0x99AABBCC and the two parametrised cases search payloads[1] and payloads[2], whose nodes are 0x02000060 and 0x020000B0 on this build; each matched node keeps a successor behind it, because a tail-node match is unreachable. The same guest memory is seen by the retail x86 in the oracle and by the C11 body, and the watch is the 4-byte head global.
+- Observables compared: eax under a full 0xFFFFFFFF mask: the matching node address (0x02000060 for hit=1, 0x020000B0 for hit=2), guest memory writes over the watched 0x00943970 head word, which the found path must not change (writes=0 on both sides), the harness's callee-saved register and stack-pointer comparison, which the DIFF phase applies to both sides
+- Side effects: T, h, e,  , f, o, u, n, d,  , p, a, t, h,  , w, r, i, t, e, s,  , n, o,  , m, e, m, o, r, y,  , a, n, d,  , c, a, l, l, s,  , n, o,  , c, a, l, l, e, e, :,  , r, e, t, a, i, l,  , o, n, l, y,  , w, a, l, k, s,  , g, u, e, s, t,  , n, o, d, e, s,  , a, n, d,  , r, e, t, u, r, n, s,  , t, h, e,  , m, a, t, c, h, i, n, g,  , o, n, e, ,,  , a, n, d,  , t, h, e,  , C, 1, 1,  , b, o, d, y,  , d, o, e, s,  , t, h, e,  , s, a, m, e, .,  , T, h, e,  , n, o, t, -, f, o, u, n, d,  , p, a, t, h,  , w, o, u, l, d,  , c, a, l, l,  , E, r, r, o, r, _, S, h, o, w,  , a, t,  , 0, x, 0, 0, 4, A, F, 7, B, 0,  , a, n, d,  , t, h, e, n,  , l, o, o, p,  , f, o, r, e, v, e, r, ,,  , w, h, i, c, h,  , i, s,  , w, h, y,  , n, o,  , c, a, s, e,  , e, x, e, r, c, i, s, e, s,  , i, t, .
+- Test result: From-scratch build at c1da90ac7 (removed build and build/gen, configured, built): CONFIGURE_EXIT=0, BUILD_EXIT=0, 2 passed, native live with 6 dispatch rows for File_FindLoaded and 0 safety rejections. Three mutations, each reconfigured before rebuild and each confirmed present on disk after the build: (1) return the head instead of the matching node - still active, both cases DIFFERENT, eax(mask=FFFFFFFF, src=02000010, retail=02000060) and (src=02000010, retail=020000B0); (2) payload offset +0x18 -> +0x1C - still active, both cases trip the watchdog (phase=src, budget_ms=10000), so nothing was compared and I count it as a hang rather than a comparison; (3) equality compare -> greater-than - still active, both cases DIFFERENT with the same two retail values. The old body at f33147dc3 is refused by the bridge (implicit-int-to-ptr-assign, uintPtr2 = globalData_00943970), so the test cannot pass on it but fails as native-absent KeyError rather than as a clean eax mismatch; I do not count that as a comparison either.
+- Limitations: A tail-node match is unreachable by construction (retail tests the successor before comparing the payload), so the fixture always keeps a successor behind the node it expects to match and there is no case where a match happens on the last node.; The not-found path cannot be compared: retail calls Error_Show and then never returns, so there is no final state; the +0x1C mutation reaches it and trips the watchdog instead of producing a mismatch.; Both parameter positions search for a payload that is present, so the test proves the walk and the return value but not any miss behaviour.; The argument is passed as a guest address and the body round-trips it (igi_ptr then igi_guest_addr), which is exercised only for guest-address arguments, the only form the dispatch passes.; The ledger for this session records diff_fault=4 alongside the two identical cases: the generic sweeps (test_all_active_functions[core/File_FindLoaded-1/-2] and their parity counterparts) drive the walk into the not-found path, which calls Error_Show and never returns, so they fault rather than compare. Those four faults are the same non-termination the fixture avoids by always leaving a successor behind the matched node; they are not mismatches and they do not carry a verdict.
+- Notes: The two positions return different retail values (0x02000060 and 0x020000B0), so eax follows arg0 and a constant-return body cannot pass; the old committed body did return the constant 0 and I measured it inactive rather than divergent. Mutations 1 and 3 compare on two different axes - the returned expression and the compared predicate - and the head node 0x02000010 is the value both mutants return, which is how I know the observed retail values are the matching nodes and not an artefact of the walk.
+
+### `AppContext_SetCountry` @ `0x0048F300`
+
+- Source: `src/core/AppContext_SetCountry.c`
+- Test: `tests/test_direct_diff_setcountry.py::test_AppContext_SetCountry_matches_retail (8 parametrised cases)`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048F300: 56 push esi; 57 push edi; 8B 7C 24 0C mov edi,[esp+0xc]; 83 C9 FF or ecx,-1; 33 C0 xor eax,eax; F2 AE repne scasb al; F7 D1 not ecx; 2B F9 sub edi,ecx; 8B C1 mov eax,ecx; 8B F7 mov esi,edi; BF 20 8C 5C 00 mov edi,0x005C8C20; C1 E9 02 shr ecx,2; F3 A5 rep movsd; 8B C8 mov ecx,eax; 83 E1 03 and ecx,3; F3 A4 rep movsb; 5F pop edi; 5E pop esi; C3 ret. An inline strlen followed by a dword copy and a byte-remainder copy of strlen+1 bytes into the fixed buffer at 0x005C8C20, with no bounds check.
+- Fixture provenance: tests/test_direct_diff_setcountry.py drives the COMPILED C11 body through the igi_direct_diff harness and runs the retail bytes at 0x0048F300 in the Unicorn oracle over the same guest image and the same argument. Eight cases: USA, Germany, empty, one-byte, remainder-1 (Spain, 5 bytes), remainder-3 (UKR), long (33 bytes) and a UTF-8 string. Both sides start with the 64-byte destination window filled with the 0xAA sentinel, and the fixture compares the full 64 bytes against retail, then asserts the copy is exactly the NUL-terminated argument and that nothing past the terminator was written.
+- Observables compared: the 64 bytes at 0x005C8C20 after the call, byte for byte against retail, over 8 inputs, the destination as an exact NUL-terminated C string equal to the argument, the untouched 0xAA sentinel past the terminator, which is what catches an over-long dword copy
+- Side effects: W, r, i, t, e, s,  , s, t, r, l, e, n, +, 1,  , b, y, t, e, s,  , i, n, t, o,  , t, h, e,  , f, i, x, e, d,  , g, l, o, b, a, l,  , b, u, f, f, e, r,  , a, t,  , 0, x, 0, 0, 5, C, 8, C, 2, 0, ,,  , w, h, i, c, h,  , A, p, p, C, o, n, t, e, x, t, _, G, e, t, C, o, u, n, t, r, y, ,,  , A, p, p, C, o, n, t, e, x, t, _, I, s, U, S, A,  , a, n, d,  , A, p, p, C, o, n, t, e, x, t, _, O, p, e, n,  , r, e, a, d, .,  , N, o, t, h, i, n, g,  , e, l, s, e, .
+- Test result: 8 passed at e137b7291 in my own worktree. The promotion is of an existing measurement, not of a new one: the harness compares the actual C11 body against the retail x86 directly, which is what symbols.tsv's gate=FAIL (confidence 4/6) does not describe -- that column is a recovery-confidence statement about the decompiler's CFG match, not a differential verdict.
+- Limitations: eax is not compared and this is a measured gap rather than an ABI exemption: retail leaves strlen+1 in eax at 0x0048F328 (mov eax,ecx at 0x0048F311 survives both copy loops) while the recovered signature is void. Of the three direct call sites, 0x0048F669 reaches call 0x0048F200 at 0x0048F66F next, which overwrites eax before it is used (xor eax,eax at 0x0048F679); the other two, 0x0048F935 and 0x0048F955, are thunk bodies with no rel32 call site anywhere in the image -- they are registered as function pointers by AppMain_ParseCmdLineArgs at 0x0048F930 and 0x0048F950, so their return value reaches an indirect dispatcher I have not bounded. If that dispatcher reads eax, this is a real divergence and not a limit.; No bounds check exists in retail, so a long argument overruns the 0x005C8C20 buffer; the body is faithful and the 33-byte case stays inside the compared window rather than testing the overrun.; The body is still refused by the source bridge, so there is no active native hook and the direct-diff harness is the only differential that exists for it.
+- Notes: Recorded from direct-diff evidence in the shape the index already carries for List_Count, StatusScreen_GetPortraitNames and Expr_IsUnary: ledger null, six automated checks, an accepted manual entry. The promotion corrects a status, not a behaviour -- the differential already passed.
+
+### `AppContext_SetActive` @ `0x0048F140`
+
+- Source: `src/core/AppContext_SetActive.c`
+- Test: `tests/native/test_AppContext_SetActive.py::test_AppContext_SetActive and tests/native/test_AppContext_SetActive_notification.py::test_the_registered_notification_is_called`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048F140: 8B 44 24 04 mov eax,[esp+4]; 0F BE C8 movsx ecx,al; 89 0D FC 8B 5C 00 mov [0x005C8BFC],ecx; 8B 0D 18 8C 5C 00 mov ecx,[0x005C8C18]; 85 C9 test ecx,ecx; 74 0D je 0x0048F164; 8B 15 1C 8C 5C 00 mov edx,[0x005C8C1C]; 52 50 push edx; push eax; FF D1 call ecx; 83 C4 08 add esp,8; C3 ret. Two asymmetries are the whole function: the flag is stored SIGN-EXTENDED from its low byte and stored before the notification is considered, while the notification receives eax, the RAW argument -- not the extended value. The notification is a guarded indirect call through the guest code pointer at 0x005C8C18 with its context at 0x005C8C1C, and the guard at 0x0048F155 is not taken on the boot path because that pointer is null there.
+- Fixture provenance: Two dedicated fixtures, split so each path fails alone. (1) test_AppContext_SetActive.py seeds the flag global 0x005C8BFC with 0xA5A5A5A5 and a null notification pointer, then calls with 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF -- values whose low byte is negative, whose low byte differs from the slot, or whose value a 32-bit-width store would reproduce -- and compares the stored flag against retail. (2) test_AppContext_SetActive_notification.py registers a REAL active native, AppContext_SetActiveCallback @ 0x0048F180, whose body stores its two parameters into 0x005C8C18 and 0x005C8C1C, so the callee itself records what it received; five values including 0x80, 0xFF and 0xFFFFFFFF make the extended byte differ from the raw slot, and the fixture asserts the recorded callback argument equals the RAW value and the recorded context equals 0x11223344. Nothing is faked on the C11 side: the harness runs strict native on both phases.
+- Observables compared: the 32-bit flag word at 0x005C8BFC after the call, versus retail, over 8 values that separate a sign-extended byte store from a 32-bit store, the argument the notification actually received, read out of the callee's own record at 0x005C8C18/0x005C8C1C, versus the raw slot retail pushes, over 5 values, the watched windows 0x005C8BFC, 0x005C8C18 and 0x005C8C1C byte for byte, and eax (void signature, so the ABI mask is 0)
+- Side effects: S, t, o, r, e, s,  , t, h, e,  , s, i, g, n, -, e, x, t, e, n, d, e, d,  , f, l, a, g,  , a, t,  , 0, x, 0, 0, 5, C, 8, B, F, C,  , o, n,  , b, o, t, h,  , p, a, t, h, s, ,,  , a, n, d,  , c, a, l, l, s,  , t, h, e,  , r, e, g, i, s, t, e, r, e, d,  , n, o, t, i, f, i, c, a, t, i, o, n,  , t, h, r, o, u, g, h,  , t, h, e,  , g, u, e, s, t,  , c, o, d, e,  , p, o, i, n, t, e, r,  , w, h, e, n,  , i, t,  , i, s,  , n, o, n, -, n, u, l, l, .,  , N, o,  , o, t, h, e, r,  , m, e, m, o, r, y,  , a, n, d,  , n, o,  , o, t, h, e, r,  , c, a, l, l, e, e, .
+- Test result: At e137b7291 on a from-scratch build (BUILD_EXIT=0, 6 dispatch rows for AppContext_SetActive, 0 rejections): 10 passed across the two fixtures plus the SetCountry direct diff. The session ledger records oracle_verified with diff_identical=13 and oracle_ok=13. Two mutants, each reconfigured before rebuild and each confirmed still active (6 dispatch rows): (a) pass the sign-extended value to the notification instead of the raw argument -- the notification fixture FAILS while the store fixture PASSES, which is the discriminating pair; (b) store the raw slot instead of the sign-extended byte -- both fixtures FAIL, since the store fixture asserts the extended store and the notification fixture also watches that word. Together the two mutants isolate the call path (a) and the store path (b).
+- Limitations: The GUEST branch is proven by the decision test and by strict-mode refusing it, NOT by an end-to-end hybrid execution: the harness runs strict native on both phases, so a resolution that would run the guest must abort by construction rather than be observed running.; On the boot path the notification pointer is null, so the call is never taken in the failing boot run; the taken path is proven only by the second fixture, which registers a real native.; eax is not compared: the recovered signature is void, so the ABI return mask is 0 and retail's eax (the raw argument) is out of scope by signature rather than by measurement.
+- Notes: The wrong-argument defect this pair exists to catch was invisible to either fixture alone: a store-watching fixture and a full boot run both pass when the notification is handed the sign-extended byte, because the store is correct and the boot never calls. It became observable only when the callee recorded its own inputs, which is the rule the crew wrote after this measurement.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -861,7 +946,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1463 retail-evidenced functions; only the entries
+1. Manually inspect the 1467 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
