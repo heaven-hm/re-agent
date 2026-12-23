@@ -1431,6 +1431,31 @@
       "accepted": true,
       "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
       "reviewed_at": "2026-12-22"
+    },
+    "File_FindLoaded": {
+      "test_node": "tests/native/test_File_FindLoaded.py::test_File_FindLoaded",
+      "source_inspected": true,
+      "retail_disassembly_inspected": true,
+      "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B1A90: a1 70 39 94 00 mov eax,[0x00943970]; 8b 54 24 04 mov edx,[esp+4]; 8b 08 mov ecx,[eax]; 85 c9 test ecx,ecx; 74 0d je 0x004B1AAC; 39 50 18 cmp [eax+0x18],edx; 74 18 je 0x004B1ABC; 8b c1 mov eax,ecx; 8b 09 mov ecx,[ecx]; 85 c9 test ecx,ecx; 75 f3 jne 0x004B1A9F; and the not-found path at 0x004B1AAC: 52 push edx; 68 70 6f 54 00 push 0x00546F70; e8 f9 dc ff ff call 0x004AF7B0; 83 c4 08 add esp,8; eb fe jmp itself. Two consequences the fixture depends on: at every iteration the null test on the current node's successor precedes the payload compare of that node (the first pass at 0x004B1A9B, later passes by the 0x75F3 edge into 0x004B1A9F only when ecx is non-zero, since a zero falls through to the error path), so a node with no successor takes the error path even when its payload matches; and the found path returns eax itself at 0x004B1ABC (c3 ret), which is the matching node address, not a payload field and not a constant. Bytes re-read with capstone on 2026-12-23 from the retail image whose SHA-256 is recorded above.",
+      "fixture_provenance": "tests/native/test_File_FindLoaded.py allocates four 0x40-byte guest nodes through the harness allocator, writes each node's successor at +0x00 and its payload at +0x18, writes 0xDEADBEEF at +0x1C so a wrong-offset read cannot accidentally match, and points the 0x00943970 global at the head. Payloads are 0xAAAA0000, 0x11223344, 0x55667788, 0x99AABBCC and the two parametrised cases search payloads[1] and payloads[2], whose nodes are 0x02000060 and 0x020000B0 on this build; each matched node keeps a successor behind it, because a tail-node match is unreachable. The same guest memory is seen by the retail x86 in the oracle and by the C11 body, and the watch is the 4-byte head global.",
+      "observables": [
+        "eax under a full 0xFFFFFFFF mask: the matching node address (0x02000060 for hit=1, 0x020000B0 for hit=2)",
+        "guest memory writes over the watched 0x00943970 head word, which the found path must not change (writes=0 on both sides)",
+        "the harness's callee-saved register and stack-pointer comparison, which the DIFF phase applies to both sides"
+      ],
+      "side_effects": "The found path writes no memory and calls no callee: retail only walks guest nodes and returns the matching one, and the C11 body does the same. The not-found path would call Error_Show at 0x004AF7B0 and then loop forever, which is why no case exercises it.",
+      "test_result": "From-scratch build at c1da90ac7 (removed build and build/gen, configured, built): CONFIGURE_EXIT=0, BUILD_EXIT=0, 2 passed, native live with 6 dispatch rows for File_FindLoaded and 0 safety rejections. Three mutations, each reconfigured before rebuild and each confirmed present on disk after the build: (1) return the head instead of the matching node - still active, both cases DIFFERENT, eax(mask=FFFFFFFF, src=02000010, retail=02000060) and (src=02000010, retail=020000B0); (2) payload offset +0x18 -> +0x1C - still active, both cases trip the watchdog (phase=src, budget_ms=10000), so nothing was compared and I count it as a hang rather than a comparison; (3) equality compare -> greater-than - still active, both cases DIFFERENT with the same two retail values. The old body at f33147dc3 is refused by the bridge (implicit-int-to-ptr-assign, uintPtr2 = globalData_00943970), so the test cannot pass on it but fails as native-absent KeyError rather than as a clean eax mismatch; I do not count that as a comparison either.",
+      "limitations": [
+        "A tail-node match is unreachable by construction (retail tests the successor before comparing the payload), so the fixture always keeps a successor behind the node it expects to match and there is no case where a match happens on the last node.",
+        "The not-found path cannot be compared: retail calls Error_Show and then never returns, so there is no final state; the +0x1C mutation reaches it and trips the watchdog instead of producing a mismatch.",
+        "Both parameter positions search for a payload that is present, so the test proves the walk and the return value but not any miss behaviour.",
+        "The argument is passed as a guest address and the body round-trips it (igi_ptr then igi_guest_addr), which is exercised only for guest-address arguments, the only form the dispatch passes.",
+        "The ledger for this session records diff_fault=4 alongside the two identical cases: the generic sweeps (test_all_active_functions[core/File_FindLoaded-1/-2] and their parity counterparts) drive the walk into the not-found path, which calls Error_Show and never returns, so they fault rather than compare. Those four faults are the same non-termination the fixture avoids by always leaving a successor behind the matched node; they are not mismatches and they do not carry a verdict."
+      ],
+      "notes": "The two positions return different retail values (0x02000060 and 0x020000B0), so eax follows arg0 and a constant-return body cannot pass; the old committed body did return the constant 0 and I measured it inactive rather than divergent. Mutations 1 and 3 compare on two different axes - the returned expression and the compared predicate - and the head node 0x02000010 is the value both mutants return, which is how I know the observed retail values are the matching nodes and not an artefact of the walk.",
+      "accepted": true,
+      "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+      "reviewed_at": "2026-12-23"
     }
   }
 }
