@@ -725,16 +725,16 @@ def main() -> int:
             1 for r in functions if "check_eax_false" in r["fixture_markers"]),
         "function faked in its own test": sum(
             1 for r in functions if not all(
-                c["ok"] for c in r["automated_checks"] if c["check"] == "not_faked_in_own_test")),
+                c["ok"] for c in (r.get("automated_checks") or []) if c["check"] == "not_faked_in_own_test")),
         "no C11 execution recorded": sum(
             1 for r in functions if not all(
-                c["ok"] for c in r["automated_checks"] if c["check"] == "c11_executed")),
+                c["ok"] for c in (r.get("automated_checks") or []) if c["check"] == "c11_executed")),
         "no retail oracle execution": sum(
             1 for r in functions if not all(
-                c["ok"] for c in r["automated_checks"] if c["check"] == "retail_oracle_executed")),
+                c["ok"] for c in (r.get("automated_checks") or []) if c["check"] == "retail_oracle_executed")),
         "identity/provenance failures": sum(
             1 for r in functions if any(
-                not c["ok"] for c in r["automated_checks"]
+                not c["ok"] for c in (r.get("automated_checks") or [])
                 if c["check"] in ("symbol_address", "source_provenance"))),
         "with fixture markers (setup/mem/watch)": sum(
             1 for r in functions if any(k in r["fixture_markers"] for k in ("setup", "mem", "watch"))),
