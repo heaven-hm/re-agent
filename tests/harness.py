@@ -89,6 +89,38 @@ def window_pages(regions: dict[int, bytes], *, page_size: int = PAGE,
 
 
 
+class NativeNotActive(AssertionError):
+    """The native under test is not in the built dispatch table.
+
+    Raised instead of a bare ``KeyError`` so a mutation run can tell the two
+    meanings of "red" apart without string matching: ``NativeNotActive`` means
+    the bridge refused the mutant body, so the native left
+    ``build/gen/src_dispatch.c`` and nothing was compared; a differential
+    assertion means the mutant *was* compared against retail and disagreed.
+
+    Check ``build/gen/src_native_rejections.json`` for the refusal reason; a
+    mutant that trips a bridge rule is not a mutation result.
+    """
+
+
+# Markers a differential comparison leaves in its failure text: the return-value
+# comparison, a memory comparison, the fingerprint set, or the watchdog. A
+# failure carrying none of them did not compare anything.
+COMPARISON_MARKERS = ("eax src=", "x86=", "memory @", "differs", "WATCHDOG_TRIPPED",
+                      "callee_saved_clobbered", "ftop(", "fcw(")
+
+
+def classify_failure(failure_text: str) -> str:
+    """``COMPARED`` when a failure carries a differential comparison, else ``NO_COMPARISON``.
+
+    Mutation runs are usually invoked with ``-x`` off so one mutant's failure
+    cannot mask another case; classify the collected failure lines with this and
+    record the verdict beside the ``active``/``rejected`` counts, never on its
+    own. ``RED`` from a ``NO_COMPARISON`` failure is red for the wrong reason.
+    """
+    return "COMPARED" if any(marker in failure_text for marker in COMPARISON_MARKERS) else "NO_COMPARISON"
+
+
 class WatchdogTripped(RuntimeError):
     """A differential call exceeded the wall-clock budget.
 
@@ -200,7 +232,8 @@ class Harness:
             )
 
     def check(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
-              ptr_args=None, setup=None, ret_mask=None, unrecorded_input_ok=False):
+              ptr_args=None, setup=None, ret_mask=None, import_stubs=None,
+              unrecorded_input_ok=False):
         """Compare one call, and keep a lost session to one case.
 
         The guard has to cover the whole case, not only the src call: the child dies
@@ -212,7 +245,7 @@ class Harness:
         try:
             return self._check_case(name, args, mem=mem, watch=watch, fakes=fakes,
                                     check_eax=check_eax, ptr_args=ptr_args, setup=setup,
-                                    ret_mask=ret_mask,
+                                    ret_mask=ret_mask, import_stubs=import_stubs,
                                     unrecorded_input_ok=unrecorded_input_ok)
         except SessionLost as lost:
             self.session_losses.append({"native": str(name), "detail": str(lost)})
@@ -223,7 +256,8 @@ class Harness:
             )
 
     def _check_case(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
-                    ptr_args=None, setup=None, ret_mask=None, unrecorded_input_ok=False):
+                    ptr_args=None, setup=None, ret_mask=None, import_stubs=None,
+                    unrecorded_input_ok=False):
         """Compare the C11 native with US retail for this call.
 
         Registered buffers are compared directly. Beyond them, the pages around
@@ -248,6 +282,10 @@ class Harness:
                   oracle. Defaults to the active table's mask. It may only widen
                   that mask (an ABI return the table under-describes); narrowing
                   is rejected so a test can never silently weaken the default check.
+        import_stubs: {IAT slot: ImportStub} answered instead of the platform, for a
+                  retail path that calls Win32 before it compares (see
+                  `tests.unicorn_oracle.HEAP_IMPORT_STUBS`). Opt-in per fixture, because
+                  a stub answers with something the real process would not.
         unrecorded_input_ok: the caller knows which inputs the non-termination
                   record covers and this call is not one of them, so the skip must
                   not suppress it. Without this the function-level declaration hides
@@ -263,7 +301,13 @@ class Harness:
             args = setup(self)
         if args is None:
             args = ()
-        fn = emu._funcs_by_name[name] if isinstance(name, str) else emu._funcs_by_addr[name]
+        try:
+            fn = emu._funcs_by_name[name] if isinstance(name, str) else emu._funcs_by_addr[name]
+        except KeyError as exc:
+            raise NativeNotActive(
+                f"{name} is not in the active dispatch table; the bridge refused the body "
+                f"(see build/gen/src_native_rejections.json), so nothing was compared"
+            ) from exc
         mask = resolve_ret_mask(fn.name, fn.ret_mask, ret_mask)
         fakes = fakes or {}
         emu.unfake()
@@ -299,7 +343,8 @@ class Harness:
         emu.unfake()
 
         oracle_pages: dict[int, bytes] = {}
-        ref, ref_mem = self.oracle.run(fn.addr, list(args), regions, mask, fakes, oracle_pages)
+        ref, ref_mem = self.oracle.run(fn.addr, list(args), regions, mask, fakes, oracle_pages,
+                                       import_stubs)
         if ref.status != "OK":
             pytest.skip(f"Unicorn oracle: {ref.status} {ref.detail}")
         if check_eax:
@@ -316,8 +361,12 @@ class Harness:
             src_after_pages=src_after_pages, oracle_after_pages=oracle_pages,
         )
         assert not effects, "memory effects differ outside the buffers:\\n " + "\\n ".join(effects[:5])
-        # Expose the retail x86 oracle's ABI-masked return so tests can assert it.
-        return dataclasses.replace(res, oracle_eax=ref.eax)
+        # Expose the retail x86 oracle's ABI-masked return so tests can assert it,
+        # and the pre-call bytes of every compared region so the golden recorder
+        # can pin the inputs of a fixture that seeds through `setup`.
+        return dataclasses.replace(res, oracle_eax=ref.eax,
+                                   compared_args=tuple(int(a) for a in args),
+                                   compared_regions=dict(regions))
 
 
 _shared: Harness | None = None

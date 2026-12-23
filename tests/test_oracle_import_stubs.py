@@ -28,7 +28,8 @@ from tests.emu import find_retail_exe, verify_retail_sha256
 pytestmark = pytest.mark.retail
 
 try:
-    from tests.unicorn_oracle import IMPORT_STUBS, ImportStub, UnicornOracle
+    from tests.unicorn_oracle import (HEAP_IMPORT_STUBS, IMPORT_STUBS, SCRATCH_HEAP_BASE,
+                                      SCRATCH_HEAP_SIZE, ImportStub, UnicornOracle)
 except ImportError:                     # unicorn / pefile missing
     UnicornOracle = None
 
@@ -101,3 +102,70 @@ def test_a_custom_table_replaces_the_default_one(oracle: UnicornOracle) -> None:
     # lists it: the caller's table is the whole answer.
     empty, _ = oracle.run(TIMER_GET_MS, [], {}, import_stubs={})
     assert empty.status in ("FAULT", "UNSUPPORTED")
+
+
+OPERATOR_NEW = 0x004AA6AE      # MSVC's allocating helper reached by Script_EvalExpr
+OPERATOR_NEW_ARGS = [0x20]     # one size argument; its `ret` sits above it
+
+# The regression that the 31-slot table could not have caught. The boot chain's
+# stubbed calls sit where nothing returns afterwards, and the one 0-argument case
+# that does return (`Timer_GetMs`/`GetTickCount`) has nothing to pop, so both
+# passed while the stub branch left every stdcall stack adjustment undone.
+#
+# `0x004AA6AE` is `operator new`-style code that ends `... call [HeapAlloc];
+# pop esi; ret`, so it is a *returning* path with a three-argument stubbed
+# import. Measured before the adjustment, with the scratch block mapped at
+# 0x30000000 and the call at 0x004AA71A:
+#
+#   esp=7EFFE70C  slots=[0x0, 0x0, 0x20, 0x1, 0x4AA692]
+#        ^ three HeapAlloc arguments, then the saved esi (0x1), then the return address
+#   the `ret` at 0x004AA721 popped 0x1  ->  UC_ERR_FETCH_UNMAPPED
+#
+# With the arguments removed the way the real callee removes them, the same run
+# returns: status OK, and the allocation is writable guest memory whose value the
+# caller receives in eax.
+def test_a_stubbed_import_with_arguments_returns_to_its_caller(oracle: UnicornOracle) -> None:
+    res, _ = oracle.run(OPERATOR_NEW, OPERATOR_NEW_ARGS, {}, import_stubs=HEAP_IMPORT_STUBS)
+    assert res.status == "OK", res.detail
+    assert [(name, slot) for name, slot, _ in res.stub_calls][0] == ("HeapAlloc", 0x005330AC)
+    assert res.eax >= SCRATCH_HEAP_BASE, hex(res.eax)
+
+
+def test_each_allocation_gets_its_own_block_and_the_call_is_repeatable(oracle: UnicornOracle) -> None:
+    """Retail writes into the block it is handed, so a constant address would alias.
+
+    `AddAmmo_Changed` writes four non-zero bytes into its allocation before freeing
+    it, and a path holding two allocations would collide at one address. Each
+    allocation gets its own slice, and equal inputs still produce equal addresses
+    so a recorded vector's inputs replay to the same run.
+    """
+    unaided, _ = oracle.run(OPERATOR_NEW, OPERATOR_NEW_ARGS, {})
+    assert unaided.status in ("FAULT", "UNSUPPORTED")      # no table, no stub: unchanged
+    first, _ = oracle.run(OPERATOR_NEW, OPERATOR_NEW_ARGS, {}, import_stubs=HEAP_IMPORT_STUBS)
+    again, _ = oracle.run(OPERATOR_NEW, OPERATOR_NEW_ARGS, {}, import_stubs=HEAP_IMPORT_STUBS)
+    assert first.status == "OK" and again.status == "OK"
+    assert first.eax == again.eax, "the same call must be repeatable"
+
+
+def test_two_allocations_in_one_run_do_not_alias(oracle: UnicornOracle) -> None:
+    from unicorn import Uc, UC_ARCH_X86, UC_MODE_32
+
+    from tests.unicorn_oracle import _ScratchHeap
+
+    scratch = _ScratchHeap(Uc(UC_ARCH_X86, UC_MODE_32))
+    first = scratch.alloc(0x20)
+    second = scratch.alloc(0x20)
+    assert first != second
+    assert second >= first + 0x20
+    with pytest.raises(RuntimeError, match="scratch heap exhausted"):
+        scratch.alloc(SCRATCH_HEAP_SIZE)
+
+
+def test_the_stack_adjustment_is_the_import_arity(oracle: UnicornOracle) -> None:
+    """`pop_bytes` defaults to the real signature's size, and every slot names one."""
+    wrong = [f"{slot:08X} {stub.name} args={stub.args}"
+             for slot, stub in IMPORT_STUBS.items()
+             if (stub.pop_bytes if stub.pop_bytes is not None else 4 * stub.args) != 4 * stub.args]
+    assert not wrong, "; ".join(wrong)
+    assert HEAP_IMPORT_STUBS[0x005330AC].args == 3      # HeapAlloc(hHeap, flags, size)
+    assert IMPORT_STUBS[0x00533120].args == 0           # GetTickCount(void)

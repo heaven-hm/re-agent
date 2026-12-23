@@ -712,6 +712,32 @@ def derive_module(name: str, prefix_counts: dict) -> str:
     return "misc"
 
 
+# The host/C-runtime boundary an active native body reaches: the Win32 shim in
+# runtime/src/src_win32_bridge.c and the host libc. These live in the generator and not in
+# `src/natives.h` because that file is written wholesale from the recovered prototypes: a
+# declaration added to it by hand disappears the next time either generator runs, and the
+# strict gate's tree check resolves a body's calls against this header, so the loss re-breaks
+# the check it was added for (measured 2026-12-23, commit 11aff007a).
+HOST_BOUNDARY_DECLARATIONS = (
+    "uint32_t Sleep(uint32_t milliseconds);",
+    "uint32_t DestroyWindow(void *window_handle);",
+    "int sprintf(char *destination, const char *format, ...);",
+)
+
+HOST_BOUNDARY_NOTE = (
+    "/* Host/C-runtime boundary reached by an active native body (runtime/src/src_win32_bridge.c).",
+    " * Declared here because the strict gate's tree check resolves a call against src/natives.h",
+    " * and its static inlines, and the Win32 shim signatures in src/win32.h are not enough.",
+    " */",
+    "#if defined(__APPLE__)",
+    "/* macOS <stdio.h> reaches sprintf through its fortify macro (__builtin___sprintf_chk), so",
+    " * a plain redeclaration of that name cannot compile there; the undef restores the identifier",
+    " * the guest body calls through, which is the same libc function. */",
+    "#undef sprintf",
+    "#endif",
+)
+
+
 def render_natives_header(prototypes: dict) -> str:
     lines = [
         "/*",
@@ -733,6 +759,9 @@ def render_natives_header(prototypes: dict) -> str:
     ]
     for name in sorted(prototypes):
         lines.append(prototype_only(prototypes[name]) + ";")
+    lines.append("")
+    lines.extend(HOST_BOUNDARY_NOTE)
+    lines.extend(HOST_BOUNDARY_DECLARATIONS)
     lines += ["", "#ifdef __cplusplus", "}", "#endif", "", "#endif", ""]
     return "\n".join(lines)
 

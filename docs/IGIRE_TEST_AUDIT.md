@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `test/anim-coverage-batch3` at `d4b17f6d1` - d4b17f6d1 Merge remote-tracking branch 'origin/develop' into test/anim-coverage-batch3
-**Integration base:** `origin/develop` at `780daad85` (merge-base `780daad85`)
+**Branch:** branch `docs/coverage-regen` at `3e30eaec6` - 3e30eaec6 Merge remote-tracking branch 'origin/develop' into docs/coverage-regen
+**Integration base:** `origin/develop` at `4f93d15c3` (merge-base `4f93d15c3`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,17 +11,17 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 1694 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 1710 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 183 (183 names, 183 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 1558 | tree |
+| `tests/native/test_*.py` files | 1702 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
-| `tests/test_*.py` files | 47 | tree |
-| Test modules reaching the retail oracle | 1632 of 1665 | static scan of oracle entry points |
+| `tests/test_*.py` files | 91 | tree |
+| Test modules reaching the retail oracle | 1676 of 1853 | static scan of oracle entry points |
 
 ### Last full-suite session
 
-- `8781` cases: **7300 passed**, 0 failed, 1481 skipped (1669 modules).
+- `9519` cases: **8077 passed**, 6 failed, 1436 skipped (1854 modules).
 - Source: the `--junit-xml` report passed to this generator for the run above.
 
 ## Verified manifests: what actually backs each entry
@@ -41,35 +41,56 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 | Class | Count | Meaning |
 |---|---:|---|
-| DIFFERENTIALLY_TESTED | 864 | last session recorded a passing retail oracle comparison |
-| PARTIALLY_TESTED | 236 | a test references the native, but no passing retail comparison was recorded |
+| DIFFERENTIALLY_TESTED | 872 | last session recorded a passing retail oracle comparison |
+| PARTIALLY_TESTED | 228 | a test references the native, but no passing retail comparison was recorded |
 | NO_TEST | 2 | no dedicated file and no reference from an oracle-reaching module |
 | **Total** | **1102** | campaign list |
 
 `docs/igire_gap_classification.json` carries the per-name classification; `docs/igire_test_audit.json` carries the same entries with their ledger status.
 
-- Targets with their own `tests/native/test_<Name>.py`: **849**; without: **253** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
-- Those 253 gap targets: DIFFERENTIALLY_TESTED 16, NO_TEST 2, PARTIALLY_TESTED 235; with a passing retail comparison anywhere: **16**.
+- Targets with their own `tests/native/test_<Name>.py`: **854**; without: **248** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
+- Those 248 gap targets: DIFFERENTIALLY_TESTED 19, NO_TEST 2, PARTIALLY_TESTED 227; with a passing retail comparison anywhere: **19**.
 
-- Targets with a passing retail-verified execution anywhere: **864 / 1102**; without: **238** (named in the JSON ledger).
+- Targets with a passing retail-verified execution anywhere: **872 / 1102**; without: **230** (named in the JSON ledger).
 
 ## Documented limits (recorded, not fixed)
 
-1. **253 campaign targets have no dedicated test.** 238 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
+1. **248 campaign targets have no dedicated test.** 230 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **250 of 1694 active hooks have no passing retail comparison** in the last recorded session: 1444 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **242 of 1710 active hooks have no passing retail comparison** in the last recorded session: 1468 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
 | Module | passed | skipped | failed |
 |---|---:|---:|---:|
 | `tests/test_us_catalog_guest_parity.py` | 73 | 0 | 0 |
+| `tests/test_x87_pair_appmain_winmain.py` | 46 | 0 | 0 |
+| `tests/test_nonterminating_generic_sweep.py` | 40 | 0 | 0 |
+| `tests/test_golden_vectors.py` | 39 | 0 | 0 |
+| `tests/test_release_check.py` | 30 | 0 | 0 |
+| `tests/test_abi_model.py` | 22 | 0 | 0 |
+| `tests/test_evidence_bundle.py` | 19 | 0 | 0 |
+| `tests/test_difftest_watchdog.py` | 13 | 0 | 0 |
+| `tests/test_declared_non_terminating.py` | 12 | 0 | 0 |
 | `tests/test_native_method_logging.py` | 12 | 0 | 0 |
+| `tests/native/test_AppMain_WinMain.py` | 11 | 0 | 0 |
+| `tests/test_ret_mask_holds.py` | 11 | 0 | 0 |
+| `tests/test_zero_argument_held_natives.py` | 11 | 0 | 0 |
+| `tests/test_active_native_tests.py` | 10 | 0 | 0 |
 | `tests/test_c11_native_coverage.py` | 9 | 0 | 0 |
+| `tests/test_harness_effect_window.py` | 9 | 0 | 0 |
+| `tests/test_independent_review.py` | 9 | 0 | 0 |
+| `tests/test_skip_classes.py` | 9 | 0 | 0 |
+| `tests/test_abi_model_corpus.py` | 8 | 0 | 0 |
+| `tests/test_bridge_signature.py` | 8 | 0 | 0 |
+| `tests/test_recovered_pointer_rewind.py` | 8 | 0 | 0 |
+| `tests/test_workflow_gate_provenance.py` | 8 | 0 | 0 |
+| `tests/test_cfg_differential.py` | 7 | 0 | 0 |
 | `tests/test_coverage_registry.py` | 7 | 0 | 0 |
 | `tests/test_harness_ret_mask.py` | 7 | 0 | 0 |
-| `tests/test_independent_review.py` | 7 | 0 | 0 |
+| `tests/test_record_golden_vectors.py` | 7 | 0 | 0 |
 | `tests/native/test_ParamVarString_Paste.py` | 6 | 0 | 0 |
+| `tests/test_dispatch_accounting.py` | 6 | 0 | 0 |
 | `tests/test_live_run_harness.py` | 6 | 0 | 0 |
 | `tests/test_native_leaf_dispatch.py` | 6 | 0 | 0 |
 | `tests/test_native_leaf_dispatch_appcontext.py` | 6 | 0 | 0 |
@@ -77,13 +98,134 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/test_native_leaf_dispatch_batch3.py` | 6 | 0 | 0 |
 | `tests/test_native_leaf_dispatch_batch5.py` | 6 | 0 | 0 |
 | `tests/test_native_trace.py` | 6 | 0 | 0 |
+| `tests/test_stdcall_validation.py` | 6 | 0 | 0 |
+| `tests/test_ci_suite_split.py` | 4 | 0 | 0 |
+| `tests/test_igi_call_guest.py` | 4 | 0 | 0 |
 | `tests/test_native_instrumentation.py` | 4 | 0 | 0 |
 | `tests/test_boot_sentinels.py` | 3 | 0 | 0 |
+| `tests/test_bridge_shim_arity.py` | 3 | 0 | 0 |
 | `tests/test_generated_retail_sha.py` | 3 | 0 | 0 |
 | `tests/test_native_inventory.py` | 3 | 0 | 0 |
+| `tests/test_natives_header_host_boundary.py` | 3 | 0 | 0 |
 | `tests/test_verified_native_manifest_coverage.py` | 3 | 0 | 0 |
 | `tests/test_virmodel_stride.py` | 2 | 0 | 0 |
+| `tests/native/test_AmbientArea_Set.py` | 1 | 0 | 0 |
 | `tests/native/test_AppContext_IsActive_strict_native.py` | 1 | 0 | 0 |
+| `tests/native/test_Asm_AddName.py` | 1 | 0 | 0 |
+| `tests/native/test_Asm_AddString.py` | 1 | 0 | 0 |
+| `tests/native/test_Asm_DefineLabel.py` | 1 | 0 | 0 |
+| `tests/native/test_BandFilter_AddNoise.py` | 1 | 0 | 0 |
+| `tests/native/test_Body_Integrate.py` | 1 | 0 | 0 |
+| `tests/native/test_Car_ParamsChanged.py` | 1 | 0 | 0 |
+| `tests/native/test_ComputerObjectives_Draw.py` | 1 | 0 | 0 |
+| `tests/native/test_Computer_DrawWrapped.py` | 1 | 0 | 0 |
+| `tests/native/test_Config_FixDisplayModes.py` | 1 | 0 | 0 |
+| `tests/native/test_Config_GraphicOptionsSetDevice.py` | 1 | 0 | 0 |
+| `tests/native/test_Crt_MemoryCopy.py` | 1 | 0 | 0 |
+| `tests/native/test_DateTime_Format.py` | 1 | 0 | 0 |
+| `tests/native/test_DefineWeaponType.py` | 1 | 0 | 0 |
+| `tests/native/test_Device_SetName.py` | 1 | 0 | 0 |
+| `tests/native/test_Direct3D_EnumModeCB.py` | 1 | 0 | 0 |
+| `tests/native/test_Direct3D_ListDeviceCB.py` | 1 | 0 | 0 |
+| `tests/native/test_Direct3D_SetMode.py` | 1 | 0 | 0 |
+| `tests/native/test_Display_EnumDriverCB.py` | 1 | 0 | 0 |
+| `tests/native/test_Display_InitDirectDraw.py` | 1 | 0 | 0 |
+| `tests/native/test_Display_SetMode.py` | 1 | 0 | 0 |
+| `tests/native/test_Door_ParamsChanged.py` | 1 | 0 | 0 |
+| `tests/native/test_DynCube_SendEventLines.py` | 1 | 0 | 0 |
+| `tests/native/test_EditRigidObjAttachedToBone_Changed.py` | 1 | 0 | 0 |
+| `tests/native/test_EditRigidObj_New.py` | 1 | 0 | 0 |
+| `tests/native/test_ExplodeObject_ParamChangedHandler.py` | 1 | 0 | 0 |
+| `tests/native/test_ExplodeObject_Setup.py` | 1 | 0 | 0 |
+| `tests/native/test_Explosion_New.py` | 1 | 0 | 0 |
+| `tests/native/test_Expr_New.py` | 1 | 0 | 0 |
+| `tests/native/test_File_AddLoaded.py` | 1 | 0 | 0 |
+| `tests/native/test_File_Open_004B1510.py` | 1 | 0 | 0 |
+| `tests/native/test_File_ResolvePath.py` | 1 | 0 | 0 |
+| `tests/native/test_Game_AddSprite.py` | 1 | 0 | 0 |
+| `tests/native/test_Game_AddTexture.py` | 1 | 0 | 0 |
+| `tests/native/test_Game_LoadSprites.py` | 1 | 0 | 0 |
+| `tests/native/test_Game_LoadTextures.py` | 1 | 0 | 0 |
+| `tests/native/test_Game_SetDisplayMode.py` | 1 | 0 | 0 |
+| `tests/native/test_GenericPhysicsObj_New.py` | 1 | 0 | 0 |
+| `tests/native/test_GenericPhysicsObj_ParamsChanged.py` | 1 | 0 | 0 |
+| `tests/native/test_Graph_AddNode.py` | 1 | 0 | 0 |
+| `tests/native/test_Heli_ParamsChanged.py` | 1 | 0 | 0 |
+| `tests/native/test_HumanAI_Create.py` | 1 | 0 | 0 |
+| `tests/native/test_HumanPlayerInput_DeleteHandler.py` | 1 | 0 | 0 |
+| `tests/native/test_HumanPlayerInput_ParamsChanged.py` | 1 | 0 | 0 |
+| `tests/native/test_InputBox_SetText.py` | 1 | 0 | 0 |
+| `tests/native/test_Lexer_Next.py` | 1 | 0 | 0 |
+| `tests/native/test_Lexer_Unget.py` | 1 | 0 | 0 |
+| `tests/native/test_ListBox_AddItem.py` | 1 | 0 | 0 |
+| `tests/native/test_ListBox_Changed.py` | 1 | 0 | 0 |
+| `tests/native/test_ListBox_Draw.py` | 1 | 0 | 0 |
+| `tests/native/test_LocalDevice_EnumDir.py` | 1 | 0 | 0 |
+| `tests/native/test_M16A2_Config.py` | 1 | 0 | 0 |
+| `tests/native/test_MenuManager_AddResource.py` | 1 | 0 | 0 |
+| `tests/native/test_MenuManager_GetString.py` | 1 | 0 | 0 |
+| `tests/native/test_MenuManager_LoadResources.py` | 1 | 0 | 0 |
+| `tests/native/test_MenuManager_New.py` | 1 | 0 | 0 |
+| `tests/native/test_Mine_New.py` | 1 | 0 | 0 |
+| `tests/native/test_Missile_ConfigWeapon.py` | 1 | 0 | 0 |
+| `tests/native/test_Missile_New.py` | 1 | 0 | 0 |
+| `tests/native/test_Missile_ParamsChanged.py` | 1 | 0 | 0 |
+| `tests/native/test_MissionOpen.py` | 1 | 0 | 0 |
+| `tests/native/test_Model_SetAnimDir.py` | 1 | 0 | 0 |
+| `tests/native/test_Model_SetDir.py` | 1 | 0 | 0 |
+| `tests/native/test_Movie_AddSubtitle.py` | 1 | 0 | 0 |
+| `tests/native/test_Movie_InitVideo.py` | 1 | 0 | 0 |
+| `tests/native/test_Movie_LoadSubtitles.py` | 1 | 0 | 0 |
+| `tests/native/test_Movie_OpenSound.py` | 1 | 0 | 0 |
+| `tests/native/test_ParamGraphEnvelope_Format.py` | 1 | 0 | 0 |
+| `tests/native/test_ParamReal32_Format.py` | 1 | 0 | 0 |
+| `tests/native/test_ParamString_Copy.py` | 1 | 0 | 0 |
+| `tests/native/test_ParamVarString_Parse.py` | 1 | 0 | 0 |
+| `tests/native/test_ParticleSystem_Draw.py` | 1 | 0 | 0 |
+| `tests/native/test_PictureBox_AddItem.py` | 1 | 0 | 0 |
+| `tests/native/test_Plane_ParamsChanged.py` | 1 | 0 | 0 |
+| `tests/native/test_QvmDis_OpCall.py` | 1 | 0 | 0 |
+| `tests/native/test_QvmLex_AddRule.py` | 1 | 0 | 0 |
+| `tests/native/test_Qvm_OpBinary.py` | 1 | 0 | 0 |
+| `tests/native/test_Qvm_OpPushIndexed.py` | 1 | 0 | 0 |
+| `tests/native/test_Qvm_PopSymbol.py` | 1 | 0 | 0 |
+| `tests/native/test_Qvm_PushString.py` | 1 | 0 | 0 |
+| `tests/native/test_Script_Compile.py` | 1 | 0 | 0 |
+| `tests/native/test_Script_Load.py` | 1 | 0 | 0 |
+| `tests/native/test_ScrollListBox_AddItem.py` | 1 | 0 | 0 |
+| `tests/native/test_SimpointObjContainer_New.py` | 1 | 0 | 0 |
+| `tests/native/test_SimpointObjGenerator_Changed.py` | 1 | 0 | 0 |
+| `tests/native/test_SlideBar_Changed.py` | 1 | 0 | 0 |
+| `tests/native/test_SoundDefGraph_Create.py` | 1 | 0 | 0 |
+| `tests/native/test_SoundDefGraph_Update.py` | 1 | 0 | 0 |
+| `tests/native/test_SoundDefGraph_Write.py` | 1 | 0 | 0 |
+| `tests/native/test_SoundDefGroup_Write.py` | 1 | 0 | 0 |
+| `tests/native/test_SoundDefSound_Update.py` | 1 | 0 | 0 |
+| `tests/native/test_SoundDefSound_Write.py` | 1 | 0 | 0 |
+| `tests/native/test_SoundDefTriggerOnce_Create.py` | 1 | 0 | 0 |
+| `tests/native/test_SoundDefTriggerOnce_Update.py` | 1 | 0 | 0 |
+| `tests/native/test_SoundDefTriggerOnce_Write.py` | 1 | 0 | 0 |
+| `tests/native/test_SoundSysDefParent_Create.py` | 1 | 0 | 0 |
+| `tests/native/test_SoundSysDef_Create.py` | 1 | 0 | 0 |
+| `tests/native/test_Sound_Load.py` | 1 | 0 | 0 |
+| `tests/native/test_SplineObjWaypoint_Changed.py` | 1 | 0 | 0 |
+| `tests/native/test_SplineObjWaypoint_Create.py` | 1 | 0 | 0 |
+| `tests/native/test_StatusMessageScreen_AddMessage.py` | 1 | 0 | 0 |
+| `tests/native/test_StatusMessageScreen_WrapText.py` | 1 | 0 | 0 |
+| `tests/native/test_StatusMessageShow.py` | 1 | 0 | 0 |
+| `tests/native/test_SymbolTable_Add.py` | 1 | 0 | 0 |
+| `tests/native/test_TagItem_AddReal32.py` | 1 | 0 | 0 |
+| `tests/native/test_TagItem_AddString16.py` | 1 | 0 | 0 |
+| `tests/native/test_Task_GetName.py` | 1 | 0 | 0 |
+| `tests/native/test_Terrain_Load.py` | 1 | 0 | 0 |
+| `tests/native/test_TextBox_AddItem.py` | 1 | 0 | 0 |
+| `tests/native/test_TextBox_DrawWrapped.py` | 1 | 0 | 0 |
+| `tests/native/test_Unresolved_004AB891.py` | 1 | 0 | 0 |
+| `tests/native/test_Unresolved_004ACD70.py` | 1 | 0 | 0 |
+| `tests/native/test_VarString_Bind.py` | 1 | 0 | 0 |
+| `tests/native/test_WeaponConfigContainer_Create.py` | 1 | 0 | 0 |
+| `tests/native/test_WeaponConfig_Read.py` | 1 | 0 | 0 |
+| `tests/native/test_World_LoadTextures.py` | 1 | 0 | 0 |
 | `tests/test_native_leaf_dispatch_batch4.py` | 1 | 5 | 0 |
 | `tests/test_scripted_input.py` | 1 | 0 | 0 |
 
@@ -96,10 +238,10 @@ None: every test file that exists on the integration base exists here too (measu
 
 | Directory | modules | with test functions | reaching retail oracle |
 |---|---:|---:|---:|
-| `(root)` | 47 | 47 | 22 |
+| `(root)` | 91 | 91 | 39 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 1558 | 1558 | 1550 |
-| **total** | **1665** | **1665** | **1632** |
+| `native` | 1702 | 1702 | 1577 |
+| **total** | **1853** | **1853** | **1676** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -168,6 +310,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_AIDetection_GetEvent0.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_GetEvent1.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_GetEvent2.py` | 1 | 1 | yes |
+| `tests/native/test_AIDetection_Remove.py` | 1 | 1 | yes |
 | `tests/native/test_AIEvent_GetCurrent.py` | 1 | 1 | yes |
 | `tests/native/test_AIGraph_AllocRoutes.py` | 1 | 1 | yes |
 | `tests/native/test_AIGraph_ClearRoutes.py` | 1 | 1 | yes |
@@ -201,6 +344,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Alias_Set.py` | 1 | 1 | yes |
 | `tests/native/test_AmbientArea_Create.py` | 1 | 4 | yes |
 | `tests/native/test_AmbientArea_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_AmbientArea_Set.py` | 1 | 1 | no |
 | `tests/native/test_AmmoList_GetEvent.py` | 1 | 1 | yes |
 | `tests/native/test_AmmoList_Init.py` | 1 | 1 | yes |
 | `tests/native/test_AmmoPickup_GetEvent.py` | 1 | 1 | yes |
@@ -259,20 +403,31 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_AppContext_IsFullscreen.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_IsGerman.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_IsUSA.py` | 1 | 1 | yes |
-| `tests/native/test_AppContext_SetActiveCallback.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetActive.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetActiveCallback.py` | 2 | 2 | yes |
+| `tests/native/test_AppContext_SetActive_notification.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SetCmdLine.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetCompileScripts.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetCountry.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetDebugText.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetDebugged.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SetFileSysCfg.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetFullscreen.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SetGerman.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetLightmapsUsed.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SetName.py` | 1 | 1 | yes |
-| `tests/native/test_AppContext_SetPlayIntro.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetPlayIntro.py` | 2 | 2 | yes |
 | `tests/native/test_AppContext_SetQvmOnly.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetTerrainLightmapsUsed.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SetUnused44.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SetUnused4C.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SetUnused50.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SetWinInput.py` | 1 | 1 | yes |
-| `tests/native/test_AppContext_SethInstance.py` | 1 | 1 | yes |
-| `tests/native/test_AppContext_SethWnd.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SethInstance.py` | 2 | 2 | yes |
+| `tests/native/test_AppContext_SethWnd.py` | 2 | 2 | yes |
 | `tests/native/test_AppMain_AddWinProcCallback.py` | 1 | 1 | yes |
+| `tests/native/test_AppMain_ParseCmdLineArgs.py` | 1 | 1 | yes |
+| `tests/native/test_AppMain_WinMain.py` | 4 | 11 | no |
 | `tests/native/test_AreaActivate_AddCriteria.py` | 1 | 1 | yes |
 | `tests/native/test_AreaActivate_Create.py` | 1 | 1 | yes |
 | `tests/native/test_AreaActivate_GetMask.py` | 1 | 1 | yes |
@@ -281,9 +436,13 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_AsciiBox_Activate.py` | 1 | 1 | yes |
 | `tests/native/test_AsciiBox_Deactivate.py` | 1 | 1 | yes |
 | `tests/native/test_AsciiBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Asm_AddName.py` | 1 | 1 | no |
+| `tests/native/test_Asm_AddString.py` | 1 | 1 | no |
+| `tests/native/test_Asm_DefineLabel.py` | 1 | 1 | no |
 | `tests/native/test_BackgroundFX_Create.py` | 1 | 1 | yes |
 | `tests/native/test_BackgroundFX_DrawShape.py` | 1 | 1 | yes |
 | `tests/native/test_BackgroundFX_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_BandFilter_AddNoise.py` | 1 | 1 | no |
 | `tests/native/test_BandFilter_NextCamera.py` | 1 | 1 | yes |
 | `tests/native/test_BinocularHolder_Create.py` | 1 | 1 | yes |
 | `tests/native/test_BinocularHolder_GetParams.py` | 1 | 1 | yes |
@@ -292,6 +451,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Binocular_Close.py` | 1 | 1 | yes |
 | `tests/native/test_BitStream_WriteBit.py` | 1 | 1 | yes |
 | `tests/native/test_Body_AllocForces.py` | 1 | 1 | yes |
+| `tests/native/test_Body_Integrate.py` | 1 | 1 | no |
 | `tests/native/test_BoneDynCubeObj_Deinit.py` | 1 | 1 | yes |
 | `tests/native/test_BoneDynCubeObj_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_BoneMagicObj_IsOther.py` | 1 | 1 | yes |
@@ -306,7 +466,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_BoneObj_NewAnimSource.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_PruneBone.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_SetBlendSource.py` | 1 | 1 | yes |
-| `tests/native/test_BoneObj_SetRoot.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_SetRoot.py` | 2 | 2 | yes |
 | `tests/native/test_BoneObj_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Building_GetParamsHandler.py` | 1 | 1 | yes |
 | `tests/native/test_BulletHole_GetEvent.py` | 1 | 1 | yes |
@@ -337,6 +497,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Car_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_Car_GetSoundParams.py` | 1 | 1 | yes |
 | `tests/native/test_Car_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Car_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_CellMask_Disable.py` | 1 | 1 | yes |
 | `tests/native/test_CellMask_Enable.py` | 1 | 1 | yes |
 | `tests/native/test_CellMask_GetDrawEvent.py` | 1 | 1 | yes |
@@ -385,20 +546,22 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_ComputerMenu_SetPanel.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerMenu_SetScreen.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerMenu_Shutdown.py` | 1 | 1 | yes |
-| `tests/native/test_ComputerObject_SetFlags.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerObject_SetFlags.py` | 2 | 2 | yes |
 | `tests/native/test_ComputerObjective_Create.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObjective_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObjective_Get.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObjective_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerObjectives_Draw.py` | 1 | 1 | no |
 | `tests/native/test_ComputerObjectives_OnSelect.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObjectives_OnTab.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObjectives_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerRes_Get.py` | 1 | 4 | yes |
-| `tests/native/test_ComputerStartup_SetCallback.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerStartup_SetCallback.py` | 2 | 2 | yes |
 | `tests/native/test_ComputerStartup_Start.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerTextItem_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerTextItem_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Computer_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Computer_DrawWrapped.py` | 1 | 1 | no |
 | `tests/native/test_Computer_Get.py` | 1 | 1 | yes |
 | `tests/native/test_Computer_GetCamera.py` | 1 | 1 | yes |
 | `tests/native/test_Computer_GetView.py` | 1 | 1 | yes |
@@ -409,6 +572,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_ConditionalSound_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_ConditionalSound_Reset.py` | 1 | 1 | yes |
 | `tests/native/test_Config_AddDisplayMode.py` | 2 | 61 | yes |
+| `tests/native/test_Config_FixDisplayModes.py` | 1 | 1 | no |
 | `tests/native/test_Config_GetAction.py` | 1 | 16 | yes |
 | `tests/native/test_Config_GetActionCount.py` | 1 | 1 | yes |
 | `tests/native/test_Config_GetDefaultKeys.py` | 1 | 1 | yes |
@@ -419,6 +583,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Config_GetLanguageCount.py` | 1 | 1 | yes |
 | `tests/native/test_Config_GetLanguageName.py` | 1 | 1 | yes |
 | `tests/native/test_Config_GetSoundOptions.py` | 1 | 1 | yes |
+| `tests/native/test_Config_GraphicOptionsSetDevice.py` | 1 | 1 | no |
 | `tests/native/test_Config_RemoveLanguageAlias.py` | 1 | 1 | yes |
 | `tests/native/test_Container_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Container_Shutdown.py` | 1 | 1 | yes |
@@ -426,6 +591,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Controller_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_ControlsMenu_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_ControlsMenu_LoadDefaults.py` | 1 | 1 | yes |
+| `tests/native/test_Crt_MemoryCopy.py` | 1 | 1 | no |
 | `tests/native/test_CubeModifier_Create.py` | 2 | 2 | yes |
 | `tests/native/test_CubeModifier_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_CubeModifier_GetParams.py` | 1 | 1 | yes |
@@ -449,6 +615,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_D3DTex_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_DDraw_GetErrorString.py` | 1 | 1 | yes |
 | `tests/native/test_DInput_GetErrorString.py` | 1 | 1 | yes |
+| `tests/native/test_DateTime_Format.py` | 1 | 1 | no |
 | `tests/native/test_DeathZone_Close.py` | 1 | 1 | yes |
 | `tests/native/test_DeathZone_GetEvent.py` | 1 | 1 | yes |
 | `tests/native/test_DebugText_Clear.py` | 1 | 1 | yes |
@@ -460,6 +627,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_DebugText_SetCursor.py` | 1 | 1 | yes |
 | `tests/native/test_DebugText_VPrintf.py` | 1 | 1 | yes |
 | `tests/native/test_Debug_Log.py` | 1 | 1 | yes |
+| `tests/native/test_DefineWeaponType.py` | 1 | 1 | no |
 | `tests/native/test_Device_GetName.py` | 1 | 1 | yes |
 | `tests/native/test_Device_New.py` | 1 | 1 | yes |
 | `tests/native/test_Device_SetClose.py` | 1 | 1 | yes |
@@ -470,6 +638,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Device_SetError.py` | 1 | 1 | yes |
 | `tests/native/test_Device_SetGetTime.py` | 1 | 1 | yes |
 | `tests/native/test_Device_SetInit.py` | 1 | 1 | yes |
+| `tests/native/test_Device_SetName.py` | 1 | 1 | no |
 | `tests/native/test_Device_SetOpen.py` | 1 | 1 | yes |
 | `tests/native/test_Device_SetRead.py` | 1 | 1 | yes |
 | `tests/native/test_Device_SetSeek.py` | 1 | 1 | yes |
@@ -483,15 +652,18 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Direct3DRender_CopyUV.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3DRender_InitModels.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3DRender_Shutdown.py` | 1 | 1 | yes |
-| `tests/native/test_Direct3D_AddCallback.py` | 1 | 6 | yes |
+| `tests/native/test_Direct3D_AddCallback.py` | 2 | 2 | yes |
 | `tests/native/test_Direct3D_AddRestoreCallback.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3D_AddSetModeCallback.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3D_AddUnsetModeCallback.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3D_DisplayOpen.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3D_EnumModeCB.py` | 1 | 1 | no |
 | `tests/native/test_Direct3D_GetRenderMode.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3D_ListDeviceCB.py` | 1 | 1 | no |
 | `tests/native/test_Direct3D_RemoveCallback.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3D_RemoveRestoreCallback.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3D_ResetLists.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3D_SetMode.py` | 1 | 1 | no |
 | `tests/native/test_DirlightKeyframe_Create.py` | 1 | 1 | yes |
 | `tests/native/test_DirlightKeyframe_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_DirlightKeyframe_GetParams.py` | 1 | 1 | yes |
@@ -503,10 +675,11 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_DiscardTerrain_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_DiscardTerrain_MaskVisible.py` | 1 | 1 | yes |
 | `tests/native/test_DiscardTerrain_Visit.py` | 1 | 1 | yes |
-| `tests/native/test_Display_AddCallback.py` | 1 | 8 | yes |
-| `tests/native/test_Display_AddFrameCallback.py` | 1 | 1 | yes |
-| `tests/native/test_Display_AddSetModeCallback.py` | 1 | 1 | yes |
+| `tests/native/test_Display_AddCallback.py` | 2 | 2 | yes |
+| `tests/native/test_Display_AddFrameCallback.py` | 2 | 2 | yes |
+| `tests/native/test_Display_AddSetModeCallback.py` | 2 | 2 | yes |
 | `tests/native/test_Display_ClearCallbacks.py` | 1 | 5 | yes |
+| `tests/native/test_Display_EnumDriverCB.py` | 1 | 1 | no |
 | `tests/native/test_Display_GetBlitPrim.py` | 1 | 1 | yes |
 | `tests/native/test_Display_GetClearMethod.py` | 1 | 1 | yes |
 | `tests/native/test_Display_GetClipWindowPrim.py` | 1 | 1 | yes |
@@ -520,10 +693,12 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Display_GetSwapBuffersMethod.py` | 1 | 1 | yes |
 | `tests/native/test_Display_GetUnsetModeMethod.py` | 1 | 1 | yes |
 | `tests/native/test_Display_GetVSyncMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Display_InitDirectDraw.py` | 1 | 1 | no |
 | `tests/native/test_Display_NextFrame.py` | 1 | 1 | yes |
 | `tests/native/test_Display_RemoveFrameCallback.py` | 1 | 1 | yes |
 | `tests/native/test_Display_RemoveSetModeCallback.py` | 1 | 1 | yes |
-| `tests/native/test_Display_SetClearColor.py` | 1 | 1 | yes |
+| `tests/native/test_Display_SetClearColor.py` | 2 | 2 | yes |
+| `tests/native/test_Display_SetMode.py` | 1 | 1 | no |
 | `tests/native/test_Display_SetPreferredDevice.py` | 1 | 1 | yes |
 | `tests/native/test_Door_AIGraphHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Door_GetMoveMsg.py` | 1 | 1 | yes |
@@ -532,6 +707,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Door_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Door_IsLocked.py` | 1 | 1 | yes |
 | `tests/native/test_Door_IsPickable.py` | 1 | 1 | yes |
+| `tests/native/test_Door_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_Door_Toggle.py` | 1 | 1 | yes |
 | `tests/native/test_Dragunov_Close.py` | 1 | 1 | yes |
 | `tests/native/test_DynCubeNode_Link.py` | 1 | 1 | yes |
@@ -546,6 +722,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_DynCube_ListAdd.py` | 1 | 1 | yes |
 | `tests/native/test_DynCube_ListRemove.py` | 1 | 1 | yes |
 | `tests/native/test_DynCube_Remove.py` | 1 | 1 | no |
+| `tests/native/test_DynCube_SendEventLines.py` | 1 | 1 | no |
 | `tests/native/test_Dynamic_Create.py` | 1 | 1 | yes |
 | `tests/native/test_Dynamic_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_EditCamera_GetFilterEnum.py` | 1 | 4 | yes |
@@ -553,10 +730,12 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_EditCamera_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_EditHazeLayer_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_EditHazinglayer_Create.py` | 1 | 1 | yes |
+| `tests/native/test_EditRigidObjAttachedToBone_Changed.py` | 1 | 1 | no |
 | `tests/native/test_EditRigidObjAttachedToBone_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_EditRigidObjAttachedToBone_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_EditRigidObj_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_EditRigidObj_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_EditRigidObj_New.py` | 1 | 1 | no |
 | `tests/native/test_EditVariable_Create.py` | 1 | 1 | yes |
 | `tests/native/test_EditVariable_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_EditorMagicObj_Close.py` | 1 | 1 | yes |
@@ -581,13 +760,22 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_ExplodeObject_GetParamTableHandler.py` | 1 | 1 | yes |
 | `tests/native/test_ExplodeObject_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_ExplodeObject_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_ExplodeObject_ParamChangedHandler.py` | 1 | 1 | no |
+| `tests/native/test_ExplodeObject_Setup.py` | 1 | 1 | no |
 | `tests/native/test_Explosion_CreateHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Explosion_New.py` | 1 | 1 | no |
 | `tests/native/test_Expr_IsLeftAssoc.py` | 1 | 1 | yes |
 | `tests/native/test_Expr_IsUnary.py` | 1 | 1 | yes |
+| `tests/native/test_Expr_New.py` | 1 | 1 | no |
 | `tests/native/test_Expr_Precedence.py` | 3 | 3 | yes |
+| `tests/native/test_FPU_SetTruncate.py` | 1 | 1 | yes |
 | `tests/native/test_FadeOutStart_Draw.py` | 1 | 1 | yes |
 | `tests/native/test_Fence_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_File_AddLoaded.py` | 1 | 1 | no |
+| `tests/native/test_File_FindLoaded.py` | 1 | 2 | yes |
 | `tests/native/test_File_GetExpandedPath.py` | 1 | 3 | yes |
+| `tests/native/test_File_Open_004B1510.py` | 1 | 1 | no |
+| `tests/native/test_File_ResolvePath.py` | 1 | 1 | no |
 | `tests/native/test_FlashBang_GetEvent.py` | 1 | 1 | yes |
 | `tests/native/test_FlashTask_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_FlatLayer_Delete.py` | 1 | 1 | yes |
@@ -616,6 +804,8 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_GameMaterial_GetSizeEvent.py` | 1 | 1 | yes |
 | `tests/native/test_GameScreen_Close.py` | 1 | 1 | yes |
 | `tests/native/test_GameScreen_GetView.py` | 1 | 1 | yes |
+| `tests/native/test_Game_AddSprite.py` | 1 | 1 | no |
+| `tests/native/test_Game_AddTexture.py` | 1 | 1 | no |
 | `tests/native/test_Game_CheatKeyDown.py` | 1 | 1 | yes |
 | `tests/native/test_Game_CheatKeyPressed.py` | 1 | 1 | yes |
 | `tests/native/test_Game_CollFilterSkip.py` | 1 | 1 | yes |
@@ -637,6 +827,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Game_GetEvent7.py` | 1 | 1 | yes |
 | `tests/native/test_Game_GetEvent8.py` | 1 | 1 | yes |
 | `tests/native/test_Game_GetEvent9.py` | 1 | 1 | yes |
+| `tests/native/test_Game_GetPlayer.py` | 4 | 4 | yes |
 | `tests/native/test_Game_GetRandom.py` | 1 | 1 | yes |
 | `tests/native/test_Game_GetRandom2.py` | 1 | 1 | yes |
 | `tests/native/test_Game_GetTaskList0.py` | 1 | 1 | yes |
@@ -647,12 +838,17 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Game_GetWorld.py` | 1 | 1 | yes |
 | `tests/native/test_Game_IsPaused.py` | 1 | 1 | yes |
 | `tests/native/test_Game_IsRaining.py` | 1 | 1 | yes |
+| `tests/native/test_Game_LoadSprites.py` | 1 | 1 | no |
+| `tests/native/test_Game_LoadTextures.py` | 1 | 1 | no |
 | `tests/native/test_Game_ParseLevelArg.py` | 1 | 1 | yes |
+| `tests/native/test_Game_SetDisplayMode.py` | 1 | 1 | no |
 | `tests/native/test_Gear_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Gear_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Generator_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_GenericPhysicsMagicObj_Close.py` | 1 | 1 | yes |
 | `tests/native/test_GenericPhysicsObj_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_GenericPhysicsObj_New.py` | 1 | 1 | no |
+| `tests/native/test_GenericPhysicsObj_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_GenericPickup_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_GenericTBA_DrawIcon.py` | 1 | 1 | yes |
 | `tests/native/test_GenericTBA_GetAnim.py` | 1 | 1 | yes |
@@ -677,6 +873,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_GraphNode_RemoveLink.py` | 1 | 1 | yes |
 | `tests/native/test_GraphStream_AddHandler.py` | 1 | 1 | yes |
 | `tests/native/test_GraphStream_Hash.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_AddNode.py` | 1 | 1 | no |
 | `tests/native/test_Graph_ClearNodes.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_GetAllocEvent.py` | 1 | 1 | yes |
@@ -706,6 +903,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_GuardGenerator_FreeTree.py` | 1 | 1 | yes |
 | `tests/native/test_GuardGenerator_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_GuardGenerator_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_GunFlame_DeleteHandler.py` | 1 | 1 | yes |
 | `tests/native/test_GunHolder_GetDetection.py` | 1 | 1 | yes |
 | `tests/native/test_GunHolder_GetList.py` | 1 | 1 | yes |
 | `tests/native/test_GunHolder_GetParams.py` | 1 | 1 | yes |
@@ -751,6 +949,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Heli_GetSoundInfo.py` | 1 | 1 | yes |
 | `tests/native/test_Heli_GetSoundParams.py` | 1 | 1 | yes |
 | `tests/native/test_Heli_GetStateSize.py` | 1 | 1 | yes |
+| `tests/native/test_Heli_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_HitZone_ClearHit.py` | 1 | 1 | yes |
 | `tests/native/test_HitZone_Close.py` | 1 | 1 | yes |
 | `tests/native/test_HitZone_Create.py` | 1 | 1 | yes |
@@ -760,6 +959,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_HumanAIConfigItem_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAIConfig_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAIConfig_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAI_Create.py` | 1 | 1 | no |
 | `tests/native/test_HumanAI_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAI_Init.py` | 1 | 1 | no |
 | `tests/native/test_HumanAI_PopRoute.py` | 1 | 1 | yes |
@@ -767,7 +967,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_HumanAttach_Close.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAttach_Detect.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_AddHuman.py` | 1 | 1 | yes |
-| `tests/native/test_HumanCamera_CleanupList.py` | 1 | 4 | yes |
+| `tests/native/test_HumanCamera_CleanupList.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_ControlListInput.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_DeathCameraEnter.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_FirstPersonEnter.py` | 1 | 1 | yes |
@@ -777,8 +977,10 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_HumanDamage_GetZone.py` | 1 | 1 | yes |
 | `tests/native/test_HumanMonitor_FindTargetNode.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayerInput_CreateHandler.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayerInput_DeleteHandler.py` | 1 | 1 | no |
 | `tests/native/test_HumanPlayerInput_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayerInput_GetWeaponSelect.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayerInput_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_HumanPlayer_AnimDone.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_ClearFlagD44.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_ClearFlagD68.py` | 1 | 1 | yes |
@@ -835,7 +1037,9 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Human_MarkDelete.py` | 1 | 1 | yes |
 | `tests/native/test_Human_ParamChangedHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Human_SetAI.py` | 1 | 1 | yes |
+| `tests/native/test_Human_SetAttached.py` | 1 | 1 | yes |
 | `tests/native/test_Human_SetExactMotion.py` | 1 | 1 | yes |
+| `tests/native/test_Human_SetGround.py` | 1 | 1 | yes |
 | `tests/native/test_Human_UnfreezeView.py` | 1 | 1 | yes |
 | `tests/native/test_Human_UnlockInput.py` | 1 | 1 | yes |
 | `tests/native/test_Idle_Create.py` | 1 | 1 | yes |
@@ -846,6 +1050,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Iff_ReadLong.py` | 1 | 1 | yes |
 | `tests/native/test_InputBox_DeleteChar.py` | 1 | 5 | yes |
 | `tests/native/test_InputBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_InputBox_SetText.py` | 1 | 1 | no |
 | `tests/native/test_InputPort_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_IntroScreen_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_Joystick_InitInput.py` | 1 | 1 | yes |
@@ -893,9 +1098,12 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Level_SetModels.py` | 1 | 1 | yes |
 | `tests/native/test_Lex_ReadToken.py` | 1 | 1 | yes |
 | `tests/native/test_Lexer_Init.py` | 1 | 1 | yes |
+| `tests/native/test_Lexer_IsNumber.py` | 8 | 8 | yes |
 | `tests/native/test_Lexer_Line.py` | 1 | 1 | yes |
 | `tests/native/test_Lexer_LineText.py` | 1 | 1 | yes |
+| `tests/native/test_Lexer_Next.py` | 1 | 1 | no |
 | `tests/native/test_Lexer_TextLine.py` | 1 | 1 | yes |
+| `tests/native/test_Lexer_Unget.py` | 1 | 1 | no |
 | `tests/native/test_Light_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Light_ResetFrame.py` | 1 | 1 | yes |
 | `tests/native/test_LightmapInfo_GetParams.py` | 1 | 1 | yes |
@@ -904,11 +1112,16 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Lightmap_GetDir.py` | 1 | 3 | yes |
 | `tests/native/test_Lightmap_GetResPath.py` | 1 | 1 | yes |
 | `tests/native/test_Lightmap_UploadObject.py` | 1 | 1 | yes |
+| `tests/native/test_ListBox_AddItem.py` | 1 | 1 | no |
+| `tests/native/test_ListBox_Changed.py` | 1 | 1 | no |
 | `tests/native/test_ListBox_Clear.py` | 1 | 4 | yes |
+| `tests/native/test_ListBox_Draw.py` | 1 | 1 | no |
 | `tests/native/test_ListBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_List_Count.py` | 2 | 2 | yes |
 | `tests/native/test_List_Remove.py` | 1 | 1 | yes |
 | `tests/native/test_LocalDevice_Close.py` | 1 | 1 | yes |
 | `tests/native/test_LocalDevice_Control.py` | 1 | 1 | yes |
+| `tests/native/test_LocalDevice_EnumDir.py` | 1 | 1 | no |
 | `tests/native/test_LocalDevice_Eof.py` | 1 | 1 | yes |
 | `tests/native/test_LocalDevice_GetError.py` | 1 | 1 | yes |
 | `tests/native/test_LocalDevice_GetUnused.py` | 1 | 1 | yes |
@@ -917,6 +1130,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_LocalDevice_Write.py` | 1 | 1 | yes |
 | `tests/native/test_Lzss_Register.py` | 1 | 2 | yes |
 | `tests/native/test_M16A2_Close.py` | 1 | 1 | yes |
+| `tests/native/test_M16A2_Config.py` | 1 | 1 | no |
 | `tests/native/test_M16A2_GetDataSize.py` | 1 | 1 | yes |
 | `tests/native/test_M203_Close.py` | 1 | 1 | yes |
 | `tests/native/test_MagicObjContainer_Close.py` | 1 | 1 | yes |
@@ -953,6 +1167,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_MenuLoader_Create.py` | 1 | 1 | yes |
 | `tests/native/test_MenuLoader_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_MenuManager_Activate.py` | 2 | 2 | yes |
+| `tests/native/test_MenuManager_AddResource.py` | 1 | 1 | no |
 | `tests/native/test_MenuManager_ClosePopup.py` | 1 | 1 | yes |
 | `tests/native/test_MenuManager_Deactivate.py` | 2 | 2 | yes |
 | `tests/native/test_MenuManager_DisableInput.py` | 1 | 1 | yes |
@@ -962,8 +1177,11 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_MenuManager_GetFade.py` | 1 | 1 | yes |
 | `tests/native/test_MenuManager_GetInput.py` | 1 | 1 | yes |
 | `tests/native/test_MenuManager_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_GetString.py` | 1 | 1 | no |
 | `tests/native/test_MenuManager_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_LoadResources.py` | 1 | 1 | no |
 | `tests/native/test_MenuManager_MarkBusy.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_New.py` | 1 | 1 | no |
 | `tests/native/test_MenuManager_Pause.py` | 1 | 1 | yes |
 | `tests/native/test_MenuManager_RefreshScreen.py` | 1 | 1 | yes |
 | `tests/native/test_MenuManager_Reset.py` | 1 | 1 | yes |
@@ -1000,15 +1218,20 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_MineField_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Mine_GetList.py` | 1 | 1 | yes |
 | `tests/native/test_Mine_GetParamTableHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Mine_New.py` | 1 | 1 | no |
 | `tests/native/test_MipMapControl_Create.py` | 1 | 1 | yes |
 | `tests/native/test_MipMapControl_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Missile_CollFilter.py` | 1 | 1 | yes |
+| `tests/native/test_Missile_ConfigWeapon.py` | 1 | 1 | no |
 | `tests/native/test_Missile_GetModelSize.py` | 1 | 1 | yes |
 | `tests/native/test_Missile_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Missile_GetSize.py` | 1 | 1 | yes |
 | `tests/native/test_Missile_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Missile_New.py` | 1 | 1 | no |
+| `tests/native/test_Missile_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_Missile_SteerNone.py` | 1 | 1 | yes |
 | `tests/native/test_Missile_UpdateSound.py` | 1 | 1 | yes |
+| `tests/native/test_MissionOpen.py` | 1 | 1 | no |
 | `tests/native/test_Mission_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Mission_Find.py` | 1 | 1 | yes |
 | `tests/native/test_Mission_GetFirst.py` | 1 | 1 | yes |
@@ -1030,11 +1253,17 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Model_GetInitMethod.py` | 1 | 1 | yes |
 | `tests/native/test_Model_GetLoadMethod.py` | 1 | 1 | yes |
 | `tests/native/test_Model_GetUnloadMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Model_SetAnimDir.py` | 1 | 1 | no |
+| `tests/native/test_Model_SetDir.py` | 1 | 1 | no |
 | `tests/native/test_Mouse_WinProcCB.py` | 3 | 3 | yes |
 | `tests/native/test_MoveItem_GetPos.py` | 1 | 1 | yes |
 | `tests/native/test_MoveRigidObj_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Movie_AddSubtitle.py` | 1 | 1 | no |
+| `tests/native/test_Movie_InitVideo.py` | 1 | 1 | no |
 | `tests/native/test_Movie_IsPlaying.py` | 1 | 1 | yes |
+| `tests/native/test_Movie_LoadSubtitles.py` | 1 | 1 | no |
 | `tests/native/test_Movie_Open.py` | 1 | 1 | yes |
+| `tests/native/test_Movie_OpenSound.py` | 1 | 1 | no |
 | `tests/native/test_Movie_SetFont.py` | 1 | 1 | yes |
 | `tests/native/test_Movie_WinProcCB.py` | 1 | 1 | yes |
 | `tests/native/test_Mp5sd_Close.py` | 1 | 1 | yes |
@@ -1063,6 +1292,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_ParamEvent_Alloc.py` | 1 | 1 | yes |
 | `tests/native/test_ParamGraphEnvelope_ArgCount.py` | 1 | 1 | yes |
 | `tests/native/test_ParamGraphEnvelope_Copy.py` | 1 | 2 | yes |
+| `tests/native/test_ParamGraphEnvelope_Format.py` | 1 | 1 | no |
 | `tests/native/test_ParamGraphEnvelope_Paste.py` | 1 | 2 | yes |
 | `tests/native/test_ParamGraphEnvelope_Size.py` | 1 | 1 | yes |
 | `tests/native/test_ParamInt16_Copy.py` | 1 | 1 | yes |
@@ -1080,6 +1310,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_ParamQuat32_Copy.py` | 1 | 2 | yes |
 | `tests/native/test_ParamQuat32_Paste.py` | 1 | 2 | yes |
 | `tests/native/test_ParamQuat32_Size.py` | 1 | 1 | yes |
+| `tests/native/test_ParamReal32_Format.py` | 1 | 1 | no |
 | `tests/native/test_ParamReal32x3_Copy.py` | 1 | 1 | yes |
 | `tests/native/test_ParamReal32x3_Paste.py` | 1 | 1 | yes |
 | `tests/native/test_ParamReal32x9_Copy.py` | 1 | 2 | yes |
@@ -1093,10 +1324,12 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_ParamString16_Parse.py` | 1 | 1 | yes |
 | `tests/native/test_ParamString256_Parse.py` | 1 | 1 | yes |
 | `tests/native/test_ParamString32_Parse.py` | 1 | 1 | yes |
+| `tests/native/test_ParamString_Copy.py` | 1 | 1 | no |
 | `tests/native/test_ParamString_Paste.py` | 1 | 1 | yes |
 | `tests/native/test_ParamString_Size.py` | 1 | 1 | yes |
 | `tests/native/test_ParamType_Free.py` | 1 | 4 | yes |
 | `tests/native/test_ParamVarString_Copy.py` | 1 | 1 | yes |
+| `tests/native/test_ParamVarString_Parse.py` | 1 | 1 | no |
 | `tests/native/test_ParamVarString_Paste.py` | 1 | 2 | no |
 | `tests/native/test_ParamVarString_Size.py` | 1 | 1 | yes |
 | `tests/native/test_Param_Angle.py` | 1 | 1 | yes |
@@ -1135,9 +1368,10 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Particle2D_GetCollideEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Particle2D_Remove.py` | 1 | 1 | yes |
 | `tests/native/test_Particle2D_SetLevel.py` | 1 | 1 | yes |
+| `tests/native/test_ParticleSystem_Draw.py` | 1 | 1 | no |
 | `tests/native/test_ParticleSystem_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_ParticleSystem_Shutdown.py` | 1 | 1 | yes |
-| `tests/native/test_Path_GetDir.py` | 1 | 1 | yes |
+| `tests/native/test_Path_GetDir.py` | 2 | 2 | yes |
 | `tests/native/test_PatrolPathCommand_Changed.py` | 1 | 1 | yes |
 | `tests/native/test_PatrolPathCommand_Create.py` | 1 | 1 | yes |
 | `tests/native/test_PatrolPathCommand_GetParams.py` | 1 | 1 | yes |
@@ -1164,6 +1398,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_PhysicsObj_GetHitEvent.py` | 1 | 1 | yes |
 | `tests/native/test_PhysicsObj_GetMotionEvent.py` | 1 | 1 | yes |
 | `tests/native/test_PhysicsObj_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_PictureBox_AddItem.py` | 1 | 1 | no |
 | `tests/native/test_PictureBox_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_PictureBox_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_PlaceExplosiveTBA_GetKind.py` | 1 | 1 | yes |
@@ -1172,8 +1407,10 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Plane_GetInputInfo.py` | 1 | 1 | yes |
 | `tests/native/test_Plane_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Plane_GetSoundInfo.py` | 1 | 1 | yes |
+| `tests/native/test_Plane_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_Plane_ResetControls.py` | 1 | 1 | yes |
 | `tests/native/test_PlayerXPHit.py` | 1 | 1 | yes |
+| `tests/native/test_PolyList_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_PolyList_SetUnusedMode.py` | 1 | 1 | yes |
 | `tests/native/test_Primitive_SetHandlerCB.py` | 1 | 1 | yes |
 | `tests/native/test_Primitive_Unregister.py` | 1 | 1 | yes |
@@ -1187,7 +1424,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_PtrList_Clear.py` | 1 | 1 | yes |
 | `tests/native/test_PushButton_Draw.py` | 1 | 1 | yes |
 | `tests/native/test_PushButton_Shutdown.py` | 1 | 1 | yes |
-| `tests/native/test_QCube_AddCallback.py` | 1 | 6 | yes |
+| `tests/native/test_QCube_AddCallback.py` | 2 | 2 | yes |
 | `tests/native/test_QCube_Clear.py` | 1 | 1 | yes |
 | `tests/native/test_QCube_FlushCache.py` | 1 | 1 | yes |
 | `tests/native/test_QCube_FreeTables.py` | 1 | 1 | yes |
@@ -1198,28 +1435,35 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_QObj_GetEvent.py` | 1 | 1 | yes |
 | `tests/native/test_QObj_GetRenderData.py` | 1 | 1 | yes |
 | `tests/native/test_QObj_Open.py` | 1 | 1 | no |
-| `tests/native/test_QObj_SetRenderData.py` | 1 | 1 | yes |
+| `tests/native/test_QObj_SetRenderData.py` | 2 | 2 | yes |
 | `tests/native/test_QTaskList_Free.py` | 1 | 1 | yes |
+| `tests/native/test_QTaskList_Remove.py` | 1 | 1 | yes |
 | `tests/native/test_QVertex_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_QVertex_ShutdownDriver.py` | 1 | 1 | yes |
 | `tests/native/test_QscGen_WriteOpcode.py` | 1 | 1 | yes |
 | `tests/native/test_QvmAsm_ParseHex.py` | 1 | 1 | yes |
 | `tests/native/test_QvmDis_GetText.py` | 1 | 1 | yes |
+| `tests/native/test_QvmDis_OpCall.py` | 1 | 1 | no |
+| `tests/native/test_QvmLex_AddRule.py` | 1 | 1 | no |
 | `tests/native/test_QvmLex_Init.py` | 1 | 1 | yes |
 | `tests/native/test_QvmLex_InitRules.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_GetArgLine.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_GetString.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_GetStringArg.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_OpBinary.py` | 1 | 1 | no |
 | `tests/native/test_Qvm_OpBrk.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_OpIllegal.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_OpNop.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_OpPop.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_OpPush0.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_OpPush1.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_OpPushIndexed.py` | 1 | 1 | no |
 | `tests/native/test_Qvm_OpPushM.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_Pop.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_PopSymbol.py` | 1 | 1 | no |
 | `tests/native/test_Qvm_PushAddress.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_PushInt.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_PushString.py` | 1 | 1 | no |
 | `tests/native/test_Qvm_PushSymbol.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_RestoreStack.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_SaveStack.py` | 1 | 1 | yes |
@@ -1229,7 +1473,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_RadarDish_Stop.py` | 1 | 1 | yes |
 | `tests/native/test_Radio_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_RainDynCubeObj_GetHits.py` | 1 | 6 | yes |
-| `tests/native/test_RainDynCubeObj_SetCallback.py` | 1 | 1 | yes |
+| `tests/native/test_RainDynCubeObj_SetCallback.py` | 2 | 2 | yes |
 | `tests/native/test_RainEffect_Create.py` | 1 | 1 | yes |
 | `tests/native/test_RainEffect_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_RainObj_CreateHandler.py` | 2 | 2 | yes |
@@ -1257,7 +1501,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_RenderMode_GetCurrent.py` | 1 | 1 | yes |
 | `tests/native/test_RenderMode_Pop.py` | 1 | 3 | yes |
 | `tests/native/test_RenderMode_Push.py` | 1 | 3 | yes |
-| `tests/native/test_RenderMode_SetMethod.py` | 1 | 1 | yes |
+| `tests/native/test_RenderMode_SetMethod.py` | 2 | 2 | yes |
 | `tests/native/test_RenderQueue_Add.py` | 1 | 1 | yes |
 | `tests/native/test_RenderQueue_Init.py` | 1 | 1 | yes |
 | `tests/native/test_Resource_Hash.py` | 1 | 1 | yes |
@@ -1295,10 +1539,12 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Screen_GetFrame.py` | 1 | 1 | yes |
 | `tests/native/test_Screen_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Script_AllocRefs.py` | 1 | 1 | yes |
+| `tests/native/test_Script_Compile.py` | 1 | 1 | no |
 | `tests/native/test_Script_GetArgInt.py` | 1 | 1 | yes |
 | `tests/native/test_Script_GetArgString.py` | 1 | 1 | yes |
 | `tests/native/test_Script_GetSymbolTable.py` | 1 | 1 | yes |
 | `tests/native/test_Script_HasArg.py` | 1 | 1 | yes |
+| `tests/native/test_Script_Load.py` | 1 | 1 | no |
 | `tests/native/test_Script_PopWarningLevel.py` | 1 | 5 | yes |
 | `tests/native/test_Script_PushWarningLevel.py` | 1 | 1 | yes |
 | `tests/native/test_Script_SetBreakEnabled.py` | 1 | 1 | yes |
@@ -1306,6 +1552,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Script_SetMaxArgs.py` | 1 | 1 | yes |
 | `tests/native/test_Script_SetWarningLevel.py` | 1 | 1 | yes |
 | `tests/native/test_Script_UnrefSymbol.py` | 1 | 1 | yes |
+| `tests/native/test_ScrollListBox_AddItem.py` | 1 | 1 | no |
 | `tests/native/test_ScrollListBox_Clear.py` | 1 | 4 | yes |
 | `tests/native/test_ScrollListBox_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SectorInteriorObject_GetType.py` | 1 | 1 | yes |
@@ -1313,6 +1560,8 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_ShadowTask_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_Shadow_Close.py` | 1 | 1 | yes |
 | `tests/native/test_SimBoneDynCubeObj_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_SimpointObjContainer_New.py` | 1 | 1 | no |
+| `tests/native/test_SimpointObjGenerator_Changed.py` | 1 | 1 | no |
 | `tests/native/test_SimpointObjGenerator_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SimpointObj_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SimpointObj_Delete.py` | 1 | 1 | yes |
@@ -1324,6 +1573,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_SkyTask_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Sky_Init.py` | 1 | 1 | yes |
 | `tests/native/test_Sky_SetTint.py` | 1 | 1 | yes |
+| `tests/native/test_SlideBar_Changed.py` | 1 | 1 | no |
 | `tests/native/test_SlideBar_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SlideBar_SetRange.py` | 1 | 1 | yes |
 | `tests/native/test_Smoke_Create.py` | 1 | 4 | yes |
@@ -1339,6 +1589,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Soldier_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_SortRender_Begin.py` | 1 | 1 | yes |
 | `tests/native/test_SortRender_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGraph_Create.py` | 1 | 1 | no |
 | `tests/native/test_SoundDefGraph_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_Find.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_GetName.py` | 1 | 1 | yes |
@@ -1347,24 +1598,32 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_SoundDefGraph_SetPitch.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_Stop.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGraph_Update.py` | 1 | 1 | no |
+| `tests/native/test_SoundDefGraph_Write.py` | 1 | 1 | no |
 | `tests/native/test_SoundDefGroup_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_GetName.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_SetPos.py` | 1 | 3 | yes |
 | `tests/native/test_SoundDefGroup_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_Stop.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGroup_Write.py` | 1 | 1 | no |
 | `tests/native/test_SoundDefSound_Find.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefSound_GetName.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefSound_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefSound_SetPitch.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefSound_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefSound_Stop.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefSound_Update.py` | 1 | 1 | no |
+| `tests/native/test_SoundDefSound_Write.py` | 1 | 1 | no |
+| `tests/native/test_SoundDefTriggerOnce_Create.py` | 1 | 1 | no |
 | `tests/native/test_SoundDefTriggerOnce_Find.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefTriggerOnce_GetName.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefTriggerOnce_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefTriggerOnce_SetPitch.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefTriggerOnce_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefTriggerOnce_Stop.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefTriggerOnce_Update.py` | 1 | 1 | no |
+| `tests/native/test_SoundDefTriggerOnce_Write.py` | 1 | 1 | no |
 | `tests/native/test_SoundDef_SetGlobal.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDef_SetPos.py` | 1 | 3 | yes |
 | `tests/native/test_SoundHandle_IsPlaying.py` | 1 | 1 | yes |
@@ -1372,10 +1631,14 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_SoundInst_Push.py` | 1 | 1 | yes |
 | `tests/native/test_SoundInst_Unlink.py` | 1 | 1 | yes |
 | `tests/native/test_SoundList_Add.py` | 1 | 1 | yes |
+| `tests/native/test_SoundList_Find.py` | 4 | 4 | yes |
 | `tests/native/test_SoundList_Remove.py` | 1 | 1 | yes |
 | `tests/native/test_SoundManager_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SoundManager_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SoundParams_InitBasic.py` | 1 | 1 | yes |
+| `tests/native/test_SoundSysDefParent_Create.py` | 1 | 1 | no |
+| `tests/native/test_SoundSysDef_Create.py` | 1 | 1 | no |
+| `tests/native/test_SoundSysDef_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysMicrophone_GetPlayEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_Find.py` | 1 | 1 | no |
 | `tests/native/test_Sound_GetDurationEvent.py` | 1 | 1 | yes |
@@ -1395,6 +1658,8 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Sound_HashName.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_InitLists.py` | 1 | 3 | yes |
 | `tests/native/test_Sound_IsReady.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_Load.py` | 1 | 1 | no |
+| `tests/native/test_Sound_RemoveTask.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_SetRate.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_SetUnusedOff.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_SetUpdateRate.py` | 1 | 1 | yes |
@@ -1403,10 +1668,13 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_SplineCache_Remove.py` | 1 | 5 | yes |
 | `tests/native/test_SplineCache_Reset.py` | 1 | 1 | yes |
 | `tests/native/test_SplineObjSegment_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_SplineObjWaypoint_Changed.py` | 1 | 1 | no |
+| `tests/native/test_SplineObjWaypoint_Create.py` | 1 | 1 | no |
 | `tests/native/test_SplineObjWaypoint_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SplineObj_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SplineObj_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePathGuide_Create.py` | 1 | 1 | yes |
+| `tests/native/test_SplinePathGuide_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePathGuide_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePathNode_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePath_Close.py` | 1 | 1 | yes |
@@ -1428,13 +1696,17 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_StationaryGun_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_StationaryGun_GetUseKind.py` | 1 | 1 | yes |
 | `tests/native/test_StationaryGun_IsUsed.py` | 1 | 1 | yes |
+| `tests/native/test_StatusMessageScreen_AddMessage.py` | 1 | 1 | no |
 | `tests/native/test_StatusMessageScreen_Clear.py` | 1 | 4 | yes |
 | `tests/native/test_StatusMessageScreen_Close.py` | 1 | 1 | yes |
 | `tests/native/test_StatusMessageScreen_Create.py` | 1 | 4 | yes |
+| `tests/native/test_StatusMessageScreen_WrapText.py` | 1 | 1 | no |
+| `tests/native/test_StatusMessageShow.py` | 1 | 1 | no |
 | `tests/native/test_StatusMessage_Create.py` | 1 | 1 | yes |
 | `tests/native/test_StatusMessage_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_StatusScreen_Get.py` | 1 | 1 | yes |
 | `tests/native/test_StatusScreen_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_StatusScreen_GetPortraitNames.py` | 1 | 1 | yes |
 | `tests/native/test_Str_ToInt.py` | 1 | 1 | yes |
 | `tests/native/test_Str_ToUpper.py` | 1 | 1 | yes |
 | `tests/native/test_String_ToUpper.py` | 1 | 1 | yes |
@@ -1443,6 +1715,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Switch_Destroy.py` | 1 | 1 | yes |
 | `tests/native/test_Switch_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Switch_Press.py` | 1 | 1 | yes |
+| `tests/native/test_SymbolTable_Add.py` | 1 | 1 | no |
 | `tests/native/test_SymbolTable_Hash.py` | 1 | 1 | yes |
 | `tests/native/test_Sync_Create.py` | 1 | 1 | yes |
 | `tests/native/test_Sync_Delete.py` | 1 | 1 | yes |
@@ -1456,10 +1729,13 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_TagItemString16_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_TagItemString256_Create.py` | 1 | 1 | yes |
 | `tests/native/test_TagItemString256_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_TagItem_AddReal32.py` | 1 | 1 | no |
+| `tests/native/test_TagItem_AddString16.py` | 1 | 1 | no |
 | `tests/native/test_TagItem_SetParamType.py` | 1 | 1 | yes |
-| `tests/native/test_TaskEvent_Free.py` | 1 | 1 | yes |
-| `tests/native/test_TaskEvent_Free2.py` | 1 | 1 | yes |
+| `tests/native/test_TaskEvent_Free.py` | 2 | 2 | yes |
+| `tests/native/test_TaskEvent_Free2.py` | 3 | 3 | yes |
 | `tests/native/test_TaskEvent_ResetAll.py` | 1 | 1 | yes |
+| `tests/native/test_TaskNote_Free.py` | 1 | 1 | yes |
 | `tests/native/test_TaskNote_GetText.py` | 1 | 1 | yes |
 | `tests/native/test_TaskRef_Hash.py` | 1 | 1 | yes |
 | `tests/native/test_TaskType_Free.py` | 3 | 5 | yes |
@@ -1475,6 +1751,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Task_FindById.py` | 1 | 1 | yes |
 | `tests/native/test_Task_GetCount.py` | 1 | 1 | yes |
 | `tests/native/test_Task_GetId.py` | 1 | 1 | yes |
+| `tests/native/test_Task_GetName.py` | 1 | 1 | no |
 | `tests/native/test_Task_GetRootType.py` | 1 | 1 | yes |
 | `tests/native/test_Task_InitSystem.py` | 1 | 1 | no |
 | `tests/native/test_Task_MoveAfter.py` | 1 | 1 | yes |
@@ -1502,8 +1779,11 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_TerrainMesh_SetUnusedTextures.py` | 1 | 1 | yes |
 | `tests/native/test_Terrain_GetMaterial.py` | 1 | 1 | yes |
 | `tests/native/test_Terrain_InvalidateLighting.py` | 1 | 1 | yes |
+| `tests/native/test_Terrain_Load.py` | 1 | 1 | no |
 | `tests/native/test_Terrain_SetMaterial.py` | 1 | 1 | yes |
 | `tests/native/test_TexRes_Count.py` | 1 | 1 | yes |
+| `tests/native/test_TextBox_AddItem.py` | 1 | 1 | no |
+| `tests/native/test_TextBox_DrawWrapped.py` | 1 | 1 | no |
 | `tests/native/test_TextBox_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_TextWin_Advance.py` | 1 | 1 | yes |
 | `tests/native/test_TextWin_Clear.py` | 1 | 1 | yes |
@@ -1542,6 +1822,9 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_TypeWriterBox_Activate.py` | 1 | 1 | yes |
 | `tests/native/test_TypeWriterBox_Deactivate.py` | 1 | 1 | yes |
 | `tests/native/test_TypeWriterBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Unresolved_004AB891.py` | 1 | 1 | no |
+| `tests/native/test_Unresolved_004ACD70.py` | 1 | 1 | no |
+| `tests/native/test_VarString_Bind.py` | 1 | 1 | no |
 | `tests/native/test_VarString_HasExpr.py` | 1 | 1 | yes |
 | `tests/native/test_VarString_Init.py` | 1 | 1 | yes |
 | `tests/native/test_VarString_ParseId.py` | 1 | 2 | yes |
@@ -1566,7 +1849,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_ViewSlot_Free.py` | 1 | 4 | yes |
 | `tests/native/test_ViewSlot_GetCurrent.py` | 1 | 1 | yes |
 | `tests/native/test_ViewSlot_SetCurrent.py` | 1 | 1 | yes |
-| `tests/native/test_Viewport_AddCallback.py` | 1 | 4 | yes |
+| `tests/native/test_Viewport_AddCallback.py` | 2 | 2 | yes |
 | `tests/native/test_Viewport_GetCamera.py` | 1 | 1 | yes |
 | `tests/native/test_Viewport_GetCurrent.py` | 1 | 1 | yes |
 | `tests/native/test_Viewport_GetCurrentCamera.py` | 1 | 1 | yes |
@@ -1588,10 +1871,12 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Water_FindById.py` | 1 | 1 | yes |
 | `tests/native/test_Water_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_Water_SetTint.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponConfigContainer_Create.py` | 1 | 1 | no |
 | `tests/native/test_WeaponConfigContainer_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponConfig_Create.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponConfig_GetEvent.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponConfig_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponConfig_Read.py` | 1 | 1 | no |
 | `tests/native/test_WeaponSlots_Get.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponSlots_Init.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponType_Find.py` | 1 | 1 | yes |
@@ -1625,6 +1910,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Wire_SetInUse.py` | 1 | 1 | yes |
 | `tests/native/test_World_GetEvent0.py` | 1 | 1 | yes |
 | `tests/native/test_World_GetEvent1.py` | 1 | 1 | yes |
+| `tests/native/test_World_LoadTextures.py` | 1 | 1 | no |
 | `tests/native/test_addammo.py` | 4 | 4 | yes |
 | `tests/native/test_afterburner.py` | 1 | 1 | yes |
 | `tests/native/test_ai.py` | 42 | 42 | yes |
@@ -1724,20 +2010,49 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_weapon.py` | 68 | 68 | yes |
 | `tests/native/test_world.py` | 66 | 66 | yes |
 | `tests/test_abi_analysis.py` | 22 | 22 | no |
+| `tests/test_abi_model.py` | 14 | 22 | no |
+| `tests/test_abi_model_corpus.py` | 2 | 2 | no |
+| `tests/test_activation_state_symmetry.py` | 4 | 4 | yes |
 | `tests/test_active_catalog_parity.py` | 2 | 2 | no |
+| `tests/test_active_native_tests.py` | 9 | 10 | no |
 | `tests/test_all_active_functions.py` | 1 | 2 | yes |
 | `tests/test_all_missions.py` | 2 | 2 | no |
+| `tests/test_boot_frontier.py` | 1 | 1 | yes |
 | `tests/test_boot_sentinels.py` | 3 | 3 | no |
+| `tests/test_bridge_shim_arity.py` | 3 | 3 | no |
+| `tests/test_bridge_signature.py` | 5 | 8 | no |
 | `tests/test_c11_native_coverage.py` | 9 | 9 | no |
+| `tests/test_c11_natives_list_report_counts.py` | 6 | 6 | yes |
+| `tests/test_cfg_differential.py` | 7 | 7 | no |
+| `tests/test_ci_suite_split.py` | 3 | 4 | no |
+| `tests/test_coverage_consistency.py` | 4 | 4 | yes |
 | `tests/test_coverage_registry.py` | 7 | 7 | no |
+| `tests/test_declared_hang_reality.py` | 4 | 4 | no |
+| `tests/test_declared_non_terminating.py` | 12 | 12 | no |
+| `tests/test_declared_tool_inputs.py` | 5 | 5 | yes |
+| `tests/test_difftest_watchdog.py` | 3 | 3 | no |
+| `tests/test_direct_diff_setcountry.py` | 1 | 1 | yes |
+| `tests/test_dispatch_accounting.py` | 6 | 6 | no |
+| `tests/test_emulator_restart.py` | 2 | 2 | yes |
+| `tests/test_entry_point_register.py` | 19 | 21 | yes |
+| `tests/test_evidence_bundle.py` | 19 | 19 | no |
+| `tests/test_generated_markers.py` | 4 | 4 | yes |
 | `tests/test_generated_retail_sha.py` | 3 | 3 | no |
+| `tests/test_generated_status.py` | 1 | 1 | yes |
+| `tests/test_golden_gate.py` | 11 | 11 | yes |
+| `tests/test_golden_vectors.py` | 37 | 39 | no |
+| `tests/test_harness_effect_window.py` | 9 | 9 | no |
 | `tests/test_harness_ret_mask.py` | 5 | 7 | no |
-| `tests/test_igi_verify_gate.py` | 35 | 35 | yes |
+| `tests/test_harness_session_restart.py` | 2 | 2 | yes |
+| `tests/test_igi_call_guest.py` | 4 | 4 | no |
+| `tests/test_igi_verify_gate.py` | 66 | 66 | yes |
 | `tests/test_igire_assist.py` | 2 | 2 | yes |
-| `tests/test_independent_review.py` | 7 | 7 | no |
+| `tests/test_independent_review.py` | 9 | 9 | no |
 | `tests/test_live_engine_boot.py` | 1 | 1 | yes |
 | `tests/test_live_run_harness.py` | 6 | 6 | no |
 | `tests/test_modules_igire_style.py` | 4 | 4 | yes |
+| `tests/test_name_style.py` | 3 | 3 | yes |
+| `tests/test_names_only.py` | 17 | 17 | yes |
 | `tests/test_native_instrumentation.py` | 4 | 4 | no |
 | `tests/test_native_inventory.py` | 3 | 3 | no |
 | `tests/test_native_leaf_dispatch.py` | 1 | 1 | no |
@@ -1749,14 +2064,25 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/test_native_method_logging.py` | 12 | 12 | no |
 | `tests/test_native_mode.py` | 7 | 7 | yes |
 | `tests/test_native_trace.py` | 4 | 4 | no |
+| `tests/test_natives_header_host_boundary.py` | 3 | 3 | no |
 | `tests/test_new_active_functions.py` | 13 | 13 | yes |
+| `tests/test_nonterminating_generic_sweep.py` | 3 | 3 | no |
+| `tests/test_oracle_import_stubs.py` | 9 | 9 | yes |
 | `tests/test_paramevent_alloc.py` | 1 | 1 | yes |
 | `tests/test_paramtable_oracle.py` | 3 | 4 | yes |
 | `tests/test_player_diagnostics.py` | 8 | 8 | yes |
+| `tests/test_record_golden_vectors.py` | 7 | 7 | no |
+| `tests/test_record_justification.py` | 5 | 5 | yes |
+| `tests/test_recovered_pointer_rewind.py` | 4 | 8 | no |
+| `tests/test_release_check.py` | 22 | 30 | no |
+| `tests/test_ret_mask_holds.py` | 11 | 11 | no |
 | `tests/test_runtime_config.py` | 22 | 22 | yes |
 | `tests/test_script_symboltable.py` | 1 | 4 | yes |
 | `tests/test_scripted_input.py` | 1 | 1 | no |
-| `tests/test_source_bridge.py` | 17 | 17 | yes |
+| `tests/test_skip_classes.py` | 9 | 9 | no |
+| `tests/test_source_bridge.py` | 39 | 39 | yes |
+| `tests/test_stdcall_validation.py` | 6 | 6 | no |
+| `tests/test_sweep_entry_point_lookup.py` | 2 | 2 | no |
 | `tests/test_typed_globals.py` | 4 | 4 | no |
 | `tests/test_unicorn_parity.py` | 1 | 1 | yes |
 | `tests/test_us_catalog_guest_parity.py` | 10 | 13 | no |
@@ -1765,11 +2091,15 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/test_verified_native_manifest_coverage.py` | 3 | 3 | no |
 | `tests/test_verify_sources.py` | 3 | 3 | yes |
 | `tests/test_virmodel_stride.py` | 2 | 2 | no |
+| `tests/test_workflow_gate_provenance.py` | 8 | 8 | no |
+| `tests/test_workflow_push_base.py` | 4 | 4 | yes |
 | `tests/test_x87_architecture.py` | 1 | 1 | yes |
 | `tests/test_x87_difftest.py` | 1 | 1 | yes |
 | `tests/test_x87_helpers.py` | 1 | 1 | yes |
 | `tests/test_x87_matrix.py` | 5 | 5 | yes |
-| `tests/test_x87_native_batch.py` | 9 | 9 | yes |
+| `tests/test_x87_native_batch.py` | 10 | 10 | yes |
+| `tests/test_x87_pair_appmain_winmain.py` | 3 | 3 | no |
+| `tests/test_zero_argument_held_natives.py` | 13 | 11 | no |
 
 </details>
 

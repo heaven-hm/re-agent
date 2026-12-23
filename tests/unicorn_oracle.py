@@ -6,6 +6,7 @@ from __future__ import annotations
 import dataclasses
 import os
 from pathlib import Path
+from typing import Callable
 
 import pefile
 from unicorn import (UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_MEM_UNMAPPED, UC_MEM_FETCH_UNMAPPED,
@@ -38,6 +39,19 @@ class ImportStub:
     reads back (``GetVersionExA``'s OSVERSIONINFOA). Every firing is recorded in
     ``OracleResult.stub_calls`` so a comparison can state which imports stood in
     for the platform rather than implying the retail code ran unaided.
+
+    ``handler`` answers with something a constant cannot express -- an allocation
+    that has to be writable guest memory (``HEAP_IMPORT_STUBS``). It receives the
+    per-run scratch allocator and the call's arguments.
+
+    ``pop_bytes`` is how many stack bytes the real callee removes, because a stub
+    replaces `call dword ptr [slot]` outright: the skipped call pushes no return
+    address, so an import that pops its own arguments must be emulated by popping
+    them here. Win32 imports are stdcall and pop ``4*args``, which is the default;
+    a stub whose call site leaves the cleanup to the caller passes ``pop_bytes=0``.
+    Leaving this at zero is what made a stubbed import on a *returning* path read
+    a pushed argument as a return address (measured at ``0x004AA721``, where the
+    callee popped ``0x1`` into eip and the run died with UC_ERR_FETCH_UNMAPPED).
     """
 
     name: str
@@ -45,6 +59,71 @@ class ImportStub:
     args: int = 0
     writes: tuple[int, int] | None = None
     ret_by_arg0: tuple[tuple[int, int], ...] = ()
+    pop_bytes: int | None = None
+    handler: "Callable[[_ScratchHeap, list[int]], int] | None" = None
+
+
+# A guest page region the oracle maps only when a stubbed import needs memory to
+# hand back. `HeapAlloc` cannot be answered with a constant: retail writes into
+# the block it receives (measured on `AddAmmo_Changed`, which parses a script
+# expression through MSVC's `operator new`; four non-zero bytes were written into
+# the allocation and it was then freed). A constant would work only while exactly
+# one allocation is outstanding and would alias the moment a path held two, so
+# every allocation gets its own slice from a bump cursor instead.
+SCRATCH_HEAP_BASE = 0x31000000
+SCRATCH_HEAP_SIZE = 1 << 20
+
+
+class _ScratchHeap:
+    """Per-run bump allocator over guest pages the oracle maps on first use.
+
+    `free` does nothing: reuse is what a bump allocator cannot model, and a
+    stubbed `HeapFree` that claimed to free would let a later allocation hand back
+    a block that a live allocation still owns. A run that exhausts the region
+    raises rather than wrapping, so exhaustion is a named failure and never a
+    silent alias.
+    """
+
+    def __init__(self, uc) -> None:
+        self._uc = uc
+        self._mapped = False
+        self._next = SCRATCH_HEAP_BASE
+
+    def alloc(self, size: int) -> int:
+        want = max(int(size), 16)
+        want = (want + 15) & ~15
+        if self._next + want > SCRATCH_HEAP_BASE + SCRATCH_HEAP_SIZE:
+            raise RuntimeError(
+                f"oracle scratch heap exhausted: {SCRATCH_HEAP_SIZE} bytes at "
+                f"0x{SCRATCH_HEAP_BASE:08X} are all handed out, so a later allocation "
+                f"would alias a live one")
+        if not self._mapped:
+            self._uc.mem_map(SCRATCH_HEAP_BASE, SCRATCH_HEAP_SIZE)
+            self._mapped = True
+        addr = self._next
+        self._next += want
+        self._uc.mem_write(addr, bytes(want))
+        return addr
+
+    def free(self, addr: int) -> None:
+        return
+
+
+def _heap_alloc(scratch: _ScratchHeap, here: list[int]) -> int:
+    """`HeapAlloc(hHeap, flags, size)` -> a fresh writable guest block."""
+    size = here[2] if len(here) > 2 else 16
+    return scratch.alloc(size)
+
+
+# The allocation trio, for a test that declares its retail path allocates. Opt-in
+# like every other stub: a fixture passes this dict, so the comparison records in
+# `stub_calls` that the platform stood in for the heap.
+HEAP_IMPORT_STUBS: dict[int, ImportStub] = {
+    0x00533084: ImportStub("HeapCreate", 0x00100000, 3),   # a handle, never dereferenced
+    0x005330A4: ImportStub("HeapFree", 1, 3),              # 1 = success; nothing is reused
+    0x005330AC: ImportStub("HeapAlloc", 0, 3, handler=_heap_alloc),
+    0x005330B0: ImportStub("VirtualAlloc", SCRATCH_HEAP_BASE, 4, handler=lambda scratch, here: scratch.alloc(here[1] if len(here) > 1 else 0x1000)),
+}
 
 
 # Import slots that a strict-native boot reaches, keyed by the IAT slot the
@@ -203,6 +282,7 @@ class UnicornOracle:
                     mapped.add(p)
             uc.mem_write(a, data)
 
+        scratch = _ScratchHeap(uc)
         problem: list[str] = []
         stray: list[int] = []
         last_pc = 0
@@ -241,17 +321,24 @@ class UnicornOracle:
                         sp = u.reg_read(UC_X86_REG_ESP)
                         here = [int.from_bytes(u.mem_read(sp + 4 * i, 4), "little")
                                 for i in range(stub.args)]
-                        ret = stub.ret
+                        ret = stub.handler(scratch, here) if stub.handler is not None else stub.ret
                         for want, alt in stub.ret_by_arg0:
                             if here and here[0] == want:
                                 ret = alt
                                 break
-                        if stub.writes is not None and here:
+                        if stub.writes is not None and here and stub.handler is None:
                             index, store = stub.writes
                             if index < len(here):
                                 u.mem_write(here[index], (store & 0xFFFFFFFF).to_bytes(4, "little"))
                         u.reg_write(UC_X86_REG_EAX, ret & 0xFFFFFFFF)
                         u.reg_write(UC_X86_REG_EIP, address + 6)
+                        # The skipped call pushed no return address and the callee
+                        # never ran, so the arguments a stdcall import removes are
+                        # removed here. Without this a returning path pops a pushed
+                        # argument as its return address.
+                        pop_bytes = stub.pop_bytes if stub.pop_bytes is not None else 4 * stub.args
+                        if pop_bytes:
+                            u.reg_write(UC_X86_REG_ESP, sp + pop_bytes)
                         stub_calls.append((stub.name, slot, here))
                         return
             if address in fakes and address != addr:

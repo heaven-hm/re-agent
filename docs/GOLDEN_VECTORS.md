@@ -123,11 +123,46 @@ This lane records; the gate only reads.
 
 `tools/record_golden_vectors.py` (committed, this lane) runs a subset of the
 existing dedicated tests on a machine with `IGI.EXE`, with a pytest plugin that
-wraps the harness calls (`Emu.check`, `Emu.diff`) and writes one vector per
-passing differential call. Existing tests are **not** modified: the fixture they
+wraps `tests.harness.Harness.check` and writes one vector per passing
+differential call. Existing tests are **not** modified: the fixture they
 already declare is exactly what gets recorded, which is also what keeps the
 corpus honest — a vector can only exist for a case that already compares
 against retail.
+
+### A fixture shape may not record nothing in silence
+
+The inputs a vector pins are the arguments and the bytes `Harness.check` actually
+compared. Those are read off the call — `DiffResult.compared_args` and
+`DiffResult.compared_regions`, filled by the harness — and not off what the test
+source wrote, because a fixture that builds its buffers and its pointer arguments
+inside a `setup` callback has no other place they appear. Before that change the
+recorder required an explicit `mem=`, so every `setup`-seeded fixture passed the
+differential comparison and yielded no vector, with nothing reporting the gap:
+
+| shape | `.check(` calls | files |
+|---|---:|---:|
+| `setup=` only | 1 217 | 907 |
+| `mem=` only | 536 | 524 |
+| both | 47 | 40 |
+| neither | 91 | 61 |
+
+Measured by walking the AST of every `tests/**/*.py` for `.check(` calls, so a
+multi-line call counts once. The old recorder saw the 583 calls that named
+`mem=`, which is 31% of the corpus's own fixture shapes — a corpus that looked
+complete for everything it could see and was systematically missing the rest.
+
+Two rules now hold:
+
+- **A call that still cannot be recorded says so, by name.** A passing check
+  with no pinned arguments and no compared regions, or one whose input state
+  exceeds the per-case cap (`IGI_RECORD_GOLDEN_MAX_BYTES`, 65 536 by default),
+  emits a `[golden] recorded nothing <Symbol>: <reason>` line and a counter in
+  `build/reports/golden_record_counter.json`. `--report` prints those reasons
+  and writes them into the debt register, so the register explains the corpus
+  size instead of restating it.
+- **A vector for a declared non-terminating native carries `replay.compared:
+  true`**, written only when `Harness.check` returned instead of skipping, which
+  is the only way the recorder can see a comparison happen.
 
 Reproduction contract: any machine with the same `IGI.EXE` SHA-256 and the same
 tree re-runs the recorder and must produce byte-identical vectors. If it does
@@ -171,6 +206,10 @@ frozen, full suite with `IGI_RUNTIME_REPORT` set — not a sweep-only session):
 
 So **563 of 1 695 active natives (33.2%)** can carry a recorded value for a
 case that already compares against retail, which is phase one of the corpus.
+That figure counts explicit `mem=`/`watch=` seeding and therefore understates
+the recordable set now that `setup`-seeded fixtures record too; the recorded
+count from the first corpus session supersedes it, and this table stays as the
+`9e262eafa` measurement it is labelled with.
 The remaining 882 need fixtures that place state before a vector can exist —
 which is the same fixture work the coverage tail needs, so the two efforts
 share their cost. `fault` (9) and `harness_identical` (5) natives inside the
