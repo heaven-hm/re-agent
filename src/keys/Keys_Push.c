@@ -3,7 +3,7 @@
  *
  * Name      : Keys_Push
  * Module    : keys
- * Signature : void Keys_Push(int intValue)
+ * Signature : void Keys_Push(int key_code)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -16,10 +16,10 @@
 #include "keys.h"
 #include "../us_guest_types.h"
 
-void Keys_Push(int intValue)
+void Keys_Push(int key_code)
 {
-  rt_native_method_enter(0x0048A6D0u, "Keys_Push", 1u, (uint64_t)(uint32_t)(intValue));
-  uint32_t key = (uint32_t)(intValue);
+  rt_native_method_enter(0x0048A6D0u, "Keys_Push", 1u, (uint64_t)(uint32_t)(key_code));
+  uint32_t key_value = (uint32_t)(key_code);
 
   GuestKeyQueue *q = (GuestKeyQueue *)igi_ptr((uintptr_t)US_KEY_QUEUE_BASE);
 
@@ -28,7 +28,7 @@ void Keys_Push(int intValue)
     if ((int32_t)index < 0) {
       index = (index - 1 | 0xffffffe0) + 1;
     }
-    q->keys[index] = key;
+    q->keys[index] = key_value;
     q->count = q->count + 1;
   }
   return;

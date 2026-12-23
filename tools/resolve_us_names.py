@@ -28,6 +28,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import name_overrides
 from generate_sources import derive_module, prototype_only, render_module_header, render_natives_header
 
 # ---------------------------------------------------------------------------
@@ -768,7 +769,17 @@ def main() -> int:
     parser.add_argument("--gen-dir", default="build/gen")
     parser.add_argument("--igire", default="../IGI-RE")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--rehash-names",
+        action="append",
+        default=[],
+        metavar="MODULE",
+        help="re-pin the body digest of declared name overrides in tools/names/<MODULE>.json "
+        "after a confirmed behaviour change; writes no source files",
+    )
     args = parser.parse_args()
+    if args.rehash_names:
+        args.dry_run = True
 
     root = Path(__file__).resolve().parent.parent
     exe_path = Path(args.exe)
@@ -890,6 +901,12 @@ def main() -> int:
     all_func_names = {r["name"] for r in rows}
     all_func_names.update(func_renames.values())
 
+    name_overrides_declared: dict[str, set[str]] = {}
+    for declared_module in sorted({r["module"] for r in rows}):
+        declared = name_overrides.load_module(declared_module)
+        if declared:
+            name_overrides_declared[declared_module] = set(declared)
+
     # Process all 5,724 source files
     prototypes: dict[str, str] = {}
     module_prototypes: dict[str, dict[str, str]] = defaultdict(dict)
@@ -898,6 +915,9 @@ def main() -> int:
     moved_files = 0
     total_param_renames = 0
     total_local_renames = 0
+    overridden_functions = 0
+    rehash_digests: dict[str, dict[str, str]] = {}
+    applied_overrides: dict[str, set[str]] = defaultdict(set)
 
     for r in rows:
         addr = int(r["address"], 16)
@@ -1036,6 +1056,16 @@ def main() -> int:
 
         new_content = f"{header_block}#include \"{module}.h\"\n\n{new_def_line}\n{body_block.strip()}\n"
 
+        # Declared names in tools/names/<module>.json win over anything inferred above.
+        new_content, declared_digest = name_overrides.apply_to_text(module, fname, new_content)
+        if declared_digest is not None:
+            applied_overrides[module].add(fname)
+            overridden_functions += 1
+            if args.rehash_names:
+                rehash_digests.setdefault(module, {})[fname] = declared_digest
+            else:
+                name_overrides.verify_digest(module, fname, declared_digest)
+
         prototypes[fname] = signature
         module_prototypes[module][fname] = signature
 
@@ -1081,6 +1111,22 @@ def main() -> int:
                 r["signature"] = prototypes.get(r["name"], r["signature"])
                 writer.writerow(r)
 
+    for module, declared in sorted(name_overrides_declared.items()):
+        unused = sorted(set(declared) - applied_overrides.get(module, set()))
+        if unused:
+            raise name_overrides.OverrideError(
+                f"tools/names/{module}.json declares names for {', '.join(unused)}, but no "
+                f"src/{module}/*.c file carries that function; the override cannot apply"
+            )
+    for module in args.rehash_names:
+        digests = rehash_digests.get(module, {})
+        if not digests:
+            raise name_overrides.OverrideError(
+                f"--rehash-names {module}: no function in src/{module}/ carries a declared override"
+            )
+        changed = name_overrides.rehash(module, digests)
+        print(f"re-blessed {changed} digest(s) in tools/names/{module}.json")
+
     print(
         json.dumps(
             {
@@ -1091,6 +1137,7 @@ def main() -> int:
                 "updated_files": updated_files,
                 "total_param_renames": total_param_renames,
                 "total_local_renames": total_local_renames,
+                "declared_override_renames": overridden_functions,
                 "prototypes": len(prototypes),
                 "modules": len(module_prototypes),
             },
@@ -1101,4 +1148,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except name_overrides.OverrideError as error:
+        print(f"\nname override rejected:\n  {error}\n", file=sys.stderr)
+        raise SystemExit(2)

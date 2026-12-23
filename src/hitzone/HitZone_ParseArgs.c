@@ -3,7 +3,7 @@
  *
  * Name      : HitZone_ParseArgs
  * Module    : hitzone
- * Signature : void HitZone_ParseArgs(void * dataPtr, PartScriptArg * partScriptArg)
+ * Signature : void HitZone_ParseArgs(void * task, PartScriptArg * script_arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "hitzone.h"
 
-void HitZone_ParseArgs(void * dataPtr, PartScriptArg * partScriptArg)
+void HitZone_ParseArgs(void * task, PartScriptArg * script_arg)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(partScriptArg));
-  int32_t intValue1;
-  float * floatPtr2;
-  long double argReal;
+  uint32_t task_address = (uint32_t)igi_guest_addr((const void *)(task));
+  uint32_t * arg_block = (uint32_t *)igi_ptr((uintptr_t)(script_arg));
+  int32_t first_arg_index;
+  float * output_vector;
+  long double arg_value;
 
-  intValue1 = valueA[2];
-  floatPtr2 = (float *)*valueA;
-  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1));
-  *floatPtr2 = (float)argReal;
-  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1 + 1));
-  floatPtr2[1] = (float)argReal;
+  first_arg_index = arg_block[2];
+  output_vector = (float *)*arg_block;
+  arg_value = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(arg_block[1]), (int)(first_arg_index));
+  *output_vector = (float)arg_value;
+  arg_value = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(arg_block[1]), (int)(first_arg_index + 1));
+  output_vector[1] = (float)arg_value;
   return;
 
 }
