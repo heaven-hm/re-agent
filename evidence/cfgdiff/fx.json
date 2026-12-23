@@ -1,0 +1,5249 @@
+{
+ "cc": "i686-w64-mingw32-gcc",
+ "cc_flags": [
+  "-std=c11",
+  "-O2",
+  "-fwrapv",
+  "-fno-strict-aliasing",
+  "-fsigned-char",
+  "-Wall",
+  "-Wno-int-conversion",
+  "-Wno-incompatible-pointer-types",
+  "-Wno-incompatible-function-pointer-types",
+  "-Wno-unused-variable",
+  "-Wno-unused-but-set-variable",
+  "-Wno-parentheses-equality",
+  "-Wno-return-type",
+  "-Wno-deprecated-non-prototype"
+ ],
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004197F0": {
+   "addr": "0x004197F0",
+   "below_threshold": false,
+   "body_sha256": "8b520951adb45e4757f5dcdc32b3713998d22780909c3022b75ebff855d00509",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 6,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      3,
+      1,
+      2
+     ],
+     "ret": 3,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5563,
+   "source": "src/fx/BackgroundFX_Create.c",
+   "status": "scored",
+   "symbol": "BackgroundFX_Create",
+   "threshold": 0.7
+  },
+  "0x00419950": {
+   "addr": "0x00419950",
+   "below_threshold": false,
+   "body_sha256": "b05ff23180aedc95f1bfd6447c6a71ee1a630a689990eb07ccf57ecb4003c56e",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 2,
+     "blocks": 13,
+     "calls": 4,
+     "cond": 5,
+     "out_degree": [
+      1,
+      7,
+      5
+     ],
+     "ret": 1,
+     "uncond": 2
+    },
+    "c11_raw": {
+     "back_edges": 9,
+     "blocks": 26,
+     "calls": 6,
+     "cond": 14,
+     "out_degree": [
+      1,
+      11,
+      14
+     ],
+     "ret": 1,
+     "uncond": 5
+    },
+    "retail": {
+     "back_edges": 1,
+     "blocks": 9,
+     "calls": 3,
+     "cond": 4,
+     "out_degree": [
+      1,
+      4,
+      4
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 0.7737,
+    "blocks": 0.8047,
+    "cond": 0.8838,
+    "out_degree": 0.906,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "score": 0.7412,
+   "score_raw": 0.5894,
+   "source": "src/fx/BackgroundFX_DrawShape.c",
+   "status": "scored",
+   "symbol": "BackgroundFX_DrawShape",
+   "threshold": 0.7
+  },
+  "0x004199B0": {
+   "addr": "0x004199B0",
+   "below_threshold": false,
+   "body_sha256": "d712a6f7a46336e6b1fb06584027c138a482ecf322f445f66f986c318c5c4db6",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.8167,
+   "source": "src/fx/BackgroundFX_Shutdown.c",
+   "status": "scored",
+   "symbol": "BackgroundFX_Shutdown",
+   "threshold": 0.7
+  },
+  "0x00436950": {
+   "addr": "0x00436950",
+   "below_threshold": true,
+   "body_sha256": "831b2589ea80701b933bf41ec831113aca09d973a6a42e19dbf5310059d102c0",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      0,
+      3,
+      0
+     ],
+     "ret": 0,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 20,
+     "calls": 1,
+     "cond": 8,
+     "out_degree": [
+      7,
+      5,
+      8
+     ],
+     "ret": 7,
+     "uncond": 4
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "score": 0.4667,
+   "score_raw": 0.2202,
+   "source": "src/fx/RainEffect_Create.c",
+   "status": "scored",
+   "symbol": "RainEffect_Create",
+   "threshold": 0.7
+  },
+  "0x00436A40": {
+   "addr": "0x00436A40",
+   "below_threshold": false,
+   "body_sha256": "a7bc60783da33c1549a2305c6096bde01ad46762b1fe0b324899adbb691d1dce",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/fx/RainEffect_GetParams.c",
+   "status": "scored",
+   "symbol": "RainEffect_GetParams",
+   "threshold": 0.7
+  },
+  "0x00437B90": {
+   "addr": "0x00437B90",
+   "below_threshold": true,
+   "body_sha256": "46cba5589c3f0bf0c0eb9fc449b769747792de3b4674a950794cb592e2a4dd48",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      0,
+      3,
+      0
+     ],
+     "ret": 0,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 3,
+     "blocks": 83,
+     "calls": 3,
+     "cond": 41,
+     "out_degree": [
+      37,
+      5,
+      41
+     ],
+     "ret": 37,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "score": 0.4667,
+   "score_raw": 0.1825,
+   "source": "src/fx/Smoke_Create.c",
+   "status": "scored",
+   "symbol": "Smoke_Create",
+   "threshold": 0.7
+  },
+  "0x00437DA0": {
+   "addr": "0x00437DA0",
+   "below_threshold": false,
+   "body_sha256": "cf9b7702333d2f520e2c3ce0e2401c21612a33a4ade1978975eafa3dcf48d448",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/fx/Smoke_GetParams.c",
+   "status": "scored",
+   "symbol": "Smoke_GetParams",
+   "threshold": 0.7
+  },
+  "0x0043C2A0": {
+   "addr": "0x0043C2A0",
+   "below_threshold": false,
+   "body_sha256": "614b3387d215c75c5a74e2577faa69bd6600acd752ff70abb278888a2a32bde6",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/fx/ExplodeMagicObj_GetArgSize.c",
+   "status": "scored",
+   "symbol": "ExplodeMagicObj_GetArgSize",
+   "threshold": 0.7
+  },
+  "0x0043C380": {
+   "addr": "0x0043C380",
+   "below_threshold": false,
+   "body_sha256": "9b841f2bba7c0630bab9f9648c9ade0415b2d2499cdb82091becbdbf678d1734",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.8167,
+   "source": "src/fx/ExplodeMagicObj_Close.c",
+   "status": "scored",
+   "symbol": "ExplodeMagicObj_Close",
+   "threshold": 0.7
+  },
+  "0x0047D320": {
+   "addr": "0x0047D320",
+   "below_threshold": false,
+   "body_sha256": "6d32854254ef678dd26705996e367725ff900532cc5d3903aa839bd0939380d9",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 23,
+     "calls": 1,
+     "cond": 15,
+     "out_degree": [
+      6,
+      2,
+      15
+     ],
+     "ret": 6,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 0,
+     "cond": 1,
+     "out_degree": [
+      1,
+      1,
+      1
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8614,
+    "cond": 1.0,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "score": 0.9064,
+   "score_raw": 0.37,
+   "source": "src/fx/BulletHole_Delete.c",
+   "status": "scored",
+   "symbol": "BulletHole_Delete",
+   "threshold": 0.7
+  },
+  "0x0047E6F0": {
+   "addr": "0x0047E6F0",
+   "below_threshold": false,
+   "body_sha256": "0beba931edb58c7f51adac45b0ba2efc9ef43a3d527779894f671c9243ee2195",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/fx/BulletHole_GetEvent.c",
+   "status": "scored",
+   "symbol": "BulletHole_GetEvent",
+   "threshold": 0.7
+  },
+  "0x00480F30": {
+   "addr": "0x00480F30",
+   "below_threshold": false,
+   "body_sha256": "44f859c43333ec17494c2df57c5c749beada51f99f1098b441131aebaa7915cd",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 8,
+     "calls": 1,
+     "cond": 3,
+     "out_degree": [
+      4,
+      1,
+      3
+     ],
+     "ret": 4,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5352,
+   "source": "src/fx/Explosion_CreateHandler.c",
+   "status": "scored",
+   "symbol": "Explosion_CreateHandler",
+   "threshold": 0.7
+  },
+  "0x00481340": {
+   "addr": "0x00481340",
+   "below_threshold": false,
+   "body_sha256": "75ae6da8d82c9b42cef0dd989dad3bc7daf565cc0546d33b25831605ba00ef89",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/fx/ExplodeObject_GetType.c",
+   "status": "scored",
+   "symbol": "ExplodeObject_GetType",
+   "threshold": 0.7
+  },
+  "0x00481350": {
+   "addr": "0x00481350",
+   "below_threshold": false,
+   "body_sha256": "e506a6f3c553fc8bef4261603221d1000572d7eef4a2f2bffca21d38f582a316",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/fx/ExplodeObject_GetParams.c",
+   "status": "scored",
+   "symbol": "ExplodeObject_GetParams",
+   "threshold": 0.7
+  },
+  "0x00481C30": {
+   "addr": "0x00481C30",
+   "below_threshold": false,
+   "body_sha256": "85e76b22c636b4fb0e103f92d07647df0c02c9197943540ef37b3af69df9a2cf",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/fx/ExplodeObject_GetParamTableHandler.c",
+   "status": "scored",
+   "symbol": "ExplodeObject_GetParamTableHandler",
+   "threshold": 0.7
+  },
+  "0x00499CE0": {
+   "addr": "0x00499CE0",
+   "below_threshold": false,
+   "body_sha256": "b1350b5a442268b0ec1a1062f5aca53a42b598656f4fa7c0ae73c95213c4c3ab",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.8167,
+   "source": "src/fx/Rain_Close.c",
+   "status": "scored",
+   "symbol": "Rain_Close",
+   "threshold": 0.7
+  },
+  "0x00499FD0": {
+   "addr": "0x00499FD0",
+   "below_threshold": false,
+   "body_sha256": "6c5bb32e4e4d938a3d7eaa27c17ed68d6f7ed11b779320d1cfc975a34f6a43d5",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/fx/Rain_Enable.c",
+   "status": "scored",
+   "symbol": "Rain_Enable",
+   "threshold": 0.7
+  },
+  "0x00499FE0": {
+   "addr": "0x00499FE0",
+   "below_threshold": false,
+   "body_sha256": "1edbc781fdbc82badb5a74ebb652916cd830d9813d0eef11e4a9411bcc75fff8",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/fx/Rain_IsEnabled.c",
+   "status": "scored",
+   "symbol": "Rain_IsEnabled",
+   "threshold": 0.7
+  },
+  "0x004A25E0": {
+   "addr": "0x004A25E0",
+   "below_threshold": true,
+   "body_sha256": "0b1a3fd21c7b079302848b0c44cd7a001737819cb4ef7be3475e50857e368fcf",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      0,
+      4,
+      0
+     ],
+     "ret": 0,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 15,
+     "calls": 4,
+     "cond": 5,
+     "out_degree": [
+      2,
+      8,
+      5
+     ],
+     "ret": 2,
+     "uncond": 4
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "score": 0.4505,
+   "score_raw": 0.2361,
+   "source": "src/fx/BandFilter_Delete.c",
+   "status": "scored",
+   "symbol": "BandFilter_Delete",
+   "threshold": 0.7
+  },
+  "0x004A28F0": {
+   "addr": "0x004A28F0",
+   "below_threshold": true,
+   "body_sha256": "7b8b2db4bf7c850ba87625e4c6f9e26ff0fe85ef8a0bd01bace9c496df93ee82",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 0,
+     "cond": 1,
+     "out_degree": [
+      2,
+      0,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8281,
+    "cond": 0.0,
+    "out_degree": 0.5,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "score": 0.6481,
+   "score_raw": 0.6481,
+   "source": "src/fx/BandFilter_NextCamera.c",
+   "status": "scored",
+   "symbol": "BandFilter_NextCamera",
+   "threshold": 0.7
+  },
+  "0x004DA160": {
+   "addr": "0x004DA160",
+   "below_threshold": true,
+   "body_sha256": "5579d15f872f33d38228dfebcc718ce998a58c5f2d25d0ce633313170448646a",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      0,
+      4,
+      0
+     ],
+     "ret": 0,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 2,
+     "cond": 1,
+     "out_degree": [
+      1,
+      3,
+      1
+     ],
+     "ret": 1,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "score": 0.4505,
+   "score_raw": 0.4195,
+   "source": "src/fx/HazeLayer_Delete.c",
+   "status": "scored",
+   "symbol": "HazeLayer_Delete",
+   "threshold": 0.7
+  },
+  "0x004DA240": {
+   "addr": "0x004DA240",
+   "below_threshold": false,
+   "body_sha256": "587ef226d43aa1c939f6d97885ccfc5cf13319ddfee4dd4e8ce47723fa52bcd7",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/fx/HazeLayer_Push.c",
+   "status": "scored",
+   "symbol": "HazeLayer_Push",
+   "threshold": 0.7
+  },
+  "0x004DA270": {
+   "addr": "0x004DA270",
+   "below_threshold": false,
+   "body_sha256": "9198967bca779ad974ea0dad652e2a8c0476d92cc2a128920daf9f77f01b94d9",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 6,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      3,
+      1,
+      2
+     ],
+     "ret": 3,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 0,
+     "cond": 1,
+     "out_degree": [
+      1,
+      1,
+      1
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8614,
+    "cond": 1.0,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "score": 0.9064,
+   "score_raw": 0.8078,
+   "source": "src/fx/HazeLayer_Enter.c",
+   "status": "scored",
+   "symbol": "HazeLayer_Enter",
+   "threshold": 0.7
+  },
+  "0x004DA2A0": {
+   "addr": "0x004DA2A0",
+   "below_threshold": false,
+   "body_sha256": "d821a1e531ec85a83c085942981921aeaf7b1def8a7423bfa2ffaaf88d52cc11",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/fx/HazeLayer_Pop.c",
+   "status": "scored",
+   "symbol": "HazeLayer_Pop",
+   "threshold": 0.7
+  },
+  "0x004DA2C0": {
+   "addr": "0x004DA2C0",
+   "below_threshold": false,
+   "body_sha256": "4e5fc80ff26c639ca6f294071f075e5d1510fdab7f6cb32d364560a0d586a658",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 6,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      3,
+      1,
+      2
+     ],
+     "ret": 3,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 0,
+     "cond": 1,
+     "out_degree": [
+      1,
+      1,
+      1
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8614,
+    "cond": 1.0,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "score": 0.9064,
+   "score_raw": 0.8078,
+   "source": "src/fx/HazeLayer_Leave.c",
+   "status": "scored",
+   "symbol": "HazeLayer_Leave",
+   "threshold": 0.7
+  },
+  "0x004DA2E0": {
+   "addr": "0x004DA2E0",
+   "below_threshold": false,
+   "body_sha256": "8cee49fbfdaccb00108688584c3cdd66c0bbb5638e5ccb360d78249202b0d57b",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.8167,
+   "source": "src/fx/HazeLayer_Close.c",
+   "status": "scored",
+   "symbol": "HazeLayer_Close",
+   "threshold": 0.7
+  },
+  "0x004DA2F0": {
+   "addr": "0x004DA2F0",
+   "below_threshold": false,
+   "body_sha256": "5cd5a213857502dc6b935fe2e8d36b9f355d1049eed81484bffe6f3b310d65bc",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/fx/Haze_ResetFrame.c",
+   "status": "scored",
+   "symbol": "Haze_ResetFrame",
+   "threshold": 0.7
+  },
+  "0x004E94E0": {
+   "addr": "0x004E94E0",
+   "below_threshold": false,
+   "body_sha256": "b98a1687a56a21e90f2909fe3c9443b9ad34acdba85878d759d5a79d48ed31b2",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.8167,
+   "source": "src/fx/GlowTask_Shutdown.c",
+   "status": "scored",
+   "symbol": "GlowTask_Shutdown",
+   "threshold": 0.7
+  },
+  "0x004E9500": {
+   "addr": "0x004E9500",
+   "below_threshold": false,
+   "body_sha256": "07fcb47d3e3753b69f13ea7dc305e717189002ec9e70b7b2124693dd5ad9a2e6",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.8167,
+   "source": "src/fx/GlowTask_New.c",
+   "status": "scored",
+   "symbol": "GlowTask_New",
+   "threshold": 0.7
+  },
+  "0x004F6C00": {
+   "addr": "0x004F6C00",
+   "below_threshold": false,
+   "body_sha256": "a92d03fd4f42691636a8f625eb9ddf72a26250fde45a0bf0442e4f898eb2327f",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 1,
+     "blocks": 9,
+     "calls": 4,
+     "cond": 3,
+     "out_degree": [
+      2,
+      4,
+      3
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 12,
+     "calls": 5,
+     "cond": 4,
+     "out_degree": [
+      2,
+      6,
+      4
+     ],
+     "ret": 2,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 1,
+     "blocks": 5,
+     "calls": 3,
+     "cond": 2,
+     "out_degree": [
+      2,
+      1,
+      2
+     ],
+     "ret": 2,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7307,
+    "cond": 0.8281,
+    "out_degree": 0.7556,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8616,
+   "score_raw": 0.639,
+   "source": "src/fx/RainObj_CreateHandler.c",
+   "status": "scored",
+   "symbol": "RainObj_CreateHandler",
+   "threshold": 0.7
+  },
+  "0x004F7120": {
+   "addr": "0x004F7120",
+   "below_threshold": false,
+   "body_sha256": "cc0ccd4f5d031ac2d517f9dce94c56602e19fb7931596ccdd3670c059b79e0f2",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 6,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      3,
+      1,
+      2
+     ],
+     "ret": 3,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 16,
+     "calls": 1,
+     "cond": 7,
+     "out_degree": [
+      6,
+      3,
+      7
+     ],
+     "ret": 6,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 0,
+     "cond": 2,
+     "out_degree": [
+      1,
+      2,
+      2
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8999,
+    "cond": 1.0,
+    "out_degree": 0.7,
+    "ret": 0.6667,
+    "uncond": 1.0
+   },
+   "score": 0.88,
+   "score_raw": 0.4568,
+   "source": "src/fx/RainObj_RemoveDrop.c",
+   "status": "scored",
+   "symbol": "RainObj_RemoveDrop",
+   "threshold": 0.7
+  },
+  "0x004F72E0": {
+   "addr": "0x004F72E0",
+   "below_threshold": true,
+   "body_sha256": "998167dc18068de97176ca97c5a2ef5067b678e02fa9223afac6e7dd7ed8b23b",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 2,
+     "blocks": 9,
+     "calls": 4,
+     "cond": 3,
+     "out_degree": [
+      1,
+      5,
+      3
+     ],
+     "ret": 1,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 3,
+     "blocks": 12,
+     "calls": 5,
+     "cond": 4,
+     "out_degree": [
+      1,
+      7,
+      4
+     ],
+     "ret": 1,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 1,
+     "blocks": 5,
+     "calls": 4,
+     "cond": 2,
+     "out_degree": [
+      2,
+      1,
+      2
+     ],
+     "ret": 2,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 0.7737,
+    "blocks": 0.7307,
+    "cond": 0.8281,
+    "out_degree": 0.6444,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "score": 0.6384,
+   "score_raw": 0.5819,
+   "source": "src/fx/RainObj_DeleteHandler.c",
+   "status": "scored",
+   "symbol": "RainObj_DeleteHandler",
+   "threshold": 0.7
+  },
+  "0x004F7620": {
+   "addr": "0x004F7620",
+   "below_threshold": false,
+   "body_sha256": "8acf04c7d60424313680fb64827c55c0ac3a5bb9a43bf0514f393e3101184bc9",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/fx/RainObj_GetParamTableHandler.c",
+   "status": "scored",
+   "symbol": "RainObj_GetParamTableHandler",
+   "threshold": 0.7
+  },
+  "0x004F7960": {
+   "addr": "0x004F7960",
+   "below_threshold": false,
+   "body_sha256": "7c2d81d4c69ba51751dae1a3d15ddd15c5684829eb1b83a6b10c4bbbeb5a1910",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      3,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 8,
+     "calls": 3,
+     "cond": 2,
+     "out_degree": [
+      3,
+      3,
+      2
+     ],
+     "ret": 3,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.25,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.788,
+   "score_raw": 0.5262,
+   "source": "src/fx/RainObj_QueueDraw.c",
+   "status": "scored",
+   "symbol": "RainObj_QueueDraw",
+   "threshold": 0.7
+  },
+  "0x004F8040": {
+   "addr": "0x004F8040",
+   "below_threshold": true,
+   "body_sha256": "39c4c708b87752101bb4965b35811db4c59a249c197ce8b1564a5912dffe21fa",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 2,
+     "blocks": 12,
+     "calls": 6,
+     "cond": 2,
+     "out_degree": [
+      1,
+      9,
+      2
+     ],
+     "ret": 1,
+     "uncond": 3
+    },
+    "c11_raw": {
+     "back_edges": 6,
+     "blocks": 21,
+     "calls": 7,
+     "cond": 8,
+     "out_degree": [
+      2,
+      11,
+      8
+     ],
+     "ret": 2,
+     "uncond": 4
+    },
+    "retail": {
+     "back_edges": 1,
+     "blocks": 7,
+     "calls": 4,
+     "cond": 3,
+     "out_degree": [
+      1,
+      3,
+      3
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 0.7737,
+    "blocks": 0.7406,
+    "cond": 0.8281,
+    "out_degree": 0.6786,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "score": 0.6799,
+   "score_raw": 0.575,
+   "source": "src/fx/RainObj_AllocDrops.c",
+   "status": "scored",
+   "symbol": "RainObj_AllocDrops",
+   "threshold": 0.7
+  },
+  "0x004F80E0": {
+   "addr": "0x004F80E0",
+   "below_threshold": false,
+   "body_sha256": "3ad04b0d96f6b8e342d666bf90ec4c539bc7f9de6b8d78300624b95a11a033e1",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/fx/RainDynCubeObj_SetCallback.c",
+   "status": "scored",
+   "symbol": "RainDynCubeObj_SetCallback",
+   "threshold": 0.7
+  },
+  "0x004F8140": {
+   "addr": "0x004F8140",
+   "below_threshold": false,
+   "body_sha256": "67a6f78e02569d461fa764b29e748ca240df373351a2ba8834d53c7c810414e2",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 2,
+     "blocks": 6,
+     "calls": 1,
+     "cond": 3,
+     "out_degree": [
+      1,
+      2,
+      3
+     ],
+     "ret": 1,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 12,
+     "calls": 1,
+     "cond": 9,
+     "out_degree": [
+      2,
+      1,
+      9
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 1,
+     "blocks": 5,
+     "calls": 0,
+     "cond": 2,
+     "out_degree": [
+      1,
+      2,
+      2
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 0.7737,
+    "blocks": 0.8999,
+    "cond": 0.8281,
+    "out_degree": 0.9,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "score": 0.753,
+   "score_raw": 0.7085,
+   "source": "src/fx/RainDynCubeObj_GetHits.c",
+   "status": "scored",
+   "symbol": "RainDynCubeObj_GetHits",
+   "threshold": 0.7
+  },
+  "0x004FD5E0": {
+   "addr": "0x004FD5E0",
+   "below_threshold": false,
+   "body_sha256": "aabab3585246706e5e931bc982db1473ebd8a59cf72e2769c6afeac7ac32ce9b",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 44,
+     "calls": 1,
+     "cond": 22,
+     "out_degree": [
+      21,
+      1,
+      22
+     ],
+     "ret": 21,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.3536,
+   "source": "src/fx/Particle2D_Create.c",
+   "status": "scored",
+   "symbol": "Particle2D_Create",
+   "threshold": 0.7
+  },
+  "0x004FDD30": {
+   "addr": "0x004FDD30",
+   "below_threshold": false,
+   "body_sha256": "358aa33a9e71e940071b24e965993a0ea251cfe938ab3bc0a36d760b486013c2",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 6,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      3,
+      1,
+      2
+     ],
+     "ret": 3,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 17,
+     "calls": 1,
+     "cond": 8,
+     "out_degree": [
+      6,
+      3,
+      8
+     ],
+     "ret": 6,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 0,
+     "cond": 2,
+     "out_degree": [
+      1,
+      2,
+      2
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8999,
+    "cond": 1.0,
+    "out_degree": 0.7,
+    "ret": 0.6667,
+    "uncond": 1.0
+   },
+   "score": 0.88,
+   "score_raw": 0.4463,
+   "source": "src/fx/Particle2D_Remove.c",
+   "status": "scored",
+   "symbol": "Particle2D_Remove",
+   "threshold": 0.7
+  },
+  "0x004FDD70": {
+   "addr": "0x004FDD70",
+   "below_threshold": false,
+   "body_sha256": "437bb60bb2bcc273d36bf60a003206b29df7eacddd61b760023fa7d2eb9acb93",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 9,
+     "calls": 8,
+     "cond": 0,
+     "out_degree": [
+      1,
+      8,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 7,
+     "blocks": 45,
+     "calls": 14,
+     "cond": 16,
+     "out_degree": [
+      9,
+      20,
+      16
+     ],
+     "ret": 9,
+     "uncond": 6
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 7,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.4628,
+    "cond": 1.0,
+    "out_degree": 0.1111,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.7324,
+   "score_raw": 0.1761,
+   "source": "src/fx/Particle2D_Delete.c",
+   "status": "scored",
+   "symbol": "Particle2D_Delete",
+   "threshold": 0.7
+  },
+  "0x004FDEF0": {
+   "addr": "0x004FDEF0",
+   "below_threshold": false,
+   "body_sha256": "980535c6a0f16a924b92e22e2576bc583bda9d5697c60a6a73ba769f1031dce1",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/fx/Particle2D_GetCollideEvent.c",
+   "status": "scored",
+   "symbol": "Particle2D_GetCollideEvent",
+   "threshold": 0.7
+  },
+  "0x004FE5E0": {
+   "addr": "0x004FE5E0",
+   "below_threshold": false,
+   "body_sha256": "b305802ab50b27281da44316f8e2678a99c43bbc6fe2f28a768f07eb86c9d8d8",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 1,
+     "blocks": 6,
+     "calls": 1,
+     "cond": 3,
+     "out_degree": [
+      2,
+      1,
+      3
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 13,
+     "calls": 1,
+     "cond": 7,
+     "out_degree": [
+      4,
+      2,
+      7
+     ],
+     "ret": 4,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 1,
+     "blocks": 5,
+     "calls": 0,
+     "cond": 2,
+     "out_degree": [
+      1,
+      2,
+      2
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8999,
+    "cond": 0.8281,
+    "out_degree": 0.7667,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "score": 0.8717,
+   "score_raw": 0.5757,
+   "source": "src/fx/Particle2D_SetLevel.c",
+   "status": "scored",
+   "symbol": "Particle2D_SetLevel",
+   "threshold": 0.7
+  },
+  "0x00512920": {
+   "addr": "0x00512920",
+   "below_threshold": false,
+   "body_sha256": "63b3a464e93ca09d899de46cfac67766a969c64cebdec02390d5d53502a7a901",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      3,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      3,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.25,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.788,
+   "score_raw": 0.788,
+   "source": "src/fx/Glow_Shutdown.c",
+   "status": "scored",
+   "symbol": "Glow_Shutdown",
+   "threshold": 0.7
+  },
+  "0x005191E0": {
+   "addr": "0x005191E0",
+   "below_threshold": false,
+   "body_sha256": "90dc8461374502f3443a248a37c45bffa658ca59bc818ae70efcada0451cbdba",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.8167,
+   "source": "src/fx/Water_Delete.c",
+   "status": "scored",
+   "symbol": "Water_Delete",
+   "threshold": 0.7
+  },
+  "0x00519210": {
+   "addr": "0x00519210",
+   "below_threshold": false,
+   "body_sha256": "36882a77a68b16d00e5cc0db379f757501a9e57441bdf8e584fffaf313321f72",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/fx/Water_GetParamTable.c",
+   "status": "scored",
+   "symbol": "Water_GetParamTable",
+   "threshold": 0.7
+  },
+  "0x00519690": {
+   "addr": "0x00519690",
+   "below_threshold": false,
+   "body_sha256": "8dcaecea468bc2e0d9147e2fe2c2e9c12ef447643ca3690ad0136534f5abffb6",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 1,
+     "blocks": 6,
+     "calls": 1,
+     "cond": 3,
+     "out_degree": [
+      2,
+      1,
+      3
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 12,
+     "calls": 1,
+     "cond": 7,
+     "out_degree": [
+      4,
+      1,
+      7
+     ],
+     "ret": 4,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 1,
+     "blocks": 7,
+     "calls": 0,
+     "cond": 3,
+     "out_degree": [
+      1,
+      3,
+      3
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.9121,
+    "cond": 1.0,
+    "out_degree": 0.7381,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "score": 0.9048,
+   "score_raw": 0.7344,
+   "source": "src/fx/Water_FindById.c",
+   "status": "scored",
+   "symbol": "Water_FindById",
+   "threshold": 0.7
+  },
+  "0x005196D0": {
+   "addr": "0x005196D0",
+   "below_threshold": false,
+   "body_sha256": "1cd2d998d0a2b1b1ebe7764e58b7eda0497142d7ada4ec6da7a51500c0ffea5e",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/fx/Water_SetTint.c",
+   "status": "scored",
+   "symbol": "Water_SetTint",
+   "threshold": 0.7
+  },
+  "0x00521040": {
+   "addr": "0x00521040",
+   "below_threshold": true,
+   "body_sha256": "54d417142cef73013a902a47f0ecd5189f34fad46fdb7f9d6d797eb45878cf61",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 4,
+     "blocks": 14,
+     "calls": 5,
+     "cond": 7,
+     "out_degree": [
+      1,
+      6,
+      7
+     ],
+     "ret": 1,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 4,
+     "blocks": 14,
+     "calls": 5,
+     "cond": 7,
+     "out_degree": [
+      1,
+      6,
+      7
+     ],
+     "ret": 1,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 9,
+     "calls": 4,
+     "cond": 4,
+     "out_degree": [
+      1,
+      4,
+      4
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.7737,
+    "cond": 0.7468,
+    "out_degree": 0.9444,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "score": 0.6345,
+   "score_raw": 0.6345,
+   "source": "src/fx/Lightmap_FreeBuffers.c",
+   "status": "scored",
+   "symbol": "Lightmap_FreeBuffers",
+   "threshold": 0.7
+  },
+  "0x005210C0": {
+   "addr": "0x005210C0",
+   "below_threshold": false,
+   "body_sha256": "ce0ba683d0a06a05d2f6b44c389d5a2d1e23866b5d9809517d3bf71eaf5aa89c",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.8167,
+   "source": "src/fx/Lightmap_GetDir.c",
+   "status": "scored",
+   "symbol": "Lightmap_GetDir",
+   "threshold": 0.7
+  },
+  "0x00523420": {
+   "addr": "0x00523420",
+   "below_threshold": false,
+   "body_sha256": "59410f17c764df1cc35c88ea03fcbf125b4f641ebe52f25d1a3fade33ff1ac66",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 1,
+     "blocks": 6,
+     "calls": 2,
+     "cond": 2,
+     "out_degree": [
+      2,
+      2,
+      2
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 8,
+     "calls": 2,
+     "cond": 4,
+     "out_degree": [
+      2,
+      2,
+      4
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      1,
+      1,
+      2
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.8047,
+    "cond": 1.0,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "score": 0.7922,
+   "score_raw": 0.8378,
+   "source": "src/fx/LightmapInfo_ScanFile.c",
+   "status": "scored",
+   "symbol": "LightmapInfo_ScanFile",
+   "threshold": 0.7
+  },
+  "0x00523900": {
+   "addr": "0x00523900",
+   "below_threshold": true,
+   "body_sha256": "05f927a586b1ce94d8e6726eebd191c1230673de4ee2206a4a864d27ef0363d7",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      0,
+      5,
+      0
+     ],
+     "ret": 0,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 9,
+     "calls": 6,
+     "cond": 1,
+     "out_degree": [
+      0,
+      8,
+      1
+     ],
+     "ret": 0,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5579,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "score": 0.4395,
+   "score_raw": 0.1157,
+   "source": "src/fx/LightmapTex_Free.c",
+   "status": "scored",
+   "symbol": "LightmapTex_Free",
+   "threshold": 0.7
+  },
+  "0x00525370": {
+   "addr": "0x00525370",
+   "below_threshold": false,
+   "body_sha256": "b158db2c0e4cedc90e7911d5b131060a3ca4b2e708e3313450c6b2aa36997774",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/fx/LightmapInfo_GetParams.c",
+   "status": "scored",
+   "symbol": "LightmapInfo_GetParams",
+   "threshold": 0.7
+  },
+  "0x00525380": {
+   "addr": "0x00525380",
+   "below_threshold": false,
+   "body_sha256": "6d4cc171e68e9cc61e76e15cb097083ee1ac10eb065bf41c1174b84a4739783e",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 1,
+     "blocks": 7,
+     "calls": 2,
+     "cond": 3,
+     "out_degree": [
+      2,
+      2,
+      3
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 3,
+     "blocks": 20,
+     "calls": 3,
+     "cond": 10,
+     "out_degree": [
+      5,
+      5,
+      10
+     ],
+     "ret": 5,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 1,
+     "blocks": 7,
+     "calls": 1,
+     "cond": 3,
+     "out_degree": [
+      1,
+      3,
+      3
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 0.8571,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "score": 0.9446,
+   "score_raw": 0.5366,
+   "source": "src/fx/Lightmap_UploadObject.c",
+   "status": "scored",
+   "symbol": "Lightmap_UploadObject",
+   "threshold": 0.7
+  },
+  "0x0052B320": {
+   "addr": "0x0052B320",
+   "below_threshold": false,
+   "body_sha256": "3ebdc7ab33a83ef44480bf7a3d280b7f519f4b4699dc3e251b485cb71d0ebb88",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 1,
+     "blocks": 7,
+     "calls": 2,
+     "cond": 3,
+     "out_degree": [
+      2,
+      2,
+      3
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 9,
+     "calls": 2,
+     "cond": 4,
+     "out_degree": [
+      2,
+      3,
+      4
+     ],
+     "ret": 2,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 1,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      1,
+      1,
+      2
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7468,
+    "cond": 0.8281,
+    "out_degree": 0.9286,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "score": 0.8577,
+   "score_raw": 0.6437,
+   "source": "src/fx/CubeModifier_Create.c",
+   "status": "scored",
+   "symbol": "CubeModifier_Create",
+   "threshold": 0.7
+  },
+  "0x0052B4D0": {
+   "addr": "0x0052B4D0",
+   "below_threshold": false,
+   "body_sha256": "a35ad63dffbf8c9162b78b615686bc2a91da6f92fff7c5d45ac0cb0cd1ccb77d",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 1,
+     "blocks": 7,
+     "calls": 1,
+     "cond": 4,
+     "out_degree": [
+      2,
+      1,
+      4
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 8,
+     "calls": 1,
+     "cond": 4,
+     "out_degree": [
+      2,
+      2,
+      4
+     ],
+     "ret": 2,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 1,
+     "blocks": 5,
+     "calls": 0,
+     "cond": 2,
+     "out_degree": [
+      2,
+      1,
+      2
+     ],
+     "ret": 2,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8281,
+    "cond": 0.7307,
+    "out_degree": 0.8286,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8775,
+   "score_raw": 0.6944,
+   "source": "src/fx/CubeModifier_Delete.c",
+   "status": "scored",
+   "symbol": "CubeModifier_Delete",
+   "threshold": 0.7
+  },
+  "0x0052B620": {
+   "addr": "0x0052B620",
+   "below_threshold": false,
+   "body_sha256": "4bc9cd3c1cc9786f5226ed2b855f38a7fcc4b842e529a811b7e78b135482f208",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/fx/CubeModifier_GetParams.c",
+   "status": "scored",
+   "symbol": "CubeModifier_GetParams",
+   "threshold": 0.7
+  },
+  "0x0052C790": {
+   "addr": "0x0052C790",
+   "below_threshold": false,
+   "body_sha256": "1857efd9061154d32a7a7c331ce1afd6349fced94b7e95db1d1144cc3f0f7d2c",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/fx/SkyTask_GetParams.c",
+   "status": "scored",
+   "symbol": "SkyTask_GetParams",
+   "threshold": 0.7
+  },
+  "0x0052C7C0": {
+   "addr": "0x0052C7C0",
+   "below_threshold": false,
+   "body_sha256": "e8bfb1dc5e6d2e586613f88d4dba9a4e0e42e287027462a110c31f2f69c1c112",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 12,
+     "calls": 3,
+     "cond": 4,
+     "out_degree": [
+      4,
+      4,
+      4
+     ],
+     "ret": 4,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.2467,
+   "source": "src/fx/SkyTask_Create.c",
+   "status": "scored",
+   "symbol": "SkyTask_Create",
+   "threshold": 0.7
+  },
+  "0x0052CFA0": {
+   "addr": "0x0052CFA0",
+   "below_threshold": false,
+   "body_sha256": "1d898bb10282b1049e59cfe24ce88f31849a1d0625b25583a26cbef98d2ec439",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 5,
+     "blocks": 10,
+     "calls": 1,
+     "cond": 5,
+     "out_degree": [
+      1,
+      4,
+      5
+     ],
+     "ret": 1,
+     "uncond": 3
+    },
+    "c11_raw": {
+     "back_edges": 6,
+     "blocks": 14,
+     "calls": 1,
+     "cond": 7,
+     "out_degree": [
+      1,
+      6,
+      7
+     ],
+     "ret": 1,
+     "uncond": 5
+    },
+    "retail": {
+     "back_edges": 3,
+     "blocks": 7,
+     "calls": 0,
+     "cond": 3,
+     "out_degree": [
+      1,
+      3,
+      3
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 0.7737,
+    "blocks": 0.8132,
+    "cond": 0.7737,
+    "out_degree": 0.9286,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "score": 0.7247,
+   "score_raw": 0.6659,
+   "source": "src/fx/SkyDome_InitIndices.c",
+   "status": "scored",
+   "symbol": "SkyDome_InitIndices",
+   "threshold": 0.7
+  },
+  "0x0052D2B0": {
+   "addr": "0x0052D2B0",
+   "below_threshold": true,
+   "body_sha256": "ea800a7f74b351d953558fc6b9fde71d92a69ae239a3f8b8d442b0c20365193f",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      0,
+      3,
+      0
+     ],
+     "ret": 0,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      1,
+      2,
+      1
+     ],
+     "ret": 1,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "score": 0.4667,
+   "score_raw": 0.438,
+   "source": "src/fx/SkyDome_SetColors.c",
+   "status": "scored",
+   "symbol": "SkyDome_SetColors",
+   "threshold": 0.7
+  },
+  "0x0052D400": {
+   "addr": "0x0052D400",
+   "below_threshold": false,
+   "body_sha256": "d9b1f315761f89a67e88e62744a9b674cf41f77b31cf9efad797ca55e82f9836",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/fx/Sky_SetTint.c",
+   "status": "scored",
+   "symbol": "Sky_SetTint",
+   "threshold": 0.7
+  },
+  "0x0052D420": {
+   "addr": "0x0052D420",
+   "below_threshold": false,
+   "body_sha256": "5e22dcde4925291e9f5163f6410ba85e222007d52cb81e64e27fad4b3696e138",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.8167,
+   "source": "src/fx/Sky_Init.c",
+   "status": "scored",
+   "symbol": "Sky_Init",
+   "threshold": 0.7
+  },
+  "0x00530210": {
+   "addr": "0x00530210",
+   "below_threshold": false,
+   "body_sha256": "658a43b53e039f995e995b6b2a480c6b7764ce4fcc15f6b28ae0dfa8c27032bd",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.8167,
+   "source": "src/fx/WaterMesh_Close.c",
+   "status": "scored",
+   "symbol": "WaterMesh_Close",
+   "threshold": 0.7
+  },
+  "0x00531090": {
+   "addr": "0x00531090",
+   "below_threshold": false,
+   "body_sha256": "20a83202bdc2dadb867c4a6805825be9b399ffc509d7f5007e8ecf5e7afb4b89",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      3,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 3,
+     "blocks": 17,
+     "calls": 6,
+     "cond": 6,
+     "out_degree": [
+      3,
+      8,
+      6
+     ],
+     "ret": 3,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.25,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.788,
+   "score_raw": 0.2232,
+   "source": "src/fx/ParticleSystem_Delete.c",
+   "status": "scored",
+   "symbol": "ParticleSystem_Delete",
+   "threshold": 0.7
+  },
+  "0x005310C0": {
+   "addr": "0x005310C0",
+   "below_threshold": false,
+   "body_sha256": "3173b6a658e575a8bce570cf7767f74105ee5b3e0b46cc5b4fc9ccbae1b7722f",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.8167,
+   "source": "src/fx/ParticleSystem_Shutdown.c",
+   "status": "scored",
+   "symbol": "ParticleSystem_Shutdown",
+   "threshold": 0.7
+  },
+  "0x005310D0": {
+   "addr": "0x005310D0",
+   "below_threshold": false,
+   "body_sha256": "6313ac69890833256052c9852e2b0062499d27dfee2e88a6a121283f278fd657",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/fx/ParticleSystem_GetType.c",
+   "status": "scored",
+   "symbol": "ParticleSystem_GetType",
+   "threshold": 0.7
+  }
+ },
+ "generated_by": "tools/cfg_differential.py",
+ "module": "fx",
+ "schema": 1,
+ "threshold": 0.7,
+ "tool": "radare2",
+ "weights": {
+  "back_edges": 0.1,
+  "blocks": 0.25,
+  "cond": 0.2,
+  "out_degree": 0.15,
+  "ret": 0.15,
+  "uncond": 0.15
+ }
+}

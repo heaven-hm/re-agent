@@ -1,0 +1,31 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00475AB0": {
+   "addr": "0x00475AB0",
+   "blocks": [
+    {
+     "addr": "0x00475AB0",
+     "bytes": 14,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "c2d37ab7c453cda45e28780292609de5c9972f44ddc4f7aa4a3902ef28a0da19",
+   "calls": [
+    "0x00475AB7"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "proxmine",
+   "n_instr": 5,
+   "size": 14,
+   "symbol": "ProxMine_Close"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "proxmine",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

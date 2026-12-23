@@ -1,0 +1,29 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004FEAC0": {
+   "addr": "0x004FEAC0",
+   "blocks": [
+    {
+     "addr": "0x004FEAC0",
+     "bytes": 19,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "51ab7fea53d9c7b836edbc820976f674715fedc9dc8a85d2eae0b36c9870c46d",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "tagitem",
+   "n_instr": 5,
+   "size": 19,
+   "symbol": "TagItem_SetParamType"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "tagitem",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

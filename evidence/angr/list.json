@@ -1,0 +1,51 @@
+{
+ "angr_version": "10.0.9",
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004AF9B0": {
+   "active": 1,
+   "addr": "0x004AF9B0",
+   "angr_version": "10.0.9",
+   "arg_is_ptr": [
+    0
+   ],
+   "argc": 1,
+   "block_count": 3,
+   "body_sha256": "1f0aa29fb354baa3873505d0d2eae4dd834b1698fc7d3f093687c578375703ab",
+   "deadended": 0,
+   "detail": "budget spent: 6/300 steps, 8.32s/6.0s; 1 path(s) still live",
+   "eax": [],
+   "entry_distance": null,
+   "errored_paths": 1,
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "first_error": "Mismatched types in if-then-else: then-branch is BitVec(24), else-branch is BitVec(32)",
+   "in_callgraph": true,
+   "module": "list",
+   "predecessor_count": 5,
+   "predecessors": [
+    "0x0044FC90",
+    "0x0044FD50",
+    "0x00462390",
+    "0x00488040",
+    "0x004AF9A9"
+   ],
+   "python": "3.13.7",
+   "reachable_from_entry": false,
+   "seconds_budget": 6.0,
+   "seconds_spent": 8.32,
+   "status": "undecided",
+   "steps_budget": 300,
+   "steps_taken": 6,
+   "symbol": "List_Count",
+   "unconstrained": 0,
+   "venv": "/Users/haseeb-mir/.capy/work/angr-env"
+  }
+ },
+ "generated_by": "tools/gen_angr_evidence.py",
+ "module": "list",
+ "schema": 1,
+ "seconds_budget": 6.0,
+ "steps_budget": 300,
+ "tool": "angr",
+ "venv": "/Users/haseeb-mir/.capy/work/angr-env"
+}
