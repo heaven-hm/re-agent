@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `docs/coverage-regen` at `89f5422e3` - 89f5422e3 Assert the boot frontier's property, not its symbol
-**Integration base:** `origin/develop` at `c6baa7a7e` (merge-base `78c351e44`)
+**Branch:** branch `docs/coverage-regen` at `4c50cfcc7` - 4c50cfcc7 Restore the entry-point lookup the sweep calls, so the sweep compares again
+**Integration base:** `origin/develop` at `1d4d960a5` (merge-base `1d4d960a5`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,17 +11,17 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 1708 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 1710 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 183 (183 names, 183 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 1695 | tree |
+| `tests/native/test_*.py` files | 1699 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
-| `tests/test_*.py` files | 75 | tree |
-| Test modules reaching the retail oracle | 1666 of 1830 | static scan of oracle entry points |
+| `tests/test_*.py` files | 90 | tree |
+| Test modules reaching the retail oracle | 1673 of 1849 | static scan of oracle entry points |
 
 ### Last full-suite session
 
-- `9324` cases: **7873 passed**, 1 failed, 1450 skipped (1835 modules).
+- `9519` cases: **8077 passed**, 6 failed, 1436 skipped (1854 modules).
 - Source: the `--junit-xml` report passed to this generator for the run above.
 
 ## Verified manifests: what actually backs each entry
@@ -57,29 +57,37 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **248 campaign targets have no dedicated test.** 230 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **242 of 1708 active hooks have no passing retail comparison** in the last recorded session: 1466 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **242 of 1710 active hooks have no passing retail comparison** in the last recorded session: 1468 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
 | Module | passed | skipped | failed |
 |---|---:|---:|---:|
 | `tests/test_us_catalog_guest_parity.py` | 73 | 0 | 0 |
+| `tests/test_x87_pair_appmain_winmain.py` | 46 | 0 | 0 |
 | `tests/test_nonterminating_generic_sweep.py` | 40 | 0 | 0 |
+| `tests/test_golden_vectors.py` | 39 | 0 | 0 |
 | `tests/test_release_check.py` | 30 | 0 | 0 |
-| `tests/test_golden_vectors.py` | 15 | 0 | 0 |
+| `tests/test_abi_model.py` | 22 | 0 | 0 |
+| `tests/test_evidence_bundle.py` | 19 | 0 | 0 |
 | `tests/test_difftest_watchdog.py` | 13 | 0 | 0 |
 | `tests/test_declared_non_terminating.py` | 12 | 0 | 0 |
 | `tests/test_native_method_logging.py` | 12 | 0 | 0 |
+| `tests/native/test_AppMain_WinMain.py` | 11 | 0 | 0 |
 | `tests/test_ret_mask_holds.py` | 11 | 0 | 0 |
 | `tests/test_zero_argument_held_natives.py` | 11 | 0 | 0 |
+| `tests/test_active_native_tests.py` | 10 | 0 | 0 |
 | `tests/test_c11_native_coverage.py` | 9 | 0 | 0 |
 | `tests/test_harness_effect_window.py` | 9 | 0 | 0 |
+| `tests/test_independent_review.py` | 9 | 0 | 0 |
+| `tests/test_skip_classes.py` | 9 | 0 | 0 |
+| `tests/test_abi_model_corpus.py` | 8 | 0 | 0 |
 | `tests/test_bridge_signature.py` | 8 | 0 | 0 |
 | `tests/test_recovered_pointer_rewind.py` | 8 | 0 | 0 |
 | `tests/test_workflow_gate_provenance.py` | 8 | 0 | 0 |
+| `tests/test_cfg_differential.py` | 7 | 0 | 0 |
 | `tests/test_coverage_registry.py` | 7 | 0 | 0 |
 | `tests/test_harness_ret_mask.py` | 7 | 0 | 0 |
-| `tests/test_independent_review.py` | 7 | 0 | 0 |
 | `tests/test_record_golden_vectors.py` | 7 | 0 | 0 |
 | `tests/native/test_ParamVarString_Paste.py` | 6 | 0 | 0 |
 | `tests/test_dispatch_accounting.py` | 6 | 0 | 0 |
@@ -91,10 +99,14 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/test_native_leaf_dispatch_batch5.py` | 6 | 0 | 0 |
 | `tests/test_native_trace.py` | 6 | 0 | 0 |
 | `tests/test_stdcall_validation.py` | 6 | 0 | 0 |
+| `tests/test_ci_suite_split.py` | 4 | 0 | 0 |
+| `tests/test_igi_call_guest.py` | 4 | 0 | 0 |
 | `tests/test_native_instrumentation.py` | 4 | 0 | 0 |
 | `tests/test_boot_sentinels.py` | 3 | 0 | 0 |
+| `tests/test_bridge_shim_arity.py` | 3 | 0 | 0 |
 | `tests/test_generated_retail_sha.py` | 3 | 0 | 0 |
 | `tests/test_native_inventory.py` | 3 | 0 | 0 |
+| `tests/test_natives_header_host_boundary.py` | 3 | 0 | 0 |
 | `tests/test_verified_native_manifest_coverage.py` | 3 | 0 | 0 |
 | `tests/test_virmodel_stride.py` | 2 | 0 | 0 |
 | `tests/native/test_AmbientArea_Set.py` | 1 | 0 | 0 |
@@ -221,23 +233,15 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 ## Files present on the integration base and absent here
 
-4 test files exist on the integration base and are absent from this branch: **1** per-function native tests and **3** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
-
-| File | Kind | Introduced on base by |
-|---|---|---|
-| `tests/native/test_File_FindLoaded.py` | per-function test | c1da90ac7 core/File_FindLoaded: return the matching node, and record three measured blockers |
-| `tests/test_cfg_differential.py` | test module | 10791c66b evidence: recover the compiled body by recursive descent, and score counts on a log scale |
-| `tests/test_evidence_bundle.py` | test module | 4c36a8b55 evidence: three required sources, and a triage of the CFG-differential outliers |
-| `tests/test_name_style.py` | test module | fc3a6b4b2 Naming: readable names that survive a source regeneration |
-
+None: every test file that exists on the integration base exists here too (measured with `git diff --diff-filter=D <base> HEAD -- tests/`). A file that disappears from the base branch will be listed here with its reason.
 ## Test modules in this tree
 
 | Directory | modules | with test functions | reaching retail oracle |
 |---|---:|---:|---:|
-| `(root)` | 75 | 75 | 35 |
+| `(root)` | 90 | 90 | 39 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 1695 | 1695 | 1571 |
-| **total** | **1830** | **1830** | **1666** |
+| `native` | 1699 | 1699 | 1574 |
+| **total** | **1849** | **1849** | **1673** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -399,7 +403,9 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_AppContext_IsFullscreen.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_IsGerman.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_IsUSA.py` | 1 | 1 | yes |
+| `tests/native/test_AppContext_SetActive.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SetActiveCallback.py` | 2 | 2 | yes |
+| `tests/native/test_AppContext_SetActive_notification.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SetCmdLine.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SetCompileScripts.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_SetCountry.py` | 1 | 1 | yes |
@@ -421,6 +427,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_AppContext_SethWnd.py` | 2 | 2 | yes |
 | `tests/native/test_AppMain_AddWinProcCallback.py` | 1 | 1 | yes |
 | `tests/native/test_AppMain_ParseCmdLineArgs.py` | 1 | 1 | yes |
+| `tests/native/test_AppMain_WinMain.py` | 4 | 11 | no |
 | `tests/native/test_AreaActivate_AddCriteria.py` | 1 | 1 | yes |
 | `tests/native/test_AreaActivate_Create.py` | 1 | 1 | yes |
 | `tests/native/test_AreaActivate_GetMask.py` | 1 | 1 | yes |
@@ -765,6 +772,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_FadeOutStart_Draw.py` | 1 | 1 | yes |
 | `tests/native/test_Fence_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_File_AddLoaded.py` | 1 | 1 | no |
+| `tests/native/test_File_FindLoaded.py` | 1 | 2 | yes |
 | `tests/native/test_File_GetExpandedPath.py` | 1 | 3 | yes |
 | `tests/native/test_File_Open_004B1510.py` | 1 | 1 | no |
 | `tests/native/test_File_ResolvePath.py` | 1 | 1 | no |
@@ -1999,16 +2007,22 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/native/test_weapon.py` | 68 | 68 | yes |
 | `tests/native/test_world.py` | 66 | 66 | yes |
 | `tests/test_abi_analysis.py` | 22 | 22 | no |
+| `tests/test_abi_model.py` | 14 | 22 | no |
+| `tests/test_abi_model_corpus.py` | 2 | 2 | no |
 | `tests/test_activation_state_symmetry.py` | 4 | 4 | yes |
 | `tests/test_active_catalog_parity.py` | 2 | 2 | no |
+| `tests/test_active_native_tests.py` | 9 | 10 | no |
 | `tests/test_all_active_functions.py` | 1 | 2 | yes |
 | `tests/test_all_missions.py` | 2 | 2 | no |
 | `tests/test_boot_frontier.py` | 1 | 1 | yes |
 | `tests/test_boot_sentinels.py` | 3 | 3 | no |
+| `tests/test_bridge_shim_arity.py` | 3 | 3 | no |
 | `tests/test_bridge_signature.py` | 5 | 8 | no |
 | `tests/test_c11_native_coverage.py` | 9 | 9 | no |
 | `tests/test_c11_natives_list_report_counts.py` | 6 | 6 | yes |
-| `tests/test_coverage_consistency.py` | 3 | 3 | yes |
+| `tests/test_cfg_differential.py` | 7 | 7 | no |
+| `tests/test_ci_suite_split.py` | 3 | 4 | no |
+| `tests/test_coverage_consistency.py` | 4 | 4 | yes |
 | `tests/test_coverage_registry.py` | 7 | 7 | no |
 | `tests/test_declared_hang_reality.py` | 4 | 4 | no |
 | `tests/test_declared_non_terminating.py` | 12 | 12 | no |
@@ -2016,19 +2030,25 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/test_difftest_watchdog.py` | 3 | 3 | no |
 | `tests/test_direct_diff_setcountry.py` | 1 | 1 | yes |
 | `tests/test_dispatch_accounting.py` | 6 | 6 | no |
-| `tests/test_entry_point_register.py` | 15 | 17 | yes |
+| `tests/test_emulator_restart.py` | 2 | 2 | yes |
+| `tests/test_entry_point_register.py` | 19 | 21 | yes |
+| `tests/test_evidence_bundle.py` | 19 | 19 | no |
 | `tests/test_generated_markers.py` | 4 | 4 | yes |
 | `tests/test_generated_retail_sha.py` | 3 | 3 | no |
-| `tests/test_golden_gate.py` | 10 | 10 | yes |
-| `tests/test_golden_vectors.py` | 15 | 15 | no |
+| `tests/test_generated_status.py` | 1 | 1 | yes |
+| `tests/test_golden_gate.py` | 11 | 11 | yes |
+| `tests/test_golden_vectors.py` | 37 | 39 | no |
 | `tests/test_harness_effect_window.py` | 9 | 9 | no |
 | `tests/test_harness_ret_mask.py` | 5 | 7 | no |
+| `tests/test_harness_session_restart.py` | 2 | 2 | yes |
+| `tests/test_igi_call_guest.py` | 4 | 4 | no |
 | `tests/test_igi_verify_gate.py` | 62 | 62 | yes |
 | `tests/test_igire_assist.py` | 2 | 2 | yes |
-| `tests/test_independent_review.py` | 7 | 7 | no |
+| `tests/test_independent_review.py` | 9 | 9 | no |
 | `tests/test_live_engine_boot.py` | 1 | 1 | yes |
 | `tests/test_live_run_harness.py` | 6 | 6 | no |
 | `tests/test_modules_igire_style.py` | 4 | 4 | yes |
+| `tests/test_name_style.py` | 3 | 3 | yes |
 | `tests/test_names_only.py` | 17 | 17 | yes |
 | `tests/test_native_instrumentation.py` | 4 | 4 | no |
 | `tests/test_native_inventory.py` | 3 | 3 | no |
@@ -2041,6 +2061,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/test_native_method_logging.py` | 12 | 12 | no |
 | `tests/test_native_mode.py` | 7 | 7 | yes |
 | `tests/test_native_trace.py` | 4 | 4 | no |
+| `tests/test_natives_header_host_boundary.py` | 3 | 3 | no |
 | `tests/test_new_active_functions.py` | 13 | 13 | yes |
 | `tests/test_nonterminating_generic_sweep.py` | 3 | 3 | no |
 | `tests/test_oracle_import_stubs.py` | 9 | 9 | yes |
@@ -2055,6 +2076,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/test_runtime_config.py` | 22 | 22 | yes |
 | `tests/test_script_symboltable.py` | 1 | 4 | yes |
 | `tests/test_scripted_input.py` | 1 | 1 | no |
+| `tests/test_skip_classes.py` | 9 | 9 | no |
 | `tests/test_source_bridge.py` | 39 | 39 | yes |
 | `tests/test_stdcall_validation.py` | 6 | 6 | no |
 | `tests/test_typed_globals.py` | 4 | 4 | no |
@@ -2072,6 +2094,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | `tests/test_x87_helpers.py` | 1 | 1 | yes |
 | `tests/test_x87_matrix.py` | 5 | 5 | yes |
 | `tests/test_x87_native_batch.py` | 10 | 10 | yes |
+| `tests/test_x87_pair_appmain_winmain.py` | 3 | 3 | no |
 | `tests/test_zero_argument_held_natives.py` | 13 | 11 | no |
 
 </details>

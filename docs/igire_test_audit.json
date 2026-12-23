@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "89f5422e37b6a718721433e4cab966f03b7d3312",
+  "head": "4c50cfcc7da752707bef7ffb5a000488dd67c361",
   "branch": "docs/coverage-regen",
-  "describe": "89f5422e3 Assert the boot frontier's property, not its symbol",
-  "base": "78c351e4412b79a1fa0fcafd77d3f4ecaf60e75b",
-  "develop": "c6baa7a7ee66e384ce3e10186973782f3f09f011"
+  "describe": "4c50cfcc7 Restore the entry-point lookup the sweep calls, so the sweep compares again",
+  "base": "1d4d960a51629e2718fece6975c7d4e95681f476",
+  "develop": "1d4d960a51629e2718fece6975c7d4e95681f476"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,24 +16,24 @@
   "junit_present": true
  },
  "scope": {
-  "active_natives": 1708,
+  "active_natives": 1710,
   "manifest_entries": 183,
   "manifest_unique_names": 183,
   "manifest_unique_addresses": 183,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 1695,
+  "native_test_files": 1699,
   "module_test_files": 60,
-  "runtime_test_files": 75,
-  "test_modules_total": 1830,
-  "test_modules_reaching_oracle": 1666
+  "runtime_test_files": 90,
+  "test_modules_total": 1849,
+  "test_modules_reaching_oracle": 1673
  },
  "suite": {
-  "modules": 1835,
-  "passed": 7873,
-  "failed": 1,
-  "skipped": 1450,
-  "total": 9324
+  "modules": 1854,
+  "passed": 8077,
+  "failed": 6,
+  "skipped": 1436,
+  "total": 9519
  },
  "verified_manifest": {
   "rows": [
@@ -1795,7 +1795,7 @@
     "dedicated_file": null,
     "retail_oracle_test": "tests/native/test_render.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 3
+    "oracle_ok": 4
    },
    {
     "name": "TextureModifier_Leave",
@@ -1817,7 +1817,7 @@
     "dedicated_file": "tests/native/test_TextureModifier_Collect.py",
     "retail_oracle_test": "tests/native/test_TextureModifier_Collect.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 8
+    "oracle_ok": 9
    },
    {
     "name": "HeightMap_Create",
@@ -1905,7 +1905,7 @@
     "dedicated_file": "tests/native/test_NodeCriteria_Unregister.py",
     "retail_oracle_test": "tests/native/test_NodeCriteria_Unregister.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 5
+    "oracle_ok": 4
    },
    {
     "name": "LensflareItem_Changed",
@@ -11993,8 +11993,8 @@
   ]
  },
  "active_retail": {
-  "active_natives": 1708,
-  "with_passing_retail_comparison": 1466,
+  "active_natives": 1710,
+  "with_passing_retail_comparison": 1468,
   "without_passing_retail_comparison": 242,
   "without_names": [
    "AIActivate_Check",
@@ -12481,8 +12481,20 @@
    "failed": 0
   },
   {
+   "module": "tests/test_x87_pair_appmain_winmain.py",
+   "passed": 46,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
    "module": "tests/test_nonterminating_generic_sweep.py",
    "passed": 40,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_golden_vectors.py",
+   "passed": 39,
    "skipped": 0,
    "failed": 0
   },
@@ -12493,8 +12505,14 @@
    "failed": 0
   },
   {
-   "module": "tests/test_golden_vectors.py",
-   "passed": 15,
+   "module": "tests/test_abi_model.py",
+   "passed": 22,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_evidence_bundle.py",
+   "passed": 19,
    "skipped": 0,
    "failed": 0
   },
@@ -12517,6 +12535,12 @@
    "failed": 0
   },
   {
+   "module": "tests/native/test_AppMain_WinMain.py",
+   "passed": 11,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
    "module": "tests/test_ret_mask_holds.py",
    "passed": 11,
    "skipped": 0,
@@ -12529,6 +12553,12 @@
    "failed": 0
   },
   {
+   "module": "tests/test_active_native_tests.py",
+   "passed": 10,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
    "module": "tests/test_c11_native_coverage.py",
    "passed": 9,
    "skipped": 0,
@@ -12537,6 +12567,24 @@
   {
    "module": "tests/test_harness_effect_window.py",
    "passed": 9,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_independent_review.py",
+   "passed": 9,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_skip_classes.py",
+   "passed": 9,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_abi_model_corpus.py",
+   "passed": 8,
    "skipped": 0,
    "failed": 0
   },
@@ -12559,6 +12607,12 @@
    "failed": 0
   },
   {
+   "module": "tests/test_cfg_differential.py",
+   "passed": 7,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
    "module": "tests/test_coverage_registry.py",
    "passed": 7,
    "skipped": 0,
@@ -12566,12 +12620,6 @@
   },
   {
    "module": "tests/test_harness_ret_mask.py",
-   "passed": 7,
-   "skipped": 0,
-   "failed": 0
-  },
-  {
-   "module": "tests/test_independent_review.py",
    "passed": 7,
    "skipped": 0,
    "failed": 0
@@ -12643,6 +12691,18 @@
    "failed": 0
   },
   {
+   "module": "tests/test_ci_suite_split.py",
+   "passed": 4,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_igi_call_guest.py",
+   "passed": 4,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
    "module": "tests/test_native_instrumentation.py",
    "passed": 4,
    "skipped": 0,
@@ -12655,6 +12715,12 @@
    "failed": 0
   },
   {
+   "module": "tests/test_bridge_shim_arity.py",
+   "passed": 3,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
    "module": "tests/test_generated_retail_sha.py",
    "passed": 3,
    "skipped": 0,
@@ -12662,6 +12728,12 @@
   },
   {
    "module": "tests/test_native_inventory.py",
+   "passed": 3,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_natives_header_host_boundary.py",
    "passed": 3,
    "skipped": 0,
    "failed": 0
@@ -13393,30 +13465,5 @@
    "failed": 0
   }
  ],
- "absent_relative_to_base": [
-  {
-   "path": "tests/native/test_File_FindLoaded.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "c1da90ac7 core/File_FindLoaded: return the matching node, and record three measured blockers"
-  },
-  {
-   "path": "tests/test_cfg_differential.py",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "10791c66b evidence: recover the compiled body by recursive descent, and score counts on a log scale"
-  },
-  {
-   "path": "tests/test_evidence_bundle.py",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "4c36a8b55 evidence: three required sources, and a triage of the CFG-differential outliers"
-  },
-  {
-   "path": "tests/test_name_style.py",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "fc3a6b4b2 Naming: readable names that survive a source regeneration"
-  }
- ]
+ "absent_relative_to_base": []
 }

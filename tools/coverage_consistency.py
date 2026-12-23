@@ -8,8 +8,15 @@ certification under-report that stood on `develop` until someone read both.
 
 This module is the cheap guard against that drift. Two numbers, one comparison:
 
-- the page's published `VERIFIED` count;
+- the page's figure for the review ledger;
 - the number of `VERIFIED` records in `docs/c11_native_independent_review.json`.
+
+The page reports two universes and must never be read as one: its coverage table
+classifies the runtime inventory (today 186 natives with a runtime hook entry),
+while the review ledger classifies every record it holds (today 1,467). The
+ledger figure is the one compared here, because that is the certification claim;
+a page that only published the inventory figure would under-report verification
+by the records whose natives never entered the runtime inventory.
 
 They must agree. Disagreement is allowed only when the page says why, with a
 named tolerance, in a marker comment:
@@ -32,14 +39,22 @@ PUBLISHED = (
     re.compile(r"^\|\s*VERIFIED\s*\|\s*(\d+)\s*\|", re.M),
     re.compile(r"^\|\s*`?VERIFIED`?\s*\|\s*(\d+)\s*\|", re.M),
 )
+LEDGER_ROW = re.compile(r"^\|\s*review ledger records[^|]*\|\s*(\d+)\s*\|", re.M | re.I)
 
 
 def published_verified(page_text: str) -> int | None:
+    """The page's verdict on its own runtime inventory, when it states one."""
     for pattern in PUBLISHED:
         found = pattern.search(page_text)
         if found:
             return int(found.group(1))
     return None
+
+
+def published_ledger_verified(page_text: str) -> int | None:
+    """The page's figure for the review ledger's own records, when it states one."""
+    found = LEDGER_ROW.search(page_text)
+    return int(found.group(1)) if found else None
 
 
 def ledger_verified(ledger: dict) -> int:
@@ -53,7 +68,11 @@ def check(root: Path) -> list[str]:
     if not page_path.is_file() or not ledger_path.is_file():
         return []          # the audit only judges a pair it can see
     page_text = page_path.read_text()
-    published = published_verified(page_text)
+    surface = "review ledger"
+    published = published_ledger_verified(page_text)
+    if published is None:
+        surface = "VERIFIED"
+        published = published_verified(page_text)
     if published is None:
         return [f"{PAGE} states no VERIFIED count"]
     ledger = json.loads(ledger_path.read_text())
@@ -64,7 +83,7 @@ def check(root: Path) -> list[str]:
     if abs(published - actual) <= tolerance:
         return []
     return [
-        f"{PAGE} publishes VERIFIED {published} but {LEDGER} carries {actual} "
+        f"{PAGE} publishes {surface} {published} but {LEDGER} carries {actual} "
         f"(difference {actual - published}, tolerance {tolerance}"
         + (f", stated reason: {reason}" if reason else ", no reason stated")
         + ")"

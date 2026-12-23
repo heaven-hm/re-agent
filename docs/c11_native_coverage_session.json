@@ -1,0 +1,23 @@
+{
+ "measured_head": "4c50cfcc7",
+ "measured_branch": "docs/coverage-regen",
+ "started_at": "2026-12-23T10:25:41Z",
+ "finished_at": "2026-12-23T11:25:41Z",
+ "duration_seconds": 3598.47,
+ "load_at_start": "2.94 2.66 3.20",
+ "build": "from scratch (rm -rf build build/gen), cmake configure + ninja, IGI_EXE=US retail IGI.EXE",
+ "report": "build/reports/native_runtime_coverage.json",
+ "golden_recorder": true,
+ "suite": {
+  "passed": 8077,
+  "failed": 6,
+  "skipped": 1436,
+  "subtests_passed": 17,
+  "exit": 1
+ },
+ "failures": [
+  "tests/test_coverage_consistency.py::test_published_verified_matches_the_ledger -- the page published VERIFIED 61 against the ledger's 64; this regeneration is that fix",
+  "tests/test_igi_verify_gate.py (4 checks) -- the base tree's own gate self-tests fail at origin/develop 1d4d960a5 with no diff involved, reproduced on a clean develop worktree: 4 failed, 58 passed",
+  "tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic -- native mode cannot execute AppContext_SetCountry at 0048F300 (caller FDFDFD00)"
+ ]
+}

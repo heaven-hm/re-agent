@@ -67,6 +67,8 @@ STATUS_TO_CLASS = {
     "not_tested": "MISSING_TEST",
 }
 
+SESSION_RECORD = Path("docs") / "c11_native_coverage_session.json"
+
 STATUS_ORDER = ["VERIFIED", "TESTED_NOT_VERIFIED", "FAILED", "BLOCKED", "MISSING_TEST"]
 
 
@@ -277,6 +279,53 @@ def build_module_stats(records: list[dict]) -> dict:
     return dict(sorted(modules.items()))
 
 
+def session_provenance_lines(root: Path) -> list[str]:
+    """The session these figures came from: which tree, which window, which tally.
+
+    A figure is only as good as the run behind it, and a page can outlive the run it
+    describes. The session record is a committed file so a regeneration from committed
+    inputs reproduces this section, while the tree it names is the commit the run
+    measured -- one commit behind the page that publishes it, by construction.
+    """
+    path = root / SESSION_RECORD
+    if not path.is_file():
+        return []
+    session = json.loads(path.read_text())
+    suite = session.get("suite") or {}
+    lines = ["## Measured session", ""]
+    lines.append("These figures come from one full-suite run on a from-scratch build, with")
+    lines.append("`IGI_RUNTIME_REPORT` set so the runtime inventory is the one that run produced.")
+    lines.append("")
+    lines.append("| field | value |")
+    lines.append("|---|---|")
+    lines.append(f"| measured tree | `{session.get('measured_head', '?')}`"
+                 + (f" (`{session['measured_branch']}`)" if session.get("measured_branch") else "")
+                 + " |")
+    if suite:
+        lines.append(
+            f"| suite | {suite.get('passed', '?')} passed, {suite.get('failed', '?')} failed, "
+            f"{suite.get('skipped', '?')} skipped in {session.get('duration_seconds', '?')} s |")
+    if session.get("started_at") and session.get("finished_at"):
+        lines.append(f"| window | {session['started_at']} → {session['finished_at']} (UTC) |")
+    if session.get("build"):
+        lines.append(f"| build | {session['build']} |")
+    if session.get("report"):
+        lines.append(f"| runtime report | `{session['report']}` |")
+    lines.append("")
+    lines.append("The tree named above is the commit the run measured; this page rides one")
+    lines.append("commit later, which is why the name is not the commit that carries it. A page")
+    lines.append("whose head and tally do not come from the same run is the defect this section")
+    lines.append("exists to make visible.")
+    lines.append("")
+    if session.get("failures"):
+        lines.append("The session's failures, named rather than averaged away:")
+        lines.append("")
+        for failure in session["failures"]:
+            lines.append(f"- {failure}")
+        lines.append("")
+    return lines
+
+
 def verified_provenance_lines(summary: dict, provenance: dict) -> list[str]:
     """Where the VERIFIED figure came from, and what the other surfaces say.
 
@@ -330,7 +379,7 @@ def verified_provenance_lines(summary: dict, provenance: dict) -> list[str]:
 
 def build_markdown(records: list[dict], summary: dict, modules: dict,
                    runtime_totals: dict, review_source: str = "absent -> nothing promoted",
-                   verified_provenance: dict | None = None) -> str:
+                   verified_provenance: dict | None = None, root: Path | None = None) -> str:
     lines = []
     lines.append("# C11 Native Test Coverage")
     lines.append("")
@@ -399,6 +448,7 @@ def build_markdown(records: list[dict], summary: dict, modules: dict,
     lines.append("source-file count.")
     lines.append("")
     lines.extend(verified_provenance_lines(summary, verified_provenance or {}))
+    lines.extend(session_provenance_lines(root or Path.cwd()))
     lines.append("## Per-module coverage")
     lines.append("")
     lines.append("| Module | Total | " + " | ".join(STATUS_ORDER) + " |")
@@ -528,7 +578,7 @@ def main() -> int:
                             **review_ledger_provenance(review_path),
                             "previous_published": committed_published_figure(root, md_path),
                             "develop_published": develop_published_figure(root),
-                        })
+                        }, root=root)
     md_path.parent.mkdir(parents=True, exist_ok=True)
     md_path.write_text(md)
 

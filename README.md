@@ -111,6 +111,7 @@ Decompilers and disassemblers used while recovering and checking `IGI.EXE`:
 | C11 source compiled | **5,724** | 100% |
 | ✅ Active direct-native C11 | **1,710** | 29.9% |
 | 🔄 Recompiled x86 fallback | **4,014** | 70.1% |
+| Trampolines generated | **220** | 186 natives exercised |
 
 | Independent review | Records | Share of active |
 | :----------------- | ------: | --------------: |
@@ -121,7 +122,7 @@ Decompilers and disassemblers used while recovering and checking `IGI.EXE`:
 | REVIEW_FAILED | **0** | 0.0% |
 | NOT_REVIEWED | **0** | 0.0% |
 
-*Counts read from the generated dispatch table and the review ledger's records; commit `a304e679b`, 2026-12-23. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
+*Counts read from the generated dispatch table and the review ledger's records; commit `4c50cfcc7`, 2026-12-23. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
 
 <!-- status-table:end -->
 

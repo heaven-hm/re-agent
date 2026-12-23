@@ -5,6 +5,7 @@ nothing compared the two numbers. This test is that comparison.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from tools import coverage_consistency
@@ -22,6 +23,35 @@ def test_marker_grants_only_the_tolerance_it_names() -> None:
     page_with_marker = page + '<!-- coverage-consistency: tolerance=11 reason="snapshot at 9e262eafa" -->\n'
     found = coverage_consistency.MARKER.search(page_with_marker)
     assert found and int(found.group(1)) == 11 and "9e262eafa" in found.group(2)
+
+
+def test_a_stale_ledger_row_fails_and_a_current_one_passes(tmp_path: Path) -> None:
+    """The compared figure is the page's claim about the ledger, not about its inventory.
+
+    The page states two universes -- the runtime inventory's classification and the
+    review ledger's record count -- so the guard has to read the ledger row. A guard
+    that read the inventory row would report a permanent 54-record disagreement and
+    would therefore never fail for the drift it exists to catch.
+    """
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    page_name = coverage_consistency.PAGE.name
+    ledger_name = coverage_consistency.LEDGER.name
+    page = (
+        "## Where the VERIFIED figure comes from\n\n"
+        "| surface | VERIFIED |\n|---|---:|\n"
+        "| review ledger records (`functions[]`, 2 entries) | {row} |\n"
+    )
+    ledger = {"functions": [{"status": "VERIFIED"}, {"status": "INSUFFICIENT_EVIDENCE"}]}
+    (docs / ledger_name).write_text(json.dumps(ledger))
+
+    (docs / page_name).write_text(page.format(row=1))
+    assert not coverage_consistency.check(tmp_path)
+
+    (docs / page_name).write_text(page.format(row=0))
+    problems = coverage_consistency.check(tmp_path)
+    assert problems, "a page that under-reports the ledger by one record must fail"
+    assert "review ledger 0" in problems[0] and "carries 1" in problems[0]
 
 
 def test_mutation_verdicts_distinguish_comparison_from_native_absent() -> None:
