@@ -50,6 +50,9 @@ from __future__ import annotations
 import struct
 
 import pytest
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 PARAM_NEW = 0x004F1950
 PARAM_ADD = 0x004F1A80

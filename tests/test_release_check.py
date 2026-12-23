@@ -20,6 +20,9 @@ from tools.release_check import (
     release_body,
     tree_problems,
 )
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 

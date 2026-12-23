@@ -7,6 +7,11 @@ import time
 from pathlib import Path
 
 from tests.emu import Emu, find_igi1_binary, find_retail_exe, verify_retail_sha256
+import pytest
+
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 # Registered active C11 hook, unregistered guest function, hand-native hook.
 ACTIVE_HOOK = 0x00489610      # AIDetection_GetEvent0
