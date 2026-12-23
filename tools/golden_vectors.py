@@ -32,7 +32,18 @@ DEBT_REGISTER = "tools/golden_vector_debt.txt"
 NON_TERMINATING_REGISTRY = "tests/data/nonterminating_generic_sweep.json"
 
 REPLAYED_OBSERVABLES = frozenset({"status", "eax", "mem", "x87"})
-NOT_REPLAYED = frozenset({"esp_delta", "callee_saved_intact"})
+
+# Observables AGENTS.md section 5.1 requires that nothing on the host side reports yet: neither `igi1`'s
+# DIFF result nor the Unicorn oracle exposes a stack pointer or the callee-saved registers. They are
+# therefore allowed in a vector only in the explicit `uncompared` state with a reason recorded per case --
+# never as a number or a boolean, because a concrete value here would be a comparison nobody made. Two
+# vectors carrying `callee_saved_intact: true` were written by a recorder that assumed the answer; the
+# reader accepted them until this rule, which is the fabricated pass the whole file exists to prevent.
+UNCOMPARED_OBSERVABLES = frozenset({"esp_delta", "callee_saved_intact"})
+UNCOMPARED = "uncompared"
+
+# Kept under its old name so an out-of-tree reader does not silently stop refusing these fields.
+NOT_REPLAYED = UNCOMPARED_OBSERVABLES
 
 
 def canonical_json(obj) -> str:
@@ -134,15 +145,62 @@ def read_declared_non_terminating(root: Path) -> set[str]:
     except json.JSONDecodeError:
         return set()
     names: set[str] = set()
-    entries = data.get("cases") or data.get("entries") or data
+    # `tests/data/nonterminating_generic_sweep.json` keys its list as `records`; earlier spellings are
+    # kept as fallbacks, and a mapping of name -> entry is accepted as the last shape. Guessing wrong
+    # here returns an empty set, which silently disables the replay guard -- the guard exists because a
+    # check that does not run looks exactly like a check that passes.
+    entries = None
+    for key in ("records", "cases", "entries", "functions"):
+        candidate = data.get(key)
+        if isinstance(candidate, (list, dict)) and candidate:
+            entries = candidate
+            break
+    if entries is None:
+        entries = data if isinstance(data, dict) and _looks_like_entry_map(data) else []
     if isinstance(entries, dict):
-        entries = entries.values()
+        entries = list(entries.values())
     for entry in entries or []:
         if isinstance(entry, dict):
             name = entry.get("name") or entry.get("function") or entry.get("symbol")
             if name:
                 names.add(name)
     return names
+
+
+def _looks_like_entry_map(data: dict) -> bool:
+    """True when the document is itself a mapping of symbol -> entry rather than a wrapper."""
+    values = [value for value in data.values() if isinstance(value, dict)]
+    return bool(values) and len(values) == len(data)
+
+
+def declared_non_terminating_error(root: Path) -> str | None:
+    """Why the registry could not be read, or None when it read cleanly.
+
+    A registry that lists entries and yields no names is an error rather than an empty set: the empty
+    set switches the replay guard off, and a guard that does not run looks exactly like one that passed.
+    """
+    path = root / NON_TERMINATING_REGISTRY
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text())
+    except json.JSONDecodeError as exc:
+        return f"{NON_TERMINATING_REGISTRY} could not be parsed: {exc}"
+    if not isinstance(data, dict):
+        return f"{NON_TERMINATING_REGISTRY} is not an object"
+    listed = 0
+    for key in ("records", "cases", "entries", "functions"):
+        candidate = data.get(key)
+        if isinstance(candidate, (list, dict)) and candidate:
+            listed = len(candidate)
+            break
+    names = read_declared_non_terminating(root)
+    if listed and not names:
+        return (
+            f"{NON_TERMINATING_REGISTRY} lists {listed} entr(ies) but none of them name a function, so "
+            "the replay guard for declared natives would not run"
+        )
+    return None
 
 
 def read_symbol_addresses(root: Path) -> dict[str, int]:
@@ -234,15 +292,28 @@ def validate_vector(
                 f"only an IDENTICAL comparison is an expectation, found {expected.get('status')!r}",
                 case_id,
             )
+        uncompared_reasons = case.get("uncompared") or {}
         for name in expected:
             if name in REPLAYED_OBSERVABLES:
                 continue
-            if name in NOT_REPLAYED:
-                fail(
-                    "unreplayable",
-                    f"{name} is recorded but no host-side reader compares it; record only what can be replayed",
-                    case_id,
-                )
+            if name in UNCOMPARED_OBSERVABLES:
+                if expected[name] != UNCOMPARED:
+                    fail(
+                        "unreplayable",
+                        f"{name} carries the value {expected[name]!r}, but nothing on the host side reports "
+                        f"it; record {UNCOMPARED!r} and a reason in the case's `uncompared` map, because a "
+                        "value here is a comparison nobody made",
+                        case_id,
+                    )
+                    continue
+                reason = str(uncompared_reasons.get(name) or "").strip()
+                if not reason:
+                    fail(
+                        "uncompared",
+                        f"{name} is recorded as {UNCOMPARED!r} without a reason; an uncompared observable "
+                        "must name what would have to exist to compare it",
+                        case_id,
+                    )
                 continue
             fail("observable", f"unknown observable {name!r} in expected", case_id)
         for name in ("eflags",):
@@ -263,6 +334,9 @@ def validate_corpus(root: Path, active: set[str] | None = None) -> Corpus:
     corpus = load_vectors(root)
     symbols = read_symbol_addresses(root)
     declared = read_declared_non_terminating(root)
+    declared_error = declared_non_terminating_error(root)
+    if declared_error:
+        corpus.problems.append(Problem("declared-non-terminating", "", "registry", declared_error))
     for vector in corpus.vectors.values():
         corpus.problems.extend(validate_vector(vector, symbols, active, declared))
     return corpus
@@ -296,18 +370,121 @@ def read_debt_register(root: Path) -> tuple[dict[str, int], dict[str, str]]:
     return ceilings, exemptions
 
 
+DEBT_CLASSES = ("missing", "skipped")
+
+
+def read_debt_entries(root: Path) -> tuple[dict[str, int], dict[str, dict], list[Problem]]:
+    """The register's rows as classified debt: `missing`, `skipped`, or exempt-by-reason.
+
+    Three states, because one number cannot tell them apart. A native with no vector because nobody has
+    recorded one yet (`missing`) is a backlog item; a native with no vector because its fixture is
+    skipped -- the retail path cannot be compared -- is a different fact with a different cause, and
+    counting them together makes the backlog look larger and hides the skips inside it.
+
+    Row shape, tab separated, backwards compatible with the two- and three-column form:
+
+        Symbol<TAB>address<TAB>reason                    -> missing
+        Symbol<TAB>address<TAB>class<TAB>reason          -> class must be `missing` or `skipped`
+        Symbol<TAB>address<TAB>skipped<TAB>reason<TAB>cause
+
+    A `skipped` row without a measured cause is a problem: "it was skipped" is not a reason, the reason
+    is why it cannot be compared.
+    """
+    ceilings: dict[str, int] = {}
+    entries: dict[str, dict] = {}
+    problems: list[Problem] = []
+    path = root / DEBT_REGISTER
+    if not path.is_file():
+        return ceilings, entries, problems
+    for number, raw in enumerate(path.read_text().splitlines(), start=1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("ceiling_"):
+            name, _, value = line.partition("\t")
+            try:
+                ceilings[name[len("ceiling_"):]] = int(value.strip())
+            except ValueError:
+                problems.append(Problem("", "", "register",
+                                        f"{DEBT_REGISTER}:{number} has a non-numeric ceiling"))
+            continue
+        parts = [item.strip() for item in raw.split("\t")]
+        if len(parts) < 2 or not parts[0]:
+            problems.append(Problem("", "", "register",
+                                    f"{DEBT_REGISTER}:{number} does not name a native"))
+            continue
+        symbol = parts[0]
+        if len(parts) == 2 or (len(parts) == 3 and parts[2] and parts[2] not in DEBT_CLASSES):
+            entries[symbol] = {"address": parts[1], "class": "missing",
+                               "reason": parts[2] if len(parts) > 2 else "", "cause": ""}
+            continue
+        if len(parts) < 4:
+            entries[symbol] = {"address": parts[1], "class": "missing", "reason": "", "cause": ""}
+            continue
+        debt_class, reason = parts[2], parts[3]
+        cause = parts[4] if len(parts) > 4 else ""
+        if debt_class not in DEBT_CLASSES:
+            problems.append(Problem(
+                symbol, "", "register",
+                f"{DEBT_REGISTER}:{number} names class {debt_class!r}; the classes are "
+                f"{', '.join(DEBT_CLASSES)}"))
+            continue
+        if debt_class == "skipped" and not cause:
+            problems.append(Problem(
+                symbol, "", "register",
+                f"{DEBT_REGISTER}:{number} is a skipped row without a measured cause; 'it was skipped' "
+                "is not a reason, the cause is why the fixture cannot compare against retail"))
+            continue
+        entries[symbol] = {"address": parts[1], "class": debt_class, "reason": reason, "cause": cause}
+    return ceilings, entries, problems
+
+
+def uncompared_totals(corpus: Corpus) -> dict[str, object]:
+    """How many recorded cases carry an observable nothing on the host side compares.
+
+    Printed rather than hidden: an `uncompared` field is honest, but a corpus where most cases carry two
+    of them is a corpus that compares less than its case count suggests, and the gate's report should say
+    so in the same breath as the vector count.
+    """
+    cases = 0
+    observables: dict[str, int] = {}
+    for vector in corpus.vectors.values():
+        for case in vector.cases:
+            recorded = case.get("expected") or {}
+            names = sorted(name for name in recorded if name in UNCOMPARED_OBSERVABLES)
+            if not names:
+                continue
+            cases += 1
+            for name in names:
+                observables[name] = observables.get(name, 0) + 1
+    return {"cases": cases, "observables": observables}
+
+
 def coverage(root: Path, active: set[str]) -> dict[str, object]:
     """Counts the gate prints: active natives with a vector, and the ones still in debt."""
     corpus = load_vectors(root)
     with_vector = sorted(symbol for symbol in corpus.vectors if symbol in active)
     without = sorted(symbol for symbol in active if symbol not in corpus.vectors)
-    ceilings, exemptions = read_debt_register(root)
+    ceilings, entries, register_problems = read_debt_entries(root)
+    skipped = sorted(symbol for symbol, entry in entries.items() if entry["class"] == "skipped")
+    missing_debt = sorted(
+        symbol for symbol in without if symbol in entries and entries[symbol]["class"] == "missing"
+    )
+    unreasoned = sorted(symbol for symbol in without if symbol not in entries)
+    uncompared = uncompared_totals(corpus)
     return {
         "active": len(active),
         "with_vector": len(with_vector),
         "without_vector": len(without),
         "ceiling": ceilings.get("missing_vectors"),
-        "exempt": len(exemptions),
-        "problems": len(corpus.problems),
+        "debt_missing": len(missing_debt),
+        "debt_skipped": len(skipped),
+        "debt_skipped_symbols": skipped,
+        "debt_unreasoned": len(unreasoned),
+        "exempt": len(entries),
+        "uncompared_cases": uncompared["cases"],
+        "uncompared_observables": uncompared["observables"],
+        "problems": len(corpus.problems) + len(register_problems),
+        "register_problems": [str(problem) for problem in register_problems],
         "duplicates": len(corpus.duplicates),
     }

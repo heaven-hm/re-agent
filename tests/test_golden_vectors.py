@@ -216,3 +216,184 @@ def test_undeclared_native_does_not_need_the_replay_flag(tmp_path: Path) -> None
     root = _root(tmp_path)
     _write(root, _vector())
     assert _proofs(root) == []
+
+
+REAL_KEYS = ["schema", "retail_sha256", "fixture", "observed", "status", "not_a_claim",
+             "manifests", "records", "vocabulary"]
+
+
+def _registry(root: Path, records: list[dict], extra: dict | None = None) -> None:
+    """The real document's shape: wrapper keys plus a `records` list, not `cases`/`entries`."""
+    path = root / gv.NON_TERMINATING_REGISTRY
+    path.parent.mkdir(parents=True, exist_ok=True)
+    document = {
+        "schema": 1,
+        "retail_sha256": gv.RETAIL_SHA256,
+        "fixture": "generic sweep",
+        "observed": "…",
+        "status": "declared",
+        "not_a_claim": "…",
+        "manifests": {"a": 1, "b": 2},
+        "records": records,
+        "vocabulary": "declared-non-terminating",
+    }
+    document.update(extra or {})
+    path.write_text(json.dumps(document))
+
+
+def test_the_real_registry_key_is_read(tmp_path: Path) -> None:
+    """`records` is the key the committed registry uses; reading only `cases`/`entries` found nothing."""
+    root = _root(tmp_path)
+    _registry(root, [{"function": SYMBOL, "module": "sound", "address": ADDRESS, "seeds": [0]}])
+    assert gv.read_declared_non_terminating(root) == {SYMBOL}
+    assert gv.declared_non_terminating_error(root) is None
+
+
+@pytest.mark.parametrize("key", ["cases", "entries", "functions"])
+def test_the_older_spellings_still_work(tmp_path: Path, key: str) -> None:
+    root = _root(tmp_path)
+    path = root / gv.NON_TERMINATING_REGISTRY
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({key: [{"name": SYMBOL}]}))
+    assert gv.read_declared_non_terminating(root) == {SYMBOL}
+
+
+def test_entries_without_names_are_an_error_not_an_empty_set(tmp_path: Path) -> None:
+    """An empty set disables the replay guard, so a non-empty file that yields no names must fail."""
+    root = _root(tmp_path)
+    _registry(root, [{"module": "sound", "address": ADDRESS}, {"module": "list"}])
+    assert gv.read_declared_non_terminating(root) == set()
+    error = gv.declared_non_terminating_error(root)
+    assert error and "none of them name a function" in error
+
+
+def test_an_empty_registry_is_not_an_error(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _registry(root, [])
+    assert gv.read_declared_non_terminating(root) == set()
+    assert gv.declared_non_terminating_error(root) is None
+
+
+def test_a_registry_error_fails_the_corpus(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _registry(root, [{"module": "sound"}])
+    _write(root, _vector())
+    proofs = _proofs(root)
+    assert any("registry" in proof and "replay guard" in proof for proof in proofs), proofs
+
+
+def test_a_declared_native_is_now_guarded_with_the_real_key(tmp_path: Path) -> None:
+    """End to end: with the real key, a declared native's vector needs `replay.compared`."""
+    root = _root(tmp_path)
+    _registry(root, [{"function": SYMBOL, "module": "sound", "address": ADDRESS, "seeds": [0]}])
+    _write(root, _vector())
+    proofs = _proofs(root)
+    assert any("replay.compared" in proof for proof in proofs), proofs
+
+
+def _register_rows(root: Path, rows: str) -> None:
+    (root / gv.DEBT_REGISTER).parent.mkdir(parents=True, exist_ok=True)
+    (root / gv.DEBT_REGISTER).write_text("# register\n" + rows)
+
+
+def test_a_three_column_row_is_missing_debt(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _register_rows(root, f"{SYMBOL}\t0x{ADDRESS:08X}\tno fixture seeds state yet\n")
+    _ceilings, entries, problems = gv.read_debt_entries(root)
+    assert entries[SYMBOL]["class"] == "missing"
+    assert problems == []
+
+
+def test_a_skip_derived_row_carries_its_cause(tmp_path: Path) -> None:
+    """A skipped fixture is a different fact from a missing one, and it has to say why."""
+    root = _root(tmp_path)
+    _register_rows(
+        root,
+        f"{SYMBOL}\t0x{ADDRESS:08X}\tskipped\tfixture skipped at the retail phase\t"
+        "the oracle refuses the input: unmodelled memory at 0x00B00400\n",
+    )
+    _ceilings, entries, problems = gv.read_debt_entries(root)
+    assert problems == []
+    assert entries[SYMBOL]["class"] == "skipped"
+    assert "unmodelled memory" in entries[SYMBOL]["cause"]
+
+
+def test_a_skip_without_a_cause_is_a_register_problem(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _register_rows(root, f"{SYMBOL}\t0x{ADDRESS:08X}\tskipped\tfixture skipped\t\n")
+    _ceilings, entries, problems = gv.read_debt_entries(root)
+    assert SYMBOL not in entries
+    assert any("without a measured cause" in str(problem) for problem in problems), problems
+
+
+def test_an_unknown_class_is_a_register_problem(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _register_rows(root, f"{SYMBOL}\t0x{ADDRESS:08X}\tdeferred\tnot now\n")
+    _ceilings, entries, problems = gv.read_debt_entries(root)
+    assert SYMBOL not in entries
+    assert any("names class" in str(problem) for problem in problems), problems
+
+
+def test_coverage_counts_recorded_missing_skipped_and_unreasoned_separately(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _write(root, _vector())
+    _register_rows(
+        root,
+        "Missing_One\t0x00100000\tno fixture yet\n"
+        "Skipped_One\t0x00200000\tskipped\tthe retail phase skips this seed\tthe oracle refuses input 2\n",
+    )
+    counts = gv.coverage(root, {SYMBOL, "Missing_One", "Skipped_One", "Unlisted_One"})
+    assert counts["with_vector"] == 1
+    assert counts["debt_missing"] == 1
+    assert counts["debt_skipped"] == 1
+    assert counts["debt_skipped_symbols"] == ["Skipped_One"]
+    assert counts["debt_unreasoned"] == 1
+
+
+def test_an_asserted_register_claim_is_refused_not_believed(tmp_path: Path) -> None:
+    # The recorder used to write `"callee_saved_intact": true` as a literal while nothing compared a
+    # register. A concrete value in that field is a fabricated pass inside the evidence file, so the
+    # reader refuses it even though `true` looks like the reassuring answer.
+    root = _root(tmp_path)
+    _write(root, _vector(**{"cases.0.expected.callee_saved_intact": True}))
+    proofs = _proofs(root)
+    assert any("callee_saved_intact" in proof and "nothing on the host side reports it" in proof
+               for proof in proofs), proofs
+
+
+def test_an_uncompared_observable_must_carry_a_reason(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _write(root, _vector(**{"cases.0.expected.esp_delta": gv.UNCOMPARED}))
+    proofs = _proofs(root)
+    assert any("uncompared" in proof and "without a reason" in proof for proof in proofs), proofs
+
+
+def test_an_uncompared_observable_with_a_reason_is_accepted_and_counted(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    vector = _vector(**{
+        "cases.0.expected.esp_delta": gv.UNCOMPARED,
+        "cases.0.expected.callee_saved_intact": gv.UNCOMPARED,
+    })
+    vector["cases"][0]["uncompared"] = {
+        "esp_delta": "neither the C11 host nor the oracle reports the stack pointer",
+        "callee_saved_intact": "no host-side reader observes ebx/esi/edi/ebp across the call",
+    }
+    _write(root, _reseal(vector))
+
+    assert _proofs(root) == []
+
+    corpus = gv.load_vectors(root)
+    totals = gv.uncompared_totals(corpus)
+    assert totals["cases"] == 1
+    assert totals["observables"] == {"callee_saved_intact": 1, "esp_delta": 1}
+
+
+def test_the_recorder_does_not_write_either_observable_as_a_constant() -> None:
+    # A source-level pin, because the defect was a literal in a dict: the reader can only refuse what it
+    # sees, and the recorder is the thing that must stop inventing values.
+    source = (Path(__file__).resolve().parent.parent / "tools" / "record_golden_vectors.py").read_text()
+
+    assert '"esp_delta": None' not in source
+    assert '"callee_saved_intact": True' not in source
+    assert '"esp_delta": gv.UNCOMPARED' in source
+    assert '"callee_saved_intact": gv.UNCOMPARED' in source

@@ -3,6 +3,7 @@
 /* Loads IGI.exe into guest memory, wires imports to host thunks, and runs it. */
 #include "native.h"
 #include "runtime.h"
+#include "../../src/igi.h"
 #include "tick_rate.h"
 
 #include <stdio.h>
@@ -591,6 +592,51 @@ static uint32_t guest_call_impl(Ctx *c, uint32_t fn, int nargs, const uint32_t *
 uint32_t guest_call(Ctx *c, uint32_t fn, int nargs, const uint32_t *args)
 {
     return guest_call_impl(c, fn, nargs, args, 0);
+}
+
+/* ---- calls through a guest address from a recovered body ------------------
+ *
+ * The convention question is settled by construction rather than per call site:
+ * guest_call_impl saves the whole register file, pushes the arguments and the
+ * return magic, dispatches, and restores the saved registers afterwards, so a
+ * callee that pops 4*nargs bytes (stdcall, `ret imm16`) and one that pops nothing
+ * (cdecl) leave the caller's stack in the same state. Doing it the other way --
+ * pushing the arguments and trusting the callee to pop exactly them -- is the
+ * bug that made the differential oracle corrupt ESP for every stubbed import
+ * with arguments (tests/unicorn_oracle.py, fixed at 758dc2073).
+ */
+static uint32_t g_igi_call_kind = IGI_CALL_REFUSED;
+
+uint32_t igi_call_guest_last_kind(void)
+{
+    return g_igi_call_kind;
+}
+
+uint32_t igi_call_guest(uint32_t guest_address, uint32_t argument_count,
+                        const uint32_t *argument_words)
+{
+    Ctx *c = rt_current_ctx();
+    uint32_t caller = c ? RD32(c->r[4]) : 0u;
+
+    g_igi_call_kind = igi_call_kind(guest_address,
+                                    src_is_active_addr(guest_address) ? 1 : 0);
+    if (g_igi_call_kind == IGI_CALL_REFUSED) {
+        rt_log_force(RT_CAT_CORE, RT_LOG_ERROR,
+                     "igi_call_guest: no callee at %08X (caller %08X); returning 0",
+                     guest_address, caller);
+        return 0u;
+    }
+    if (g_igi_call_kind == IGI_CALL_GUEST && rt_native_strict()) {
+        /* No native implements it and this is a strict-native run: letting the
+         * interpreter run it would be the substitution section 13 forbids. */
+        rt_native_fail(c, guest_address, caller, NULL,
+                       "igi_call_guest resolved to GUEST and strict native mode "
+                       "refuses guest game code");
+    }
+    rt_log_force(RT_CAT_CORE, RT_LOG_INFO, "igi_call_guest: %08X -> %s (caller %08X)",
+                 guest_address,
+                 g_igi_call_kind == IGI_CALL_NATIVE ? "NATIVE" : "GUEST", caller);
+    return guest_call(c, guest_address, (int)argument_count, argument_words);
 }
 
 /* guest_call for decompiled C callers: arguments that are host pointers (stack
