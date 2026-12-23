@@ -115,3 +115,71 @@ def test_no_manual_entry_claims_eflags_is_compared() -> None:
             if comparison.get("eflags") is not False:
                 problems.append(f"{record['symbol']}: accepted record does not record eflags as false")
     assert not problems, "records claiming a comparison this build does not make:\n  " + "\n  ".join(problems)
+
+
+# --- the structured fields -------------------------------------------------------------------
+#
+# The narrative citation is the one a reader skims; `reviewed_pr_commit`, `review_base_commit` and
+# each record's `review_commit` are the ones a reader *trusts* to know which tree the record
+# describes. A stale one there is worse than a stale sentence, because nothing in the prose
+# contradicts it. 16 distinct pre-rewrite shas were sitting in these fields across 60 records, plus
+# one field that held the ref name `origin/develop` -- a name that resolves to a different commit
+# every day, so it names no tree at all.
+
+SHA = re.compile(r"^[0-9a-f]{9}$")
+
+
+def _structured_fields() -> list[tuple[str, str, str]]:
+    data = json.loads(REVIEW.read_text())
+    out = []
+    for key in ("reviewed_pr_commit", "review_base_commit"):
+        if key in data:
+            out.append((f"top-level.{key}", key, data[key]))
+    for group in ("functions", "faults", "harness"):
+        for record in data[group]:
+            manual = record.get("manual_review") or {}
+            if "review_commit" in manual:
+                out.append((record["symbol"], "review_commit", manual["review_commit"]))
+    return out
+
+
+def test_structured_commit_fields_are_shas_or_empty() -> None:
+    """A structured field is either an empty string or a sha; a ref name is neither.
+
+    `origin/develop` was in six records. It resolves, it is even an ancestor of HEAD, and it still
+    names no tree: resolving it tomorrow gives a different commit. An empty string says "not
+    captured", which is true; a ref name pretends to answer the question.
+    """
+    problems = []
+    for owner, field, value in _structured_fields():
+        # Three states are honest: a sha, an empty string, and null. The last two both say "the
+        # head was not captured", which is true and checkable; a ref name says nothing and looks
+        # like an answer, so it is rejected here rather than at the reachability step.
+        if value is None or value == "":
+            continue
+        if not isinstance(value, str) or not SHA.match(value):
+            problems.append(f"{owner}.{field}: {value!r} is neither a 9-character commit sha nor "
+                            f"empty/null, so it names no tree")
+    assert not problems, "structured commit fields that cannot be interpreted:\n  " + "\n  ".join(problems)
+
+
+def test_structured_commit_fields_resolve_and_are_reachable() -> None:
+    cited = [(o, f, v) for o, f, v in _structured_fields() if v]
+    if not cited:
+        pytest.skip("no structured commit field carries a sha")
+    depth = subprocess.run(["git", "rev-list", "--count", "HEAD"], cwd=ROOT,
+                           capture_output=True, text=True)
+    commits = int(depth.stdout.strip()) if depth.returncode == 0 and depth.stdout.strip().isdigit() else 1
+    if commits < 100:
+        pytest.skip(f"truncated clone ({commits} commit(s)): a cited head cannot be judged reachable")
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    if head.returncode != 0:
+        pytest.skip("not a git checkout")
+    head_sha = head.stdout.strip()
+    problems = []
+    for owner, field, value in cited:
+        if _git("cat-file", "-e", f"{value}^{{commit}}") != 0:
+            problems.append(f"{owner}.{field}: {value} does not resolve")
+        elif _git("merge-base", "--is-ancestor", value, head_sha) != 0:
+            problems.append(f"{owner}.{field}: {value} is not in this branch's history")
+    assert not problems, "unreachable structured commit fields:\n  " + "\n  ".join(problems)

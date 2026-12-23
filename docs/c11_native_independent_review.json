@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
- "reviewed_pr_commit": "338754ced",
- "review_base_commit": "d03c23603",
+ "reviewed_pr_commit": "96d53e1d4",
+ "review_base_commit": "9ac71a599",
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "scope": {
   "inventory": 1694,
@@ -731,7 +731,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_AIDetection_Remove.py::test_AIDetection_Remove",
     "source_inspected": true,
@@ -12615,7 +12615,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "798734b86",
+    "review_commit": "c772348fe",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_AppContext_SetActiveCallback.py::test_AppContext_SetActiveCallback_returns_the_first_argument",
     "source_inspected": true,
@@ -12884,7 +12884,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "origin/develop",
+    "review_commit": "",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_AppContext_SetCompileScripts.py::test_AppContext_SetCompileScripts",
     "source_inspected": true,
@@ -12902,7 +12902,8 @@
     "test_result": "passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)",
     "limitations": [
      "The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.",
-     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg."
+     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.",
+     "review_commit was recorded as the ref name `origin/develop`, which names no tree: a reader resolving it today gets a different commit. The head this review was performed at was not captured on 2026-12-22 and the field is left empty rather than back-filled with a guess; the measurements in test_result are unaffected and were re-run by the reviewer."
     ],
     "notes": "Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F629; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.",
     "accepted": true
@@ -13029,7 +13030,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "origin/develop",
+    "review_commit": "",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_AppContext_SetDebugText.py::test_AppContext_SetDebugText",
     "source_inspected": true,
@@ -13047,7 +13048,8 @@
     "test_result": "passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)",
     "limitations": [
      "The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.",
-     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg."
+     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.",
+     "review_commit was recorded as the ref name `origin/develop`, which names no tree: a reader resolving it today gets a different commit. The head this review was performed at was not captured on 2026-12-22 and the field is left empty rather than back-filled with a guess; the measurements in test_result are unaffected and were re-run by the reviewer."
     ],
     "notes": "Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F62F; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.",
     "accepted": true
@@ -13174,7 +13176,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "origin/develop",
+    "review_commit": "",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_AppContext_SetDebugged.py::test_AppContext_SetDebugged",
     "source_inspected": true,
@@ -13192,7 +13194,8 @@
     "test_result": "passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)",
     "limitations": [
      "The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.",
-     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg."
+     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.",
+     "review_commit was recorded as the ref name `origin/develop`, which names no tree: a reader resolving it today gets a different commit. The head this review was performed at was not captured on 2026-12-22 and the field is left empty rather than back-filled with a guess; the measurements in test_result are unaffected and were re-run by the reviewer."
     ],
     "notes": "Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F622; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.",
     "accepted": true
@@ -13437,7 +13440,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "origin/develop",
+    "review_commit": "",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_AppContext_SetFullscreen.py::test_AppContext_SetFullscreen",
     "source_inspected": true,
@@ -13455,7 +13458,8 @@
     "test_result": "passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)",
     "limitations": [
      "The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.",
-     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg."
+     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.",
+     "review_commit was recorded as the ref name `origin/develop`, which names no tree: a reader resolving it today gets a different commit. The head this review was performed at was not captured on 2026-12-22 and the field is left empty rather than back-filled with a guess; the measurements in test_result are unaffected and were re-run by the reviewer."
     ],
     "notes": "Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F61C; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.",
     "accepted": true
@@ -13706,7 +13710,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "origin/develop",
+    "review_commit": "",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_AppContext_SetLightmapsUsed.py::test_AppContext_SetLightmapsUsed",
     "source_inspected": true,
@@ -13724,7 +13728,8 @@
     "test_result": "passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)",
     "limitations": [
      "The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.",
-     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg."
+     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.",
+     "review_commit was recorded as the ref name `origin/develop`, which names no tree: a reader resolving it today gets a different commit. The head this review was performed at was not captured on 2026-12-22 and the field is left empty rather than back-filled with a guess; the measurements in test_result are unaffected and were re-run by the reviewer."
     ],
     "notes": "Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F636; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.",
     "accepted": true
@@ -13972,7 +13977,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "798734b86",
+    "review_commit": "c772348fe",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_AppContext_SetPlayIntro.py::test_AppContext_SetPlayIntro_returns_the_flag_it_stores",
     "source_inspected": true,
@@ -14234,7 +14239,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "origin/develop",
+    "review_commit": "",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_AppContext_SetTerrainLightmapsUsed.py::test_AppContext_SetTerrainLightmapsUsed",
     "source_inspected": true,
@@ -14252,7 +14257,8 @@
     "test_result": "passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)",
     "limitations": [
      "The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.",
-     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg."
+     "EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.",
+     "review_commit was recorded as the ref name `origin/develop`, which names no tree: a reader resolving it today gets a different commit. The head this review was performed at was not captured on 2026-12-22 and the field is left empty rather than back-filled with a guess; the measurements in test_result are unaffected and were re-run by the reviewer."
     ],
     "notes": "Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F63D; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.",
     "accepted": true
@@ -14860,7 +14866,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "798734b86",
+    "review_commit": "c772348fe",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_AppContext_SethInstance.py::test_AppContext_SethInstance_returns_the_handle_it_stores",
     "source_inspected": true,
@@ -15001,7 +15007,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "798734b86",
+    "review_commit": "c772348fe",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_AppContext_SethWnd.py::test_AppContext_SethWnd_returns_the_handle_it_stores",
     "source_inspected": true,
@@ -17873,7 +17879,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "7edaf5bb4",
+    "review_commit": "f8de44416",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/BoneMagicObj_IsOther-1]",
     "source_inspected": true,
@@ -19114,7 +19120,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "798734b86",
+    "review_commit": "c772348fe",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_BoneObj_SetRoot.py::test_BoneObj_SetRoot_returns_the_matrix_argument",
     "source_inspected": true,
@@ -28862,7 +28868,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "3e14df66a",
+    "review_commit": "4a12d23d4",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_ComputerObject_SetFlags.py::test_ComputerObject_SetFlags_returns_the_flags_it_stores",
     "source_inspected": true,
@@ -30018,7 +30024,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "3e14df66a",
+    "review_commit": "4a12d23d4",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_ComputerStartup_SetCallback.py::test_ComputerStartup_SetCallback_returns_the_callback_it_stores",
     "source_inspected": true,
@@ -41518,7 +41524,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "7c8ba6a97",
+    "review_commit": "12ccf7f7e",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_Direct3D_AddCallback.py::test_Direct3D_AddCallback_returns_the_slot_it_fills",
     "source_inspected": true,
@@ -41661,7 +41667,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d45a0e1ae",
+    "review_commit": "f31671dc8",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_Direct3D_AddRestoreCallback.py::test_Direct3D_AddRestoreCallback_returns_the_pool_slot_the_callee_filled",
     "source_inspected": true,
@@ -41801,7 +41807,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d45a0e1ae",
+    "review_commit": "f31671dc8",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_Direct3D_AddSetModeCallback.py::test_Direct3D_AddSetModeCallback_returns_the_pool_slot_the_callee_filled",
     "source_inspected": true,
@@ -41941,7 +41947,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d45a0e1ae",
+    "review_commit": "f31671dc8",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_Direct3D_AddUnsetModeCallback.py::test_Direct3D_AddUnsetModeCallback_returns_the_pool_slot_the_callee_filled",
     "source_inspected": true,
@@ -42459,7 +42465,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "7edaf5bb4",
+    "review_commit": "f8de44416",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[d3d/Direct3D_RemoveRestoreCallback-1]",
     "source_inspected": true,
@@ -43839,7 +43845,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "3e14df66a",
+    "review_commit": "4a12d23d4",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_DiscardTerrain_MaskVisible.py::test_DiscardTerrain_MaskVisible_returns_the_out_pointer_it_zeroes",
     "source_inspected": true,
@@ -44143,7 +44149,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "7c8ba6a97",
+    "review_commit": "12ccf7f7e",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_Display_AddCallback.py::test_Display_AddCallback_returns_the_slot_it_fills",
     "source_inspected": true,
@@ -44291,7 +44297,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d45a0e1ae",
+    "review_commit": "f31671dc8",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_Display_AddFrameCallback.py::test_Display_AddFrameCallback_returns_the_slot_the_callee_filled",
     "source_inspected": true,
@@ -44436,7 +44442,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d45a0e1ae",
+    "review_commit": "f31671dc8",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_Display_AddSetModeCallback.py::test_Display_AddSetModeCallback_returns_the_slot_the_callee_filled",
     "source_inspected": true,
@@ -46465,7 +46471,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "7edaf5bb4",
+    "review_commit": "f8de44416",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[display/Display_RemoveFrameCallback-1]",
     "source_inspected": true,
@@ -46617,7 +46623,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "7edaf5bb4",
+    "review_commit": "f8de44416",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[display/Display_RemoveSetModeCallback-1]",
     "source_inspected": true,
@@ -46769,7 +46775,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "3fa2014fa",
+    "review_commit": "7d4283862",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_Display_SetClearColor.py::test_Display_SetClearColor_returns_the_masked_red_channel",
     "source_inspected": true,
@@ -52892,7 +52898,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "0e661b48f",
+    "review_commit": "43ef24ef0",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Error_SetExitHandler.py::test_Error_SetExitHandler",
     "source_inspected": true,
@@ -53033,7 +53039,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "0e661b48f",
+    "review_commit": "43ef24ef0",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Error_SetHandler.py::test_Error_SetHandler",
     "source_inspected": true,
@@ -53174,7 +53180,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "0e661b48f",
+    "review_commit": "43ef24ef0",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Error_SetMessageBoxHandler.py::test_Error_SetMessageBoxHandler",
     "source_inspected": true,
@@ -53439,7 +53445,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "0e661b48f",
+    "review_commit": "43ef24ef0",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Error_SetUnusedHandler.py::test_Error_SetUnusedHandler",
     "source_inspected": true,
@@ -56160,7 +56166,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Flow_GetFps.py::test_Flow_GetFps",
     "source_inspected": true,
@@ -69608,7 +69614,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_GunFlame_DeleteHandler.py::test_GunFlame_DeleteHandler",
     "source_inspected": true,
@@ -73808,7 +73814,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_HeightMap_Delete.py::test_HeightMap_Delete",
     "source_inspected": true,
@@ -77420,7 +77426,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "3e14df66a",
+    "review_commit": "4a12d23d4",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_HumanCamera_CleanupList.py::test_HumanCamera_CleanupList_returns_the_camera_it_clears",
     "source_inspected": true,
@@ -85556,7 +85562,8 @@
     "limitations": [
      "The reassign branch is not covered: TaskRef_Add (0x00401AE0) is not an active native, so on the C11 side that callee would be guest-executed and the comparison would measure the fallback.",
      "Only the attached-reference field, the registry count and the returned eax are compared; the rest of the 0x800-byte human object is only checked through the effect window."
-    ]
+    ],
+    "review_commit": null
    },
    "status": "INSUFFICIENT_EVIDENCE"
   },
@@ -85738,7 +85745,8 @@
     "limitations": [
      "The reassign branch is not covered: TaskRef_Add (0x00401AE0) is not an active native, so on the C11 side that callee would be guest-executed and the comparison would measure the fallback.",
      "Only the ground-task field, the registry count and the returned eax are compared; the rest of the 0x800-byte human object is only checked through the effect window."
-    ]
+    ],
+    "review_commit": null
    },
    "status": "INSUFFICIENT_EVIDENCE"
   },
@@ -94073,7 +94081,7 @@
    ],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "3d0d665d6",
+    "review_commit": "25f5f496b",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_List_Count.py::test_List_Count_counts_the_chain_below_the_header",
     "source_inspected": true,
@@ -101135,7 +101143,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "3e14df66a",
+    "review_commit": "4a12d23d4",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_MenuManager_GetParams.py::test_MenuManager_GetParams_returns_the_out_pointer_it_fills",
     "source_inspected": true,
@@ -107388,7 +107396,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Mission_GetFirst.py::test_Mission_GetFirst",
     "source_inspected": true,
@@ -120657,7 +120665,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Param_RGB.py::test_Param_RGB",
     "source_inspected": true,
@@ -123436,7 +123444,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "9f5f46cac",
+    "review_commit": "8a71aaccc",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_Path_GetDir.py::test_Path_GetDir_returns_the_destination_and_cuts_after_the_separator",
     "source_inspected": true,
@@ -127916,7 +127924,8 @@
     "limitations": [
      "The object's own +0x54/+0x58 links are zero in the fixture, so the unlink takes the terrain-slot path; the neighbour-relinking path of DynCube_ListRemove is not exercised here.",
      "Only the terrain slot, the reference field and the registry count are asserted directly; the rest of the two objects is compared through the harness buffer comparison."
-    ]
+    ],
+    "review_commit": null
    },
    "status": "INSUFFICIENT_EVIDENCE"
   },
@@ -129823,7 +129832,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "7c8ba6a97",
+    "review_commit": "12ccf7f7e",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_QCube_AddCallback.py::test_QCube_AddCallback_returns_the_slot_it_fills",
     "source_inspected": true,
@@ -130838,7 +130847,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "9f5f46cac",
+    "review_commit": "8a71aaccc",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_QObj_SetRenderData.py::test_QObj_SetRenderData_stores_and_returns_the_data",
     "source_inspected": true,
@@ -131227,7 +131236,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_QTaskList_Remove.py::test_QTaskList_Remove",
     "source_inspected": true,
@@ -135299,7 +135308,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "9f5f46cac",
+    "review_commit": "8a71aaccc",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_RainDynCubeObj_SetCallback.py::test_RainDynCubeObj_SetCallback_returns_and_stores_the_callback",
     "source_inspected": true,
@@ -136647,7 +136656,7 @@
    ],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_misc.py::test_src_misc_Random_Int",
     "source_inspected": true,
@@ -137030,7 +137039,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Reader_Free.py::test_Reader_Free_real_block",
     "source_inspected": true,
@@ -139164,7 +139173,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "3fa2014fa",
+    "review_commit": "7d4283862",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_RenderMode_SetMethod.py::test_RenderMode_SetMethod_returns_the_word_index_it_stores",
     "source_inspected": true,
@@ -143628,7 +143637,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Script_GetArgInt.py::test_Script_GetArgInt",
     "source_inspected": true,
@@ -143778,7 +143787,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Script_GetArgString.py::test_Script_GetArgString",
     "source_inspected": true,
@@ -154004,7 +154013,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_SoundSysDef_Delete.py::test_SoundSysDef_Delete",
     "source_inspected": true,
@@ -156352,7 +156361,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Sound_RemoveTask.py::test_Sound_RemoveTask",
     "source_inspected": true,
@@ -158009,7 +158018,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete",
     "source_inspected": true,
@@ -161573,7 +161582,7 @@
    ],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "f3ae2b8ab",
+    "review_commit": "",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_StatusScreen_GetPortraitNames.py::test_StatusScreen_GetPortraitNames",
     "source_inspected": true,
@@ -161589,7 +161598,8 @@
     "test_result": "passed on 0df972753, a branch head that no longer resolves after the 2026-12-23 develop history rewrite (authors only, trees identical) and is not in the rewrite map, so the head is stated rather than cited as checkable (1 case); the body replaced with `return 0;` fails the same test, so the comparison is not vacuous",
     "limitations": [
      "Only the returned address is compared; the contents of the table at 0x00540B60 are not part of this native and are not verified here.",
-     "The committed body is the generator's output, including the rt_native_method_enter(0x004871A0u, ...) line the bridge emits; it is what tests/test_source_bridge.py and the generated-sources gate compare against."
+     "The committed body is the generator's output, including the rt_native_method_enter(0x004871A0u, ...) line the bridge emits; it is what tests/test_source_bridge.py and the generated-sources gate compare against.",
+     "review_commit was 0df972753, a branch head the 2026-12-23 develop rewrite dropped entirely and the rewrite map does not cover, so it no longer resolves and no honest sha can replace it; the field is empty rather than pointed at an unrelated commit. The measurements in test_result stand on the test node, which is unchanged."
     ],
     "notes": "The whole body is the differential: a constant return, nothing to randomise.",
     "accepted": true
@@ -161892,7 +161902,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/test_new_active_functions.py::test_string_toupper",
     "source_inspected": true,
@@ -162032,7 +162042,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "9f5f46cac",
+    "review_commit": "8a71aaccc",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_SubLevel_Create.py::test_SubLevel_Create_clears_the_flag_and_returns_the_pointer",
     "source_inspected": true,
@@ -164447,7 +164457,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "3fa2014fa",
+    "review_commit": "7d4283862",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_TaskEvent_Free.py::test_TaskEvent_Free_returns_three_times_the_masked_index",
     "source_inspected": true,
@@ -164597,7 +164607,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "95c20cf2b",
+    "review_commit": "5bd96a36f",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_TaskEvent_Free2.py::test_TaskEvent_Free2_returns_the_callee_result_not_its_argument",
     "source_inspected": true,
@@ -164825,7 +164835,8 @@
     "limitations": [
      "The note's block is removed from a synthetic sentinel list, not from the live allocator list, so the allocator's own bookkeeping globals are not part of the comparison.",
      "Only the note object, the reference field, the registry count and the faked call log are compared; the rest of the allocator state is outside this native."
-    ]
+    ],
+    "review_commit": null
    },
    "status": "INSUFFICIENT_EVIDENCE"
   },
@@ -166216,7 +166227,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "9f5f46cac",
+    "review_commit": "8a71aaccc",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_Task_ClearPair.py::test_Task_ClearPair_clears_both_and_returns_the_first_pointer",
     "source_inspected": true,
@@ -175773,7 +175784,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal",
     "source_inspected": true,
@@ -178441,7 +178452,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "7c8ba6a97",
+    "review_commit": "12ccf7f7e",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_Viewport_AddCallback.py::test_Viewport_AddCallback_returns_the_callback_argument",
     "source_inspected": true,
@@ -180103,7 +180114,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "0e661b48f",
+    "review_commit": "43ef24ef0",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_Warning_SetHandler.py::test_Warning_SetHandler",
     "source_inspected": true,
@@ -185747,7 +185758,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "338754ced",
+    "review_commit": "96d53e1d4",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_Expr_IsUnary.py::test_Expr_IsUnary",
     "source_inspected": true,
@@ -185788,7 +185799,7 @@
    "precedent": "For a function that cannot be called in isolation, transcription plus isolated instruction evidence is BLOCKED, never VERIFIED; the end-to-end observation is integration status, and a failed boot with a named fault is a valid record of progress and an invalid claim of verification. UNBLOCK CONDITION (current): AppContext_SetActive 0x0048F140 given a native implementation that models the guest code pointer at 0x005C8C18 with its context at 0x005C8C1C, after which the setup path can be compared region by region and the mode=native boot re-run. The Game_DataSymbolLoad condition in the first version of this record is cleared - that fault no longer occurs - so this record is not a resting place for a hard function: it names the refusal that happens now.",
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "2e8c03b48",
+    "review_commit": "976cc1605",
     "reviewed_at": "",
     "test_node": "tests/native/test_AppMain_WinMain.py (4 cases) + tests/test_x87_pair_appmain_winmain.py (46 cases)",
     "source_inspected": true,
@@ -185938,7 +185949,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "f33147dc3",
+    "review_commit": "98012b129",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_File_FindLoaded.py::test_File_FindLoaded",
     "source_inspected": true,
@@ -186016,7 +186027,8 @@
     "notes": "Recorded from direct-diff evidence in the shape the index already carries for List_Count, StatusScreen_GetPortraitNames and Expr_IsUnary: ledger null, six automated checks, an accepted manual entry. The promotion corrects a status, not a behaviour -- the differential already passed.",
     "accepted": true,
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "reviewed_at": "2026-12-23"
+    "reviewed_at": "2026-12-23",
+    "review_commit": null
    },
    "status": "VERIFIED",
    "automated_checks": [
@@ -186157,7 +186169,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "9a34bf348",
+    "review_commit": "ee1b0bf75",
     "reviewed_at": "2026-12-23",
     "test_node": "tests/native/test_AppContext_SetActive.py::test_AppContext_SetActive and tests/native/test_AppContext_SetActive_notification.py::test_the_registered_notification_is_called",
     "source_inspected": true,
@@ -192899,7 +192911,7 @@
    "reason": "A genuine retail differential needs the oracle to stub the Win32 import region; a per-function fixture alone cannot fix an unmapped import call.",
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-    "review_commit": "d03c23603",
+    "review_commit": "9ac71a599",
     "reviewed_at": "2026-12-22",
     "test_node": "tests/native/test_menu.py::test_src_menu_MenuManager_PlayMusic",
     "source_inspected": true,

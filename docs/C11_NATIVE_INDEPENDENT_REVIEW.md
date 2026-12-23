@@ -5,8 +5,8 @@ runtime-executed functions in the 1694-function active native
 inventory (1441 carry retail oracle evidence).
 
 - Reviewer: Particle-1 (AI agent, Capy) - independent review lane
-- Reviewed PR commit: `338754ced`
-- Review base commit: `d03c23603`
+- Reviewed PR commit: `96d53e1d4`
+- Review base commit: `9ac71a599`
 - Retail executable SHA-256: `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 
 ## Scope
@@ -109,7 +109,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Observables compared: guest memory at 0x005C8BEC versus retail for 8 argument values, faked-call log versus retail (none expected), C11 stored value asserted equal to sign-extended low byte
 - Side effects: writes 0x005C8BEC (4 bytes); no other memory, no callees
 - Test result: passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)
-- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.
+- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.; review_commit was recorded as the ref name `origin/develop`, which names no tree: a reader resolving it today gets a different commit. The head this review was performed at was not captured on 2026-12-22 and the field is left empty rather than back-filled with a guess; the measurements in test_result are unaffected and were re-run by the reviewer.
 - Notes: Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F629; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.
 
 ### `AppContext_SetDebugText` @ `0x0048F1E0`
@@ -121,7 +121,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Observables compared: guest memory at 0x005C8BF4 versus retail for 8 argument values, faked-call log versus retail (none expected), C11 stored value asserted equal to sign-extended low byte
 - Side effects: writes 0x005C8BF4 (4 bytes); no other memory, no callees
 - Test result: passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)
-- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.
+- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.; review_commit was recorded as the ref name `origin/develop`, which names no tree: a reader resolving it today gets a different commit. The head this review was performed at was not captured on 2026-12-22 and the field is left empty rather than back-filled with a guess; the measurements in test_result are unaffected and were re-run by the reviewer.
 - Notes: Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F62F; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.
 
 ### `AppContext_SetDebugged` @ `0x0048F1A0`
@@ -133,7 +133,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Observables compared: guest memory at 0x005C8BF8 versus retail for 8 argument values, faked-call log versus retail (none expected), C11 stored value asserted equal to sign-extended low byte
 - Side effects: writes 0x005C8BF8 (4 bytes); no other memory, no callees
 - Test result: passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)
-- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.
+- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.; review_commit was recorded as the ref name `origin/develop`, which names no tree: a reader resolving it today gets a different commit. The head this review was performed at was not captured on 2026-12-22 and the field is left empty rather than back-filled with a guess; the measurements in test_result are unaffected and were re-run by the reviewer.
 - Notes: Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F622; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.
 
 ### `AppContext_SetFullscreen` @ `0x0048F120`
@@ -145,7 +145,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Observables compared: guest memory at 0x005C8C00 versus retail for 8 argument values, faked-call log versus retail (none expected), C11 stored value asserted equal to sign-extended low byte
 - Side effects: writes 0x005C8C00 (4 bytes); no other memory, no callees
 - Test result: passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)
-- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.
+- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.; review_commit was recorded as the ref name `origin/develop`, which names no tree: a reader resolving it today gets a different commit. The head this review was performed at was not captured on 2026-12-22 and the field is left empty rather than back-filled with a guess; the measurements in test_result are unaffected and were re-run by the reviewer.
 - Notes: Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F61C; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.
 
 ### `AppContext_SetLightmapsUsed` @ `0x0048F240`
@@ -157,7 +157,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Observables compared: guest memory at 0x005C8BE4 versus retail for 8 argument values, faked-call log versus retail (none expected), C11 stored value asserted equal to sign-extended low byte
 - Side effects: writes 0x005C8BE4 (4 bytes); no other memory, no callees
 - Test result: passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)
-- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.
+- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.; review_commit was recorded as the ref name `origin/develop`, which names no tree: a reader resolving it today gets a different commit. The head this review was performed at was not captured on 2026-12-22 and the field is left empty rather than back-filled with a guess; the measurements in test_result are unaffected and were re-run by the reviewer.
 - Notes: Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F636; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.
 
 ### `AppContext_SetPlayIntro` @ `0x0048F210`
@@ -181,7 +181,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Observables compared: guest memory at 0x005C8BE8 versus retail for 8 argument values, faked-call log versus retail (none expected), C11 stored value asserted equal to sign-extended low byte
 - Side effects: writes 0x005C8BE8 (4 bytes); no other memory, no callees
 - Test result: passed (8 UnicornOracle OK cases and 8 Emu.diff IDENTICAL cases, re-run by the reviewer)
-- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.
+- Limitations: The active table masks the return to 0x00000000 because the recovered return type is void, so the eax-versus-retail comparison is vacuous; the evidence is the watched global store.; EFLAGS and the callee-saved registers are covered only by the Emu.diff leg (C11 versus the recompiled path), not by the oracle leg.; review_commit was recorded as the ref name `origin/develop`, which names no tree: a reader resolving it today gets a different commit. The head this review was performed at was not captured on 2026-12-22 and the field is left empty rather than back-filled with a guess; the measurements in test_result are unaffected and were re-run by the reviewer.
 - Notes: Direct callee of AppMain_WinMain (0x0048F530) at 0x0048F63D; the call edge was read from the retail disassembly. ABI verdict narrow-stack-param with a signature-matching waiver entry in tools/narrow_param_verified.txt; the waiver applies only when every narrow read matches the C parameter width and signedness.
 
 ### `AppContext_SethInstance` @ `0x0048F0D0`
@@ -697,7 +697,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Observables compared: eax versus retail (ret_mask 0xffffffff)
 - Side effects: none: no memory writes and no callees
 - Test result: passed on 0df972753, a branch head that no longer resolves after the 2026-12-23 develop history rewrite (authors only, trees identical) and is not in the rewrite map, so the head is stated rather than cited as checkable (1 case); the body replaced with `return 0;` fails the same test, so the comparison is not vacuous
-- Limitations: Only the returned address is compared; the contents of the table at 0x00540B60 are not part of this native and are not verified here.; The committed body is the generator's output, including the rt_native_method_enter(0x004871A0u, ...) line the bridge emits; it is what tests/test_source_bridge.py and the generated-sources gate compare against.
+- Limitations: Only the returned address is compared; the contents of the table at 0x00540B60 are not part of this native and are not verified here.; The committed body is the generator's output, including the rt_native_method_enter(0x004871A0u, ...) line the bridge emits; it is what tests/test_source_bridge.py and the generated-sources gate compare against.; review_commit was 0df972753, a branch head the 2026-12-23 develop rewrite dropped entirely and the rewrite map does not cover, so it no longer resolves and no honest sha can replace it; the field is empty rather than pointed at an unrelated commit. The measurements in test_result stand on the test node, which is unchanged.
 - Notes: The whole body is the differential: a constant return, nothing to randomise.
 
 ### `String_ToUpper` @ `0x004B5AF0`
