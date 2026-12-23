@@ -34,10 +34,16 @@ static uint32_t dump_fn;
 static unsigned every = 200, count = 4, skip, calls, written;
 static double min_us;
 
+/* IGI_NATIVE_CHECK: run the native and the recompiled version from the same
+ * guest state and log the differences. The recompiled result is kept. Initial
+ * rollback top; see grow_snapshot for why it may grow. */
+#define CHECK_TOP 0x10000000u
+
 static uint32_t check_fn, check_every = 1, check_calls;
 static unsigned check_left;
 static int checking;
 static uint8_t *snap, *res_native;
+static uint32_t snap_top;
 static uint8_t heap_snap[MEM_STATE_SIZE];
 
 static void wr(FILE *f, uint32_t v)
@@ -129,15 +135,67 @@ static int capture(uint32_t fn, Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax
     return 1;
 }
 
-/* IGI_NATIVE_CHECK: run the native and the recompiled version from the same
- * guest state and log the differences. The recompiled result is kept. */
-#define CHECK_TOP 0x10000000u
+/* Make the rollback region cover every heap block the guest arena has produced.
+ *
+ * The comparison rolls the guest back by copying [GUEST_NULL_GUARD, snap_top) out
+ * of a snapshot and restoring the allocator's host-side state. The arena itself
+ * runs to mem_heap_limit() (1 GiB), so a fixed 256 MB top silently left every
+ * block above it un-restored: the native's allocations stayed live, the recompiled
+ * run then walked a heap whose bookkeeping and contents disagreed, and the damage
+ * surfaced later as a retail allocation failure at teardown. Growing the region to
+ * the arena's high-water mark keeps the rollback complete however much the game
+ * allocates, and the region is only ever as large as the game actually reached. */
+static int grow_snapshot(uint32_t top)
+{
+    if (top <= snap_top)
+        return 1;
+    uint8_t *s = realloc(snap, top);
+    if (!s)
+        return 0;
+    snap = s;
+    uint8_t *r = realloc(res_native, top);
+    if (!r)
+        return 0;
+    res_native = r;
+    memset(snap + snap_top, 0, top - snap_top);
+    memset(res_native + snap_top, 0, top - snap_top);
+    rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO,
+               "check: rollback region %08X -> %08X (guest heap high-water %08X)", snap_top, top,
+               heap_high_water_mark());
+    snap_top = top;
+    return 1;
+}
+
+/* Initial rollback top. IGI_NATIVE_CHECK_TOP exists so a test can start below the
+ * heap's high-water mark and observe grow_snapshot take a real allocation in; in
+ * normal use the region only ever grows to what the game actually allocated. */
+static uint32_t initial_top(void)
+{
+    const char *env = getenv("IGI_NATIVE_CHECK_TOP");
+    if (env && *env) {
+        char *end = NULL;
+        unsigned long v = strtoul(env, &end, 0);
+        if (end != env && end && *end == '\0' && v > GUEST_NULL_GUARD && v <= 0x40000000ul)
+            return (uint32_t)v;
+    }
+    return CHECK_TOP;
+}
 
 static int check(uint32_t fn, Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret)
 {
+    if (!snap_top)
+        snap_top = initial_top();
+    uint32_t need = heap_high_water_mark() + 0x10000u;
+    if (need > snap_top && !grow_snapshot(need)) {
+        check_left = 0;
+        rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO,
+                   "check: cannot grow the rollback region to %08X, so no further call is compared",
+                   need);
+        return -1;
+    }
     if (!snap) {
-        snap = malloc(CHECK_TOP);
-        res_native = malloc(CHECK_TOP);
+        snap = malloc(snap_top);
+        res_native = malloc(snap_top);
         if (!snap || !res_native) {
             check_left = 0;
             return -1;
@@ -145,15 +203,19 @@ static int check(uint32_t fn, Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, 
     }
     check_left--;
     Ctx c0 = *c;
-    memcpy(snap + GUEST_NULL_GUARD, g_mem + GUEST_NULL_GUARD, CHECK_TOP - GUEST_NULL_GUARD);
+    memcpy(snap + GUEST_NULL_GUARD, g_mem + GUEST_NULL_GUARD, snap_top - GUEST_NULL_GUARD);
     mem_state_save(heap_snap);
     checking = 1;
     uint32_t saved_decline = g_native_decline;
     g_native_decline = 0;
     uint64_t rn = rt_call_indirect(c, fn, esp, ecx, eax);
     Ctx cn = *c;
-    memcpy(res_native + GUEST_NULL_GUARD, g_mem + GUEST_NULL_GUARD, CHECK_TOP - GUEST_NULL_GUARD);
-    memcpy(g_mem + GUEST_NULL_GUARD, snap + GUEST_NULL_GUARD, CHECK_TOP - GUEST_NULL_GUARD);
+    /* The native may have grown the arena while it ran; take its blocks in too. */
+    if (heap_high_water_mark() + 0x10000u > snap_top)
+        grow_snapshot(heap_high_water_mark() + 0x10000u);
+    uint32_t ntop = snap_top;
+    memcpy(res_native + GUEST_NULL_GUARD, g_mem + GUEST_NULL_GUARD, ntop - GUEST_NULL_GUARD);
+    memcpy(g_mem + GUEST_NULL_GUARD, snap + GUEST_NULL_GUARD, ntop - GUEST_NULL_GUARD);
     mem_state_restore(heap_snap);
     *c = c0;
     g_native_decline = fn;
@@ -167,10 +229,10 @@ static int check(uint32_t fn, Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, 
     uint32_t rmask = src_ret_mask_for(fn);
     /* Native and src/ C11 functions use the host C stack for their own locals,
      * so skip the dead guest stack region [GUEST_STACK_BASE .. esp). */
-    for (uint32_t a = GUEST_NULL_GUARD; a < CHECK_TOP; a += 4u) {
+    for (uint32_t a = GUEST_NULL_GUARD; a < ntop; a += 4u) {
         if (a == GUEST_STACK_BASE && esp > GUEST_STACK_BASE && esp <= GUEST_STACK_BASE + GUEST_STACK_SIZE) {
             a = (esp & ~3u);
-            if (a >= CHECK_TOP)
+            if (a >= ntop)
                 break;
         }
         if (memcmp(res_native + a, g_mem + a, 4) != 0 && n++ < 24)

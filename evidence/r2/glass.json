@@ -1,0 +1,73 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00449950": {
+   "addr": "0x00449950",
+   "blocks": [
+    {
+     "addr": "0x00449950",
+     "bytes": 32,
+     "last": "ret",
+     "n_instr": 13,
+     "succ": []
+    }
+   ],
+   "body_sha256": "194e5531fd120beeaa96f38a62c18bf89e5807d27aebab3aeced0fb969efe234",
+   "calls": [
+    "0x00449956",
+    "0x0044995C",
+    "0x00449966"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "glass",
+   "n_instr": 13,
+   "size": 32,
+   "symbol": "Glass_Delete"
+  },
+  "0x00449D10": {
+   "addr": "0x00449D10",
+   "blocks": [
+    {
+     "addr": "0x00449D10",
+     "bytes": 14,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4d4e47b40a84d3c24043f43a7df5c9cd6934029d26b59138f70ffc2ccc1bd342",
+   "calls": [
+    "0x00449D17"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "glass",
+   "n_instr": 5,
+   "size": 14,
+   "symbol": "Glass_Close"
+  },
+  "0x00449D20": {
+   "addr": "0x00449D20",
+   "blocks": [
+    {
+     "addr": "0x00449D20",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "8b883975b56a9945b4fdf27c7f84c54b51377fc0e8c92319ed67b0f39ece90d5",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "glass",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "Glass_GetType"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "glass",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

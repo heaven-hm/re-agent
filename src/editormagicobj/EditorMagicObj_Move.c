@@ -7,7 +7,7 @@
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -19,10 +19,10 @@ void EditorMagicObj_Move(EditorMagicObj * editorMagicObj, MagicMove * magicMove)
 {
   int32_t object = (int32_t)igi_guest_addr((const void *)(editorMagicObj));
   int32_t moveValue = (int32_t)igi_guest_addr((const void *)(magicMove));
-  float floatValue1;
-  float floatValue2;
-  uint32_t type;
-  int32_t intValue4;
+  float transform_z;
+  float transform_x;
+  uint32_t magic_obj_type;
+  int32_t element_count;
   float * floatPtr5;
   float * floatPtr6;
   int32_t stackInt_7c;
@@ -50,9 +50,9 @@ void EditorMagicObj_Move(EditorMagicObj * editorMagicObj, MagicMove * magicMove)
 
   floatPtr5 = *(float **)(object + 0x138);
   stackInt_7c = 0;
-  intValue4 = (int32_t)floatPtr5[2] - (int32_t)floatPtr5[1];
-  if (intValue4 != 0) {
-    stackInt_7c = (int32_t)(0 % (int64_t)intValue4) + (int32_t)floatPtr5[1];
+  element_count = (int32_t)floatPtr5[2] - (int32_t)floatPtr5[1];
+  if (element_count != 0) {
+    stackInt_7c = (int32_t)(0 % (int64_t)element_count) + (int32_t)floatPtr5[1];
   }
   Matrix_SetRotZ((Matrix *)(uintptr_t)(afStack_50), (float)((float)stackInt_7c * *floatPtr5));
   afStack_78[0] =
@@ -78,17 +78,17 @@ void EditorMagicObj_Move(EditorMagicObj * editorMagicObj, MagicMove * magicMove)
   stackInt_54 = *(int32_t *)(object + 300) + 1 + stackInt_2c;
   stackFloat_58 = stackFloat_3c * *(float *)(object + 0x124) +
               afStack_50[2] * *(float *)(object + 0x120) + stackFloat_30 * *(float *)(object + 0x128);
-  floatValue1 = *(float *)(moveValue + 0x20);
-  floatValue2 = *(float *)(moveValue + 0x18);
+  transform_z = *(float *)(moveValue + 0x20);
+  transform_x = *(float *)(moveValue + 0x18);
   floatPtr5 = afStack_78;
   floatPtr6 = afStack_50;
-  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+  for (element_count = 10; element_count != 0; element_count = element_count + -1) {
     *floatPtr6 = *floatPtr5;
     floatPtr5 = floatPtr5 + 1;
     floatPtr6 = floatPtr6 + 1;
   }
   afStack_28[0] =
-       afStack_78[3] * *(float *)(moveValue + 0x1c) + afStack_78[0] * floatValue2 + stackFloat_60 * floatValue1;
+       afStack_78[3] * *(float *)(moveValue + 0x1c) + afStack_78[0] * transform_x + stackFloat_60 * transform_z;
   afStack_28[1] =
        stackFloat_68 * *(float *)(moveValue + 0x1c) +
        afStack_78[1] * *(float *)(moveValue + 0x18) + stackFloat_5c * *(float *)(moveValue + 0x20);
@@ -111,13 +111,13 @@ void EditorMagicObj_Move(EditorMagicObj * editorMagicObj, MagicMove * magicMove)
              afStack_78[2] * *(float *)(moveValue + 0x30) + stackFloat_58 * *(float *)(moveValue + 0x38);
   floatPtr5 = afStack_28;
   floatPtr6 = (float *)(object + 0x70);
-  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+  for (element_count = 10; element_count != 0; element_count = element_count + -1) {
     *floatPtr6 = *floatPtr5;
     floatPtr5 = floatPtr5 + 1;
     floatPtr6 = floatPtr6 + 1;
   }
-  type = RigidDynCubeObj_GetType();
-  (**(CodePointer **)(&globalData_00a982e0 + (type & 0xffff) * 4))(object,0);
+  magic_obj_type = RigidDynCubeObj_GetType();
+  (**(CodePointer **)(&globalData_00a982e0 + (magic_obj_type & 0xffff) * 4))(object,0);
   return;
 
 }

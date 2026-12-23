@@ -1,0 +1,357 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004F4910": {
+   "addr": "0x004F4910",
+   "blocks": [
+    {
+     "addr": "0x004F4910",
+     "bytes": 8,
+     "last": "jge",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F491A"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F4918"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F4918",
+     "bytes": 2,
+     "last": "xor",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x004F491A"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F491A",
+     "bytes": 8,
+     "last": "jl",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F492B"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F4922"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F4922",
+     "bytes": 9,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    },
+    {
+     "addr": "0x004F492B",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "f3c46799c912c2e308d662c491a2d7773cd8157170726934170bead0b3e69766",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "cutscene",
+   "n_instr": 13,
+   "size": 35,
+   "symbol": "CutScene_GetKey"
+  },
+  "0x004F4EE0": {
+   "addr": "0x004F4EE0",
+   "blocks": [
+    {
+     "addr": "0x004F4EE0",
+     "bytes": 207,
+     "last": "ret",
+     "n_instr": 56,
+     "succ": []
+    }
+   ],
+   "body_sha256": "7abadbce453e98cb0d183f21ba6feed031c95ee9d6b9514ce686d8406bdd1395",
+   "calls": [
+    "0x004F4EE9",
+    "0x004F4EF5",
+    "0x004F4F01",
+    "0x004F4F0D",
+    "0x004F4F19"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "cutscene",
+   "n_instr": 56,
+   "size": 207,
+   "symbol": "CutScene_CreateHandler"
+  },
+  "0x004F51C0": {
+   "addr": "0x004F51C0",
+   "blocks": [
+    {
+     "addr": "0x004F51C0",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "1eb730df82cf1a71c7ed534b06d8791fde154fef691d91b46e95e9e694bdc2d8",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "cutscene",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "CutScene_GetParamTableHandler"
+  },
+  "0x004F64F0": {
+   "addr": "0x004F64F0",
+   "blocks": [
+    {
+     "addr": "0x004F64F0",
+     "bytes": 12,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "2a42ece9d98a323fc4829b98a66920650162ad5ceb89503a31f544b1629a766c",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "cutscene",
+   "n_instr": 3,
+   "size": 12,
+   "symbol": "CutScene_InputInfoHandler"
+  },
+  "0x004F6500": {
+   "addr": "0x004F6500",
+   "blocks": [
+    {
+     "addr": "0x004F6500",
+     "bytes": 28,
+     "last": "ret",
+     "n_instr": 9,
+     "succ": []
+    }
+   ],
+   "body_sha256": "af7e2923cfbc8e48c5264f0328de2ad6c6e97a3a0d0d44f98de9a26f38ea685c",
+   "calls": [
+    "0x004F6515"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "cutscene",
+   "n_instr": 9,
+   "size": 28,
+   "symbol": "CutScene_ControlHandler"
+  },
+  "0x004F6520": {
+   "addr": "0x004F6520",
+   "blocks": [
+    {
+     "addr": "0x004F6520",
+     "bytes": 18,
+     "last": "je",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F6541"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F6532"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F6532",
+     "bytes": 15,
+     "last": "mov",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x004F6541"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F6541",
+     "bytes": 10,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F655A"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F654B"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F654B",
+     "bytes": 15,
+     "last": "mov",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x004F655A"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F655A",
+     "bytes": 10,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F6573"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F6564"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F6564",
+     "bytes": 15,
+     "last": "mov",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x004F6573"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F6573",
+     "bytes": 10,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F658C"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F657D"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F657D",
+     "bytes": 15,
+     "last": "mov",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x004F658C"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F658C",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "f69044d0aefc2e2a6cfa592e3aac767b103419e0870ad322019e965f010e75e7",
+   "calls": [
+    "0x004F6533",
+    "0x004F654C",
+    "0x004F6565",
+    "0x004F657E"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "cutscene",
+   "n_instr": 35,
+   "size": 111,
+   "symbol": "CutScene_Cleanup"
+  },
+  "0x004F65B0": {
+   "addr": "0x004F65B0",
+   "blocks": [
+    {
+     "addr": "0x004F65B0",
+     "bytes": 10,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "0ddbfed46371839c3e22536b6e05fdbdbc71c6ea09d96ab71ba2125a60b90513",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "cutscene",
+   "n_instr": 3,
+   "size": 10,
+   "symbol": "CutScene_SetCamera"
+  },
+  "0x004F65C0": {
+   "addr": "0x004F65C0",
+   "blocks": [
+    {
+     "addr": "0x004F65C0",
+     "bytes": 10,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4124c137ae3378f0cf5b4965a3a3241e6c7289010b7ce24a7bc8efcbda08959b",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "cutscene",
+   "n_instr": 3,
+   "size": 10,
+   "symbol": "CutScene_SetFilterParent"
+  },
+  "0x004F65D0": {
+   "addr": "0x004F65D0",
+   "blocks": [
+    {
+     "addr": "0x004F65D0",
+     "bytes": 10,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "b86e41e0a4de28ae720b967a4962e040cee21fa42233220a355e51fea12dd222",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "cutscene",
+   "n_instr": 3,
+   "size": 10,
+   "symbol": "CutScene_SetTicksPerSecond"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "cutscene",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

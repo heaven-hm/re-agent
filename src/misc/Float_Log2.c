@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -15,11 +15,16 @@
  */
 #include "misc.h"
 
+#define FLOAT_ONE_BITS 0x3f800000
+
 uint32_t Float_Log2(int32_t bits)
 {
   rt_native_method_enter(0x00499FF0u, "Float_Log2", 1u, (uint64_t)(uint32_t)(bits));
-  if (bits + 0xc0800000U == 0 || bits < 0x3f800000) {
+  /* Unsigned distance above 1.0f; the signed test rejects everything below
+   * 1.0f (and every negative bit pattern) before the shift. */
+  uint32_t aboveOne = (uint32_t)bits + (0u - FLOAT_ONE_BITS);
+  if (aboveOne == 0 || bits < FLOAT_ONE_BITS) {
     return 0;
   }
-  return bits + 0xc0800000U >> 0x14;
+  return aboveOne >> 0x14;
 }

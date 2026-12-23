@@ -14,6 +14,13 @@
 #include <stddef.h>
 #include <stdint.h>
 
+extern uint8_t *g_mem;
+
+/* Read a 32-bit guest global slot that stores a guest pointer value. */
+static inline uint32_t us_guest_read_u32_global(uint32_t addr) {
+    return *(const uint32_t *)(g_mem + addr);
+}
+
 /* boneobj/boneobjtypes.h:7 (US 0xA542F0, stride 12) */
 typedef struct GuestSkeleton {
     int32_t count;
@@ -909,11 +916,22 @@ typedef struct GuestFlow {
     int32_t frames;                 /* 0x34 */
     int32_t renders;                /* 0x38 */
     int32_t fps;                    /* 0x3C */
+    uint8_t reserved40[0x50 - 0x40]; /* 0x40..0x4F */
+    int32_t pauseAccum;             /* 0x50: accumulated pause milliseconds */
 } GuestFlow;
 _Static_assert(offsetof(GuestFlow, screen) == 0x20, "GuestFlow.screen");
 _Static_assert(offsetof(GuestFlow, request) == 0x2C, "GuestFlow.request");
 _Static_assert(offsetof(GuestFlow, renders) == 0x38, "GuestFlow.renders");
 _Static_assert(offsetof(GuestFlow, fps) == 0x3C, "GuestFlow.fps");
+_Static_assert(offsetof(GuestFlow, pauseAccum) == 0x50, "GuestFlow.pauseAccum");
+
+/* Verified US global slots that hold guest context pointers. */
+#define US_FLOW_PTR_ADDR           0x00567C8Cu
+#define US_FLOW_PAUSE_START_ADDR   0x00567C78u
+#define US_FLOW_PAUSE_COUNT_ADDR   0x00567C80u
+#define US_GAME_PTR_ADDR           0x0057BABCu
+#define US_LEVEL_PTR_ADDR          0x00A758A4u
+#define US_LEVEL_FLOW_PTR_ADDR     0x00BC2360u
 
 /* Partial menu/menutypes.h MenuManager view for simple state/input handlers. */
 typedef struct GuestMenuManager {
@@ -1832,5 +1850,44 @@ _Static_assert(offsetof(GuestGameEventFlags, event14) == 0x0E, "GuestGameEventFl
 #define US_TRAIN_TYPE_ADDR  0x0057BCB8u
 #define US_WHEEL_TYPE_ADDR  0x0057BD30u
 #define US_GRAPH_TYPE_ADDR  0x0054E364u
+
+/* misc/QObj_GetEvent: current queued-object event byte. */
+#define US_QOBJ_EVENT_ADDR  0x0054863Au
+
+/* mem/Mem_GetMode: allocator mode selector byte. */
+#define US_MEM_MODE_ADDR    0x009422FDu
+
+/* core/Level_IsRunning: adjacent level-state flag bytes. */
+#define US_LEVEL_RUN_FLAGS_ADDR 0x00A758BDu
+typedef struct GuestLevelRunFlags {
+    uint8_t flagBD;   /* 0x00: 0x00A758BD */
+    uint8_t flagBE;   /* 0x01: 0x00A758BE */
+} GuestLevelRunFlags;
+_Static_assert(sizeof(GuestLevelRunFlags) == 0x02, "GuestLevelRunFlags");
+_Static_assert(offsetof(GuestLevelRunFlags, flagBD) == 0x00, "GuestLevelRunFlags.flagBD");
+_Static_assert(offsetof(GuestLevelRunFlags, flagBE) == 0x01, "GuestLevelRunFlags.flagBE");
+
+/* movie/Movie_IsPlaying: adjacent movie-state flag bytes. */
+#define US_MOVIE_PLAY_FLAGS_ADDR 0x005C8E70u
+typedef struct GuestMoviePlayFlags {
+    uint8_t flag70;   /* 0x00: 0x005C8E70 */
+    uint8_t flag71;   /* 0x01: 0x005C8E71 */
+} GuestMoviePlayFlags;
+_Static_assert(sizeof(GuestMoviePlayFlags) == 0x02, "GuestMoviePlayFlags");
+_Static_assert(offsetof(GuestMoviePlayFlags, flag70) == 0x00, "GuestMoviePlayFlags.flag70");
+_Static_assert(offsetof(GuestMoviePlayFlags, flag71) == 0x01, "GuestMoviePlayFlags.flag71");
+
+/* render/ScreenGrab_IsActive: adjacent screen-grab flag bytes. */
+#define US_SCREENGRAB_FLAGS_ADDR 0x00A70C5Au
+typedef struct GuestScreenGrabFlags {
+    uint8_t flag5A;   /* 0x00: 0x00A70C5A */
+    uint8_t flag5B;   /* 0x01: 0x00A70C5B */
+} GuestScreenGrabFlags;
+_Static_assert(sizeof(GuestScreenGrabFlags) == 0x02, "GuestScreenGrabFlags");
+_Static_assert(offsetof(GuestScreenGrabFlags, flag5A) == 0x00, "GuestScreenGrabFlags.flag5A");
+_Static_assert(offsetof(GuestScreenGrabFlags, flag5B) == 0x01, "GuestScreenGrabFlags.flag5B");
+
+/* core/Level_Delete: active level handle cleared on teardown. */
+#define US_LEVEL_HANDLE_ADDR 0x00A758A4u
 
 #endif

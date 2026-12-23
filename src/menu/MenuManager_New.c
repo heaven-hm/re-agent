@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -66,7 +66,7 @@ int32_t MenuManager_New(uint32_t parent, char * script, int32_t ownsDisplay, int
       charPtr3 = charPtr11;
     } while (charValue1 != '\0');
     uintValue8 = ~uintValue8;
-    charPtr3 = charPtr11 + -uintValue8;
+    charPtr3 = charPtr11 - uintValue8;
     charPtr11 = localVar_80;
     for (uintValue9 = uintValue8 >> 2; uintValue9 != 0; uintValue9 = uintValue9 - 1) {
       *(uint32_t *)charPtr11 = *(uint32_t *)charPtr3;
@@ -92,7 +92,7 @@ int32_t MenuManager_New(uint32_t parent, char * script, int32_t ownsDisplay, int
       charPtr4 = charPtr3;
     } while (charValue1 != '\0');
     uintValue8 = ~uintValue8;
-    charPtr3 = charPtr3 + -uintValue8;
+    charPtr3 = charPtr3 - uintValue8;
     charPtr11 = localVar_100;
     for (uintValue9 = uintValue8 >> 2; uintValue9 != 0; uintValue9 = uintValue9 - 1) {
       *(uint32_t *)charPtr11 = *(uint32_t *)charPtr3;
@@ -130,7 +130,7 @@ int32_t MenuManager_New(uint32_t parent, char * script, int32_t ownsDisplay, int
     script = charPtr3;
   } while (charValue1 != '\0');
   uintValue8 = ~uintValue8;
-  charPtr3 = charPtr3 + -uintValue8;
+  charPtr3 = charPtr3 - uintValue8;
   charPtr11 = (char *)(active + 0x26c5);
   for (uintValue9 = uintValue8 >> 2; uintValue9 != 0; uintValue9 = uintValue9 - 1) {
     *(uint32_t *)charPtr11 = *(uint32_t *)charPtr3;

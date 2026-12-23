@@ -1,0 +1,48 @@
+IGI-RE test material attribution
+================================
+
+Repository: https://github.com/neonixmoddingteam/IGI-RE
+Audited commit: 088950a517a18bfbb15c7dc6b28b09564f85c7d4
+License: GPL-2.0-or-later (see upstream LICENSE)
+
+The following US differential test files in tests/native/ are classified as
+ADAPTED from IGI-RE test fixtures. The EU function addresses were replaced by
+the US active-table function names, and EU globals/fixtures were translated to
+US offsets and validated against retail US IGI.EXE v1.0.
+
+  tests/native/test_Device_SetInit.py
+  tests/native/test_Device_SetShutdown.py
+  tests/native/test_Device_SetOpen.py
+  tests/native/test_Device_SetClose.py
+  tests/native/test_Device_SetRead.py
+  tests/native/test_Device_SetWrite.py
+  tests/native/test_Device_SetSeek.py
+  tests/native/test_Device_SetTell.py
+  tests/native/test_Device_SetSize.py
+  tests/native/test_Device_SetError.py
+  tests/native/test_Device_SetUnused.py
+  tests/native/test_Device_SetEof.py
+  tests/native/test_Device_SetControl.py
+  tests/native/test_Device_SetDelete.py
+  tests/native/test_Device_SetEnumDir.py
+  tests/native/test_Device_SetGetTime.py
+  tests/native/test_Qvm_SetHandler.py
+  tests/native/test_Codec_Register.py
+  tests/native/test_WeaponType_Get.py
+  tests/native/test_ViewSlot_Alloc.py
+  tests/native/test_Viewport_AddCallback.py
+  tests/native/test_Regex_Find.py
+  tests/native/test_Regex_Match.py
+  tests/native/test_ComputerHilight_ParseIds.py
+  tests/native/test_AITarget_CountState.py
+  tests/native/test_Config_GetGraphicOptions.py
+  tests/native/test_Config_GetSoundOptions.py
+  tests/native/test_Config_AddDisplayMode.py
+  tests/native/test_RenderMode_Push.py
+  tests/native/test_RenderMode_Pop.py
+  tests/native/test_TaskType_GetName.py
+
+Each adapted file carries its own source file, source test function, and commit
+header. See docs/IGIRE_TEST_AUDIT.md for the complete audit.
+
+This project is distributed under GPL-2.0-or-later; see LICENSE.

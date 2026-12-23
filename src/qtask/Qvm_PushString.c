@@ -7,7 +7,7 @@
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -52,7 +52,7 @@ void Qvm_PushString(Qvm * qvm, const char * text2, int intValue)
     text = charPtr6;
   } while (charValue1 != '\0');
   uintValue3 = ~uintValue3;
-  charPtr6 = charPtr6 + -uintValue3;
+  charPtr6 = charPtr6 - uintValue3;
   charPtr7 = (char *)(*(int32_t *)(virtualMachine + 0x24) + intValue2 * 4);
   for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr7 = *(uint32_t *)charPtr6;

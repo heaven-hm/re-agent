@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -19,19 +19,19 @@ void GraphNode_Delete(GraphNodeTask * graphNodeTask)
 {
   rt_native_method_enter(0x005188D0u, "GraphNode_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphNodeTask)));
   int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphNodeTask)))));
-  int32_t * ptrVal1;
-  int32_t intValue2;
+  int32_t * text_slot;
+  int32_t text_count;
 
   if (*((char *)igi_ptr((uintptr_t)((num + 0x3c)))) != '\0') {
-    ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)((num + 0x4c))));
-    intValue2 = 3;
+    text_slot = ((int32_t *)igi_ptr((uintptr_t)((num + 0x4c))));
+    text_count = 3;
     do {
-      if (*ptrVal1 != 0) {
-        Text_Free(((Text *)igi_ptr((uintptr_t)((*ptrVal1)))));
+      if (*text_slot != 0) {
+        Text_Free(((Text *)igi_ptr((uintptr_t)((*text_slot)))));
       }
-      ptrVal1 = ptrVal1 + 1;
-      intValue2 = intValue2 + -1;
-    } while (intValue2 != 0);
+      text_slot = text_slot + 1;
+      text_count = text_count + -1;
+    } while (text_count != 0);
   }
   return;
 

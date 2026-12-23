@@ -7,7 +7,7 @@
  * Evidence  : CFG gate FAIL, structural score 0.333, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -80,7 +80,7 @@ label_004b1034:
         entryOffset = charPtr9;
       } while (charValue1 != '\0');
       uintValue5 = ~uintValue5;
-      entryOffset = charPtr9 + -uintValue5;
+      entryOffset = charPtr9 - uintValue5;
       for (uintValue4 = uintValue5 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
         *(uint32_t *)charPtr6 = *(uint32_t *)entryOffset;
         entryOffset = entryOffset + 4;
@@ -101,7 +101,7 @@ label_004b1034:
         out = entryOffset;
       } while (charValue1 != '\0');
       uintValue4 = ~uintValue4;
-      entryOffset = entryOffset + -uintValue4;
+      entryOffset = entryOffset - uintValue4;
       charPtr6 = (char *)&globalData_00943a18;
       for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
         *(uint32_t *)charPtr6 = *(uint32_t *)entryOffset;
@@ -132,7 +132,7 @@ code_r0x004b106e:
     entryOffset = charPtr6;
   } while (charValue1 != '\0');
   uintValue4 = ~uintValue4;
-  entryOffset = charPtr6 + -uintValue4;
+  entryOffset = charPtr6 - uintValue4;
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)out = *(uint32_t *)entryOffset;
     entryOffset = entryOffset + 4;
@@ -153,7 +153,7 @@ code_r0x004b106e:
     path = entryOffset;
   } while (charValue1 != '\0');
   uintValue4 = ~uintValue4;
-  entryOffset = entryOffset + -uintValue4;
+  entryOffset = entryOffset - uintValue4;
   charPtr6 = (char *)&globalData_00943a18;
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)charPtr6 = *(uint32_t *)entryOffset;

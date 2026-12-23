@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from tests.emu import Emu  # noqa: E402
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 ADDR = 0x0046DCB0
 NAME = "AddAmmo_Changed"
@@ -24,7 +27,11 @@ def _row(report: dict, name: str = NAME) -> dict:
 
 def test_hook_registration_and_native_dispatch(tmp_path: Path) -> None:
     report_path = tmp_path / "nested" / "runtime.json"
-    with Emu(extra_env={"IGI_NATIVE_STATS": "1"}) as e:
+    # Redirect the exit-time stats write so it cannot overwrite the runtime
+    # inventory collected from a real game session
+    # (build/reports/native_runtime_coverage.json).
+    with Emu(extra_env={"IGI_NATIVE_STATS": "1",
+                        "IGI_RUNTIME_REPORT": str(tmp_path / "exit.json")}) as e:
         fn = e.by_name(NAME)
         assert fn.addr == ADDR
         assert fn.nargs == 1
@@ -86,8 +93,20 @@ def test_runtime_report_path_writes_at_exit(tmp_path: Path) -> None:
     assert row["returned_ok"] == 1
 
 
-def test_instrumentation_is_disabled_by_default(tmp_path: Path) -> None:
-    with Emu() as e:
+def test_instrumentation_is_disabled_by_default(tmp_path: Path, monkeypatch) -> None:
+    # `Emu` inherits the caller's environment, and the evidence runs set
+    # IGI_RUNTIME_REPORT (or IGI_NATIVE_STATS) to have igi1 write a runtime report.
+    # Either one switches the counters on, so a session that measures coverage
+    # would fail this test for the only reason that it is measuring. Clear both so
+    # the assertion is about the default, not about who invoked pytest.
+    monkeypatch.delenv("IGI_RUNTIME_REPORT", raising=False)
+    monkeypatch.delenv("IGI_NATIVE_STATS", raising=False)
+    # Belt and braces: deleting the variables depends on this test being the one that sees a clean
+    # environment, and a leak from a module earlier in the session would restore the very condition the
+    # assertions are about. Explicit empty values make the default the thing under test rather than
+    # something inherited from whoever invoked pytest -- a suite with one expected red is a suite where
+    # the second red goes unnoticed.
+    with Emu(extra_env={"IGI_RUNTIME_REPORT": "", "IGI_NATIVE_STATS": ""}) as e:
         fn = e.by_name(NAME)
         task = e.alloc(256)
         res = e.diff(fn, task)
@@ -102,7 +121,8 @@ def test_instrumentation_is_disabled_by_default(tmp_path: Path) -> None:
 
 
 def test_forced_guest_fallback_is_counted(tmp_path: Path) -> None:
-    with Emu(extra_env={"IGI_NATIVE_STATS": "1", "IGI_SRC_NATIVE": f"-{ADDR:08X}"}) as e:
+    with Emu(extra_env={"IGI_NATIVE_STATS": "1", "IGI_SRC_NATIVE": f"-{ADDR:08X}",
+                        "IGI_RUNTIME_REPORT": str(tmp_path / "exit-fallback.json")}) as e:
         fn = e.by_name(NAME)
         task = e.alloc(256)
         res = e.diff(fn, task)

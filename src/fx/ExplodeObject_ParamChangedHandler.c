@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -50,7 +50,7 @@ void ExplodeObject_ParamChangedHandler(ExplodeObject * explodeObject)
       charPtr8 = charPtr11;
     } while (charValue2 != '\0');
     uintValue6 = ~uintValue6;
-    charPtr8 = charPtr11 + -uintValue6;
+    charPtr8 = charPtr11 - uintValue6;
     charPtr11 = acStack_100;
     for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
       *(uint32_t *)charPtr11 = *(uint32_t *)charPtr8;
@@ -78,7 +78,7 @@ void ExplodeObject_ParamChangedHandler(ExplodeObject * explodeObject)
       charPtr9 = charPtr8;
     } while (charValue2 != '\0');
     uintValue6 = ~uintValue6;
-    charPtr9 = charPtr8 + -uintValue6;
+    charPtr9 = charPtr8 - uintValue6;
     charPtr8 = acStack_100;
     for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
       *(uint32_t *)charPtr8 = *(uint32_t *)charPtr9;

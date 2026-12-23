@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -18,6 +18,6 @@
 void * Game_GetTaskList2(void)
 {
   rt_native_method_enter(0x004168C0u, "Game_GetTaskList2", 0u);
-  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_0057baa4)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return igi_ptr((uintptr_t)globalData_0057baa4);
 }

@@ -89,6 +89,125 @@ class TestSourceBodySafetyRules(unittest.TestCase):
         ev = self.check("{\n  return **((int32_t **)igi_ptr((uintptr_t)task));\n}", "multi-level-ptr")
         self.assertTrue(ev)
 
+    def test_store_through_pointer_to_pointer_cast_is_rejected(self) -> None:
+        """List_AddHead: an 8-byte host-pointer store into a 4-byte guest slot."""
+        body = (
+            "{\n  int32_t *list;\n  int32_t *node;\n"
+            "  list = (int32_t *)igi_ptr((uintptr_t)task);\n"
+            "  node = (int32_t *)igi_ptr((uintptr_t)(task + 8));\n"
+            "  *((int32_t **)igi_ptr((uintptr_t)((*list + 4)))) = node;\n"
+            "  return 0;\n}"
+        )
+        ev = self.check(body, "guest-store-width")
+        self.assertIn("int32_t **", ev.get("expression", ""))
+
+    def test_store_through_double_deref_pointer_cast_is_rejected(self) -> None:
+        body = "{\n  **((uint32_t **)igi_ptr((uintptr_t)(task + 8))) = task;\n  return 0;\n}"
+        ev = self.check(body, "guest-store-width")
+        self.assertTrue(ev.get("expression"))
+
+    def test_a_comment_naming_a_function_is_not_taking_its_address(self) -> None:
+        """A body that documents a call was rejected as a function-pointer taker.
+
+        The token scan read the raw body, so `call TaskEvent_Free` in a comment made the
+        native leave the active set silently. Comments and strings are not code.
+        """
+        body = (
+            "{\n"
+            "  /* retail is `call QTaskList_Remove`; this body does the same */\n"
+            '  const char *note = "QTaskList_Remove is documented here";\n'
+            "  (void)note;\n"
+            "  return 0;\n}"
+        )
+        self.assertIsNone(bridge.takes_function_pointer(body, {"QTaskList_Remove"}))
+
+    def test_a_bare_function_name_in_code_is_still_rejected(self) -> None:
+        body = "{\n  result[0] = QTaskList_Remove;\n  return 0;\n}"
+        self.assertEqual(bridge.takes_function_pointer(body, {"QTaskList_Remove"}), "QTaskList_Remove")
+
+    def test_a_direct_call_is_not_taking_an_address(self) -> None:
+        body = "{\n  QTaskList_Remove(list);\n  return 0;\n}"
+        self.assertIsNone(bridge.takes_function_pointer(body, {"QTaskList_Remove"}))
+
+    def test_read_through_pointer_to_pointer_cast_is_rejected(self) -> None:
+        """The read-side twin: an 8-byte host-pointer read out of a 4-byte guest slot.
+
+        `multi-level-ptr` cannot catch this because `_POINTER_CAST` strips the `**` cast
+        before it looks for a nested dereference, which is why the rule is its own.
+        """
+        body = "{\n  uint32_t v;\n  v = *(uint32_t **)igi_ptr((uintptr_t)(task + 0x18));\n  return v;\n}"
+        ev = self.check(body, "guest-read-width")
+        self.assertIn("igi_ptr", ev.get("expression", ""))
+
+    def test_read_through_redundant_paren_pointer_to_pointer_cast_is_rejected(self) -> None:
+        """The form the decompiler emits: `*( (T **)igi_ptr(x) )`."""
+        body = "{\n  int32_t node;\n  node = *((int32_t **)igi_ptr((uintptr_t)task));\n  return node;\n}"
+        self.check(body, "guest-read-width")
+
+    def test_read_through_pointer_to_pointer_cast_of_guest_addr_is_rejected(self) -> None:
+        body = "{\n  uint32_t v;\n  v = *(uint32_t **)guest_addr((uintptr_t)task);\n  return v;\n}"
+        self.check(body, "guest-read-width")
+
+    def test_four_byte_guest_read_through_pointer_cast_is_allowed(self) -> None:
+        body = "{\n  uint32_t v;\n  v = *(uint32_t *)igi_ptr((uintptr_t)(task + 0x18));\n  return v;\n}"
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
+    def test_guest_arithmetic_then_translate_is_allowed(self) -> None:
+        body = (
+            "{\n  uint32_t *p;\n  uint32_t v;\n"
+            "  p = (uint32_t *)igi_ptr((uintptr_t)(task + 4 * 3));\n  v = *p;\n  return v;\n}"
+        )
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
+    def test_vtable_call_through_guest_slot_is_not_this_rule(self) -> None:
+        """A pointer-to-pointer cast over an expression that merely mentions a guest slot.
+
+        `(**(CodePointer **)((*(uint32_t *)igi_ptr(g)) + 0x18))()` reads a host function
+        pointer out of a guest slot on purpose, so the rule is scoped to a cast applied
+        directly to `igi_ptr(...)`. Asserted on the detector, because a whole body of this
+        shape is rejected by other rules (multi-level-ptr, uses-CodePointer) first.
+        """
+        body = "v = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)task)) + 0x18))();"
+        self.assertIsNone(bridge.body_reads_through_pointer_to_pointer(body))
+
+    def test_four_byte_store_through_pointer_cast_is_allowed(self) -> None:
+        body = "{\n  *((int32_t *)igi_ptr((uintptr_t)(task + 4))) = (int32_t)task;\n  return 0;\n}"
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
+    def test_eight_byte_scalar_store_is_allowed(self) -> None:
+        body = "{\n  *((int64_t *)igi_ptr((uintptr_t)(task + 8))) = 5;\n  return 0;\n}"
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
+    def test_array_store_of_a_guest_word_is_allowed(self) -> None:
+        body = "{\n  ((int32_t *)igi_ptr((uintptr_t)(task)))[1] = (int32_t)task;\n  return 0;\n}"
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
+    def test_real_list_bodies_are_rejected_for_store_width(self) -> None:
+        """The recovered list bodies store 8 bytes where retail stores 4.
+
+        Retail (0x004AF910) uses `mov dword ptr [ecx+4], eax` / `mov dword ptr
+        [eax], ecx`; the C11 assigns through an `int32_t **` cast, which writes a
+        full host pointer over a 4-byte guest slot.
+        """
+        for rel in ("src/list/List_AddHead.c", "src/list/List_RemHead.c"):
+            text = (ROOT / rel).read_text()
+            hit = bridge.body_stores_through_pointer_cast(text)
+            self.assertIsNotNone(hit, rel)
+            self.assertIn("**", hit)
+
+    def test_correct_four_byte_store_forms_are_not_flagged(self) -> None:
+        for body in (
+            "  *((int32_t *)igi_ptr((uintptr_t)((position + 4)))) = (int32_t)node;\n",
+            "  *((uint32_t **)igi_ptr((uintptr_t)(x))) != 0;\n",
+            "  intValue1 = **((int32_t **)igi_ptr((uintptr_t)(x)));\n",
+        ):
+            self.assertIsNone(bridge.body_stores_through_pointer_cast(body), body)
+
     def test_host_width_type_is_rejected(self) -> None:
         ev = self.check("{\n  size_t n;\n  n = 4;\n  return (uint32_t)n;\n}", "host-width-type")
         self.assertEqual(ev.get("token"), "size_t")
@@ -112,6 +231,35 @@ class TestSourceBodySafetyRules(unittest.TestCase):
     def test_float_is_rejected(self) -> None:
         ev = self.check("{\n  float f;\n  return 0;\n}", "uses-float-double")
         self.assertEqual(ev.get("token"), "float")
+
+
+@unittest.skipIf(bridge is None, "gen_src_bridge dependencies (capstone) not installed")
+class TestNarrowParamWaiver(unittest.TestCase):
+    """The narrow-stack-param waiver requires a matching narrow C parameter."""
+
+    def test_signed_byte_parameter_matches_movsx(self) -> None:
+        self.assertTrue(bridge.narrow_param_read_is_safe([("char", "c")], 4, 1, "movsx"))
+        self.assertTrue(bridge.narrow_param_read_is_safe(
+            [("int32_t", "v"), ("int8_t", "c")], 8, 1, "movsx"))
+
+    def test_unsigned_byte_parameter_matches_movzx(self) -> None:
+        self.assertTrue(bridge.narrow_param_read_is_safe([("uint8_t", "c")], 4, 1, "movzx"))
+
+    def test_signedness_must_match(self) -> None:
+        self.assertFalse(bridge.narrow_param_read_is_safe([("uint8_t", "c")], 4, 1, "movsx"))
+        self.assertFalse(bridge.narrow_param_read_is_safe([("char", "c")], 4, 1, "movzx"))
+
+    def test_wide_or_pointer_parameter_does_not_match(self) -> None:
+        self.assertFalse(bridge.narrow_param_read_is_safe([("int32_t", "v")], 4, 1, "movsx"))
+        self.assertFalse(bridge.narrow_param_read_is_safe([("char *", "p")], 4, 1, "movsx"))
+
+    def test_width_must_match(self) -> None:
+        self.assertFalse(bridge.narrow_param_read_is_safe([("int16_t", "v")], 4, 1, "movsx"))
+        self.assertTrue(bridge.narrow_param_read_is_safe([("int16_t", "v")], 4, 2, "movsx"))
+
+    def test_slot_must_have_a_parameter(self) -> None:
+        self.assertFalse(bridge.narrow_param_read_is_safe([("char", "c")], 8, 1, "movsx"))
+        self.assertFalse(bridge.narrow_param_read_is_safe([], 4, 1, "movsx"))
 
 
 if __name__ == "__main__":

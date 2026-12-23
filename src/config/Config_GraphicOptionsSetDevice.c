@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -43,7 +43,7 @@ ScriptValue * Config_GraphicOptionsSetDevice(ScriptValue * scriptValue, void * d
     entryOffset = charPtr8;
   } while (charValue1 != '\0');
   uintValue4 = ~uintValue4;
-  entryOffset = charPtr8 + -uintValue4;
+  entryOffset = charPtr8 - uintValue4;
   charPtr8 = ((char *)igi_ptr((uintptr_t)((graphicOptions + 0x113))));
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *((uint32_t *)igi_ptr((uintptr_t)(charPtr8))) = *((uint32_t *)igi_ptr((uintptr_t)(entryOffset)));
@@ -69,7 +69,7 @@ ScriptValue * Config_GraphicOptionsSetDevice(ScriptValue * scriptValue, void * d
   uintValue4 = ~uintValue4;
   stackPtrArray_18[0] = (uint8_t *)0x0;
   stackPtrArray_18[2] = (uint8_t *)0x0;
-  entryOffset = charPtr8 + -uintValue4;
+  entryOffset = charPtr8 - uintValue4;
   charPtr8 = ((char *)igi_ptr((uintptr_t)((graphicOptions + 0x13))));
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *((uint32_t *)igi_ptr((uintptr_t)(charPtr8))) = *((uint32_t *)igi_ptr((uintptr_t)(entryOffset)));

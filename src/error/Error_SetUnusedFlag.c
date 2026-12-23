@@ -3,11 +3,11 @@
  *
  * Name      : Error_SetUnusedFlag
  * Module    : error
- * Signature : void Error_SetUnusedFlag(int intValue)
+ * Signature : void Error_SetUnusedFlag(int flag_value)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -15,11 +15,10 @@
  */
 #include "error.h"
 
-void Error_SetUnusedFlag(int intValue)
+void Error_SetUnusedFlag(int flag_value)
 {
-  rt_native_method_enter(0x004AF8B0u, "Error_SetUnusedFlag", 1u, (uint64_t)(uint32_t)(intValue));
-  uint32_t value = (uint32_t)(intValue);
-  _globalData_0093627c = value;
+  rt_native_method_enter(0x004AF8B0u, "Error_SetUnusedFlag", 1u, (uint64_t)(uint32_t)(flag_value));
+  _globalData_0093627c = (uint32_t)flag_value;
   return;
 
 }

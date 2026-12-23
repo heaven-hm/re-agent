@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -15,24 +15,25 @@
  */
 #include "sound.h"
 
-Sound * SoundList_Find(SoundList * soundList, int intValue, int intValue2)
+Sound * SoundList_Find(SoundList * soundList, int bucket_index, int search_key)
 {
-  int32_t lists = (int32_t)igi_guest_addr((const void *)(soundList));
-  int32_t key1 = (int32_t)(intValue);
-  int32_t key2 = (int32_t)(intValue2);
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x00496470u, "SoundList_Find", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundList)), (uint64_t)(uint32_t)(bucket_index), (uint64_t)(uint32_t)(search_key));
+  int32_t list_base = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundList)))));
+  uint32_t * node;
+  uint32_t * node_next;
 
-  uintPtr1 = *((uint32_t **)igi_ptr((uintptr_t)((lists + key1 * 0xc))));
-  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
+  /* 0xc-byte buckets: the row at `bucket_index` holds the head of a singly linked list. */
+  node = (uint32_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((list_base + bucket_index * 0xc))))));
+  node_next = ((uint32_t *)igi_ptr((uintptr_t)(*node)));
   while( true ) {
-    if (uintPtr2 == (uint32_t *)0x0) {
+    if (node_next == (uint32_t *)0x0) {
       return (Sound *)((uint32_t *)0x0);
     }
-    if (uintPtr1[3] == key2) break;
-    uintPtr1 = uintPtr2;
-    uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
+    /* The key sits in the node's fourth word; retail compares it before advancing. */
+    if (node[3] == (uint32_t)search_key) break;
+    node = node_next;
+    node_next = ((uint32_t *)igi_ptr((uintptr_t)(*node_next)));
   }
-  return (Sound *)(uintPtr1);
+  return ((Sound *)igi_ptr((uintptr_t)((node))));
 
 }

@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -18,6 +18,7 @@
 uint32_t SubLevel_Create(int32_t text)
 {
   rt_native_method_enter(0x004886F0u, "SubLevel_Create", 1u, (uint64_t)(uint32_t)(text));
-  *((uint8_t *)igi_ptr((uintptr_t)((text + 0x20)))) = 0;
-  return 0;
+  /* Retail: mov eax,[esp+4]; mov byte [eax+0x20],0; ret. */
+  *((uint8_t *)igi_ptr((uintptr_t)(text + 0x20))) = 0;
+  return (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((igi_ptr((uintptr_t)text))))));
 }

@@ -1,0 +1,72 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00503B60": {
+   "addr": "0x00503B60",
+   "blocks": [
+    {
+     "addr": "0x00503B60",
+     "bytes": 39,
+     "last": "ret",
+     "n_instr": 15,
+     "succ": []
+    }
+   ],
+   "body_sha256": "a9d73c165cea123f477e74686b144ef74b08cf2f9a3e41b1b1412cab6368fc72",
+   "calls": [
+    "0x00503B6E",
+    "0x00503B7D"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "simpointobj",
+   "n_instr": 15,
+   "size": 39,
+   "symbol": "SimpointObj_Create"
+  },
+  "0x00503B90": {
+   "addr": "0x00503B90",
+   "blocks": [
+    {
+     "addr": "0x00503B90",
+     "bytes": 23,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "body_sha256": "b1e2c7c2e30ea63d012d78df6aea081877826e08672f783ced767934a81b4987",
+   "calls": [
+    "0x00503B9E"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "simpointobj",
+   "n_instr": 8,
+   "size": 23,
+   "symbol": "SimpointObj_Delete"
+  },
+  "0x00503BF0": {
+   "addr": "0x00503BF0",
+   "blocks": [
+    {
+     "addr": "0x00503BF0",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "0c42ebd44cfe304aece4c83d808cca4f7af6f584bece2b8b598728e4b081c4f9",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "simpointobj",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "SimpointObj_GetType"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "simpointobj",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

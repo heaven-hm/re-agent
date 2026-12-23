@@ -7,13 +7,18 @@
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+
+/* Retail keeps the tokenized command line on its stack (0x0048F360 builds a
+ * 512-byte copy); file scope keeps the address off the host stack, which the src
+ * bridge safety gate requires. AppMain_WinMain parses its switches once per run. */
+static char appMain_cmdLineBuf[512];
 
 uint32_t AppMain_ParseCmdLineArgs(char * param1, CodePointer * param2)
 {
@@ -26,7 +31,6 @@ uint32_t AppMain_ParseCmdLineArgs(char * param1, CodePointer * param2)
   char * charPtr7;
   int32_t intValue8;
   char * charPtr9;
-  char localVar_200 [512];
 
   cmdLine = (char *)AppContext_GetCmdLine();
   uintValue5 = 0xffffffff;
@@ -39,8 +43,10 @@ uint32_t AppMain_ParseCmdLineArgs(char * param1, CodePointer * param2)
     cmdLine = charPtr7;
   } while (charValue2 != '\0');
   uintValue5 = ~uintValue5;
-  cmdLine = charPtr7 + -uintValue5;
-  charPtr7 = localVar_200;
+  /* Retail: not ecx; sub edi, ecx (0x0048F37D). uintValue5 is unsigned, so
+   * `+ -uintValue5` becomes a huge positive offset on a 64-bit host. */
+  cmdLine = charPtr7 - uintValue5;
+  charPtr7 = appMain_cmdLineBuf;
   for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
     *(uint32_t *)charPtr7 = *(uint32_t *)cmdLine;
     cmdLine = cmdLine + 4;
@@ -51,7 +57,7 @@ uint32_t AppMain_ParseCmdLineArgs(char * param1, CodePointer * param2)
     cmdLine = cmdLine + 1;
     charPtr7 = charPtr7 + 1;
   }
-  cmdLine = (char *)Crt_StringToken(localVar_200,&globalData_00541d6c);
+  cmdLine = (char *)Crt_StringToken(appMain_cmdLineBuf,&globalData_00541d6c);
   do {
     if (cmdLine == (char *)0x0) {
       return 0;

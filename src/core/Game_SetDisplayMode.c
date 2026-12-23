@@ -7,7 +7,7 @@
  * Evidence  : CFG gate FAIL, structural score 0.6, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -62,7 +62,7 @@ void Game_SetDisplayMode(void)
     charPtr3 = charPtr9;
   } while (charValue1 != '\0');
   uintValue6 = ~uintValue6;
-  charPtr3 = charPtr9 + -uintValue6;
+  charPtr3 = charPtr9 - uintValue6;
   charPtr9 = localVar_80;
   for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
     *(uint32_t *)charPtr9 = *(uint32_t *)charPtr3;
@@ -88,7 +88,7 @@ void Game_SetDisplayMode(void)
     charPtr4 = charPtr3;
   } while (charValue1 != '\0');
   uintValue6 = ~uintValue6;
-  charPtr3 = charPtr3 + -uintValue6;
+  charPtr3 = charPtr3 - uintValue6;
   charPtr9 = localVar_100;
   for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
     *(uint32_t *)charPtr9 = *(uint32_t *)charPtr3;

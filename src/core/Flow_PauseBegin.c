@@ -7,21 +7,23 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
+#include "../us_guest_types.h"
 
 void Flow_PauseBegin(void)
 {
   rt_native_method_enter(0x004028D0u, "Flow_PauseBegin", 0u);
-  if (globalData_00567c80 == 0) {
-    globalData_00567c78 = Timer_GetMs();
+  int32_t *pauseCount = (int32_t *)igi_ptr((uintptr_t)US_FLOW_PAUSE_COUNT_ADDR);
+  int32_t *pauseStart = (int32_t *)igi_ptr((uintptr_t)US_FLOW_PAUSE_START_ADDR);
+  if (*pauseCount == 0) {
+    *pauseStart = Timer_GetMs();
   }
-  globalData_00567c80 = globalData_00567c80 + 1;
+  *pauseCount = *pauseCount + 1;
   return;
-
 }

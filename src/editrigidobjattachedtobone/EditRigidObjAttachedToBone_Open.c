@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -21,11 +21,11 @@ void EditRigidObjAttachedToBone_Open(void)
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
-  uint8_t localVar_138 [240];
-  uint8_t localVar_48 [12];
-  uint8_t localVar_3c [40];
-  uint8_t localVar_14 [4];
-  uint8_t localVar_10 [16];
+  uint8_t param_name_buffer [240];
+  uint8_t default_position [12];
+  uint8_t default_rotation [40];
+  uint8_t default_int [4];
+  uint8_t default_string [16];
 
   type = RigidDynCubeObj_GetType(0,0);
   type = TaskType_New(string_EditRigidObjAttachedToBone_0054e6ec,0x138,type);
@@ -39,13 +39,13 @@ void EditRigidObjAttachedToBone_Open(void)
   TaskType_SetHandler(globalData_00ba8084,type);
   globalData_00ba8080 = ParamTable_New((int)(4));
   type = Param_Real32x3(7,0);
-  ParamTable_Add(globalData_00ba8080,localVar_138,localVar_48,type);
+  ParamTable_Add(globalData_00ba8080,param_name_buffer,default_position,type);
   type = Param_Real32x9(7,0);
-  ParamTable_Add(globalData_00ba8080,localVar_138,localVar_3c,type);
+  ParamTable_Add(globalData_00ba8080,param_name_buffer,default_rotation,type);
   type = Param_Int32(7,0);
-  ParamTable_Add(globalData_00ba8080,localVar_138,localVar_14,type);
+  ParamTable_Add(globalData_00ba8080,param_name_buffer,default_int,type);
   type = Param_String16(7,0);
-  ParamTable_Add(globalData_00ba8080,localVar_138,localVar_10,type);
+  ParamTable_Add(globalData_00ba8080,param_name_buffer,default_string,type);
   return;
 
 }

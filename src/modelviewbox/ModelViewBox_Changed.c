@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -22,7 +22,7 @@ void ModelViewBox_Changed(ModelViewBox * modelViewBox, void * dataPtr)
   uint32_t changedEvent;
   uint32_t type;
   uint32_t find;
-  int32_t intValue4;
+  int32_t cube_task;
 
   globalData_00b818ac = 0x3f000000;
   globalData_00b818b0 = 0x3f000000;
@@ -33,17 +33,17 @@ void ModelViewBox_Changed(ModelViewBox * modelViewBox, void * dataPtr)
   find = VirModel_Find((const char *)(uintptr_t)(string_minefield_0053b868));
   *(uint32_t *)(moveValue + 0xc0) = find;
   find = RigidDynCubeObj_GetType(0);
-  intValue4 = Task_New(moveValue,find);
-  *(uint32_t *)(intValue4 + 0x20) = 0;
-  *(uint32_t *)(intValue4 + 0x28) = 0;
-  *(uint32_t *)(intValue4 + 0x30) = 0;
-  *(uint32_t *)(intValue4 + 0x24) = 0;
-  *(uint32_t *)(intValue4 + 0x2c) = 0;
-  *(uint32_t *)(intValue4 + 0x34) = 0;
+  cube_task = Task_New(moveValue,find);
+  *(uint32_t *)(cube_task + 0x20) = 0;
+  *(uint32_t *)(cube_task + 0x28) = 0;
+  *(uint32_t *)(cube_task + 0x30) = 0;
+  *(uint32_t *)(cube_task + 0x24) = 0;
+  *(uint32_t *)(cube_task + 0x2c) = 0;
+  *(uint32_t *)(cube_task + 0x34) = 0;
   RigidDynCubeObj_Init
-            (*(uint32_t *)(moveValue + 0x58),intValue4,*(uint32_t *)(moveValue + 0xc0));
-  DynCube_ListAdd((Terrain *)(uintptr_t)(*(uint32_t *)(moveValue + 0x58)), (DynCubeObj *)(uintptr_t)(intValue4), (int)(1));
-  *(int32_t *)(moveValue + 0xc4) = intValue4;
+            (*(uint32_t *)(moveValue + 0x58),cube_task,*(uint32_t *)(moveValue + 0xc0));
+  DynCube_ListAdd((Terrain *)(uintptr_t)(*(uint32_t *)(moveValue + 0x58)), (DynCubeObj *)(uintptr_t)(cube_task), (int)(1));
+  *(int32_t *)(moveValue + 0xc4) = cube_task;
   return;
 
 }

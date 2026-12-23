@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -15,15 +15,16 @@
  */
 #include "script.h"
 
+#define PARAM_REAL32X3_WORDS 3
+
 void ParamReal32x3_Copy(uint32_t * vector, uint32_t ** dst)
 {
   rt_native_method_enter(0x004EFB60u, "ParamReal32x3_Copy", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vector)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)));
   uint32_t *source = (uint32_t *)igi_ptr((uintptr_t)(vector));
-  uint32_t *destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
-  uint32_t *target = (uint32_t *)igi_ptr((uintptr_t)(*destination));
-  for (int32_t index = 0; index < 3; index++) {
+  /* dst is a guest slot holding the guest address of the destination. */
+  uint32_t *slot = (uint32_t *)igi_ptr((uintptr_t)(dst));
+  uint32_t *target = (uint32_t *)igi_ptr((uintptr_t)(*slot));
+  for (int32_t index = 0; index < PARAM_REAL32X3_WORDS; index++) {
     target[index] = source[index];
   }
-  return;
-
 }

@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -79,7 +79,7 @@ label_004bb099:
     bytePtr3 = bytePtr9;
   } while (byteValue1 != 0);
   uintValue6 = ~uintValue6;
-  bytePtr3 = bytePtr9 + -uintValue6;
+  bytePtr3 = bytePtr9 - uintValue6;
   bytePtr9 = ((uint8_t *)igi_ptr((uintptr_t)((alloc + 2))));
   for (uintValue7 = uintValue6 >> 2; uintValue7 != 0; uintValue7 = uintValue7 - 1) {
     *((uint32_t *)igi_ptr((uintptr_t)(bytePtr9))) = *((uint32_t *)igi_ptr((uintptr_t)(bytePtr3)));

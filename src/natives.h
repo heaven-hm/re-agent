@@ -1582,7 +1582,7 @@ uint32_t Error_SetExitHandler();
 uint32_t Error_SetHandler();
 uint32_t Error_SetMessageBoxHandler();
 void Error_SetUnusedFlag(int intValue);
-void Error_SetUnusedHandler(void * dataPtr);
+uint32_t Error_SetUnusedHandler(void * dataPtr);
 void Error_Show(const char * fmt, ...);
 void ExplodeMagicObj_Close(void);
 void ExplodeMagicObj_Create(ExplodeMagicObj * explodeMagicObj, ExplodeCreateArg * explodeCreateArg);
@@ -5738,6 +5738,29 @@ void crt_splitpath(const char * text, char * text2, char * dir, char * text3, ch
 char * crt_strlwr();
 char * crt_strncat();
 void crt_swap(char * text, char * text2, unsigned uintValue);
+/* Host/C-runtime boundary reached by an active native body (runtime/src/src_win32_bridge.c).
+ * Declared here because the strict gate's tree check resolves a call against src/natives.h
+ * and its static inlines, and the Win32 shim signatures in src/win32.h are not enough. */
+uint32_t Sleep(uint32_t milliseconds);
+uint32_t DestroyWindow(void *window_handle);
+#if defined(__APPLE__)
+/* macOS <stdio.h> reaches sprintf through its fortify macro (__builtin___sprintf_chk), so a
+ * plain redeclaration of that name cannot compile there; the undef restores the identifier
+ * the guest body calls through, which is the same libc function. tools/generate_sources.py
+ * emits this guard with the declaration so a regeneration keeps both. */
+#undef sprintf
+#endif
+int sprintf(char *destination, const char *format, ...);
+
+/* Calls through a guest address from a recovered body (runtime/src/main.c). */
+uint32_t igi_call_guest(uint32_t guest_address, uint32_t argument_count,
+                        const uint32_t *argument_words);
+uint32_t igi_call_guest_last_kind(void);
+
+/* Guest x87 control-word accessors (runtime/src/main.c). */
+uint32_t igi_x87_control(void);
+void igi_x87_set_control(uint32_t control);
+
 #ifdef __cplusplus
 }
 #endif

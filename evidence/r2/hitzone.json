@@ -1,0 +1,88 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00427F30": {
+   "addr": "0x00427F30",
+   "blocks": [
+    {
+     "addr": "0x00427F30",
+     "bytes": 22,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d12d74dd45eb7ef7fa8ab2f1ce1b126aa4631de04bc3ebb39410aea3de6b79ab",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "hitzone",
+   "n_instr": 6,
+   "size": 22,
+   "symbol": "HitZone_Create"
+  },
+  "0x00427F80": {
+   "addr": "0x00427F80",
+   "blocks": [
+    {
+     "addr": "0x00427F80",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "9d6f12bf273711b610bab89b262688985b8bf2552ac65d2baf728f2a836df783",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "hitzone",
+   "n_instr": 3,
+   "size": 11,
+   "symbol": "HitZone_GetArgSize"
+  },
+  "0x00427F90": {
+   "addr": "0x00427F90",
+   "blocks": [
+    {
+     "addr": "0x00427F90",
+     "bytes": 31,
+     "last": "ret",
+     "n_instr": 12,
+     "succ": []
+    }
+   ],
+   "body_sha256": "25aae12b003a1e6d55d51faf21e183da4a50a1d1f191837f3e5c8d9f83292c0d",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "hitzone",
+   "n_instr": 12,
+   "size": 31,
+   "symbol": "HitZone_ClearHit"
+  },
+  "0x00427FB0": {
+   "addr": "0x00427FB0",
+   "blocks": [
+    {
+     "addr": "0x00427FB0",
+     "bytes": 14,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "e9b71c8e2dec67af5f2c6d325e9e739fc9c61e39dfe4586c83b5c96a42589619",
+   "calls": [
+    "0x00427FB7"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "hitzone",
+   "n_instr": 5,
+   "size": 14,
+   "symbol": "HitZone_Close"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "hitzone",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

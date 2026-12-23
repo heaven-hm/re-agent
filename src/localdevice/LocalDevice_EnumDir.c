@@ -7,7 +7,7 @@
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -46,7 +46,7 @@ uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param
     charPtr6 = name;
   } while (charValue1 != '\0');
   uintValue3 = ~uintValue3;
-  charPtr6 = name + -uintValue3;
+  charPtr6 = name - uintValue3;
   name = acStack_104;
   for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)name = *(uint32_t *)charPtr6;
@@ -91,7 +91,7 @@ uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param
       charValue1 = *charPtr6;
       charPtr6 = charPtr10;
     } while (charValue1 != '\0');
-    name = name + -uintValue3;
+    name = name - uintValue3;
     charPtr10 = charPtr10 + -1;
     for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
       *(uint32_t *)charPtr10 = *(uint32_t *)name;
@@ -126,7 +126,7 @@ uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param
     charValue1 = *name;
     name = charPtr8;
   } while (charValue1 != '\0');
-  name = charPtr10 + -uintValue3;
+  name = charPtr10 - uintValue3;
   charPtr10 = charPtr8 + -1;
   for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr10 = *(uint32_t *)name;
@@ -152,7 +152,7 @@ uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param
       name = charPtr10;
     } while (charValue1 != '\0');
     uintValue3 = ~uintValue3;
-    name = charPtr10 + -uintValue3;
+    name = charPtr10 - uintValue3;
     charPtr10 = acStack_348;
     for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
       *(uint32_t *)charPtr10 = *(uint32_t *)name;
@@ -185,7 +185,7 @@ uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param
       charValue1 = *name;
       name = charPtr8;
     } while (charValue1 != '\0');
-    name = charPtr10 + -uintValue3;
+    name = charPtr10 - uintValue3;
     charPtr10 = charPtr8 + -1;
     for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
       *(uint32_t *)charPtr10 = *(uint32_t *)name;
@@ -218,7 +218,7 @@ uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param
       charValue1 = *name;
       name = charPtr8;
     } while (charValue1 != '\0');
-    name = charPtr10 + -uintValue3;
+    name = charPtr10 - uintValue3;
     charPtr10 = charPtr8 + -1;
     for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
       *(uint32_t *)charPtr10 = *(uint32_t *)name;
@@ -251,7 +251,7 @@ uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param
       charValue1 = *name;
       name = charPtr10;
     } while (charValue1 != '\0');
-    pCVar7 = pCVar9 + -uintValue3;
+    pCVar7 = pCVar9 - uintValue3;
     name = charPtr10 + -1;
     for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
       *(uint32_t *)name = *(uint32_t *)pCVar7;
@@ -281,7 +281,7 @@ uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param
         name = charPtr10;
       } while (charValue1 != '\0');
       uintValue3 = ~uintValue3;
-      name = charPtr10 + -uintValue3;
+      name = charPtr10 - uintValue3;
       charPtr10 = acStack_348;
       for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
         *(uint32_t *)charPtr10 = *(uint32_t *)name;
@@ -314,7 +314,7 @@ uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param
         charValue1 = *name;
         name = charPtr8;
       } while (charValue1 != '\0');
-      name = charPtr10 + -uintValue3;
+      name = charPtr10 - uintValue3;
       charPtr10 = charPtr8 + -1;
       for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
         *(uint32_t *)charPtr10 = *(uint32_t *)name;
@@ -347,7 +347,7 @@ uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param
         charValue1 = *name;
         name = charPtr8;
       } while (charValue1 != '\0');
-      name = charPtr10 + -uintValue3;
+      name = charPtr10 - uintValue3;
       charPtr10 = charPtr8 + -1;
       for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
         *(uint32_t *)charPtr10 = *(uint32_t *)name;
@@ -380,7 +380,7 @@ uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param
         charValue1 = *name;
         name = charPtr10;
       } while (charValue1 != '\0');
-      pCVar7 = pCVar9 + -uintValue3;
+      pCVar7 = pCVar9 - uintValue3;
       name = charPtr10 + -1;
       for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
         *(uint32_t *)name = *(uint32_t *)pCVar7;

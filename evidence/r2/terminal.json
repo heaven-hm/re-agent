@@ -1,0 +1,145 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00443A00": {
+   "addr": "0x00443A00",
+   "blocks": [
+    {
+     "addr": "0x00443A00",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "3785001e01d9c8fb70b401f98d084b22dfbe2e3046f79d77edf7ba91b06a3f16",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "terminal",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "Terminal_GetParamsHandler"
+  },
+  "0x00443D70": {
+   "addr": "0x00443D70",
+   "blocks": [
+    {
+     "addr": "0x00443D70",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "874de0290d0792921fe1e07b75a036f19bb65fc5e8e2c62bb2fb9441080c9879",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "terminal",
+   "n_instr": 3,
+   "size": 11,
+   "symbol": "Terminal_GetUseKind"
+  },
+  "0x00443D80": {
+   "addr": "0x00443D80",
+   "blocks": [
+    {
+     "addr": "0x00443D80",
+     "bytes": 27,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d9dfee4ebde297ba3ea64c2ff85b51565e115ee7b21783a4d2542f9ff79d3b59",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "terminal",
+   "n_instr": 6,
+   "size": 27,
+   "symbol": "Terminal_Use"
+  },
+  "0x00443DA0": {
+   "addr": "0x00443DA0",
+   "blocks": [
+    {
+     "addr": "0x00443DA0",
+     "bytes": 23,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "body_sha256": "80361e126d4cb00193164e9705e3db638ce1c6767970c9a4735054ed67bf6114",
+   "calls": [
+    "0x00443DAE"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "terminal",
+   "n_instr": 8,
+   "size": 23,
+   "symbol": "Terminal_DrawIcon"
+  },
+  "0x00443E80": {
+   "addr": "0x00443E80",
+   "blocks": [
+    {
+     "addr": "0x00443E80",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "de1e560ecb244470013b6b394b4c6be5a0628a89f8d5aa24c7adbd9b8e849ab3",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "terminal",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "Terminal_GetType"
+  },
+  "0x00443E90": {
+   "addr": "0x00443E90",
+   "blocks": [
+    {
+     "addr": "0x00443E90",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "bcb843586101c000ec49e83e30656bc9f7593a8f7c09579f07ae06455deaf81f",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "terminal",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Terminal_GetParams"
+  },
+  "0x00443EA0": {
+   "addr": "0x00443EA0",
+   "blocks": [
+    {
+     "addr": "0x00443EA0",
+     "bytes": 34,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "body_sha256": "f2469226d7858944ba735e13331b220637cdfbb891cc696dc06ef3f564f46214",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "terminal",
+   "n_instr": 8,
+   "size": 34,
+   "symbol": "Terminal_SetHacked"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "terminal",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -90,7 +90,7 @@ char Movie_InitVideo(Movie * movie)
       charPtr8 = charPtr11;
     } while (charValue1 != '\0');
     uintValue3 = ~uintValue3;
-    charPtr8 = charPtr11 + -uintValue3;
+    charPtr8 = charPtr11 - uintValue3;
     charPtr11 = localVar_480;
     for (uintValue6 = uintValue3 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
       *(uint32_t *)charPtr11 = *(uint32_t *)charPtr8;
@@ -113,7 +113,7 @@ char Movie_InitVideo(Movie * movie)
       charPtr8 = charPtr11;
     } while (charValue1 != '\0');
     uintValue3 = ~uintValue3;
-    charPtr8 = charPtr11 + -uintValue3;
+    charPtr8 = charPtr11 - uintValue3;
     charPtr11 = localVar_500;
     for (uintValue6 = uintValue3 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
       *(uint32_t *)charPtr11 = *(uint32_t *)charPtr8;

@@ -121,3 +121,91 @@ These artifacts are visible in the sources and are expected:
 
 Every table above is derived from files that the tools regenerate. See
 [VERIFY.md](VERIFY.md) for commands and expected output.
+
+## 9. Independent decompiler cross-check
+
+A second decompiler is used as a spot check on the recovered C, so a single tool's
+modelling choice cannot silently become the source of truth. The check is static: it
+compares the retail instruction stream with the `src/` body and does not replace the
+Unicorn differential run.
+
+| Property | Value |
+| --- | --- |
+| Tool | Kuna 1.1023 |
+| Target | `IGI.EXE`, US retail v1.0 |
+| SHA-256 | `dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01` |
+| Function | `Str_ToUpper` @ `0x00517580` |
+| Extent | 32 bytes, 16 instructions (`0x00517580..0x005175A0`) |
+| Result | Source matches retail semantics |
+
+Retail disassembly:
+
+```asm
+0x517580  8b4c2404   MOV  ECX, dword ptr [ESP + 0x4]
+0x517584  8a01       MOV  AL, byte ptr [ECX]
+0x517586  84c0       TEST AL, AL
+0x517588  7414       JZ   0x51759e
+0x51758a  3c61       CMP  AL, 0x61
+0x51758c  7c08       JL   0x517596
+0x51758e  3c7a       CMP  AL, 0x7a
+0x517590  7f04       JG   0x517596
+0x517592  2c20       SUB  AL, 0x20
+0x517594  8801       MOV  byte ptr [ECX], AL
+0x517596  8a4101     MOV  AL, byte ptr [ECX + 0x1]
+0x517599  41         INC  ECX
+0x51759a  84c0       TEST AL, AL
+0x51759c  75ec       JNZ  0x51758a
+0x51759e  c3         RET
+0x51759f  90         NOP
+```
+
+What this fixes about the recovered behaviour:
+
+- `JL`/`JG` are **signed** compares, so bytes `0x80..0xFF` (negative as `int8_t`) are
+  never folded. `src/misc/Str_ToUpper.c` uses `int8_t character`, which matches.
+- The fold is `SUB AL, 0x20` (`+0xE0` mod 256), not a table lookup or `toupper()`.
+- Only `AL` is written on return; the terminating NUL is in `AL`, and the upper 24 bits
+  of `EAX` stay caller-owned. The dedicated test passes `ret_mask=0xFF` for this reason.
+- The `NOP` after `RET` is padding and belongs to no call path.
+
+Reproduce:
+
+```sh
+kuna decompile IGI.EXE 0x00517580 --addr
+kuna disassemble IGI.EXE 0x00517580 --addr
+```
+
+Status: static cross-check **agrees**, and the runtime differential confirms it.
+
+`Str_ToUpper` is an active native hook. `build/gen/active_src_files.txt` lists
+`src/misc/Str_ToUpper.c`, and a headless instrumented engine run
+(`IGI_HEADLESS=1 IGI_NO_HOST_INPUT=1 IGI_NATIVE_STATS=1 build/igi1 <game-dir>`)
+reports `hook_registered=true, hook_entered=28, returned_ok=28, native_failed=0`
+for `0x00517580`. `tests/native/test_Str_ToUpper.py` therefore executes rather than
+skipping: 20 cases, each compared with the retail x86 in the Unicorn oracle
+(`oracle_ok=20`), covering empty input, single bytes, mixed case, both case
+alphabets, the ASCII guard's neighbours, high bytes `0x80..0xFF`, UTF-8, embedded
+NUL and every non-NUL byte value.
+
+An earlier revision of this section said the test reported **SKIPPED** because
+`Str_ToUpper` was "in `tools/us_verified_catalog.txt` and not in the active
+`tools/us_verified_native_batch.txt` table". Both halves of that were wrong:
+`us_verified_native_batch.txt` does not define the runtime table (the generated
+`build/gen/active_src_files.txt` does), and `gen_src_bridge.py` reads the catalog
+and the batch manifest as one verified set, so a catalog entry is activated like a
+batch entry. Both manifest labels are provenance, not activation state.
+
+`Alias_Clear @ 0x004B12D0` (`src/misc/Alias_Clear.c`) is in the same position:
+active, `hook_registered=true, hook_entered=1, returned_ok=1`, and
+`tests/native/test_Alias_Clear.py` seeds the whole `0x1280`-byte alias table with a
+sentinel, compares it with retail through the Unicorn oracle (`oracle_ok=1`) and
+additionally asserts that exactly one word per `0x94`-byte entry was cleared.
+
+Neither address is blocked by the source gate: `symbols/symbols.tsv` records
+`gate=PASS, confidence=5/6, verification=callgraph` for both, which is what
+`tools/gen_src_bridge.py` requires for activation. Their `origin` column is
+`reference-placeholder-resolution`, which labels how the name was resolved, not
+whether the function was accepted. The `gate` column is itself an external
+build-time artifact that this repository cannot recompute (see §3a of
+`docs/STRICT_VERIFY_GATE.md`); the retail evidence for these two entries comes from
+the differential tests above, not from that column.

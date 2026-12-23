@@ -1,12 +1,20 @@
 """Strict native execution mode tests (ORIGINAL / HYBRID / NATIVE)."""
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import time
 from pathlib import Path
 
 from tests.emu import Emu, find_igi1_binary, find_retail_exe, verify_retail_sha256
+
+ROOT = Path(__file__).resolve().parent.parent
+import pytest
+
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 # Registered active C11 hook, unregistered guest function, hand-native hook.
 ACTIVE_HOOK = 0x00489610      # AIDetection_GetEvent0
@@ -119,12 +127,84 @@ def test_no_guest_game_function_runs_in_native_mode(tmp_path: Path) -> None:
         assert "guest x86 call" not in text
 
 
+STRICT_NATIVE_STATUS_REL = Path("tools") / "strict_native_status.txt"
+
+
+def read_strict_native_status() -> dict[str, str]:
+    """The recorded front of strict-native boot: what the build does, in the protocol's word.
+
+    The assertions below read this record rather than a sentence in this file. A test whose
+    expectation lives only in its own docstring can keep asserting a milestone nobody
+    achieved -- which is what happened here: the entry point has been refused by the bridge
+    at `abi`/`uses-x87` since before `2e8c03b48`, while this test went on claiming one C11
+    call and a frontier one step further. Moving the frontier now means moving
+    `tools/strict_native_status.txt` and the test together, or the gate fails.
+    """
+    path = ROOT / STRICT_NATIVE_STATUS_REL
+    record: dict[str, str] = {}
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        key, _, value = line.partition(":")
+        record[key.strip()] = value.strip()
+    return record
+
+
+def test_the_strict_native_status_record_describes_a_refused_frontier() -> None:
+    """The record itself: a status, a frontier, and a named blocker with what would clear it."""
+    record = read_strict_native_status()
+    assert record["status"] in {"ACHIEVED", "NOT ACHIEVED"}, record
+    if record["status"] == "NOT ACHIEVED":
+        assert record["frontier_symbol"] and record["frontier_address"].startswith("0x")
+        assert record["blocking_stage"] and record["blocking_reason"]
+        assert record["blocking_evidence"], "a blocker without its instruction evidence is a claim"
+        assert record["cleared_when"], "a blocker with no clearing condition is a permanent excuse"
+        assert int(record["c11_calls_measured"]) == 0, (
+            "NOT ACHIEVED with calls executed: move the record, do not leave the two disagreeing"
+        )
+    # The record must agree with the build's own rejection list, or it is describing a tree
+    # that no longer exists.
+    rejections = ROOT / "build" / "gen" / "src_native_rejections.json"
+    if rejections.is_file():
+        entries = json.loads(rejections.read_text())
+
+        def walk(node):
+            if isinstance(node, dict):
+                if node.get("function") == record["frontier_symbol"]:
+                    yield node
+                for value in node.values():
+                    yield from walk(value)
+            elif isinstance(node, list):
+                for value in node:
+                    yield from walk(value)
+
+        matching = list(walk(entries))
+        if record["status"] == "NOT ACHIEVED":
+            assert matching, (
+                f"{record['frontier_symbol']} is recorded as the blocker but is not in the "
+                "build's rejection list, so the record is stale"
+            )
+            assert matching[0]["stage"] == record["blocking_stage"], matching[0]
+            assert matching[0]["primary_reason"] == record["blocking_reason"], matching[0]
+
+
 def test_native_mode_boot_terminates_with_diagnostic(tmp_path: Path) -> None:
-    """A real headless boot stops at the first unregistered game function."""
+    """A real headless boot stops at the blocker `tools/strict_native_status.txt` names.
+
+    Strict-native boot is **not achieved** in this tree: the entry point is refused by the
+    bridge at `abi`/`uses-x87` and native mode executes zero C11 calls. This test asserts the
+    measurement, not the ambition -- every expectation comes from the record, so the record
+    and the build cannot drift apart without the gate failing.
+    """
+    record = read_strict_native_status()
     exe = find_retail_exe()
     verify_retail_sha256(exe)
     cfg = tmp_path / "boot.ini"
-    cfg.write_text("[execution]\nmode = native\n[logging]\nenabled = true\nlevel = info\n")
+    # Guest-call and dispatch logging on: any guest body or guest dispatch on
+    # the way to the blocker would be recorded in stderr.
+    cfg.write_text("[execution]\nmode = native\n[logging]\nenabled = true\nlevel = info\n"
+                   "guest_calls = true\ndispatch = true\n")
     env = dict(os.environ)
     env.update({
         "IGI_CONFIG": str(cfg),
@@ -139,6 +219,19 @@ def test_native_mode_boot_terminates_with_diagnostic(tmp_path: Path) -> None:
                           cwd=tmp_path, env=env, capture_output=True, text=True,
                           timeout=30)
     assert proc.returncode == 1, proc.stderr
-    assert ("native mode: cannot execute Crt_WinMainStartup @ 004A50F5 "
-            "(caller FDFDFD00): no registered native implementation") in proc.stderr
+    assert record["refusal_text"] in proc.stderr, (
+        f"the boot no longer produces the refusal recorded in {STRICT_NATIVE_STATUS_REL}; "
+        "if the frontier moved, move the record in the same change"
+    )
     assert "FATAL: native mode:" in proc.stderr
+    assert ("cannot execute Crt_WinMainStartup @ 004A50F5") not in proc.stderr
+    # Strict-native policy: nothing was *executed* as guest x86 before the blocker. The
+    # dispatcher does log the refusal itself as `-> guest x86 (unregistered)`, which is a
+    # record of declining to dispatch, so only an executed guest call is forbidden here.
+    assert "native execution policy: strict (guest game code forbidden)" in proc.stderr
+    assert "guest x86 call" not in proc.stderr
+    assert "-> guest x86" not in proc.stderr.replace("-> guest x86 (unregistered)", "")
+    # The measured call count, from the record: zero at this head, because the entry point is
+    # refused before any C11 body runs. This line is the one that used to claim one call.
+    assert (f"src C11 execution summary: {record['c11_calls_measured']} calls"
+            in proc.stderr), proc.stderr[-400:]

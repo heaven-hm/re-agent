@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -15,8 +15,10 @@
  */
 #include "sound.h"
 
+#define US_SOUND_LIST_BASE 0x005CA1B8u
+
 uint32_t Sound_Find(uint32_t key1, uint32_t key2)
 {
-  SoundList_Find((SoundList *)(uintptr_t)(&globalData_005ca1b8), (int)(key1), (int)(key2));
+  SoundList_Find((SoundList *)igi_ptr((uintptr_t)US_SOUND_LIST_BASE), (int)(key1), (int)(key2));
   return 0;
 }

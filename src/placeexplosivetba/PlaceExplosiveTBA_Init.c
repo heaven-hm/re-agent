@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -20,9 +20,9 @@ void PlaceExplosiveTBA_Init(void)
   uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
-  uint8_t localVar_2b0 [680];
-  uint8_t localVar_8 [4];
-  uint8_t localVar_4 [4];
+  uint8_t param_name_buffer [680];
+  uint8_t default_real [4];
+  uint8_t default_int [4];
 
   type = GenericTBA_GetType(0,0);
   type = TaskType_New(string_PlaceExplosiveTBA_0053c1e0,0x2b0,type);
@@ -37,9 +37,9 @@ void PlaceExplosiveTBA_Init(void)
   type = GenericTBA_GetParams();
   globalData_0057be8c = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
   type = Param_Real32(7,0);
-  ParamTable_Add(globalData_0057be8c,localVar_2b0,localVar_8,type);
+  ParamTable_Add(globalData_0057be8c,param_name_buffer,default_real,type);
   type = Param_Int32(7,0);
-  ParamTable_Add(globalData_0057be8c,localVar_2b0,localVar_4,type);
+  ParamTable_Add(globalData_0057be8c,param_name_buffer,default_int,type);
   return;
 
 }

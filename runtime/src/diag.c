@@ -7,8 +7,10 @@
  * never change registers, stack or game state.
  *
  * Rules:
- *   - each category is gated by the normal rt_log_cat path (master switch,
- *     severity, category switch, level and filter);
+ *   - each category is gated by the normal logging switches (master switch,
+ *     severity, category switch, level and filter) and bypasses the global
+ *     log_delay throttle used for high-rate call traces, so harness evidence
+ *     is not lost to unrelated C11 trace lines;
  *   - state / grounded / collision lines are emitted only on a value change;
  *   - position/velocity samples obey a configurable interval (sample_hz);
  *   - filter tokens may name a function/address or a diagnostic category.
@@ -201,7 +203,7 @@ static void diag_sample(RtLogCat cat, uint32_t entry, uint32_t entity,
     uint64_t key = diag_key((uint32_t)cat, 0x53u, entry, entity);
     if (!diag_sample_due(key))
         return;
-    rt_log_cat(cat, RT_LOG_INFO,
+    rt_log_cat_now(cat, RT_LOG_INFO,
                "%s: sample entity=%08X pos=%.3f,%.3f,%.3f vel=%.3f,%.3f,%.3f",
                rt_log_cat_name(cat), entity, px, py, pz, vx, vy, vz);
 }
@@ -215,7 +217,7 @@ static void diag_player_mode(RtLogCat cat, uint32_t entry, uint32_t human,
     if (!diag_state_changed(key, mode))
         return;
     uint32_t state = diag_u32(human + 0x2fcu);
-    rt_log_cat(cat, RT_LOG_INFO, "%s: mode entity=%08X mode=%s state=%08X",
+    rt_log_cat_now(cat, RT_LOG_INFO, "%s: mode entity=%08X mode=%s state=%08X",
                rt_log_cat_name(cat), human, name, state);
 }
 
@@ -228,7 +230,7 @@ static void diag_player_stance(RtLogCat cat, uint32_t entry, uint32_t human,
     if (!diag_state_changed(key, stance))
         return;
     uint32_t body = diag_u8(human + 0x33du);
-    rt_log_cat(cat, RT_LOG_INFO, "%s: stance entity=%08X stance=%s body=%u",
+    rt_log_cat_now(cat, RT_LOG_INFO, "%s: stance entity=%08X stance=%s body=%u",
                rt_log_cat_name(cat), human, name, body);
 }
 
@@ -241,7 +243,7 @@ static void diag_grounded(RtLogCat cat, uint32_t entry, uint32_t kind, uint32_t 
     uint64_t key = diag_key((uint32_t)cat, kind, 0u, obj);
     if (!diag_state_changed(key, grounded))
         return;
-    rt_log_cat(cat, RT_LOG_INFO, "%s: grounded entity=%08X grounded=%u contacts=%u flag=%u",
+    rt_log_cat_now(cat, RT_LOG_INFO, "%s: grounded entity=%08X grounded=%u contacts=%u flag=%u",
                rt_log_cat_name(cat), obj, grounded, contacts, flag);
 }
 
@@ -258,13 +260,13 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
     case 0x00410370u: /* HumanPlayer_CreateHandler */
         if (diag_allowed(RT_CAT_PLAYER, entry) && !g_player_created) {
             g_player_created = 1;
-            rt_log_cat(RT_CAT_PLAYER, RT_LOG_INFO, "player: created entity=%08X", a0);
+            rt_log_cat_now(RT_CAT_PLAYER, RT_LOG_INFO, "player: created entity=%08X", a0);
         }
         break;
     case 0x00413770u: /* HumanPlayer_Close */
         if (diag_allowed(RT_CAT_PLAYER, entry) && g_player_created) {
             g_player_created = 0;
-            rt_log_cat(RT_CAT_PLAYER, RT_LOG_INFO, "player: closed");
+            rt_log_cat_now(RT_CAT_PLAYER, RT_LOG_INFO, "player: closed");
         }
         break;
     case 0x004109A0u: { /* HumanPlayer_Update */
@@ -275,7 +277,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
             uint64_t val = ((uint64_t)state << 8) | body;
             uint64_t key = diag_key(RT_CAT_PLAYER, 0x01u, 0u, h);
             if (diag_state_changed(key, val))
-                rt_log_cat(RT_CAT_PLAYER, RT_LOG_INFO,
+                rt_log_cat_now(RT_CAT_PLAYER, RT_LOG_INFO,
                            "player: state entity=%08X state=%08X body=%u", h, state, body);
         }
         diag_sample(RT_CAT_PLAYER, entry, h,
@@ -325,7 +327,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
         uint32_t input = diag_u32(sm + 8u);
         uint64_t key = diag_key(RT_CAT_MOVEMENT, 0x01u, 0u, h);
         if (diag_state_changed(key, input))
-            rt_log_cat(RT_CAT_MOVEMENT, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_MOVEMENT, RT_LOG_INFO,
                        "movement: input entity=%08X input=%08X", h, input);
         break;
     }
@@ -335,7 +337,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
         uint32_t bits = diag_u32(0x0056E1E8u);
         uint64_t key = diag_key(RT_CAT_MOVEMENT, 0x02u, 0u, 0u);
         if (diag_state_changed(key, bits))
-            rt_log_cat(RT_CAT_MOVEMENT, RT_LOG_INFO, "movement: scale value=%.4f",
+            rt_log_cat_now(RT_CAT_MOVEMENT, RT_LOG_INFO, "movement: scale value=%.4f",
                        diag_f32(0x0056E1E8u));
         break;
     }
@@ -344,7 +346,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
             break;
         uint64_t key = diag_key(RT_CAT_MOVEMENT, 0x03u, 0u, a0);
         if (diag_state_changed(key, 1u))
-            rt_log_cat(RT_CAT_MOVEMENT, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_MOVEMENT, RT_LOG_INFO,
                        "movement: move entity=%08X phase=run", a0);
         break;
     }
@@ -353,7 +355,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
             break;
         uint64_t key = diag_key(RT_CAT_MOVEMENT, 0x04u, 0u, a0);
         if (diag_state_changed(key, 1u))
-            rt_log_cat(RT_CAT_MOVEMENT, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_MOVEMENT, RT_LOG_INFO,
                        "movement: move entity=%08X phase=apply target=%08X", a0, a1);
         break;
     }
@@ -377,7 +379,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
             break;
         uint64_t key = diag_key(RT_CAT_PHYSICS, 0x02u, 0u, o);
         if (diag_state_changed(key, k))
-            rt_log_cat(RT_CAT_PHYSICS, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_PHYSICS, RT_LOG_INFO,
                        "physics: friction entity=%08X contact=%u", o, k);
         break;
     }
@@ -387,7 +389,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
             break;
         uint64_t key = diag_key(RT_CAT_PHYSICS, 0x03u, 0u, o);
         if (diag_state_changed(key, k))
-            rt_log_cat(RT_CAT_PHYSICS, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_PHYSICS, RT_LOG_INFO,
                        "physics: impulse entity=%08X contact=%u", o, k);
         break;
     }
@@ -403,7 +405,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
             uint32_t falling = diag_f32(h + 0x66cu) != 0.0 ? 1u : 0u;
             uint64_t key = diag_key(RT_CAT_PHYSICS, 0x05u, 0u, h);
             if (diag_state_changed(key, falling))
-                rt_log_cat(RT_CAT_PHYSICS, RT_LOG_INFO,
+                rt_log_cat_now(RT_CAT_PHYSICS, RT_LOG_INFO,
                            "physics: falling entity=%08X falling=%u", h, falling);
         }
         diag_sample(RT_CAT_PHYSICS, entry, h,
@@ -420,7 +422,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
             break;
         uint64_t key = diag_key(RT_CAT_COLLISION, 0x01u, 0u, o);
         if (diag_state_changed(key, contacts > 0u ? 1u : 0u))
-            rt_log_cat(RT_CAT_COLLISION, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_COLLISION, RT_LOG_INFO,
                        "collision: contacts entity=%08X active=%u contacts=%u",
                        o, contacts > 0u ? 1u : 0u, contacts);
         break;
@@ -434,7 +436,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
         uint32_t active = (contacts > 0u) || (flag != 0u);
         uint64_t key = diag_key(RT_CAT_COLLISION, 0x02u, 0u, o);
         if (diag_state_changed(key, active))
-            rt_log_cat(RT_CAT_COLLISION, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_COLLISION, RT_LOG_INFO,
                        "collision: collide entity=%08X active=%u contacts=%u",
                        o, active, contacts);
         break;
@@ -446,7 +448,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
             break;
         uint64_t key = diag_key(RT_CAT_COLLISION, 0x03u, 0u, o);
         if (diag_state_changed(key, contacts > 0u ? 1u : 0u))
-            rt_log_cat(RT_CAT_COLLISION, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_COLLISION, RT_LOG_INFO,
                        "collision: collide-contacts entity=%08X active=%u contacts=%u",
                        o, contacts > 0u ? 1u : 0u, contacts);
         break;
@@ -457,7 +459,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
         uint64_t key = diag_key(RT_CAT_COLLISION, 0x04u, 0u, a0);
         uint64_t val = diag_key(a1, a2, a3, diag_u32(esp + 20u));
         if (diag_state_changed(key, val))
-            rt_log_cat(RT_CAT_COLLISION, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_COLLISION, RT_LOG_INFO,
                        "collision: line-hit query=%08X args=%08X,%08X,%08X",
                        a0, a1, a2, a3);
         break;
@@ -468,7 +470,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
         uint64_t key = diag_key(RT_CAT_COLLISION, 0x05u, 0u, a0);
         uint64_t val = diag_key(a1, a2, a3, diag_u32(esp + 20u));
         if (diag_state_changed(key, val))
-            rt_log_cat(RT_CAT_COLLISION, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_COLLISION, RT_LOG_INFO,
                        "collision: vertical-hit query=%08X args=%08X,%08X,%08X",
                        a0, a1, a2, a3);
         break;
@@ -481,7 +483,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
         uint64_t key = diag_key(RT_CAT_ANIMATION, 0x01u, 0u, a0);
         uint64_t val = ((uint64_t)a1 << 32) | a2;
         if (diag_state_changed(key, val))
-            rt_log_cat(RT_CAT_ANIMATION, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_ANIMATION, RT_LOG_INFO,
                        "animation: play entity=%08X track=%u item=%u flags=%u",
                        a0, a1, a2, a3);
         break;
@@ -491,7 +493,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
             break;
         uint64_t key = diag_key(RT_CAT_ANIMATION, 0x02u, a0, a1);
         if (diag_state_changed(key, a2))
-            rt_log_cat(RT_CAT_ANIMATION, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_ANIMATION, RT_LOG_INFO,
                        "animation: speed entity=%08X track=%u speed=%.4f",
                        a0, a1, diag_f32(esp + 12u));
         break;
@@ -503,7 +505,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
         uint32_t seek = diag_u8(t + 0x200f4u);
         uint64_t key = diag_key(RT_CAT_ANIMATION, 0x03u, 0u, t);
         if (diag_state_changed(key, seek))
-            rt_log_cat(RT_CAT_ANIMATION, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_ANIMATION, RT_LOG_INFO,
                        "animation: task entity=%08X seek=%u", t, seek);
         break;
     }
@@ -513,7 +515,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
             break;
         uint64_t key = diag_key(RT_CAT_ANIMATION, 0x04u, 0u, o);
         if (diag_state_changed(key, 1u))
-            rt_log_cat(RT_CAT_ANIMATION, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_ANIMATION, RT_LOG_INFO,
                        "animation: bone entity=%08X phase=update", o);
         break;
     }
@@ -524,7 +526,7 @@ void rt_diag_entry(Ctx *c, uint32_t entry, uint32_t esp)
         uint64_t key = diag_key(RT_CAT_ANIMATION, 0x05u, 0u, h);
         uint64_t val = ((uint64_t)a2 << 32) | a1;
         if (diag_state_changed(key, val))
-            rt_log_cat(RT_CAT_ANIMATION, RT_LOG_INFO,
+            rt_log_cat_now(RT_CAT_ANIMATION, RT_LOG_INFO,
                        "animation: play entity=%08X anim=%u loop=%u", h, a1, a2);
         break;
     }

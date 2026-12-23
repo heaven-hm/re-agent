@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 0.929, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -110,7 +110,7 @@ void ComputerObjectives_Draw(ComputerObjectives * computerObjectives)
           charValue1 = *charPtr11;
           charPtr11 = charPtr13;
         } while (charValue1 != '\0');
-        charPtr11 = charPtr14 + -uintValue9;
+        charPtr11 = charPtr14 - uintValue9;
         charPtr14 = charPtr13 + -1;
         for (uintValue10 = uintValue9 >> 2; uintValue10 != 0; uintValue10 = uintValue10 - 1) {
           *(uint32_t *)charPtr14 = *(uint32_t *)charPtr11;

@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "recomp"))
 from analyze import Analyzer  # noqa: E402
 import tick_rate  # noqa: E402
 import abi_analysis  # noqa: E402
+import abi_model as abi_conventions  # noqa: E402  (the local AbiModel instance is `abi_model`)
 
 
 # Functions already replaced by recomp/runtime/tick_rate/HLE/PATCHES/NATIVE.
@@ -260,6 +261,38 @@ def body_only_returns_zero(body: str) -> bool:
     return all(is_zero_expr(r) for r in rets)
 
 
+RET_MASK_HOLDS = "tools/ret_mask_holds.txt"
+RET_MASK_SHRINK_STAGE = "unrecorded-ret-mask-shrink"
+
+
+def ret_mask_decision(ret_type: str, body: str, *, x86_zeros_eax: bool, held: bool,
+                      caller_reads_eax: bool) -> tuple[str, str]:
+    """What may happen to the return-value mask for this body.
+
+    Returns ``(verdict, reason)`` where the verdict is one of:
+
+    ``mask``    keep the full mask -- the signature is void, the body returns a real
+                value, or retail zeroes eax on every return so there is nothing to hide;
+    ``held``    zero the mask because ``tools/ret_mask_holds.txt`` says so, with the
+                measurement that justified it;
+    ``reject``  do not compile this body: it only returns zero, retail does not zero
+                eax, and either a caller reads eax (a misdecompiled return) or nobody
+                has recorded the decision to stop comparing it.
+
+    The body is never allowed to shrink its own comparison: the third verdict is what
+    stopped five AppContext setters from hiding a dropped return value.
+    """
+    if canonical_abi_ctype(ret_type) == "void":
+        return "mask", "declared-void-signature"
+    if not body_only_returns_zero(body) or x86_zeros_eax:
+        return "mask", "body-returns-a-value"
+    if caller_reads_eax:
+        return "reject", "misdecompiled-ret-eax"
+    if held:
+        return "held", "recorded-ret-mask-hold"
+    return "reject", RET_MASK_SHRINK_STAGE
+
+
 def return_mask_for(ctype: str, fn_mask: str, is_inferred_void: bool = False) -> int:
     if is_inferred_void:
         return 0
@@ -310,6 +343,55 @@ def _ctype_is_pointer(ctype: str) -> bool:
     if "*" in t or t in PTR_TYPES:
         return True
     return False
+
+
+# Narrow C parameter types as (slot width, signedness). A callee that reads
+# only the low byte/word of a pushed 32-bit argument is safe when its C
+# signature declares exactly that narrow type: neither side consumes the upper
+# slot bits the ABI classifier is protecting against.
+_NARROW_PARAM_KINDS = {
+    "char": (1, "signed"),          # the project compiles with -fsigned-char
+    "signed char": (1, "signed"),
+    "int8_t": (1, "signed"),
+    "unsigned char": (1, "unsigned"),
+    "uint8_t": (1, "unsigned"),
+    "_Bool": (1, "unsigned"),
+    "bool": (1, "unsigned"),
+    "short": (2, "signed"),
+    "short int": (2, "signed"),
+    "int16_t": (2, "signed"),
+    "unsigned short": (2, "unsigned"),
+    "unsigned short int": (2, "unsigned"),
+    "uint16_t": (2, "unsigned"),
+}
+
+
+def narrow_param_read_is_safe(params: list[tuple[str, str]], offset: int, size: int,
+                              mnemonic: str) -> bool:
+    """Whether a narrow read of a cdecl argument slot matches the C signature.
+
+    `abi_analysis` flags every 1/2-byte read from an incoming stack slot because
+    callers may leave garbage in the upper bits of the pushed 32-bit slot. When
+    the recovered C parameter occupying that slot has the same narrow width,
+    neither implementation consumes those bits, so the read is safe.
+    """
+    if offset < 4 or offset % 4 or size not in (1, 2):
+        return False
+    index = (offset - 4) // 4
+    if index >= len(params):
+        return False
+    ptype = " ".join(
+        params[index][0].replace("const", " ").replace("volatile", " ").split())
+    if "*" in ptype:
+        return False
+    kind = _NARROW_PARAM_KINDS.get(ptype)
+    if kind is None or kind[0] != size:
+        return False
+    if mnemonic == "movsx":
+        return kind[1] == "signed"
+    if mnemonic == "movzx":
+        return kind[1] == "unsigned"
+    return True
 
 
 def _call_arg_spans(body: str, open_idx: int, close_idx: int) -> list[tuple[int, int]]:
@@ -470,6 +552,111 @@ def wrap_guest_pointer_casts(body: str, callee_sigs: dict | None = None, own_par
     return body
 
 
+STORE_TARGET_POINTER_TO_POINTER = re.compile(
+    r"^\*{1,2}\s*\(\s*\(\s*(?:const\s+)?[A-Za-z_]\w*\s*\*\s*\*\s*\)"
+)
+PLAIN_ASSIGNMENT = re.compile(r"(?<![=!<>+\-*/%&|^])=(?![=])")
+
+
+_READ_THROUGH_POINTER_TO_POINTER = re.compile(
+    r"\*\s*(?:\(\s*)*"
+    r"\(\s*(?:(?:const|volatile|unsigned|signed|struct|union|enum)\s+)*"
+    r"[A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*\s*\*+\s*\*\s*\)"
+    r"\s*(?:igi_ptr|guest_addr)\s*\("
+)
+
+
+def body_reads_through_pointer_to_pointer(body: str) -> str | None:
+    """Return the expression when the body reads a guest slot through a `T **` cast.
+
+    This is the read-side mirror of ``guest-store-width``. ``*(uint32_t **)igi_ptr(p)``
+    takes the guest address in slot ``p`` and dereferences it as a *host* pointer: on a
+    64-bit host it reads eight bytes where the guest slot is four, and it treats a guest
+    value as a host address. It compiles, it usually returns something plausible, and the
+    differential cannot see it -- both sides perform the same widened read, so the body
+    stays wrong while the test stays green.
+
+    Scope is deliberately narrow: the cast must be applied *directly* to ``igi_ptr(...)``
+    or ``guest_addr(...)``. The broader form -- a pointer-to-pointer cast over an
+    expression that merely mentions a guest slot -- also matches the retail vtable idiom
+    ``(**(CodePointer **)((*(uint32_t *)igi_ptr(g)) + 0x18))()``, where reading a host
+    function pointer out of a guest slot is this project's deliberate modelling choice and
+    not the mistake. A redundant parenthesis between the dereference and the cast is
+    tolerated, because that is the form the decompiler emits.
+    """
+    match = _READ_THROUGH_POINTER_TO_POINTER.search(body)
+    return match.group(0)[:160] if match else None
+
+
+def takes_function_pointer(body: str, known_names: set[str]) -> str | None:
+    """Return a function name the body mentions bare, i.e. as a value rather than a call.
+
+    Comments and string literals are stripped first: a body that *documents* a call used to
+    be read as taking that function's address, and the native silently left the active set
+    (a comment mentioning `TaskEvent_Free` was rejected at
+    dependency-pruning/takes-func-ptr). A name followed by `(` is a direct call and passes;
+    a bare name in code is a function pointer and is rejected.
+    """
+    code = re.sub(
+        r"/\*.*?\*/|//[^\n]*|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'",
+        " ", body, flags=re.S,
+    )
+    for match in re.finditer(r"\b([A-Za-z_]\w*)\b", code):
+        token = match.group(1)
+        if token not in known_names:
+            continue
+        if not code[match.end():].lstrip().startswith("("):
+            return token
+    return None
+
+
+def body_stores_through_pointer_cast(body: str) -> str | None:
+    """Return the statement when the body *stores* through a pointer-to-pointer cast.
+
+    ``*((int32_t **)igi_ptr(x)) = node;`` assigns through a cast whose pointed-to
+    type is itself a pointer, so the store is a host pointer wide (8 bytes) while
+    the guest slot is 4: it overwrites the neighbouring word with the top half of
+    the host address, which is run-dependent garbage. The retail code stores the
+    32-bit guest address and leaves that word alone.
+
+    The check deliberately looks only at statement *targets* -- a line that begins
+    with the dereference-cast -- so a comparison (``if (*((int32_t **)igi_ptr(x)))
+    != 0``) and a read into an integer (``v = **((int32_t **)igi_ptr(x))``) are not
+    over-reached into: neither stores a host pointer. A 4-byte store through a
+    single-pointer cast and a genuine 8-byte scalar store both pass.
+    """
+    for line in body.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("*"):
+            continue
+        if not STORE_TARGET_POINTER_TO_POINTER.match(stripped):
+            continue
+        if PLAIN_ASSIGNMENT.search(stripped):
+            return stripped[:160]
+    return None
+
+
+_POINTER_CAST = re.compile(
+    r"\(\s*(?:(?:const|volatile|unsigned|signed|struct|union|enum)\s+)*"
+    r"[A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*\s*\*+\s*\)"
+)
+
+
+def body_has_multi_level_deref(body: str) -> bool:
+    """True when the body dereferences through two pointer levels.
+
+    ``(T *)`` and ``(T **)`` spell a pointer as a *type* inside a cast; they are
+    not dereferences. Those casts are removed first, so a guest 32-bit address
+    passed as a pointer-to-pointer parameter -- the shape retail executes, e.g.
+    ``TaskRef_Remove((Task **)(uintptr_t)(self->refs[index]))`` -- no longer looks
+    like a host-width nested dereference, while a real ``**name`` or
+    ``**(uint32_t **)x`` is still detected. A cast that is *stored through*
+    (``*((int32_t **)igi_ptr(x)) = node``) is a store-width defect and is caught
+    separately by ``body_stores_through_pointer_cast``.
+    """
+    return re.search(r"\*\s*\*", _POINTER_CAST.sub("()", body)) is not None
+
+
 def body_has_indirect_call(body: str) -> bool:
     """True when `body` contains a call through an expression, like
     `(*fn)(args)` or `(*(CodePointer *)(expr))(args)`.
@@ -519,24 +706,32 @@ def parse_src_signature(path: Path):
     txt = path.read_text()
     inc = txt.find("#include ")
     if inc < 0:
-        return None
+        return None, "no #include line, so the declaration region cannot be located"
     code_lines = txt[inc:].splitlines()
     while code_lines and (not code_lines[0].strip() or code_lines[0].lstrip().startswith("#")):
         code_lines.pop(0)
     code = "\n".join(code_lines).strip()
     brace = code.find("\n{")
     if brace < 0:
-        return None
+        return None, "no declaration followed by a body brace"
     head = code[:brace].strip()
     # IGI-RE signature adapters place a local raw-implementation prototype
     # before the public typed definition.  Take the last top-level declaration
     # before the body so the wrapper is parsed as the function signature.
     decl_end = head.rfind(";")
     def_line = head[decl_end + 1:].strip() if decl_end >= 0 else head
+    # A calling-convention marker is a property of the retail function, declared once in
+    # `symbols/symbols.tsv`, so a generated body that repeats it must not make the file unparsed.
+    # Tolerating and discarding the token here keeps the convention in one place and keeps the
+    # declaration regex from meeting a keyword it does not describe.
+    def_line = re.sub(r"^(?:__stdcall|__cdecl|WINAPI|APIENTRY|CALLBACK)\s+", "", def_line)
     body = code[brace + 1 :]
     m = re.match(r"^(?P<ret>.+?)\s+(?P<name>[A-Za-z_]\w*)\s*\((?P<params>.*)\)$", def_line)
     if not m:
-        return None
+        # The declaration is everything after the last ';' before the body, so prose above the
+        # signature (a comment, an extern) lands in it and the file silently drops out of the
+        # dispatch table. Say which declaration was read rather than leaving the file unnamed.
+        return None, f"declaration line {def_line[:120]!r} is not a C function signature"
     ret_type = m.group("ret").strip()
     name = m.group("name")
     pstr = m.group("params").strip()
@@ -546,7 +741,7 @@ def parse_src_signature(path: Path):
             item = item.strip()
             nm = re.search(r"([A-Za-z_]\w*)\s*$", item)
             if not nm:
-                return None
+                return None, f"parameter {item!r} declares no name"
             params.append((item[: nm.start()].strip(), nm.group(1)))
     return txt, inc, def_line, ret_type, name, params, body
 
@@ -620,9 +815,24 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
     # Guest pointers are 32-bit addresses stored in 32-bit slots.  A multi-level
     # pointer dereference would read/write host pointer width (64-bit) unless it
     # has an explicit guest-memory adapter; keep rejecting until that exists.
-    multi = re.search(r"\*\s*\*", body)
-    if multi:
+    store_through_pointer_cast = body_stores_through_pointer_cast(body)
+    if store_through_pointer_cast:
+        return fail(
+            "guest-store-width", store_through_pointer_cast,
+            expression=store_through_pointer_cast,
+        )
+    if body_has_multi_level_deref(body):
         return fail("multi-level-ptr", "nested pointer dereference")
+    # After multi-level-ptr on purpose: a `**` body is already rejected more broadly, and
+    # this rule exists for the single-dereference read that `_POINTER_CAST` stripping hides
+    # from that check -- `*(uint32_t **)igi_ptr(p)` is not a `**` expression once the cast
+    # is removed, which is exactly why it used to pass.
+    read_through_pointer_cast = body_reads_through_pointer_to_pointer(body)
+    if read_through_pointer_cast:
+        return fail(
+            "guest-read-width", read_through_pointer_cast,
+            expression=read_through_pointer_cast,
+        )
     # The explicit guest-pointer adapter uses uintptr_t safely; ignore those
     # casts (including multi-line formatting) when checking for raw host-width
     # types elsewhere in the body.
@@ -708,14 +918,32 @@ def main() -> int:
     parsed_by_path = {}
     addr_re = re.compile(r"decompiled function ([0-9A-F]{8})")
 
+    parse_failures: dict[Path, str] = {}
+
+    def best_effort_name(path: Path) -> str:
+        """The name a file claims for itself, even when it cannot be parsed.
+
+        A rejected record that names no function is invisible to every report keyed by function, which
+        is how a file can leave the dispatch table silently. The header comment names the function, and
+        the file stem is the fallback, so the record always names something a reader can search for.
+        """
+        header = path.read_text(errors="replace")[:2000]
+        match = re.search(r"^\s*Name\s*:\s*([A-Za-z_]\w*)", header, re.M)
+        return match.group(1) if match else path.stem
+
     for p in all_src_files:
         txt = p.read_text()
         am = addr_re.search(txt)
         if not am:
+            parse_failures[p] = "no 'decompiled function <address>' marker in the file header"
             continue
         addr = int(am.group(1), 16)
         parsed = parse_src_signature(p)
+        if isinstance(parsed, tuple) and parsed and parsed[0] is None:
+            parse_failures[p] = str(parsed[1])
+            continue
         if not parsed:
+            parse_failures[p] = "the signature could not be read"
             continue
         _, _, def_line, ret_type, name, params, body = parsed
         # Generated entry hooks are not part of the recovered body.  Strip an
@@ -725,6 +953,7 @@ def main() -> int:
         parsed_by_name[name] = (addr, ret_type, params, p)
 
     active_files: list[Path] = []
+    rewritten_originals: dict[Path, str] = {}
     catalog_files: list[Path] = []
     catalog_added: set[Path] = set()
     active_entries: list[tuple[int, str, str, list[tuple[str, str]]]] = []
@@ -797,10 +1026,67 @@ def main() -> int:
                     except ValueError:
                         pass
 
+    # Natives held out of activation until an independent evidence record exists.
+    # Holding is a policy decision, recorded as a rejection like any other, so a
+    # wave of activation can be one function and still be measured.
+    activation_holds: dict[str, str] = {}
+    holds_path = root / "tools" / "activation_holds.txt"
+    if holds_path.is_file():
+        for raw in holds_path.read_text().splitlines():
+            line = raw.split("#", 1)[0].strip()
+            if not line:
+                continue
+            parts = line.split(None, 1)
+            activation_holds[parts[0]] = parts[1] if len(parts) > 1 else "held without a stated reason"
+
+    # Natives held out of the return-value comparison, each with the measurement that
+    # justified the decision. A body may not add itself here: it can only be listed.
+    ret_mask_holds: set[str] = set()
+    ret_mask_holds_path = root / RET_MASK_HOLDS
+    if ret_mask_holds_path.is_file():
+        for raw in ret_mask_holds_path.read_text().splitlines():
+            line = raw.split("#", 1)[0].strip()
+            if not line:
+                continue
+            ret_mask_holds.add(line.split()[0])
+
+    # Functions whose x87 use has been verified against the US retail code.
+    # The ledger is the evidence: every entry has a differential test in
+    # tests/test_x87_native_batch.py, and the x87 support matrix
+    # (docs/X87_SUPPORT.md) must translate every instruction in the function.
+    x87_verified: set[int] = set()
+    x87_path = root / "tools" / "x87_verified_functions.txt"
+    if x87_path.is_file():
+        for raw in x87_path.read_text().splitlines():
+            raw = raw.split("#", 1)[0].strip().split()
+            if raw:
+                try:
+                    x87_verified.add(int(raw[0], 16))
+                except ValueError:
+                    pass
+
+    # Functions whose narrow argument reads have been verified against the US
+    # retail code and whose C signature declares the matching narrow type.
+    narrow_verified: set[int] = set()
+    narrow_path = root / "tools" / "narrow_param_verified.txt"
+    if narrow_path.is_file():
+        for raw in narrow_path.read_text().splitlines():
+            raw = raw.split("#", 1)[0].strip().split()
+            if raw:
+                try:
+                    narrow_verified.add(int(raw[0], 16))
+                except ValueError:
+                    pass
+
     for p in all_src_files:
         info = parsed_by_path.get(p)
         if not info:
-            reject(p, "parse", "unparsed-source", {"detail": "no decompiled address or C signature"})
+            detail = parse_failures.get(p, "no decompiled address or C signature")
+            name = best_effort_name(p)
+            reject(p, "parse", "unparsed-source", {"detail": detail, "name": name})
+            # Name the record: without a `function`, a rejected file is invisible to every report
+            # keyed by function, and the native leaves the dispatch table saying nothing.
+            records[p]["function"] = name
             continue
         addr, ret_type, name, params, body, txt = info
         rec = get_record(p)
@@ -820,6 +1106,10 @@ def main() -> int:
             continue
         if addr in reserved or (0x004A5000 <= addr < 0x004AF7B0):
             reject(p, "reserved", "crt-or-reserved", {"address": f"0x{addr:08X}"})
+            continue
+        if name in activation_holds:
+            reject(p, "policy", "activation-hold",
+                   {"detail": activation_holds[name], "reason": "held until an independent evidence record exists"})
             continue
         stack_pseudo = re.findall(r"\bstack[A-Z][A-Za-z0-9]*_[0-9a-f]+\b", body)
         if stack_pseudo and (
@@ -843,7 +1133,38 @@ def main() -> int:
                    {"arrays": sorted(_lv_arr)[:8], "scalar_locals": sorted(_lv - _lv_arr)[:8]})
             continue
         ok_bin, r_bin, ev_bin = abi_model.cdecl_clean(addr)
-        if not ok_bin:
+        if not ok_bin and r_bin == "narrow-stack-param" and addr in narrow_verified:
+            # Every narrow argument read must match the C signature, not just
+            # the first one reported as the primary reason.
+            reads = abi_model.narrow_reads(addr)
+            if reads and all(
+                    narrow_param_read_is_safe(
+                        params, int(e.get("offset", 0)), int(e.get("size", 0)),
+                        str(e.get("mnemonic", "")))
+                    for e in reads):
+                # The C parameters are as narrow as the machine-code reads, so
+                # neither side can observe the upper bits of the argument slots.
+                ok_bin, r_bin = True, "ok"
+        # A declared stdcall function returns with `ret imm16`, which the cdecl
+        # classifier refuses. The immediate is the argument byte count, so it validates
+        # the declaration against the bytes: `imm == 4 * params` accepts, anything else
+        # is refused here with both numbers. A function without the marker is untouched.
+        if not ok_bin and r_bin == "stdcall-ret-imm":
+            signature = str(row.get("signature", ""))
+            if abi_conventions.convention_for(signature) == abi_conventions.STDCALL:
+                import_ = (ev_bin or {}).get("imm")
+                try:
+                    params_declared = abi_conventions.declared_params(signature)
+                except ValueError:
+                    params_declared = -1
+                problems = abi_conventions.validate_stdcall(import_, params_declared)
+                if problems:
+                    reject(p, "abi", "stdcall-arity-mismatch",
+                           {"detail": "; ".join(problems), "imm": import_,
+                            "declared_params": params_declared, "signature": signature})
+                    continue
+                ok_bin, r_bin = True, "ok"
+        if not ok_bin and not (r_bin == "uses-x87" and addr in x87_verified):
             reject(p, "abi", r_bin, ev_bin)
             continue
         ev_src: dict = {}
@@ -854,12 +1175,21 @@ def main() -> int:
             reject(p, "safety", r_src, ev_src)
             continue
 
-        if ret_type != "void" and body_only_returns_zero(body) and not x86_zeros_eax_before_all_rets(funcs[addr]):
-            if addr in caller_reads_eax:
-                reject(p, "evidence", "misdecompiled-ret-eax",
-                       {"detail": "body only returns zero but retail eax is not zeroed before all returns",
-                        "caller_reads_eax": True})
-                continue
+        verdict, why = ret_mask_decision(
+            ret_type, body,
+            x86_zeros_eax=x86_zeros_eax_before_all_rets(funcs[addr]),
+            held=name in ret_mask_holds,
+            caller_reads_eax=addr in caller_reads_eax,
+        )
+        if verdict == "reject":
+            reject(p, "evidence", why,
+                   {"detail": "body only returns zero but retail eax is not zeroed before all "
+                              "returns; a body may not shrink its own comparison -- return what "
+                              f"retail returns, or record the decision in {RET_MASK_HOLDS}",
+                    "caller_reads_eax": addr in caller_reads_eax,
+                    "held": name in ret_mask_holds})
+            continue
+        if verdict == "held":
             inferred_void_addrs.add(addr)
 
         # Wrap integer-to-pointer casts with igi_ptr((uintptr_t)(...)) in active src files
@@ -870,6 +1200,12 @@ def main() -> int:
         wrapped_body = wrap_guest_pointer_casts("{" + body_part, parsed_by_name, params)
         new_txt = head_inc + inc_line + "\n" + sig_part + "\n" + wrapped_body
         if new_txt != txt:
+            # Remember the committed text: a file can still be rejected by a
+            # later stage (unsafe-callee-abi, dependency pruning), and a rejected
+            # file must be left exactly as it was - otherwise the working tree
+            # carries a rewrite for a native that is not active, which reads as
+            # drift and buries the real change.
+            rewritten_originals[p] = txt
             p.write_text(new_txt)
 
         active_files.append(p)
@@ -900,14 +1236,7 @@ def main() -> int:
             continue
 
     def body_takes_func_ptr(body: str) -> str | None:
-        for tm in tok_re.finditer(body):
-            tok = tm.group(1)
-            if tok in parsed_by_name or tok in sym_by_name:
-                # Must be followed by '(' to be a direct call, not a function pointer value
-                rest = body[tm.end() :].lstrip()
-                if not rest.startswith("("):
-                    return tok
-        return None
+        return takes_function_pointer(body, set(parsed_by_name) | set(sym_by_name))
 
     # Filter out active functions that take function pointers first
     kept_fp_files = []
@@ -992,6 +1321,11 @@ def main() -> int:
                         ev_call["call_sites"] = sites[:4]
                 reject(p, "dependency-pruning", "unsafe-callee-abi", ev_call)
                 changed = True
+        for kept_path in {path for path in kept_files}:
+            rewritten_originals.pop(kept_path, None)
+        for restored_path, original in list(rewritten_originals.items()):
+            restored_path.write_text(original)
+            rewritten_originals.pop(restored_path)
         active_files, active_entries = kept_files, kept_entries
 
     # Instrument every active recovered C11 function at entry so direct
@@ -1069,6 +1403,45 @@ def main() -> int:
     (gen_dir / "src_native_rejections.json").write_text(
         json.dumps(json_safe(rejection_report), indent=2) + "\n"
     )
+
+    # Accounting, so a file cannot leave the dispatch table silently. Every source file is either
+    # dispatched (a hook is generated for it) or rejected with a named record; a file in neither set
+    # has stopped running with nothing to say why, which is how two bridge cycles were lost.
+    rejected_paths = {rec["source_file"] for rec in rejection_records}
+    named_records = [rec for rec in rejection_records if rec.get("function")]
+    dispatched_paths = {path.relative_to(root).as_posix() for path in active_files}
+    unaccounted = sorted(
+        path.relative_to(root).as_posix()
+        for path in all_src_files
+        if path.relative_to(root).as_posix() not in rejected_paths
+        and path.relative_to(root).as_posix() not in dispatched_paths
+    )
+    unnamed = sorted(rec["source_file"] for rec in rejection_records if not rec.get("function"))
+    rejection_report["accounting"] = {
+        "source_files": len(all_src_files),
+        "dispatched": len(dispatched_paths),
+        "rejected": len(rejected_paths),
+        "left_with_no_recorded_reason": unaccounted,
+        "records_with_no_function_name": unnamed,
+    }
+    (gen_dir / "src_native_rejections.json").write_text(
+        json.dumps(json_safe(rejection_report), indent=2) + "\n"
+    )
+    if unaccounted or unnamed:
+        message = []
+        if unaccounted:
+            message.append(
+                f"{len(unaccounted)} source file(s) are neither dispatched nor rejected: "
+                + ", ".join(unaccounted[:10])
+            )
+        if unnamed:
+            message.append(
+                f"{len(unnamed)} rejection record(s) name no function: " + ", ".join(unnamed[:10])
+            )
+        raise SystemExit(
+            "gen_src_bridge: " + "; ".join(message) + ". A native that leaves the dispatch table must "
+            "leave a record naming it and the reason."
+        )
 
     coverage = {
         "total_source_files": len(all_src_files),

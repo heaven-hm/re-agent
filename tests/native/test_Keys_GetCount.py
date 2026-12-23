@@ -29,6 +29,9 @@ def test_Keys_GetCount(h) -> None:
         [],
         mem={BASE: _queue(0, 0)},
         watch={BASE: SIZE},
+        # Retail does `xor eax, eax; setne al`, so the whole 32-bit return is
+        # defined even though the active table only records an 8-bit mask.
+        ret_mask=0xFFFFFFFF,
     )
     assert (res.eax & 0xFFFFFFFF) == 0, f"empty count returned {res.eax:#x}, expected 0"
 
@@ -38,5 +41,6 @@ def test_Keys_GetCount(h) -> None:
         [],
         mem={BASE: _queue(2, 5)},
         watch={BASE: SIZE},
+        ret_mask=0xFFFFFFFF,
     )
     assert (res.eax & 0xFFFFFFFF) == 1, f"non-empty count returned {res.eax:#x}, expected 1"

@@ -7,7 +7,7 @@
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -55,7 +55,7 @@ void SoundDefGraph_Write(SoundDefGraph * soundDefGraph, SoundWriteArg * soundWri
         charValue1 = *charPtr6;
         charPtr6 = charPtr7;
       } while (charValue1 != '\0');
-      charPtr6 = charPtr8 + -uintValue2;
+      charPtr6 = charPtr8 - uintValue2;
       charPtr8 = charPtr7 + -1;
       for (uintValue4 = uintValue2 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
         *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;
@@ -100,7 +100,7 @@ void SoundDefGraph_Write(SoundDefGraph * soundDefGraph, SoundWriteArg * soundWri
     charValue1 = *charPtr6;
     charPtr6 = charPtr7;
   } while (charValue1 != '\0');
-  charPtr6 = charPtr8 + -uintValue2;
+  charPtr6 = charPtr8 - uintValue2;
   charPtr8 = charPtr7 + -1;
   for (uintValue4 = uintValue2 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;
@@ -136,7 +136,7 @@ void SoundDefGraph_Write(SoundDefGraph * soundDefGraph, SoundWriteArg * soundWri
       charValue1 = *charPtr6;
       charPtr6 = charPtr7;
     } while (charValue1 != '\0');
-    charPtr6 = charPtr8 + -uintValue2;
+    charPtr6 = charPtr8 - uintValue2;
     charPtr8 = charPtr7 + -1;
     for (uintValue4 = uintValue2 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
       *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;
@@ -176,7 +176,7 @@ void SoundDefGraph_Write(SoundDefGraph * soundDefGraph, SoundWriteArg * soundWri
       charValue1 = *charPtr6;
       charPtr6 = charPtr7;
     } while (charValue1 != '\0');
-    charPtr6 = charPtr8 + -uintValue2;
+    charPtr6 = charPtr8 - uintValue2;
     charPtr8 = charPtr7 + -1;
     for (uintValue4 = uintValue2 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
       *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;
@@ -223,7 +223,7 @@ void SoundDefGraph_Write(SoundDefGraph * soundDefGraph, SoundWriteArg * soundWri
     charValue1 = *charPtr6;
     charPtr6 = charPtr7;
   } while (charValue1 != '\0');
-  charPtr6 = charPtr8 + -uintValue2;
+  charPtr6 = charPtr8 - uintValue2;
   charPtr8 = charPtr7 + -1;
   for (uintValue4 = uintValue2 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;

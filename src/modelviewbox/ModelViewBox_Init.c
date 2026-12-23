@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -22,9 +22,9 @@ void ModelViewBox_Init(void)
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
-  uint8_t localVar_c8 [40];
-  uint8_t localVar_a0 [4];
-  uint8_t localVar_9c [156];
+  uint8_t param_name [40];
+  uint8_t param_value_int_a [4];
+  uint8_t param_value_int_b [156];
 
   type = MenuWindow_GetType(0,0);
   type = TaskType_New(string_ModelViewBox_0053b858,200,type);
@@ -46,9 +46,9 @@ void ModelViewBox_Init(void)
   _globalData_0057bc34 = 0x280;
   globalData_0057bc28 = ParamTable_New((int)(2));
   type = Param_Int32(7,&globalData_0057bc30);
-  ParamTable_Add(globalData_0057bc28,localVar_c8,localVar_a0,type);
+  ParamTable_Add(globalData_0057bc28,param_name,param_value_int_a,type);
   type = Param_Int32(7,&globalData_0057bc30);
-  ParamTable_Add(globalData_0057bc28,localVar_c8,localVar_9c,type);
+  ParamTable_Add(globalData_0057bc28,param_name,param_value_int_b,type);
   return;
 
 }

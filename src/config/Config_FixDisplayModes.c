@@ -7,7 +7,7 @@
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -85,7 +85,7 @@ label_004059f0:
         charPtr11 = charPtr14;
       } while (charValue1 != '\0');
       uintValue5 = ~uintValue5;
-      charPtr11 = charPtr14 + -uintValue5;
+      charPtr11 = charPtr14 - uintValue5;
       charPtr14 = (char *)((int32_t)localVar_c + 0x113);
       for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
         *(uint32_t *)charPtr14 = *(uint32_t *)charPtr11;
@@ -108,7 +108,7 @@ label_004059f0:
         charPtr11 = charPtr14;
       } while (charValue1 != '\0');
       uintValue5 = ~uintValue5;
-      charPtr11 = charPtr14 + -uintValue5;
+      charPtr11 = charPtr14 - uintValue5;
       charPtr14 = (char *)((int32_t)localVar_c + 0x13);
       for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
         *(uint32_t *)charPtr14 = *(uint32_t *)charPtr11;

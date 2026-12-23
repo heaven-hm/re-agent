@@ -7,17 +7,21 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* Guest-pointer slot resolved by AppContext_GetCmdLine. */
+#define US_APPCONTEXT_GETCMDLINE_ADDR 0x005C8BC8u
+#define US_APPCONTEXT_GETCMDLINE_OFFSET 0x0u
+
 #include "core.h"
 
 const char * AppContext_GetCmdLine(void)
 {
   rt_native_method_enter(0x0048F080u, "AppContext_GetCmdLine", 0u);
-  return ((const char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(globalData_005c8bc8)))));
-
+  /* The slot holds a 32-bit guest address; igi_ptr resolves it to a host pointer. */
+  return (const char *)igi_ptr((uintptr_t)(globalData_005c8bc8 + US_APPCONTEXT_GETCMDLINE_OFFSET));
 }

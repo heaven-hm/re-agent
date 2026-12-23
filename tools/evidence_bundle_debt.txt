@@ -1,0 +1,25 @@
+# Evidence-bundle debt register: active natives missing one of the five sources.
+#
+# One ceiling per source, written by `tools/evidence_bundle.py --write-debt` from the
+# bundle it just measured. A ceiling is how many active natives still lack that source
+# and may only move down: the gate fails when a measurement exceeds it. There is no
+# blanket waiver and no all-five exemption -- each source ratchets on its own, because a
+# single all-five count is 0 today and cannot fall.
+#
+# One required source is deliberately absent: `unicorn` (the golden-vector corpus) has a
+# single register of its own, `tools/golden_vector_debt.txt`, written by the vector lane.
+# Two ceilings for one number is the drift this file exists to prevent; the bundle still
+# reports the unicorn column as a read-through.
+#
+# `cfgdiff` and `angr` carry no ceiling: cfgdiff is a scored diagnostic whose outliers are
+# a triage list (docs/CFG_DIFFERENTIAL_TRIAGE.md), and angr corroborates nothing on this
+# binary yet, so a ceiling it could never meet would be a permanently red check.
+#
+# r2/cfgdiff/angr artifacts carry body_sha256 and can go stale on a body edit; the Kuna
+# row cannot, so its staleness is caught by address and executable pin only.
+#
+# Format: `ceiling_<source><TAB><count>`, then `active_natives<TAB><count>`. Hand edits
+# are a review finding.
+ceiling_r2	0
+ceiling_kuna	105
+active_natives	1708

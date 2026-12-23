@@ -1,0 +1,69 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00449260": {
+   "addr": "0x00449260",
+   "blocks": [
+    {
+     "addr": "0x00449260",
+     "bytes": 15,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "cc86c07d9fed482de50a8dc4aa7767b4ec5737e57d56040e3f78dcfaeb081a26",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "radardish",
+   "n_instr": 3,
+   "size": 15,
+   "symbol": "RadarDish_Stop"
+  },
+  "0x00449270": {
+   "addr": "0x00449270",
+   "blocks": [
+    {
+     "addr": "0x00449270",
+     "bytes": 29,
+     "last": "ret",
+     "n_instr": 9,
+     "succ": []
+    }
+   ],
+   "body_sha256": "be49801fdd34abc8f03d48eda6fedf1235e9c4a92190d37b7913adb779dcfc5d",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "radardish",
+   "n_instr": 9,
+   "size": 29,
+   "symbol": "RadarDish_GetSoundSource"
+  },
+  "0x00449290": {
+   "addr": "0x00449290",
+   "blocks": [
+    {
+     "addr": "0x00449290",
+     "bytes": 14,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "7b8dac49ac694e5546dbbdcbb0c9de5af7ce8543f76b424f3ff81c9e7e7252ea",
+   "calls": [
+    "0x00449297"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "radardish",
+   "n_instr": 5,
+   "size": 14,
+   "symbol": "RadarDish_Close"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "radardish",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

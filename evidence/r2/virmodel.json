@@ -1,0 +1,371 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004CEC10": {
+   "addr": "0x004CEC10",
+   "blocks": [
+    {
+     "addr": "0x004CEC10",
+     "bytes": 18,
+     "last": "jne",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CEC38"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CEC22"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEC22",
+     "bytes": 5,
+     "last": "jne",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CEC2B"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CEC27"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEC27",
+     "bytes": 4,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    },
+    {
+     "addr": "0x004CEC2B",
+     "bytes": 13,
+     "last": "add",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CEC38"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEC38",
+     "bytes": 2,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "77110f4c8aa66a79fe91340832ff7df7c93038b5215b17312a8ddd5d557ccb7c",
+   "calls": [
+    "0x004CEC16",
+    "0x004CEC30"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "virmodel",
+   "n_instr": 17,
+   "size": 42,
+   "symbol": "VirModel_Find"
+  },
+  "0x004CEC40": {
+   "addr": "0x004CEC40",
+   "blocks": [
+    {
+     "addr": "0x004CEC40",
+     "bytes": 34,
+     "last": "jle",
+     "n_instr": 13,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CECA2"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CEC62"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEC62",
+     "bytes": 5,
+     "last": "mov",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CEC67"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEC67",
+     "bytes": 6,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CEC6D"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEC6D",
+     "bytes": 8,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CEC91"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CEC75"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEC75",
+     "bytes": 4,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CEC8D"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CEC79"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEC79",
+     "bytes": 10,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CEC91"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CEC83"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEC83",
+     "bytes": 10,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CEC6D"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CEC8D"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEC8D",
+     "bytes": 4,
+     "last": "jmp",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x004CEC96"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEC91",
+     "bytes": 5,
+     "last": "sbb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CEC96"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEC96",
+     "bytes": 4,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CECBE"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CEC9A"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEC9A",
+     "bytes": 8,
+     "last": "jl",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CEC67"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CECA2"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CECA2",
+     "bytes": 8,
+     "last": "jl",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CECD9"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CECAA"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CECAA",
+     "bytes": 18,
+     "last": "add",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CECBC"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CECBC",
+     "bytes": 2,
+     "last": "jmp",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x004CECBC"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CECBE",
+     "bytes": 16,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CED33"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CECCE"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CECCE",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    },
+    {
+     "addr": "0x004CECD9",
+     "bytes": 90,
+     "last": "jne",
+     "n_instr": 27,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CED3A"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CED33"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CED33",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    },
+    {
+     "addr": "0x004CED3A",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "body_sha256": "8bf82874d3472b834f8d44f7d0568ebf9e9c780ded04d7b2d497c99beeb33c1f",
+   "calls": [
+    "0x004CEC4E",
+    "0x004CECB4",
+    "0x004CED18"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "virmodel",
+   "n_instr": 98,
+   "size": 263,
+   "symbol": "VirModel_Get"
+  },
+  "0x004CEEA0": {
+   "addr": "0x004CEEA0",
+   "blocks": [
+    {
+     "addr": "0x004CEEA0",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "61477e8aeb25e85d7c6f23ed053f968a49a2a9ad9ea1c928c27f36d4074147bd",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "virmodel",
+   "n_instr": 3,
+   "size": 11,
+   "symbol": "VirModel_RestoreCount"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "virmodel",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

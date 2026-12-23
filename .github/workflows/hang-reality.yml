@@ -1,0 +1,97 @@
+name: declared-hang-reality
+
+# A declared non-terminating case is a claim about the retail body, and the suite
+# only ever cross-checked it against another claim. This job runs the claim against
+# the executable: every recorded hang must still hang, every "never returns" record
+# must be declared, and a generic call that hangs without being declared is named.
+#
+# Weekly rather than per-push: it is minutes of watchdog budget, not seconds, and a
+# stale record does not change between two pushes on the same day.
+
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: declared-hang-reality
+  cancel-in-progress: false
+
+jobs:
+  reality:
+    name: declared-hang-reality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+
+      - name: Install Python test dependencies
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Locate retail IGI.EXE
+        id: exe
+        run: |
+          EXE="${IGI_EXE:-}"
+          if [ -z "$EXE" ] && [ -f "$HOME/Downloads/IGI/IGI.EXE" ]; then
+            EXE="$HOME/Downloads/IGI/IGI.EXE"
+          fi
+          if [ -n "$EXE" ] && [ -f "$EXE" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "exe=$EXE" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Report BLOCKED when the retail executable is unavailable
+        if: steps.exe.outputs.found != 'true'
+        run: |
+          {
+            echo "### declared-hang-reality: BLOCKED - the claim was not checked against reality"
+            echo
+            echo "The proprietary US retail \`IGI.EXE\` is not on this runner, so no declared hang"
+            echo "could be re-run. This is **not a pass**: the records are unchecked, not confirmed."
+            echo "Run it on the protected runner with \`IGI_EXE\` set."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::declared-hang-reality BLOCKED: retail IGI.EXE unavailable; no declared hang was re-checked."
+
+      - name: Install native build dependencies
+        if: steps.exe.outputs.found == 'true'
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev libgl1-mesa-dev ninja-build pkg-config
+
+      - name: Configure and build igi1
+        if: steps.exe.outputs.found == 'true'
+        env:
+          EXE: ${{ steps.exe.outputs.exe }}
+        run: |
+          cmake -S . -B build -G Ninja -DIGI_EXE="$EXE"
+          cmake --build build --parallel
+
+      - name: Re-run every declared hang and both directions of the claim
+        if: steps.exe.outputs.found == 'true'
+        env:
+          EXE: ${{ steps.exe.outputs.exe }}
+          IGI_HANG_REALITY: "1"
+          IGI_HANG_REALITY_FULL: "1"
+        run: |
+          set -o pipefail
+          python3 -m pytest tests/test_declared_hang_reality.py -q 2>&1 | tee reality.log
+          rc=$?
+          {
+            echo "### declared-hang-reality"
+            echo
+            echo '```'
+            tail -c 4000 reality.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::A declared hang no longer hangs, a BLOCKED record claims a hang nothing declares, or an undeclared call hangs. See the summary for the STALE RECORD / UNDECLARED HANG lines."
+            exit "$rc"
+          fi

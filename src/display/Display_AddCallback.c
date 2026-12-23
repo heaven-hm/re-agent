@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -28,7 +28,7 @@ uint32_t Display_AddCallback(uint32_t callback, int32_t * listHead)
       callbacks[index * 2] = (uint32_t)(*listHead);
       callbacks[index * 2 + 1] = callback;
       *listHead = (int32_t)(DISPLAY_CALLBACKS_BASE + (uint32_t)index * DISPLAY_CALLBACK_STRIDE);
-      return 0;
+      return DISPLAY_CALLBACKS_BASE + (uint32_t)index * DISPLAY_CALLBACK_STRIDE;
     }
   }
   Error_Show(((const char *)igi_ptr((uintptr_t)((string_No_more_Display_callbacks_availa_00542344)))));

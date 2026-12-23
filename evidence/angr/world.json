@@ -1,0 +1,47 @@
+{
+ "angr_version": "10.0.9",
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00507340": {
+   "active": 31,
+   "addr": "0x00507340",
+   "angr_version": "10.0.9",
+   "arg_is_ptr": [
+    0
+   ],
+   "argc": 1,
+   "block_count": 11,
+   "body_sha256": "05e4184b384c0d3ae9458f59c3afa178f64ed71dcbd7d626b5b8b858975bd693",
+   "deadended": 0,
+   "detail": "budget spent: 61/300 steps, 6.45s/6.0s; 31 path(s) still live",
+   "eax": [],
+   "entry_distance": null,
+   "errored_paths": 2,
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "first_error": "Iop_CmpEQ32._calculate() raised exception",
+   "in_callgraph": true,
+   "module": "world",
+   "predecessor_count": 1,
+   "predecessors": [
+    "0x0050733A"
+   ],
+   "python": "3.13.7",
+   "reachable_from_entry": false,
+   "seconds_budget": 6.0,
+   "seconds_spent": 6.45,
+   "status": "undecided",
+   "steps_budget": 300,
+   "steps_taken": 61,
+   "symbol": "HeightMap_Delete",
+   "unconstrained": 0,
+   "venv": "/Users/haseeb-mir/.capy/work/angr-env"
+  }
+ },
+ "generated_by": "tools/gen_angr_evidence.py",
+ "module": "world",
+ "schema": 1,
+ "seconds_budget": 6.0,
+ "steps_budget": 300,
+ "tool": "angr",
+ "venv": "/Users/haseeb-mir/.capy/work/angr-env"
+}

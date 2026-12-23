@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -62,7 +62,7 @@ uint32_t Direct3D_EnumModeCB(int32_t sound, char * drv)
       charPtr3 = charPtr9;
     } while (charValue1 != '\0');
     uintValue5 = ~uintValue5;
-    charPtr3 = charPtr9 + -uintValue5;
+    charPtr3 = charPtr9 - uintValue5;
     charPtr9 = &globalData_00bcaebc + entryOffset;
     for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
       *(uint32_t *)charPtr9 = *(uint32_t *)charPtr3;
@@ -87,7 +87,7 @@ uint32_t Direct3D_EnumModeCB(int32_t sound, char * drv)
       drv = charPtr3;
     } while (charValue1 != '\0');
     uintValue5 = ~uintValue5;
-    charPtr3 = charPtr3 + -uintValue5;
+    charPtr3 = charPtr3 - uintValue5;
     charPtr9 = &globalData_00bcae3c + entryOffset;
     for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
       *(uint32_t *)charPtr9 = *(uint32_t *)charPtr3;

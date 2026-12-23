@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -15,13 +15,16 @@
  */
 #include "render.h"
 
+#define SCENE_LIST 0x00684100u
+#define SCENE_LIST_FIRST_NODE 0x00684104u
+
 void Scene_InitList(void)
 {
   rt_native_method_enter(0x00497550u, "Scene_InitList", 0u);
-  uint32_t *sceneList = (uint32_t *)igi_ptr((uintptr_t)(0x00684100u));
-  sceneList[0] = 0x00684104u;
-  sceneList[1] = 0;
-  sceneList[2] = 0x00684100u;
-  return;
+  uint32_t *sceneList = (uint32_t *)igi_ptr((uintptr_t)(SCENE_LIST));
 
+  /* Empty intrusive list: head -> sentinel node, tail pointer -> head. */
+  sceneList[0] = SCENE_LIST_FIRST_NODE;
+  sceneList[1] = 0;
+  sceneList[2] = SCENE_LIST;
 }

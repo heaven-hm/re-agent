@@ -1,0 +1,88 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x0052BFE0": {
+   "addr": "0x0052BFE0",
+   "blocks": [
+    {
+     "addr": "0x0052BFE0",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "206cd2662aa7314b10564f414839a62e31e7ef2c34a816dd3e5638e8189ac56e",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "discardterrain",
+   "n_instr": 3,
+   "size": 11,
+   "symbol": "DiscardTerrain_MaskVisible"
+  },
+  "0x0052C0B0": {
+   "addr": "0x0052C0B0",
+   "blocks": [
+    {
+     "addr": "0x0052C0B0",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d56c43151eb90d2716220cd4a67583003694105078722703e3f992aa2947e946",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "discardterrain",
+   "n_instr": 2,
+   "size": 11,
+   "symbol": "DiscardTerrain_Visit"
+  },
+  "0x0052C500": {
+   "addr": "0x0052C500",
+   "blocks": [
+    {
+     "addr": "0x0052C500",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "2faea1e09f21810f37eb1f9f385431e587f57b1d51fff75b27a48800c176bf76",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "discardterrain",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "DiscardTerrain_GetParams"
+  },
+  "0x0052C580": {
+   "addr": "0x0052C580",
+   "blocks": [
+    {
+     "addr": "0x0052C580",
+     "bytes": 21,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "body_sha256": "1bbedcdad460db66c07edeee1b6897660ffaafdda4ac65c1e1fbfd558d467f09",
+   "calls": [
+    "0x0052C58C"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "discardterrain",
+   "n_instr": 8,
+   "size": 21,
+   "symbol": "DiscardTerrain_WorldRemove"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "discardterrain",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

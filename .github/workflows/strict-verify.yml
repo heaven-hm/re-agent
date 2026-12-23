@@ -1,0 +1,323 @@
+name: strict-verify
+
+# Strict verification gate enforcement.
+#
+# Two jobs, deliberately split by what they can actually prove:
+#
+#  - `strict-gate` (REQUIRED by branch protection on develop and main):
+#    deterministic checks that need no retail binary -- gate self-tests,
+#    reconstructed-tree validation, verified-manifest validation, test
+#    registration, committed retail-evidence coverage, and the diff-scoped
+#    native guard. It exits non-zero on a real verification problem, so green
+#    means "the deterministic subset actually passed", never "verification was
+#    blocked".
+#
+#  - `strict-differential` (ADVISORY, not required): needs the proprietary US
+#    retail IGI.EXE plus a built igi1. Without them it records BLOCKED in the job
+#    summary and states plainly that nothing was verified; it never reports PASS
+#    for a run where the original-x86-vs-C11 differential did not execute.
+#    Providing IGI_EXE on a protected runner turns it into full fail-closed
+#    enforcement.
+#
+# Both jobs run the gate from the **base branch's** tree (`git worktree add` of
+# origin/<base>, with --root pointing at the pull request checkout). A change
+# must not be able to weaken the rules that judge it: before this, the required
+# job executed the pull request's own tools/igi_verify.py, so a branch forked
+# before a guard landed -- or one that edited the gate in passing -- was judged
+# by weaker or modified rules. A pull request that improves the gate is judged
+# by the old gate, which is the correct direction and needs no exception.
+#
+# No step here converts a failure, a skip or a blocked leg into a pass.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: strict-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+
+      - name: Install Python test dependencies
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Resolve the gate tree (the base branch's rules)
+        id: gate_tree
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GATE_MAIN_PARENT: ${{ vars.GATE_MAIN_PARENT }}
+        run: |
+          set -euo pipefail
+          # The gate that judges a change must not come from the change. A pull
+          # request that edits tools/igi_verify.py, the gate self-tests, or the
+          # helper scripts would otherwise be judged by its own weaker rules.
+          # Materialise the base branch's tree and run the gate from there, with
+          # --root pointing at the tree under review.
+          # The diff base must name the same *change set* for every event. The
+          # previous head (event.before) is a history comparison, not a change
+          # set: diffing a push against it silently exempts every native the
+          # branch already touched, so the same commit could pass the push run
+          # and fail the pull_request run (reproduced on 586f19233). Both events
+          # therefore resolve a base *branch* here and hand the gate that ref;
+          # the gate takes the merge-base itself.
+          branch="${GITHUB_REF_NAME:-}"
+          base_branch=""
+          case "$EVENT_NAME" in
+            pull_request)
+              base_branch="${BASE_REF:-}"
+              ;;
+            push)
+              case "$branch" in
+                develop) base_branch="main" ;;
+                main)    base_branch="${GATE_MAIN_PARENT:-}" ;;
+                *)       base_branch="develop" ;;
+              esac
+              ;;
+          esac
+          if [ -z "$base_branch" ] && [ "$EVENT_NAME" = "push" ] && [ "$branch" = "main" ]; then
+            echo "::error::A push to 'main' has no configured parent branch, so the change set cannot be defined without falling back to the previous head, which exempts whatever the merge already contained. Set the repository variable GATE_MAIN_PARENT to the branch main is compared against. This required check fails closed rather than pass on a smaller diff."
+            exit 1
+          fi
+          gate_commit=""
+          diff_args=()
+          gate_reason=""
+          # A push to develop is judged by *develop's own previous rules* (HEAD^1), not by
+          # main, and its change set is the same commit. The gate tree and the diff base are
+          # two different things this step had sharing one variable, and main is far behind
+          # develop, so both were wrong for a develop push:
+          #   * the self-test step could not find tests/test_igi_verify_gate.py in main's tree
+          #     (51166917688);
+          #   * and once that was fixed, diffing develop against main reported 381 changed
+          #     natives and 227 gaps in a push that changed three files (51171627611) --
+          #     develop's whole backlog read as this push's doing.
+          # The previous head is the only base for which "what this push changed" is true.
+          if [ "$EVENT_NAME" = "push" ] && [ "$branch" = "develop" ]; then
+            gate_commit="$(git rev-parse --verify --quiet 'HEAD^1')" || gate_commit=""
+            if [ -n "$gate_commit" ]; then
+              gate_reason="push to develop: the rules and the change set are both the previous head"
+              diff_args=(--base-ref "$gate_commit")
+            fi
+          fi
+          if [ -z "$gate_commit" ] && [ -n "$base_branch" ] \
+             && git fetch --no-tags origin "+refs/heads/${base_branch}:refs/remotes/origin/${base_branch}" \
+             && git rev-parse --verify --quiet "origin/${base_branch}^{commit}" >/dev/null; then
+            gate_commit="origin/${base_branch}"
+            diff_args=(--base-ref "origin/${base_branch}")
+            gate_reason="${EVENT_NAME} base branch ${base_branch}"
+          fi
+          if [ -z "$gate_commit" ]; then
+            echo "::error::No gate tree could be resolved for event '${EVENT_NAME}' on branch '${branch:-none}' (base ref '${BASE_REF:-none}', before '${BEFORE_SHA:-none}'): there is no base branch to take the gate from and none to diff against. A required check must compare the change set the pull request actually contains, so it fails closed instead of falling back to the previous head."
+            exit 1
+          fi
+          gate_tree="${RUNNER_TEMP}/gate-tree"
+          rm -rf "$gate_tree"
+          git worktree add --detach --quiet "$gate_tree" "$gate_commit"
+          echo "gate tree: ${gate_commit} -> ${gate_tree}"
+          echo "gate_tree=${gate_tree}" >> "$GITHUB_OUTPUT"
+          echo "gate_commit=${gate_commit}" >> "$GITHUB_OUTPUT"
+          {
+            echo "Gate rules taken from \`${gate_commit}\` (${gate_reason}); the tree under review is the pull request checkout."
+            echo
+            echo "diff base for the native guard: ${gate_reason}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "${#diff_args[@]}" -gt 0 ]; then
+            printf '%s\n' "${diff_args[@]}" > "${RUNNER_TEMP}/diff_args.txt"
+          else
+            : > "${RUNNER_TEMP}/diff_args.txt"
+          fi
+
+      - name: Gate self-tests (from the base tree)
+        env:
+          GATE_TREE: ${{ steps.gate_tree.outputs.gate_tree }}
+        run: |
+          set -euo pipefail
+          # Run the base tree's own gate tests, so a pull request cannot pass by
+          # weakening the tests that guard the gate. The `pytest` job still runs
+          # the pull request's full suite, including any tests it adds.
+          cd "$GATE_TREE"
+          python3 -m pytest tests/test_igi_verify_gate.py -q
+
+      - name: Deterministic strict gate (base-branch gate, pull-request tree under review)
+        shell: bash
+        env:
+          GATE_TREE: ${{ steps.gate_tree.outputs.gate_tree }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/reports
+          diff_args=()
+          while IFS= read -r line; do
+            [ -n "$line" ] && diff_args+=("$line")
+          done < "${RUNNER_TEMP}/diff_args.txt"
+
+          # The gate executable and its helper scripts come from the base tree;
+          # --root points at the pull request checkout, so the pull request's
+          # sources, manifests and tests are what gets judged. A base gate that
+          # predates --tools-root still runs correctly: it resolves helper
+          # scripts from the tree under review, which is weaker but never
+          # stronger, so the probe keeps old bases working without pretending.
+          gate_args=()
+          if python3 "${GATE_TREE}/tools/igi_verify.py" --help 2>&1 | grep -q -- "--tools-root"; then
+            gate_args=(--tools-root "${GATE_TREE}")
+          else
+            echo "::warning::the base gate has no --tools-root; helper scripts for this run come from the tree under review"
+          fi
+          set +e
+          python3 "${GATE_TREE}/tools/igi_verify.py" \
+            --root "$GITHUB_WORKSPACE" \
+            "${gate_args[@]}" \
+            --strict --scope static "${diff_args[@]}" \
+            --report "$GITHUB_WORKSPACE/build/reports/igi_verify_static.json"
+          rc=$?
+          set -e
+
+          {
+            echo "### strict-gate (deterministic scope)"
+            echo
+            echo '```json'
+            head -c 4000 build/reports/igi_verify_static.json 2>/dev/null || true
+            echo
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::Deterministic strict gate failed (rc=$rc). This check is able to fail: the exit is a real verification problem (tree/manifest/registration/evidence/native-change), not a missing retail input."
+            exit "$rc"
+          fi
+          echo "Deterministic strict gate passed: tree, manifests, registration, committed retail evidence for every manifest entry, and the diff-scoped native guard."
+
+  differential:
+    name: strict-differential
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+
+      - name: Install Python test dependencies
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Resolve the gate tree (the base branch's rules)
+        id: gate_tree
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          # Same rule as the required job: the gate that judges a change never
+          # comes from the change itself.
+          gate_commit=""
+          # Same resolution as the required job, including the push-to-develop case: the
+          # advisory differential must run the rules that were in force, not main's.
+          if [ "$EVENT_NAME" = "push" ] && [ "${GITHUB_REF_NAME:-}" = "develop" ]; then
+            gate_commit="$(git rev-parse --verify --quiet 'HEAD^1')" || gate_commit=""
+          fi
+          if [ -z "$gate_commit" ] && [ "$EVENT_NAME" = "pull_request" ] && [ -n "${BASE_REF:-}" ] \
+             && git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"; then
+            gate_commit="origin/${BASE_REF}"
+          elif [ -z "$gate_commit" ] && git fetch --no-tags origin "+refs/heads/develop:refs/remotes/origin/develop"; then
+            gate_commit="origin/develop"
+          fi
+          if [ -z "$gate_commit" ]; then
+            echo "::error::No gate tree could be resolved; refusing to run the gate from the pull request's own tree."
+            exit 1
+          fi
+          gate_tree="${RUNNER_TEMP}/gate-tree"
+          rm -rf "$gate_tree"
+          git worktree add --detach --quiet "$gate_tree" "$gate_commit"
+          echo "gate_tree=${gate_tree}" >> "$GITHUB_OUTPUT"
+          echo "gate_commit=${gate_commit}" >> "$GITHUB_OUTPUT"
+
+      - name: Locate retail IGI.EXE
+        id: exe
+        run: |
+          EXE="${IGI_EXE:-}"
+          if [ -z "$EXE" ] && [ -f "$HOME/Downloads/IGI/IGI.EXE" ]; then
+            EXE="$HOME/Downloads/IGI/IGI.EXE"
+          fi
+          if [ -n "$EXE" ] && [ -f "$EXE" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "exe=$EXE" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Record BLOCKED when the retail executable is unavailable
+        if: steps.exe.outputs.found != 'true'
+        run: |
+          {
+            echo "### strict-differential: BLOCKED - nothing was verified"
+            echo
+            echo "The proprietary US retail \`IGI.EXE\` is not available on this runner, so the"
+            echo "original-x86-vs-C11 differential leg did **not** run. This job is advisory and is"
+            echo "**not a pass**; no verification claim may rest on it. Run it on the protected runner"
+            echo "with \`IGI_EXE\` set to switch it to full fail-closed enforcement."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::strict-differential BLOCKED: retail IGI.EXE unavailable; differential verification did not run (not a pass)."
+
+      - name: Install native build dependencies
+        if: steps.exe.outputs.found == 'true'
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev libgl1-mesa-dev ninja-build pkg-config
+
+      - name: Configure and build igi1
+        if: steps.exe.outputs.found == 'true'
+        env:
+          EXE: ${{ steps.exe.outputs.exe }}
+        run: |
+          cmake -S . -B build -G Ninja -DIGI_EXE="$EXE"
+          cmake --build build --parallel
+
+      - name: Live strict gate (retail exe + built igi1, base-branch gate)
+        if: steps.exe.outputs.found == 'true'
+        env:
+          GATE_TREE: ${{ steps.gate_tree.outputs.gate_tree }}
+          IGI_EXE: ${{ steps.exe.outputs.exe }}
+        run: |
+          set -euo pipefail
+          set +e
+          gate_args=()
+          if python3 "${GATE_TREE}/tools/igi_verify.py" --help 2>&1 | grep -q -- "--tools-root"; then
+            gate_args=(--tools-root "${GATE_TREE}")
+          fi
+          python3 "${GATE_TREE}/tools/igi_verify.py" \
+            --root "$GITHUB_WORKSPACE" \
+            "${gate_args[@]}" \
+            --igi1 "$GITHUB_WORKSPACE/build/igi1" \
+            --strict --scope all \
+            --report "$GITHUB_WORKSPACE/build/reports/igi_verify_live.json"
+          rc=$?
+          set -e
+          {
+            echo "### strict-differential (full fail-closed)"
+            echo
+            echo '```json'
+            head -c 4000 build/reports/igi_verify_live.json 2>/dev/null || true
+            echo
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::Live strict gate did not pass (rc=$rc) on a runner that has the retail executable; this is a real verification failure or an incomplete run, never a pass."
+            exit "$rc"
+          fi
+          echo "Live strict gate passed with the retail executable and built igi1."

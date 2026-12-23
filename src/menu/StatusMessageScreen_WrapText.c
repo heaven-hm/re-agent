@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -86,7 +86,7 @@ uint32_t StatusMessageScreen_WrapText(void)
           charPtr12 = charPtr13;
         } while (charValue2 != '\0');
         uintValue7 = ~uintValue7;
-        charPtr12 = charPtr13 + -uintValue7;
+        charPtr12 = charPtr13 - uintValue7;
         charPtr13 = pcStack0000000c;
         for (uintValue8 = uintValue7 >> 2; uintValue8 != 0; uintValue8 = uintValue8 - 1) {
           *(uint32_t *)charPtr13 = *(uint32_t *)charPtr12;
@@ -121,7 +121,7 @@ uint32_t StatusMessageScreen_WrapText(void)
       charPtr12 = charPtr9;
     } while (charValue15 != '\0');
     uintValue7 = ~uintValue7;
-    charPtr9 = charPtr9 + -uintValue7;
+    charPtr9 = charPtr9 - uintValue7;
     entryOffset2 = &cStack00000018 + iStack00000004 * 0x400;
     for (uintValue8 = uintValue7 >> 2; uintValue8 != 0; uintValue8 = uintValue8 - 1) {
       *(uint32_t *)entryOffset2 = *(uint32_t *)charPtr9;

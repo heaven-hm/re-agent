@@ -1,0 +1,65 @@
+# Natives whose return value is not compared, held explicitly.
+#
+# `tools/gen_src_bridge.py` used to infer `ret_mask = 0` from the C body: a body that
+# only returns zero, against retail code that does not zero eax, made the harness stop
+# comparing the return value. That let a body shrink its own comparison, which is how
+# the dropped return values of the AppContext setters stayed invisible.
+#
+# The mask may now be zeroed only by a declared `void` signature or by a line here. A
+# body that qualifies and is not listed is REJECTED (`unrecorded-ret-mask-shrink`), so
+# it cannot join this list by accident: the entry is the decision, and it names what
+# was measured when it was taken.
+#
+# Release a name only by making the body return what retail returns and letting the
+# mask go back to full; that is one native per change, with its test asserting the
+# value. `tools/igi_verify.py` fails when an entry no longer resolves to an active
+# native whose mask is zero, so the list cannot rot.
+AIActivate_End	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Anim_GetPosKey	measured: FAULT with a full mask, so nothing was compared either way
+AppMain_AddWinProcCallback	measured: FAULT with a full mask, so nothing was compared either way
+AreaActivate_RemoveCriteria	measured: FAULT with a full mask, so nothing was compared either way
+BoneObj_ParentOrientationCB	measured: FAULT with a full mask, so nothing was compared either way
+CameraControl_AddListener	measured: FAULT with a full mask, so nothing was compared either way
+Coll_SendEventAll	measured: FAULT with a full mask, so nothing was compared either way
+ComputerLog_New	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0200403C
+ComputerMap_New	measured: FAULT with a full mask, so nothing was compared either way
+ComputerObjectives_New	measured: FAULT with a full mask, so nothing was compared either way
+CutScene_Cleanup	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+DebugText_VPrintf	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAA00
+Debug_Log	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void by call-site evidence: 49 direct call sites in .text, none consumes eax after the call (the two hits are `fnstsw ax`, which writes AX from the x87 status word -- a write, not a read of the return value); e.g. call sites 0x40294E, 0x402B6F, 0x402CF9. Keep the hold: no caller can observe the difference
+FadeOutEnd_New	measured: FAULT with a full mask, so nothing was compared either way
+File_CompareTime	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001/0xFFFFFFFF
+Flow_DeleteHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
+GlobalLight_Delete	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void: the retail image contains no reference to 0x00528160 at all -- no call, no jmp, no address taken -- so no caller can observe eax. Keep the hold and record why rather than flipping the mask
+GlowTask_New	measured: FAULT with a full mask, so nothing was compared either way
+GraphStream_AddHandler	measured: FAULT with a full mask, so nothing was compared either way
+HumanAI_PushAction	measured: FAULT with a full mask, so nothing was compared either way
+Human_SetAttached	measured: FAULT with a full mask, so nothing was compared either way
+LocalDevice_Close	measured: FAULT with a full mask, so nothing was compared either way
+LocalDevice_Delete	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+LocalDevice_Read	measured: FAULT with a full mask, so nothing was compared either way
+LocalDevice_Write	measured: FAULT with a full mask, so nothing was compared either way
+Main_ParseGermanyCB	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
+Main_ParseHardcoreGermanCB	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Main_ParseUSACB	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000004
+Main_ParseWinInputCB	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
+Main_ParseWindowCB	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+MeshBatch_Add	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000001
+ModelLODSettingsContainer_PreDelete	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void: the retail image contains no reference to 0x004EDC50 (no call, no jmp, no address taken). Keep the hold
+Particle2D_SetLevel	measured: IDENTICAL with a full mask, so the shrink hid a passing comparison only
+Pool_Init	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x00000003/0x00000005
+Resource_Register	measured: FAULT with a full mask, so nothing was compared either way
+Script_RegisterFunction	measured: FAULT with a full mask, so nothing was compared either way
+Sector_MoveObject	measured: FAULT with a full mask, so nothing was compared either way
+SoundSys_NewController	measured: FAULT with a full mask, so nothing was compared either way
+SoundSys_NewDef	measured: FAULT with a full mask, so nothing was compared either way
+StatusMessageScreen_Clear	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAAAA
+StatusMessage_Changed	measured: FAULT with a full mask, so nothing was compared either way
+StatusMessage_Create	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x02000070
+Sync_Delete	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void: the retail image contains no reference to 0x00508E30 (no call, no jmp, no address taken). Keep the hold
+Task_Nothing	measured: DIFFERENT (retail eax is 0xAAAAAAAA on both seeds) | ABI-void by call-site evidence: 3 direct call sites (0x482784, 0x4827DD, 0x4827E6), none consumes eax after the call. Keep the hold
+TerraDrawTask_New	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0200002C
+TextWin_VPrintf	measured: FAULT with a full mask, so nothing was compared either way
+Vehicle_CreateHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
+Vehicle_DeleteHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
+Vehicle_RunHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way

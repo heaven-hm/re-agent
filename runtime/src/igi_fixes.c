@@ -137,15 +137,15 @@ static void loading_screen(uint32_t func, uint32_t sp)
     if (func == 0x0048A440u) {
         start_us = last_us = now;
         done = 0;
-        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "loading screen: up, %u steps", RD32(sp + 4u));
+        rt_log_cat_now(RT_CAT_CORE, RT_LOG_INFO, "loading screen: up, %u steps", RD32(sp + 4u));
     } else if (func == 0x0048A620u) {
         done += RD32(sp + 8u);
         if (done > 0u)
-            rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "loading screen: step %u after %.2f s (+%.2f s)", done, (double)(now - start_us) / 1e6,
+            rt_log_cat_now(RT_CAT_CORE, RT_LOG_INFO, "loading screen: step %u after %.2f s (+%.2f s)", done, (double)(now - start_us) / 1e6,
                    (double)(now - last_us) / 1e6);
         last_us = now;
     } else if (start_us) {
-        rt_log_cat(RT_CAT_CORE, RT_LOG_INFO, "loading screen: down after %.2f s", (double)(now - start_us) / 1e6);
+        rt_log_cat_now(RT_CAT_CORE, RT_LOG_INFO, "loading screen: down after %.2f s", (double)(now - start_us) / 1e6);
         start_us = 0;
     }
 }

@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -56,7 +56,7 @@ void ParamReal32_Format(float * floatPtr, ParamText * paramText)
     charValue1 = *charPtr5;
     charPtr5 = charPtr7;
   } while (charValue1 != '\0');
-  charPtr5 = charPtr6 + -uintValue2;
+  charPtr5 = charPtr6 - uintValue2;
   charPtr7 = charPtr7 + -1;
   for (uintValue4 = uintValue2 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)charPtr7 = *(uint32_t *)charPtr5;

@@ -39,12 +39,15 @@ NAMES = ['eax', 'ecx', 'edx', 'ebx', 'esp', 'ebp', 'esi', 'edi']
 FLAG_BITS = {'cf': 0, 'pf': 2, 'zf': 6, 'sf': 7, 'of': 11}
 
 
-def collect_forms(an, funcs, per_form):
+def collect_forms(g, funcs, per_form, x87_only=False):
+    an = g.an
     forms = {}
     for fn in funcs.values():
         for ins in fn.insns.values():
             base = ins.mnem.split()[-1]
             if base in SKIP or ins.mnem.startswith('rep') and base not in ('movsd', 'movsb', 'stosd', 'stosb', 'scasb'):
+                continue
+            if x87_only and g.x87_info(ins) is None:
                 continue
             if any(o.type == X.X86_OP_REG and an.md.reg_name(o.reg) in ('cs', 'ds', 'es', 'ss', 'fs', 'gs')
                    for o in ins.ops):
@@ -110,6 +113,19 @@ HARNESS = r'''
 #include "runtime.h"
 GuestFn thunk_lookup(uint32_t a) { (void)a; return NULL; }
 void rt_fatal(Ctx *c, const char *fmt, ...) { (void)c; printf("FATAL %s\n", fmt); exit(3); }
+/* Runtime services that cpu.c references but this single-instruction harness
+ * never exercises. */
+RuntimeConfig g_rt_config;
+int rt_native_strict(void) { return 0; }
+void rt_native_fail(Ctx *c, uint32_t fn, uint32_t caller, const char *symbol, const char *reason)
+{ (void)c; (void)fn; (void)caller; (void)symbol; (void)reason; }
+void rt_guest_call_event(uint32_t addr, const char *name) { (void)addr; (void)name; }
+void rt_dispatch_event(uint32_t addr, const char *name, int native, const char *reason)
+{ (void)addr; (void)name; (void)native; (void)reason; }
+uint32_t rt_crt_host_anchor_lookup(uint32_t addr) { (void)addr; return 0; }
+void rt_crt_host_winmain_startup(Ctx *c) { (void)c; }
+int src_is_active_addr(uint32_t addr) { (void)addr; return 0; }
+const GuestFunc *thunk_entry(uint32_t addr) { (void)addr; return NULL; }
 const GuestFunc g_guest_funcs[1];
 const uint32_t g_guest_func_count = 0;
 const GuestFunc g_guest_func_hash[1];
@@ -222,6 +238,12 @@ def random_state(ins, rnd):
     flags = sum(rnd.getrandbits(1) << b for b in FLAG_BITS.values())
     vals = [rnd.choice([rnd.uniform(-1e6, 1e6), rnd.uniform(-2, 2), float(rnd.randrange(-100, 100)), 0.5, -0.5, 1e-7,
                         123456789.75]) for _ in range(8)]
+    # Unicorn/QEMU does not complete FYL2X on a negative ST(0) with the
+    # invalid-operation exception masked: it leaves the stack untouched, while
+    # the x87 architecture returns the QNaN indefinite and pops. Test the
+    # defined domain; the divergence is documented in docs/X87_SUPPORT.md.
+    if ins.mnem.split()[-1] in ('fyl2x', 'fyl2xp1'):
+        vals[0] = abs(vals[0]) or 1.0
     fcw = rnd.choice(FCWS)
     return regs, flags, fcw, vals
 
@@ -268,14 +290,16 @@ def run_unicorn(image, ins, regs, flags, fcw, vals, mem):
 
 
 def main():
-    exe, work = sys.argv[1], sys.argv[2]
-    per_form = int(sys.argv[3]) if len(sys.argv) > 3 else 3
-    runs = int(sys.argv[4]) if len(sys.argv) > 4 else 20
+    argv = [a for a in sys.argv[1:] if a != '--x87-only']
+    x87_only = len(argv) != len(sys.argv) - 1
+    exe, work = argv[0], argv[1]
+    per_form = int(argv[2]) if len(argv) > 2 else 3
+    runs = int(argv[3]) if len(argv) > 3 else 20
     os.makedirs(work, exist_ok=True)
     os.environ['IGI_NATIVE'] = '0'   # test the recompiled code, not native replacements
     g = Generator(exe)
     an = g.an
-    tests = collect_forms(an, g.funcs, per_form)
+    tests = collect_forms(g, g.funcs, per_form, x87_only)
     print('instruction samples:', len(tests))
     parts, keep = [], []
     for ins in tests:
@@ -375,11 +399,15 @@ def main():
                 problems.append('mem %08X %s vs %s' % (a, c_mem[m].hex(), u_mem[m].hex()))
         if problems:
             fails.setdefault(tname, []).append('; '.join(problems) + '  | in regs ' + ' '.join(
-                '%08X' % r for r in regs) + ' fl %X fcw %X' % (flags, fcw))
+                '%08X' % r for r in regs) + ' fl %X fcw %X st %s' % (
+                    flags, fcw, ' '.join('%r' % v for v in vals)))
     print('tests run: %d, failing instructions: %d' % (len(outs), len(fails)))
     for text, probs in sorted(fails.items()):
         print('FAIL %-45s (%d)  e.g. %s' % (text, len(probs), probs[0]))
+    if x87_only and fails:
+        return 1
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

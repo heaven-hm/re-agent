@@ -1,0 +1,77 @@
+{
+  "module": "modelviewbox",
+  "functions": {
+    "ModelViewBox_Changed": {
+      "address": "00422E40",
+      "locals": [
+        {
+          "index": 5,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "cube_task"
+        }
+      ],
+      "body_digest": "a140ad4e053675867358b96ed0f646e43b1f24a4cc7d7c396e058d4da373dffd"
+    },
+    "ModelViewBox_Create": {
+      "address": "00422C90",
+      "locals": [
+        {
+          "index": 2,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "camera_address"
+        },
+        {
+          "index": 5,
+          "original": "floatValue4",
+          "type": "long double",
+          "name": "field_of_view_tangent"
+        }
+      ],
+      "body_digest": "d3cb50eff7443a4d7d3ebe80960032f1090b66b79e8ce0c097ce14e355f5b068"
+    },
+    "ModelViewBox_Draw": {
+      "address": "00422F30",
+      "locals": [
+        {
+          "index": 0,
+          "original": "moveValue",
+          "type": "double",
+          "name": "window_address"
+        },
+        {
+          "index": 1,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "menu_window"
+        }
+      ],
+      "body_digest": "9a0a884df5202c304369ee963b075dc2fcb7b02eade8371ffcb7f8aad5f9a9e1"
+    },
+    "ModelViewBox_Init": {
+      "address": "00422B40",
+      "locals": [
+        {
+          "index": 5,
+          "original": "localVar_c8",
+          "type": "uint8_t",
+          "name": "param_name"
+        },
+        {
+          "index": 6,
+          "original": "localVar_a0",
+          "type": "uint8_t",
+          "name": "param_value_int_a"
+        },
+        {
+          "index": 7,
+          "original": "localVar_9c",
+          "type": "uint8_t",
+          "name": "param_value_int_b"
+        }
+      ],
+      "body_digest": "5c60b4a58fbc975e43b48bde28adf24e4abf1a72afce8f3bfd3cc0460bf15285"
+    }
+  }
+}

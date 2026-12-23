@@ -1,0 +1,99 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004F2B50": {
+   "addr": "0x004F2B50",
+   "blocks": [
+    {
+     "addr": "0x004F2B50",
+     "bytes": 15,
+     "last": "je",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F2B68"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F2B5F"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F2B5F",
+     "bytes": 9,
+     "last": "add",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x004F2B68"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F2B68",
+     "bytes": 21,
+     "last": "ret",
+     "n_instr": 9,
+     "succ": []
+    }
+   ],
+   "body_sha256": "003e22c24ce94c5e05ca9d496384c0a0609bb65292091722643f7fad372a846f",
+   "calls": [
+    "0x004F2B60",
+    "0x004F2B69",
+    "0x004F2B73"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "editrigidobj",
+   "n_instr": 17,
+   "size": 45,
+   "symbol": "EditRigidObj_Delete"
+  },
+  "0x004F2B80": {
+   "addr": "0x004F2B80",
+   "blocks": [
+    {
+     "addr": "0x004F2B80",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "942f37784d664c894263d5eca6bfaef4b1daa74011d4f68d19daab8ec6a27041",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "editrigidobj",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "EditRigidObj_GetParams"
+  },
+  "0x004F3380": {
+   "addr": "0x004F3380",
+   "blocks": [
+    {
+     "addr": "0x004F3380",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "92d4f85fb2247ce62073c2c7940e740f668de6ad2bcf69396ae8bbc2e12c41c7",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "editrigidobj",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "EditRigidObj_GetType"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "editrigidobj",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

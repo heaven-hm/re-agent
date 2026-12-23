@@ -1,0 +1,33 @@
+# Strict-native boot status -- the record the boot test is bound to.
+#
+# A test that asserts a milestone nobody achieved is worse than no test: it is the false
+# green this gate exists to refuse. So the milestone is written here, once, in the word the
+# protocol has for it, and `tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic`
+# asserts the measured boot against *this file* rather than against a sentence in its own
+# docstring. When a lane moves the frontier it moves this record and the test together, or the
+# gate fails -- which is the only way the claim and the build stay the same claim.
+#
+# Read by: tests/test_native_mode.py (the boot assertions) and the release notes.
+# Shape: `key: value`, one per line. Numbers are measured, never estimated.
+
+status: NOT ACHIEVED
+# NOT ACHIEVED means native mode does not boot the game: it is refused before the entry
+# point runs. ACHIEVED would need a measured run that reaches the game loop with zero guest
+# game-code execution; nothing here may say ACHIEVED on the strength of a build succeeding.
+
+frontier_symbol: AppMain_WinMain
+frontier_address: 0x0048F530
+frontier_caller: FDFDFD00
+refusal_text: native mode: cannot execute AppMain_WinMain @ 0048F530 (caller FDFDFD00): no registered native C11 implementation
+c11_calls_measured: 0
+active_functions_compiled: 1713
+
+blocking_stage: abi
+blocking_reason: uses-x87
+blocking_evidence: fld dword ptr [esp+0x10] (d9442410) at 0x0048F7A5 -- the FPU rounding-mode self-check retail performs, which the recovered body reproduces on purpose
+cleared_when: the bridge accepts an x87-bearing body at stage abi (an x87 ABI path that models the register stack and control word, not a mask), and AppMain_WinMain then appears in build/gen/src_dispatch.c; the same head must then show c11_calls_measured greater than zero and a frontier past this address
+
+measured_at: 2026-12-23
+measured_head: 5a7d3e40a
+measured_binary_sha256: 2cbcdea9f15b5a8fec8e574869136368ea4985c394bcadf0523154957f85595c
+measured_by: live strict gate, from-scratch build, `python3 tools/igi_verify.py --strict --scope live`

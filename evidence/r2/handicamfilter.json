@@ -1,0 +1,70 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004A29A0": {
+   "addr": "0x004A29A0",
+   "blocks": [
+    {
+     "addr": "0x004A29A0",
+     "bytes": 28,
+     "last": "ret",
+     "n_instr": 11,
+     "succ": []
+    }
+   ],
+   "body_sha256": "a822082516274531f8ac226af89f4d039eefa5634827ab1fe1e9f987c4989662",
+   "calls": [
+    "0x004A29A9",
+    "0x004A29B2"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "handicamfilter",
+   "n_instr": 11,
+   "size": 28,
+   "symbol": "HandiCamFilter_Delete"
+  },
+  "0x004A29C0": {
+   "addr": "0x004A29C0",
+   "blocks": [
+    {
+     "addr": "0x004A29C0",
+     "bytes": 30,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "bd4a9a12e379564cdfd2ade43d6b14a8574e9391a4812622301a60e795ee5e6f",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "handicamfilter",
+   "n_instr": 7,
+   "size": 30,
+   "symbol": "HandiCamFilter_SetSprite"
+  },
+  "0x004A29E0": {
+   "addr": "0x004A29E0",
+   "blocks": [
+    {
+     "addr": "0x004A29E0",
+     "bytes": 30,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "ced918568de28186fd1497e2a43e49391427a99e106850aa3cda642e3f81d9b9",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "handicamfilter",
+   "n_instr": 7,
+   "size": 30,
+   "symbol": "HandiCamFilter_SetFont"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "handicamfilter",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

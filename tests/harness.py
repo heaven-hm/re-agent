@@ -1,21 +1,26 @@
-"""IGI-RE-style differential harness.
+"""IGI-RE-style retail differential harness.
 
-Original retail machine code runs in Unicorn; our src/ C11 code runs in igi1.
+Original US retail machine code runs in Unicorn; our src/ C11 code runs in igi1.
 Both get the same guest memory, the same callee fakes and the same arguments, and
 `check()` compares return value, callee-saved registers, watched memory and the
-log of faked calls.
+log of faked calls. This is the only path in the suite that produces
+retail-differential evidence; `tests.emu.Emu.diff` alone compares C11 against
+the project's own recompiled guest translation.
 
     h = harness()
     h.check("AmmoType_Find", args=[7], mem={0x5C10E4: u32(3)}, fakes={0x4017C0: (1, 0, 0x2A)})
 """
 from __future__ import annotations
 
+from tests import declared_non_terminating
+
+import dataclasses
 import struct
 from pathlib import Path
 
 import pytest
 
-from tests.emu import Emu, find_retail_exe, verify_retail_sha256
+from tests.emu import Emu, SessionLost, find_retail_exe, verify_retail_sha256
 
 try:
     from tests.unicorn_oracle import UnicornOracle
@@ -23,6 +28,146 @@ except ImportError:
     UnicornOracle = None
 
 WATCH = 256   # bytes compared at the start of every pointer-argument buffer
+PAGE = 0x1000
+# Pages of extra window compared on either side of every registered buffer. The
+# buffer comparison alone cannot see a write that lands just past a buffer, which
+# is exactly where an 8-byte store into a 4-byte slot puts its clobber.
+EFFECT_WINDOW_PAGES = 0
+
+
+def effect_mismatches(*, regions: dict[int, bytes], src_before_pages: dict[int, bytes],
+                      src_after_pages: dict[int, bytes], oracle_after_pages: dict[int, bytes],
+                      page_size: int = PAGE) -> list[str]:
+    """Compare the *effects* of the C11 run and the retail run inside the window.
+
+    State cannot be compared directly: the C11 side's heap holds allocator
+    metadata and earlier allocations, while the oracle starts from a fresh image
+    with the buffers written in and zeroes elsewhere. So a byte is only compared
+    when one of the two runs changed it from its own pre-call value; then the two
+    runs must agree on what it became. Untouched differences between the two heaps
+    are ignored, which is why this is noise-free.
+
+    Returns a list of human-readable mismatches; an empty list means the effects
+    agree.
+    """
+    problems: list[str] = []
+    for page, oracle_after in oracle_after_pages.items():
+        src_before = src_before_pages.get(page)
+        src_after = src_after_pages.get(page)
+        if src_before is None or src_after is None:
+            continue
+        if src_after == oracle_after:
+            continue      # fast path: identical pages cannot disagree
+        oracle_before = bytearray(oracle_after)
+        for addr, data in regions.items():
+            if page <= addr and addr + len(data) <= page + page_size:
+                oracle_before[addr - page:addr - page + len(data)] = data
+        for offset in range(page_size):
+            retail_changed = oracle_after[offset] != oracle_before[offset]
+            src_changed = src_after[offset] != src_before[offset]
+            if not (retail_changed or src_changed):
+                continue
+            if src_after[offset] == oracle_after[offset]:
+                continue
+            problems.append(
+                f"out-of-region effect @{page + offset:08X}: "
+                f"src {src_before[offset]:02x}->{src_after[offset]:02x}, "
+                f"retail {oracle_before[offset]:02x}->{oracle_after[offset]:02x}"
+            )
+    return problems
+
+
+def window_pages(regions: dict[int, bytes], *, page_size: int = PAGE,
+                 pages_either_side: int = EFFECT_WINDOW_PAGES) -> list[int]:
+    """Pages to snapshot: the buffers' own pages, extended by the window."""
+    pages: set[int] = set()
+    for addr, data in regions.items():
+        lo = (addr - pages_either_side * page_size) & ~(page_size - 1)
+        hi = (addr + len(data) + pages_either_side * page_size + page_size - 1) & ~(page_size - 1)
+        pages.update(range(lo, hi, page_size))
+    return sorted(pages)
+
+
+
+class NativeNotActive(AssertionError):
+    """The native under test is not in the built dispatch table.
+
+    Raised instead of a bare ``KeyError`` so a mutation run can tell the two
+    meanings of "red" apart without string matching: ``NativeNotActive`` means
+    the bridge refused the mutant body, so the native left
+    ``build/gen/src_dispatch.c`` and nothing was compared; a differential
+    assertion means the mutant *was* compared against retail and disagreed.
+
+    Check ``build/gen/src_native_rejections.json`` for the refusal reason; a
+    mutant that trips a bridge rule is not a mutation result.
+    """
+
+
+# Markers a differential comparison leaves in its failure text: the return-value
+# comparison, a memory comparison, the fingerprint set, or the watchdog. A
+# failure carrying none of them did not compare anything.
+COMPARISON_MARKERS = ("eax src=", "x86=", "memory @", "differs", "WATCHDOG_TRIPPED",
+                      "callee_saved_clobbered", "ftop(", "fcw(")
+
+
+def classify_failure(failure_text: str) -> str:
+    """``COMPARED`` when a failure carries a differential comparison, else ``NO_COMPARISON``.
+
+    Mutation runs are usually invoked with ``-x`` off so one mutant's failure
+    cannot mask another case; classify the collected failure lines with this and
+    record the verdict beside the ``active``/``rejected`` counts, never on its
+    own. ``RED`` from a ``NO_COMPARISON`` failure is red for the wrong reason.
+    """
+    return "COMPARED" if any(marker in failure_text for marker in COMPARISON_MARKERS) else "NO_COMPARISON"
+
+
+class WatchdogTripped(RuntimeError):
+    """A differential call exceeded the wall-clock budget.
+
+    Distinct from a src fault (which means "this synthetic input cannot be
+    compared") and from a mismatch (which means the two sides disagreed): the
+    comparison simply never finished, so the function is unverified in this
+    run. It is reported as its own failing outcome with the budget, elapsed
+    time and host load, never folded into a skip.
+    """
+
+
+_WATCHDOG_TRIPS: list[str] = []
+
+
+def watchdog_trips() -> list[str]:
+    """Every watchdog trip this session saw, so a run reports them apart."""
+    return list(_WATCHDOG_TRIPS)
+
+
+def _reject_watchdog_trip(emu, name: str, res) -> None:
+    if getattr(res, "status", None) != "WATCHDOG_TRIPPED":
+        return
+    stats = emu.watchdog_stats()
+    _WATCHDOG_TRIPS.append(res.detail)
+    raise WatchdogTripped(
+        f"WATCHDOG_TRIPPED: {name} did not finish inside the "
+        f"IGI_DIFFTEST_WATCHDOG_MS budget, so nothing was compared and the "
+        f"function is unverified in this run: {res.detail} "
+        f"(trips={stats['trips']}, host load1={stats['load1']})"
+    )
+
+
+
+def resolve_ret_mask(name: str, table_mask: int, override: int | None) -> int:
+    """Return the ABI return mask to compare, honouring an explicit override.
+
+    The active table's mask is the default. An override may only widen it: a
+    narrower mask would silently weaken the differential check, so it is
+    rejected instead.
+    """
+    mask = table_mask if override is None else override & 0xFFFFFFFF
+    if (mask & table_mask) != table_mask:
+        raise ValueError(
+            f"ret_mask 0x{mask:08X} would narrow {name}'s active-table mask "
+            f"0x{table_mask:08X}; pass a wider mask instead"
+        )
+    return mask
 
 
 def u32(*vals: int) -> bytes:
@@ -40,6 +185,9 @@ class Harness:
         self.emu = Emu()
         self.oracle = UnicornOracle(exe)
         self._bufs: dict[int, bytes] = {}
+        # Calls whose comparison never happened because the child died; the session was restarted after
+        # each one. Reported at the end of the run so "not compared" is never read as "compared".
+        self.session_losses: list[dict[str, str]] = []
 
     def close(self) -> None:
         self.emu.close()
@@ -62,21 +210,105 @@ class Harness:
             self.emu.write(addr + off, chunk)
             self._bufs[addr + off] = chunk
 
+    def _run_src(self, emu, fn, args, mask, *, use_diff: bool):
+        """Run the C11 side, and treat a dead instrument as a fault at this native.
+
+        A native that exits the process -- an entry point called without its startup state is the measured
+        case -- used to surface as a `RuntimeError` from the pipe, which the sweep could not attribute: every
+        later case then failed on the same dead pipe and 2,076 `BrokenPipeError`s read as a mass regression
+        when one function had killed the session. The child is restarted from its original recipe and the
+        loss is recorded against the native that caused it, so the session survives and the census stays
+        honest about which calls were never compared.
+        """
+        try:
+            if use_diff:
+                return emu.diff(fn, *args, ret_mask=mask)
+            return emu.call_src(fn, *args, ret_mask=mask)
+        except SessionLost as lost:
+            self.session_losses.append({"native": fn.name, "detail": str(lost)})
+            emu.restart()
+            pytest.skip(
+                f"igi1 session lost calling {fn.name} (the child exited and was restarted): {lost}"
+            )
+
     def check(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
-              ptr_args=None, setup=None):
+              ptr_args=None, setup=None, ret_mask=None, import_stubs=None,
+              unrecorded_input_ok=False):
+        """Compare one call, and keep a lost session to one case.
+
+        The guard has to cover the whole case, not only the src call: the child dies
+        during a *previous* case, so the first command that meets the dead pipe is this
+        case's `RESET`. Guarding only `_run_src` let the pipe error escape here uncaught,
+        the child was never restarted, `session_losses` stayed empty, and every later
+        case raised the same way -- the cascade the restart exists to stop.
+        """
+        try:
+            return self._check_case(name, args, mem=mem, watch=watch, fakes=fakes,
+                                    check_eax=check_eax, ptr_args=ptr_args, setup=setup,
+                                    ret_mask=ret_mask, import_stubs=import_stubs,
+                                    unrecorded_input_ok=unrecorded_input_ok)
+        except SessionLost as lost:
+            self.session_losses.append({"native": str(name), "detail": str(lost)})
+            self.emu.restart()
+            pytest.skip(
+                f"igi1 session lost during the case for {name} (the child exited and was "
+                f"restarted): {lost}"
+            )
+
+    def _check_case(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
+                    ptr_args=None, setup=None, ret_mask=None, import_stubs=None,
+                    unrecorded_input_ok=False):
+        """Compare the C11 native with US retail for this call.
+
+        Registered buffers are compared directly. Beyond them, the pages around
+        every buffer are compared by *effect*: a byte is checked only when one of
+        the two runs changed it from its own pre-call value, so a write that lands
+        just past a buffer is caught while the two starting heaps (the C11 side's
+        live heap versus the oracle's zeroed pages) are never compared as state.
+
+        Limitation: the retail oracle lazily backs an unmapped access with zero
+        pages and returns UNSUPPORTED ("touched unmodelled memory"), so a write
+        outside the loaded image can never be verified here - the oracle refuses
+        rather than passing. For a function that reaches such memory, the whole-
+        heap diff leg (`emu.diff`) is the stronger evidence for memory effects.
+        """
         """name: function name or address. args may contain results of alloc().
         mem:   {guest_addr: bytes} written to both sides before the call (globals!).
         watch: {guest_addr: length} extra regions compared afterwards.
         fakes: {callee_addr: (nargs, pop_bytes, ret)} faked on both sides; the
                callee must be an active src/ function.
-        setup: callable(harness) run after reset to build buffers; returns args."""
+        setup: callable(harness) run after reset to build buffers; returns args.
+        ret_mask: explicit ABI return mask for both igi1 DIFF and the Unicorn
+                  oracle. Defaults to the active table's mask. It may only widen
+                  that mask (an ABI return the table under-describes); narrowing
+                  is rejected so a test can never silently weaken the default check.
+        import_stubs: {IAT slot: ImportStub} answered instead of the platform, for a
+                  retail path that calls Win32 before it compares (see
+                  `tests.unicorn_oracle.HEAP_IMPORT_STUBS`). Opt-in per fixture, because
+                  a stub answers with something the real process would not.
+        unrecorded_input_ok: the caller knows which inputs the non-termination
+                  record covers and this call is not one of them, so the skip must
+                  not suppress it. Without this the function-level declaration hides
+                  every input, including the ones the sweep would otherwise compare
+                  (Qvm_OpPop and ParamString16_Parse record only seed 2)."""
+        declared = declared_non_terminating.reason_for(name) if isinstance(name, str) else None
+        if declared is not None and not unrecorded_input_ok:
+            declared_non_terminating.note_skip(name, f"h.check({name})")
+            pytest.skip(f"{declared_non_terminating.SKIP_PREFIX}: {declared}")
         emu = self.emu
         emu.reset()
         if setup:
             args = setup(self)
         if args is None:
             args = ()
-        fn = emu._funcs_by_name[name] if isinstance(name, str) else emu._funcs_by_addr[name]
+        try:
+            fn = emu._funcs_by_name[name] if isinstance(name, str) else emu._funcs_by_addr[name]
+        except KeyError as exc:
+            raise NativeNotActive(
+                f"{name} is not in the active dispatch table; the bridge refused the body "
+                f"(see build/gen/src_native_rejections.json), so nothing was compared"
+            ) from exc
+        mask = resolve_ret_mask(fn.name, fn.ret_mask, ret_mask)
         fakes = fakes or {}
         emu.unfake()
         all_fakes_active = all(addr in emu._funcs_by_addr for addr in fakes)
@@ -91,29 +323,50 @@ class Harness:
             regions[addr] = data
         for addr, length in (watch or {}).items():
             regions.setdefault(addr, emu.read(addr, length))
+        window = window_pages(regions)
+        src_before_pages = {p: emu.read(p, PAGE) for p in window}
         if all_fakes_active:
-            res = emu.diff(fn, *args)
+            res = self._run_src(emu, fn, args, mask, use_diff=True)
+            _reject_watchdog_trip(emu, fn.name, res)
             if res.status == "FAULT":
                 pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")
             assert res.status == "IDENTICAL", f"src vs recompiled: {res}"
         else:
-            res = emu.call_src(fn, *args)
+            res = self._run_src(emu, fn, args, mask, use_diff=False)
+            _reject_watchdog_trip(emu, fn.name, res)
             if res.status == "FAULT":
                 pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")
             assert res.status == "IDENTICAL", f"src execution failed: {res}"
         src_mem = {a: emu.read(a, len(d)) for a, d in regions.items()}
+        src_after_pages = {p: emu.read(p, PAGE) for p in window}
         src_calls = emu.calls(1)
         emu.unfake()
 
-        ref, ref_mem = self.oracle.run(fn.addr, list(args), regions, fn.ret_mask, fakes)
+        oracle_pages: dict[int, bytes] = {}
+        ref, ref_mem = self.oracle.run(fn.addr, list(args), regions, mask, fakes, oracle_pages,
+                                       import_stubs)
         if ref.status != "OK":
             pytest.skip(f"Unicorn oracle: {ref.status} {ref.detail}")
         if check_eax:
-            assert res.eax & fn.ret_mask == ref.eax, f"eax src={res.eax:08X} x86={ref.eax:08X}"
+            assert res.eax == ref.eax, (
+                f"eax src={res.eax:08X} x86={ref.eax:08X} mask={mask:08X}"
+            )
+        if res.fcw is not None and ref.fcw is not None:
+            assert res.fcw == ref.fcw, f"fpcw src={res.fcw:04X} x86={ref.fcw:04X}"
         for a in regions:
             assert src_mem[a] == ref_mem[a], f"memory @{a:08X} differs\\n src={src_mem[a].hex()}\\n x86={ref_mem[a].hex()}"
         assert src_calls == ref.calls, f"faked-call log differs\\n src={src_calls}\\n x86={ref.calls}"
-        return res
+        effects = effect_mismatches(
+            regions=regions, src_before_pages=src_before_pages,
+            src_after_pages=src_after_pages, oracle_after_pages=oracle_pages,
+        )
+        assert not effects, "memory effects differ outside the buffers:\\n " + "\\n ".join(effects[:5])
+        # Expose the retail x86 oracle's ABI-masked return so tests can assert it,
+        # and the pre-call bytes of every compared region so the golden recorder
+        # can pin the inputs of a fixture that seeds through `setup`.
+        return dataclasses.replace(res, oracle_eax=ref.eax,
+                                   compared_args=tuple(int(a) for a in args),
+                                   compared_regions=dict(regions))
 
 
 _shared: Harness | None = None

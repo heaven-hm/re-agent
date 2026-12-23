@@ -1,0 +1,73 @@
+{
+  "module": "patrolpathcommand",
+  "functions": {
+    "PatrolPathCommand_SetName": {
+      "address": "004534B0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "patrolCommand",
+          "type": "PatrolCommand *",
+          "name": "patrol_command"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "count",
+          "type": "int32_t",
+          "name": "command_address"
+        },
+        {
+          "index": 1,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "command_kind"
+        },
+        {
+          "index": 2,
+          "original": "localVar_400",
+          "type": "uint8_t",
+          "name": "message_text"
+        }
+      ],
+      "body_digest": "aa5866c80c28c888578d69dccaba5c70953c75669134db599d7558acc7dab95c"
+    },
+    "PatrolPathCommand_Open": {
+      "address": "004533B0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "rootType",
+          "type": "uint32_t",
+          "name": "call_result"
+        },
+        {
+          "index": 1,
+          "original": "extraOutVar",
+          "type": "uint16_t",
+          "name": "handler_high_a"
+        },
+        {
+          "index": 2,
+          "original": "localVar_28",
+          "type": "uint8_t",
+          "name": "param_name"
+        },
+        {
+          "index": 3,
+          "original": "localVar_8",
+          "type": "uint8_t",
+          "name": "param_value_int_a"
+        },
+        {
+          "index": 4,
+          "original": "localVar_4",
+          "type": "uint8_t",
+          "name": "param_value_int_b"
+        }
+      ],
+      "body_digest": "5752cc559a7c616233130b5aebfe710d5d7a43a05685f827c47d4ec76cc0bf1e"
+    }
+  }
+}

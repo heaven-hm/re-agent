@@ -7,13 +7,15 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "camera.h"
+
+#define US_VIEWPORT_CALLBACKS_END 0x00A5EC1Cu
 
 uint32_t Viewport_AddCallback(uint32_t callback)
 {
@@ -22,8 +24,9 @@ uint32_t Viewport_AddCallback(uint32_t callback)
   for (int32_t slot = 0; slot < 15; slot++) {
     if (callbacks[slot] == 0) {
       callbacks[slot] = callback;
-      return 0;
+      return callback;
     }
   }
-  return 0;
+  /* Retail leaves eax at the loop's terminal value: the end of the table. */
+  return US_VIEWPORT_CALLBACKS_END;
 }

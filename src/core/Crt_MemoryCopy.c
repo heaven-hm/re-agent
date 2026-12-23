@@ -7,7 +7,7 @@
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : us-caller-verified-crt (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -145,8 +145,8 @@ uint32_t * Crt_MemoryCopy(uint32_t * param1, uint32_t * param2, uint32_t param3)
       uintPtr2[2 - uintValue1] = param2[2 - uintValue1];
     case 1:
       uintPtr2[1 - uintValue1] = param2[1 - uintValue1];
-      param2 = param2 + -uintValue1;
-      uintPtr2 = uintPtr2 + -uintValue1;
+      param2 = param2 - uintValue1;
+      uintPtr2 = uintPtr2 - uintValue1;
     }
     switch(param3) {
     case 1:

@@ -7,7 +7,7 @@
  * Evidence  : CFG gate FAIL, structural score 0.6, confidence 4/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -81,7 +81,7 @@ void SplineObjWaypoint_Create(Waypoint * waypoint)
         charPtr13 = charPtr16;
       } while (charValue1 != '\0');
       changedEvent = ~changedEvent;
-      charPtr13 = charPtr16 + -changedEvent;
+      charPtr13 = charPtr16 - changedEvent;
       charPtr16 = (char *)(weight + 0x178);
       for (uintValue11 = changedEvent >> 2; uintValue11 != 0; uintValue11 = uintValue11 - 1) {
         *(uint32_t *)charPtr16 = *(uint32_t *)charPtr13;
@@ -104,7 +104,7 @@ void SplineObjWaypoint_Create(Waypoint * waypoint)
         charPtr13 = charPtr16;
       } while (charValue1 != '\0');
       changedEvent = ~changedEvent;
-      charPtr13 = charPtr16 + -changedEvent;
+      charPtr13 = charPtr16 - changedEvent;
       charPtr16 = (char *)(weight + 0x188);
       for (uintValue11 = changedEvent >> 2; uintValue11 != 0; uintValue11 = uintValue11 - 1) {
         *(uint32_t *)charPtr16 = *(uint32_t *)charPtr13;
@@ -173,7 +173,7 @@ void SplineObjWaypoint_Create(Waypoint * waypoint)
       charPtr13 = charPtr16;
     } while (charValue1 != '\0');
     changedEvent = ~changedEvent;
-    charPtr13 = charPtr16 + -changedEvent;
+    charPtr13 = charPtr16 - changedEvent;
     charPtr16 = (char *)(weight + 0x178);
     for (uintValue11 = changedEvent >> 2; uintValue11 != 0; uintValue11 = uintValue11 - 1) {
       *(uint32_t *)charPtr16 = *(uint32_t *)charPtr13;
@@ -196,7 +196,7 @@ void SplineObjWaypoint_Create(Waypoint * waypoint)
       charPtr13 = charPtr16;
     } while (charValue1 != '\0');
     changedEvent = ~changedEvent;
-    charPtr13 = charPtr16 + -changedEvent;
+    charPtr13 = charPtr16 - changedEvent;
     charPtr16 = (char *)(weight + 0x188);
     for (uintValue11 = changedEvent >> 2; uintValue11 != 0; uintValue11 = uintValue11 - 1) {
       *(uint32_t *)charPtr16 = *(uint32_t *)charPtr13;

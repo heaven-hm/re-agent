@@ -52,8 +52,21 @@ separately by the instrumentation below.
   evidence (not a gate, because callers may reserve space in the prologue).
 - **x87.** Instructions are checked with Capstone's `X86_GRP_FPU` group, so
   prefixed opcodes (`66 d9 e8`, `f3 d9 e8`, segment prefixes) are detected.
-  x87 functions stay rejected (`uses-x87`) until their floating-point convention
-  and runtime semantics are supported.
+  Support is **partial**: the C11 generator translates them over the guest FPU
+  stack in `Ctx` (`st[8]`, `ftop`, `fcw`, `fsw`), but the registers are `double`
+  and the precision-control, exception and tag-word semantics are approximated.
+  `tools/recomp/x87_matrix.py` classifies every
+  x87 instruction in the executable through the same `emit_x87` path and writes
+  `docs/X87_SUPPORT.md` (currently 75,413 instructions, 49 mnemonics,
+  0 unsupported). `FuncGen.fpu_flow` proves the stack depth across blocks,
+  calls and merges and fails closed (`TOP`) otherwise. The precision and
+  exception limits are documented in `docs/X87_SUPPORT.md`. A function is only
+  waived past `uses-x87` when it is listed in
+  `tools/x87_verified_functions.txt`, which requires a passing differential
+  test (`tests/test_x87_native_batch.py`) and a balanced, proven x87 stack
+  effect; the ledger records which x87 semantics each entry exercises, and a
+  pass does not imply general 80-bit or exception-model support. Every other
+  ABI check still applies.
 - **Narrow stack reads.** ESP/EBP offsets are tracked over the CFG.  Byte/word
   reads from incoming slots (offset >= 4 relative to entry) are rejected
   (`narrow-stack-param`); reads from locals are accepted.  Upper-bit garbage in
@@ -78,6 +91,39 @@ inside guest memory has the guest address in its low 32 bits:
   stack memory and copies changes back.  This is a temporary adapter; it is not a
   recovered stack-frame layout and does not allow pointers to escape after the
   call.
+
+### Load-bearing invariant: `igi_ptr` decides by value, not by provenance
+
+`igi_ptr(uintptr_t v)` (`src/igi.h`) branches on the *number*, not on where the
+pointer came from:
+
+```c
+if (v < 0x100000000ULL) return (void *)(g_mem + (uint32_t)v);  /* guest address */
+return (void *)v;                                              /* already a host pointer */
+```
+
+Two invariants follow, and both are load-bearing rather than stylistic:
+
+1. **Every host pointer that is passed through `igi_ptr` must be >= 4 GiB.**
+   Guest memory lives at the 4 GiB-aligned `g_mem` base, so a pointer inside it
+   always has a value >= 0x100000000 and passes through unchanged.  That is the
+   only reason a body may round-trip a host pointer through the adapter — e.g.
+   the `Display` wrappers, which store a host pointer to a guest buffer and read
+   it back through `igi_ptr`.
+2. **No guest address can be >= 4 GiB**, because guest addresses are 32-bit.
+
+Failure mode when either is violated: a host buffer whose address lands below
+4 GiB (a 32-bit host build, a low `mmap` hint, a static buffer in a low segment)
+is decoded as a *guest* address, translated to `g_mem + value`, and silently
+addresses different memory — a wrong read or a wrong store with no fault to
+show for it.  `igi_addr`/`igi_guest_addr` have the mirror-image assumption: they
+truncate, which is correct only for pointers that really are inside `g_mem`.
+
+Practical rules: keep the guest space at its 4 GiB-aligned base
+(`runtime/src/cpu.c`); never hand a host allocation that may sit below 4 GiB to
+code that passes it through `igi_ptr`; when reviewing a body that round-trips a
+host pointer, confirm the buffer it round-trips is guest memory rather than a
+host-side allocation.
 
 `src_body_is_safe()` keeps these rules:
 
@@ -181,6 +227,8 @@ The test tree uses an IGI-RE-style layout:
 - `tests/fixtures/` — reusable game-state builders.
 - `tests/helpers/` — shared assertions and memory helpers.
 - A full pytest run writes `build/reports/test_report.json`, summarizing active native functions, generated native tests, passed/failed/skipped counts, module tests, runtime tests, and the unverified test list.
+- The same session writes `build/reports/diff_function_coverage.json`, a runtime per-function ledger separating `oracle_verified` (US retail Unicorn compared), `harness_identical` (src vs recompiled guest only), `fault`, `blocked_oracle`, `mismatch`, and `not_tested`. Use `python3 tools/diff_coverage_report.py [--list ...]` to inspect it; `IGI_DIFF_COVERAGE_MERGE=1` merges split sessions.
+- `python3 tools/build_c11_native_coverage.py` reconciles a fresh runtime inventory (`scripts/c11-natives-list.sh --report --game`, i.e. `build/reports/native_runtime_coverage.json`) with the differential ledger and the test tree. It writes `build/reports/c11_native_test_coverage.json` (per-function record) and `docs/C11_NATIVE_TEST_COVERAGE.md` (summary, derivation rules, per-module coverage). A record is only `VERIFIED` after independent review; oracle-verified records pending review are reported as `TESTED_NOT_VERIFIED` and counted separately.
 - Top-level tests — runtime, ABI, instrumentation, catalog, and typed-global tests.
 
 - `tests/test_abi_analysis.py` - synthetic CFG/ABI cases: register inputs,

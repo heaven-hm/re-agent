@@ -1,0 +1,139 @@
+{
+  "module": "generator",
+  "functions": {
+    "Generator_Run": {
+      "address": "0043B500",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "generator",
+          "type": "Generator *",
+          "name": "generator_object"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "group",
+          "type": "int32_t",
+          "name": "generator_address"
+        },
+        {
+          "index": 1,
+          "original": "charValue1",
+          "type": "char",
+          "name": "was_enabled"
+        },
+        {
+          "index": 2,
+          "original": "expr",
+          "type": "char",
+          "name": "has_expression"
+        },
+        {
+          "index": 3,
+          "original": "type",
+          "type": "uint32_t",
+          "name": "object_type"
+        },
+        {
+          "index": 4,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "sound_handle"
+        },
+        {
+          "index": 5,
+          "original": "floatValue5",
+          "type": "long double",
+          "name": "expression_value"
+        },
+        {
+          "index": 6,
+          "original": "stackUint_8",
+          "type": "uint32_t",
+          "name": "rounded_value"
+        }
+      ],
+      "body_digest": "d4a467886429225a7fc7fb26bce9041758692174531cfdc2bf69a4769a80eda3"
+    },
+    "Generator_Init": {
+      "address": "0043B2F0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "type",
+          "type": "uint32_t",
+          "name": "call_result"
+        },
+        {
+          "index": 1,
+          "original": "extraOutVar",
+          "type": "uint16_t",
+          "name": "handler_high_a"
+        },
+        {
+          "index": 2,
+          "original": "extraOutVar00",
+          "type": "uint16_t",
+          "name": "handler_high_b"
+        },
+        {
+          "index": 3,
+          "original": "extraOutVar01",
+          "type": "uint16_t",
+          "name": "handler_high_c"
+        },
+        {
+          "index": 4,
+          "original": "extraOutVar02",
+          "type": "uint16_t",
+          "name": "handler_high_d"
+        },
+        {
+          "index": 5,
+          "original": "extraOutVar03",
+          "type": "uint16_t",
+          "name": "handler_high_e"
+        },
+        {
+          "index": 6,
+          "original": "localVar_2c0",
+          "type": "uint8_t",
+          "name": "param_name"
+        },
+        {
+          "index": 7,
+          "original": "localVar_80",
+          "type": "uint8_t",
+          "name": "param_value_text"
+        },
+        {
+          "index": 8,
+          "original": "localVar_30",
+          "type": "uint8_t",
+          "name": "param_value_text_a"
+        },
+        {
+          "index": 9,
+          "original": "localVar_20",
+          "type": "uint8_t",
+          "name": "param_value_text_b"
+        },
+        {
+          "index": 10,
+          "original": "localVar_10",
+          "type": "uint8_t",
+          "name": "param_value_real"
+        },
+        {
+          "index": 11,
+          "original": "localVar_c",
+          "type": "uint8_t",
+          "name": "param_value_flag"
+        }
+      ],
+      "body_digest": "cc61c3b33c5c51e7ee39a6b04facb95fce43037bdb44a7346693988ac57a5143"
+    }
+  }
+}

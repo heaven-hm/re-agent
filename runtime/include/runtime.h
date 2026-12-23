@@ -30,6 +30,7 @@ extern uint32_t g_guest_mem_size;
 
 void mem_init(void);
 uint32_t mem_heap_limit(void);
+uint32_t heap_high_water_mark(void);
 
 /* Host-side allocator state (heap free lists, scratch pointer) for differential
  * checks that run a guest function twice from the same guest memory image. */
@@ -70,6 +71,9 @@ const char *thunk_name(uint32_t addr);
 /* Call guest code from the host (stdcall or cdecl; stack is restored either way). */
 uint32_t guest_call(Ctx *c, uint32_t fn, int nargs, const uint32_t *args);
 uint32_t guest_call_host(Ctx *c, uint32_t fn, int nargs, const uintptr_t *hargs);
+/* Native-only variant for bootstrap code: requires strict native policy and a
+ * registered C11 native for fn; never dispatches to generated guest code. */
+uint32_t guest_call_host_native(Ctx *c, uint32_t fn, int nargs, const uintptr_t *hargs);
 Ctx *rt_current_ctx(void);
 void src_native_init(void);
 
@@ -133,5 +137,7 @@ int src_is_active_addr(uint32_t addr);
 
 /* Game data directory (contains IGI.exe and the game folders). */
 extern char g_game_dir[1024];
+/* Extra positional arguments forwarded to the guest command line (e.g. Level5). */
+extern char g_guest_cmdline_args[512];
 
 #endif

@@ -1,23 +1,43 @@
-"""Differential test harness driving `igi1` (`src/` C11 vs retail `IGI.EXE`).
+"""Control channel to the `igi1` difftest server.
 
-Modeled on neonixmoddingteam/IGI-RE's `tests/emu.py`: runs the original retail
-`IGI.EXE` function and the reconstructed `src/` C11 function side-by-side from
-identical guest memory, stack, allocator free-list, x87, and callee-saved
-register state, and asserts bit-for-bit equivalence.
+Modeled on neonixmoddingteam/IGI-RE's `tests/emu.py`, but the reference side it
+drives is **this project's own recompiled guest translation**, not the retail
+x86 machine code:
+
+    Emu.diff      C11 (src/) vs the recompiled guest (runtime DIFF command)
+    Emu.call_src  C11 (src/) only
+
+``tests.harness.Harness.check`` is the entry point that also runs the original
+US retail `IGI.EXE` in the Unicorn oracle and compares the C11 result against it.
+Only that Unicorn comparison is retail-differential evidence; an ``Emu.diff``
+match is guest-vs-C11 parity and never proves the native matches retail.
 """
 from __future__ import annotations
 
 import dataclasses
+import functools
 import hashlib
 import json
 import os
 import struct
+import sys
 import subprocess
 import threading
 import time
 from pathlib import Path
 
-RETAIL_US_SHA256 = "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01"
+try:
+    from tests import coverage_registry
+except Exception:  # pragma: no cover - instrumentation must never break the harness
+    coverage_registry = None
+
+# The digest lives in tools/retail_identity.py and nowhere else, so the source
+# generator, the harness and the generated-header guard cannot drift apart.
+try:
+    from tools.retail_identity import RETAIL_US_SHA256
+except ImportError:  # pragma: no cover - imported outside the repository root
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from tools.retail_identity import RETAIL_US_SHA256
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -33,11 +53,34 @@ class ActiveFunc:
 
 @dataclasses.dataclass(frozen=True)
 class DiffResult:
-    status: str  # "IDENTICAL", "DIFFERENT", or "FAULT"
+    """Outcome of one differential execution of a src/ C11 function.
+
+    ``eax`` is the C11 return. ``guest_eax`` is the return of the reference side
+    that ``Emu.diff`` actually executed: this project's own recompiled guest
+    translation, **not** the retail machine code. ``oracle_eax`` is filled in
+    only by ``tests.harness.Harness.check``, which runs the original US retail
+    x86 in the Unicorn oracle; it stays 0 for a plain ``Emu.diff``/``call_src``
+    comparison. Retail-differential evidence is ``oracle_eax``, never
+    ``guest_eax``.
+    """
+
+    # "IDENTICAL", "DIFFERENT", "FAULT", or "WATCHDOG_TRIPPED". The last one
+    # means the call did not complete inside the wall-clock budget, so nothing
+    # was compared; it is never a pass and never a skip.
+    status: str
     eax: int = 0
-    retail_eax: int = 0
+    guest_eax: int = 0
+    oracle_eax: int = 0
     writes: int = 0
     detail: str = ""
+    fcw: int | None = None   # live x87 control word after the C11 call (CALL_SRC only)
+    # The inputs `Harness.check` actually ran on, recorded from the call rather
+    # than from what the test wrote: a fixture that builds its state and its
+    # arguments in a `setup` callback has no other place those appear. A golden
+    # vector pins exactly this pair, so such a fixture is recordable and the
+    # recorder never has to reconstruct seeding it did not see.
+    compared_args: tuple[int, ...] | None = None
+    compared_regions: dict[int, bytes] | None = None
 
 
 def find_igi1_binary() -> Path:
@@ -100,6 +143,43 @@ def verify_retail_sha256(exe_path: Path) -> str:
     return digest
 
 
+def _tracked(kind: str):
+    """Decorator recording differential results in the coverage ledger."""
+
+    def wrap(method):
+        @functools.wraps(method)
+        def wrapper(self, target, *args, **kwargs):
+            res = method(self, target, *args, **kwargs)
+            if coverage_registry is not None:
+                try:
+                    if isinstance(target, ActiveFunc):
+                        fn = target
+                    elif isinstance(target, str):
+                        fn = self._funcs_by_name.get(target)
+                    else:
+                        fn = self._funcs_by_addr.get(target)
+                    if fn is not None:
+                        coverage_registry.record_call(fn, res.status, kind, res.detail)
+                except Exception:
+                    pass
+            return res
+
+        return wrapper
+
+    return wrap
+
+
+class SessionLost(RuntimeError):
+    """The `igi1` difftest child died while a command was in flight.
+
+    One native calling into a function that exits the process used to raise a plain `RuntimeError` through
+    `_readline`, which the sweep could not distinguish from a defect in the case it was running: every
+    following case then failed on a dead pipe and 2,076 `BrokenPipeError`s read as a mass regression.
+    The session is a shared instrument, so its death is its own event -- reported once, against the native
+    that was running, and recoverable.
+    """
+
+
 class Emu:
     """Persistent differential test session against `igi1` + `IGI.EXE`."""
 
@@ -125,17 +205,12 @@ class Emu:
             # Hermetic defaults: never pick up a developer's game-folder or cwd igi.ini.
             env["IGI_CONFIG"] = str(REPO_ROOT / "tests" / "fixtures" / "empty.ini")
 
-        self._proc = subprocess.Popen(
-            [str(self.igi1_bin), *(args or [])],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            bufsize=1,
-            env=env,
-        )
+        # The recipe is kept, not just used: a restart that rebuilt the environment from the current
+        # process would silently pick up whatever the test environment looks like by then, which is the
+        # one thing a respawn must not do.
+        self._spawn_command = [str(self.igi1_bin), *(args or [])]
+        self._spawn_env = env
+        self._spawn()
         banner = self._readline()
         if not banner.startswith("READY "):
             stderr = self._proc.stderr.read() if self._proc.stderr else ""
@@ -146,9 +221,15 @@ class Emu:
         self._stderr_thread.start()
         self._funcs_by_name: dict[str, ActiveFunc] = {}
         self._funcs_by_addr: dict[int, ActiveFunc] = {}
-        for fn in self.list_active():
+        funcs = self.list_active()
+        for fn in funcs:
             self._funcs_by_name[fn.name] = fn
             self._funcs_by_addr[fn.addr] = fn
+        if coverage_registry is not None:
+            try:
+                coverage_registry.register_active(funcs)
+            except Exception:
+                pass
 
     def _drain_stderr(self) -> None:
         assert self._proc.stderr is not None
@@ -175,13 +256,69 @@ class Emu:
         if not line:
             rc = self._proc.poll()
             stderr = self._proc.stderr.read() if self._proc.stderr else ""
-            raise RuntimeError(f"igi1 difftest process exited unexpectedly (rc={rc}):\n{stderr}")
+            raise SessionLost(f"igi1 difftest process exited unexpectedly (rc={rc}):\n{stderr}")
         return line.rstrip("\r\n")
+
+    def _spawn(self) -> None:
+        self._proc = subprocess.Popen(
+            self._spawn_command,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            bufsize=1,
+            env=self._spawn_env,
+        )
+
+    def restart(self) -> None:
+        """Replace the child with a fresh one started from the same recipe.
+
+        `Harness.check` calls this after a `SessionLost` so the next case runs against a live instrument.
+        The active-function table is re-read rather than reused: the new process may have been built from
+        a different tree than the process it replaces, and a stale table would compare against a symbol
+        list that is no longer the one being dispatched.
+        """
+        self._terminate_child()
+        self._spawn()
+        banner = self._readline()
+        if not banner.startswith("READY "):
+            stderr = self._proc.stderr.read() if self._proc.stderr else ""
+            raise RuntimeError(f"igi1 difftest server failed to restart: {banner!r}\n{stderr}")
+        self._stderr_lines = []
+        self._stderr_thread = threading.Thread(target=self._drain_stderr, daemon=True)
+        self._stderr_thread.start()
+        self._funcs_by_name = {}
+        self._funcs_by_addr = {}
+        for fn in self.list_active():
+            self._funcs_by_name[fn.name] = fn
+            self._funcs_by_addr[fn.addr] = fn
+
+    def _terminate_child(self) -> None:
+        for stream in (getattr(self._proc, "stdin", None),
+                       getattr(self._proc, "stdout", None),
+                       getattr(self._proc, "stderr", None)):
+            try:
+                if stream is not None:
+                    stream.close()
+            except Exception:
+                pass
+        if self._proc.poll() is None:
+            self._proc.terminate()
+            try:
+                self._proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self._proc.kill()
+                self._proc.wait(timeout=5)
 
     def _cmd(self, cmd: str) -> str:
         assert self._proc.stdin is not None
-        self._proc.stdin.write(cmd + "\n")
-        self._proc.stdin.flush()
+        try:
+            self._proc.stdin.write(cmd + "\n")
+            self._proc.stdin.flush()
+        except (BrokenPipeError, OSError) as exc:
+            raise SessionLost(f"igi1 difftest pipe closed while sending {cmd!r}: {exc}") from exc
         return self._readline()
 
     def close(self) -> None:
@@ -239,6 +376,27 @@ class Emu:
         resp = self._cmd("RESET")
         if resp != "OK":
             raise RuntimeError(f"RESET failed: {resp}")
+
+    def watchdog_ms(self) -> int:
+        """Configured CPU-time budget per differential call (IGI_DIFFTEST_WATCHDOG_MS)."""
+        resp = self._cmd("WATCHDOG")
+        if not resp.startswith("WATCHDOG "):
+            raise RuntimeError(f"WATCHDOG failed: {resp}")
+        return int(resp.split()[1])
+
+    def watchdog_stats(self) -> dict:
+        """Watchdog trips so far in this process, with load and the last trip."""
+        resp = self._cmd("WATCHDOG_STATS")
+        if not resp.startswith("WATCHDOG_STATS "):
+            raise RuntimeError(f"WATCHDOG_STATS failed: {resp}")
+        # trips= and load1= come first; `last=<sentence with spaces>` is the tail.
+        head, _, last = resp.partition(" last=")
+        out = {"last": last}
+        for tok in head.split()[1:]:
+            key, _, value = tok.partition("=")
+            out[key] = value
+        out["trips"] = int(out["trips"])
+        return out
 
     def alloc(self, size: int = 256) -> int:
         resp = self._cmd(f"ALLOC {size}")
@@ -317,6 +475,7 @@ class Emu:
             raise RuntimeError(f"REPORT failed: {resp}")
         return json.loads(Path(path).read_text())
 
+    @_tracked("diff")
     def diff(self, target: str | int | ActiveFunc, *args: int, ret_mask: int | None = None) -> DiffResult:
         if isinstance(target, ActiveFunc):
             fn = target
@@ -334,7 +493,9 @@ class Emu:
         if resp.startswith("IDENTICAL "):
             kv = dict(tok.split("=", 1) for tok in resp.split()[1:])
             eax = int(kv["eax"], 16)
-            return DiffResult("IDENTICAL", eax=eax, retail_eax=eax, writes=int(kv["writes"]))
+            return DiffResult("IDENTICAL", eax=eax, guest_eax=eax, writes=int(kv["writes"]))
+        if resp.startswith("WATCHDOG_TRIPPED "):
+            return DiffResult("WATCHDOG_TRIPPED", detail=resp[len("WATCHDOG_TRIPPED "):])
         if resp.startswith("FAULT "):
             return DiffResult("FAULT", detail=resp[6:])
         if resp.startswith("DIFFERENT "):
@@ -342,7 +503,7 @@ class Emu:
             seax = int(parts[1].split("=", 1)[1], 16)
             reax = int(parts[2].split("=", 1)[1], 16)
             detail = parts[3] if len(parts) > 3 else ""
-            return DiffResult("DIFFERENT", eax=seax, retail_eax=reax, detail=detail)
+            return DiffResult("DIFFERENT", eax=seax, guest_eax=reax, detail=detail)
         raise RuntimeError(f"Unexpected DIFF response for {fn.name}: {resp}")
 
     def check(self, target: str | int | ActiveFunc, *args: int, ret_mask: int | None = None) -> DiffResult:
@@ -351,10 +512,11 @@ class Emu:
             label = target.name if isinstance(target, ActiveFunc) else str(target)
             raise AssertionError(
                 f"Differential mismatch on {label}{args}: status={res.status} "
-                f"src_eax=0x{res.eax:08X} retail_eax=0x{res.retail_eax:08X} {res.detail}"
+                f"src_eax=0x{res.eax:08X} guest_eax=0x{res.guest_eax:08X} {res.detail}"
             )
         return res
 
+    @_tracked("call_src")
     def call_src(self, target: str | int | ActiveFunc, *args: int, ret_mask: int | None = None) -> DiffResult:
         if isinstance(target, ActiveFunc):
             fn = target
@@ -372,12 +534,15 @@ class Emu:
         if resp.startswith("OK "):
             kv = dict(tok.split("=", 1) for tok in resp.split()[1:])
             eax = int(kv["eax"], 16)
-            return DiffResult("IDENTICAL", eax=eax, retail_eax=eax, writes=0)
+            fcw = int(kv["fcw"], 16) if "fcw" in kv else None
+            return DiffResult("IDENTICAL", eax=eax, writes=0, fcw=fcw)
+        if resp.startswith("WATCHDOG_TRIPPED "):
+            return DiffResult("WATCHDOG_TRIPPED", detail=resp[len("WATCHDOG_TRIPPED "):])
         if resp.startswith("FAULT "):
             return DiffResult("FAULT", detail=resp[6:])
         if resp.startswith("DIFFERENT "):
             parts = resp.split(maxsplit=2)
             seax = int(parts[1].split("=", 1)[1], 16)
             detail = parts[2] if len(parts) > 2 else ""
-            return DiffResult("DIFFERENT", eax=seax, retail_eax=0, detail=detail)
+            return DiffResult("DIFFERENT", eax=seax, detail=detail)
         raise RuntimeError(f"Unexpected CALL_SRC response for {fn.name}: {resp}")

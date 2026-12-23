@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -25,7 +25,7 @@ uint32_t Direct3D_AddCallback(uint32_t param1, uint32_t * param2)
       pool[i].next = *param2;
       pool[i].fn = param1;
       *param2 = US_D3D_CALLBACK_POOL_BASE + (uint32_t)i * sizeof(GuestD3DCallback);
-      return 0;
+      return US_D3D_CALLBACK_POOL_BASE + (uint32_t)i * sizeof(GuestD3DCallback);
     }
   }
   Error_Show(((const char *)igi_ptr((uintptr_t)((string_No_more_Direct3D_callbacks_avail_005438d8)))));

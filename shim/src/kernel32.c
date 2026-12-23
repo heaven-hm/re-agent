@@ -1190,7 +1190,12 @@ void kernel32_init(void)
 {
     if (!t0_us)
         t0_us = now_us();
-    cmdline = scratch_strdup(WIN_INSTALL_DIR "\\IGI.exe");
+    {
+        char cmd[768];
+        snprintf(cmd, sizeof(cmd), "%s\\IGI.exe%s%s", WIN_INSTALL_DIR,
+                 g_guest_cmdline_args[0] ? " " : "", g_guest_cmdline_args);
+        cmdline = scratch_strdup(cmd);
+    }
     env_block = scratch_alloc(4, 4);
     env_block_w = scratch_alloc(4, 4);
     for (int i = 0; i < 3; i++)

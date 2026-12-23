@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -19,6 +19,8 @@ uint32_t Task_ClearPair(uint32_t * valueA, uint32_t * valueB)
 {
   rt_native_method_enter(0x00401F40u, "Task_ClearPair", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(valueA)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(valueB)));
   *valueA = 0;
+  /* Retail: mov eax,[esp+4]; mov ecx,[esp+8]; mov [eax],0; mov [ecx],0; ret. */
+  *valueA = 0;
   *valueB = 0;
-  return 0;
+  return (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((valueA)))));
 }

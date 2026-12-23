@@ -1,0 +1,67 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00508400": {
+   "addr": "0x00508400",
+   "blocks": [
+    {
+     "addr": "0x00508400",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "cf4ec296ddb4d57d837bbc432c299954dd764e356307543ff4e6bc737ce2f10e",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "editcamera",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "EditCamera_GetParams"
+  },
+  "0x00508610": {
+   "addr": "0x00508610",
+   "blocks": [
+    {
+     "addr": "0x00508610",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "25fe5cefa2aebdbd08f18ba8504c972827c6deefd958ec047cd9923c41698e00",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "editcamera",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "EditCamera_GetType"
+  },
+  "0x00508D60": {
+   "addr": "0x00508D60",
+   "blocks": [
+    {
+     "addr": "0x00508D60",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d77aeab13c5707bcc5fdf44814aed67455b48037bbf9c338c095bb2ca4d0cf0b",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "editcamera",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "EditCamera_GetFilterEnum"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "editcamera",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

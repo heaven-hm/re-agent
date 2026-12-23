@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -77,7 +77,7 @@ void ListBox_Draw(ListBox * listBox2)
         charPtr8 = charPtr15;
       } while (charValue1 != '\0');
       uintValue13 = ~uintValue13;
-      charPtr8 = charPtr15 + -uintValue13;
+      charPtr8 = charPtr15 - uintValue13;
       charPtr15 = acStack_80;
       for (uintValue14 = uintValue13 >> 2; uintValue14 != 0; uintValue14 = uintValue14 - 1) {
         *(uint32_t *)charPtr15 = *(uint32_t *)charPtr8;
@@ -125,7 +125,7 @@ void ListBox_Draw(ListBox * listBox2)
         charValue1 = *charPtr8;
         charPtr8 = charPtr16;
       } while (charValue1 != '\0');
-      charPtr15 = charPtr15 + -uintValue13;
+      charPtr15 = charPtr15 - uintValue13;
       charPtr16 = charPtr16 + -1;
       for (uintValue14 = uintValue13 >> 2; uintValue14 != 0; uintValue14 = uintValue14 - 1) {
         *(uint32_t *)charPtr16 = *(uint32_t *)charPtr15;

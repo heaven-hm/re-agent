@@ -7,7 +7,7 @@
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -98,10 +98,10 @@ void ParticleSystem_Draw(ParticleSystem * particleSystem2)
             stackUint_38 = (double)stackInt_80;
             (**(CodePointer **)(particleSystem + 0xb0))(particleSystem,&stackUint_38);
           }
-          intValue10 = intValue10 + -intValue2;
+          intValue10 = intValue10 - intValue2;
           stackInt_68 = stackInt_68 + -1;
         } while (stackInt_68 != 0);
-        stackInt_84 = stackInt_84 + -intValue2;
+        stackInt_84 = stackInt_84 - intValue2;
         stackInt_64 = stackInt_64 + -1;
       } while (stackInt_64 != 0);
       stackInt_80 = stackInt_80 - intValue2;

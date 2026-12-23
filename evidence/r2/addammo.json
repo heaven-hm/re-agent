@@ -1,0 +1,140 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x0046DC20": {
+   "addr": "0x0046DC20",
+   "blocks": [
+    {
+     "addr": "0x0046DC20",
+     "bytes": 17,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "abb32e86e84aa9581b8cfba74b827df184f0c69ac837d676d29b27ac71c8beeb",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "addammo",
+   "n_instr": 6,
+   "size": 17,
+   "symbol": "AddAmmo_Create"
+  },
+  "0x0046DC40": {
+   "addr": "0x0046DC40",
+   "blocks": [
+    {
+     "addr": "0x0046DC40",
+     "bytes": 32,
+     "last": "je",
+     "n_instr": 12,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0046DC88"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0046DC60"
+      }
+     ]
+    },
+    {
+     "addr": "0x0046DC60",
+     "bytes": 16,
+     "last": "je",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0046DC88"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0046DC70"
+      }
+     ]
+    },
+    {
+     "addr": "0x0046DC70",
+     "bytes": 24,
+     "last": "add",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0046DC88"
+      }
+     ]
+    },
+    {
+     "addr": "0x0046DC88",
+     "bytes": 12,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "aa373d16b7b6cccca26f68a359f9c35edc5e589f12438715b1a3b31151cfc752",
+   "calls": [
+    "0x0046DC49",
+    "0x0046DC54",
+    "0x0046DC64",
+    "0x0046DC80",
+    "0x0046DC89"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "addammo",
+   "n_instr": 32,
+   "size": 84,
+   "symbol": "AddAmmo_Run"
+  },
+  "0x0046DCA0": {
+   "addr": "0x0046DCA0",
+   "blocks": [
+    {
+     "addr": "0x0046DCA0",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "8387cfd4c80168ae17b0d053d09934624867661b5fbfed73af3757bc93f67d7b",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "addammo",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "AddAmmo_GetParams"
+  },
+  "0x0046DCB0": {
+   "addr": "0x0046DCB0",
+   "blocks": [
+    {
+     "addr": "0x0046DCB0",
+     "bytes": 34,
+     "last": "ret",
+     "n_instr": 12,
+     "succ": []
+    }
+   ],
+   "body_sha256": "45d16bb1b107ad36de67b6006366bb50e139874aaa19e71df5fc598a17c16bbe",
+   "calls": [
+    "0x0046DCB3",
+    "0x0046DCC0",
+    "0x0046DCCB"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "addammo",
+   "n_instr": 12,
+   "size": 34,
+   "symbol": "AddAmmo_Changed"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "addammo",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 0.688, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -103,7 +103,7 @@ void Direct3D_SetMode(DisplayMode * displayMode)
     charPtr14 = charPtr15;
   } while (charValue1 != '\0');
   uintValue11 = ~uintValue11;
-  charPtr14 = charPtr15 + -uintValue11;
+  charPtr14 = charPtr15 - uintValue11;
   charPtr15 = (char *)(mode3 + 0x1c);
   for (uintValue12 = uintValue11 >> 2; uintValue12 != 0; uintValue12 = uintValue12 - 1) {
     *(uint32_t *)charPtr15 = *(uint32_t *)charPtr14;

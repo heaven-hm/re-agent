@@ -1,0 +1,369 @@
+# Active natives with no dedicated test -- a debt register, not a licence.
+#
+# Every activation hook committed in `src/` names a native the binary can dispatch. A native with a
+# compiled body but no `tests/native/test_<Name>.py` has never been compared against retail, and the
+# narrower rule ("a native this diff changes needs a test") cannot see it, because such a native
+# reached the dispatch table in a diff that did not mention it. This file closes that hole by naming
+# the debt instead of hiding it: the gate fails for an active native with no test unless its row is
+# here, the ceiling must equal the measured count, and the ceiling may never rise above the base
+# revision's. So the number can only fall, and every row is a backlog item with a cause.
+#
+# The denominator is activation hooks at HEAD, not dispatch rows from a build: a hook the bridge
+# currently refuses still names a body that exists and is one bridge rule from being live, and a count
+# that only saw the built binary would go quiet exactly when the tree changed shape. Entry-point
+# natives are excluded -- `tools/entry_point_natives.txt` owns them, because a process entry cannot be
+# driven through the differential harness and needs an instruction-scope proof instead.
+#
+# Row shape: `Symbol<TAB>reason`. A row without a reason is a register problem, not an exemption.
+#
+# The ceiling governs the rows: `ceiling_active_untested` must equal the number of rows *and* the
+# count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
+# a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
+
+ceiling_active_untested	248
+
+# addammo: 2
+AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
+AddAmmo_Run	no tests/native/test_AddAmmo_Run.py and no evidence record; nothing compares this body against retail
+
+# ai: 8
+AIActivate_Check	no tests/native/test_AIActivate_Check.py and no evidence record; nothing compares this body against retail
+AIActivate_End	no tests/native/test_AIActivate_End.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+AIClaim_Release	no tests/native/test_AIClaim_Release.py and no evidence record; nothing compares this body against retail
+AIDetection_Add	no tests/native/test_AIDetection_Add.py and no evidence record; nothing compares this body against retail
+AIDetection_Shutdown	no tests/native/test_AIDetection_Shutdown.py and no evidence record; nothing compares this body against retail
+GuardGenerator_Changed	no tests/native/test_GuardGenerator_Changed.py and no evidence record; nothing compares this body against retail
+GuardGenerator_Close	no tests/native/test_GuardGenerator_Close.py and no evidence record; nothing compares this body against retail
+GuardTemplate_New	no tests/native/test_GuardTemplate_New.py and no evidence record; nothing compares this body against retail
+
+# anim: 17
+AnimCam_Run	no tests/native/test_AnimCam_Run.py and no evidence record; nothing compares this body against retail
+AnimSound_Fire	no tests/native/test_AnimSound_Fire.py and no evidence record; nothing compares this body against retail
+AnimTask_Close	no tests/native/test_AnimTask_Close.py and no evidence record; nothing compares this body against retail
+AnimTask_Seek	no tests/native/test_AnimTask_Seek.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+AnimTrigger_ParseConfigFile	no tests/native/test_AnimTrigger_ParseConfigFile.py and no evidence record; nothing compares this body against retail
+Anim_GetId	no tests/native/test_Anim_GetId.py and no evidence record; nothing compares this body against retail
+BoneMagicObj_Delete	no tests/native/test_BoneMagicObj_Delete.py and no evidence record; nothing compares this body against retail
+BoneMagicObj_ReadArgs	no tests/native/test_BoneMagicObj_ReadArgs.py and no evidence record; nothing compares this body against retail
+BoneObj_AnimFreeCB	no tests/native/test_BoneObj_AnimFreeCB.py and no evidence record; nothing compares this body against retail
+BoneObj_DeleteBlendNode	no tests/native/test_BoneObj_DeleteBlendNode.py and no evidence record; nothing compares this body against retail
+BoneObj_DeleteBlendNodeBranch	no tests/native/test_BoneObj_DeleteBlendNodeBranch.py and no evidence record; nothing compares this body against retail
+BoneObj_FadeFreeCB	no tests/native/test_BoneObj_FadeFreeCB.py and no evidence record; nothing compares this body against retail
+BoneObj_FreeFade	no tests/native/test_BoneObj_FreeFade.py and no evidence record; nothing compares this body against retail
+BoneObj_FreeOrientation	no tests/native/test_BoneObj_FreeOrientation.py and no evidence record; nothing compares this body against retail
+BoneObj_ParentOrientationCB	no tests/native/test_BoneObj_ParentOrientationCB.py and no evidence record; nothing compares this body against retail
+RigidDynCubeObj_ParseConfigFile	no tests/native/test_RigidDynCubeObj_ParseConfigFile.py and no evidence record; nothing compares this body against retail
+SplinePathNode_Delete	no tests/native/test_SplinePathNode_Delete.py and no evidence record; nothing compares this body against retail
+
+# asm: 3
+Asm_AddArgCountFixup	no tests/native/test_Asm_AddArgCountFixup.py and no evidence record; nothing compares this body against retail
+Asm_AddLabelRef	no tests/native/test_Asm_AddLabelRef.py and no evidence record; nothing compares this body against retail
+Asm_NextToken	no tests/native/test_Asm_NextToken.py and no evidence record; nothing compares this body against retail
+
+# camera: 5
+BinocularHolder_Changed	no tests/native/test_BinocularHolder_Changed.py and no evidence record; nothing compares this body against retail
+CameraControl_AddListener	no tests/native/test_CameraControl_AddListener.py and no evidence record; nothing compares this body against retail
+Camera_Close	no tests/native/test_Camera_Close.py and no evidence record; nothing compares this body against retail
+Camera_Open	no tests/native/test_Camera_Open.py and no evidence record; nothing compares this body against retail
+Viewport_Delete	no tests/native/test_Viewport_Delete.py and no evidence record; nothing compares this body against retail
+
+# config: 2
+Config_Read	no tests/native/test_Config_Read.py and no evidence record; nothing compares this body against retail
+Config_Write	no tests/native/test_Config_Write.py and no evidence record; nothing compares this body against retail
+
+# core: 15
+AppContext_Open	no tests/native/test_AppContext_Open.py and no evidence record; nothing compares this body against retail
+File_CompareTime	no tests/native/test_File_CompareTime.py and no evidence record; nothing compares this body against retail
+File_Exists	no tests/native/test_File_Exists.py and no evidence record; nothing compares this body against retail
+Flow_DeleteHandler	no tests/native/test_Flow_DeleteHandler.py and no evidence record; nothing compares this body against retail
+Flow_New	no tests/native/test_Flow_New.py and no evidence record; nothing compares this body against retail
+GameMaterial_LoadParameters	no tests/native/test_GameMaterial_LoadParameters.py and no evidence record; nothing compares this body against retail
+Game_New	no tests/native/test_Game_New.py and no evidence record; nothing compares this body against retail
+Game_Start	no tests/native/test_Game_Start.py and no evidence record; nothing compares this body against retail
+LevelFlow_Changed	no tests/native/test_LevelFlow_Changed.py and no evidence record; nothing compares this body against retail
+LevelLoad	no tests/native/test_LevelLoad.py and no evidence record; nothing compares this body against retail
+Level_FreeModels	no tests/native/test_Level_FreeModels.py and no evidence record; nothing compares this body against retail
+Profile_AdvanceMission	no tests/native/test_Profile_AdvanceMission.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+Resource_FreeAll	no tests/native/test_Resource_FreeAll.py and no evidence record; nothing compares this body against retail
+Resource_Register	no tests/native/test_Resource_Register.py and no evidence record; nothing compares this body against retail
+crt_remove	no tests/native/test_crt_remove.py and no evidence record; nothing compares this body against retail
+
+# cutscene: 1
+CutScene_ControlHandler	no tests/native/test_CutScene_ControlHandler.py and no evidence record; nothing compares this body against retail
+
+# discardterrain: 1
+DiscardTerrain_WorldRemove	no tests/native/test_DiscardTerrain_WorldRemove.py and no evidence record; nothing compares this body against retail
+
+# display: 4
+Display_CallMethodCB	no tests/native/test_Display_CallMethodCB.py and no evidence record; nothing compares this body against retail
+Display_DrawPrimitive	no tests/native/test_Display_DrawPrimitive.py and no evidence record; nothing compares this body against retail
+Display_EndFrame	no tests/native/test_Display_EndFrame.py and no evidence record; nothing compares this body against retail
+Display_ErrorHandler	no tests/native/test_Display_ErrorHandler.py and no evidence record; nothing compares this body against retail
+
+# editormagicobj: 1
+EditorMagicObj_Delete	no tests/native/test_EditorMagicObj_Delete.py and no evidence record; nothing compares this body against retail
+
+# editrigidobj: 1
+EditRigidObj_Delete	no tests/native/test_EditRigidObj_Delete.py and no evidence record; nothing compares this body against retail
+
+# editrigidobjattachedtobone: 1
+EditRigidObjAttachedToBone_Close	no tests/native/test_EditRigidObjAttachedToBone_Close.py and no evidence record; nothing compares this body against retail
+
+# editvariable: 1
+EditVariable_Changed	no tests/native/test_EditVariable_Changed.py and no evidence record; nothing compares this body against retail
+
+# fadeout: 2
+FadeOut_FreeScene	no tests/native/test_FadeOut_FreeScene.py and no evidence record; nothing compares this body against retail
+FadeOut_InitTask	no tests/native/test_FadeOut_InitTask.py and no evidence record; nothing compares this body against retail
+
+# flatsky: 2
+FlatSky_Create	no tests/native/test_FlatSky_Create.py and no evidence record; nothing compares this body against retail
+FlatSky_Delete	no tests/native/test_FlatSky_Delete.py and no evidence record; nothing compares this body against retail
+
+# flatwater: 1
+FlatWater_Delete	no tests/native/test_FlatWater_Delete.py and no evidence record; nothing compares this body against retail
+
+# fx: 10
+BandFilter_Delete	no tests/native/test_BandFilter_Delete.py and no evidence record; nothing compares this body against retail
+BulletHole_Delete	no tests/native/test_BulletHole_Delete.py and no evidence record; nothing compares this body against retail
+GlowTask_New	no tests/native/test_GlowTask_New.py and no evidence record; nothing compares this body against retail
+HazeLayer_Delete	no tests/native/test_HazeLayer_Delete.py and no evidence record; nothing compares this body against retail
+LightmapTex_Free	no tests/native/test_LightmapTex_Free.py and no evidence record; nothing compares this body against retail
+Particle2D_Delete	no tests/native/test_Particle2D_Delete.py and no evidence record; nothing compares this body against retail
+ParticleSystem_Delete	no tests/native/test_ParticleSystem_Delete.py and no evidence record; nothing compares this body against retail
+RainObj_AllocDrops	no tests/native/test_RainObj_AllocDrops.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+RainObj_QueueDraw	no tests/native/test_RainObj_QueueDraw.py and no evidence record; nothing compares this body against retail
+SkyDome_SetColors	no tests/native/test_SkyDome_SetColors.py and no evidence record; nothing compares this body against retail
+
+# genericphysicsobj: 1
+GenericPhysicsObj_Create	no tests/native/test_GenericPhysicsObj_Create.py and no evidence record; nothing compares this body against retail
+
+# glass: 1
+Glass_Delete	no tests/native/test_Glass_Delete.py and no evidence record; nothing compares this body against retail
+
+# glassshatter: 1
+GlassShatter_Delete	no tests/native/test_GlassShatter_Delete.py and no evidence record; nothing compares this body against retail
+
+# graph: 1
+Graph_AddLink	no tests/native/test_Graph_AddLink.py and no evidence record; nothing compares this body against retail
+
+# graphnode: 1
+GraphNode_Run	no tests/native/test_GraphNode_Run.py and no evidence record; nothing compares this body against retail
+
+# graphstream: 2
+GraphStream_ReadBlob	no tests/native/test_GraphStream_ReadBlob.py and no evidence record; nothing compares this body against retail
+GraphStream_WriteBlob	no tests/native/test_GraphStream_WriteBlob.py and no evidence record; nothing compares this body against retail
+
+# handicamfilter: 1
+HandiCamFilter_Delete	no tests/native/test_HandiCamFilter_Delete.py and no evidence record; nothing compares this body against retail
+
+# human: 8
+HumanAIConfigItem_Update	no tests/native/test_HumanAIConfigItem_Update.py and no evidence record; nothing compares this body against retail
+HumanAI_FreeParam	no tests/native/test_HumanAI_FreeParam.py and no evidence record; nothing compares this body against retail
+HumanAI_InPose	no tests/native/test_HumanAI_InPose.py and no evidence record; nothing compares this body against retail
+HumanAI_UnregisterFunctions	no tests/native/test_HumanAI_UnregisterFunctions.py and no evidence record; nothing compares this body against retail
+HumanPlayer_LoadParameters	no tests/native/test_HumanPlayer_LoadParameters.py and no evidence record; nothing compares this body against retail
+HumanPlayer_MapMarkerHandler	no tests/native/test_HumanPlayer_MapMarkerHandler.py and no evidence record; nothing compares this body against retail
+Human_CountCriteria	no tests/native/test_Human_CountCriteria.py and no evidence record; nothing compares this body against retail
+Human_IsPlayer	no tests/native/test_Human_IsPlayer.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+
+# ladder: 2
+Ladder_Delete	no tests/native/test_Ladder_Delete.py and no evidence record; nothing compares this body against retail
+Ladder_DrawIcon	no tests/native/test_Ladder_DrawIcon.py and no evidence record; nothing compares this body against retail
+
+# localdevice: 2
+LocalDevice_Delete	no tests/native/test_LocalDevice_Delete.py and no evidence record; nothing compares this body against retail
+LocalDevice_Unregister	no tests/native/test_LocalDevice_Unregister.py and no evidence record; nothing compares this body against retail
+
+# mem: 1
+Mem_Free	no tests/native/test_Mem_Free.py and no evidence record; nothing compares this body against retail
+
+# menu: 24
+ComputerHilight_Delete	no tests/native/test_ComputerHilight_Delete.py and no evidence record; nothing compares this body against retail
+ComputerLimit_Close	no tests/native/test_ComputerLimit_Close.py and no evidence record; nothing compares this body against retail
+ComputerLog_New	no tests/native/test_ComputerLog_New.py and no evidence record; nothing compares this body against retail
+ComputerMap_New	no tests/native/test_ComputerMap_New.py and no evidence record; nothing compares this body against retail
+ComputerObjective_Changed	no tests/native/test_ComputerObjective_Changed.py and no evidence record; nothing compares this body against retail
+ComputerObjective_Close	no tests/native/test_ComputerObjective_Close.py and no evidence record; nothing compares this body against retail
+ComputerObjectives_New	no tests/native/test_ComputerObjectives_New.py and no evidence record; nothing compares this body against retail
+Computer_Delete	no tests/native/test_Computer_Delete.py and no evidence record; nothing compares this body against retail
+MenuButton_Run	no tests/native/test_MenuButton_Run.py and no evidence record; nothing compares this body against retail
+MenuManager_CollectItems	no tests/native/test_MenuManager_CollectItems.py and no evidence record; nothing compares this body against retail
+MenuManager_Free	no tests/native/test_MenuManager_Free.py and no evidence record; nothing compares this body against retail
+MenuManager_PlayMusic	no tests/native/test_MenuManager_PlayMusic.py and no evidence record; nothing compares this body against retail
+MenuManager_ReadInput	no tests/native/test_MenuManager_ReadInput.py and no evidence record; nothing compares this body against retail
+StatusMessageScreen_Delete	no tests/native/test_StatusMessageScreen_Delete.py and no evidence record; nothing compares this body against retail
+StatusMessageScreen_GetFont	no tests/native/test_StatusMessageScreen_GetFont.py and no evidence record; nothing compares this body against retail
+StatusMessage_Changed	no tests/native/test_StatusMessage_Changed.py and no evidence record; nothing compares this body against retail
+StatusMessages_Free	no tests/native/test_StatusMessages_Free.py and no evidence record; nothing compares this body against retail
+StatusMessages_Load	no tests/native/test_StatusMessages_Load.py and no evidence record; nothing compares this body against retail
+TextBox_Delete	no tests/native/test_TextBox_Delete.py and no evidence record; nothing compares this body against retail
+TextWin_Free	no tests/native/test_TextWin_Free.py and no evidence record; nothing compares this body against retail
+TextWin_New	no tests/native/test_TextWin_New.py and no evidence record; nothing compares this body against retail
+Text_Delete	no tests/native/test_Text_Delete.py and no evidence record; nothing compares this body against retail
+Text_Load	no tests/native/test_Text_Load.py and no evidence record; nothing compares this body against retail
+Text_SetString	no tests/native/test_Text_SetString.py and no evidence record; nothing compares this body against retail
+
+# misc: 18
+EditHazeLayer_Delete	no tests/native/test_EditHazeLayer_Delete.py and no evidence record; nothing compares this body against retail
+FadeOutEnd_Draw	no tests/native/test_FadeOutEnd_Draw.py and no evidence record; nothing compares this body against retail
+FadeOutEnd_New	no tests/native/test_FadeOutEnd_New.py and no evidence record; nothing compares this body against retail
+FadeOutStart_Delete	no tests/native/test_FadeOutStart_Delete.py and no evidence record; nothing compares this body against retail
+FadeOutStart_New	no tests/native/test_FadeOutStart_New.py and no evidence record; nothing compares this body against retail
+FlashTask_Delete	no tests/native/test_FlashTask_Delete.py and no evidence record; nothing compares this body against retail
+GraphLink_Free	no tests/native/test_GraphLink_Free.py and no evidence record; nothing compares this body against retail
+Palette_Free	no tests/native/test_Palette_Free.py and no evidence record; nothing compares this body against retail
+Palette_Load	no tests/native/test_Palette_Load.py and no evidence record; nothing compares this body against retail
+PointLightObj_Delete	no tests/native/test_PointLightObj_Delete.py and no evidence record; nothing compares this body against retail
+Pool_Free	no tests/native/test_Pool_Free.py and no evidence record; nothing compares this body against retail
+Pool_Init	no tests/native/test_Pool_Init.py and no evidence record; nothing compares this body against retail
+PtrList_New	no tests/native/test_PtrList_New.py and no evidence record; nothing compares this body against retail
+Random_Int	no tests/native/test_Random_Int.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+Shadow_Delete	no tests/native/test_Shadow_Delete.py and no evidence record; nothing compares this body against retail
+TerraDrawTask_New	no tests/native/test_TerraDrawTask_New.py and no evidence record; nothing compares this body against retail
+TerraDraw_Draw	no tests/native/test_TerraDraw_Draw.py and no evidence record; nothing compares this body against retail
+TexSet_Free	no tests/native/test_TexSet_Free.py and no evidence record; nothing compares this body against retail
+
+# model: 1
+Model_Shutdown	no tests/native/test_Model_Shutdown.py and no evidence record; nothing compares this body against retail
+
+# modelfile: 1
+ModelFile_Free	no tests/native/test_ModelFile_Free.py and no evidence record; nothing compares this body against retail
+
+# object: 5
+DynCube_UpdateSlotCounts	no tests/native/test_DynCube_UpdateSlotCounts.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+MineField_Changed	no tests/native/test_MineField_Changed.py and no evidence record; nothing compares this body against retail
+SectorObject_Create	no tests/native/test_SectorObject_Create.py and no evidence record; nothing compares this body against retail
+SectorObject_Delete	no tests/native/test_SectorObject_Delete.py and no evidence record; nothing compares this body against retail
+SectorObject_SetModel	no tests/native/test_SectorObject_SetModel.py and no evidence record; nothing compares this body against retail
+
+# origo: 1
+Origo_Delete	no tests/native/test_Origo_Delete.py and no evidence record; nothing compares this body against retail
+
+# patrolpathcommand: 1
+PatrolPathCommand_Close	no tests/native/test_PatrolPathCommand_Close.py and no evidence record; nothing compares this body against retail
+
+# physics: 6
+CollMesh_Free	no tests/native/test_CollMesh_Free.py and no evidence record; nothing compares this body against retail
+Coll_SendEventAll	no tests/native/test_Coll_SendEventAll.py and no evidence record; nothing compares this body against retail
+PhysicsObjType_ParseConfigFile	no tests/native/test_PhysicsObjType_ParseConfigFile.py and no evidence record; nothing compares this body against retail
+PhysicsObj_CreateHandler	no tests/native/test_PhysicsObj_CreateHandler.py and no evidence record; nothing compares this body against retail
+PhysicsObj_DeleteHandler	no tests/native/test_PhysicsObj_DeleteHandler.py and no evidence record; nothing compares this body against retail
+PhysicsObj_RunHandler	no tests/native/test_PhysicsObj_RunHandler.py and no evidence record; nothing compares this body against retail
+
+# qtask: 11
+QTaskList_Add	no tests/native/test_QTaskList_Add.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+QTaskList_New	no tests/native/test_QTaskList_New.py and no evidence record; nothing compares this body against retail
+QvmDis_OpPlain	no tests/native/test_QvmDis_OpPlain.py and no evidence record; nothing compares this body against retail
+Qvm_Free	no tests/native/test_Qvm_Free.py and no evidence record; nothing compares this body against retail
+Qvm_OpNotImplemented	no tests/native/test_Qvm_OpNotImplemented.py and no evidence record; nothing compares this body against retail
+Qvm_OpPushB	no tests/native/test_Qvm_OpPushB.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+Qvm_OpPushW	no tests/native/test_Qvm_OpPushW.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+TaskRef_Remove	no tests/native/test_TaskRef_Remove.py and no evidence record; nothing compares this body against retail
+Task_RunScript	no tests/native/test_Task_RunScript.py and no evidence record; nothing compares this body against retail
+Timer_GetMs	no tests/native/test_Timer_GetMs.py and no evidence record; nothing compares this body against retail
+Timer_Open	no tests/native/test_Timer_Open.py and no evidence record; nothing compares this body against retail
+
+# render: 12
+Grid_Free	no tests/native/test_Grid_Free.py and no evidence record; nothing compares this body against retail
+ModelLODSettingsContainer_Create	no tests/native/test_ModelLODSettingsContainer_Create.py and no evidence record; nothing compares this body against retail
+ModelLODSettings_Delete	no tests/native/test_ModelLODSettings_Delete.py and no evidence record; nothing compares this body against retail
+ModelLod_LoadTexAnimState	no tests/native/test_ModelLod_LoadTexAnimState.py and no evidence record; nothing compares this body against retail
+ModelLod_SaveTexAnimState	no tests/native/test_ModelLod_SaveTexAnimState.py and no evidence record; nothing compares this body against retail
+OffscreenBuffer_DeAllocTexture	no tests/native/test_OffscreenBuffer_DeAllocTexture.py and no evidence record; nothing compares this body against retail
+Sprite_Delete	no tests/native/test_Sprite_Delete.py and no evidence record; nothing compares this body against retail
+Sprite_Free	no tests/native/test_Sprite_Free.py and no evidence record; nothing compares this body against retail
+Sprite_New	no tests/native/test_Sprite_New.py and no evidence record; nothing compares this body against retail
+TextureModifier_Enter	no tests/native/test_TextureModifier_Enter.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+Texture_Free	no tests/native/test_Texture_Free.py and no evidence record; nothing compares this body against retail
+Wire_DrawIcon	no tests/native/test_Wire_DrawIcon.py and no evidence record; nothing compares this body against retail
+
+# script: 14
+ParamEnum_AddConstants	no tests/native/test_ParamEnum_AddConstants.py and no evidence record; nothing compares this body against retail
+QscGen_WriteIndent	no tests/native/test_QscGen_WriteIndent.py and no evidence record; nothing compares this body against retail
+QscGen_WriteNewline	no tests/native/test_QscGen_WriteNewline.py and no evidence record; nothing compares this body against retail
+Script_EvalConst	no tests/native/test_Script_EvalConst.py and no evidence record; nothing compares this body against retail
+Script_Free	no tests/native/test_Script_Free.py and no evidence record; nothing compares this body against retail
+Script_FreeRefBlock	no tests/native/test_Script_FreeRefBlock.py and no evidence record; nothing compares this body against retail
+Script_InitSymbols	no tests/native/test_Script_InitSymbols.py and no evidence record; nothing compares this body against retail
+Script_RegisterFunction	no tests/native/test_Script_RegisterFunction.py and no evidence record; nothing compares this body against retail
+Script_RegisterFunctionEx	no tests/native/test_Script_RegisterFunctionEx.py and no evidence record; nothing compares this body against retail
+Script_RegisterIntFunction	no tests/native/test_Script_RegisterIntFunction.py and no evidence record; nothing compares this body against retail
+Script_RemoveSymbol	no tests/native/test_Script_RemoveSymbol.py and no evidence record; nothing compares this body against retail
+Script_UnregisterSymbol	no tests/native/test_Script_UnregisterSymbol.py and no evidence record; nothing compares this body against retail
+SymbolTable_Create	no tests/native/test_SymbolTable_Create.py and no evidence record; nothing compares this body against retail
+SymbolTable_Destroy	no tests/native/test_SymbolTable_Destroy.py and no evidence record; nothing compares this body against retail
+
+# sortrender: 1
+SortRender_Submit	no tests/native/test_SortRender_Submit.py and no evidence record; nothing compares this body against retail
+
+# sound: 13
+ConditionalContainer_Changed	no tests/native/test_ConditionalContainer_Changed.py and no evidence record; nothing compares this body against retail
+ConditionalContainer_Close	no tests/native/test_ConditionalContainer_Close.py and no evidence record; nothing compares this body against retail
+ConditionalSound_Changed	no tests/native/test_ConditionalSound_Changed.py and no evidence record; nothing compares this body against retail
+ConditionalSound_Close	no tests/native/test_ConditionalSound_Close.py and no evidence record; nothing compares this body against retail
+ConditionalSound_Play	no tests/native/test_ConditionalSound_Play.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+EnvironmentSound_Changed	no tests/native/test_EnvironmentSound_Changed.py and no evidence record; nothing compares this body against retail
+SoundDefSound_Delete	no tests/native/test_SoundDefSound_Delete.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+SoundDefTriggerOnce_Delete	no tests/native/test_SoundDefTriggerOnce_Delete.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+SoundManager_Close	no tests/native/test_SoundManager_Close.py and no evidence record; nothing compares this body against retail
+SoundParams_New	no tests/native/test_SoundParams_New.py and no evidence record; nothing compares this body against retail
+SoundSys_NewController	no tests/native/test_SoundSys_NewController.py and no evidence record; nothing compares this body against retail
+SoundSys_NewDef	no tests/native/test_SoundSys_NewDef.py and no evidence record; nothing compares this body against retail
+Sound_AddTask	no tests/native/test_Sound_AddTask.py and no evidence record; nothing compares this body against retail
+
+# sublevel: 2
+SubLevel_Close	no tests/native/test_SubLevel_Close.py and no evidence record; nothing compares this body against retail
+SubLevel_Load	no tests/native/test_SubLevel_Load.py and no evidence record; nothing compares this body against retail
+
+# terminal: 1
+Terminal_DrawIcon	no tests/native/test_Terminal_DrawIcon.py and no evidence record; nothing compares this body against retail
+
+# transparencylist: 2
+TransparencyList_Delete	no tests/native/test_TransparencyList_Delete.py and no evidence record; nothing compares this body against retail
+TransparencyList_Render	no tests/native/test_TransparencyList_Render.py and no evidence record; nothing compares this body against retail
+
+# vehicle: 19
+Car_Create	no tests/native/test_Car_Create.py and no evidence record; nothing compares this body against retail
+Heli_Create	no tests/native/test_Heli_Create.py and no evidence record; nothing compares this body against retail
+Heli_ParseArgs	no tests/native/test_Heli_ParseArgs.py and no evidence record; nothing compares this body against retail
+Heli_ParseConfig	no tests/native/test_Heli_ParseConfig.py and no evidence record; nothing compares this body against retail
+Missile_Init	no tests/native/test_Missile_Init.py and no evidence record; nothing compares this body against retail
+Missile_ReadModelArg	no tests/native/test_Missile_ReadModelArg.py and no evidence record; nothing compares this body against retail
+Missile_StartSound	no tests/native/test_Missile_StartSound.py and no evidence record; nothing compares this body against retail
+Plane_Create	no tests/native/test_Plane_Create.py and no evidence record; nothing compares this body against retail
+Train_Close	no tests/native/test_Train_Close.py and no evidence record; nothing compares this body against retail
+Train_LoadState	no tests/native/test_Train_LoadState.py and no evidence record; nothing compares this body against retail
+VehiclePart_Delete	no tests/native/test_VehiclePart_Delete.py and no evidence record; nothing compares this body against retail
+Vehicle_Close	no tests/native/test_Vehicle_Close.py and no evidence record; nothing compares this body against retail
+Vehicle_CreateHandler	no tests/native/test_Vehicle_CreateHandler.py and no evidence record; nothing compares this body against retail
+Vehicle_DeleteHandler	no tests/native/test_Vehicle_DeleteHandler.py and no evidence record; nothing compares this body against retail
+Vehicle_Init	no tests/native/test_Vehicle_Init.py and no evidence record; nothing compares this body against retail
+Vehicle_NewParts	no tests/native/test_Vehicle_NewParts.py and no evidence record; nothing compares this body against retail
+Vehicle_ParseArgs	no tests/native/test_Vehicle_ParseArgs.py and no evidence record; nothing compares this body against retail
+Vehicle_RunHandler	no tests/native/test_Vehicle_RunHandler.py and no evidence record; nothing compares this body against retail
+Wheel_Delete	no tests/native/test_Wheel_Delete.py and no evidence record; nothing compares this body against retail
+
+# virmodel: 1
+VirModel_Find	no tests/native/test_VirModel_Find.py and no evidence record; nothing compares this body against retail
+
+# weapon: 4
+GunHolder_Destroy	no tests/native/test_GunHolder_Destroy.py and no evidence record; nothing compares this body against retail
+Gunx2_Destroy	no tests/native/test_Gunx2_Destroy.py and no evidence record; nothing compares this body against retail
+RocketPod_ParseArgs	no tests/native/test_RocketPod_ParseArgs.py and no evidence record; nothing compares this body against retail
+WeaponAmmoPickup	no tests/native/test_WeaponAmmoPickup.py and no evidence record; nothing compares this body against retail
+
+# world: 13
+AlarmLight_Hit	no tests/native/test_AlarmLight_Hit.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+Cabinet_DrawIcon	no tests/native/test_Cabinet_DrawIcon.py and no evidence record; nothing compares this body against retail
+Door_DrawIcon	no tests/native/test_Door_DrawIcon.py and no evidence record; nothing compares this body against retail
+ElevatorFloorIndicator_Delete	no tests/native/test_ElevatorFloorIndicator_Delete.py and no evidence record; nothing compares this body against retail
+Fence_Close	no tests/native/test_Fence_Close.py and no evidence record; nothing compares this body against retail
+Fence_DrawIcon	no tests/native/test_Fence_DrawIcon.py and no evidence record; nothing compares this body against retail
+Sector_Delete	no tests/native/test_Sector_Delete.py and no evidence record; nothing compares this body against retail
+Sector_MoveObject	no tests/native/test_Sector_MoveObject.py and no evidence record; nothing compares this body against retail
+Siren_Close	no tests/native/test_Siren_Close.py and no evidence record; nothing compares this body against retail
+StationaryGun_DeleteHandler	no tests/native/test_StationaryGun_DeleteHandler.py and no evidence record; nothing compares this body against retail
+StationaryGun_Event6	no tests/native/test_StationaryGun_Event6.py and no evidence record; nothing compares this body against retail
+StationaryGun_Release	no tests/native/test_StationaryGun_Release.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+Switch_DrawIcon	no tests/native/test_Switch_DrawIcon.py and no evidence record; nothing compares this body against retail

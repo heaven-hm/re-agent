@@ -1,0 +1,70 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00504C40": {
+   "addr": "0x00504C40",
+   "blocks": [
+    {
+     "addr": "0x00504C40",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "bc6634a50923a8e6cb2a63ec73e38a494633eb91994110f00154fb9daf1d288f",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "editrigidobjattachedtobone",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "EditRigidObjAttachedToBone_GetParams"
+  },
+  "0x00504D90": {
+   "addr": "0x00504D90",
+   "blocks": [
+    {
+     "addr": "0x00504D90",
+     "bytes": 28,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "body_sha256": "f6bca521beb83cc1cd78aa4d65e4f3cdaffb60f16b73bbd89d5774bc048d2fb7",
+   "calls": [
+    "0x00504D97",
+    "0x00504DA3"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "editrigidobjattachedtobone",
+   "n_instr": 8,
+   "size": 28,
+   "symbol": "EditRigidObjAttachedToBone_Close"
+  },
+  "0x00504DB0": {
+   "addr": "0x00504DB0",
+   "blocks": [
+    {
+     "addr": "0x00504DB0",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "9dbf40d73d6ff2df1800f930dd00cc82d5ff20bc4823823175e27c59a13f6298",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "editrigidobjattachedtobone",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "EditRigidObjAttachedToBone_GetType"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "editrigidobjattachedtobone",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

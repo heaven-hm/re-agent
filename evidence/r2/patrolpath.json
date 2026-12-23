@@ -1,0 +1,217 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00453630": {
+   "addr": "0x00453630",
+   "blocks": [
+    {
+     "addr": "0x00453630",
+     "bytes": 23,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "7be4461de55531eca617fe39f949a308264121c211145d94e7cdcb7c52cc8750",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "patrolpath",
+   "n_instr": 7,
+   "size": 23,
+   "symbol": "PatrolPath_Create"
+  },
+  "0x00453650": {
+   "addr": "0x00453650",
+   "blocks": [
+    {
+     "addr": "0x00453650",
+     "bytes": 11,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00453665"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0045365B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0045365B",
+     "bytes": 10,
+     "last": "pop",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00453665"
+      }
+     ]
+    },
+    {
+     "addr": "0x00453665",
+     "bytes": 1,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "body_sha256": "8c5f5fc76d77474aa49ab71210d8aed2f48fb3437f5d8b38e3ed59e855816410",
+   "calls": [
+    "0x0045365F"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "patrolpath",
+   "n_instr": 9,
+   "size": 22,
+   "symbol": "PatrolPath_Delete"
+  },
+  "0x00453670": {
+   "addr": "0x00453670",
+   "blocks": [
+    {
+     "addr": "0x00453670",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "81a4fd4c73f4bed3793f03e36a742da1bed4836933cf5459704669f3dbdb4aeb",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "patrolpath",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "PatrolPath_GetParams"
+  },
+  "0x00453680": {
+   "addr": "0x00453680",
+   "blocks": [
+    {
+     "addr": "0x00453680",
+     "bytes": 31,
+     "last": "je",
+     "n_instr": 12,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004536D9"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0045369F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0045369F",
+     "bytes": 7,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004536C1"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004536A6"
+      }
+     ]
+    },
+    {
+     "addr": "0x004536A6",
+     "bytes": 27,
+     "last": "pop",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004536C1"
+      }
+     ]
+    },
+    {
+     "addr": "0x004536C1",
+     "bytes": 24,
+     "last": "mov",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004536D9"
+      }
+     ]
+    },
+    {
+     "addr": "0x004536D9",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "ae46290ac808fd19a85839eb37dc6ab400f7820ea8a278402fe5b1a1f8ed8faf",
+   "calls": [
+    "0x00453687",
+    "0x0045368F",
+    "0x004536AB",
+    "0x004536CD"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "patrolpath",
+   "n_instr": 33,
+   "size": 92,
+   "symbol": "PatrolPath_Changed"
+  },
+  "0x00453710": {
+   "addr": "0x00453710",
+   "blocks": [
+    {
+     "addr": "0x00453710",
+     "bytes": 14,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "fed821a46cdb2f883ae77aa3c6cd91807a3cf607c06908e8a677e03e809f4cf4",
+   "calls": [
+    "0x00453717"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "patrolpath",
+   "n_instr": 5,
+   "size": 14,
+   "symbol": "PatrolPath_Close"
+  },
+  "0x00453870": {
+   "addr": "0x00453870",
+   "blocks": [
+    {
+     "addr": "0x00453870",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "21e780e15a44dd1e65a08828633729437ed6b069f69ef0bd8273494ff76cafed",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "patrolpath",
+   "n_instr": 3,
+   "size": 8,
+   "symbol": "PatrolPath_FromNode"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "patrolpath",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

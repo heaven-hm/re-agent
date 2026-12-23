@@ -1,0 +1,29 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00509F00": {
+   "addr": "0x00509F00",
+   "blocks": [
+    {
+     "addr": "0x00509F00",
+     "bytes": 68,
+     "last": "ret",
+     "n_instr": 16,
+     "succ": []
+    }
+   ],
+   "body_sha256": "5ec2edc8d56d5ab6efb33a12a634bff351201905617cc4ed78d233acdcc58c48",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "joystick",
+   "n_instr": 16,
+   "size": 68,
+   "symbol": "Joystick_InitInput"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "joystick",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

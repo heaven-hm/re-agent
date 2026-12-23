@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -48,7 +48,7 @@ void Task_GetName(char * text, Task * task2)
     charPtr5 = charPtr6;
   } while (charValue1 != '\0');
   nameEvent = ~nameEvent;
-  charPtr5 = charPtr6 + -nameEvent;
+  charPtr5 = charPtr6 - nameEvent;
   for (uintValue4 = nameEvent >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(uint32_t *)out = *(uint32_t *)charPtr5;
     charPtr5 = charPtr5 + 4;

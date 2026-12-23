@@ -1,0 +1,69 @@
+{
+  "module": "keys",
+  "functions": {
+    "Keys_Push": {
+      "address": "0048A6D0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "key_code"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "key",
+          "type": "uint32_t",
+          "name": "key_value"
+        }
+      ],
+      "body_digest": "dc19dbe983ad0e090c528eb0b4d06f5971982204a1a8884e43a1efe9dbb06f9b"
+    },
+    "Keys_WndProc": {
+      "address": "0048A730",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "dataPtr",
+          "type": "void *",
+          "name": "window_handle"
+        },
+        {
+          "index": 1,
+          "original": "msg",
+          "type": "unsigned",
+          "name": "message"
+        },
+        {
+          "index": 2,
+          "original": "intValue",
+          "type": "int",
+          "name": "key_code"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "hwnd",
+          "type": "uint32_t",
+          "name": "window_address"
+        },
+        {
+          "index": 1,
+          "original": "message",
+          "type": "int32_t",
+          "name": "window_message"
+        },
+        {
+          "index": 2,
+          "original": "key",
+          "type": "int32_t",
+          "name": "virtual_key"
+        }
+      ],
+      "body_digest": "303c2c4b21898b7a7e0d7c69a81ec4badd3676770bcfc8b682f63576306b9cd0"
+    }
+  }
+}

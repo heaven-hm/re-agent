@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -29,8 +29,8 @@ void Origo_Init(void)
   uint16_t extraOutVar07;
   uint16_t extraOutVar08;
   uint16_t extraOutVar09;
-  uint8_t localVar_130 [248];
-  uint8_t localVar_38 [56];
+  uint8_t param_name_buffer [248];
+  uint8_t param_default_value [56];
 
   type = RigidDynCubeObj_GetType(0,0);
   type = TaskType_New(string_Origo_0054f010,0x130,type);
@@ -55,7 +55,7 @@ void Origo_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar09) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),type);
   globalData_00a83850 = ParamTable_New((int)(1));
   type = Param_ObjectPos(7,0);
-  ParamTable_Add(globalData_00a83850,localVar_130,localVar_38,type);
+  ParamTable_Add(globalData_00a83850,param_name_buffer,param_default_value,type);
   return;
 
 }

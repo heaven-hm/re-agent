@@ -12,6 +12,12 @@ import random
 import unittest
 
 from tests.emu import Emu, find_retail_exe, verify_retail_sha256
+from tests.entry_points import registered_names
+import pytest
+
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 try:
     from tests.unicorn_oracle import UnicornOracle
@@ -38,8 +44,13 @@ class TestUnicornParity(unittest.TestCase):
 
     def test_active_functions_match_unicorn_x86(self) -> None:
         rng = random.Random(SEED)
+        # Registered entry points are not called here either: one call kills the shared
+        # difftest process and every later case fails with SessionLost rather than comparing.
+        registered = registered_names()
+        all_funcs = self.emu.list_active()
+        excluded = [fn.name for fn in all_funcs if fn.name in registered]
         mismatches, ok, skipped = [], 0, 0
-        for fn in self.emu.list_active():
+        for fn in [f for f in all_funcs if f.name not in registered]:
             self.emu.reset()
             bufs: dict[int, bytes] = {}
             args = []
@@ -74,7 +85,10 @@ class TestUnicornParity(unittest.TestCase):
                 mismatches.append(f"{fn.addr:08X} {fn.module}/{fn.name}: " + "; ".join(problems))
             else:
                 ok += 1
-        print(f"\nunicorn parity: {ok} identical, {len(mismatches)} different, {skipped} skipped (unmodelled)")
+        print(
+            f"\nunicorn parity: {ok} identical, {len(mismatches)} different, {skipped} skipped "
+            f"(unmodelled), {len(excluded)} registered entry point(s) not called"
+        )
         self.assertGreater(ok, 0, "oracle verified nothing")
         self.assertFalse(mismatches, "x86 vs src mismatches:\n" + "\n".join(mismatches[:50]))
 

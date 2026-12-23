@@ -1,0 +1,84 @@
+{
+ "angr_version": "10.0.9",
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004E5F50": {
+   "active": 7,
+   "addr": "0x004E5F50",
+   "angr_version": "10.0.9",
+   "arg_is_ptr": [
+    0
+   ],
+   "argc": 1,
+   "block_count": 2,
+   "body_sha256": "b7dda9c35e03284c49405e0e54a1b257cc7eb8ea26bdb0463bb88f5e4dbd0961",
+   "deadended": 0,
+   "detail": "budget spent: 8/300 steps, 6.38s/6.0s; 7 path(s) still live",
+   "eax": [],
+   "entry_distance": null,
+   "errored_paths": 0,
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "first_error": null,
+   "in_callgraph": true,
+   "module": "sound",
+   "predecessor_count": 1,
+   "predecessors": [
+    "0x004E5F4A"
+   ],
+   "python": "3.13.7",
+   "reachable_from_entry": false,
+   "seconds_budget": 6.0,
+   "seconds_spent": 6.38,
+   "status": "undecided",
+   "steps_budget": 300,
+   "steps_taken": 8,
+   "symbol": "SoundSysDef_Delete",
+   "unconstrained": 0,
+   "venv": "/Users/haseeb-mir/.capy/work/angr-env"
+  },
+  "0x004E6D40": {
+   "active": 7,
+   "addr": "0x004E6D40",
+   "angr_version": "10.0.9",
+   "arg_is_ptr": [
+    0
+   ],
+   "argc": 1,
+   "block_count": 2,
+   "body_sha256": "184f9598a2092fc441df7fb02755cc10d54e5aab19f3eeb33487a6614c5cc65e",
+   "deadended": 0,
+   "detail": "budget spent: 11/300 steps, 6.9s/6.0s; 7 path(s) still live",
+   "eax": [],
+   "entry_distance": null,
+   "errored_paths": 0,
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "first_error": null,
+   "in_callgraph": true,
+   "module": "sound",
+   "predecessor_count": 4,
+   "predecessors": [
+    "0x004E6D35",
+    "0x004E88E0",
+    "0x004E9B60",
+    "0x004EA8A0"
+   ],
+   "python": "3.13.7",
+   "reachable_from_entry": false,
+   "seconds_budget": 6.0,
+   "seconds_spent": 6.9,
+   "status": "undecided",
+   "steps_budget": 300,
+   "steps_taken": 11,
+   "symbol": "Sound_RemoveTask",
+   "unconstrained": 0,
+   "venv": "/Users/haseeb-mir/.capy/work/angr-env"
+  }
+ },
+ "generated_by": "tools/gen_angr_evidence.py",
+ "module": "sound",
+ "schema": 1,
+ "seconds_budget": 6.0,
+ "steps_budget": 300,
+ "tool": "angr",
+ "venv": "/Users/haseeb-mir/.capy/work/angr-env"
+}

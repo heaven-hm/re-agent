@@ -1,0 +1,16 @@
+# Functions whose narrow (1/2-byte) reads of incoming stack arguments have been
+# verified against the US retail IGI.EXE and whose recovered C signature
+# declares the matching narrow parameter type at the same cdecl stack slot.
+#
+# The bridge only waives the ABI narrow-stack-param rejection for entries listed
+# here, and only when EVERY narrow argument read matches the C signature width
+# and signedness (tools/gen_src_bridge.py:narrow_param_read_is_safe). Each entry
+# must have a dedicated differential test under tests/native/.
+#
+# Format: address name source  # retail evidence
+0x0048F120 AppContext_SetFullscreen src/core/AppContext_SetFullscreen.c  # movsx eax, byte [esp+4]; mov [0x5C8C00], eax; ret
+0x0048F1A0 AppContext_SetDebugged src/core/AppContext_SetDebugged.c  # movsx eax, byte [esp+4]; mov [0x5C8BF8], eax; ret
+0x0048F1C0 AppContext_SetCompileScripts src/core/AppContext_SetCompileScripts.c  # movsx eax, byte [esp+4]; mov [0x5C8BEC], eax; ret
+0x0048F1E0 AppContext_SetDebugText src/core/AppContext_SetDebugText.c  # movsx eax, byte [esp+4]; mov [0x5C8BF4], eax; ret
+0x0048F240 AppContext_SetLightmapsUsed src/core/AppContext_SetLightmapsUsed.c  # movsx eax, byte [esp+4]; mov [0x5C8BE4], eax; ret
+0x0048F260 AppContext_SetTerrainLightmapsUsed src/core/AppContext_SetTerrainLightmapsUsed.c  # movsx eax, byte [esp+4]; mov [0x5C8BE8], eax; ret

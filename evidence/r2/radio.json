@@ -1,0 +1,29 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x0043B160": {
+   "addr": "0x0043B160",
+   "blocks": [
+    {
+     "addr": "0x0043B160",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "82ca249ba8758288a47d8e28b40f68b83942b722bdec420cba32a0dc0b7ae537",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "radio",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "Radio_GetParams"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "radio",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

@@ -3,6 +3,7 @@
 /* Loads IGI.exe into guest memory, wires imports to host thunks, and runs it. */
 #include "native.h"
 #include "runtime.h"
+#include "../../src/igi.h"
 #include "tick_rate.h"
 
 #include <stdio.h>
@@ -14,7 +15,12 @@
 #include <unistd.h>
 #endif
 
+#ifndef IGI_PORT_VERSION
+#define IGI_PORT_VERSION "unknown"
+#endif
+
 char g_game_dir[1024];
+char g_guest_cmdline_args[512];
 
 static Ctx g_ctx;
 
@@ -64,6 +70,18 @@ void src_guest_stack_free(uint32_t size)
     c->r[4] += size;
 }
 
+/* Guest x87 control word, for recovered C11 natives that read or change it
+ * (declared to src/ in win32.h). */
+uint32_t igi_x87_control(void)
+{
+    return rt_current_ctx()->fcw;
+}
+
+void igi_x87_set_control(uint32_t control)
+{
+    rt_current_ctx()->fcw = control & 0xFFFFu;
+}
+
 /* ---- logging ------------------------------------------------------------ */
 
 static FILE *log_file;
@@ -110,6 +128,16 @@ void rt_log_cat(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
     va_list ap;
     va_start(ap, fmt);
     log_emit_line(cat, sev, fmt, ap, 0);
+    va_end(ap);
+}
+
+void rt_log_cat_now(RtLogCat cat, RtLogSev sev, const char *fmt, ...)
+{
+    if (!rt_config_log_enabled(cat, sev))
+        return;
+    va_list ap;
+    va_start(ap, fmt);
+    log_emit_line(cat, sev, fmt, ap, 1);
     va_end(ap);
 }
 
@@ -524,7 +552,11 @@ const char *thunk_name(uint32_t addr)
 
 /* ---- guest calls -------------------------------------------------------- */
 
-uint32_t guest_call(Ctx *c, uint32_t fn, int nargs, const uint32_t *args)
+/* Shared by guest_call and the native-only variant. native_only refuses to
+ * dispatch unless the target is a registered C11 native and strict native
+ * policy is on; the generated entry then fails closed if the native declines,
+ * so the recompiled guest body can never run through it. */
+static uint32_t guest_call_impl(Ctx *c, uint32_t fn, int nargs, const uint32_t *args, int native_only)
 {
     uint32_t saved[8];
     memcpy(saved, c->r, sizeof(saved));
@@ -536,6 +568,13 @@ uint32_t guest_call(Ctx *c, uint32_t fn, int nargs, const uint32_t *args)
     esp -= 4u;
     WR32(esp, GUEST_RETURN_MAGIC);
     c->r[4] = esp;
+    if (native_only) {
+        if (!rt_native_strict())
+            rt_fatal(c, "native-only call to %08X outside strict native mode", fn);
+        if (!src_is_active_addr(fn))
+            rt_native_fail(c, fn, GUEST_RETURN_MAGIC, NULL,
+                           "no registered native C11 implementation");
+    }
     if (__builtin_expect(g_difftest_fakes_active != 0 && g_native_hook != 0, 0)) {
         uint64_t hr_ = 0;
         if (g_native_hook(fn, c, esp, c->r[1], c->r[0], &hr_) > 0) {
@@ -550,10 +589,60 @@ uint32_t guest_call(Ctx *c, uint32_t fn, int nargs, const uint32_t *args)
     return ret;
 }
 
+uint32_t guest_call(Ctx *c, uint32_t fn, int nargs, const uint32_t *args)
+{
+    return guest_call_impl(c, fn, nargs, args, 0);
+}
+
+/* ---- calls through a guest address from a recovered body ------------------
+ *
+ * The convention question is settled by construction rather than per call site:
+ * guest_call_impl saves the whole register file, pushes the arguments and the
+ * return magic, dispatches, and restores the saved registers afterwards, so a
+ * callee that pops 4*nargs bytes (stdcall, `ret imm16`) and one that pops nothing
+ * (cdecl) leave the caller's stack in the same state. Doing it the other way --
+ * pushing the arguments and trusting the callee to pop exactly them -- is the
+ * bug that made the differential oracle corrupt ESP for every stubbed import
+ * with arguments (tests/unicorn_oracle.py, fixed at 758dc2073).
+ */
+static uint32_t g_igi_call_kind = IGI_CALL_REFUSED;
+
+uint32_t igi_call_guest_last_kind(void)
+{
+    return g_igi_call_kind;
+}
+
+uint32_t igi_call_guest(uint32_t guest_address, uint32_t argument_count,
+                        const uint32_t *argument_words)
+{
+    Ctx *c = rt_current_ctx();
+    uint32_t caller = c ? RD32(c->r[4]) : 0u;
+
+    g_igi_call_kind = igi_call_kind(guest_address,
+                                    src_is_active_addr(guest_address) ? 1 : 0);
+    if (g_igi_call_kind == IGI_CALL_REFUSED) {
+        rt_log_force(RT_CAT_CORE, RT_LOG_ERROR,
+                     "igi_call_guest: no callee at %08X (caller %08X); returning 0",
+                     guest_address, caller);
+        return 0u;
+    }
+    if (g_igi_call_kind == IGI_CALL_GUEST && rt_native_strict()) {
+        /* No native implements it and this is a strict-native run: letting the
+         * interpreter run it would be the substitution section 13 forbids. */
+        rt_native_fail(c, guest_address, caller, NULL,
+                       "igi_call_guest resolved to GUEST and strict native mode "
+                       "refuses guest game code");
+    }
+    rt_log_force(RT_CAT_CORE, RT_LOG_INFO, "igi_call_guest: %08X -> %s (caller %08X)",
+                 guest_address,
+                 g_igi_call_kind == IGI_CALL_NATIVE ? "NATIVE" : "GUEST", caller);
+    return guest_call(c, guest_address, (int)argument_count, argument_words);
+}
+
 /* guest_call for decompiled C callers: arguments that are host pointers (stack
  * locals, malloc) cannot be truncated to 32 bits, so mirror the host region
  * into guest stack space for the call and copy it back afterwards. */
-uint32_t guest_call_host(Ctx *c, uint32_t fn, int nargs, const uintptr_t *hargs)
+static uint32_t guest_call_host_impl(Ctx *c, uint32_t fn, int nargs, const uintptr_t *hargs, int native_only)
 {
     uint32_t args[16];
     uintptr_t lo = (uintptr_t)-1, hi = 0, gbase = (uintptr_t)g_mem;
@@ -581,12 +670,25 @@ uint32_t guest_call_host(Ctx *c, uint32_t fn, int nargs, const uintptr_t *hargs)
         else
             args[i] = (uint32_t)v;
     }
-    uint32_t rv = guest_call(c, fn, nargs, args);
+    uint32_t rv = guest_call_impl(c, fn, nargs, args, native_only);
     if (hi) {
         memcpy((void *)lo, g_mem + mirror, size);
         c->r[4] = saved_esp;
     }
     return rv;
+}
+
+uint32_t guest_call_host(Ctx *c, uint32_t fn, int nargs, const uintptr_t *hargs)
+{
+    return guest_call_host_impl(c, fn, nargs, hargs, 0);
+}
+
+/* Native-only entry for bootstrap code (runtime/src/crt_startup.c): the target
+ * must be a registered C11 native and strict native policy must be on. It never
+ * dispatches into generated guest code. */
+uint32_t guest_call_host_native(Ctx *c, uint32_t fn, int nargs, const uintptr_t *hargs)
+{
+    return guest_call_host_impl(c, fn, nargs, hargs, 1);
 }
 
 /* ---- PE loader ---------------------------------------------------------- */
@@ -724,6 +826,10 @@ int main(int argc, char **argv)
     int have_dir_arg = 0;
     for (int i = 1; i < argc; i++) {
         const char *a = argv[i];
+        if (strcmp(a, "--version") == 0) {
+            printf("igi1 %s\n", IGI_PORT_VERSION);
+            return 0;
+        }
         if (strcmp(a, "--trace-native") == 0) {
             trace_native = 1;
             continue;
@@ -745,6 +851,10 @@ int main(int argc, char **argv)
         if (!have_dir_arg) {
             dir = a;
             have_dir_arg = 1;
+        } else {
+            size_t used = strlen(g_guest_cmdline_args);
+            snprintf(g_guest_cmdline_args + used, sizeof(g_guest_cmdline_args) - used,
+                     "%s%s", used ? " " : "", a);
         }
     }
     if (!dir)

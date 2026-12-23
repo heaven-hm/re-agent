@@ -1,0 +1,95 @@
+{
+  "module": "introscreen",
+  "functions": {
+    "IntroScreen_Create": {
+      "address": "004150E0",
+      "locals": [
+        {
+          "index": 2,
+          "original": "uintPtr1",
+          "type": "uint32_t *",
+          "name": "movie_list"
+        }
+      ],
+      "body_digest": "83b18e2d1a8d657616817675ca1391f3e28556409e7c7b8407ea6977400266dc"
+    },
+    "IntroScreen_LoadSubtitles": {
+      "address": "00415170",
+      "locals": [
+        {
+          "index": 2,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "script"
+        }
+      ],
+      "body_digest": "14f750a2c2f83ccdf228e9032bf5ce5976d00bf47def131f98485224c8bbd578"
+    },
+    "IntroScreen_New": {
+      "address": "004154B0",
+      "locals": [
+        {
+          "index": 2,
+          "original": "uintValue2",
+          "type": "uint16_t",
+          "name": "type_high"
+        },
+        {
+          "index": 4,
+          "original": "localVar_c",
+          "type": "uint32_t",
+          "name": "movie_count"
+        },
+        {
+          "index": 5,
+          "original": "localVar_8",
+          "type": "uint8_t **",
+          "name": "movie_name"
+        },
+        {
+          "index": 6,
+          "original": "localVar_4",
+          "type": "uint8_t",
+          "name": "loop_flag"
+        }
+      ],
+      "body_digest": "2792ff31d5771c10cab118d279963ab7a253931f259ebceceb2ada8e5f90bdbf"
+    },
+    "IntroScreen_Run": {
+      "address": "00415380",
+      "locals": [
+        {
+          "index": 0,
+          "original": "text",
+          "type": "int32_t",
+          "name": "intro_address"
+        },
+        {
+          "index": 1,
+          "original": "charValue1",
+          "type": "char",
+          "name": "movie_running"
+        },
+        {
+          "index": 2,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "movie_handle"
+        },
+        {
+          "index": 3,
+          "original": "open",
+          "type": "uint32_t",
+          "name": "next_movie"
+        },
+        {
+          "index": 4,
+          "original": "byteValue4",
+          "type": "bool",
+          "name": "advance_movie"
+        }
+      ],
+      "body_digest": "e6af825d0426ed5ced9e2a7362ed2bf0a1ab5118604e981b6214814c57bc68d6"
+    }
+  }
+}

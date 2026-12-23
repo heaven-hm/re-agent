@@ -7,12 +7,19 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
+/* Smallest/largest cell the dynamic cube quadtree may use. */
+#define DYN_CUBE_MIN_CELL_SIZE 0x2000u
+#define DYN_CUBE_MAX_CELL_SIZE 0x40000000u
+
+/* Cell size for the box spanned by two opposite corners: a power of two that
+ * covers the highest differing coordinate bit, clamped to the allowed range. */
+
 #include "object.h"
 
 unsigned int DynCube_CellSize(int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6)
@@ -23,20 +30,21 @@ unsigned int DynCube_CellSize(int intValue, int intValue2, int intValue3, int in
   int highestBit;
 
   if (diff == 0) {
-    return 0x2000u;
+    return DYN_CUBE_MIN_CELL_SIZE;
   }
 
+  /* Find the most significant set bit of diff (diff != 0 here). */
   highestBit = 0x1f;
-  for (; diff >> highestBit == 0; highestBit--) {
+  while ((diff & (1u << highestBit)) == 0) {
+    highestBit--;
   }
 
-  size = 1u << ((uint32_t)highestBit & 0x1fu);
-  if (size < 0x2000u) {
-    return 0x2000u;
+  size = 1u << highestBit;
+  if (size < DYN_CUBE_MIN_CELL_SIZE) {
+    return DYN_CUBE_MIN_CELL_SIZE;
   }
-  if (size > 0x40000000u) {
-    size = 0x40000000u;
+  if (size > DYN_CUBE_MAX_CELL_SIZE) {
+    size = DYN_CUBE_MAX_CELL_SIZE;
   }
   return size;
-
 }

@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -301,7 +301,7 @@ label_00501472:
         charPtr26 = charPtr27;
       } while (charValue4 != '\0');
       uintValue12 = ~uintValue12;
-      floatPtr16 = (float *)(charPtr27 + -uintValue12);
+      floatPtr16 = (float *)(charPtr27 - uintValue12);
       floatPtr23 = afStack_38;
       for (uintValue13 = uintValue12 >> 2; uintValue13 != 0; uintValue13 = uintValue13 - 1) {
         *floatPtr23 = *floatPtr16;

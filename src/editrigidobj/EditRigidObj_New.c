@@ -7,7 +7,7 @@
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -49,7 +49,7 @@ int32_t EditRigidObj_New(uint32_t parent, char * model, uint32_t * position, uin
     model = charPtr6;
   } while (charValue1 != '\0');
   uintValue4 = ~uintValue4;
-  charPtr6 = charPtr6 + -uintValue4;
+  charPtr6 = charPtr6 - uintValue4;
   charPtr8 = (char *)(intValue2 + 0x130);
   for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;

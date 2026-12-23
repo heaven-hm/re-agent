@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 0.929, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -53,7 +53,7 @@ void Plane_ParamsChanged(Plane * plane)
         charPtr10 = charPtr13;
       } while (charValue2 != '\0');
       changedEvent = ~changedEvent;
-      charPtr10 = charPtr13 + -changedEvent;
+      charPtr10 = charPtr13 - changedEvent;
       charPtr13 = acStack_100;
       for (uintValue8 = changedEvent >> 2; uintValue8 != 0; uintValue8 = uintValue8 - 1) {
         *(uint32_t *)charPtr13 = *(uint32_t *)charPtr10;

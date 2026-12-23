@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -19,7 +19,7 @@ void IntroScreen_Create(IntroScreen * introScreen, IntroArgs * introArgs)
 {
   int32_t text = (int32_t)igi_guest_addr((const void *)(introScreen));
   uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(introArgs));
-  uint32_t * uintPtr1;
+  uint32_t * movie_list;
   int32_t active;
   uint32_t open;
 
@@ -38,9 +38,9 @@ void IntroScreen_Create(IntroScreen * introScreen, IntroArgs * introArgs)
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x24)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x20)))) = *valueA;
   *((uint8_t *)igi_ptr((uintptr_t)((text + 0x34)))) = *((uint8_t *)igi_ptr((uintptr_t)((valueA + 2))));
-  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(valueA[1])));
-  *((uint32_t **)igi_ptr((uintptr_t)((text + 0x28)))) = uintPtr1;
-  open = *uintPtr1;
+  movie_list = ((uint32_t *)igi_ptr((uintptr_t)(valueA[1])));
+  *((uint32_t **)igi_ptr((uintptr_t)((text + 0x28)))) = movie_list;
+  open = *movie_list;
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x24)))) = 1;
   open = Movie_Open(open,IntroScreen_LoadSubtitles,0);
   *((uint32_t *)igi_ptr((uintptr_t)((text + 0x2c)))) = open;

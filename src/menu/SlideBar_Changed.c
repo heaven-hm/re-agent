@@ -7,7 +7,7 @@
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
- * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
@@ -65,7 +65,7 @@ void SlideBar_Changed(SlideBar * slideBar2, void * dataPtr)
       charPtr10 = charPtr12;
     } while (expr != '\0');
     changedEvent = ~changedEvent;
-    charPtr10 = charPtr12 + -changedEvent;
+    charPtr10 = charPtr12 - changedEvent;
     charPtr12 = (char *)(*(int32_t *)(slideBar + 0x98) + 0x54);
     for (type = changedEvent >> 2; type != 0; type = type - 1) {
       *(uint32_t *)charPtr12 = *(uint32_t *)charPtr10;
@@ -89,7 +89,7 @@ void SlideBar_Changed(SlideBar * slideBar2, void * dataPtr)
       charPtr10 = charPtr12;
     } while (expr != '\0');
     changedEvent = ~changedEvent;
-    charPtr10 = charPtr12 + -changedEvent;
+    charPtr10 = charPtr12 - changedEvent;
     charPtr12 = (char *)(*(int32_t *)(slideBar + 0x9c) + 0x54);
     for (type = changedEvent >> 2; type != 0; type = type - 1) {
       *(uint32_t *)charPtr12 = *(uint32_t *)charPtr10;

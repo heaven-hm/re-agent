@@ -1,0 +1,998 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00470EB0": {
+   "addr": "0x00470EB0",
+   "blocks": [
+    {
+     "addr": "0x00470EB0",
+     "bytes": 14,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d2509febab98be863f50f32f1b66e9a206b4a22d17fa9770608f39f2e4824b97",
+   "calls": [
+    "0x00470EB7"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 5,
+   "size": 14,
+   "symbol": "Binocular_Close"
+  },
+  "0x00471310": {
+   "addr": "0x00471310",
+   "blocks": [
+    {
+     "addr": "0x00471310",
+     "bytes": 30,
+     "last": "ret",
+     "n_instr": 10,
+     "succ": []
+    }
+   ],
+   "body_sha256": "12c51f2f1b5656741bbf2cc7721f5c095402de555da739daae3756fc615f8e8a",
+   "calls": [
+    "0x0047131D"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 10,
+   "size": 30,
+   "symbol": "BinocularHolder_Create"
+  },
+  "0x004713C0": {
+   "addr": "0x004713C0",
+   "blocks": [
+    {
+     "addr": "0x004713C0",
+     "bytes": 64,
+     "last": "ret",
+     "n_instr": 23,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d97628e195811f311acc4889ab3348f1c5a65090e6f13542731d47d7ee903f29",
+   "calls": [
+    "0x004713C9",
+    "0x004713D2",
+    "0x004713DB",
+    "0x004713E4",
+    "0x004713ED",
+    "0x004713F6"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 23,
+   "size": 64,
+   "symbol": "BinocularOverlay_Delete"
+  },
+  "0x004723D0": {
+   "addr": "0x004723D0",
+   "blocks": [
+    {
+     "addr": "0x004723D0",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "543e9734e79b47aee5b64e878a3a7b3631deb961ce1dd25f6731b5221590a08c",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "BinocularHolder_GetParams"
+  },
+  "0x004723E0": {
+   "addr": "0x004723E0",
+   "blocks": [
+    {
+     "addr": "0x004723E0",
+     "bytes": 18,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4dbc64a5d9995537841430564e272653782849485c62dd52f93f05257d6420c4",
+   "calls": [
+    "0x004723E9"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 7,
+   "size": 18,
+   "symbol": "BinocularHolder_Changed"
+  },
+  "0x00472650": {
+   "addr": "0x00472650",
+   "blocks": [
+    {
+     "addr": "0x00472650",
+     "bytes": 28,
+     "last": "ret",
+     "n_instr": 10,
+     "succ": []
+    }
+   ],
+   "body_sha256": "bee723a7bd5959a31a6885a706723beb5b9d714d12c987dc2635887e06611058",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 10,
+   "size": 28,
+   "symbol": "BinocularOverlay_SetDir"
+  },
+  "0x004D9810": {
+   "addr": "0x004D9810",
+   "blocks": [
+    {
+     "addr": "0x004D9810",
+     "bytes": 31,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "body_sha256": "8c16a523594e0f45d6377eaa81e8fae3a29a4903295a648f10c387397ff61176",
+   "calls": [
+    "0x004D9812",
+    "0x004D9821"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 8,
+   "size": 31,
+   "symbol": "Camera_Open"
+  },
+  "0x004D9830": {
+   "addr": "0x004D9830",
+   "blocks": [
+    {
+     "addr": "0x004D9830",
+     "bytes": 27,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "body_sha256": "92e22c6848affcf2e4cdd6af9e7c6f54a424329901e7b104549fa045b2477658",
+   "calls": [
+    "0x004D9836",
+    "0x004D9842"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 8,
+   "size": 27,
+   "symbol": "Camera_Close"
+  },
+  "0x004D9850": {
+   "addr": "0x004D9850",
+   "blocks": [
+    {
+     "addr": "0x004D9850",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "6d3bc685c406337fed2f93e9f904edaf8abfe4d2f5904b497268092ff56b451f",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Camera_GetChangedEvent"
+  },
+  "0x004D9860": {
+   "addr": "0x004D9860",
+   "blocks": [
+    {
+     "addr": "0x004D9860",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "061f342a07232003b8c5f3840581fd7a3ac6b40403f3477af222143a400cdced",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Camera_GetListeners"
+  },
+  "0x004D9950": {
+   "addr": "0x004D9950",
+   "blocks": [
+    {
+     "addr": "0x004D9950",
+     "bytes": 19,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "72442d629c03b611c03d675566dd89645bfb5aa96f3603ab5ec2962fe319908b",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 4,
+   "size": 19,
+   "symbol": "Camera_Init"
+  },
+  "0x004E7D30": {
+   "addr": "0x004E7D30",
+   "blocks": [
+    {
+     "addr": "0x004E7D30",
+     "bytes": 14,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "bbb292cdff229c06281a2995c2b0cc786594b5c571e485eddf372fc5f27ccc6e",
+   "calls": [
+    "0x004E7D37"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 5,
+   "size": 14,
+   "symbol": "CameraControl_Shutdown"
+  },
+  "0x004E7D70": {
+   "addr": "0x004E7D70",
+   "blocks": [
+    {
+     "addr": "0x004E7D70",
+     "bytes": 26,
+     "last": "ret",
+     "n_instr": 9,
+     "succ": []
+    }
+   ],
+   "body_sha256": "9c4fb5989223314c4921db0c70f22aa593c787790a78998dcb013c1f5d8b5f3b",
+   "calls": [
+    "0x004E7D7A"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 9,
+   "size": 26,
+   "symbol": "CameraControl_AddListener"
+  },
+  "0x004E7E20": {
+   "addr": "0x004E7E20",
+   "blocks": [
+    {
+     "addr": "0x004E7E20",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "7981c22ee8a03b125af804620ec566cc2b09bc4bd636756ad1e723ee37886c22",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 2,
+   "size": 11,
+   "symbol": "Viewport_ResetFrame"
+  },
+  "0x004E8090": {
+   "addr": "0x004E8090",
+   "blocks": [
+    {
+     "addr": "0x004E8090",
+     "bytes": 33,
+     "last": "jne",
+     "n_instr": 10,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004E80B6"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004E80B1"
+      }
+     ]
+    },
+    {
+     "addr": "0x004E80B1",
+     "bytes": 5,
+     "last": "call",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x004E80B6"
+      }
+     ]
+    },
+    {
+     "addr": "0x004E80B6",
+     "bytes": 26,
+     "last": "ret",
+     "n_instr": 9,
+     "succ": []
+    }
+   ],
+   "body_sha256": "c927a5aa758c13feef1feec5c29c9841c7f0db310e429e42d1b374a7f8d48c4c",
+   "calls": [
+    "0x004E809C",
+    "0x004E80B1",
+    "0x004E80BA",
+    "0x004E80C6"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 20,
+   "size": 64,
+   "symbol": "Viewport_Delete"
+  },
+  "0x004E8100": {
+   "addr": "0x004E8100",
+   "blocks": [
+    {
+     "addr": "0x004E8100",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "e06f9f61ba29cc2099b7ff326233ef4b485f4ffafd1380e5d7514f2bab0ec026",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "Viewport_GetType"
+  },
+  "0x004E81F0": {
+   "addr": "0x004E81F0",
+   "blocks": [
+    {
+     "addr": "0x004E81F0",
+     "bytes": 9,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "c2c83702377ee71feabdff9ebe77c330b8425d120e7608d2af83c7a6311db064",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 3,
+   "size": 9,
+   "symbol": "Viewport_GetCurrentCamera"
+  },
+  "0x004E8210": {
+   "addr": "0x004E8210",
+   "blocks": [
+    {
+     "addr": "0x004E8210",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4650c0d226a6d8623e724bcffe895baf3ac5e9219ef039166a2c37005169d0a5",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 3,
+   "size": 8,
+   "symbol": "Viewport_GetCamera"
+  },
+  "0x004E8240": {
+   "addr": "0x004E8240",
+   "blocks": [
+    {
+     "addr": "0x004E8240",
+     "bytes": 10,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "1cfa5704290e36ebe73809319409b7b1739edad9e589fc85b785eb67f6b7306e",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 3,
+   "size": 10,
+   "symbol": "Viewport_GetLists"
+  },
+  "0x004E8260": {
+   "addr": "0x004E8260",
+   "blocks": [
+    {
+     "addr": "0x004E8260",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4693635647363263c944b4c6cbac17a2e8977df85769978671b1f11434b2391d",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 3,
+   "size": 11,
+   "symbol": "Viewport_GetDrawWorld"
+  },
+  "0x004E8270": {
+   "addr": "0x004E8270",
+   "blocks": [
+    {
+     "addr": "0x004E8270",
+     "bytes": 15,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d89e133e930ceea36efb4ebbb7a76c2471d21afa0a06b389c420664f55269291",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 4,
+   "size": 15,
+   "symbol": "Viewport_SetFog"
+  },
+  "0x004E8280": {
+   "addr": "0x004E8280",
+   "blocks": [
+    {
+     "addr": "0x004E8280",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4b030e8f651d71e4098057a206d1fc227343a7d9a0bbba88cbcc5b46c0a7f098",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Viewport_GetCurrent"
+  },
+  "0x004E8290": {
+   "addr": "0x004E8290",
+   "blocks": [
+    {
+     "addr": "0x004E8290",
+     "bytes": 7,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x004E8297"
+      }
+     ]
+    },
+    {
+     "addr": "0x004E8297",
+     "bytes": 5,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004E82A8"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004E829C"
+      }
+     ]
+    },
+    {
+     "addr": "0x004E829C",
+     "bytes": 11,
+     "last": "jl",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004E8297"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004E82A7"
+      }
+     ]
+    },
+    {
+     "addr": "0x004E82A7",
+     "bytes": 1,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    },
+    {
+     "addr": "0x004E82A8",
+     "bytes": 12,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "522c4a7aab845459b5d608d498f5f238ec6acfdee67ae5bd637fe6a19fb403ef",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 12,
+   "size": 36,
+   "symbol": "Viewport_AddCallback"
+  },
+  "0x004F0720": {
+   "addr": "0x004F0720",
+   "blocks": [
+    {
+     "addr": "0x004F0720",
+     "bytes": 10,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "dde3ce49ad2f40fffd87914aba21a8456ce541211224e49a82808bea1c09673f",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 3,
+   "size": 10,
+   "symbol": "CameraBase_Create"
+  },
+  "0x004F0730": {
+   "addr": "0x004F0730",
+   "blocks": [
+    {
+     "addr": "0x004F0730",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4f6e48e954b3e31cba4a78a46d3d7833dcc552f8748df50ef5f0e8fccc57766c",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 2,
+   "size": 11,
+   "symbol": "CameraBase_Delete"
+  },
+  "0x00518290": {
+   "addr": "0x00518290",
+   "blocks": [
+    {
+     "addr": "0x00518290",
+     "bytes": 29,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "8c770774ccad5fbff89fc70f457eb0fcf556b26c384b7067e7729f1cc738f0ac",
+   "calls": [
+    "0x00518290",
+    "0x0051829A",
+    "0x005182A4"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 7,
+   "size": 29,
+   "symbol": "LensFlare_Shutdown"
+  },
+  "0x00520E40": {
+   "addr": "0x00520E40",
+   "blocks": [
+    {
+     "addr": "0x00520E40",
+     "bytes": 46,
+     "last": "ret",
+     "n_instr": 13,
+     "succ": []
+    }
+   ],
+   "body_sha256": "cc87c6e0fc0b542c76414045e4371f84a3f0fa797512fe5a53b1ffc2c9785b76",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 13,
+   "size": 46,
+   "symbol": "LensflareItem_Create"
+  },
+  "0x00520E70": {
+   "addr": "0x00520E70",
+   "blocks": [
+    {
+     "addr": "0x00520E70",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d214f8bcded4a1484ccb92f87402c124c2d424e4d1cd4c61ba46e476aaea177d",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "LensflareItem_GetParams"
+  },
+  "0x00520E80": {
+   "addr": "0x00520E80",
+   "blocks": [
+    {
+     "addr": "0x00520E80",
+     "bytes": 10,
+     "last": "jl",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00520E91"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00520E8A"
+      }
+     ]
+    },
+    {
+     "addr": "0x00520E8A",
+     "bytes": 7,
+     "last": "mov",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00520E91"
+      }
+     ]
+    },
+    {
+     "addr": "0x00520E91",
+     "bytes": 9,
+     "last": "jge",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00520E9D"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00520E9A"
+      }
+     ]
+    },
+    {
+     "addr": "0x00520E9A",
+     "bytes": 3,
+     "last": "mov",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00520E9D"
+      }
+     ]
+    },
+    {
+     "addr": "0x00520E9D",
+     "bytes": 16,
+     "last": "je",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00520EB7"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00520EAD"
+      }
+     ]
+    },
+    {
+     "addr": "0x00520EAD",
+     "bytes": 10,
+     "last": "lea",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00520EB7"
+      }
+     ]
+    },
+    {
+     "addr": "0x00520EB7",
+     "bytes": 4,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "8f768302a5609146ba02e55cf3594f865ca1012d051192a73fa8d05ad0e2447a",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 19,
+   "size": 59,
+   "symbol": "LensflareItem_Changed"
+  },
+  "0x00520EC0": {
+   "addr": "0x00520EC0",
+   "blocks": [
+    {
+     "addr": "0x00520EC0",
+     "bytes": 90,
+     "last": "ret",
+     "n_instr": 23,
+     "succ": []
+    }
+   ],
+   "body_sha256": "1d777edf3a7ccdbc859f508afd4f4c9b87cc03469fa63612c78b0a4d4b105bc2",
+   "calls": [
+    "0x00520F11"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 23,
+   "size": 90,
+   "symbol": "Lensflare_Create"
+  },
+  "0x00520F20": {
+   "addr": "0x00520F20",
+   "blocks": [
+    {
+     "addr": "0x00520F20",
+     "bytes": 20,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4ca10d806ef9665055fc4d4b9e7aa22144456f8b68f2f1f26c2e3dfd6848d4d5",
+   "calls": [
+    "0x00520F2B"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 8,
+   "size": 20,
+   "symbol": "Lensflare_Delete"
+  },
+  "0x00520F40": {
+   "addr": "0x00520F40",
+   "blocks": [
+    {
+     "addr": "0x00520F40",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "50fb76051ebb680bce75dc60d0fa11ca758b3890bd97579af06c29e8e635aa2e",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "Lensflare_GetParams"
+  },
+  "0x00520F50": {
+   "addr": "0x00520F50",
+   "blocks": [
+    {
+     "addr": "0x00520F50",
+     "bytes": 17,
+     "last": "je",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00520FAA"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00520F61"
+      }
+     ]
+    },
+    {
+     "addr": "0x00520F61",
+     "bytes": 15,
+     "last": "je",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00520FE8"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00520F70"
+      }
+     ]
+    },
+    {
+     "addr": "0x00520F70",
+     "bytes": 11,
+     "last": "jne",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00520FE8"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00520F7B"
+      }
+     ]
+    },
+    {
+     "addr": "0x00520F7B",
+     "bytes": 47,
+     "last": "ret",
+     "n_instr": 19,
+     "succ": []
+    },
+    {
+     "addr": "0x00520FAA",
+     "bytes": 7,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00520FE8"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00520FB1"
+      }
+     ]
+    },
+    {
+     "addr": "0x00520FB1",
+     "bytes": 11,
+     "last": "jne",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00520FE8"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00520FBC"
+      }
+     ]
+    },
+    {
+     "addr": "0x00520FBC",
+     "bytes": 44,
+     "last": "mov",
+     "n_instr": 16,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00520FE8"
+      }
+     ]
+    },
+    {
+     "addr": "0x00520FE8",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "99818bb18238323533988d607d3f7622aba1e36923d1676a29a45474f4ac08b4",
+   "calls": [
+    "0x00520F62",
+    "0x00520F70",
+    "0x00520FB1"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 59,
+   "size": 155,
+   "symbol": "Lensflare_Changed"
+  },
+  "0x00521030": {
+   "addr": "0x00521030",
+   "blocks": [
+    {
+     "addr": "0x00521030",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "56a58fc56449c6ebd7fd3c2b9b8019866e143a09f3fab9ddcf87b75c9cb507f4",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "Lensflare_GetType"
+  },
+  "0x00530250": {
+   "addr": "0x00530250",
+   "blocks": [
+    {
+     "addr": "0x00530250",
+     "bytes": 14,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "514e620423f7956ebb45f655a496b1fe7956c08226ebed880dabe9a0b5fd2f92",
+   "calls": [
+    "0x00530257"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 5,
+   "size": 14,
+   "symbol": "CamTask_Shutdown"
+  },
+  "0x00530260": {
+   "addr": "0x00530260",
+   "blocks": [
+    {
+     "addr": "0x00530260",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "efe566e34a2eea72cacdc88b3ade4955e1c7f2f63a84f92e1cef08e3bbeebe67",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "camera",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "CamTask_GetType"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "camera",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

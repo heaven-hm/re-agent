@@ -1,0 +1,67 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004E7530": {
+   "addr": "0x004E7530",
+   "blocks": [
+    {
+     "addr": "0x004E7530",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "15fc59cf7f46356e475287aa3f8c3b1ed4589eb0df1b96d29e88306c398cc934",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "screen",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Screen_GetDrawEvent"
+  },
+  "0x004E75A0": {
+   "addr": "0x004E75A0",
+   "blocks": [
+    {
+     "addr": "0x004E75A0",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "05f38bde4ab0a6781b75f7c81d60424347704d71642b91522ffbc4d6a5fa3c03",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "screen",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Screen_GetFrame"
+  },
+  "0x004E75B0": {
+   "addr": "0x004E75B0",
+   "blocks": [
+    {
+     "addr": "0x004E75B0",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "3519d7f918b435a6db84760b58ba9dd0812e6fb09abf4563ce6a216a95e4cceb",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "screen",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "Screen_GetType"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "screen",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

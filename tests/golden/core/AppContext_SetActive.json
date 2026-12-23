@@ -1,0 +1,703 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AppContext_SetActive-0",
+   "expected": {
+    "callee_saved_intact": "uncompared",
+    "eax": 0,
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "49e31ef3ef27a97993cb9db26b2b30a6a62053e8e51661daf712661504c6fc07",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SetActive:0",
+    "test_node": "tests/native/test_AppContext_SetActive.py::test_AppContext_SetActive"
+   },
+   "uncompared": {
+    "callee_saved_intact": "the same missing register report: no host-side reader observes ebx/esi/edi/ebp across the call",
+    "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before and after the call nor the callee-saved registers; comparing this needs the harness to expose them"
+   }
+  },
+  {
+   "case_id": "test_AppContext_SetActive-1",
+   "expected": {
+    "callee_saved_intact": "uncompared",
+    "eax": 0,
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b30af5bc9144c6a91a718264a0602746c2e097b86d6350263c265815e5c4f983",
+   "inputs": {
+    "args": [
+     1
+    ],
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SetActive:1",
+    "test_node": "tests/native/test_AppContext_SetActive.py::test_AppContext_SetActive"
+   },
+   "uncompared": {
+    "callee_saved_intact": "the same missing register report: no host-side reader observes ebx/esi/edi/ebp across the call",
+    "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before and after the call nor the callee-saved registers; comparing this needs the harness to expose them"
+   }
+  },
+  {
+   "case_id": "test_AppContext_SetActive-2",
+   "expected": {
+    "callee_saved_intact": "uncompared",
+    "eax": 0,
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "7f000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ffbd93638b69a840482401a91a04ac11e0b79bcf5ad21c838b7b018bbbf00e38",
+   "inputs": {
+    "args": [
+     127
+    ],
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SetActive:2",
+    "test_node": "tests/native/test_AppContext_SetActive.py::test_AppContext_SetActive"
+   },
+   "uncompared": {
+    "callee_saved_intact": "the same missing register report: no host-side reader observes ebx/esi/edi/ebp across the call",
+    "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before and after the call nor the callee-saved registers; comparing this needs the harness to expose them"
+   }
+  },
+  {
+   "case_id": "test_AppContext_SetActive-3",
+   "expected": {
+    "callee_saved_intact": "uncompared",
+    "eax": 0,
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "80ffffff"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "be4227151ece8ea123342fec7a85a636d90c5c75188a8d63e572ded86551fe50",
+   "inputs": {
+    "args": [
+     128
+    ],
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SetActive:3",
+    "test_node": "tests/native/test_AppContext_SetActive.py::test_AppContext_SetActive"
+   },
+   "uncompared": {
+    "callee_saved_intact": "the same missing register report: no host-side reader observes ebx/esi/edi/ebp across the call",
+    "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before and after the call nor the callee-saved registers; comparing this needs the harness to expose them"
+   }
+  },
+  {
+   "case_id": "test_AppContext_SetActive-4",
+   "expected": {
+    "callee_saved_intact": "uncompared",
+    "eax": 0,
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "00a79a8b7818fa10489fd1a4adb33245a1cfca801dc95ffbaef3706f18543057",
+   "inputs": {
+    "args": [
+     255
+    ],
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SetActive:4",
+    "test_node": "tests/native/test_AppContext_SetActive.py::test_AppContext_SetActive"
+   },
+   "uncompared": {
+    "callee_saved_intact": "the same missing register report: no host-side reader observes ebx/esi/edi/ebp across the call",
+    "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before and after the call nor the callee-saved registers; comparing this needs the harness to expose them"
+   }
+  },
+  {
+   "case_id": "test_AppContext_SetActive-5",
+   "expected": {
+    "callee_saved_intact": "uncompared",
+    "eax": 0,
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "61ad69882860e8ccd5caaa232fab4c83aaf63c1fc9c3ba524ac97af38a954bed",
+   "inputs": {
+    "args": [
+     256
+    ],
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SetActive:5",
+    "test_node": "tests/native/test_AppContext_SetActive.py::test_AppContext_SetActive"
+   },
+   "uncompared": {
+    "callee_saved_intact": "the same missing register report: no host-side reader observes ebx/esi/edi/ebp across the call",
+    "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before and after the call nor the callee-saved registers; comparing this needs the harness to expose them"
+   }
+  },
+  {
+   "case_id": "test_AppContext_SetActive-6",
+   "expected": {
+    "callee_saved_intact": "uncompared",
+    "eax": 0,
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "78000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "47dcd67662424f8f4fb57ad9629665362104617961ef8bf9cb803e183b727897",
+   "inputs": {
+    "args": [
+     305419896
+    ],
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SetActive:6",
+    "test_node": "tests/native/test_AppContext_SetActive.py::test_AppContext_SetActive"
+   },
+   "uncompared": {
+    "callee_saved_intact": "the same missing register report: no host-side reader observes ebx/esi/edi/ebp across the call",
+    "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before and after the call nor the callee-saved registers; comparing this needs the harness to expose them"
+   }
+  },
+  {
+   "case_id": "test_AppContext_SetActive-7",
+   "expected": {
+    "callee_saved_intact": "uncompared",
+    "eax": 0,
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "24de97179c4049e562b3752c4f350920b3bfefb9defca4da1d17ada44e56ae5f",
+   "inputs": {
+    "args": [
+     4294967295
+    ],
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SetActive:7",
+    "test_node": "tests/native/test_AppContext_SetActive.py::test_AppContext_SetActive"
+   },
+   "uncompared": {
+    "callee_saved_intact": "the same missing register report: no host-side reader observes ebx/esi/edi/ebp across the call",
+    "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before and after the call nor the callee-saved registers; comparing this needs the harness to expose them"
+   }
+  },
+  {
+   "case_id": "test_the_registered_notification_is_called-8",
+   "expected": {
+    "callee_saved_intact": "uncompared",
+    "eax": 0,
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "44332211"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cfeb230b80f6cfa27e948a9bbee3aff4e9f546ad73d712bde54638ecddfd1058",
+   "inputs": {
+    "args": [
+     1
+    ],
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "44332211"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SetActive:8",
+    "test_node": "tests/native/test_AppContext_SetActive_notification.py::test_the_registered_notification_is_called"
+   },
+   "uncompared": {
+    "callee_saved_intact": "the same missing register report: no host-side reader observes ebx/esi/edi/ebp across the call",
+    "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before and after the call nor the callee-saved registers; comparing this needs the harness to expose them"
+   }
+  },
+  {
+   "case_id": "test_the_registered_notification_is_called-9",
+   "expected": {
+    "callee_saved_intact": "uncompared",
+    "eax": 0,
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "80ffffff"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "80000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "44332211"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f1de02d4aab71daa9dd83c4f71ffb22e1d5cb60b79639c17d451a0e117fe6362",
+   "inputs": {
+    "args": [
+     128
+    ],
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "44332211"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SetActive:9",
+    "test_node": "tests/native/test_AppContext_SetActive_notification.py::test_the_registered_notification_is_called"
+   },
+   "uncompared": {
+    "callee_saved_intact": "the same missing register report: no host-side reader observes ebx/esi/edi/ebp across the call",
+    "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before and after the call nor the callee-saved registers; comparing this needs the harness to expose them"
+   }
+  },
+  {
+   "case_id": "test_the_registered_notification_is_called-10",
+   "expected": {
+    "callee_saved_intact": "uncompared",
+    "eax": 0,
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "ff000000"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "44332211"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "895122dbebb30652e6913c8f913d658faf246a1afd992b1e829eab0fa316bd86",
+   "inputs": {
+    "args": [
+     255
+    ],
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "44332211"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SetActive:10",
+    "test_node": "tests/native/test_AppContext_SetActive_notification.py::test_the_registered_notification_is_called"
+   },
+   "uncompared": {
+    "callee_saved_intact": "the same missing register report: no host-side reader observes ebx/esi/edi/ebp across the call",
+    "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before and after the call nor the callee-saved registers; comparing this needs the harness to expose them"
+   }
+  },
+  {
+   "case_id": "test_the_registered_notification_is_called-11",
+   "expected": {
+    "callee_saved_intact": "uncompared",
+    "eax": 0,
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "78000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "78563412"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "44332211"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ca4a506443276a50cc40e555b55d6f1a42ddf2f9f061bf556bede2d5a8608d0f",
+   "inputs": {
+    "args": [
+     305419896
+    ],
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "44332211"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SetActive:11",
+    "test_node": "tests/native/test_AppContext_SetActive_notification.py::test_the_registered_notification_is_called"
+   },
+   "uncompared": {
+    "callee_saved_intact": "the same missing register report: no host-side reader observes ebx/esi/edi/ebp across the call",
+    "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before and after the call nor the callee-saved registers; comparing this needs the harness to expose them"
+   }
+  },
+  {
+   "case_id": "test_the_registered_notification_is_called-12",
+   "expected": {
+    "callee_saved_intact": "uncompared",
+    "eax": 0,
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "44332211"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f449b4d385a836220e79c7ef166665f706628bad42d3d2309c209198a3b3dfa8",
+   "inputs": {
+    "args": [
+     4294967295
+    ],
+    "mem": [
+     {
+      "addr": 6065148,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "44332211"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SetActive:12",
+    "test_node": "tests/native/test_AppContext_SetActive_notification.py::test_the_registered_notification_is_called"
+   },
+   "uncompared": {
+    "callee_saved_intact": "the same missing register report: no host-side reader observes ebx/esi/edi/ebp across the call",
+    "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before and after the call nor the callee-saved registers; comparing this needs the harness to expose them"
+   }
+  }
+ ],
+ "content_hash": "2a963c7b97b1545c4794566848c33b2baf8c2da0a2f2a24ce64587f7274de358",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-23T04:49:10Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "cb0edfc94335b5986fe0b2bc8bf3ea00a12c4c48015f7678b4fc144174ba561d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@0fa02ef5b"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4780352,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void AppContext_SetActive(int active_flag)",
+  "source": "src/core/AppContext_SetActive.c",
+  "symbol": "AppContext_SetActive"
+ }
+}

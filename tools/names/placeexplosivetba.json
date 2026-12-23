@@ -1,0 +1,83 @@
+{
+  "module": "placeexplosivetba",
+  "functions": {
+    "PlaceExplosiveTBA_CheckAim": {
+      "address": "004389E0",
+      "locals": [
+        {
+          "index": 2,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "aim_offset_y"
+        },
+        {
+          "index": 3,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "word_count"
+        },
+        {
+          "index": 4,
+          "original": "doublePtr3",
+          "type": "double *",
+          "name": "source_double"
+        },
+        {
+          "index": 5,
+          "original": "doublePtr4",
+          "type": "double *",
+          "name": "target_double"
+        },
+        {
+          "index": 6,
+          "original": "doublePtrPtr5",
+          "type": "double **",
+          "name": "aim_args_cursor"
+        },
+        {
+          "index": 7,
+          "original": "floatValue6",
+          "type": "long double",
+          "name": "pitch_angle"
+        },
+        {
+          "index": 8,
+          "original": "floatValue7",
+          "type": "long double",
+          "name": "yaw_angle"
+        },
+        {
+          "index": 9,
+          "original": "apdStack_70",
+          "type": "double *",
+          "name": "aim_args"
+        }
+      ],
+      "body_digest": "90e2df24a778b9cd4e4b4c9b44fdd5272f7c5437bd2ad01a304b4685914dffa0"
+    },
+    "PlaceExplosiveTBA_Init": {
+      "address": "004388B0",
+      "locals": [
+        {
+          "index": 3,
+          "original": "localVar_2b0",
+          "type": "uint8_t",
+          "name": "param_name_buffer"
+        },
+        {
+          "index": 4,
+          "original": "localVar_8",
+          "type": "uint8_t",
+          "name": "default_real"
+        },
+        {
+          "index": 5,
+          "original": "localVar_4",
+          "type": "uint8_t",
+          "name": "default_int"
+        }
+      ],
+      "body_digest": "acf9ab10fc7a9c533f0eeafec25db158ccb7512fb89994253962c825a1b4b1bb"
+    }
+  }
+}
