@@ -1,0 +1,143 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004CEA60": {
+   "addr": "0x004CEA60",
+   "blocks": [
+    {
+     "addr": "0x004CEA60",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "22e9cc9a1ca86de2a66096499adb1a08ce3e33062341ef98daf47694234a4de2",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "model",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Model_GetInitMethod"
+  },
+  "0x004CEA70": {
+   "addr": "0x004CEA70",
+   "blocks": [
+    {
+     "addr": "0x004CEA70",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "a2795b16c6d27f169209cf0d5ac647a9ee799677dd91773b0c95d277f761c42a",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "model",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Model_GetDeinitMethod"
+  },
+  "0x004CEA80": {
+   "addr": "0x004CEA80",
+   "blocks": [
+    {
+     "addr": "0x004CEA80",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "7c8acfe22482ffd47d3db3a0b1d0d7a417fdbe7a2a9458286dbf38361dc5fe2a",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "model",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Model_GetLoadMethod"
+  },
+  "0x004CEA90": {
+   "addr": "0x004CEA90",
+   "blocks": [
+    {
+     "addr": "0x004CEA90",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "2b625cee84ea488f8c1fe9d10d0a2c816b0e1a1e2ef27808670ee4c71a80864c",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "model",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Model_GetUnloadMethod"
+  },
+  "0x004CEF40": {
+   "addr": "0x004CEF40",
+   "blocks": [
+    {
+     "addr": "0x004CEF40",
+     "bytes": 62,
+     "last": "je 0x4cef90",
+     "n_instr": 18,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CEF90"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CEF7E"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEF7E",
+     "bytes": 18,
+     "last": "jne 0x4cef7e",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CEF7E"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CEF90"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CEF90",
+     "bytes": 2,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "3c860a9be8715c8a9196b2db768e24abbf88787251e89fc540fc355abbc22a0a",
+   "calls": [
+    "0x004CEF47",
+    "0x004CEF53",
+    "0x004CEF5F",
+    "0x004CEF6A",
+    "0x004CEF7F"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "model",
+   "n_instr": 27,
+   "size": 82,
+   "symbol": "Model_Shutdown"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "model",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

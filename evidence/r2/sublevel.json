@@ -1,0 +1,157 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004886F0": {
+   "addr": "0x004886F0",
+   "blocks": [
+    {
+     "addr": "0x004886F0",
+     "bytes": 9,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "b4f2509794d89fb0f416d9eab32d5614872ef885a516f3907c6eba24629f01fa",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "sublevel",
+   "n_instr": 3,
+   "size": 9,
+   "symbol": "SubLevel_Create"
+  },
+  "0x00488770": {
+   "addr": "0x00488770",
+   "blocks": [
+    {
+     "addr": "0x00488770",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "f47586239062c96cb637b4007b60aae97f03623377e0bd98c474b72d4744143c",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "sublevel",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "SubLevel_GetParams"
+  },
+  "0x00488780": {
+   "addr": "0x00488780",
+   "blocks": [
+    {
+     "addr": "0x00488780",
+     "bytes": 25,
+     "last": "je 0x4887da",
+     "n_instr": 10,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004887DA"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00488799"
+      }
+     ]
+    },
+    {
+     "addr": "0x00488799",
+     "bytes": 18,
+     "last": "je 0x4887da",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004887DA"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004887AB"
+      }
+     ]
+    },
+    {
+     "addr": "0x004887AB",
+     "bytes": 21,
+     "last": "je 0x4887da",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004887DA"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004887C0"
+      }
+     ]
+    },
+    {
+     "addr": "0x004887C0",
+     "bytes": 26,
+     "last": "add esp, 0x10",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004887DA"
+      }
+     ]
+    },
+    {
+     "addr": "0x004887DA",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "a3d64575273f3c3412b94e63eade4d25fb443618b91beb6de66389cc64f189ab",
+   "calls": [
+    "0x00488787",
+    "0x0048879F",
+    "0x004887AC",
+    "0x004887B2",
+    "0x004887C6",
+    "0x004887CC",
+    "0x004887D2"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "sublevel",
+   "n_instr": 35,
+   "size": 93,
+   "symbol": "SubLevel_Load"
+  },
+  "0x004887E0": {
+   "addr": "0x004887E0",
+   "blocks": [
+    {
+     "addr": "0x004887E0",
+     "bytes": 28,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "body_sha256": "30aca95c336f2528007203127fd4543ede4d1777749f7ed2c4948aa29628ad14",
+   "calls": [
+    "0x004887E7",
+    "0x004887F3"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "sublevel",
+   "n_instr": 8,
+   "size": 28,
+   "symbol": "SubLevel_Close"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "sublevel",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

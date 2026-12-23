@@ -786,6 +786,268 @@ def render_markdown(data: dict, modules: dict, junit: dict | None) -> str:
     return "\n".join(L) + "\n"
 
 
+
+# --------------------------------------------------------------------------- #
+# per-native scenario parity against the IGI-RE reference suite
+# --------------------------------------------------------------------------- #
+IGIRE_TESTS_DEFAULT = Path.home() / "Documents" / "Code" / "IGI-RE" / "tests"
+ADDR_LITERAL = re.compile(r"0x([0-9A-Fa-f]{6,8})\b")
+IGIRE_MODULE_HINT = re.compile(r"src/([a-z0-9_]+)/")
+
+
+def _cases_in_parametrize(node: ast.AST) -> int:
+    """How many seeded cases a ``@pytest.mark.parametrize`` decorator contributes."""
+    if not isinstance(node, ast.Call):
+        return 0
+    fname = getattr(node.func, "attr", getattr(node.func, "id", ""))
+    if fname != "parametrize":
+        return 0
+    total = 0
+    for arg in node.args[1:]:
+        if isinstance(arg, (ast.List, ast.Tuple, ast.Set)):
+            total += len(arg.elts)
+        elif isinstance(arg, ast.Call) and getattr(arg.func, "id", "") == "range":
+            vals = [a.value for a in arg.args if isinstance(a, ast.Constant)]
+            if vals:
+                total += int(vals[0])
+    return total
+
+
+def _test_case_count(node: ast.AST) -> int:
+    decorators = getattr(node, "decorator_list", [])
+    for dec in decorators:
+        n = _cases_in_parametrize(dec)
+        if n:
+            return n
+    return 1
+
+
+def scan_igire_scenarios(igire_dir: Path) -> tuple[dict[int, list[dict]], list[str]]:
+    """Map retail address -> the IGI-RE test functions that exercise it.
+
+    Addresses are taken from literals inside a test function's own source span, so
+    a constant declared at module level (a globals base, a map pointer) does not
+    attach every test in the file to it.
+    """
+    scenarios: dict[int, list[dict]] = {}
+    problems: list[str] = []
+    if not igire_dir.is_dir():
+        return scenarios, [f"IGI-RE tests directory not found: {igire_dir}"]
+    for path in sorted(igire_dir.glob("test_*.py")):
+        try:
+            text = path.read_text(errors="replace")
+            tree = ast.parse(text)
+        except (OSError, SyntaxError) as exc:
+            problems.append(f"{path.name}: {exc}")
+            continue
+        hint = IGIRE_MODULE_HINT.search(text[:400])
+        module_hint = hint.group(1) if hint else ""
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            if not node.name.startswith("test_"):
+                continue
+            segment = ast.get_source_segment(text, node) or ""
+            addrs = {int(m.group(1), 16) for m in ADDR_LITERAL.finditer(segment)}
+            if not addrs:
+                continue
+            cases = _test_case_count(node)
+            for addr in sorted(addrs):
+                scenarios.setdefault(addr, []).append({
+                    "file": path.name,
+                    "test": node.name,
+                    "cases": cases,
+                    "module_hint": module_hint,
+                })
+    return scenarios, problems
+
+
+def scan_our_cases(tests_dir: Path) -> dict[str, int]:
+    """Seeded case count of each dedicated per-native test file (``test_<Symbol>.py``)."""
+    out: dict[str, int] = {}
+    for path in sorted(tests_dir.glob("test_*.py")):
+        symbol = path.stem[len("test_"):]
+        try:
+            tree = ast.parse(path.read_text(errors="replace"))
+        except (OSError, SyntaxError):
+            continue
+        total = 0
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test_"):
+                total += _test_case_count(node)
+        out[symbol] = total
+    return out
+
+
+IDENT_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]{3,}\b")
+
+
+def scan_our_references(tests_root: Path, native_names: set[str], native_addrs: dict[int, str]) -> dict[str, int]:
+    """Test functions anywhere in our suite that name a native or its address.
+
+    A shared sweeper parametrizes over every native, so counting its cases per
+    native would count the whole table; this counts *test functions* that
+    reference the symbol, which is what "is there a scenario at all" asks.
+    """
+    hits: dict[str, int] = {}
+    if not tests_root.is_dir():
+        return hits
+    for path in sorted(tests_root.rglob("test_*.py")):
+        try:
+            text = path.read_text(errors="replace")
+            tree = ast.parse(text)
+        except (OSError, SyntaxError):
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            if not node.name.startswith("test_"):
+                continue
+            segment = ast.get_source_segment(text, node) or ""
+            names = {t for t in IDENT_RE.findall(segment) if t in native_names}
+            for addr in {int(m.group(1), 16) for m in ADDR_LITERAL.finditer(segment)}:
+                name = native_addrs.get(addr)
+                if name:
+                    names.add(name)
+            for name in names:
+                hits[name] = hits.get(name, 0) + 1
+    return hits
+
+
+def scenario_parity(active_list: Path, igire_dir: Path, tests_dir: Path, tests_root: Path | None = None) -> dict:
+    symbols_by_name: dict[str, dict] = {}
+    sym_path = ROOT / "symbols" / "symbols.tsv"
+    if sym_path.is_file():
+        lines = sym_path.read_text().splitlines()
+        header = lines[0].split("\t") if lines else []
+        for raw in lines[1:]:
+            cols = raw.split("\t")
+            row = dict(zip(header, cols))
+            if row.get("name"):
+                symbols_by_name[row["name"]] = row
+
+    scenarios, problems = scan_igire_scenarios(igire_dir)
+    ours = scan_our_cases(tests_dir)
+    names: set[str] = set()
+    addrs: dict[int, str] = {}
+    for rel in active_native_paths(active_list):
+        parts = Path(rel).parts
+        nm = Path(parts[2]).stem
+        names.add(nm)
+        sym = symbols_by_name.get(nm, {})
+        if sym.get("address"):
+            addrs[int(sym["address"], 16)] = nm
+    references = scan_our_references(tests_root or (tests_dir.parent), names, addrs)
+
+    natives: list[dict] = []
+    for rel in active_native_paths(active_list):
+        parts = Path(rel).parts
+        module, name = parts[1], Path(parts[2]).stem
+        sym = symbols_by_name.get(name, {})
+        addr = int(sym["address"], 16) if sym.get("address") else None
+        if addr is None:
+            src = ROOT / rel
+            m = re.search(r"decompiled function ([0-9A-Fa-f]{8})", src.read_text(errors="replace")) if src.is_file() else None
+            addr = int(m.group(1), 16) if m else None
+        found = scenarios.get(addr, []) if addr is not None else []
+        igire_cases = sum(s["cases"] for s in found)
+        our_cases = ours.get(name, 0)
+        referencing = references.get(name, 0)
+        if not found:
+            status = "no_scenarios"
+        elif referencing == 0:
+            status = "missing"
+        elif our_cases < igire_cases:
+            status = "undersized"
+        else:
+            status = "covered"
+        natives.append({
+            "name": name,
+            "module": module,
+            "source": rel,
+            "addr": f"0x{addr:08X}" if addr is not None else None,
+            "igire_scenarios": found,
+            "igire_scenario_count": len(found),
+            "igire_cases": igire_cases,
+            "our_cases": our_cases,
+            "referencing_tests": referencing,
+            "module_hint_match": any(s["module_hint"] == module for s in found),
+            "status": status,
+        })
+
+    counts: dict[str, int] = {}
+    for row in natives:
+        counts[row["status"]] = counts.get(row["status"], 0) + 1
+    per_module: dict[str, dict] = {}
+    for row in natives:
+        m = per_module.setdefault(row["module"], {"active": 0, "no_scenarios": 0,
+                                                  "missing": 0, "undersized": 0, "covered": 0})
+        m["active"] += 1
+        m[row["status"]] += 1
+    return {
+        "generated_by": "tools/gen_igire_test_audit.py --scenario-parity",
+        "retail_exe_sha256": RETAIL_SHA256,
+        "igire_tests_dir": str(igire_dir),
+        "igire_test_files": len(list(igire_dir.glob("test_*.py"))) if igire_dir.is_dir() else 0,
+        "igire_note": (
+            "IGI-RE is GPL-2.0 and EU-derived. This report records which behaviours its suite "
+            "exercises so our own tests can cover the same scenarios with US-retail evidence. "
+            "No test code, address or expected value is imported; an address match is a "
+            "candidate and must be confirmed against the US retail executable."
+        ),
+        "problems": problems,
+        "scope": {"active_natives": len(natives), **counts},
+        "per_module": per_module,
+        "natives": natives,
+    }
+
+
+def render_scenario_parity(data: dict) -> str:
+    scope = data["scope"]
+    lines = [
+        "# Per-native scenario parity against the IGI-RE suite",
+        "",
+        "Generated by `tools/gen_igire_test_audit.py --scenario-parity`.",
+        "",
+        data["igire_note"],
+        "",
+        f"- IGI-RE test files scanned: **{data['igire_test_files']}**",
+        f"- active natives: **{scope['active_natives']}**",
+        "",
+        "| status | natives | meaning |",
+        "| --- | ---: | --- |",
+        f"| covered | {scope.get('covered', 0)} | our dedicated test has at least as many seeded cases as the scenarios IGI-RE runs |",
+        f"| undersized | {scope.get('undersized', 0)} | a test names the native, but the dedicated file has fewer seeded cases than the IGI-RE scenarios run |",
+        f"| missing | {scope.get('missing', 0)} | IGI-RE exercises the function and no test in our suite names it |",
+        f"| no_scenarios | {scope.get('no_scenarios', 0)} | IGI-RE has no scenario that references this address |",
+        "",
+        "## By module",
+        "",
+        "| module | active | covered | undersized | missing | no scenarios |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for module, row in sorted(data["per_module"].items()):
+        lines.append(f"| {module} | {row['active']} | {row['covered']} | {row['undersized']} | "
+                     f"{row['missing']} | {row['no_scenarios']} |")
+    gaps = [n for n in data["natives"] if n["status"] in ("missing", "undersized")]
+    if gaps:
+        lines += ["", "## Where our scenarios fall short", "",
+                  "`our cases` counts seeded cases in the dedicated `test_<Symbol>.py`;",
+                  "`tests naming it` counts test functions anywhere in `tests/` that mention the",
+                  "symbol or its address (a shared sweep counts once, not once per native).",
+                  "",
+                  "| native | address | IGI-RE scenarios | IGI-RE cases | our cases | tests naming it | status |",
+                  "| --- | --- | ---: | ---: | ---: | ---: | --- |"]
+        for row in sorted(gaps, key=lambda r: (-r["igire_cases"], r["name"])):
+            lines.append(f"| {row['name']} | {row['addr']} | {row['igire_scenario_count']} | "
+                         f"{row['igire_cases']} | {row['our_cases']} | {row['referencing_tests']} | "
+                         f"{row['status']} |")
+    if data.get("problems"):
+        lines += ["", "## Unreadable reference files", ""]
+        lines += [f"- {p}" for p in data["problems"]]
+    return "\n".join(lines) + "\n"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--active-list", default=str(ROOT / "build" / "gen" / "active_src_files.txt"))
@@ -794,7 +1056,25 @@ def main() -> int:
     ap.add_argument("--json", default=str(ROOT / "docs" / "igire_test_audit.json"))
     ap.add_argument("--md", default=str(ROOT / "docs" / "IGIRE_TEST_AUDIT.md"))
     ap.add_argument("--gap-json", default=str(ROOT / "docs" / "igire_gap_classification.json"))
+    ap.add_argument("--scenario-parity", action="store_true",
+                    help="write the per-native scenario-parity report and exit (no other output)")
+    ap.add_argument("--igire-tests", default=str(IGIRE_TESTS_DEFAULT))
+    ap.add_argument("--tests-dir", default=str(ROOT / "tests" / "native"))
+    ap.add_argument("--scenario-parity-json", default=str(ROOT / "docs" / "igire_scenario_parity.json"))
+    ap.add_argument("--scenario-parity-md", default=str(ROOT / "docs" / "IGIRE_SCENARIO_PARITY.md"))
     args = ap.parse_args()
+
+    if args.scenario_parity:
+        data = scenario_parity(Path(args.active_list), Path(args.igire_tests), Path(args.tests_dir))
+        Path(args.scenario_parity_json).write_text(json.dumps(data, indent=1) + "\n")
+        Path(args.scenario_parity_md).write_text(render_scenario_parity(data))
+        scope = data["scope"]
+        print(f"wrote {args.scenario_parity_json}")
+        print(f"wrote {args.scenario_parity_md}")
+        print(f"active {scope['active_natives']}: covered {scope.get('covered', 0)}, "
+              f"undersized {scope.get('undersized', 0)}, missing {scope.get('missing', 0)}, "
+              f"no scenarios {scope.get('no_scenarios', 0)}")
+        return 0
 
     data, markdown = build_report(args)
 

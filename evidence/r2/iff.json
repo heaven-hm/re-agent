@@ -1,0 +1,285 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x005178E0": {
+   "addr": "0x005178E0",
+   "blocks": [
+    {
+     "addr": "0x005178E0",
+     "bytes": 15,
+     "last": "jne 0x5178f1",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x005178F1"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x005178EF"
+      }
+     ]
+    },
+    {
+     "addr": "0x005178EF",
+     "bytes": 2,
+     "last": "mov esi, dword [esi]",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x005178F1"
+      }
+     ]
+    },
+    {
+     "addr": "0x005178F1",
+     "bytes": 4,
+     "last": "je 0x517927",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00517927"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x005178F5"
+      }
+     ]
+    },
+    {
+     "addr": "0x005178F5",
+     "bytes": 13,
+     "last": "je 0x517908",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00517908"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00517902"
+      }
+     ]
+    },
+    {
+     "addr": "0x00517902",
+     "bytes": 4,
+     "last": "je 0x51792c",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0051792C"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00517906"
+      }
+     ]
+    },
+    {
+     "addr": "0x00517906",
+     "bytes": 2,
+     "last": "jmp 0x517921",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00517921"
+      }
+     ]
+    },
+    {
+     "addr": "0x00517908",
+     "bytes": 4,
+     "last": "je 0x51792c",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0051792C"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0051790C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0051790C",
+     "bytes": 7,
+     "last": "je 0x517921",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00517921"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00517913"
+      }
+     ]
+    },
+    {
+     "addr": "0x00517913",
+     "bytes": 14,
+     "last": "jne 0x517929",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00517929"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00517921"
+      }
+     ]
+    },
+    {
+     "addr": "0x00517921",
+     "bytes": 6,
+     "last": "jne 0x5178f5",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x005178F5"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00517927"
+      }
+     ]
+    },
+    {
+     "addr": "0x00517927",
+     "bytes": 2,
+     "last": "xor eax, eax",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00517929"
+      }
+     ]
+    },
+    {
+     "addr": "0x00517929",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    },
+    {
+     "addr": "0x0051792C",
+     "bytes": 5,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "c1dde4b5c4c3138d6fd2a4cf7f0949ff336b0387f5380434f89ccba680a428ac",
+   "calls": [
+    "0x00517915"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "iff",
+   "n_instr": 38,
+   "size": 81,
+   "symbol": "Iff_FindNextForm"
+  },
+  "0x005179C0": {
+   "addr": "0x005179C0",
+   "blocks": [
+    {
+     "addr": "0x005179C0",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "66b8a1ba3a72784f373aab835cdad035c1805f5b5d28d7652379481948d7a56f",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "iff",
+   "n_instr": 3,
+   "size": 8,
+   "symbol": "Iff_GetData"
+  },
+  "0x005179D0": {
+   "addr": "0x005179D0",
+   "blocks": [
+    {
+     "addr": "0x005179D0",
+     "bytes": 34,
+     "last": "ret",
+     "n_instr": 14,
+     "succ": []
+    }
+   ],
+   "body_sha256": "1a190f425c7d462ebcb12dd58017260c0a21a374c43e5bee1de4a03f91b93bc8",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "iff",
+   "n_instr": 14,
+   "size": 34,
+   "symbol": "Iff_ReadLong"
+  },
+  "0x00517A00": {
+   "addr": "0x00517A00",
+   "blocks": [
+    {
+     "addr": "0x00517A00",
+     "bytes": 21,
+     "last": "je 0x517a19",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00517A19"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00517A15"
+      }
+     ]
+    },
+    {
+     "addr": "0x00517A15",
+     "bytes": 4,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    },
+    {
+     "addr": "0x00517A19",
+     "bytes": 15,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "208b54b63e94d8739c8a84ab72e883b5dd51c6aa3037d9521fd1ced574e5c65c",
+   "calls": [
+    "0x00517A06",
+    "0x00517A1E"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "iff",
+   "n_instr": 17,
+   "size": 40,
+   "symbol": "Iff_Parse"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "iff",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

@@ -1,0 +1,517 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004CF790": {
+   "addr": "0x004CF790",
+   "blocks": [
+    {
+     "addr": "0x004CF790",
+     "bytes": 44,
+     "last": "jle 0x4cf859",
+     "n_instr": 18,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CF859"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CF7BC"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CF7BC",
+     "bytes": 44,
+     "last": "jle 0x4cf85f",
+     "n_instr": 16,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CF85F"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CF7E8"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CF7E8",
+     "bytes": 8,
+     "last": "mov dword [esp + 0x10], edi",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CF7F0"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CF7F0",
+     "bytes": 99,
+     "last": "jne 0x4cf7f0",
+     "n_instr": 32,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CF7F0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CF853"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CF853",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    },
+    {
+     "addr": "0x004CF859",
+     "bytes": 6,
+     "last": "mov dword [ebx + 0x38], ebp",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CF85F"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CF85F",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "8d0af143a252c50c912e021c3e9bce03b6c002d8067e3cbff97c4f49fbd42268",
+   "calls": [
+    "0x004CF7A5",
+    "0x004CF7C5",
+    "0x004CF7D6",
+    "0x004CF806",
+    "0x004CF822"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "modelfile",
+   "n_instr": 82,
+   "size": 213,
+   "symbol": "ModelFile_LoadTextures"
+  },
+  "0x004CF9D0": {
+   "addr": "0x004CF9D0",
+   "blocks": [
+    {
+     "addr": "0x004CF9D0",
+     "bytes": 25,
+     "last": "jle 0x4cfa06",
+     "n_instr": 11,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA06"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CF9E9"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CF9E9",
+     "bytes": 2,
+     "last": "xor ebx, ebx",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CF9EB"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CF9EB",
+     "bytes": 27,
+     "last": "jl 0x4cf9eb",
+     "n_instr": 11,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CF9EB"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFA06"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA06",
+     "bytes": 7,
+     "last": "je 0x4cfa1d",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA1D"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFA0D"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA0D",
+     "bytes": 16,
+     "last": "mov dword [esi + 0x3c], 0",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA1D"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA1D",
+     "bytes": 9,
+     "last": "jle 0x4cfa4a",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA4A"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFA26"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA26",
+     "bytes": 2,
+     "last": "xor edi, edi",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA28"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA28",
+     "bytes": 14,
+     "last": "je 0x4cfa3f",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA3F"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFA36"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA36",
+     "bytes": 9,
+     "last": "add esp, 4",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA3F"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA3F",
+     "bytes": 11,
+     "last": "jl 0x4cfa28",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA28"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFA4A"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA4A",
+     "bytes": 7,
+     "last": "je 0x4cfa61",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA61"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFA51"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA51",
+     "bytes": 16,
+     "last": "mov dword [esi + 0x38], 0",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA61"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA61",
+     "bytes": 6,
+     "last": "js 0x4cfa86",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA86"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFA67"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA67",
+     "bytes": 9,
+     "last": "shl edi, 2",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA70"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA70",
+     "bytes": 22,
+     "last": "jne 0x4cfa70",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA70"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFA86"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA86",
+     "bytes": 7,
+     "last": "je 0x4cfa9d",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA9D"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFA8D"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA8D",
+     "bytes": 16,
+     "last": "mov dword [esi + 0x34], 0",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFA9D"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFA9D",
+     "bytes": 10,
+     "last": "je 0x4cfab9",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFAB9"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFAA7"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFAA7",
+     "bytes": 18,
+     "last": "jne 0x4cfaa7",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFAA7"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFAB9"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFAB9",
+     "bytes": 10,
+     "last": "je 0x4cfad5",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFAD5"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFAC3"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFAC3",
+     "bytes": 18,
+     "last": "jne 0x4cfac3",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFAC3"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFAD5"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFAD5",
+     "bytes": 10,
+     "last": "je 0x4cfaf7",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFAF7"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFADF"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFADF",
+     "bytes": 24,
+     "last": "jne 0x4cfadf",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFADF"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFAF7"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFAF7",
+     "bytes": 19,
+     "last": "jne 0x4cfb16",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFB16"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CFB0A"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFB0A",
+     "bytes": 12,
+     "last": "add esp, 4",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CFB16"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CFB16",
+     "bytes": 18,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "body_sha256": "bc9deb928824bfb356b2f5356e94ab2f3c2f132698193e28dce2e6b25b8ef1af",
+   "calls": [
+    "0x004CF9D8",
+    "0x004CF9F3",
+    "0x004CFA0E",
+    "0x004CFA37",
+    "0x004CFA52",
+    "0x004CFA78",
+    "0x004CFA8E",
+    "0x004CFAA8",
+    "0x004CFAC4",
+    "0x004CFAE0",
+    "0x004CFAE6",
+    "0x004CFAFB",
+    "0x004CFB0E",
+    "0x004CFB17",
+    "0x004CFB1F"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "modelfile",
+   "n_instr": 131,
+   "size": 344,
+   "symbol": "ModelFile_Free"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "modelfile",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

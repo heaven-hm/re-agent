@@ -1,0 +1,48 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x0052B7F0": {
+   "addr": "0x0052B7F0",
+   "blocks": [
+    {
+     "addr": "0x0052B7F0",
+     "bytes": 78,
+     "last": "ret",
+     "n_instr": 24,
+     "succ": []
+    }
+   ],
+   "body_sha256": "ff97c605c6f6348228bbdbfc1406a4034cd8e16f84249f21326f8e95acd8996d",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "discardterrainarea",
+   "n_instr": 24,
+   "size": 78,
+   "symbol": "DiscardTerrainArea_Create"
+  },
+  "0x0052BE60": {
+   "addr": "0x0052BE60",
+   "blocks": [
+    {
+     "addr": "0x0052BE60",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "fb3c430c2b78a894c55698fda14b93d1d9efaee3025be59b1991a2770a69aa22",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "discardterrainarea",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "DiscardTerrainArea_GetParams"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "discardterrainarea",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

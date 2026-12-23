@@ -1,0 +1,1159 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x0048FA80": {
+   "addr": "0x0048FA80",
+   "blocks": [
+    {
+     "addr": "0x0048FA80",
+     "bytes": 15,
+     "last": "jg 0x48fb48",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FB48"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FA8F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FA8F",
+     "bytes": 6,
+     "last": "je 0x48fb42",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FB42"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FA95"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FA95",
+     "bytes": 7,
+     "last": "jg 0x48fb09",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FB09"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FA9C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FA9C",
+     "bytes": 2,
+     "last": "je 0x48fb03",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FB03"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FA9E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FA9E",
+     "bytes": 7,
+     "last": "jg 0x48fad8",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FAD8"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FAA5"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FAA5",
+     "bytes": 2,
+     "last": "je 0x48fad2",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FAD2"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FAA7"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FAA7",
+     "bytes": 7,
+     "last": "je 0x48facc",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FACC"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FAAE"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FAAE",
+     "bytes": 7,
+     "last": "je 0x48fac6",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FAC6"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FAB5"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FAB5",
+     "bytes": 11,
+     "last": "jne 0x48fbeb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBEB"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FAC0"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FAC0",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FAC6",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FACC",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FAD2",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FAD8",
+     "bytes": 7,
+     "last": "je 0x48fafd",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FAFD"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FADF"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FADF",
+     "bytes": 7,
+     "last": "je 0x48faf7",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FAF7"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FAE6"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FAE6",
+     "bytes": 11,
+     "last": "jne 0x48fbeb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBEB"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FAF1"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FAF1",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FAF7",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FAFD",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB03",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB09",
+     "bytes": 14,
+     "last": "ja 0x48fbeb",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBEB"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FB17"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FB17",
+     "bytes": 7,
+     "last": "jmp dword [eax*4 + 0x48fc00]",
+     "n_instr": 1,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB1E",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB24",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB2A",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB30",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB36",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB3C",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB42",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB48",
+     "bytes": 7,
+     "last": "jg 0x48fba7",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBA7"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FB4F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FB4F",
+     "bytes": 2,
+     "last": "je 0x48fba1",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBA1"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FB51"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FB51",
+     "bytes": 7,
+     "last": "jg 0x48fb87",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FB87"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FB58"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FB58",
+     "bytes": 2,
+     "last": "je 0x48fb81",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FB81"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FB5A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FB5A",
+     "bytes": 7,
+     "last": "je 0x48fb7b",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FB7B"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FB61"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FB61",
+     "bytes": 7,
+     "last": "je 0x48fb75",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FB75"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FB68"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FB68",
+     "bytes": 7,
+     "last": "jne 0x48fbeb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBEB"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FB6F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FB6F",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB75",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB7B",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB81",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB87",
+     "bytes": 7,
+     "last": "je 0x48fb9b",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FB9B"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FB8E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FB8E",
+     "bytes": 7,
+     "last": "jne 0x48fbeb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBEB"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FB95"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FB95",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FB9B",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FBA1",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FBA7",
+     "bytes": 7,
+     "last": "jg 0x48fbdd",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBDD"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FBAE"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FBAE",
+     "bytes": 2,
+     "last": "je 0x48fbd7",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBD7"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FBB0"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FBB0",
+     "bytes": 7,
+     "last": "je 0x48fbd1",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBD1"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FBB7"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FBB7",
+     "bytes": 7,
+     "last": "je 0x48fbcb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBCB"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FBBE"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FBBE",
+     "bytes": 7,
+     "last": "jne 0x48fbeb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBEB"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FBC5"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FBC5",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FBCB",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FBD1",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FBD7",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FBDD",
+     "bytes": 7,
+     "last": "je 0x48fbf7",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBF7"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FBE4"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FBE4",
+     "bytes": 7,
+     "last": "je 0x48fbf1",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0048FBF1"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0048FBEB"
+      }
+     ]
+    },
+    {
+     "addr": "0x0048FBEB",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FBF1",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": "0x0048FBF7",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "6197f5b0334484314688c7b6ed4d426beddc6e1345c27192f87eca6dce6ff87f",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "d3d",
+   "n_instr": 113,
+   "size": 381,
+   "symbol": "DInput_GetErrorString"
+  },
+  "0x00493B20": {
+   "addr": "0x00493B20",
+   "blocks": [
+    {
+     "addr": "0x00493B20",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "733da55403bf955cee026acc4511f01abdb9dbd10c19e501f9d7703ecbdde2e3",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "d3d",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Direct3D_DisplayOpen"
+  },
+  "0x004946D0": {
+   "addr": "0x004946D0",
+   "blocks": [
+    {
+     "addr": "0x004946D0",
+     "bytes": 40,
+     "last": "ret",
+     "n_instr": 10,
+     "succ": []
+    }
+   ],
+   "body_sha256": "01bbd43e99299e7d7ae15f414098a242616bbeb1fedc223fd18f9478460afd59",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "d3d",
+   "n_instr": 10,
+   "size": 40,
+   "symbol": "Direct3D_ResetLists"
+  },
+  "0x004950E0": {
+   "addr": "0x004950E0",
+   "blocks": [
+    {
+     "addr": "0x004950E0",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "adae8dfda302bc61f04947577bd8786a79ef7b1ab9874969a8691c59676661b1",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "d3d",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Direct3D_GetRenderMode"
+  },
+  "0x00495170": {
+   "addr": "0x00495170",
+   "blocks": [
+    {
+     "addr": "0x00495170",
+     "bytes": 19,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "c46d6e76b1f285f304a0449fb41e71b6117e9b788c45bef97b9542835d0f3ef7",
+   "calls": [
+    "0x0049517A"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "d3d",
+   "n_instr": 6,
+   "size": 19,
+   "symbol": "Direct3D_AddSetModeCallback"
+  },
+  "0x00495190": {
+   "addr": "0x00495190",
+   "blocks": [
+    {
+     "addr": "0x00495190",
+     "bytes": 7,
+     "last": "mov eax, 0xbcad24",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00495197"
+      }
+     ]
+    },
+    {
+     "addr": "0x00495197",
+     "bytes": 5,
+     "last": "je 0x4951b6",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004951B6"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0049519C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0049519C",
+     "bytes": 11,
+     "last": "jl 0x495197",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00495197"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004951A7"
+      }
+     ]
+    },
+    {
+     "addr": "0x004951A7",
+     "bytes": 13,
+     "last": "add esp, 4",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004951B4"
+      }
+     ]
+    },
+    {
+     "addr": "0x004951B4",
+     "bytes": 2,
+     "last": "jmp 0x4951b4",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004951B4"
+      }
+     ]
+    },
+    {
+     "addr": "0x004951B6",
+     "bytes": 31,
+     "last": "ret",
+     "n_instr": 10,
+     "succ": []
+    }
+   ],
+   "body_sha256": "5d1ae07ee7c06d057ef234dc42601f96867e8c1884ecb0d6c38ecc23c6b7918e",
+   "calls": [
+    "0x004951AC"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "d3d",
+   "n_instr": 22,
+   "size": 69,
+   "symbol": "Direct3D_AddCallback"
+  },
+  "0x004951E0": {
+   "addr": "0x004951E0",
+   "blocks": [
+    {
+     "addr": "0x004951E0",
+     "bytes": 19,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "c5dca59c038ff9897177fc49c392d9963789f371e3ed7e056aa977ffef445a29",
+   "calls": [
+    "0x004951EA"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "d3d",
+   "n_instr": 6,
+   "size": 19,
+   "symbol": "Direct3D_AddUnsetModeCallback"
+  },
+  "0x00495200": {
+   "addr": "0x00495200",
+   "blocks": [
+    {
+     "addr": "0x00495200",
+     "bytes": 19,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "6d6e3cd34ab85b2b038a0c667002e7aef6b55d9c36dbc4b1f99b99eff45f291c",
+   "calls": [
+    "0x0049520A"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "d3d",
+   "n_instr": 6,
+   "size": 19,
+   "symbol": "Direct3D_AddRestoreCallback"
+  },
+  "0x00495220": {
+   "addr": "0x00495220",
+   "blocks": [
+    {
+     "addr": "0x00495220",
+     "bytes": 13,
+     "last": "je 0x49523e",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0049523E"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0049522D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0049522D",
+     "bytes": 4,
+     "last": "mov edx, dword [esp + 8]",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00495231"
+      }
+     ]
+    },
+    {
+     "addr": "0x00495231",
+     "bytes": 5,
+     "last": "je 0x495242",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00495242"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00495236"
+      }
+     ]
+    },
+    {
+     "addr": "0x00495236",
+     "bytes": 8,
+     "last": "jne 0x495231",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00495231"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0049523E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0049523E",
+     "bytes": 4,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    },
+    {
+     "addr": "0x00495242",
+     "bytes": 4,
+     "last": "je 0x49524e",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0049524E"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00495246"
+      }
+     ]
+    },
+    {
+     "addr": "0x00495246",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    },
+    {
+     "addr": "0x0049524E",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "b4b94327c17e7c103fd34e7ffe1879864249deb75c9dec0c3d8d2d76f55fd1f4",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "d3d",
+   "n_instr": 28,
+   "size": 54,
+   "symbol": "Direct3D_RemoveCallback"
+  },
+  "0x00495260": {
+   "addr": "0x00495260",
+   "blocks": [
+    {
+     "addr": "0x00495260",
+     "bytes": 19,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "900c2a79adcae8e0d3c1d4247f26f538a75bcef8722a8337a2aee4e5fcb1c404",
+   "calls": [
+    "0x0049526A"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "d3d",
+   "n_instr": 6,
+   "size": 19,
+   "symbol": "Direct3D_RemoveRestoreCallback"
+  },
+  "0x0049C7D0": {
+   "addr": "0x0049C7D0",
+   "blocks": [
+    {
+     "addr": "0x0049C7D0",
+     "bytes": 9,
+     "last": "mov esi, 0x721564",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0049C7D9"
+      }
+     ]
+    },
+    {
+     "addr": "0x0049C7D9",
+     "bytes": 5,
+     "last": "je 0x49c7e7",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0049C7E7"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0049C7DE"
+      }
+     ]
+    },
+    {
+     "addr": "0x0049C7DE",
+     "bytes": 9,
+     "last": "add esp, 4",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0049C7E7"
+      }
+     ]
+    },
+    {
+     "addr": "0x0049C7E7",
+     "bytes": 15,
+     "last": "jl 0x49c7d9",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0049C7D9"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0049C7F6"
+      }
+     ]
+    },
+    {
+     "addr": "0x0049C7F6",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "936ec695e4d8ef3a152525cf35406a9c281225ab5bebd12ff06b8bc396745214",
+   "calls": [
+    "0x0049C7DF"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "d3d",
+   "n_instr": 16,
+   "size": 41,
+   "symbol": "Direct3DRender_InitModels"
+  },
+  "0x0049FAF0": {
+   "addr": "0x0049FAF0",
+   "blocks": [
+    {
+     "addr": "0x0049FAF0",
+     "bytes": 17,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "6324726ca4d3dd225307a3b4d98b41926493d092f434d84e42f54c8abdb9c27e",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "d3d",
+   "n_instr": 6,
+   "size": 17,
+   "symbol": "Direct3DRender_CopyUV"
+  },
+  "0x004A0110": {
+   "addr": "0x004A0110",
+   "blocks": [
+    {
+     "addr": "0x004A0110",
+     "bytes": 150,
+     "last": "ret",
+     "n_instr": 42,
+     "succ": []
+    }
+   ],
+   "body_sha256": "221cc1b777877b8cc6dcadb4389ccabefb562a838d6bb009b4c03818fb267213",
+   "calls": [
+    "0x004A011D",
+    "0x004A012F",
+    "0x004A0142",
+    "0x004A0154",
+    "0x004A0166",
+    "0x004A0179",
+    "0x004A018B",
+    "0x004A019D"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "d3d",
+   "n_instr": 42,
+   "size": 150,
+   "symbol": "Direct3DRender_Shutdown"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "d3d",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

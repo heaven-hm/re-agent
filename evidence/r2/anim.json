@@ -1,0 +1,3265 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x0049A010": {
+   "addr": "0x0049A010",
+   "blocks": [
+    {
+     "addr": "0x0049A010",
+     "bytes": 11,
+     "last": "mov eax, 0x720558",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0049A01B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0049A01B",
+     "bytes": 4,
+     "last": "je 0x49a02b",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0049A02B"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0049A01F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0049A01F",
+     "bytes": 11,
+     "last": "jl 0x49a01b",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0049A01B"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0049A02A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0049A02A",
+     "bytes": 1,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    },
+    {
+     "addr": "0x0049A02B",
+     "bytes": 23,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "b3a91acf8c6faf7c5db5b79c482f94fc4d781f4de08ebf9af2847e3f0769ffe8",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 13,
+   "size": 50,
+   "symbol": "SplineCache_Remove"
+  },
+  "0x0049A340": {
+   "addr": "0x0049A340",
+   "blocks": [
+    {
+     "addr": "0x0049A340",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "42e9c79ca150380950be3dba9383a682b172d1712efbc58fec9ece1198e70ef5",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 2,
+   "size": 11,
+   "symbol": "SplineCache_Reset"
+  },
+  "0x004C35D0": {
+   "addr": "0x004C35D0",
+   "blocks": [
+    {
+     "addr": "0x004C35D0",
+     "bytes": 17,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "a9354f27e369d246fb8a23598a48ddd936255ced57fdb5e1ecc12deb5093351a",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 6,
+   "size": 17,
+   "symbol": "RigidDynCubeObj_CollFilter"
+  },
+  "0x004C48C0": {
+   "addr": "0x004C48C0",
+   "blocks": [
+    {
+     "addr": "0x004C48C0",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "2342c97907779ffb5931f5de04ae1ee276540bd6977734305bfaa28ca07934f8",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "RigidDynCubeObj_GetType"
+  },
+  "0x004C48D0": {
+   "addr": "0x004C48D0",
+   "blocks": [
+    {
+     "addr": "0x004C48D0",
+     "bytes": 12,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "5f3868fb5d634ca2a40d955d058ad246fc7a5cf9eebad6a40b73f7f5a5ba74b7",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 4,
+   "size": 12,
+   "symbol": "RigidDynCubeObj_SetModel"
+  },
+  "0x004C48E0": {
+   "addr": "0x004C48E0",
+   "blocks": [
+    {
+     "addr": "0x004C48E0",
+     "bytes": 24,
+     "last": "jne 0x4c4916",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004C4916"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004C48F8"
+      }
+     ]
+    },
+    {
+     "addr": "0x004C48F8",
+     "bytes": 15,
+     "last": "je 0x4c4919",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004C4919"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004C4907"
+      }
+     ]
+    },
+    {
+     "addr": "0x004C4907",
+     "bytes": 15,
+     "last": "add esp, 8",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004C4916"
+      }
+     ]
+    },
+    {
+     "addr": "0x004C4916",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    },
+    {
+     "addr": "0x004C4919",
+     "bytes": 14,
+     "last": "add esp, 8",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004C4927"
+      }
+     ]
+    },
+    {
+     "addr": "0x004C4927",
+     "bytes": 2,
+     "last": "jmp 0x4c4927",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004C4927"
+      }
+     ]
+    }
+   ],
+   "body_sha256": "862e7c893705199ce526d2f277f5e3c3636a6c98c4e23cf3a4df088195c237ea",
+   "calls": [
+    "0x004C48EC",
+    "0x004C48F9",
+    "0x004C4908",
+    "0x004C490E",
+    "0x004C491F"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 28,
+   "size": 73,
+   "symbol": "RigidDynCubeObj_ParseConfigFile"
+  },
+  "0x004C56D0": {
+   "addr": "0x004C56D0",
+   "blocks": [
+    {
+     "addr": "0x004C56D0",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "521ba87578977280176f7864ff99b8d3c71d0caabc96198232942a42f082653e",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "RigidDynCubeObj_GetEvent0"
+  },
+  "0x004C5800": {
+   "addr": "0x004C5800",
+   "blocks": [
+    {
+     "addr": "0x004C5800",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "6b0eef0caaa7308c72d211d47b69970975f73d63278d36d90222915ec67c9f3e",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "RigidDynCubeObj_GetEvent4"
+  },
+  "0x004D2C30": {
+   "addr": "0x004D2C30",
+   "blocks": [
+    {
+     "addr": "0x004D2C30",
+     "bytes": 33,
+     "last": "mov eax, 0xa542f4",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D2C51"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D2C51",
+     "bytes": 29,
+     "last": "jl 0x4d2c51",
+     "n_instr": 10,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D2C51"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D2C6E"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D2C6E",
+     "bytes": 125,
+     "last": "ret",
+     "n_instr": 32,
+     "succ": []
+    }
+   ],
+   "body_sha256": "587f72d13722b754207e7b13dc010368a5f5d815a3d55fd372180a7f518ab10b",
+   "calls": [
+    "0x004D2C35",
+    "0x004D2C7C",
+    "0x004D2C8F",
+    "0x004D2CA2",
+    "0x004D2CB5",
+    "0x004D2CCB"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 51,
+   "size": 187,
+   "symbol": "BoneObj_Init"
+  },
+  "0x004D2CF0": {
+   "addr": "0x004D2CF0",
+   "blocks": [
+    {
+     "addr": "0x004D2CF0",
+     "bytes": 59,
+     "last": "ret",
+     "n_instr": 13,
+     "succ": []
+    }
+   ],
+   "body_sha256": "66531ec24da7406e54265c0ccb7cce234d8fe069d94b60b4546b8ea66485aa51",
+   "calls": [
+    "0x004D2CF0",
+    "0x004D2CFA",
+    "0x004D2D04",
+    "0x004D2D0E",
+    "0x004D2D18",
+    "0x004D2D22"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 13,
+   "size": 59,
+   "symbol": "BoneObj_Shutdown"
+  },
+  "0x004D2E40": {
+   "addr": "0x004D2E40",
+   "blocks": [
+    {
+     "addr": "0x004D2E40",
+     "bytes": 24,
+     "last": "jle 0x4d2e96",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D2E96"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D2E58"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D2E58",
+     "bytes": 3,
+     "last": "xor edi, edi",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D2E5B"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D2E5B",
+     "bytes": 14,
+     "last": "je 0x4d2e72",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D2E72"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D2E69"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D2E69",
+     "bytes": 9,
+     "last": "add esp, 4",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D2E72"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D2E72",
+     "bytes": 35,
+     "last": "jl 0x4d2e5b",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D2E5B"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D2E95"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D2E95",
+     "bytes": 1,
+     "last": "pop edi",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D2E96"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D2E96",
+     "bytes": 7,
+     "last": "je 0x4d2ead",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D2EAD"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D2E9D"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D2E9D",
+     "bytes": 16,
+     "last": "mov dword [esi + 8], 0",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D2EAD"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D2EAD",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "17e416b3ca7c927db9ca351bab76454e2a4aafe9598c9102ed2bd6de817de6bb",
+   "calls": [
+    "0x004D2E6A",
+    "0x004D2E9E"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 41,
+   "size": 122,
+   "symbol": "BoneObj_Free"
+  },
+  "0x004D3210": {
+   "addr": "0x004D3210",
+   "blocks": [
+    {
+     "addr": "0x004D3210",
+     "bytes": 24,
+     "last": "jle 0x4d3292",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3292"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D3228"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D3228",
+     "bytes": 13,
+     "last": "mov dword [esp + 0x10], eax",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3235"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D3235",
+     "bytes": 19,
+     "last": "je 0x4d3279",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3279"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D3248"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D3248",
+     "bytes": 42,
+     "last": "jne 0x4d3279",
+     "n_instr": 15,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3279"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D3272"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D3272",
+     "bytes": 7,
+     "last": "and dword [esi + 4], 0xfff87eff",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3279"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D3279",
+     "bytes": 17,
+     "last": "jne 0x4d3235",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3235"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D328A"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D328A",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    },
+    {
+     "addr": "0x004D3292",
+     "bytes": 5,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "c796f4983f4f5ab36b4057fa8914fba19b555a15bf4443cde532e64b6139bc2a",
+   "calls": [
+    "0x004D3258",
+    "0x004D3260"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 53,
+   "size": 135,
+   "symbol": "BoneObj_GetEvents"
+  },
+  "0x004D3440": {
+   "addr": "0x004D3440",
+   "blocks": [
+    {
+     "addr": "0x004D3440",
+     "bytes": 28,
+     "last": "je 0x4d3494",
+     "n_instr": 11,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3494"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D345C"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D345C",
+     "bytes": 4,
+     "last": "je 0x4d3488",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3488"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D3460"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D3460",
+     "bytes": 5,
+     "last": "je 0x4d3474",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3474"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D3465"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D3465",
+     "bytes": 13,
+     "last": "add esp, 4",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3472"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D3472",
+     "bytes": 2,
+     "last": "jmp 0x4d3472",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3472"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D3474",
+     "bytes": 20,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    },
+    {
+     "addr": "0x004D3488",
+     "bytes": 12,
+     "last": "add esp, 4",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3494"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D3494",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "f242aa54c44060b0434efd7eaf92785a0b6476476cf42a8f6cb6c96aa779a4d9",
+   "calls": [
+    "0x004D344B",
+    "0x004D346A",
+    "0x004D3478",
+    "0x004D348C"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 33,
+   "size": 92,
+   "symbol": "BoneObj_DeleteBlendNodeBranch"
+  },
+  "0x004D34A0": {
+   "addr": "0x004D34A0",
+   "blocks": [
+    {
+     "addr": "0x004D34A0",
+     "bytes": 13,
+     "last": "je 0x4d34c8",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D34C8"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D34AD"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D34AD",
+     "bytes": 27,
+     "last": "jmp 0x4d3502",
+     "n_instr": 10,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3502"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D34C8",
+     "bytes": 18,
+     "last": "je 0x4d34e5",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D34E5"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D34DA"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D34DA",
+     "bytes": 11,
+     "last": "add esp, 8",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D34E5"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D34E5",
+     "bytes": 18,
+     "last": "je 0x4d3502",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3502"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D34F7"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D34F7",
+     "bytes": 11,
+     "last": "add esp, 8",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3502"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D3502",
+     "bytes": 24,
+     "last": "je 0x4d3552",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3552"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D351A"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D351A",
+     "bytes": 56,
+     "last": "mov dword [edx + eax], ecx",
+     "n_instr": 15,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D3552"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D3552",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d474c18ed66f3941e3b67039deb984b228c4a5e85957468b15707fbcf3017244",
+   "calls": [
+    "0x004D34AE",
+    "0x004D34B6",
+    "0x004D34BE",
+    "0x004D34CB",
+    "0x004D34DD",
+    "0x004D34E8",
+    "0x004D34FA"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 63,
+   "size": 181,
+   "symbol": "BoneObj_DeleteBlendNode"
+  },
+  "0x004D3720": {
+   "addr": "0x004D3720",
+   "blocks": [
+    {
+     "addr": "0x004D3720",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "c03ab13041fff2b3da8646e7d0926c01abc5d09beec00d11e6eee534424a13e1",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "BoneObj_GetBlendBranch"
+  },
+  "0x004D3730": {
+   "addr": "0x004D3730",
+   "blocks": [
+    {
+     "addr": "0x004D3730",
+     "bytes": 15,
+     "last": "je 0x4d374e",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D374E"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D373F"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D373F",
+     "bytes": 15,
+     "last": "mov dword [esi + 0x80], eax",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D374E"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D374E",
+     "bytes": 2,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "cae156e85cd7b03d0bd51f140aa9bda99900aef781f888bff9a6e3ca57f13f8e",
+   "calls": [
+    "0x004D3740"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 11,
+   "size": 32,
+   "symbol": "BoneObj_PruneBone"
+  },
+  "0x004D38A0": {
+   "addr": "0x004D38A0",
+   "blocks": [
+    {
+     "addr": "0x004D38A0",
+     "bytes": 20,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "719b7af53f68eb3cfd98cf16af6dd3b02b067d71b8fca88c9ad179e7292500e6",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 5,
+   "size": 20,
+   "symbol": "BoneObj_SetRoot"
+  },
+  "0x004D4190": {
+   "addr": "0x004D4190",
+   "blocks": [
+    {
+     "addr": "0x004D4190",
+     "bytes": 8,
+     "last": "je 0x4d41a0",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D41A0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D4198"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D4198",
+     "bytes": 8,
+     "last": "mov dword [eax], ecx",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D41A0"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D41A0",
+     "bytes": 8,
+     "last": "je 0x4d41b0",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D41B0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D41A8"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D41A8",
+     "bytes": 8,
+     "last": "mov dword [eax], edx",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D41B0"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D41B0",
+     "bytes": 1,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "body_sha256": "f7799488a4dc2ffa9448f1dec64158c976dd03d625e49c2e040b4264b05f2257",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 11,
+   "size": 33,
+   "symbol": "BoneObj_GetRoot"
+  },
+  "0x004D4750": {
+   "addr": "0x004D4750",
+   "blocks": [
+    {
+     "addr": "0x004D4750",
+     "bytes": 39,
+     "last": "ret",
+     "n_instr": 12,
+     "succ": []
+    }
+   ],
+   "body_sha256": "0c185e848690e7ff1c08ef31a7878d83fad30cdf27f6541c9158685267e4459f",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 12,
+   "size": 39,
+   "symbol": "BoneObj_SetBlendSource"
+  },
+  "0x004D4780": {
+   "addr": "0x004D4780",
+   "blocks": [
+    {
+     "addr": "0x004D4780",
+     "bytes": 36,
+     "last": "ret",
+     "n_instr": 12,
+     "succ": []
+    }
+   ],
+   "body_sha256": "33ccb5d3fdd1d73601449df13e4470f56d9ce07fbca5c83a64b7c18f7ed4904a",
+   "calls": [
+    "0x004D4785",
+    "0x004D479B"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 12,
+   "size": 36,
+   "symbol": "BoneObj_ParentOrientationCB"
+  },
+  "0x004D47D0": {
+   "addr": "0x004D47D0",
+   "blocks": [
+    {
+     "addr": "0x004D47D0",
+     "bytes": 106,
+     "last": "ret",
+     "n_instr": 39,
+     "succ": []
+    }
+   ],
+   "body_sha256": "dd4ceb195dfaf18cd60454f36a8dce5e7d729aa5f51d7fec24d67eb0ac32ab91",
+   "calls": [
+    "0x004D47D4",
+    "0x004D47F4",
+    "0x004D4810",
+    "0x004D482B"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 39,
+   "size": 106,
+   "symbol": "BoneObj_NewAnimSource"
+  },
+  "0x004D5080": {
+   "addr": "0x004D5080",
+   "blocks": [
+    {
+     "addr": "0x004D5080",
+     "bytes": 12,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "55ca890999148b892e9239e4d6e0abaa7b5c11a31b44e4d3e7e5f988bbd16272",
+   "calls": [
+    "0x004D5085"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 5,
+   "size": 12,
+   "symbol": "BoneObj_AnimFreeCB"
+  },
+  "0x004D57C0": {
+   "addr": "0x004D57C0",
+   "blocks": [
+    {
+     "addr": "0x004D57C0",
+     "bytes": 29,
+     "last": "je 0x4d5817",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D5817"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D57DD"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D57DD",
+     "bytes": 58,
+     "last": "mov dword [ecx + eax], edx",
+     "n_instr": 17,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D5817"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D5817",
+     "bytes": 2,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "0ec76355847b1aa8a5c1d865dc1c2cb29f98b3d73ebd2b2c11cf7b69b661131b",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 28,
+   "size": 89,
+   "symbol": "BoneObj_FreeOrientation"
+  },
+  "0x004D63F0": {
+   "addr": "0x004D63F0",
+   "blocks": [
+    {
+     "addr": "0x004D63F0",
+     "bytes": 12,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d02ce7adb5265c528267738e324d8b9d714f31aef32f62dca1df1b3ae41cbc01",
+   "calls": [
+    "0x004D63F5"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 5,
+   "size": 12,
+   "symbol": "BoneObj_FadeFreeCB"
+  },
+  "0x004D6400": {
+   "addr": "0x004D6400",
+   "blocks": [
+    {
+     "addr": "0x004D6400",
+     "bytes": 29,
+     "last": "je 0x4d6457",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D6457"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D641D"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D641D",
+     "bytes": 58,
+     "last": "mov dword [ecx + eax], edx",
+     "n_instr": 17,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D6457"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D6457",
+     "bytes": 2,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "3f219f960bd2f5fe79a494b89c94fadc07ae6d222c0dce8545b66d2851012fa1",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 28,
+   "size": 89,
+   "symbol": "BoneObj_FreeFade"
+  },
+  "0x004D6460": {
+   "addr": "0x004D6460",
+   "blocks": [
+    {
+     "addr": "0x004D6460",
+     "bytes": 34,
+     "last": "je 0x4d64b1",
+     "n_instr": 11,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D64B1"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D6482"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D6482",
+     "bytes": 10,
+     "last": "je 0x4d64b1",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D64B1"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D648C"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D648C",
+     "bytes": 6,
+     "last": "and edx, 0x10000",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D6492"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D6492",
+     "bytes": 4,
+     "last": "je 0x4d64ab",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D64AB"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D6496"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D6496",
+     "bytes": 6,
+     "last": "je 0x4d64a4",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D64A4"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D649C"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D649C",
+     "bytes": 7,
+     "last": "jne 0x4d6492",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D6492"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D64A3"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D64A3",
+     "bytes": 1,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    },
+    {
+     "addr": "0x004D64A4",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    },
+    {
+     "addr": "0x004D64AB",
+     "bytes": 6,
+     "last": "mov eax, dword [eax + 0x10]",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D64B1"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D64B1",
+     "bytes": 1,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d5a74f043dcc6d93f7a819a3b87635a4914a7c5b92e1c27f77e7a3475f36c596",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 29,
+   "size": 82,
+   "symbol": "Anim_GetInst"
+  },
+  "0x004D64C0": {
+   "addr": "0x004D64C0",
+   "blocks": [
+    {
+     "addr": "0x004D64C0",
+     "bytes": 22,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "body_sha256": "2198e1637464dae1e50719f6edef8d8c22155877f7067c63eb3019256033ae4b",
+   "calls": [
+    "0x004D64CA"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 8,
+   "size": 22,
+   "symbol": "Anim_GetId"
+  },
+  "0x004D65D0": {
+   "addr": "0x004D65D0",
+   "blocks": [
+    {
+     "addr": "0x004D65D0",
+     "bytes": 3,
+     "last": "xor esi, esi",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D65D3"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D65D3",
+     "bytes": 21,
+     "last": "jl 0x4d65d3",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D65D3"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D65E8"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D65E8",
+     "bytes": 2,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "244026b2fbe7d3566775fed6d766293922f91ff26798ddc6a1fb288b8689080b",
+   "calls": [
+    "0x004D65D4",
+    "0x004D65DA"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 12,
+   "size": 26,
+   "symbol": "BoneObj_FreeAll"
+  },
+  "0x004D65F0": {
+   "addr": "0x004D65F0",
+   "blocks": [
+    {
+     "addr": "0x004D65F0",
+     "bytes": 22,
+     "last": "je 0x4d6639",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D6639"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D6606"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D6606",
+     "bytes": 51,
+     "last": "mov dword [esi + 0xa542f8], edi",
+     "n_instr": 11,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D6639"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D6639",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "f776c6517a1d94a5a8e957d8268b2f4ea628851a9ce38eb6194fd27c312cc1ef",
+   "calls": [
+    "0x004D660D",
+    "0x004D661F"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 22,
+   "size": 76,
+   "symbol": "BoneObj_FreeSkeleton"
+  },
+  "0x004D6FC0": {
+   "addr": "0x004D6FC0",
+   "blocks": [
+    {
+     "addr": "0x004D6FC0",
+     "bytes": 35,
+     "last": "je 0x4d7003",
+     "n_instr": 10,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D7003"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D6FE3"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D6FE3",
+     "bytes": 32,
+     "last": "pop esi",
+     "n_instr": 14,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D7003"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D7003",
+     "bytes": 8,
+     "last": "je 0x4d701a",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D701A"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D700B"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D700B",
+     "bytes": 15,
+     "last": "mov dword [eax], ecx",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D701A"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D701A",
+     "bytes": 1,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "body_sha256": "3ff0b9a230d0c1a1c0c972f5d3b4da3b1d5b80fcf4453f207e5b3b5539b2a7c7",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 33,
+   "size": 91,
+   "symbol": "Anim_GetPosKey"
+  },
+  "0x004D74F0": {
+   "addr": "0x004D74F0",
+   "blocks": [
+    {
+     "addr": "0x004D74F0",
+     "bytes": 8,
+     "last": "je 0x4d753f",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D753F"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D74F8"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D74F8",
+     "bytes": 9,
+     "last": "je 0x4d753f",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D753F"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D7501"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D7501",
+     "bytes": 8,
+     "last": "jl 0x4d753f",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D753F"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D7509"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D7509",
+     "bytes": 12,
+     "last": "jge 0x4d753f",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D753F"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D7515"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D7515",
+     "bytes": 16,
+     "last": "je 0x4d753f",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D753F"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D7525"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D7525",
+     "bytes": 8,
+     "last": "jge 0x4d753f",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004D753F"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004D752D"
+      }
+     ]
+    },
+    {
+     "addr": "0x004D752D",
+     "bytes": 18,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    },
+    {
+     "addr": "0x004D753F",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "9717ea14d2b72d170254b139bbc2b652666a1023968cb3a28b6450ab8a64fecd",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 29,
+   "size": 82,
+   "symbol": "Anim_Exists"
+  },
+  "0x004D9610": {
+   "addr": "0x004D9610",
+   "blocks": [
+    {
+     "addr": "0x004D9610",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "607954b5f4072aa21f33c492fc6b26d44b408851bac83e7bac820f53cf2574d9",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "BoneDynCubeObj_GetType"
+  },
+  "0x004D96F0": {
+   "addr": "0x004D96F0",
+   "blocks": [
+    {
+     "addr": "0x004D96F0",
+     "bytes": 15,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "b93765700e25b47b3b0546efe046af5f551f27046abf712bdf94ba2ad51d85ea",
+   "calls": [
+    "0x004D96F8"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 6,
+   "size": 15,
+   "symbol": "BoneDynCubeObj_Deinit"
+  },
+  "0x004E5350": {
+   "addr": "0x004E5350",
+   "blocks": [
+    {
+     "addr": "0x004E5350",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "01ae7b201882cb3c76b03d767b48808b375573b79055ef93c763334f644dbcd5",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "SplineObjSegment_GetType"
+  },
+  "0x004EBFC0": {
+   "addr": "0x004EBFC0",
+   "blocks": [
+    {
+     "addr": "0x004EBFC0",
+     "bytes": 12,
+     "last": "jle 0x4ebff5",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EBFF5"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004EBFCC"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EBFCC",
+     "bytes": 6,
+     "last": "mov esi, 0xa5ec88",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EBFD2"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EBFD2",
+     "bytes": 6,
+     "last": "je 0x4ebfe7",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EBFE7"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004EBFD8"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EBFD8",
+     "bytes": 15,
+     "last": "mov dword [esi], 0",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EBFE7"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EBFE7",
+     "bytes": 13,
+     "last": "jl 0x4ebfd2",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EBFD2"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004EBFF4"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EBFF4",
+     "bytes": 1,
+     "last": "pop esi",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EBFF5"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EBFF5",
+     "bytes": 61,
+     "last": "ret",
+     "n_instr": 15,
+     "succ": []
+    }
+   ],
+   "body_sha256": "e9e6602a4aeb7e918f9039a82f99251f2d070bed7ad8198d3be2f9b0ffd3c25d",
+   "calls": [
+    "0x004EBFD9",
+    "0x004EBFFB",
+    "0x004EC00E",
+    "0x004EC021"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 35,
+   "size": 114,
+   "symbol": "AnimTrigger_Shutdown"
+  },
+  "0x004EC040": {
+   "addr": "0x004EC040",
+   "blocks": [
+    {
+     "addr": "0x004EC040",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "8ad65d199954bae1a98c4744e0452c32db5c59dd9ebf54aea4d70a4f7e16775e",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "AnimTrigger_GetFireEvent"
+  },
+  "0x004EC050": {
+   "addr": "0x004EC050",
+   "blocks": [
+    {
+     "addr": "0x004EC050",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "12b73a5ecae761baf50b77177e39ff6ebc2354c650f53e159496207a72466aa4",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "AnimTrigger_GetSizeEvent"
+  },
+  "0x004EC060": {
+   "addr": "0x004EC060",
+   "blocks": [
+    {
+     "addr": "0x004EC060",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "bb4055dfde07bf1d2cd852af93107c72f7f580746fa4fb8e38cac1f0189539a7",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "AnimTrigger_GetParseEvent"
+  },
+  "0x004EC070": {
+   "addr": "0x004EC070",
+   "blocks": [
+    {
+     "addr": "0x004EC070",
+     "bytes": 24,
+     "last": "jne 0x4ec0a6",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EC0A6"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004EC088"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EC088",
+     "bytes": 15,
+     "last": "je 0x4ec0a9",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EC0A9"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004EC097"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EC097",
+     "bytes": 15,
+     "last": "add esp, 8",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EC0A6"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EC0A6",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    },
+    {
+     "addr": "0x004EC0A9",
+     "bytes": 14,
+     "last": "add esp, 8",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EC0B7"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EC0B7",
+     "bytes": 2,
+     "last": "jmp 0x4ec0b7",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EC0B7"
+      }
+     ]
+    }
+   ],
+   "body_sha256": "0b19511c84b05fd7324223043d9040d0936a3ac34987a938c0c0143c22043a5b",
+   "calls": [
+    "0x004EC07C",
+    "0x004EC089",
+    "0x004EC098",
+    "0x004EC09E",
+    "0x004EC0AF"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 28,
+   "size": 73,
+   "symbol": "AnimTrigger_ParseConfigFile"
+  },
+  "0x004EC160": {
+   "addr": "0x004EC160",
+   "blocks": [
+    {
+     "addr": "0x004EC160",
+     "bytes": 26,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "a78128969c4120bfa69767ae6bc9c4ad6cdf616d3cedbd66cbfafecf00ea9c00",
+   "calls": [
+    "0x004EC162"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 6,
+   "size": 26,
+   "symbol": "AnimTriggerEvent_Init"
+  },
+  "0x004EC180": {
+   "addr": "0x004EC180",
+   "blocks": [
+    {
+     "addr": "0x004EC180",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "91aa79c64c4de40c539c862516778c4b58f781ab0484019420d2200bfa8b25b6",
+   "calls": [
+    "0x004EC186"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 5,
+   "size": 13,
+   "symbol": "AnimTriggerEvent_Shutdown"
+  },
+  "0x004F3610": {
+   "addr": "0x004F3610",
+   "blocks": [
+    {
+     "addr": "0x004F3610",
+     "bytes": 29,
+     "last": "ret",
+     "n_instr": 12,
+     "succ": []
+    }
+   ],
+   "body_sha256": "b5c53cbfccb70bd74b6ab920c18edbf4c792d53cddeabdaf7012bba866dd018e",
+   "calls": [
+    "0x004F361D"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 12,
+   "size": 29,
+   "symbol": "AnimData_ArgCount"
+  },
+  "0x004F36B0": {
+   "addr": "0x004F36B0",
+   "blocks": [
+    {
+     "addr": "0x004F36B0",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "83cec7a09aa036015254b90328885d7d4e31901cc011099a541099699324f94f",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 3,
+   "size": 11,
+   "symbol": "AnimData_GetSize"
+  },
+  "0x004F39F0": {
+   "addr": "0x004F39F0",
+   "blocks": [
+    {
+     "addr": "0x004F39F0",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "840ea6c524c3f2ec9f7fbcaa12d697eb9947e72445d20d08eb7f2b659ac8243d",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "AnimTask_GetParams"
+  },
+  "0x004F3A00": {
+   "addr": "0x004F3A00",
+   "blocks": [
+    {
+     "addr": "0x004F3A00",
+     "bytes": 184,
+     "last": "ret",
+     "n_instr": 53,
+     "succ": []
+    }
+   ],
+   "body_sha256": "276125537b7c1958c5974626be7745b64c5cf08649ad7257894cbb9e33eed5c0",
+   "calls": [
+    "0x004F3A7E",
+    "0x004F3A9D"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 53,
+   "size": 184,
+   "symbol": "AnimTask_Create"
+  },
+  "0x004F3E40": {
+   "addr": "0x004F3E40",
+   "blocks": [
+    {
+     "addr": "0x004F3E40",
+     "bytes": 172,
+     "last": "ret",
+     "n_instr": 41,
+     "succ": []
+    }
+   ],
+   "body_sha256": "721736116c292b99bc6cddd7da2dec58bf01ae9ea488e095e153e6d0a2d2108c",
+   "calls": [
+    "0x004F3E47",
+    "0x004F3E5C",
+    "0x004F3E72",
+    "0x004F3E7D",
+    "0x004F3E89",
+    "0x004F3E95",
+    "0x004F3EA0",
+    "0x004F3EAC",
+    "0x004F3EB8",
+    "0x004F3EC3"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 41,
+   "size": 172,
+   "symbol": "AnimTask_Close"
+  },
+  "0x004F3EF0": {
+   "addr": "0x004F3EF0",
+   "blocks": [
+    {
+     "addr": "0x004F3EF0",
+     "bytes": 15,
+     "last": "je 0x4f3f2b",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F3F2B"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F3EFF"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F3EFF",
+     "bytes": 10,
+     "last": "jl 0x4f3f2b",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F3F2B"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F3F09"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F3F09",
+     "bytes": 2,
+     "last": "jle 0x4f3f50",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F3F50"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F3F0B"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F3F0B",
+     "bytes": 28,
+     "last": "jg 0x4f3f0b",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F3F0B"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F3F27"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F3F27",
+     "bytes": 4,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    },
+    {
+     "addr": "0x004F3F2B",
+     "bytes": 22,
+     "last": "jl 0x4f3f50",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F3F50"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F3F41"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F3F41",
+     "bytes": 3,
+     "last": "lea edi, [ebx + 1]",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F3F44"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F3F44",
+     "bytes": 12,
+     "last": "jne 0x4f3f44",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F3F44"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F3F50"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F3F50",
+     "bytes": 4,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "c8f78bc21767d8d5adfda3237bfc3522b5439d0a7007654b705b32e68aab1cac",
+   "calls": [
+    "0x004F3F0C",
+    "0x004F3F45"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 41,
+   "size": 100,
+   "symbol": "AnimTask_Seek"
+  },
+  "0x004F40F0": {
+   "addr": "0x004F40F0",
+   "blocks": [
+    {
+     "addr": "0x004F40F0",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "0edea18a0803eee553b99d31c35bd3a5f4e5ea81761b770988fa81ea05970f6e",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "AnimData_GetType"
+  },
+  "0x004F4100": {
+   "addr": "0x004F4100",
+   "blocks": [
+    {
+     "addr": "0x004F4100",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "79cab5b026859fa7522f53603114d57914e15d9e0755f9fca5f59c45b9eb0b4b",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "AnimTask_GetType"
+  },
+  "0x004F4150": {
+   "addr": "0x004F4150",
+   "blocks": [
+    {
+     "addr": "0x004F4150",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "f3c11a4c44bdcf0ef529d98eaf0deaa2a6b6944c83f6017a3caee12e0f388173",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "AnimTask_GetList"
+  },
+  "0x005026E0": {
+   "addr": "0x005026E0",
+   "blocks": [
+    {
+     "addr": "0x005026E0",
+     "bytes": 81,
+     "last": "ret",
+     "n_instr": 25,
+     "succ": []
+    }
+   ],
+   "body_sha256": "797c31c14550abe0291318be5f384de285d7aa4c79fb60fad20eccb2ae4518e3",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 25,
+   "size": 81,
+   "symbol": "SplineObj_Create"
+  },
+  "0x00502E80": {
+   "addr": "0x00502E80",
+   "blocks": [
+    {
+     "addr": "0x00502E80",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "c8fc4b082c45063640a847b4cb6b1ccb6e1407fa8ae8ad350944648a1ef156cb",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "SplineObj_GetParams"
+  },
+  "0x00502F90": {
+   "addr": "0x00502F90",
+   "blocks": [
+    {
+     "addr": "0x00502F90",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "79f4aa6b56eaf769d8c51152036679cdfd8f27fdef4093d64c3126f5d457b9c5",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "SplineObjWaypoint_GetParams"
+  },
+  "0x00519A50": {
+   "addr": "0x00519A50",
+   "blocks": [
+    {
+     "addr": "0x00519A50",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "47982d9febe4bc35c1c13cc7d26fdd06609ea0a51c1afa364ed892aa6dd845a8",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "SplinePathNode_GetParamTable"
+  },
+  "0x00519B80": {
+   "addr": "0x00519B80",
+   "blocks": [
+    {
+     "addr": "0x00519B80",
+     "bytes": 18,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "49d2d3ffb16908f8d844c126b26e5781c561130020dd51eaf5bfbc8343d2d3eb",
+   "calls": [
+    "0x00519B89"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 7,
+   "size": 18,
+   "symbol": "SplinePathNode_Delete"
+  },
+  "0x0051A160": {
+   "addr": "0x0051A160",
+   "blocks": [
+    {
+     "addr": "0x0051A160",
+     "bytes": 18,
+     "last": "jle 0x51a1cb",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0051A1CB"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0051A172"
+      }
+     ]
+    },
+    {
+     "addr": "0x0051A172",
+     "bytes": 7,
+     "last": "lea edx, [ecx + 0x68]",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0051A179"
+      }
+     ]
+    },
+    {
+     "addr": "0x0051A179",
+     "bytes": 4,
+     "last": "je 0x51a188",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0051A188"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0051A17D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0051A17D",
+     "bytes": 8,
+     "last": "jl 0x51a179",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0051A179"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0051A185"
+      }
+     ]
+    },
+    {
+     "addr": "0x0051A185",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    },
+    {
+     "addr": "0x0051A188",
+     "bytes": 7,
+     "last": "jge 0x51a1a7",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0051A1A7"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0051A18F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0051A18F",
+     "bytes": 4,
+     "last": "lea eax, [ecx + eax*4 + 0x68]",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0051A193"
+      }
+     ]
+    },
+    {
+     "addr": "0x0051A193",
+     "bytes": 20,
+     "last": "jl 0x51a193",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0051A193"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0051A1A7"
+      }
+     ]
+    },
+    {
+     "addr": "0x0051A1A7",
+     "bytes": 36,
+     "last": "add esp, 4",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0051A1CB"
+      }
+     ]
+    },
+    {
+     "addr": "0x0051A1CB",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "6ac59ee41e7da0622918e3bb41c0eff3c80e0afd0f866c9fb405e6f169d887c7",
+   "calls": [
+    "0x0051A1C3"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 42,
+   "size": 110,
+   "symbol": "SplinePath_RemoveNode"
+  },
+  "0x0051A230": {
+   "addr": "0x0051A230",
+   "blocks": [
+    {
+     "addr": "0x0051A230",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "cfb03089638dbf345659cae92eb8901a2eb0a8816a7fb0b0bb698841f1e82353",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "SplinePath_GetParamTable"
+  },
+  "0x0051A240": {
+   "addr": "0x0051A240",
+   "blocks": [
+    {
+     "addr": "0x0051A240",
+     "bytes": 31,
+     "last": "ret",
+     "n_instr": 10,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4f03589b1b2ed66d40e0aa1a4606153e654f429dca694106b6235f3619c599dd",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 10,
+   "size": 31,
+   "symbol": "SplinePath_Create"
+  },
+  "0x0051A260": {
+   "addr": "0x0051A260",
+   "blocks": [
+    {
+     "addr": "0x0051A260",
+     "bytes": 25,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "7271ed275fff75bd4e2e4f630b2a51db54b9060caa6eb119de5f6a38c72d0269",
+   "calls": [
+    "0x0051A267"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 6,
+   "size": 25,
+   "symbol": "SplinePath_Close"
+  },
+  "0x0051AE50": {
+   "addr": "0x0051AE50",
+   "blocks": [
+    {
+     "addr": "0x0051AE50",
+     "bytes": 56,
+     "last": "ret",
+     "n_instr": 18,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d0d60dc5c5193295984faa744a6b3d02b44f2993355435c7b28a108d997bd39e",
+   "calls": [
+    "0x0051AE7F"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 18,
+   "size": 56,
+   "symbol": "SplinePathGuide_Create"
+  },
+  "0x0051AE90": {
+   "addr": "0x0051AE90",
+   "blocks": [
+    {
+     "addr": "0x0051AE90",
+     "bytes": 21,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "14eac33170dc27f15c711e5b5cf52867988be8586a6d423efdc33c3484cf1684",
+   "calls": [
+    "0x0051AE9C"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 7,
+   "size": 21,
+   "symbol": "SplinePathGuide_Delete"
+  },
+  "0x0051B390": {
+   "addr": "0x0051B390",
+   "blocks": [
+    {
+     "addr": "0x0051B390",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "e6ec0f89b9ab141483e58836d09625291100a3e11daf2f422bfa5d9488d89f51",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "SplinePathGuide_GetParamTable"
+  },
+  "0x0051B4B0": {
+   "addr": "0x0051B4B0",
+   "blocks": [
+    {
+     "addr": "0x0051B4B0",
+     "bytes": 48,
+     "last": "ret",
+     "n_instr": 23,
+     "succ": []
+    }
+   ],
+   "body_sha256": "dba621eebb8eabc1cbbfffab1137c2396832b7fde338dc63bf9f629a83b182f1",
+   "calls": [
+    "0x0051B4C4",
+    "0x0051B4D1"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 23,
+   "size": 48,
+   "symbol": "AnimSound_Parse"
+  },
+  "0x0051B4E0": {
+   "addr": "0x0051B4E0",
+   "blocks": [
+    {
+     "addr": "0x0051B4E0",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "aa1cbc5e769bd76c5ecb116abcb350f201b033609f6fc2fb0e503a87fbd4fdbb",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 3,
+   "size": 11,
+   "symbol": "AnimSound_GetSize"
+  },
+  "0x0051B4F0": {
+   "addr": "0x0051B4F0",
+   "blocks": [
+    {
+     "addr": "0x0051B4F0",
+     "bytes": 16,
+     "last": "jne 0x51b521",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0051B521"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0051B500"
+      }
+     ]
+    },
+    {
+     "addr": "0x0051B500",
+     "bytes": 18,
+     "last": "je 0x51b52c",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0051B52C"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0051B512"
+      }
+     ]
+    },
+    {
+     "addr": "0x0051B512",
+     "bytes": 15,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    },
+    {
+     "addr": "0x0051B521",
+     "bytes": 11,
+     "last": "add esp, 8",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0051B52C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0051B52C",
+     "bytes": 2,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "19f91c4bd526008db123dce489cf2bf983b5d99bbf4650e78f2ac95a11419b7c",
+   "calls": [
+    "0x0051B500",
+    "0x0051B506",
+    "0x0051B517",
+    "0x0051B524"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 26,
+   "size": 62,
+   "symbol": "AnimSound_Fire"
+  },
+  "0x0051B530": {
+   "addr": "0x0051B530",
+   "blocks": [
+    {
+     "addr": "0x0051B530",
+     "bytes": 14,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "2b64b28e542b14efe71ef2b9f918d2f900f537aee765f3349d1911c44d4a9862",
+   "calls": [
+    "0x0051B537"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 5,
+   "size": 14,
+   "symbol": "AnimSound_Close"
+  },
+  "0x00528CF0": {
+   "addr": "0x00528CF0",
+   "blocks": [
+    {
+     "addr": "0x00528CF0",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "6da7caa647190a9fb9f492eda029cc0b215e2c75f321f47fe85f6b74e5e1e278",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "AnimCam_GetParams"
+  },
+  "0x00528FF0": {
+   "addr": "0x00528FF0",
+   "blocks": [
+    {
+     "addr": "0x00528FF0",
+     "bytes": 19,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "3f107dc8b19fd81e091aacf81c923c800420d29d2fb4192caf22eed73d4585cc",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 5,
+   "size": 19,
+   "symbol": "AnimCam_Disable"
+  },
+  "0x00529A70": {
+   "addr": "0x00529A70",
+   "blocks": [
+    {
+     "addr": "0x00529A70",
+     "bytes": 10,
+     "last": "jl 0x529a8b",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00529A8B"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00529A7A"
+      }
+     ]
+    },
+    {
+     "addr": "0x00529A7A",
+     "bytes": 5,
+     "last": "jge 0x529a8b",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00529A8B"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00529A7F"
+      }
+     ]
+    },
+    {
+     "addr": "0x00529A7F",
+     "bytes": 12,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    },
+    {
+     "addr": "0x00529A8B",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "7aa9b39539d3389ac8bec13cfb33bb70407206d9f277c730ad57d4eea5c189c0",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 12,
+   "size": 35,
+   "symbol": "AnimCam_GetInputInfo"
+  },
+  "0x0052A180": {
+   "addr": "0x0052A180",
+   "blocks": [
+    {
+     "addr": "0x0052A180",
+     "bytes": 15,
+     "last": "je 0x52a195",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0052A195"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0052A18F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0052A18F",
+     "bytes": 6,
+     "last": "mov byte [eax + 0x19f], cl",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0052A195"
+      }
+     ]
+    },
+    {
+     "addr": "0x0052A195",
+     "bytes": 16,
+     "last": "je 0x52a1ac",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0052A1AC"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0052A1A5"
+      }
+     ]
+    },
+    {
+     "addr": "0x0052A1A5",
+     "bytes": 7,
+     "last": "mov byte [eax + 0xd4], 1",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0052A1AC"
+      }
+     ]
+    },
+    {
+     "addr": "0x0052A1AC",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "92b87992ff7ef7817207b1c1b5e494b4db54fe10d8914e9d5ddad77ce93d16a9",
+   "calls": [
+    "0x0052A1AD"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 15,
+   "size": 52,
+   "symbol": "AnimCam_Run"
+  },
+  "0x0052A1C0": {
+   "addr": "0x0052A1C0",
+   "blocks": [
+    {
+     "addr": "0x0052A1C0",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "047d995b5ec5e42a2f5d01403f49b1795940c5e5e3a54d509ad43c88ae8bbf1a",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 3,
+   "size": 11,
+   "symbol": "AnimCam_GetStateSize"
+  },
+  "0x0052ABD0": {
+   "addr": "0x0052ABD0",
+   "blocks": [
+    {
+     "addr": "0x0052ABD0",
+     "bytes": 10,
+     "last": "jl 0x52abeb",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0052ABEB"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0052ABDA"
+      }
+     ]
+    },
+    {
+     "addr": "0x0052ABDA",
+     "bytes": 5,
+     "last": "jge 0x52abeb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0052ABEB"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0052ABDF"
+      }
+     ]
+    },
+    {
+     "addr": "0x0052ABDF",
+     "bytes": 12,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    },
+    {
+     "addr": "0x0052ABEB",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "9a54b24375f39b1dfc30303c4ee39a17e877a9403d123b8fdeb2bb0a891e7612",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 12,
+   "size": 35,
+   "symbol": "AnimObj_GetInputInfo"
+  },
+  "0x0052AC00": {
+   "addr": "0x0052AC00",
+   "blocks": [
+    {
+     "addr": "0x0052AC00",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "cf80cbc11451ca35c1f944fe03258b763d4366b4317ddcbb047911c353b2efef",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 3,
+   "size": 11,
+   "symbol": "AnimObj_GetStateSize"
+  },
+  "0x0052AD00": {
+   "addr": "0x0052AD00",
+   "blocks": [
+    {
+     "addr": "0x0052AD00",
+     "bytes": 14,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "83f3e01428a59515394135ef568a45a3e0072e21ffd661ed2857ec1010cb55d7",
+   "calls": [
+    "0x0052AD07"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 5,
+   "size": 14,
+   "symbol": "AnimObj_Close"
+  },
+  "0x005317B0": {
+   "addr": "0x005317B0",
+   "blocks": [
+    {
+     "addr": "0x005317B0",
+     "bytes": 28,
+     "last": "ret",
+     "n_instr": 11,
+     "succ": []
+    }
+   ],
+   "body_sha256": "3eec185f7fd9872436c4e433ba8249008c44428ce0998f53d5e3a5ea95d8f305",
+   "calls": [
+    "0x005317B6",
+    "0x005317C2"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 11,
+   "size": 28,
+   "symbol": "BoneMagicObj_Delete"
+  },
+  "0x00531CA0": {
+   "addr": "0x00531CA0",
+   "blocks": [
+    {
+     "addr": "0x00531CA0",
+     "bytes": 15,
+     "last": "je 0x531cc3",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00531CC3"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00531CAF"
+      }
+     ]
+    },
+    {
+     "addr": "0x00531CAF",
+     "bytes": 12,
+     "last": "je 0x531cc3",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00531CC3"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00531CBB"
+      }
+     ]
+    },
+    {
+     "addr": "0x00531CBB",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    },
+    {
+     "addr": "0x00531CC3",
+     "bytes": 5,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "24ef1a1a0821f0f09ad75bc15cc1d8618d1db4c87a0eb463f8cece12c1b554d9",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 16,
+   "size": 40,
+   "symbol": "BoneMagicObj_IsOther"
+  },
+  "0x00531CD0": {
+   "addr": "0x00531CD0",
+   "blocks": [
+    {
+     "addr": "0x00531CD0",
+     "bytes": 58,
+     "last": "ret",
+     "n_instr": 24,
+     "succ": []
+    }
+   ],
+   "body_sha256": "e602e7e5c7cd6222386aa326a0f3e072d65a3ef0d0c1b8417c60cccedecb7194",
+   "calls": [
+    "0x00531CE6",
+    "0x00531CFC"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 24,
+   "size": 58,
+   "symbol": "BoneMagicObj_ReadArgs"
+  },
+  "0x00531D10": {
+   "addr": "0x00531D10",
+   "blocks": [
+    {
+     "addr": "0x00531D10",
+     "bytes": 25,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "52eceb0db2e05be33965a3b9281d3a0660ca5182cf7e2455606071a811b07a3c",
+   "calls": [
+    "0x00531D17"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "anim",
+   "n_instr": 6,
+   "size": 25,
+   "symbol": "BoneMagicObj_Shutdown"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "anim",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}
