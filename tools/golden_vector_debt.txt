@@ -1,0 +1,16 @@
+# Natives without a committed golden vector -- a debt register, not a licence.
+#
+# A golden vector is a retail-recorded expectation (`docs/GOLDEN_VECTORS.md`) that required CI can
+# replay against the C11 body without IGI.EXE. This file records who still has none, so the number
+# can only fall and nobody can quote a fuzzier one.
+#
+# Shape, shared with `tools/evidence_bundle.py`: a comment header, then one `ceiling_<source><TAB><n>`
+# line per source that may only fall, then one `Symbol<TAB>address<TAB>reason` line per exempted
+# native. The recorder (`tools/record_golden_vectors.py`) writes the ceilings from a measured tree and
+# this file is read by `tools/golden_vectors.py`; a hand edit to a ceiling is a review finding, not a
+# fix.
+#
+# No ceiling is declared yet, and that is deliberate: not one vector is committed, so a ceiling written
+# today would be an invented number rather than a measurement, and `read_debt_register` reports
+# `ceiling: null` until the recorder measures one. The count the gate prints comes from the tree, not
+# from here.
