@@ -259,3 +259,69 @@ def test_the_unproven_calls_are_the_ones_the_row_names(bridge) -> None:
     assert "20 unproven call sites" in row["unproven_callees"]
     assert "8 indirect" in row["unproven_callees"]
     assert "12 direct into 8 callees" in row["unproven_callees"]
+
+# --- The stdcall ABI the entry point actually has ---------------------------
+#
+# `AppMain_WinMain` returns with `ret 0x10` (0x0048F8DE), so it pops four argument
+# dwords. The recovered signature declared three, which is one argument short and 16
+# bytes of callee cleanup short; the register that activates it must not also excuse a
+# signature the binary contradicts.
+
+STDCALL_SIGNATURE = (
+    "uint32_t __stdcall AppMain_WinMain(HINSTANCE instance, uint32_t previous_instance, "
+    "uint32_t command_line, int32_t show_command)")
+
+
+def _symbol_signature(symbol: str) -> str:
+    for line in (ROOT / "symbols" / "symbols.tsv").read_text().splitlines():
+        columns = line.split("\t")
+        if len(columns) > 2 and columns[1] == symbol:
+            return columns[2]
+    raise AssertionError(f"{symbol} is not in symbols/symbols.tsv")
+
+
+def test_the_recovered_signature_declares_stdcall_and_four_parameters(bridge) -> None:
+    signature = _symbol_signature("AppMain_WinMain")
+    assert bridge.abi_conventions.convention_for(signature) == bridge.abi_conventions.STDCALL
+    assert bridge.abi_conventions.declared_params(signature) == 4
+    assert bridge.abi_conventions.validate_stdcall(16, 4) == []
+
+
+def test_the_arity_check_bites_on_the_three_parameter_signature(bridge) -> None:
+    three = STDCALL_SIGNATURE.replace(", int32_t show_command", "")
+    problems = bridge.abi_conventions.validate_stdcall(16, bridge.abi_conventions.declared_params(three))
+    assert problems, "a three-parameter stdcall signature must not pass `ret 0x10`"
+    assert "0x0C" in problems[0] and "3 arguments" in problems[0]
+
+
+def test_the_body_declares_the_same_four_parameters() -> None:
+    body = (ROOT / "src" / "core" / "AppMain_WinMain.c").read_text()
+    declaration = [line for line in body.splitlines() if line.startswith("uint32_t AppMain_WinMain(")]
+    assert len(declaration) == 1, declaration
+    assert "previous_instance" in declaration[0] and "command_line" in declaration[0]
+    assert "show_command" in declaration[0]
+    assert 'rt_native_method_enter(0x0048F530u, "AppMain_WinMain", 4u' in body
+
+
+def test_the_dispatch_thunk_pops_the_arguments_a_stdcall_callee_pops(bridge) -> None:
+    # A cdecl body leaves its arguments for the caller; a stdcall body removes them. If the
+    # thunk used one form for both, the guest stack after the call would be 16 bytes wrong
+    # for the entry point -- invisible until a caller reads through esp.
+    assert bridge.dispatch_return_esp(0) == "esp + 4u"
+    assert bridge.dispatch_return_esp(16) == "esp + 20u"
+
+
+def test_the_generated_dispatch_reads_four_arguments_and_pops_sixteen_bytes() -> None:
+    dispatch = ROOT / "build" / "gen" / "src_dispatch.c"
+    if not dispatch.is_file():
+        pytest.skip("no build/gen dispatch table; configure first")
+    text = dispatch.read_text()
+    thunk = text.split("int rt_src_0048F530(", 1)
+    assert len(thunk) == 2, "the entry point is not in the built dispatch table"
+    body = thunk[1].split("\n}", 1)[0]
+    assert "RD32(esp + 16u)" in body, body
+    assert "(uint64_t)(esp + 20u)" in body, body
+    cdecl_thunk = text.split("int rt_src_0048F140(", 1)
+    assert len(cdecl_thunk) == 2
+    assert "(uint64_t)(esp + 4u)" in cdecl_thunk[1].split("\n}", 1)[0]
+

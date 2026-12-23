@@ -3,7 +3,8 @@
  *
  * Name      : AppMain_WinMain
  * Module    : core
- * Signature : uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
+ * Signature : uint32_t __stdcall AppMain_WinMain(HINSTANCE instance, uint32_t previous_instance,
+ *             uint32_t command_line, int32_t show_command)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -27,6 +28,20 @@
  *   teardown         0x0048F8AC SetForegroundWindow  0x0048F8B9 UnregisterClassA
  *                    0x0048F8BF CoUninitialize        0x0048F8CA ReleaseMutex
  *                    0x0048F8DE ret 0x10 (callee pops four argument dwords: stdcall)
+ *
+ * The four arguments come from the only call site, 0x004A51BE inside the CRT startup
+ * 0x004A50F5, which pushes them in the standard WinMain order:
+ *
+ *   arg4 0x004A51A2-0x004A51B1  STARTUPINFO.dwFlags & STARTF_USESHOWWINDOW ?
+ *                               STARTUPINFO.wShowWindow (0x004A51A8 movzx word [ebp-0x2c]) :
+ *                               SW_SHOWDEFAULT, 10 (0x004A51AE push 0xa) -- nCmdShow
+ *   arg3 0x004A51B2             push [ebp-0x64], the command line the CRT stored at 0x004A519F
+ *   arg2 0x004A51B5             push esi -- hPrevInstance, which the CRT keeps at zero
+ *   arg1 0x004A51BD             push eax -- GetModuleHandleA(0) at 0x004A51B7, hInstance
+ *
+ * The body never reads arg4, so its type comes from that caller, not from a stack slot:
+ * a small non-negative show code. `ret 0x10` is what proves there are four dwords at all,
+ * and the runtime's own CRT anchor (runtime/src/crt_startup.c) passes the same four.
  */
 #include "core.h"
 
@@ -37,9 +52,12 @@
  * gate accepts the function). */
 static CHAR directx_msg[1024];
 
-uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
+uint32_t AppMain_WinMain(HINSTANCE instance, uint32_t previous_instance, uint32_t command_line, int32_t show_command)
 {
-  rt_native_method_enter(0x0048F530u, "AppMain_WinMain", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(param1)), (uint64_t)(uint32_t)(param2), (uint64_t)(uint32_t)(param3));
+  rt_native_method_enter(0x0048F530u, "AppMain_WinMain", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(instance)), (uint64_t)(uint32_t)(previous_instance), (uint64_t)(uint32_t)(command_line), (uint64_t)(uint32_t)(show_command));
+  rt_native_method_enter(0x0048F530u, "AppMain_WinMain", 4u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((instance))))),
+                         (uint64_t)(uint32_t)(previous_instance), (uint64_t)(uint32_t)(command_line),
+                         (uint64_t)(uint32_t)(show_command));
   DWORD DVar1;
   int32_t intValue2;
   int32_t fullscreen;
@@ -95,15 +113,15 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
     windowClassField[1] = 0x0048F970u;                                           /* lpfnWndProc */
     windowClassField[2] = 0u;                                                    /* cbClsExtra */
     windowClassField[3] = 0u;                                                    /* cbWndExtra */
-    windowClassField[4] = igi_guest_addr(param1);                                /* hInstance */
-    windowClassField[5] = igi_guest_addr(LoadIconA(param1,(LPCSTR)0x7f00));      /* hIcon */
+    windowClassField[4] = igi_guest_addr(instance);                                /* hInstance */
+    windowClassField[5] = igi_guest_addr(LoadIconA(instance,(LPCSTR)0x7f00));      /* hIcon */
     windowClassField[6] = igi_guest_addr(LoadCursorA((HINSTANCE)0x0,(LPCSTR)0x7f00));  /* hCursor */
     windowClassField[7] = 0x00000007u;                                           /* hbrBackground */
     windowClassField[8] = globalPointer_string_Innerloop_00541d68;               /* lpszMenuName */
     windowClassField[9] = globalPointer_string_Innerloop_00541d68;               /* lpszClassName */
     RegisterClassA(((WNDCLASSA *)igi_ptr((uintptr_t)((uint32_t)windowClassAddr))));
-    AppContext_SetCmdLine((const char *)igi_ptr((uintptr_t)(param3)));
-    AppContext_SethInstance(param1);
+    AppContext_SetCmdLine((const char *)igi_ptr((uintptr_t)(command_line)));
+    AppContext_SethInstance(instance);
     AppContext_SetFileSysCfg((const char *)igi_ptr((uintptr_t)(string_filesys_cfg_00541ec0)));
     AppContext_SetName((const char *)igi_ptr((uintptr_t)(string_Innerloop_0053b534)));
     AppContext_SetActive((int)(1));
@@ -157,7 +175,7 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
     fullscreen = AppContext_IsFullscreen();
     windowHandle = igi_ptr((uintptr_t)(CreateWindowExA(0,globalPointer_string_Innerloop_00541d68,globalPointer_string_Innerloop_00541d68,
                              (-(uint32_t)(fullscreen != 0) & 0x5e380000) + 0x37c80000,intValue2,intValue4,nWidth,
-                             nHeight,windowHandle,hMenu,param1,lpParam)));
+                             nHeight,windowHandle,hMenu,instance,lpParam)));
     uType = 0;
     if (windowHandle != 0) {
       windowHandle2 = windowHandle;
@@ -202,7 +220,7 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
       } while (globalData_005c8de8 != '\0');
 teardown:
       SetForegroundWindow(windowHandle3);
-      UnregisterClassA((const char *)igi_ptr((uintptr_t)(globalPointer_string_Innerloop_00541d68)),param1);
+      UnregisterClassA((const char *)igi_ptr((uintptr_t)(globalPointer_string_Innerloop_00541d68)),instance);
       CoUninitialize();
       ReleaseMutex(objectHandle);
       return localVar_460;

@@ -463,6 +463,18 @@ def ret_mask_decision(ret_type: str, body: str, *, x86_zeros_eax: bool, held: bo
     return "reject", RET_MASK_SHRINK_STAGE
 
 
+def dispatch_return_esp(callee_pop_bytes: int) -> str:
+    """The guest esp a dispatch thunk reports to its caller after a native body returns.
+
+    A `ret imm16` callee removes its own arguments, so the caller's stack after the call is
+    `esp + 4 + imm16`; a cdecl callee pops nothing and the caller cleans up, so it is
+    `esp + 4`. Emitting the cdecl form for a stdcall native leaves its argument dwords on
+    the guest stack -- the same wrong frame one message later, and it only shows up when the
+    caller reads something through esp.
+    """
+    return f"esp + {4 + callee_pop_bytes}u"
+
+
 def return_mask_for(ctype: str, fn_mask: str, is_inferred_void: bool = False) -> int:
     if is_inferred_void:
         return 0
@@ -1127,6 +1139,10 @@ def main() -> int:
     catalog_files: list[Path] = []
     catalog_added: set[Path] = set()
     active_entries: list[tuple[int, str, str, list[tuple[str, str]]]] = []
+    # How many guest bytes each accepted native pops on return: only a signature that
+    # declares stdcall pops its own arguments, and the arity check above has already
+    # made the immediate agree with the declared parameter count.
+    stdcall_pop_bytes: dict[str, int] = {}
     reject_reasons: dict[str, int] = {}
     records: dict[Path, dict] = {}
 
@@ -1344,6 +1360,25 @@ def main() -> int:
         if not ok_bin and r_bin == "uses-x87" and addr in x87_entry_points:
             x87_entry_point_reached.add(addr)
             plan, _res = abi_analysis.analyze_single(funcs[addr], an)
+            # The x87 register answers the x87 refusal and nothing else: a signature that
+            # declares stdcall still has to agree with the binary's own `ret imm16`, or an
+            # allowance for one reason would silently excuse an arity the marker claims.
+            # This is checked here as well as above because the classifier reports a single
+            # reason, so a body with both an x87 instruction and a `ret imm16` never reaches
+            # the stdcall branch above.
+            signature = str((row or {}).get("signature") or "")
+            if abi_conventions.convention_for(signature) == abi_conventions.STDCALL:
+                try:
+                    declared_params = abi_conventions.declared_params(signature)
+                except ValueError:
+                    declared_params = -1
+                arity_problems = abi_conventions.validate_stdcall(plan.ret_imm, declared_params)
+                if arity_problems:
+                    reject(p, "abi", "stdcall-arity-mismatch",
+                           {"detail": "; ".join(arity_problems), "imm": plan.ret_imm,
+                            "declared_params": declared_params, "signature": signature,
+                            "register": X87_ENTRY_POINT_REGISTER})
+                    continue
             instruction_forms = {(event["mnemonic"].split()[-1], event["address"])
                                  for event in plan.x87_events}
             row_problems = x87_entry_point_row_problems(
@@ -1398,6 +1433,8 @@ def main() -> int:
             rewritten_originals[p] = txt
             p.write_text(new_txt)
 
+        if abi_conventions.convention_for(str((row or {}).get("signature") or "")) == abi_conventions.STDCALL:
+            stdcall_pop_bytes[name] = 4 * len(params)
         active_files.append(p)
         active_entries.append((addr, name, ret_type, params))
 
@@ -2170,7 +2207,7 @@ void src_stats_write_report(const char *path)
         else:
             lines.append(f"    uint32_t rv = (uint32_t){call_str};")
         lines.append("    c->r[4] = saved_esp;")
-        lines.append("    *ret = ((uint64_t)(esp + 4u) << 32) | rv;")
+        lines.append(f"    *ret = ((uint64_t)({dispatch_return_esp(stdcall_pop_bytes.get(name, 0))}) << 32) | rv;")
         lines.append(f"    if (__builtin_expect(g_src_stats_on != 0, 0)) src_stats_ok({meta_idx}u);")
         lines.append("    return 1;")
         lines.append("}")
