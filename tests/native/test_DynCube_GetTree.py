@@ -48,7 +48,11 @@ def test_DynCube_GetTree(h, category: int, type_index: int, handlers) -> None:
             e.write(TABLES[idx] + typ * 4, u32(1))
         return cat, typ
 
-    res = h.check("DynCube_GetTree", setup=setup)
+    # The non-termination record for this native says "no loop and no call" -
+    # nothing was observed to hang. The fixture drives the real handler tables
+    # and asserts the returned category, so the recorded sweep input is not
+    # what these cases exercise.
+    res = h.check("DynCube_GetTree", setup=setup, unrecorded_input_ok=True)
     exp = expected(category, handlers)
     assert res.oracle_eax == exp
     assert res.eax == exp

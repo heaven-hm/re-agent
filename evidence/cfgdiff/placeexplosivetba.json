@@ -1,0 +1,272 @@
+{
+ "cc": "i686-w64-mingw32-gcc",
+ "cc_flags": [
+  "-std=c11",
+  "-O2",
+  "-fwrapv",
+  "-fno-strict-aliasing",
+  "-fsigned-char",
+  "-Wall",
+  "-Wno-int-conversion",
+  "-Wno-incompatible-pointer-types",
+  "-Wno-incompatible-function-pointer-types",
+  "-Wno-unused-variable",
+  "-Wno-unused-but-set-variable",
+  "-Wno-parentheses-equality",
+  "-Wno-return-type",
+  "-Wno-deprecated-non-prototype"
+ ],
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004388A0": {
+   "addr": "0x004388A0",
+   "below_threshold": false,
+   "body_sha256": "096d34763412498b0677ee0bc06b5b4222b1183ba98253ccd9db190b2710de63",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 6,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      3,
+      1,
+      2
+     ],
+     "ret": 3,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "placeexplosivetba",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5563,
+   "source": "src/placeexplosivetba/PlaceExplosiveTBA_GetTargetId.c",
+   "status": "scored",
+   "symbol": "PlaceExplosiveTBA_GetTargetId",
+   "threshold": 0.7
+  },
+  "0x00438BF0": {
+   "addr": "0x00438BF0",
+   "below_threshold": false,
+   "body_sha256": "8141af4b19e889af308a9928f7ebadc3a0b30f20e9ca1b2dc8c8953116e27aa4",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "placeexplosivetba",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/placeexplosivetba/PlaceExplosiveTBA_GetKind.c",
+   "status": "scored",
+   "symbol": "PlaceExplosiveTBA_GetKind",
+   "threshold": 0.7
+  },
+  "0x00438C00": {
+   "addr": "0x00438C00",
+   "below_threshold": false,
+   "body_sha256": "6c8a71362f23fd623fe2020ab693a2741fc5c0263267526f93505f8806436405",
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "placeexplosivetba",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/placeexplosivetba/PlaceExplosiveTBA_GetParams.c",
+   "status": "scored",
+   "symbol": "PlaceExplosiveTBA_GetParams",
+   "threshold": 0.7
+  }
+ },
+ "generated_by": "tools/cfg_differential.py",
+ "module": "placeexplosivetba",
+ "schema": 1,
+ "threshold": 0.7,
+ "tool": "radare2",
+ "weights": {
+  "back_edges": 0.1,
+  "blocks": 0.25,
+  "cond": 0.2,
+  "out_degree": 0.15,
+  "ret": 0.15,
+  "uncond": 0.15
+ }
+}

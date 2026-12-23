@@ -1,32 +1,58 @@
 {
  "schema": 1,
- "rule": "guest-read-width",
- "branch": "feat/reverse-mistake-guard",
+ "rule": "unparsed-source (a rejected file must name the function it claims to be)",
+ "branch": "fix/unparsed-source-rejection",
  "activating": false,
- "measured_with": "cmake configure on a from-scratch build at origin/develop b0943ca8b, twice: once with the rule enabled and once with body_reads_through_pointer_to_pointer forced to return None. The active set is the meta rows of build/gen/src_dispatch.c ({ 0xADDRu, \"module\", \"Name\", mask, nargs, flag }), not the wrapper or deferred tables, because a measurement taken from the wrong table reports rejected natives as active.",
+ "measured_with": "two standalone bridge runs at 073cd745f, base and head, on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01; the active set is the meta rows of src_dispatch.c and the rejected set is src_native_rejections.json",
  "measurement": {
-  "commit": "b0943ca8b",
-  "active_with_the_rule": 1694,
-  "active_without_the_rule": 1694,
+  "commit": "073cd745f",
+  "active_before": 1695,
+  "active_after": 1695,
   "delta": 0,
-  "natives_rejected_by_this_rule": 42,
-  "of_those_active_without_it": 0,
-  "conclusion": "activates nothing and deactivates nothing; the rule only prevents a new body of this shape from going live"
+  "rejected_before": 4016,
+  "rejected_after": 4016,
+  "unparsed_source_before": 2,
+  "unparsed_source_after": 2,
+  "unnamed_unparsed_records_before": 2,
+  "unnamed_unparsed_records_after": 0,
+  "conclusion": "activates nothing: the two unparsed files (Error_Show, Warning_Show -- variadic, so a parameter is literally '...') stay rejected, but their records now name the function and the reason instead of leaving an anonymous entry. The same run proved the accounting: 5724 source files = 1708 dispatched + 4016 rejected, 0 with no recorded reason."
  },
  "measurements": [
   {
-   "run": "rule enabled",
-   "command": "cmake -S . -B build -DIGI_EXE=$HOME/Downloads/IGI/IGI.EXE; count meta rows in build/gen/src_dispatch.c",
+   "run": "raw token scan",
    "active": 1694,
-   "rejected_by_this_rule": 42
+   "takes_func_ptr_rejections": 45,
+   "note": "Expr_IsUnary rejected with evidence token Expr_Precedence, which appears only in a comment"
   },
   {
-   "run": "rule disabled (detector forced to return None)",
-   "command": "same, after patching the detector",
-   "active": 1694,
-   "rejected_by_this_rule": 0
+   "run": "comments and strings stripped",
+   "active": 1695,
+   "takes_func_ptr_rejections": 44,
+   "note": "Expr_IsUnary active; its dedicated test tests/native/test_Expr_IsUnary.py already exists and sweeps opcodes 0..0x40 plus 0x7FFFFFFF/0x80000000/0xFFFFFFFF"
+  },
+  {
+   "run": "head with the naming fix",
+   "active": 1695,
+   "rejected_source_files": 4016,
+   "unparsed_source_records": 2,
+   "unnamed_unparsed_records": 0,
+   "accounting": {
+    "source_files": 5724,
+    "dispatched": 1708,
+    "rejected": 4016,
+    "left_with_no_recorded_reason": 0,
+    "records_with_no_function_name": 0
+   }
   }
  ],
- "records": {},
- "rejected_by_this_rule": []
+ "records": {
+  "Expr_IsUnary": {
+   "address": "0x004BA340",
+   "reason": "takes-func-ptr",
+   "rule": "a comment naming another function read as taking its address",
+   "measured": "activated by this rule change only: 1694 -> 1695 active, and 45 -> 44 takes-func-ptr rejections, measured twice from scratch at b7326d2c9",
+   "test": "tests/native/test_Expr_IsUnary.py"
+  }
+ },
+ "rejected_by_this_rule": 2
 }

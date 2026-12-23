@@ -1,0 +1,31 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00530800": {
+   "addr": "0x00530800",
+   "blocks": [
+    {
+     "addr": "0x00530800",
+     "bytes": 16,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "c9e1f39ae4869182076c117043d6c2e257c78c5ab386181e6fe0465197b917fb",
+   "calls": [
+    "0x00530807"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "lzss",
+   "n_instr": 5,
+   "size": 16,
+   "symbol": "Lzss_Register"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "lzss",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

@@ -1,0 +1,29 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x0047E990": {
+   "addr": "0x0047E990",
+   "blocks": [
+    {
+     "addr": "0x0047E990",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "94d062fb1e4afc83babd288beef1e2a6613f70a969ef2a092cc716bfae7971c1",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "flashbang",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "FlashBang_GetEvent"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "flashbang",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

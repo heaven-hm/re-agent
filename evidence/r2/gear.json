@@ -1,0 +1,50 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00435C30": {
+   "addr": "0x00435C30",
+   "blocks": [
+    {
+     "addr": "0x00435C30",
+     "bytes": 14,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "8513359d65209f6aef701d4167ef9da81b0c533b8fa0baeb19486cc1700ccca2",
+   "calls": [
+    "0x00435C37"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "gear",
+   "n_instr": 5,
+   "size": 14,
+   "symbol": "Gear_Close"
+  },
+  "0x00435C40": {
+   "addr": "0x00435C40",
+   "blocks": [
+    {
+     "addr": "0x00435C40",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "1690ef57acb28cf099672ee5f9736c269730fb8df4cfeabdee93d56a5bd7277f",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "gear",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "Gear_GetType"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "gear",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

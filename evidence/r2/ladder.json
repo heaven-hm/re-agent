@@ -1,0 +1,96 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004403C0": {
+   "addr": "0x004403C0",
+   "blocks": [
+    {
+     "addr": "0x004403C0",
+     "bytes": 32,
+     "last": "ret",
+     "n_instr": 13,
+     "succ": []
+    }
+   ],
+   "body_sha256": "118acbefcab3ce537d5eaf0f5d1bb1ada8e2f9168e8c43af0ed30f88a0622c14",
+   "calls": [
+    "0x004403C6",
+    "0x004403CC",
+    "0x004403D6"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "ladder",
+   "n_instr": 13,
+   "size": 32,
+   "symbol": "Ladder_Delete"
+  },
+  "0x004406C0": {
+   "addr": "0x004406C0",
+   "blocks": [
+    {
+     "addr": "0x004406C0",
+     "bytes": 11,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "a7bce7537db2ff1813e1c13d5e0acf0ce22fffec1e40c41ac09bfb502e2661a9",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "ladder",
+   "n_instr": 3,
+   "size": 11,
+   "symbol": "Ladder_GetUseKind"
+  },
+  "0x004406D0": {
+   "addr": "0x004406D0",
+   "blocks": [
+    {
+     "addr": "0x004406D0",
+     "bytes": 35,
+     "last": "ret",
+     "n_instr": 12,
+     "succ": []
+    }
+   ],
+   "body_sha256": "dec5a93e74ce01d30a13bc47e9ea9192c1e71e812ef61d5c1fb08fc75f6ffb22",
+   "calls": [
+    "0x004406D7",
+    "0x004406DC",
+    "0x004406E9"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "ladder",
+   "n_instr": 12,
+   "size": 35,
+   "symbol": "Ladder_DrawIcon"
+  },
+  "0x00440700": {
+   "addr": "0x00440700",
+   "blocks": [
+    {
+     "addr": "0x00440700",
+     "bytes": 14,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d2ff683f2be0077dea76f47bc28790ad64df1eecdf24df1e3d44ed45d86c0001",
+   "calls": [
+    "0x00440707"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "ladder",
+   "n_instr": 5,
+   "size": 14,
+   "symbol": "Ladder_Close"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "ladder",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

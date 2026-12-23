@@ -68,6 +68,12 @@ def build_root(tmp: Path, *, row: str = DEFAULT_ROW, source_rel: str = DEFAULT_S
         loader.parent.mkdir(parents=True, exist_ok=True)
         loader.write_text(f'MANIFEST = "tools/{manifest_name}"\n')
 
+    # Satisfy the gate's record-justification check for hermetic temp roots: one record, no
+    # manual entry required by the stub, so the tool reproduces trivially.
+    (tools / "independent_review.py").write_text(
+        'import sys\nprint("manual-coverage: OK - hermetic root")\nsys.exit(0)\n'
+    )
+
     # Satisfy the gate's zero-argument debt register for hermetic temp roots: no held native
     # is described here, so the check has nothing to accuse.
     (tools / "zero_argument_held_natives.txt").write_text(

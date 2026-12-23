@@ -1,0 +1,28 @@
+# Active natives that cannot be compared differentially, and what would unblock them.
+#
+# A process entry point, a window procedure driven by a fake USER32, a callback only the OS invokes:
+# none can be called in isolation, so `VERIFIED` is unreachable for them by construction. Before this
+# register existed the only option was a BLOCKED record, which `gen_blocked_evidence.py` erases on the
+# next regeneration because it writes the blocked file from the bridge's rejection list, and an active
+# native is not on that list.
+#
+# The register does not create a second path to green. It does three narrow things:
+#
+#   * it lets a record carry the status `ENTRY_POINT_BLOCKED`, which is accepted for a native named
+#     here and refused for every other native;
+#   * it requires that record to carry `verification_scope`, `integration_status` and `precedent`,
+#     so the claim is exactly what was compared, what integration measured, and one sentence for the
+#     next reader -- three fields that cannot be read as one;
+#   * it requires the unblock condition below, which is the only thing that removes the row.
+#
+# It never promotes anything to VERIFIED. A native leaves this register by being differentially
+# compared, not by being listed for long enough.
+#
+# Columns, tab-separated, all four mandatory:
+#
+#   <address>	<Symbol>	<why it cannot be compared differentially>	<the concrete unblock condition>
+#
+# A row with a missing column, a missing unblock condition, or an address that disagrees with
+# `symbols/symbols.tsv` is a failure, not a warning: an entry point nobody can unblock is an entry
+# point nobody will.
+0x0048F530	AppMain_WinMain	Process entry point (WinMain). Reached only by the loader at process start, so no fixture can call it in isolation and no differential of its C11 body against the retail x86 exists; its two x87 instructions are proven only in instruction scope, and its 185-instruction setup path is transcribed but not compared.	Game_DataSymbolLoad verified and active (currently catalog-only, and the boot faults there), then the caller's argument convention checked against the retail instruction at that call site, then the setup path compared region by region and the mode=native boot re-run.

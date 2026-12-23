@@ -1,0 +1,47 @@
+{
+ "angr_version": "10.0.9",
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004D2B80": {
+   "active": 0,
+   "addr": "0x004D2B80",
+   "angr_version": "10.0.9",
+   "arg_is_ptr": [],
+   "argc": 1,
+   "block_count": 7,
+   "body_sha256": "e327f583c305e327c43ee90ec0c5798eba4a38e59028a07dce8ae360edc95ece",
+   "deadended": 0,
+   "detail": "all paths errored: No bytes in memory for block starting at 0x11.",
+   "eax": [],
+   "entry_distance": null,
+   "errored_paths": 1,
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "first_error": "No bytes in memory for block starting at 0x11.",
+   "in_callgraph": true,
+   "module": "object",
+   "predecessor_count": 3,
+   "predecessors": [
+    "0x004678F0",
+    "0x004D0EF0",
+    "0x004D2B7F"
+   ],
+   "python": "3.13.7",
+   "reachable_from_entry": false,
+   "seconds_budget": 6.0,
+   "seconds_spent": 0.72,
+   "status": "errored",
+   "steps_budget": 300,
+   "steps_taken": 4,
+   "symbol": "QCube_AddCallback",
+   "unconstrained": 0,
+   "venv": "/Users/haseeb-mir/.capy/work/angr-env"
+  }
+ },
+ "generated_by": "tools/gen_angr_evidence.py",
+ "module": "object",
+ "schema": 1,
+ "seconds_budget": 6.0,
+ "steps_budget": 300,
+ "tool": "angr",
+ "venv": "/Users/haseeb-mir/.capy/work/angr-env"
+}
