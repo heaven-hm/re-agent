@@ -1,0 +1,117 @@
+{
+  "module": "chunk",
+  "functions": {
+    "Chunk_Data": {
+      "address": "004B74D0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "chunk",
+          "type": "Chunk *",
+          "name": "block"
+        },
+        {
+          "index": 1,
+          "original": "chunk2",
+          "type": "Chunk *",
+          "name": "parent_block"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "count",
+          "type": "int32_t",
+          "name": "block_address"
+        },
+        {
+          "index": 1,
+          "original": "parent",
+          "type": "int32_t",
+          "name": "parent_address"
+        },
+        {
+          "index": 2,
+          "original": "uintValue1",
+          "type": "uint32_t",
+          "name": "parent_size"
+        },
+        {
+          "index": 3,
+          "original": "uintValue2",
+          "type": "uint32_t",
+          "name": "block_size"
+        }
+      ],
+      "body_digest": "dbc1ab42d17d6873fe654611b3b6dd8d7bb4002b224d94f2676b2fbeb16e6e27"
+    },
+    "Chunk_FirstChild": {
+      "address": "004B7490",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "chunk",
+          "type": "Chunk *",
+          "name": "block"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "count",
+          "type": "int32_t",
+          "name": "block_address"
+        },
+        {
+          "index": 1,
+          "original": "uintValue1",
+          "type": "uint32_t",
+          "name": "block_size"
+        }
+      ],
+      "body_digest": "b79281eac248fa7adda6e2ca0e2c87fa6f171b77f229ca5185a97f066efbe103"
+    },
+    "Chunk_GetInfo": {
+      "address": "004B7540",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "uintPtr",
+          "type": "unsigned int *",
+          "name": "out_size"
+        },
+        {
+          "index": 1,
+          "original": "uintPtr2",
+          "type": "unsigned int *",
+          "name": "out_align"
+        },
+        {
+          "index": 2,
+          "original": "chunk",
+          "type": "Chunk *",
+          "name": "block"
+        }
+      ],
+      "body_digest": "c612539209251693a32f9791471c24e80dce6bb6d786a562c58e3009c913a7f4"
+    },
+    "Chunk_Find": {
+      "address": "004B7590",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "chunk2",
+          "type": "Chunk *",
+          "name": "block"
+        },
+        {
+          "index": 1,
+          "original": "uintValue",
+          "type": "unsigned int",
+          "name": "chunk_id"
+        }
+      ],
+      "body_digest": "e8dd67c397336f40d7d35c439df9ca212fc912340db04dc371e40d6919bfe92f"
+    }
+  }
+}
