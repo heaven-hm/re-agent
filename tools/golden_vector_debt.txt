@@ -26,3 +26,4 @@
 # today would be an invented number rather than a measurement, and `read_debt_register` reports
 # `ceiling: null` until the recorder measures one. The count the gate prints comes from the tree, not
 # from here.
+File_FindLoaded	0x004B1A90	the dedicated fixture seeds its four guest nodes through a `setup` callback and passes only `watch=`, and tools/record_golden_vectors.py writes a vector only for a call that supplies `mem=` (tools/record_golden_vectors.py:176-181), so the recorder silently records nothing for this fixture; removable when the recorder snapshots the memory a `setup` callback allocated
