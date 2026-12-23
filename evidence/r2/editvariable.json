@@ -1,0 +1,73 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00488980": {
+   "addr": "0x00488980",
+   "blocks": [
+    {
+     "addr": "0x00488980",
+     "bytes": 45,
+     "last": "ret",
+     "n_instr": 14,
+     "succ": []
+    }
+   ],
+   "body_sha256": "1c28a37699a4e2dc9fefa8d193eab7e1ea12bcec8c1982b9d75aff5240f4c3f9",
+   "calls": [
+    "0x00488989",
+    "0x00488995"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "editvariable",
+   "n_instr": 14,
+   "size": 45,
+   "symbol": "EditVariable_Create"
+  },
+  "0x00488A90": {
+   "addr": "0x00488A90",
+   "blocks": [
+    {
+     "addr": "0x00488A90",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "5744585029b395ba6bd71f1c28d0abeb8ecae955b7d9bc754c962ff1f61bfba0",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "editvariable",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "EditVariable_GetParams"
+  },
+  "0x00488AA0": {
+   "addr": "0x00488AA0",
+   "blocks": [
+    {
+     "addr": "0x00488AA0",
+     "bytes": 33,
+     "last": "ret",
+     "n_instr": 13,
+     "succ": []
+    }
+   ],
+   "body_sha256": "39e46b0fa3670cbb257e1e9d9c3d17aff042bcb879fe51203b7739d1d75d0973",
+   "calls": [
+    "0x00488AAA",
+    "0x00488AB7"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "editvariable",
+   "n_instr": 13,
+   "size": 33,
+   "symbol": "EditVariable_Changed"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "editvariable",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}
