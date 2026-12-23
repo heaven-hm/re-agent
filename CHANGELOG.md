@@ -24,6 +24,16 @@ live-tested on macOS (hybrid execution mode, first levels). Cross-platform
 support is future work: the Windows/MinGW path builds and runs its suite but is
 not live-tested, and native-mode completeness is not claimed by this release.
 
+**Live run (macOS, hybrid).** Levels 1 and 2 were run on this commit with the
+harness's generated ini and a scripted `IGI_INPUT` plan. Both reached the loading
+screen, created the player and ran physics; level 1 finished with
+`src C11 execution summary: 289408018 calls across 1707 active functions
+(5724 total compiled)`. The lldb front-end of `scripts/igi_live_run_testing.py`
+could not be used on this host — under lldb the runtime logs its config line and
+then produces nothing for 30 s with no crash and no lldb error, while the same
+binary, ini and level argument run directly — so that step is recorded as
+BLOCKED, never as passed.
+
 ### Added
 
 - **Strict verification gate** (`tools/igi_verify.py`) with a deterministic
