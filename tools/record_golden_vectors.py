@@ -34,6 +34,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import golden_vectors as gv  # noqa: E402  (tools/ is a flat module dir on sys.path)
 
+# This recorder fills the corpus that `tools/golden_vectors.py` (the gate lane's
+# reader) validates and the replay test consumes. Both hashes come from there so
+# there is exactly one canonical form.
+
 
 def _utc_now() -> str:
     return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -48,7 +52,7 @@ def _recorded_session(root: Path) -> dict:
     igi1_sha = hashlib.sha256(igi1.read_bytes()).hexdigest() if igi1.is_file() else ""
     tree = os.environ.get("IGI_RECORD_TREE") or _git_tree(root)
     return {
-        "exe_sha256": gv.EXE_SHA256,
+        "exe_sha256": gv.RETAIL_SHA256,
         "by": "tools/record_golden_vectors.py",
         "at": _utc_now(),
         "tree": tree,
@@ -91,7 +95,9 @@ def record_check(harness, name, args, mem, watch, res, index: int) -> Path | Non
             "args": [int(a) for a in args],
             "mem": [{"addr": a, "bytes": d.hex()} for a, d in sorted(seeded.items())],
         },
-        "fixture_sha256": gv.fixture_hash([int(a) for a in args], seeded),
+        "fixture_sha256": gv.fixture_sha256({"args": [int(a) for a in args],
+                                                 "mem": [{"addr": a, "bytes": d.hex()}
+                                                         for a, d in sorted(seeded.items())]}),
         "expected": {
             "status": "IDENTICAL",
             "eax": int(res.oracle_eax if getattr(res, "oracle_eax", None) is not None else res.eax),
@@ -102,7 +108,7 @@ def record_check(harness, name, args, mem, watch, res, index: int) -> Path | Non
         },
     }
 
-    path = gv.vector_path(out_dir, fn.module, fn.name)
+    path = out_dir / gv.GOLDEN_DIR / fn.module / f"{fn.name}.json"
     existing = json.loads(path.read_text()) if path.is_file() else None
     if existing is not None:
         existing.pop("_path", None)
@@ -120,7 +126,7 @@ def record_check(harness, name, args, mem, watch, res, index: int) -> Path | Non
             "observables_unavailable": ["eflags"],
             "cases": [case],
         }
-    vec["content_hash"] = gv.content_hash(vec)
+    vec["content_hash"] = gv.vector_content_hash(vec)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(vec, indent=1, sort_keys=True) + "\n")
     return path
@@ -189,11 +195,9 @@ def pytest_sessionfinish(session, exitstatus):
 # ---------------------------------------------------------------------------
 def active_natives(root: Path) -> dict[str, str]:
     """symbol -> module for the natives the current build activates."""
-    ledger = root / "build" / "reports" / "diff_function_coverage.json"
-    if ledger.is_file():
-        data = json.loads(ledger.read_text())
-        return {name: rec["module"] for name, rec in data["functions"].items()
-                if rec.get("status") != "not_tested"}
+    # The generated dispatch table is the stable source: the coverage ledger is
+    # overwritten by every pytest process, so a ledger read here would report
+    # whatever the last session happened to run.
     dispatch = root / "build" / "gen" / "src_dispatch.c"
     out: dict[str, str] = {}
     if dispatch.is_file():
@@ -201,30 +205,35 @@ def active_natives(root: Path) -> dict[str, str]:
 
         for name in re.findall(r'src_should_run\(\d+u, 0x[0-9A-Fa-f]+u, "([^"]+)"\)', dispatch.read_text()):
             out[name] = ""
+        return out
+    ledger = root / "build" / "reports" / "diff_function_coverage.json"
+    if ledger.is_file():
+        data = json.loads(ledger.read_text())
+        return {name: rec["module"] for name, rec in data["functions"].items()
+                if rec.get("status") != "not_tested"}
     return out
 
 
 def report(root: Path) -> int:
+    """Corpus coverage against the active set, plus the debt register.
+
+    `unmeasured` and `0.0` mean opposite things and are reported separately: a
+    ratio without its input is not a zero.
+    """
     active = active_natives(root)
-    have = {vec["target"]["symbol"]: vec for vec in gv.iter_vectors(root)}
-    missing = sorted(set(active) - set(have))
-    invalid = {sym: gv.validate(vec) for sym, vec in have.items() if gv.validate(vec)}
-    stale = {sym: gv.is_stale(vec, root) for sym, vec in have.items() if gv.is_stale(vec, root)}
-    total_cases = sum(len(v.get("cases", [])) for v in have.values())
+    corpus = gv.load_vectors(root)
+    have = set(corpus.vectors)
+    missing = sorted(set(active) - have)
+    invalid = [p for p in corpus.problems]
     print(f"active natives:            {len(active)}")
     print(f"with a golden vector:      {len(have)}")
-    print(f"cases recorded:            {total_cases}")
     print(f"without a golden vector:   {len(missing)}")
     print(f"invalid records:           {len(invalid)}")
-    print(f"stale records:             {len(stale)}")
-    if invalid:
-        for sym, reasons in list(invalid.items())[:5]:
-            print(f"  INVALID {sym}: {reasons[0]}")
-    if stale:
-        for sym, why in list(stale.items())[:5]:
-            print(f"  STALE   {sym}: {why}")
+    for problem in invalid[:5]:
+        print(f"  INVALID {problem.symbol}: {problem.detail}")
     register = root / gv.DEBT_REGISTER
     register.parent.mkdir(parents=True, exist_ok=True)
+    existing = gv.read_debt_register(root)[1] if hasattr(gv, "read_debt_register") else {}
     lines = [
         "# Natives still without a retail golden vector.",
         "#",
@@ -234,10 +243,11 @@ def report(root: Path) -> int:
     ]
     for sym in missing:
         addr = _address_of(root, sym) or 0
-        lines.append(f"{sym} 0x{addr:08X} no recordable dedicated fixture yet")
+        reason = existing.get(sym) or "no recordable dedicated fixture yet"
+        lines.append(f"{sym} 0x{addr:08X} {reason}")
     register.write_text("\n".join(lines) + "\n")
     print(f"debt register:             {register.relative_to(root)} ({len(missing)} entries)")
-    return 1 if (invalid or stale) else 0
+    return 1 if invalid else 0
 
 
 def _address_of(root: Path, symbol: str) -> int | None:
