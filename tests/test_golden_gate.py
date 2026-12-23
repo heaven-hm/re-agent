@@ -239,3 +239,20 @@ def test_an_exemption_prints_its_reason(tmp_path, gate):
     check = gate.check_golden_vectors(root, "HEAD~2")
     assert check["status"] == gate.PASS, check["detail"]
     assert "entry point cannot be replayed in isolation" in check["detail"]
+
+
+def test_a_module_name_with_a_digit_is_counted(tmp_path, gate):
+    """`d3d` is a module. A `[a-z_]` pattern silently drops all 13 of its natives."""
+    root = _repo(tmp_path)
+    dispatch = root / "build" / "gen" / "src_dispatch.c"
+    dispatch.parent.mkdir(parents=True)
+    dispatch.write_text(
+        "static const RtNativeHeader g_hooks[] = {\n"
+        f'  {{ 0x{TOUCHED_ADDR:08X}u, "sound", "{TOUCHED}", 0xFFFFFFFFu, 0u, 0x0u }},\n'
+        '  { 0x00493B20u, "d3d", "Direct3D_DisplayOpen", 0xFFFFFFFFu, 0u, 0x00u },\n'
+        '  { 0x004946D0u, "d3d", "Direct3D_ResetLists", 0x00000000u, 0u, 0x00u },\n'
+        "};\n"
+    )
+    names = gate.dispatch_meta_names(root)
+    assert names == {TOUCHED, "Direct3D_DisplayOpen", "Direct3D_ResetLists"}, names
+    assert gate.golden_coverage(root)["active"] == 3
