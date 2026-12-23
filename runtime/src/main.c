@@ -14,6 +14,10 @@
 #include <unistd.h>
 #endif
 
+#ifndef IGI_PORT_VERSION
+#define IGI_PORT_VERSION "unknown"
+#endif
+
 char g_game_dir[1024];
 char g_guest_cmdline_args[512];
 
@@ -776,6 +780,10 @@ int main(int argc, char **argv)
     int have_dir_arg = 0;
     for (int i = 1; i < argc; i++) {
         const char *a = argv[i];
+        if (strcmp(a, "--version") == 0) {
+            printf("igi1 %s\n", IGI_PORT_VERSION);
+            return 0;
+        }
         if (strcmp(a, "--trace-native") == 0) {
             trace_native = 1;
             continue;

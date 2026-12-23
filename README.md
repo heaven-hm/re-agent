@@ -264,9 +264,19 @@ cmake --build build --parallel 8
 ```sh
 tools/check_compile.sh                        # C11 syntax check (all functions)
 python3 tools/verify_sources.py               # Catalog consistency
+python3 tools/release_check.py tree           # VERSION / CHANGELOG / CMake agree
 cmake --build build --target check            # CMake consistency target
 cmake --build build --target difftest         # Differential + live boot test
 ```
+
+### Versioning & Releases
+
+The port version is single-sourced from [VERSION](VERSION) and is reported by
+`build/igi1 --version`. Changes are recorded in [CHANGELOG.md](CHANGELOG.md); the
+version scheme, the release criterion and the release procedure are defined in
+[docs/VERSIONING.md](docs/VERSIONING.md). A release is published only by the
+fail-closed `release` workflow, after the full suite and the strict verification
+gate pass on the release commit.
 
 ---
 
