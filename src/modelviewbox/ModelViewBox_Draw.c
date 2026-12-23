@@ -17,21 +17,21 @@
 
 void ModelViewBox_Draw(ModelViewBox * modelViewBox)
 {
-  double moveValue = (double)igi_guest_addr((const void *)(modelViewBox));
-  int32_t intValue1;
+  double window_address = (double)igi_guest_addr((const void *)(modelViewBox));
+  int32_t menu_window;
   uint16_t type;
   int32_t fade;
 
-  intValue1 = (int32_t)moveValue;
-  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)moveValue + 0x44))));
-  moveValue = (float)(fade + -8) * 0.125;
-  if (moveValue <= 0.0) {
-    moveValue = 0.0;
+  menu_window = (int32_t)window_address;
+  fade = MenuManager_GetFade((MenuManager *)(uintptr_t)(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)window_address + 0x44))));
+  window_address = (float)(fade + -8) * 0.125;
+  if (window_address <= 0.0) {
+    window_address = 0.0;
   }
-  MenuWindow_DrawEnd((MenuWindow *)(uintptr_t)(intValue1), (float)(0), (float)(moveValue), (int)(0));
+  MenuWindow_DrawEnd((MenuWindow *)(uintptr_t)(menu_window), (float)(0), (float)(window_address), (int)(0));
   type = MenuWindow_GetType();
   fade = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + fade * 0x180])(intValue1);
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + fade * 0x180])(menu_window);
   return;
 
 }

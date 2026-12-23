@@ -141,12 +141,13 @@ def parse_source(text: str) -> dict | None:
     if include_index < 0:
         return None
     header = text[:include_index]
-    # A file can carry more than one include (some pull in us_guest_types.h first), so drop
-    # every preprocessor include rather than assuming the module header is the first line.
+    # A file can carry more than one include (some pull in us_guest_types.h first) and a
+    # module constant (`#define US_PATROL_TASK_LIST`), so drop every preprocessor line rather
+    # than assuming the module header is the first and only one.
     rest = [
         line
         for line in text[include_index:].splitlines()
-        if not line.lstrip().startswith("#include")
+        if not line.lstrip().startswith("#")
     ]
     code = "\n".join(rest).lstrip("\n")
     brace = code.find("\n{")

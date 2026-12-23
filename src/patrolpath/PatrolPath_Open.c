@@ -17,33 +17,33 @@
 
 void PatrolPath_Open(void)
 {
-  uint32_t rootType;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
-  uint8_t ** uintPtrPtr2;
-  int32_t intValue3;
+  uint32_t call_result;
+  uint16_t handler_high_a;
+  uint16_t handler_high_b;
+  uint16_t handler_high_c;
+  uint8_t ** constant_names;
+  int32_t constant_value;
 
   globalData_005bda70 = &globalData_005bda74;
   _globalData_005bda78 = &globalData_005bda70;
   _globalData_005bda74 = 0;
-  rootType = Task_GetRootType(0,0);
-  rootType = TaskType_New(string_PatrolPath_0053e3d0,0x34,rootType);
-  globalData_0053e29c = (uint16_t)rootType;
-  TaskType_SetHandler(rootType,0,PatrolPath_Create);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),2,PatrolPath_Delete);
-  rootType = Param_GetTableEvent(PatrolPath_GetParams);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),rootType);
-  rootType = Param_GetChangedEvent(PatrolPath_Changed);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),rootType);
+  call_result = Task_GetRootType(0,0);
+  call_result = TaskType_New(string_PatrolPath_0053e3d0,0x34,call_result);
+  globalData_0053e29c = (uint16_t)call_result;
+  TaskType_SetHandler(call_result,0,PatrolPath_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(handler_high_a) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),2,PatrolPath_Delete);
+  call_result = Param_GetTableEvent(PatrolPath_GetParams);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(handler_high_b) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),call_result);
+  call_result = Param_GetChangedEvent(PatrolPath_Changed);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(handler_high_c) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),call_result);
   globalData_005bda7c = 0;
-  intValue3 = 0;
-  uintPtrPtr2 = &globalPointer_string_PATROLPATHCOMMAND_NONE_0053e2a0;
+  constant_value = 0;
+  constant_names = &globalPointer_string_PATROLPATHCOMMAND_NONE_0053e2a0;
   do {
-    Script_RegisterConstant((const char *)(uintptr_t)(*uintPtrPtr2), (int)(intValue3 + -1));
-    uintPtrPtr2 = uintPtrPtr2 + 1;
-    intValue3 = intValue3 + 1;
-  } while ((int32_t)uintPtrPtr2 < 0x53e2c8);
+    Script_RegisterConstant((const char *)(uintptr_t)(*constant_names), (int)(constant_value + -1));
+    constant_names = constant_names + 1;
+    constant_value = constant_value + 1;
+  } while ((int32_t)constant_names < 0x53e2c8);
   return;
 
 }

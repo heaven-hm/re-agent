@@ -17,49 +17,49 @@
 
 void IntroScreen_Run(IntroScreen * introScreen)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(introScreen));
-  char charValue1;
-  int32_t intValue2;
-  uint32_t open;
-  bool byteValue4;
+  int32_t intro_address = (int32_t)igi_guest_addr((const void *)(introScreen));
+  char movie_running;
+  int32_t movie_handle;
+  uint32_t next_movie;
+  bool advance_movie;
 
-  intValue2 = *(int32_t *)(text + 0x2c);
-  byteValue4 = intValue2 == 0;
-  if (intValue2 != 0) {
-    charValue1 = Movie_Update((Movie *)(uintptr_t)(intValue2));
-    if (charValue1 == '\0') {
-      byteValue4 = true;
+  movie_handle = *(int32_t *)(intro_address + 0x2c);
+  advance_movie = movie_handle == 0;
+  if (movie_handle != 0) {
+    movie_running = Movie_Update((Movie *)(uintptr_t)(movie_handle));
+    if (movie_running == '\0') {
+      advance_movie = true;
     }
   }
   if ((igi_subpiece8((const void *)&(globalData_00c28c62), 1) & 0x80) == 0) {
-    if (byteValue4) {
-      if (*(int32_t *)(text + 0x2c) != 0) {
-        Movie_Close((Movie *)(uintptr_t)(*(int32_t *)(text + 0x2c)));
-        *(uint32_t *)(text + 0x2c) = 0;
+    if (advance_movie) {
+      if (*(int32_t *)(intro_address + 0x2c) != 0) {
+        Movie_Close((Movie *)(uintptr_t)(*(int32_t *)(intro_address + 0x2c)));
+        *(uint32_t *)(intro_address + 0x2c) = 0;
       }
-      if (*(int32_t *)(text + 0x24) < *(int32_t *)(text + 0x20)) {
-        intValue2 = *(int32_t *)(text + 0x24) + 1;
-        open = *(uint32_t *)(*(int32_t *)(text + 0x28) + -4 + intValue2 * 4);
-        *(int32_t *)(text + 0x24) = intValue2;
+      if (*(int32_t *)(intro_address + 0x24) < *(int32_t *)(intro_address + 0x20)) {
+        movie_handle = *(int32_t *)(intro_address + 0x24) + 1;
+        next_movie = *(uint32_t *)(*(int32_t *)(intro_address + 0x28) + -4 + movie_handle * 4);
+        *(int32_t *)(intro_address + 0x24) = movie_handle;
       }
       else {
-        if (*(char *)(text + 0x34) == '\0') goto label_00415431;
-        *(uint32_t *)(text + 0x24) = 0;
-        open = **(uint32_t **)(text + 0x28);
-        *(uint32_t *)(text + 0x24) = 1;
+        if (*(char *)(intro_address + 0x34) == '\0') goto label_00415431;
+        *(uint32_t *)(intro_address + 0x24) = 0;
+        next_movie = **(uint32_t **)(intro_address + 0x28);
+        *(uint32_t *)(intro_address + 0x24) = 1;
       }
-      open = Movie_Open(open,IntroScreen_LoadSubtitles,0);
-      *(uint32_t *)(text + 0x2c) = open;
+      next_movie = Movie_Open(next_movie,IntroScreen_LoadSubtitles,0);
+      *(uint32_t *)(intro_address + 0x2c) = next_movie;
     }
   }
-  else if (*(int32_t *)(text + 0x2c) != 0) {
-    Movie_Close((Movie *)(uintptr_t)(*(int32_t *)(text + 0x2c)));
-    *(uint32_t *)(text + 0x2c) = 0;
+  else if (*(int32_t *)(intro_address + 0x2c) != 0) {
+    Movie_Close((Movie *)(uintptr_t)(*(int32_t *)(intro_address + 0x2c)));
+    *(uint32_t *)(intro_address + 0x2c) = 0;
   }
 label_00415431:
-  if (*(int32_t *)(text + 0x2c) == 0) {
+  if (*(int32_t *)(intro_address + 0x2c) == 0) {
     Flow_SetRequest((int)(3));
-    Task_Delete((Task *)(uintptr_t)(text));
+    Task_Delete((Task *)(uintptr_t)(intro_address));
   }
   return;
 
