@@ -20,7 +20,10 @@ def test_Qvm_OpPop(h) -> None:
         state["qvm"] = qvm
         return [qvm]
 
-    h.check("Qvm_OpPop", setup=setup)
+        # The recorded hang is the generic sweep's random seed; qvm_with_stack()
+    # gives a valid stack (sp=3, tsp=5, pc=0x30), so retail pops and the
+    # compared stack/pc bytes change - an empty body fails the case.
+    h.check("Qvm_OpPop", setup=setup, unrecorded_input_ok=True)
 
     assert h.emu.u32(state["qvm"] + QVM_SP) == 4
     assert h.emu.u32(state["qvm"] + QVM_TSP) == 6
