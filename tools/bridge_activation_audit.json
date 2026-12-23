@@ -47,6 +47,13 @@
  ],
  "rejected_by_this_rule": 2,
  "records": {
+  "AppMain_WinMain": {
+   "address": "0x0048F530",
+   "reason": "uses-x87",
+   "rule": "the abi stage refuses any x87 use unless the body can be compared end to end, which a process entry point cannot be",
+   "measured": "activated by this rule change only: 1711 active with the entry-point row and 1710 without it, and 823 -> 822 uses-x87 rejections, one bridge run each way at b52775d5b",
+   "test": "tests/test_x87_entry_point_register.py (16 cases) + tests/test_x87_pair_appmain_winmain.py (46 cases); its record stays ENTRY_POINT_BLOCKED in docs/c11_native_independent_review.json and it is exempt from a golden vector in tools/golden_vector_debt.txt because no fixture can invoke a process entry point"
+  },
   "Expr_IsUnary": {
    "address": "0x004BA340",
    "reason": "takes-func-ptr",
