@@ -246,5 +246,6 @@ def test_a_symbol_row_is_not_read_as_a_test_id_row(gate, tmp_path):
     """The two shapes stay separate: a symbol row must keep classifying by symbol."""
     symbol_row = "DynCube_GetTree\t0x0048F530\tskipped\tdeclared hang\twaits on no loop and no call"
     root = _root(tmp_path, debt_rows=[symbol_row])
-    rows, problems = gate.read_test_id_skip_rows(root)
+    from tools import golden_vectors as register
+    rows, problems = register.read_test_id_rows(root)
     assert rows == {} and not problems

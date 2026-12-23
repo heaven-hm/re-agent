@@ -343,11 +343,28 @@ def validate_corpus(root: Path, active: set[str] | None = None) -> Corpus:
     return corpus
 
 
+# A row keyed by a test id rather than by a native. Every *symbol-keyed* reader must skip these:
+# a test id is not a native, and a reader that accepted one would either mis-key an exemption or,
+# as happened on #174, report a vector as failing validation because a `test:` id turned up where
+# a symbol was expected. The rule is enforced here, once, rather than at each call site:
+# `read_debt_register` and `read_debt_entries` are symbol-row readers and return no `test:` row at
+# all, and `read_test_id_rows` is the only door those rows come through.
+TEST_ID_PREFIX = "test:"
+
+
+def is_test_id_row(raw: str) -> bool:
+    return raw.strip().startswith(TEST_ID_PREFIX)
+
+
 def read_debt_register(root: Path) -> tuple[dict[str, int], dict[str, str]]:
-    """Return (ceilings, exemptions) from `tools/golden_vector_debt.txt`.
+    """Return (ceilings, exemptions) from `tools/golden_vector_debt.txt`, symbol rows only.
 
     Shape matches `tools/zero_argument_held_natives.txt`: comment header, then `ceiling_<source><TAB><n>`
     lines that may only fall, then one `Symbol<TAB>address<TAB>reason` line per exempted native.
+
+    A `test:<id>` row is not a symbol and is never returned here -- it is a skip record for a fixture
+    that names no single native, and it belongs to `read_test_id_rows`. Returning it from this reader
+    made every consumer of the register treat a test id as a native.
     """
     ceilings: dict[str, int] = {}
     exemptions: dict[str, str] = {}
@@ -356,7 +373,7 @@ def read_debt_register(root: Path) -> tuple[dict[str, int], dict[str, str]]:
         return ceilings, exemptions
     for raw in path.read_text().splitlines():
         line = raw.strip()
-        if not line or line.startswith("#"):
+        if not line or line.startswith("#") or is_test_id_row(raw):
             continue
         if line.startswith("ceiling_"):
             name, _, value = line.partition("\t")
@@ -372,6 +389,48 @@ def read_debt_register(root: Path) -> tuple[dict[str, int], dict[str, str]]:
 
 
 DEBT_CLASSES = ("missing", "skipped")
+
+
+def read_test_id_rows(root: Path) -> tuple[dict[str, dict], list[str]]:
+    """The register's `test:` rows, the only door they come through.
+
+    Some skips cannot be named by a native symbol at all: a group fixture covering several bodies, a
+    parametrised id whose symbol is snake-cased, an opt-in reality check that belongs to no single body.
+    Those get a row keyed by the test id instead:
+
+        test:<test id><TAB>skipped<TAB>reason<TAB>cause
+
+    The same measured-cause requirement applies as for a symbol row. `<test id>` is the id as pytest
+    reports it, because the gate refuses a row whose id is not a skipped case in the run it describes.
+    """
+    path = root / DEBT_REGISTER
+    rows: dict[str, dict] = {}
+    problems: list[str] = []
+    if not path.is_file():
+        return rows, problems
+    for number, raw in enumerate(path.read_text().splitlines(), start=1):
+        if not is_test_id_row(raw):
+            continue
+        parts = [item.strip() for item in raw.split("\t")]
+        where = f"{DEBT_REGISTER}:{number}"
+        test_id = parts[0][len(TEST_ID_PREFIX):].strip()
+        if not test_id:
+            problems.append(f"{where} names no test id")
+            continue
+        klass = parts[1] if len(parts) > 1 else ""
+        reason = parts[2] if len(parts) > 2 else ""
+        cause = parts[3] if len(parts) > 3 else ""
+        if klass != "skipped":
+            problems.append(f"{where} ({test_id}) must carry the class `skipped`, not {klass or 'nothing'}")
+            continue
+        if not cause:
+            problems.append(f"{where} ({test_id}) has no measured cause")
+            continue
+        if test_id in rows:
+            problems.append(f"{where} repeats {test_id}")
+            continue
+        rows[test_id] = {"class": "skipped", "reason": reason, "cause": cause, "line": number}
+    return rows, problems
 
 
 def read_debt_entries(root: Path) -> tuple[dict[str, int], dict[str, dict], list[Problem]]:
@@ -390,6 +449,9 @@ def read_debt_entries(root: Path) -> tuple[dict[str, int], dict[str, dict], list
 
     A `skipped` row without a measured cause is a problem: "it was skipped" is not a reason, the reason
     is why it cannot be compared.
+
+    Symbol rows only, like `read_debt_register`: a `test:<id>` row is a skip record for a fixture that
+    names no single native, and reading it here would put a test id where every caller expects a symbol.
     """
     ceilings: dict[str, int] = {}
     entries: dict[str, dict] = {}
@@ -399,7 +461,7 @@ def read_debt_entries(root: Path) -> tuple[dict[str, int], dict[str, dict], list
         return ceilings, entries, problems
     for number, raw in enumerate(path.read_text().splitlines(), start=1):
         line = raw.strip()
-        if not line or line.startswith("#"):
+        if not line or line.startswith("#") or is_test_id_row(raw):
             continue
         if line.startswith("ceiling_"):
             name, _, value = line.partition("\t")
