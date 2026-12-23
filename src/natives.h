@@ -5745,6 +5745,11 @@ uint32_t Sleep(uint32_t milliseconds);
 uint32_t DestroyWindow(void *window_handle);
 int sprintf(char *destination, const char *format, ...);
 
+/* Calls through a guest address from a recovered body (runtime/src/main.c). */
+uint32_t igi_call_guest(uint32_t guest_address, uint32_t argument_count,
+                        const uint32_t *argument_words);
+uint32_t igi_call_guest_last_kind(void);
+
 /* Guest x87 control-word accessors (runtime/src/main.c). */
 uint32_t igi_x87_control(void);
 void igi_x87_set_control(uint32_t control);
