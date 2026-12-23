@@ -30,9 +30,9 @@ void DiscardTerrain_Init(void)
   uint16_t extraOutVar08;
   uint16_t extraOutVar09;
   uint16_t extraOutVar10;
-  uint8_t localVar_158 [240];
-  uint8_t localVar_68 [96];
-  uint8_t localVar_8 [8];
+  uint8_t param_name_buffer [240];
+  uint8_t default_object_pos [96];
+  uint8_t default_lod_shift [8];
 
   type = EditorRigidObj_GetType(0,0);
   type = TaskType_New(string_DiscardTerrain_0054f6d4,0x158,type);
@@ -60,9 +60,9 @@ void DiscardTerrain_Init(void)
   TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),10,0);
   globalData_00a84550 = ParamTable_New((int)(2));
   type = Param_ObjectPos(7,0);
-  ParamTable_Add(globalData_00a84550,localVar_158,localVar_68,type);
+  ParamTable_Add(globalData_00a84550,param_name_buffer,default_object_pos,type);
   type = Param_Int32(7,0);
-  ParamTable_Add(globalData_00a84550,localVar_158,localVar_8,type);
+  ParamTable_Add(globalData_00a84550,param_name_buffer,default_lod_shift,type);
   return;
 
 }

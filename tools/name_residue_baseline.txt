@@ -17,7 +17,7 @@ d3d	2626
 datetime	0
 deathzone	0
 device	0
-discardterrain	146
+discardterrain	0
 discardterrainarea	354
 display	485
 dragunov	0
@@ -79,7 +79,7 @@ physics	5512
 placeexplosivetba	0
 proxmine	129
 qtask	2467
-radardish	144
+radardish	0
 radio	0
 render	7040
 rotatingobject	158
