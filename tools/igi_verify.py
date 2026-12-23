@@ -1807,6 +1807,13 @@ def golden_coverage(root: Path) -> dict:
         active, denominator_kind = hooks, "activation hooks (no dispatch table in this tree)"
     corpus = golden_vectors.validate_corpus(root, active)
     ceilings, debt_entries, register_problems = golden_vectors.read_debt_entries(root)
+    # The register carries two row kinds and `read_debt_entries` reads only the symbol rows, so the
+    # `test:` rows have to be validated here too. Without this they were checked only in the live leg,
+    # which means a malformed `test:` row -- one with no measured cause -- passed the deterministic gate
+    # on every tree that had no retail run that day. "No oracle today" is not an exemption from the rule
+    # that a skip with no measured cause is not a pass.
+    _id_rows, id_row_problems = golden_vectors.read_test_id_rows(root)
+    register_problems = list(register_problems) + list(id_row_problems)
     exemptions = {symbol: entry["reason"] for symbol, entry in debt_entries.items()}
     with_vector = sorted(s for s in corpus.vectors if s in active)
     missing = sorted(s for s in active if s not in corpus.vectors and s not in exemptions)
@@ -3382,57 +3389,21 @@ def _skip_symbol(test_id: str, known_symbols: set[str]) -> str:
     return ""
 
 
-TEST_ID_ROW_PREFIX = "test:"
+def _golden_vectors_module():
+    """`tools/golden_vectors.py`, imported on use so the gate still runs without it present."""
+    from tools import golden_vectors
+    return golden_vectors
 
 
-def read_test_id_skip_rows(root: Path) -> tuple[dict[str, dict], list[str]]:
-    """Skip-register rows keyed by test id, for the skips no native symbol can name.
+def read_test_id_skip_rows(root: Path):
+    """The register's `test:<id>` rows. A delegating name, not a second parser.
 
-    Most skips name a native, and `_skip_symbol` finds it. Some cannot be named that way at all: a group
-    fixture covering several natives (`test_texture_modifier`), a parametrised id whose symbol is
-    snake-cased (`test_qvm_op_push_immediate[0-2]`), or an opt-in reality check that belongs to no single
-    body. Those are exactly the skips that were left unaccountable, so the register accepts a row that
-    names the **test id** instead, with the same requirement as a symbol row: it must carry a measured
-    cause, and a row without one is a register problem rather than an exemption.
-
-    Row shape, tab separated:
-
-        test:<test id><TAB>skipped<TAB>reason<TAB>cause
-
-    `<test id>` is the id as pytest reports it (`tests.<module>::<test>`), the same string the JUnit case
-    carries, because `test_id_register_problems` refuses a row whose id does not appear in the run.
+    The format is `tools/golden_vectors.py`'s, beside `read_debt_register` and `read_debt_entries`,
+    because two parsers over one file is how a row class ends up with two behaviours -- #174's
+    call-site patch fixed the reader that reported the problem and left the other one leaking a test
+    id into a symbol map. This name stays so the gate and the register tests read one shape.
     """
-    path = root / "tools" / "golden_vector_debt.txt"
-    rows: dict[str, dict] = {}
-    problems: list[str] = []
-    if not path.is_file():
-        return rows, problems
-    for number, raw in enumerate(path.read_text().splitlines(), start=1):
-        line = raw.strip()
-        if not line or line.startswith("#") or line.startswith("ceiling_"):
-            continue
-        parts = [item.strip() for item in raw.split("\t")]
-        if not parts or not parts[0].startswith(TEST_ID_ROW_PREFIX):
-            continue
-        where = f"tools/golden_vector_debt.txt:{number}"
-        test_id = parts[0][len(TEST_ID_ROW_PREFIX):].strip()
-        if not test_id:
-            problems.append(f"{where} names no test id")
-            continue
-        klass = parts[1] if len(parts) > 1 else ""
-        reason = parts[2] if len(parts) > 2 else ""
-        cause = parts[3] if len(parts) > 3 else ""
-        if klass != "skipped":
-            problems.append(f"{where} ({test_id}) must carry the class `skipped`, not {klass or 'nothing'}")
-            continue
-        if not cause:
-            problems.append(f"{where} ({test_id}) has no measured cause")
-            continue
-        if test_id in rows:
-            problems.append(f"{where} repeats {test_id}")
-            continue
-        rows[test_id] = {"class": "skipped", "reason": reason, "cause": cause, "line": number}
-    return rows, problems
+    return _golden_vectors_module().read_test_id_rows(root)
 
 
 def test_id_register_problems(root: Path, skipped_items: list[dict]) -> list[str]:
@@ -3442,7 +3413,7 @@ def test_id_register_problems(root: Path, skipped_items: list[dict]) -> list[str
     matches a case that *passed* the row is stale -- both would let a skip be hidden behind a row that
     looks accounted for, which is the fail-open direction this register exists to close.
     """
-    rows, problems = read_test_id_skip_rows(root)
+    rows, problems = _golden_vectors_module().read_test_id_rows(root)
     skipped_ids = {item.get("test") or "" for item in skipped_items}
     for test_id, row in sorted(rows.items()):
         if test_id not in skipped_ids:
@@ -3475,7 +3446,7 @@ def classify_skips(root: Path, skipped_items: list[dict]) -> dict[str, list[dict
         debt_entries = {}
     known_symbols = declared_names | set(debt_entries) | dispatch_meta_names(root)
     buckets: dict[str, list[dict]] = {"declared": [], "recorded": [], "unrecorded": []}
-    test_id_rows, _test_id_problems = read_test_id_skip_rows(root)
+    test_id_rows, _test_id_problems = _golden_vectors_module().read_test_id_rows(root)
     for item in skipped_items:
         reason = item.get("reason") or ""
         test_id = item.get("test") or ""
