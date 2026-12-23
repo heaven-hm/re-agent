@@ -3,7 +3,7 @@
  *
  * Name      : DateTime_Format
  * Module    : datetime
- * Signature : int DateTime_Format(const DateTime * dateTime, char * buf, int intValue, int intValue2, int intValue3, int intValue5)
+ * Signature : int DateTime_Format(const DateTime * date_time, char * text, int buffer_size, int include_date, int include_time, int include_milliseconds)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,131 +15,131 @@
  */
 #include "datetime.h"
 
-int DateTime_Format(const DateTime * dateTime, char * buf, int intValue, int intValue2, int intValue3, int intValue5)
+int DateTime_Format(const DateTime * date_time, char * text, int buffer_size, int include_date, int include_time, int include_milliseconds)
 {
-  uint32_t deltaTime = (uint32_t)igi_guest_addr((const void *)(dateTime));
-  char * buffer = (char *)igi_ptr((uintptr_t)(buf));
-  uint32_t size = (uint32_t)(intValue);
-  int32_t date = (int32_t)(intValue2);
-  int32_t time = (int32_t)(intValue3);
-  int32_t milliseconds = (int32_t)(intValue5);
-  char charValue1;
-  bool byteValue2;
-  uint32_t uintValue3;
-  int32_t intValue4;
-  uint32_t uintValue5;
-  int32_t intValue6;
-  char * charPtr7;
-  char * charPtr8;
-  char * charPtr9;
+  uint32_t date_address = (uint32_t)igi_guest_addr((const void *)(date_time));
+  char * write_cursor = (char *)igi_ptr((uintptr_t)(text));
+  uint32_t capacity = (uint32_t)(buffer_size);
+  int32_t date_field = (int32_t)(include_date);
+  int32_t time_field = (int32_t)(include_time);
+  int32_t millisecond_field = (int32_t)(include_milliseconds);
+  char copied_byte;
+  bool has_time_part;
+  uint32_t copy_length;
+  int32_t written;
+  uint32_t word_count;
+  int32_t total_length;
+  char * copy_from;
+  char * copy_to;
+  char * copy_scan;
 
-  intValue6 = 0;
-  *buffer = '\0';
-  if ((time == 0) && (milliseconds == 0)) {
-    byteValue2 = false;
+  total_length = 0;
+  *write_cursor = '\0';
+  if ((time_field == 0) && (millisecond_field == 0)) {
+    has_time_part = false;
   }
   else {
-    byteValue2 = true;
+    has_time_part = true;
   }
-  if (date != 0) {
-    intValue6 = DateTime_FormatDate(deltaTime,buffer,size);
-    if (byteValue2) {
-      uintValue3 = 0xffffffff;
-      charPtr7 = &globalData_0054f730;
+  if (date_field != 0) {
+    total_length = DateTime_FormatDate(date_address,write_cursor,capacity);
+    if (has_time_part) {
+      copy_length = 0xffffffff;
+      copy_from = &globalData_0054f730;
       do {
-        charPtr9 = charPtr7;
-        if (uintValue3 == 0) break;
-        uintValue3 = uintValue3 - 1;
-        charPtr9 = charPtr7 + 1;
-        charValue1 = *charPtr7;
-        charPtr7 = charPtr9;
-      } while (charValue1 != '\0');
-      uintValue3 = ~uintValue3;
-      intValue4 = -1;
-      charPtr7 = buffer;
+        copy_scan = copy_from;
+        if (copy_length == 0) break;
+        copy_length = copy_length - 1;
+        copy_scan = copy_from + 1;
+        copied_byte = *copy_from;
+        copy_from = copy_scan;
+      } while (copied_byte != '\0');
+      copy_length = ~copy_length;
+      written = -1;
+      copy_from = write_cursor;
       do {
-        charPtr8 = charPtr7;
-        if (intValue4 == 0) break;
-        intValue4 = intValue4 + -1;
-        charPtr8 = charPtr7 + 1;
-        charValue1 = *charPtr7;
-        charPtr7 = charPtr8;
-      } while (charValue1 != '\0');
-      charPtr7 = charPtr9 - uintValue3;
-      charPtr9 = charPtr8 + -1;
-      for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
-        *(uint32_t *)charPtr9 = *(uint32_t *)charPtr7;
-        charPtr7 = charPtr7 + 4;
-        charPtr9 = charPtr9 + 4;
+        copy_to = copy_from;
+        if (written == 0) break;
+        written = written + -1;
+        copy_to = copy_from + 1;
+        copied_byte = *copy_from;
+        copy_from = copy_to;
+      } while (copied_byte != '\0');
+      copy_from = copy_scan - copy_length;
+      copy_scan = copy_to + -1;
+      for (word_count = copy_length >> 2; word_count != 0; word_count = word_count - 1) {
+        *(uint32_t *)copy_scan = *(uint32_t *)copy_from;
+        copy_from = copy_from + 4;
+        copy_scan = copy_scan + 4;
       }
-      intValue6 = intValue6 + 1;
-      for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-        *charPtr9 = *charPtr7;
-        charPtr7 = charPtr7 + 1;
-        charPtr9 = charPtr9 + 1;
+      total_length = total_length + 1;
+      for (copy_length = copy_length & 3; copy_length != 0; copy_length = copy_length - 1) {
+        *copy_scan = *copy_from;
+        copy_from = copy_from + 1;
+        copy_scan = copy_scan + 1;
       }
     }
-    uintValue3 = 0xffffffff;
-    charPtr7 = buffer;
+    copy_length = 0xffffffff;
+    copy_from = write_cursor;
     do {
-      if (uintValue3 == 0) break;
-      uintValue3 = uintValue3 - 1;
-      charValue1 = *charPtr7;
-      charPtr7 = charPtr7 + 1;
-    } while (charValue1 != '\0');
-    buffer = buffer + (~uintValue3 - 1);
-    intValue4 = DateTime_FormatTime(deltaTime,buffer,size);
-    intValue6 = intValue6 + intValue4;
-    if (milliseconds != 0) {
-      uintValue3 = 0xffffffff;
-      charPtr7 = &globalData_0054f730;
+      if (copy_length == 0) break;
+      copy_length = copy_length - 1;
+      copied_byte = *copy_from;
+      copy_from = copy_from + 1;
+    } while (copied_byte != '\0');
+    write_cursor = write_cursor + (~copy_length - 1);
+    written = DateTime_FormatTime(date_address,write_cursor,capacity);
+    total_length = total_length + written;
+    if (millisecond_field != 0) {
+      copy_length = 0xffffffff;
+      copy_from = &globalData_0054f730;
       do {
-        charPtr9 = charPtr7;
-        if (uintValue3 == 0) break;
-        uintValue3 = uintValue3 - 1;
-        charPtr9 = charPtr7 + 1;
-        charValue1 = *charPtr7;
-        charPtr7 = charPtr9;
-      } while (charValue1 != '\0');
-      uintValue3 = ~uintValue3;
-      intValue4 = -1;
-      charPtr7 = buffer;
+        copy_scan = copy_from;
+        if (copy_length == 0) break;
+        copy_length = copy_length - 1;
+        copy_scan = copy_from + 1;
+        copied_byte = *copy_from;
+        copy_from = copy_scan;
+      } while (copied_byte != '\0');
+      copy_length = ~copy_length;
+      written = -1;
+      copy_from = write_cursor;
       do {
-        charPtr8 = charPtr7;
-        if (intValue4 == 0) break;
-        intValue4 = intValue4 + -1;
-        charPtr8 = charPtr7 + 1;
-        charValue1 = *charPtr7;
-        charPtr7 = charPtr8;
-      } while (charValue1 != '\0');
-      charPtr7 = charPtr9 - uintValue3;
-      charPtr9 = charPtr8 + -1;
-      for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
-        *(uint32_t *)charPtr9 = *(uint32_t *)charPtr7;
-        charPtr7 = charPtr7 + 4;
-        charPtr9 = charPtr9 + 4;
+        copy_to = copy_from;
+        if (written == 0) break;
+        written = written + -1;
+        copy_to = copy_from + 1;
+        copied_byte = *copy_from;
+        copy_from = copy_to;
+      } while (copied_byte != '\0');
+      copy_from = copy_scan - copy_length;
+      copy_scan = copy_to + -1;
+      for (word_count = copy_length >> 2; word_count != 0; word_count = word_count - 1) {
+        *(uint32_t *)copy_scan = *(uint32_t *)copy_from;
+        copy_from = copy_from + 4;
+        copy_scan = copy_scan + 4;
       }
-      intValue6 = intValue6 + 1;
-      for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-        *charPtr9 = *charPtr7;
-        charPtr7 = charPtr7 + 1;
-        charPtr9 = charPtr9 + 1;
+      total_length = total_length + 1;
+      for (copy_length = copy_length & 3; copy_length != 0; copy_length = copy_length - 1) {
+        *copy_scan = *copy_from;
+        copy_from = copy_from + 1;
+        copy_scan = copy_scan + 1;
       }
     }
-    uintValue3 = 0xffffffff;
-    charPtr7 = buffer;
+    copy_length = 0xffffffff;
+    copy_from = write_cursor;
     do {
-      if (uintValue3 == 0) break;
-      uintValue3 = uintValue3 - 1;
-      charValue1 = *charPtr7;
-      charPtr7 = charPtr7 + 1;
-    } while (charValue1 != '\0');
-    buffer = buffer + (~uintValue3 - 1);
+      if (copy_length == 0) break;
+      copy_length = copy_length - 1;
+      copied_byte = *copy_from;
+      copy_from = copy_from + 1;
+    } while (copied_byte != '\0');
+    write_cursor = write_cursor + (~copy_length - 1);
   }
-  if (milliseconds != 0) {
-    intValue4 = DateTime_FormatMs(deltaTime,buffer,size);
-    intValue6 = intValue6 + intValue4;
+  if (millisecond_field != 0) {
+    written = DateTime_FormatMs(date_address,write_cursor,capacity);
+    total_length = total_length + written;
   }
-  return (int)(intValue6);
+  return (int)(total_length);
 
 }
