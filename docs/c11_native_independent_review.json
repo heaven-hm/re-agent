@@ -185787,7 +185787,7 @@
    "precedent": "For a function that cannot be called in isolation, transcription plus isolated instruction evidence is BLOCKED, never VERIFIED; the end-to-end observation is integration status, and a failed boot with a named fault is a valid record of progress and an invalid claim of verification. UNBLOCK CONDITION (current): AppContext_SetActive 0x0048F140 given a native implementation that models the guest code pointer at 0x005C8C18 with its context at 0x005C8C1C, after which the setup path can be compared region by region and the mode=native boot re-run. The Game_DataSymbolLoad condition in the first version of this record is cleared - that fault no longer occurs - so this record is not a resting place for a hard function: it names the refusal that happens now.",
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "develop",
+    "review_commit": "2e8c03b48",
     "reviewed_at": "",
     "test_node": "tests/native/test_AppMain_WinMain.py (4 cases) + tests/test_x87_pair_appmain_winmain.py (46 cases)",
     "source_inspected": true,
