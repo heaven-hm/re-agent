@@ -28,3 +28,4 @@
 # from here.
 AppMain_WinMain	0x0048F530	entry point cannot be replayed in isolation; proven by instruction-scope harness tests/test_x87_pair_appmain_winmain.py (46 cases) plus per-region instruction equivalence
 AppMain_ParseCmdLineArgs	0x0048F360	not an active native: still refused at safety/indirect-call (a callback reached as (*param2)(...)), so no C11 body exists for a recorded vector to replay; the record is owed with the stdcall/guest-call model, not before it
+File_FindLoaded	0x004B1A90	no vector can be recorded yet: the recorder (tools/record_golden_vectors.py:176-181) writes only when a fixture passes mem=, and this fixture seeds through a setup callback, so the seeded memory is invisible to it. The differential test exists (tests/native/test_File_FindLoaded.py); the vector awaits a recorder that snapshots post-setup memory
