@@ -1,0 +1,579 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Lexer_IsNumber_digits-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "31323300"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b78574b641eb7182a85a68bda926c16253ead96d9799699604a7088744575812",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "31323300"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_IsNumber:0",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_digits"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_IsNumber_letters-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "61626300"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "11398e18ef9afa11a30731267cc9b13dc3872c07e254a1edc2e53df5e1a62b41",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "61626300"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_IsNumber:1",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_letters"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_IsNumber_dollar_prefix-2",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "243400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0d4b7f5992adce87973474e7f0b99adcdff23a1a41fd8d4059b8100c7af0cc8c",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "243400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_IsNumber:2",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_dollar_prefix"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_IsNumber_hex_prefix-3",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "3078316600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fccaee7265e59ef4ae5c44d85c5e00157e91cf2ea6718f414e40416ddb8bda69",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "3078316600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_IsNumber:3",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_hex_prefix"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_IsNumber_second_byte_x_any_first_byte-4",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "615800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cd47e3307c4c69d988a46bce52062f794d3c0707ac25ae65f2a75f16d20d8801",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "615800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_IsNumber:4",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_second_byte_x_any_first_byte"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_IsNumber_lowercase_x_needs_a_leading_zero-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "617800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ddb8875e85d3ba17d18f385055e7f36217387ddd9e7b881863f0451b0771817b",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "617800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_IsNumber:5",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_lowercase_x_needs_a_leading_zero"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_IsNumber_second_byte_not_x_is_not_a_number-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "615100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b3b61ef284de0042325557fc622251b4e119b67fe3f79d71ef33ab730f2f9c58",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "615100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_IsNumber:6",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_second_byte_not_x_is_not_a_number"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_IsNumber_dollar_prefix_accepts_f_and_rejects_g-7",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "246600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4194c4324febdf257d2bce023349d35a0b0951c7622a421c61562b1007082f50",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "246600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_IsNumber:7",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_dollar_prefix_accepts_f_and_rejects_g"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_IsNumber_dollar_prefix_accepts_f_and_rejects_g-8",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "246700"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "41042d7dd9a6a7ceed99dc33438487608b2a18a66d59c83193d534656f2b6f01",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "246700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_IsNumber:8",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_dollar_prefix_accepts_f_and_rejects_g"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_IsNumber_dollar_prefix_accepts_f_and_rejects_g-9",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "244600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2c29f48ac3a02f34ae137cf046cbe35ee336ea02a1d5880f92c2bcfcee30ee21",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "244600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_IsNumber:9",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_dollar_prefix_accepts_f_and_rejects_g"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_IsNumber_dollar_prefix_accepts_f_and_rejects_g-10",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "244700"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d051f3ea68228e8f49fbbe5d3c2bb141633cf2b526010a2848c71c07d81a8086",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "244700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_IsNumber:10",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_dollar_prefix_accepts_f_and_rejects_g"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "4c0fb5a5f7053fd8049bbb62fefb761be4ac9b6266efa2c68494ff621d611a73",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-23T12:41:30Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "87461df1ecc89687a73a8555396962c826c84bd78ebc97b60245653ea12a3b38",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@614286241"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4981104,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "script",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/Lexer_IsNumber.c",
+  "symbol": "Lexer_IsNumber"
+ }
+}

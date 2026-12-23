@@ -17,22 +17,26 @@
 
 int Lexer_IsNumber(Token * token)
 {
-  int32_t tok = (int32_t)igi_guest_addr((const void *)(token));
-  char charValue1;
-  char charValue2;
-  char * charPtr3;
+  rt_native_method_enter(0x004C0170u, "Lexer_IsNumber", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(token)));
+  int32_t token_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((token)))));
+  char first_byte;
+  char second_byte;
+  char * token_text;
 
-  charPtr3 = *((char **)igi_ptr((uintptr_t)((tok + 0x14))));
-  charValue1 = *charPtr3;
-  if (('/' < charValue1) && (charValue1 < ':')) {
+  /* The token struct holds its text as a 32-bit guest address at +0x14. */
+  token_text = (char *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((token_address + 0x14))))));
+
+  /* narrowed from a host-width read of the guest slot: the slot holds a 32-bit guest address, not a host pointer */
+  first_byte = *token_text;
+  if (('/' < first_byte) && (first_byte < ':')) {
     return (int)(1);
   }
-  if ((charValue1 == '$') &&
-     ((((charValue2 = charPtr3[1], '/' < charValue2 && (charValue2 < ':')) || (('`' < charValue2 && (charValue2 < 'g')))) ||
-      (('@' < charValue2 && (charValue2 < 'G')))))) {
+  if ((first_byte == '$') &&
+     ((((second_byte = token_text[1], '/' < second_byte && (second_byte < ':')) || (('`' < second_byte && (second_byte < 'g')))) ||
+      (('@' < second_byte && (second_byte < 'G')))))) {
     return (int)(1);
   }
-  if (((charValue1 == '0') && (charPtr3[1] == 'x')) || (charPtr3[1] == 'X')) {
+  if (((first_byte == '0') && (token_text[1] == 'x')) || (token_text[1] == 'X')) {
     return (int)(1);
   }
   return (int)(0);

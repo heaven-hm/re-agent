@@ -1,0 +1,357 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Game_GetPlayer_first_slot-0",
+   "expected": {
+    "eax": 42,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534528,
+      "bytes": "0001b000000000000401b000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534596,
+      "bytes": "efbeadde"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "59b6d3e26caafc407d002ea49bdf643441b69e2b386b07df36beeac4b2c2a48f",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534528,
+      "bytes": "0001b000000000000401b000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534596,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetPlayer:0",
+    "test_node": "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_first_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_GetPlayer_empty_slot-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534528,
+      "bytes": "0001b000000000000401b000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534596,
+      "bytes": "efbeadde"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e2b13af6d81fcfc0eb7cf27a5f63d021ba29ce4a9e58426375e465851b3ddb7b",
+   "inputs": {
+    "args": [
+     1
+    ],
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534528,
+      "bytes": "0001b000000000000401b000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534596,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetPlayer:1",
+    "test_node": "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_empty_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_GetPlayer_third_slot-2",
+   "expected": {
+    "eax": 3735928559,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534528,
+      "bytes": "0001b000000000000401b000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534596,
+      "bytes": "efbeadde"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4f37a0fb81d1ed68add40b8130d1093d0e0f9048e718ff686936f1f643bf16f9",
+   "inputs": {
+    "args": [
+     2
+    ],
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534528,
+      "bytes": "0001b000000000000401b000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534596,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetPlayer:2",
+    "test_node": "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_third_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_GetPlayer_slot_stride-3",
+   "expected": {
+    "eax": 42,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534528,
+      "bytes": "0001b000000000000401b000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534596,
+      "bytes": "efbeadde"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "59b6d3e26caafc407d002ea49bdf643441b69e2b386b07df36beeac4b2c2a48f",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534528,
+      "bytes": "0001b000000000000401b000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534596,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetPlayer:3",
+    "test_node": "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_slot_stride"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_GetPlayer_slot_stride-4",
+   "expected": {
+    "eax": 3735928559,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534528,
+      "bytes": "0001b000000000000401b000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534596,
+      "bytes": "efbeadde"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4f37a0fb81d1ed68add40b8130d1093d0e0f9048e718ff686936f1f643bf16f9",
+   "inputs": {
+    "args": [
+     2
+    ],
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534528,
+      "bytes": "0001b000000000000401b000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534596,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetPlayer:4",
+    "test_node": "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_slot_stride"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "826eae9abd4728348941e8b0ae76b869556ca5d2103089fe571f5713b65cbeaf",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-23T12:41:28Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "87461df1ecc89687a73a8555396962c826c84bd78ebc97b60245653ea12a3b38",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@614286241"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4287088,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/Game_GetPlayer.c",
+  "symbol": "Game_GetPlayer"
+ }
+}
