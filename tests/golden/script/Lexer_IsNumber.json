@@ -549,19 +549,119 @@
     "esi": "the harness did not report the stack delta and callee-saved registers for this call",
     "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
    }
+  },
+  {
+   "case_id": "test_Lexer_IsNumber_digit_range_upper_bound-11",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "3a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ab94692845e2ab1558af8d98531fb33134aac566424e917c8a5e07dc1f19ea3d",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "3a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_IsNumber:11",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_digit_range_upper_bound"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_IsNumber_digit_range_lower_bound-12",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "2f00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3db078a80ae666285186b3f9b360c5eca1378e266b77be6716bb548351365612",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000001b0000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "2f00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_IsNumber:12",
+    "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_digit_range_lower_bound"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
   }
  ],
- "content_hash": "4c0fb5a5f7053fd8049bbb62fefb761be4ac9b6266efa2c68494ff621d611a73",
+ "content_hash": "e603376348f9ff850e940e95a0be9d3aa722dea2350b432bd814472597d479b8",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-23T12:41:30Z",
+  "at": "2026-12-23T16:32:53Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-  "igi1_sha256": "87461df1ecc89687a73a8555396962c826c84bd78ebc97b60245653ea12a3b38",
+  "igi1_sha256": "ac2a11295c615eced1f5759f5ae2292112e1e2d6c6d2c8fc7b780a3b3fe55c04",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
-  "tree": "HEAD@614286241"
+  "tree": "HEAD@0c519aeaa"
  },
  "schema": "igi-golden-vector/1",
  "target": {
