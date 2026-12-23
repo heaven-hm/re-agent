@@ -212,3 +212,30 @@ def test_without_a_build_the_hooks_count_is_used_and_labelled(tmp_path, gate):
     assert coverage["denominator"].startswith("activation hooks")
     assert coverage["hooks_at_head"] == 2
     assert coverage["hooks_only"] == []
+
+
+def test_an_exemption_without_a_reason_fails(tmp_path, gate):
+    """A bare symbol is not an exemption: the register has to say why a vector cannot exist."""
+    root = _repo(tmp_path)
+    _touch(root, TOUCHED, "sound", TOUCHED_ADDR)
+    (root / "tools").mkdir(exist_ok=True)
+    (root / "tools" / "golden_vector_debt.txt").write_text(f"{TOUCHED}\t0x{TOUCHED_ADDR:08X}\t\n")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "bare exemption")
+    check = gate.check_golden_vectors(root, "HEAD~2")
+    assert check["status"] == gate.FAIL, check["detail"]
+    assert "with no reason" in check["detail"]
+
+
+def test_an_exemption_prints_its_reason(tmp_path, gate):
+    root = _repo(tmp_path)
+    _touch(root, TOUCHED, "sound", TOUCHED_ADDR)
+    (root / "tools").mkdir(exist_ok=True)
+    (root / "tools" / "golden_vector_debt.txt").write_text(
+        f"{TOUCHED}\t0x{TOUCHED_ADDR:08X}\tentry point cannot be replayed in isolation\n"
+    )
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "reasoned exemption")
+    check = gate.check_golden_vectors(root, "HEAD~2")
+    assert check["status"] == gate.PASS, check["detail"]
+    assert "entry point cannot be replayed in isolation" in check["detail"]

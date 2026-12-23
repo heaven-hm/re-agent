@@ -1653,8 +1653,21 @@ def check_golden_vectors(root: Path, base_ref: str | None):
 
     corpus = golden_vectors.load_vectors(root)
     _ceilings, exemptions = golden_vectors.read_debt_register(root)
+    exempted_touched: dict[str, str] = {}
     for name in touched:
-        if name in corpus.vectors or name in exemptions:
+        if name in corpus.vectors:
+            continue
+        if name in exemptions:
+            reason = (exemptions[name] or "").strip()
+            if not reason:
+                failures.append(
+                    f"{name} is exempted in {golden_vectors.DEBT_REGISTER} with no reason. An "
+                    "exemption is a claim about why a vector cannot exist, so a bare symbol is "
+                    "not an exemption: state the mechanism (entry point not replayable in "
+                    "isolation, fixture faults before any comparison, and so on) or record a vector"
+                )
+            else:
+                exempted_touched[name] = reason
             continue
         failures.append(
             f"{name} is new, changed or newly active in this diff and has no committed golden "
@@ -1681,6 +1694,11 @@ def check_golden_vectors(root: Path, base_ref: str | None):
 
     ceiling_note = (f"ceiling {ceiling} may only fall" if ceiling is not None
                     else "no ceiling declared yet, so the backlog is reported and not enforced")
+    exempt_note = ""
+    if exempted_touched:
+        exempt_note = "; exempted by register: " + "; ".join(
+            f"{name} ({reason})" for name, reason in sorted(exempted_touched.items())
+        )
     hooks_note = ""
     if coverage.get("hooks_only"):
         hooks_note = (
@@ -1694,6 +1712,7 @@ def check_golden_vectors(root: Path, base_ref: str | None):
             f"{coverage.get('with_vector')} of {coverage.get('active')} active native(s) "
             f"({coverage.get('denominator')}) carry a replayable retail vector; {len(touched)} "
             f"touched by this diff, all covered; {missing_count} still in debt ({ceiling_note})"
+            + exempt_note
             + hooks_note
         ),
         evidence=evidence,
