@@ -1,32 +1,40 @@
 {
  "schema": 1,
- "rule": "guest-read-width",
- "branch": "feat/reverse-mistake-guard",
- "activating": false,
- "measured_with": "cmake configure on a from-scratch build at origin/develop b0943ca8b, twice: once with the rule enabled and once with body_reads_through_pointer_to_pointer forced to return None. The active set is the meta rows of build/gen/src_dispatch.c ({ 0xADDRu, \"module\", \"Name\", mask, nargs, flag }), not the wrapper or deferred tables, because a measurement taken from the wrong table reports rejected natives as active.",
+ "rule": "takes-func-ptr (comment and string stripping)",
+ "branch": "fix/takes-func-ptr-comments",
+ "activating": true,
+ "measured_with": "cmake configure on a from-scratch build at origin/develop b7326d2c9, twice: once with the token scan reading the raw body and once with comments and string literals stripped first. The active set is the meta rows of build/gen/src_dispatch.c.",
  "measurement": {
-  "commit": "b0943ca8b",
-  "active_with_the_rule": 1694,
-  "active_without_the_rule": 1694,
-  "delta": 0,
-  "natives_rejected_by_this_rule": 42,
-  "of_those_active_without_it": 0,
-  "conclusion": "activates nothing and deactivates nothing; the rule only prevents a new body of this shape from going live"
+  "commit": "b7326d2c9",
+  "active_before": 1694,
+  "active_after": 1695,
+  "delta": 1,
+  "takes_func_ptr_rejections_before": 45,
+  "takes_func_ptr_rejections_after": 44,
+  "conclusion": "one native was rejected only because a comment named another function; with comments stripped it is eligible and active. The 44 that remain name a function in code without calling it -- genuine function-pointer uses."
  },
  "measurements": [
   {
-   "run": "rule enabled",
-   "command": "cmake -S . -B build -DIGI_EXE=$HOME/Downloads/IGI/IGI.EXE; count meta rows in build/gen/src_dispatch.c",
+   "run": "raw token scan",
    "active": 1694,
-   "rejected_by_this_rule": 42
+   "takes_func_ptr_rejections": 45,
+   "note": "Expr_IsUnary rejected with evidence token Expr_Precedence, which appears only in a comment"
   },
   {
-   "run": "rule disabled (detector forced to return None)",
-   "command": "same, after patching the detector",
-   "active": 1694,
-   "rejected_by_this_rule": 0
+   "run": "comments and strings stripped",
+   "active": 1695,
+   "takes_func_ptr_rejections": 44,
+   "note": "Expr_IsUnary active; its dedicated test tests/native/test_Expr_IsUnary.py already exists and sweeps opcodes 0..0x40 plus 0x7FFFFFFF/0x80000000/0xFFFFFFFF"
   }
  ],
- "records": {},
+ "records": {
+  "Expr_IsUnary": {
+   "address": "0x004BA340",
+   "reason": "takes-func-ptr",
+   "rule": "a comment naming another function read as taking its address",
+   "measured": "activated by this rule change only: 1694 -> 1695 active, and 45 -> 44 takes-func-ptr rejections, measured twice from scratch at b7326d2c9",
+   "test": "tests/native/test_Expr_IsUnary.py"
+  }
+ },
  "rejected_by_this_rule": []
 }
