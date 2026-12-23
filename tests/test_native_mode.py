@@ -152,14 +152,19 @@ def test_native_mode_boot_terminates_with_diagnostic(tmp_path: Path) -> None:
                           cwd=tmp_path, env=env, capture_output=True, text=True,
                           timeout=30)
     assert proc.returncode == 1, proc.stderr
-    # The native-only CRT entry refuses an unregistered target before dispatch.
-    assert ("native mode: cannot execute AppMain_WinMain @ 0048F530 "
-            "(caller FDFDFD00): no registered native C11 implementation") in proc.stderr
+    # Re-measured at develop 2e8c03b48: the boot now runs AppMain_WinMain and
+    # AppContext_SetActive as C11 natives and refuses the next unregistered callee,
+    # AppContext_SetCountry @ 0x0048F300. The message says "no registered native
+    # implementation" -- without the "C11" the earlier frontier carried.
+    assert ("native mode: cannot execute AppContext_SetCountry @ 0048F300 "
+            "(caller FDFDFD00): no registered native implementation") in proc.stderr
     assert "FATAL: native mode:" in proc.stderr
     assert ("cannot execute Crt_WinMainStartup @ 004A50F5") not in proc.stderr
-    # Strict-native policy: no guest x86 dispatch and no C11 native call ran
-    # before the blocker. (The CRT bootstrap itself is host code.)
+    # Strict-native policy: nothing was *executed* as guest x86 before the blocker. The
+    # dispatcher does log the refusal itself as `-> guest x86 (unregistered)`, which is a
+    # record of declining to dispatch, so only an executed guest call is forbidden here.
     assert "native execution policy: strict (guest game code forbidden)" in proc.stderr
     assert "guest x86 call" not in proc.stderr
-    assert "-> guest x86" not in proc.stderr
-    assert "src C11 execution summary: 0 calls" in proc.stderr
+    assert "-> guest x86" not in proc.stderr.replace("-> guest x86 (unregistered)", "")
+    # Measured: the entry point and the window-class setup are one C11 call at this head.
+    assert "src C11 execution summary: 1 calls" in proc.stderr
