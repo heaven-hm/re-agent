@@ -502,6 +502,35 @@ def test_ceiling_above_its_own_rows_fails(tmp_path):
     assert "1 debt row(s)" in check["detail"]
 
 
+def test_a_test_id_row_is_validated_even_when_the_run_skips_nothing(tmp_path):
+    """The run with no skips is where a stale id row would otherwise be invisible.
+
+    The skip accounting only executes when something was skipped, so a row keyed by a test id used
+    to be validated only on runs that already had skips -- a stale row naming a case that now passes
+    sailed through the very run that proves it stale. The register is validated on every run now.
+    """
+    man = build_root(tmp_path)
+    register = tmp_path / "tools" / "golden_vector_debt.txt"
+    register.write_text(
+        "# hermetic register\n"
+        "test:tests.test_gate_probe::test_probe_passes\tskipped\tprobe reason\tprobe cause measured\n"
+    )
+    probe = tmp_path / "tests" / "test_gate_probe.py"
+    probe.parent.mkdir(parents=True, exist_ok=True)
+    probe.write_text("def test_probe_passes():\n    assert True\n")
+
+    proc, data = run_cli(
+        tmp_path, "--pytest-targets", str(probe),
+        "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD", "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    check = find_check(data, "differential")
+    assert check["status"] == "FAIL"
+    assert "test_gate_probe::test_probe_passes" in check["detail"]
+    assert "no skipped case with that id" in check["detail"]
+
+
 def test_stale_active_test_row_fails(tmp_path):
     """A row for a native that has since gained a test would mask a future regression."""
     man = build_root(tmp_path)
