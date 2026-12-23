@@ -164,3 +164,28 @@ def test_the_verdict_passes_only_when_every_skip_carries_a_cause(gate, tmp_path)
     assert "1 declared, 1 recorded, 0 unrecorded" in check["detail"]
     # The two skipped tests are still not counted as verified: the verdict says so in the same breath.
     assert check["evidence"]["passed"] == 2
+
+
+def test_the_unrecorded_class_is_grouped_by_what_its_reasons_say(gate):
+    unrecorded = [
+        {"test": "a", "reason": "igi1 faulted on synthetic input: signal_10"},
+        {"test": "b", "reason": "igi1 faulted on synthetic input: signal_6"},
+        {"test": "c", "reason": "Unicorn oracle: FAULT Invalid memory read"},
+        {"test": "d", "reason": "reality check is opt-in: set IGI_HANG_REALITY=1 to run it"},
+        {"test": "e", "reason": "something nobody has classified yet"},
+    ]
+
+    breakdown = gate.skip_cause_breakdown(unrecorded)
+
+    assert breakdown == [
+        ("our bodies faulting on synthetic input", 2),
+        ("the fixture is opt-in", 1),
+        ("the oracle refused the call", 1),
+        ("unclassified", 1),
+    ]
+    verdict, sentence = gate.skip_verdict(
+        {"declared": 62, "recorded": 0, "unrecorded": 5}, breakdown)
+    assert verdict is False
+    # The sentence has to be liftable into a release note as-is, with the body-fault split visible.
+    assert sentence == ("62 declared, 0 recorded, 5 unrecorded (2 our bodies faulting on synthetic input, "
+                        "1 the fixture is opt-in, 1 the oracle refused the call, 1 unclassified)")
