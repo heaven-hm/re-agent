@@ -249,43 +249,74 @@ def kuna_rows() -> dict[int, dict]:
     return rows
 
 
-def golden_vector(native: dict) -> dict:
-    """Source 1. PROJ-5's ``tools.golden_vectors`` is authoritative when present."""
-    path = GOLDEN_DIR / native["module"] / f"{native['name']}.json"
-    if not path.is_file():
-        return {"state": "absent", "detail": "no golden vector", "path": str(path.relative_to(ROOT))}
-    rel = str(path.relative_to(ROOT))
+_golden_cache: dict[str, object] = {}
+
+
+def _golden_context():
+    """The golden-vector lane's own loader and validator, when the tree carries them."""
     try:
-        doc = json.loads(path.read_text())
+        from tools import golden_vectors
+    except Exception:
+        return None
+    return golden_vectors
+
+
+def golden_vector(native: dict, active_names: set[str]) -> dict:
+    """Source 1, read through the golden-vector lane's validator.
+
+    The corpus keeps its own register and its own validity rules (content hash,
+    executable pin, live address, declared non-terminating natives), so this is a
+    read-through rather than a second opinion: a vector the lane would reject is
+    not evidence here either.
+    """
+    path = GOLDEN_DIR / native["module"] / f"{native['name']}.json"
+    rel = str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+    library = _golden_context()
+    if library is not None:
+        cache_key = str(ROOT)
+        if cache_key not in _golden_cache:
+            _golden_cache[cache_key] = library.load_vectors(ROOT)
+        corpus = _golden_cache[cache_key]
+        vector = corpus.vectors.get(native["name"])
+        if vector is None:
+            return {"state": "absent", "detail": "no golden vector", "path": rel}
+        try:
+            problems = library.validate_vector(
+                vector,
+                library.read_symbol_addresses(ROOT),
+                active_names,
+                library.read_declared_non_terminating(ROOT),
+            )
+        except Exception as exc:  # pragma: no cover - a lane-side change, reported not swallowed
+            return {"state": "unverifiable", "detail": f"validator failed: {exc}",
+                    "path": rel, "validator": "tools.golden_vectors"}
+        if problems:
+            reasons = "; ".join(str(problem) for problem in problems[:3])
+            moved = any(getattr(problem, "kind", "") in ("address", "pin")
+                        for problem in problems)
+            return {"state": "stale" if moved else "unverifiable", "detail": reasons,
+                    "path": rel, "validator": "tools.golden_vectors", "body_sha256": None}
+        return {"state": "present", "detail": f"{len(vector.cases)} case(s)",
+                "path": rel, "validator": "tools.golden_vectors", "body_sha256": None}
+
+    if not path.is_file():
+        return {"state": "absent", "detail": "no golden vector", "path": rel}
+    try:
+        document = json.loads(path.read_text())
     except (OSError, json.JSONDecodeError) as exc:
         return {"state": "unverifiable", "detail": f"unreadable: {exc}", "path": rel}
-    target = doc.get("target") or {}
-    recorded = doc.get("recorded") or {}
-    if doc.get("schema") != "igi-golden-vector/1":
-        return {"state": "unverifiable", "detail": f"schema {doc.get('schema')!r}", "path": rel}
+    target = document.get("target") or {}
+    recorded = document.get("recorded") or {}
+    if document.get("schema") != "igi-golden-vector/1":
+        return {"state": "unverifiable", "detail": f"schema {document.get('schema')!r}", "path": rel}
     if recorded.get("exe_sha256") != RETAIL_SHA256:
         return {"state": "stale", "detail": "recorded a different executable", "path": rel}
     if target.get("symbol") != native["name"] or target.get("address") != native["addr"]:
         return {"state": "stale", "detail": "target address/symbol moved", "path": rel}
-    try:
-        from tools.golden_vectors import is_stale, validate  # type: ignore
-
-        problems = validate(doc)
-        if problems:
-            return {"state": "unverifiable", "detail": "; ".join(problems[:3]), "path": rel,
-                    "validator": "tools.golden_vectors"}
-        stale = is_stale(doc, ROOT)
-        if stale:
-            return {"state": "stale", "detail": stale, "path": rel, "validator": "tools.golden_vectors"}
-    except Exception:
-        if not doc.get("cases"):
-            return {"state": "unverifiable", "detail": "no cases", "path": rel}
-        if not isinstance(doc.get("content_hash"), str) or len(doc["content_hash"]) != 64:
-            return {"state": "unverifiable", "detail": "no content hash", "path": rel}
-        return {"state": "present", "detail": "structural checks only",
-                "path": rel, "validator": "structural", "body_sha256": None}
-    return {"state": "present", "detail": "", "path": rel,
-            "validator": "tools.golden_vectors", "body_sha256": None}
+    if not document.get("cases"):
+        return {"state": "unverifiable", "detail": "no cases", "path": rel}
+    return {"state": "present", "detail": "structural checks only", "path": rel,
+            "validator": "structural", "body_sha256": None}
 
 
 def from_artifact(kind: str, native: dict, *, score_source: bool = False) -> dict:
@@ -374,12 +405,13 @@ def active_set_identity(active_path: Path, count: int) -> dict:
 
 def build_bundle(natives: list[dict], active_path: Path | None = None) -> dict:
     rows = kuna_rows()
+    active_names = {native["name"] for native in natives}
     out: dict[str, dict] = {}
     counts = {source: {state: 0 for state in ("present", "absent", "stale", "unverifiable")}
               for source in SOURCES}
     for native in natives:
         sources = {
-            "unicorn": golden_vector(native),
+            "unicorn": golden_vector(native, active_names),
             "kuna": kuna_source(native, rows),
             "r2": from_artifact("r2", native),
             "cfgdiff": from_artifact("cfgdiff", native, score_source=True),

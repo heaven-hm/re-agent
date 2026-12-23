@@ -24,7 +24,10 @@ evidence/
 The two sources with no directory here are read where they already live:
 
 - **unicorn** — `tests/golden/<module>/<Symbol>.json`, schema `igi-golden-vector/1`,
-  owned by the golden-vector recorder (PROJ-5).
+  owned by the golden-vector recorder. The bundle reads it *through* that lane's own
+  validator (`tools/golden_vectors.validate_vector`), so a vector the lane would reject
+  — tampered content hash, wrong executable pin, moved address, a case that recorded no
+  comparison — is not evidence here either.
 - **kuna** — `tools/kuna_evidence.json`, the committed import of the Kuna export's
   `index.jsonl` (`retail_functions`, 5,720 rows), written by
   `tools/import_kuna_evidence.py`.
