@@ -1527,23 +1527,56 @@ def _collected_test_ids(root: Path, test_path: Path):
     return ids, ""
 
 
+DISPATCH_TABLE_REL = Path("build") / "gen" / "src_dispatch.c"
+_DISPATCH_META = re.compile(
+    r'\{ 0x[0-9A-Fa-f]{8}u, "[a-z_]+", "([A-Za-z_]\w*)", 0x[0-9A-Fa-f]+u,'
+)
+
+
+def dispatch_meta_names(root: Path) -> set[str]:
+    """Active natives as the built binary dispatches them -- the canonical denominator.
+
+    The meta rows of ``build/gen/src_dispatch.c`` are what igi1 actually calls. Activation hooks
+    scanned out of ``src/`` are a superset: a hook the bridge refused is in the tree and never runs,
+    so counting hooks inflates the denominator with functions that cannot be called. The hooks set is
+    still worth printing, labelled, because the difference is exactly the refused set.
+    """
+    path = root / DISPATCH_TABLE_REL
+    if not path.is_file():
+        return set()
+    try:
+        return set(_DISPATCH_META.findall(path.read_text(errors="replace")))
+    except OSError:
+        return set()
+
+
 def golden_coverage(root: Path) -> dict:
     """How many active natives can be replayed from a committed vector, and the register state.
 
     Shared with ``--report``: one measurement, so the printed count and the enforced count cannot
-    disagree.
+    disagree. Four numbers, four labels, one denominator -- meta rows when a build exists, hooks
+    with an explicit label when it does not, because a CI run of the static scope has no dispatch
+    table to read.
     """
     try:
         from tools import golden_vectors
     except Exception as exc:  # pragma: no cover - import failure is a tree problem
         return {"error": repr(exc)}
-    active = _hooks_at(root, "HEAD")
+    hooks = _hooks_at(root, "HEAD")
+    dispatched = dispatch_meta_names(root)
+    if dispatched:
+        active, denominator_kind = dispatched, "dispatch meta rows"
+    else:
+        active, denominator_kind = hooks, "activation hooks (no dispatch table in this tree)"
     corpus = golden_vectors.validate_corpus(root, active)
     ceilings, exemptions = golden_vectors.read_debt_register(root)
     with_vector = sorted(s for s in corpus.vectors if s in active)
     missing = sorted(s for s in active if s not in corpus.vectors and s not in exemptions)
     return {
         "active": len(active),
+        "denominator": denominator_kind,
+        "hooks_at_head": len(hooks),
+        "hooks_only": sorted(hooks - active),
         "with_vector": len(with_vector),
         "missing": missing,
         "missing_count": len(missing),
@@ -1648,12 +1681,20 @@ def check_golden_vectors(root: Path, base_ref: str | None):
 
     ceiling_note = (f"ceiling {ceiling} may only fall" if ceiling is not None
                     else "no ceiling declared yet, so the backlog is reported and not enforced")
+    hooks_note = ""
+    if coverage.get("hooks_only"):
+        hooks_note = (
+            f"; cross-check: {coverage.get('hooks_at_head')} activation hooks at HEAD, larger by "
+            f"construction because it counts {len(coverage.get('hooks_only'))} source(s) the bridge "
+            "refused and the binary never dispatches"
+        )
     return make_check(
         "golden_vectors", title, PASS,
         detail=(
-            f"{coverage.get('with_vector')} of {coverage.get('active')} active native(s) carry a "
-            f"replayable retail vector; {len(touched)} touched by this diff, all covered; "
-            f"{missing_count} still in debt ({ceiling_note})"
+            f"{coverage.get('with_vector')} of {coverage.get('active')} active native(s) "
+            f"({coverage.get('denominator')}) carry a replayable retail vector; {len(touched)} "
+            f"touched by this diff, all covered; {missing_count} still in debt ({ceiling_note})"
+            + hooks_note
         ),
         evidence=evidence,
     )

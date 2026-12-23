@@ -4,6 +4,18 @@
 # replay against the C11 body without IGI.EXE. This file records who still has none, so the number
 # can only fall and nobody can quote a fuzzier one.
 #
+# FOUR NUMBERS, FOUR LABELS, ONE DENOMINATOR. They are not interchangeable and the names are here so
+# they stop being re-collided in reports:
+#
+#   dispatch meta rows        CANONICAL DENOMINATOR. The rows of `build/gen/src_dispatch.c` are what
+#                             the built binary actually dispatches. Every rate is `x / meta rows`.
+#   activation hooks at HEAD  CROSS-CHECK, larger by construction. Scanned out of `src/`, so it
+#                             includes hooks the bridge refused and the binary never calls. Printed
+#                             as a label, never used as a denominator.
+#   Unicorn comparisons       SUBSET METRIC. Natives with a passing retail comparison in a full-suite
+#                             session. Measures depth of evidence, never a denominator.
+#   vectors committed         THE COUNTER. Starts at zero and is the only one this register ratchets.
+#
 # Shape, shared with `tools/evidence_bundle.py`: a comment header, then one `ceiling_<source><TAB><n>`
 # line per source that may only fall, then one `Symbol<TAB>address<TAB>reason` line per exempted
 # native. The recorder (`tools/record_golden_vectors.py`) writes the ceilings from a measured tree and
