@@ -346,18 +346,97 @@ def read_debt_register(root: Path) -> tuple[dict[str, int], dict[str, str]]:
     return ceilings, exemptions
 
 
+DEBT_CLASSES = ("missing", "skipped")
+
+
+def read_debt_entries(root: Path) -> tuple[dict[str, int], dict[str, dict], list[Problem]]:
+    """The register's rows as classified debt: `missing`, `skipped`, or exempt-by-reason.
+
+    Three states, because one number cannot tell them apart. A native with no vector because nobody has
+    recorded one yet (`missing`) is a backlog item; a native with no vector because its fixture is
+    skipped -- the retail path cannot be compared -- is a different fact with a different cause, and
+    counting them together makes the backlog look larger and hides the skips inside it.
+
+    Row shape, tab separated, backwards compatible with the two- and three-column form:
+
+        Symbol<TAB>address<TAB>reason                    -> missing
+        Symbol<TAB>address<TAB>class<TAB>reason          -> class must be `missing` or `skipped`
+        Symbol<TAB>address<TAB>skipped<TAB>reason<TAB>cause
+
+    A `skipped` row without a measured cause is a problem: "it was skipped" is not a reason, the reason
+    is why it cannot be compared.
+    """
+    ceilings: dict[str, int] = {}
+    entries: dict[str, dict] = {}
+    problems: list[Problem] = []
+    path = root / DEBT_REGISTER
+    if not path.is_file():
+        return ceilings, entries, problems
+    for number, raw in enumerate(path.read_text().splitlines(), start=1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("ceiling_"):
+            name, _, value = line.partition("\t")
+            try:
+                ceilings[name[len("ceiling_"):]] = int(value.strip())
+            except ValueError:
+                problems.append(Problem("", "", "register",
+                                        f"{DEBT_REGISTER}:{number} has a non-numeric ceiling"))
+            continue
+        parts = [item.strip() for item in raw.split("\t")]
+        if len(parts) < 2 or not parts[0]:
+            problems.append(Problem("", "", "register",
+                                    f"{DEBT_REGISTER}:{number} does not name a native"))
+            continue
+        symbol = parts[0]
+        if len(parts) == 2 or (len(parts) == 3 and parts[2] and parts[2] not in DEBT_CLASSES):
+            entries[symbol] = {"address": parts[1], "class": "missing",
+                               "reason": parts[2] if len(parts) > 2 else "", "cause": ""}
+            continue
+        if len(parts) < 4:
+            entries[symbol] = {"address": parts[1], "class": "missing", "reason": "", "cause": ""}
+            continue
+        debt_class, reason = parts[2], parts[3]
+        cause = parts[4] if len(parts) > 4 else ""
+        if debt_class not in DEBT_CLASSES:
+            problems.append(Problem(
+                symbol, "", "register",
+                f"{DEBT_REGISTER}:{number} names class {debt_class!r}; the classes are "
+                f"{', '.join(DEBT_CLASSES)}"))
+            continue
+        if debt_class == "skipped" and not cause:
+            problems.append(Problem(
+                symbol, "", "register",
+                f"{DEBT_REGISTER}:{number} is a skipped row without a measured cause; 'it was skipped' "
+                "is not a reason, the cause is why the fixture cannot compare against retail"))
+            continue
+        entries[symbol] = {"address": parts[1], "class": debt_class, "reason": reason, "cause": cause}
+    return ceilings, entries, problems
+
+
 def coverage(root: Path, active: set[str]) -> dict[str, object]:
     """Counts the gate prints: active natives with a vector, and the ones still in debt."""
     corpus = load_vectors(root)
     with_vector = sorted(symbol for symbol in corpus.vectors if symbol in active)
     without = sorted(symbol for symbol in active if symbol not in corpus.vectors)
-    ceilings, exemptions = read_debt_register(root)
+    ceilings, entries, register_problems = read_debt_entries(root)
+    skipped = sorted(symbol for symbol, entry in entries.items() if entry["class"] == "skipped")
+    missing_debt = sorted(
+        symbol for symbol in without if symbol in entries and entries[symbol]["class"] == "missing"
+    )
+    unreasoned = sorted(symbol for symbol in without if symbol not in entries)
     return {
         "active": len(active),
         "with_vector": len(with_vector),
         "without_vector": len(without),
         "ceiling": ceilings.get("missing_vectors"),
-        "exempt": len(exemptions),
-        "problems": len(corpus.problems),
+        "debt_missing": len(missing_debt),
+        "debt_skipped": len(skipped),
+        "debt_skipped_symbols": skipped,
+        "debt_unreasoned": len(unreasoned),
+        "exempt": len(entries),
+        "problems": len(corpus.problems) + len(register_problems),
+        "register_problems": [str(problem) for problem in register_problems],
         "duplicates": len(corpus.duplicates),
     }
