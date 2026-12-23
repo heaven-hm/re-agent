@@ -20,19 +20,19 @@ void GraphNode_RemoveLink(GraphNode * graphNode, GraphLink * graphLink)
   rt_native_method_enter(0x004F9CA0u, "GraphNode_RemoveLink", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphNode)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphLink)));
   int32_t node = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphNode)))));
   int32_t link = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphLink)))));
-  int32_t intValue1;
-  int32_t * ptrVal2;
+  int32_t slot_index;
+  int32_t * link_slot;
 
-  intValue1 = 0;
-  ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)((node + 0x13c))));
+  slot_index = 0;
+  link_slot = ((int32_t *)igi_ptr((uintptr_t)((node + 0x13c))));
   do {
-    if (*ptrVal2 == link) {
-      *((uint32_t *)igi_ptr((uintptr_t)((node + 0x13c + intValue1 * 4)))) = 0;
+    if (*link_slot == link) {
+      *((uint32_t *)igi_ptr((uintptr_t)((node + 0x13c + slot_index * 4)))) = 0;
       return;
     }
-    intValue1 = intValue1 + 1;
-    ptrVal2 = ptrVal2 + 1;
-  } while (intValue1 < 0x40);
+    slot_index = slot_index + 1;
+    link_slot = link_slot + 1;
+  } while (slot_index < 0x40);
   return;
 
 }

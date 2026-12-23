@@ -19,21 +19,21 @@ uint32_t IntroScreen_New(uint32_t parent, int32_t mode, uint32_t loop)
 {
   int32_t uSA;
   uint32_t inEDX;
-  uint16_t uintValue2;
+  uint16_t type_high;
   uint16_t extraOutVar;
-  uint32_t localVar_c;
-  uint8_t ** localVar_8;
-  uint8_t localVar_4;
+  uint32_t movie_count;
+  uint8_t ** movie_name;
+  uint8_t loop_flag;
 
-  uintValue2 = (uint16_t)((uint32_t)inEDX >> 0x10);
+  type_high = (uint16_t)((uint32_t)inEDX >> 0x10);
   if (mode == 0) {
     uSA = AppContext_IsUSA();
-    localVar_8 = &globalPointer_string_INTROSCREEN_eidos_avi_005393f8;
+    movie_name = &globalPointer_string_INTROSCREEN_eidos_avi_005393f8;
     if (uSA == 0) {
-      localVar_8 = &globalPointer_string_INTROSCREEN_eidos_avi_005393e8;
+      movie_name = &globalPointer_string_INTROSCREEN_eidos_avi_005393e8;
     }
-    localVar_c = 4;
-    uintValue2 = extraOutVar;
+    movie_count = 4;
+    type_high = extraOutVar;
   }
   else {
     if (mode != 1) {
@@ -42,10 +42,10 @@ uint32_t IntroScreen_New(uint32_t parent, int32_t mode, uint32_t loop)
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    localVar_8 = &globalPointer_string_INTROSCREEN_outro_avi_00539408;
-    localVar_c = 1;
+    movie_name = &globalPointer_string_INTROSCREEN_outro_avi_00539408;
+    movie_count = 1;
   }
-  localVar_4 = loop;
-  Task_New(parent,((uint32_t)(((uint64_t)(uintValue2) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),&localVar_c);
+  loop_flag = loop;
+  Task_New(parent,((uint32_t)(((uint64_t)(type_high) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),&movie_count);
   return 0;
 }
