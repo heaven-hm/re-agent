@@ -3720,22 +3720,28 @@ def _differential_status_from_parsed(parsed: dict, *, live: bool, targets, root:
             evidence=evidence,
         )
 
+    # Register rows are validated on **every** run, including one that skips nothing. A row keyed by a
+    # test id is a claim that the id is skipped in the run it describes; the run that has no skips at all
+    # is exactly where a stale row would otherwise be invisible, because the skip accounting below only
+    # executes when something was skipped. A check that runs only while the thing it guards is absent
+    # from the run is the "passes with the defect present" shape.
+    id_row_problems = test_id_register_problems(root, parsed.get("skipped_items", []))
+    if id_row_problems:
+        # The register's own error, not missing evidence: it fails closed here rather than shrinking
+        # the unrecorded count.
+        return make_check(
+            "differential", "Original x86 vs actual C11 differential / ABI / x87 tests", FAIL,
+            detail="; ".join(id_row_problems[:6])
+                   + (f"; ...and {len(id_row_problems) - 6} more" if len(id_row_problems) > 6 else ""),
+            evidence={**evidence, "test_id_row_problems": id_row_problems},
+            needed_input=(
+                "A test-id row must name a test id this run actually skips; remove it, or fix the id "
+                "to the one the JUnit carries."
+            ),
+        )
+
     if parsed["skipped"] > 0:
         skip_classes = classify_skips(root, parsed.get("skipped_items", []))
-        id_row_problems = test_id_register_problems(root, parsed.get("skipped_items", []))
-        if id_row_problems:
-            # A register row that names no skipped case is the register's own error, not missing
-            # evidence: it fails closed here rather than shrinking the unrecorded count.
-            return make_check(
-                "differential", "Original x86 vs actual C11 differential / ABI / x87 tests", FAIL,
-                detail="; ".join(id_row_problems[:6])
-                       + (f"; ...and {len(id_row_problems) - 6} more" if len(id_row_problems) > 6 else ""),
-                evidence={**evidence, "test_id_row_problems": id_row_problems},
-                needed_input=(
-                    "A test-id row must name a test id this run actually skips; remove it, or fix the id "
-                    "to the one the JUnit carries."
-                ),
-            )
         counts = {name: len(items) for name, items in skip_classes.items()}
         causes = skip_cause_breakdown(skip_classes["unrecorded"])
         permits_pass, sentence = skip_verdict(counts, causes)
