@@ -228,6 +228,7 @@ def build_markdown(records: list[dict], summary: dict, modules: dict,
         "harness_identical_only",
         "with_python_test_evidence",
         "fully_verified",
+        "entry_point_blocked",
     ):
         if k in summary:
             lines.append(f"- {k}: {summary[k]}")
@@ -360,6 +361,28 @@ def main() -> int:
     )
     summary["fully_verified"] = sum(
         1 for r in records if r["status"] == "VERIFIED" and r["independent_review"] != "pending"
+    )
+    # An active native that cannot be called in isolation is carried by a register row and an
+    # `ENTRY_POINT_BLOCKED` record, never promoted. It is counted on its own line so a reader sees
+    # "VERIFIED / entry-point-blocked / everything else" instead of one number that mixes them, and
+    # it is excluded from `fully_verified` by construction because its status is not VERIFIED.
+    register_path = root / "tools" / "entry_point_natives.txt"
+    registered: set[str] = set()
+    if register_path.is_file():
+        for line in register_path.read_text(errors="replace").splitlines():
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            parts = [part.strip() for part in line.split("\t")]
+            if len(parts) >= 2 and parts[1]:
+                registered.add(parts[1])
+    entry_point_blocked = sorted(
+        symbol for symbol, status in (review_status or {}).items()
+        if str(status if isinstance(status, str) else (status or {}).get("status", "")).strip()
+        == "ENTRY_POINT_BLOCKED"
+    )
+    summary["entry_point_blocked"] = len(entry_point_blocked)
+    summary["entry_point_blocked_unregistered"] = sorted(
+        symbol for symbol in entry_point_blocked if symbol not in registered
     )
     if sum(summary[st] for st in STATUS_ORDER) != summary["total_inventory"]:
         raise SystemExit("ERROR: status counts do not reconcile with the inventory total")
