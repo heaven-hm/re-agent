@@ -41,6 +41,7 @@ def tree(tmp_path, monkeypatch):
     monkeypatch.setattr(eb, "DEBT_PATH", root / "tools" / "evidence_bundle_debt.txt")
     eb._module_cache.clear()
     eb._kuna_cache = None
+    eb._golden_cache.clear()
     return root
 
 
@@ -175,28 +176,65 @@ def test_cfgdiff_below_threshold_is_present_but_flagged(tree):
     assert rec["score"] == 0.31
 
 
-def test_golden_vector_schema_and_pin_are_checked(tree):
-    path = tree / "tests" / "golden" / "qtask" / "QTaskList_Remove.json"
-    path.write_text(json.dumps({"schema": "igi-golden-vector/0"}))
-    assert bundle(tree)["natives"]["QTaskList_Remove"]["sources"]["unicorn"]["state"] == "unverifiable"
+def valid_vector(root, *, exe=PIN, address=0x004C17C0, status="IDENTICAL"):
+    """A vector that satisfies the golden-vector lane's own validator."""
+    from tools import golden_vectors as gv
 
-    path.write_text(json.dumps({
-        "schema": "igi-golden-vector/1",
-        "recorded": {"exe_sha256": OTHER_SHA},
-        "target": {"symbol": "QTaskList_Remove", "address": 0x004C17C0},
-    }))
-    assert bundle(tree)["natives"]["QTaskList_Remove"]["sources"]["unicorn"]["state"] == "stale"
+    inputs = {"args": [0x02000000], "mem": []}
+    case = {
+        "case_id": "fixture-a",
+        "inputs": inputs,
+        "fixture_sha256": gv.fixture_sha256(inputs),
+        "expected": {"status": status, "eax": 1, "mem": []},
+    }
+    document = {
+        "schema": gv.SCHEMA,
+        "recorded": {"exe_sha256": exe},
+        "target": {"symbol": "QTaskList_Remove", "address": address},
+        "observables_unavailable": ["eflags"],
+        "cases": [case],
+    }
+    document["content_hash"] = gv.vector_content_hash(document)
+    (root / "tests" / "golden" / "qtask" / "QTaskList_Remove.json").write_text(json.dumps(document))
+    eb._golden_cache.clear()
+    return document
 
-    path.write_text(json.dumps({
-        "schema": "igi-golden-vector/1",
-        "recorded": {"exe_sha256": PIN},
-        "target": {"symbol": "QTaskList_Remove", "address": 0x004C17C0},
-        "content_hash": "c" * 64,
-        "cases": [{"case_id": "c0"}],
-    }))
+
+def test_golden_vector_is_read_through_the_lane_validator(tree):
+    valid_vector(tree)
     rec = bundle(tree)["natives"]["QTaskList_Remove"]["sources"]["unicorn"]
     assert rec["state"] == "present"
-    assert rec["validator"] == "structural"
+    assert rec["validator"] == "tools.golden_vectors"
+
+
+def test_golden_vector_pinned_to_another_executable_is_stale(tree):
+    valid_vector(tree, exe=OTHER_SHA)
+    rec = bundle(tree)["natives"]["QTaskList_Remove"]["sources"]["unicorn"]
+    assert rec["state"] == "stale"
+    assert "pin" in rec["detail"]
+
+
+def test_golden_vector_at_another_address_is_stale(tree):
+    valid_vector(tree, address=0x004C17F0)
+    rec = bundle(tree)["natives"]["QTaskList_Remove"]["sources"]["unicorn"]
+    assert rec["state"] == "stale"
+    assert "address" in rec["detail"]
+
+
+def test_tampered_golden_vector_is_not_evidence(tree):
+    document = valid_vector(tree)
+    document["cases"][0]["expected"]["eax"] = 0x99
+    (tree / "tests" / "golden" / "qtask" / "QTaskList_Remove.json").write_text(json.dumps(document))
+    eb._golden_cache.clear()
+    rec = bundle(tree)["natives"]["QTaskList_Remove"]["sources"]["unicorn"]
+    assert rec["state"] == "unverifiable"
+    assert "content_hash" in rec["detail"]
+
+
+def test_non_identical_golden_case_is_not_evidence(tree):
+    valid_vector(tree, status="DIFFERENT")
+    rec = bundle(tree)["natives"]["QTaskList_Remove"]["sources"]["unicorn"]
+    assert rec["state"] == "unverifiable"
 
 
 def test_unknown_required_source_fails_closed(tree, capsys):
