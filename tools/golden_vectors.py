@@ -29,6 +29,7 @@ SCHEMA = "igi-golden-vector/1"
 RETAIL_SHA256 = "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01"
 GOLDEN_DIR = "tests/golden"
 DEBT_REGISTER = "tools/golden_vector_debt.txt"
+NON_TERMINATING_REGISTRY = "tests/data/nonterminating_generic_sweep.json"
 
 REPLAYED_OBSERVABLES = frozenset({"status", "eax", "mem", "x87"})
 NOT_REPLAYED = frozenset({"esp_delta", "callee_saved_intact"})
@@ -115,6 +116,35 @@ def load_vectors(root: Path) -> Corpus:
     return corpus
 
 
+def read_declared_non_terminating(root: Path) -> set[str]:
+    """Natives the harness skips outright, so their dedicated test can pass without comparing.
+
+    `Harness.check` skips every call for a declared function unless the caller passes
+    `unrecorded_input_ok=True`. Seven natives had a dedicated test and a declaration and all seven
+    tests were silently skipping, so "the test passed" is not evidence for a declared native: the
+    observable was never compared. A vector for one of these must carry `replay.compared: true`,
+    written only by a recorder that saw the call actually compare. Returns an empty set when the
+    registry is absent, which is a fact about the tree rather than a licence.
+    """
+    path = root / NON_TERMINATING_REGISTRY
+    if not path.is_file():
+        return set()
+    try:
+        data = json.loads(path.read_text())
+    except json.JSONDecodeError:
+        return set()
+    names: set[str] = set()
+    entries = data.get("cases") or data.get("entries") or data
+    if isinstance(entries, dict):
+        entries = entries.values()
+    for entry in entries or []:
+        if isinstance(entry, dict):
+            name = entry.get("name") or entry.get("function") or entry.get("symbol")
+            if name:
+                names.add(name)
+    return names
+
+
 def read_symbol_addresses(root: Path) -> dict[str, int]:
     table: dict[str, int] = {}
     path = root / "symbols" / "symbols.tsv"
@@ -136,7 +166,10 @@ def read_symbol_addresses(root: Path) -> dict[str, int]:
 
 
 def validate_vector(
-    vector: Vector, symbol_addresses: dict[str, int], active: set[str] | None
+    vector: Vector,
+    symbol_addresses: dict[str, int],
+    active: set[str] | None,
+    declared_non_terminating: set[str] | None = None,
 ) -> list[Problem]:
     problems: list[Problem] = []
     data = vector.data
@@ -184,6 +217,16 @@ def validate_vector(
         inputs = case.get("inputs") or {}
         if fixture != fixture_sha256(inputs):
             fail("fixture", "fixture_sha256 does not recompute over the recorded inputs", case_id)
+        if symbol in (declared_non_terminating or set()):
+            replay = case.get("replay") or {}
+            if replay.get("compared") is not True:
+                fail(
+                    "skipped",
+                    "the native is declared non-terminating, so its dedicated test skips unless the "
+                    "caller overrides it; a case recorded from a skip compared nothing and must carry "
+                    "replay.compared: true",
+                    case_id,
+                )
         expected = case.get("expected") or {}
         if expected.get("status") != "IDENTICAL":
             fail(
@@ -219,8 +262,9 @@ def validate_vector(
 def validate_corpus(root: Path, active: set[str] | None = None) -> Corpus:
     corpus = load_vectors(root)
     symbols = read_symbol_addresses(root)
+    declared = read_declared_non_terminating(root)
     for vector in corpus.vectors.values():
-        corpus.problems.extend(validate_vector(vector, symbols, active))
+        corpus.problems.extend(validate_vector(vector, symbols, active, declared))
     return corpus
 
 

@@ -59,6 +59,12 @@ def _vector(**overrides) -> dict:
     return vector
 
 
+def _reseal(vector: dict) -> dict:
+    """Recompute the content hash after a deliberate, valid edit (editing prose, not observables)."""
+    vector["content_hash"] = gv.vector_content_hash(vector)
+    return vector
+
+
 def _write(root: Path, vector: dict, name: str = "SoundList_Find.json") -> Path:
     directory = root / gv.GOLDEN_DIR / "sound"
     directory.mkdir(parents=True, exist_ok=True)
@@ -178,3 +184,35 @@ def test_debt_register_parses_ceilings_and_exemptions(tmp_path: Path) -> None:
     ceilings, exemptions = gv.read_debt_register(root)
     assert ceilings == {"missing_vectors": 1132}
     assert exemptions == {"Some_Native": "measured: no fixture seeds state"}
+
+
+def _with_declaration(root: Path, symbol: str = SYMBOL) -> None:
+    registry = root / gv.NON_TERMINATING_REGISTRY
+    registry.parent.mkdir(parents=True, exist_ok=True)
+    registry.write_text(
+        json.dumps({"cases": [{"name": symbol, "address": ADDRESS, "seeds": [0], "waits_on": "state",
+                               "repro": "pytest -k declared", "record": "blocked", "blocked_record": True}]})
+    )
+
+
+def test_declared_native_without_a_comparison_count_fails(tmp_path: Path) -> None:
+    """A declared native's dedicated test skips, so a vector from it recorded a skip, not a compare."""
+    root = _root(tmp_path)
+    _with_declaration(root)
+    _write(root, _vector())
+    proofs = _proofs(root)
+    assert any("skipped" in proof and "replay.compared" in proof for proof in proofs), proofs
+
+
+def test_declared_native_with_a_comparison_passes(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _with_declaration(root)
+    vector = _reseal(_vector(**{"cases.0.replay": {"compared": True, "comparisons": 1}}))
+    _write(root, vector)
+    assert _proofs(root) == []
+
+
+def test_undeclared_native_does_not_need_the_replay_flag(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _write(root, _vector())
+    assert _proofs(root) == []
