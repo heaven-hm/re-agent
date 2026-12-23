@@ -1556,76 +1556,73 @@
    "reviewed_at": "2026-12-22"
   },
   "Game_GetPlayer": {
-   "test_node": "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_first_slot",
+   "test_node": "tests/native/test_Game_GetPlayer.py (4 cases: first slot, empty slot, third slot, slot stride)",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00416A70: 8b442404 mov eax,[esp+4] (player index); 8b0dbcba5700 mov ecx,[0x0057BABC] (the player table base); 8b8c81c0000000 mov ecx,[ecx+4*eax+0xC0] (the slot); 33c0 xor eax,eax; 85c9 test ecx,ecx; 7402 je +2; 8b01 mov eax,[ecx]; c3 ret. Eight instructions with no call and no branch other than the null-slot test, so the return is the slot's first dword when the slot is non-null and 0 when it is null.",
-   "fixture_provenance": "tests/native/test_Game_GetPlayer.py seeds the four-byte slot table at 0x57BABC+0xC0 through a guest allocation and calls with slot 0, slot 2 and slot 3, so the 4-byte stride and the 0xC0 offset are both exercised; one case seeds a null slot and one seeds two slots with distinct handles to prove the index selects the slot rather than reading a fixed word.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00416A70: 8b 44 24 04 mov eax,[esp+4] (the index); 8b 0d bc ba 57 00 mov ecx,[0x0057BABC] (the manager base); 8b 8c 81 c0 00 00 00 mov ecx,[ecx+eax*4+0xC0] (slot pointer: stride 4, base offset 0xC0); 33 c0 xor eax,eax; 85 c9 test ecx,ecx; 74 02 je ret; 8b 01 mov eax,[ecx] -- so the return value is the slot object's FIRST DWORD, not the slot address, and a null slot returns 0.",
+   "fixture_provenance": "tests/native/test_Game_GetPlayer.py seeds the manager global 0x0057BABC with 0x00B00000, three adjacent slot dwords at 0x00B000C0 (OBJECT_A, 0, OBJECT_B) and two objects holding 42 and 0xDEADBEEF, all through `mem=` so both sides walk the same three hops. Four cases: index 0 -> 42, index 1 (the null slot) -> 0, index 2 -> 0xDEADBEEF, and a stride case asserting 0 and 2 together, which is what separates a stride of 4 from a stride of 8 (index 2 would read past the array).",
    "observables": [
-    "eax (the returned handle) versus retail for every case",
-    "the slot table and the player objects, byte for byte, versus retail",
-    "eflags after the call"
+    "eax over the three hops (global -> slot -> object's first word), over 4 cases",
+    "the watched windows 0x00B000C0..+0x0C and both objects, which the function does not write"
    ],
-   "side_effects": [
-    "none: the body only reads guest memory and writes no state"
-   ],
-   "test_result": "passed at 614286241 (base e29791744): dedicated cases green against the retail oracle; 20 golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+   "side_effects": "None: retail reads three words and returns one.",
    "limitations": [
-    "No case indexes past the seeded table: an out-of-range index reads whatever guest word follows in retail, which is not a behaviour worth pinning.",
-    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them; that is the #149 contract, not a comparison that was made."
+    "The null-slot case asserts eax == 0, which is also what a body that returned 0 unconditionally would produce; the first/third/stride cases are what rule that out, and they are separate cases so each can fail alone.",
+    "Indices beyond the seeded array are not exercised; retail would read outside the slot block without a bound check.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them; that is the #149/#156 contract, not a comparison that was made.",
+    "Mutation adequacy measured at this head per branch class rather than per function: 2/2 mutants killed. A mutant that survives says the fixture does not reach that branch, and the response was to add the case rather than to record a gap."
    ],
-   "notes": "The slot is read at dword width from the guest table and the stored value is then translated as a guest address before the handle is read, which is what the two dereferences in the retail instruction pair (mov ecx,[ecx+4*eax+0xC0]; mov eax,[ecx]) do.",
+   "notes": "The body returns [slot] rather than the slot address; a fixture asserting the address would fail against retail, so the distinction is measured rather than assumed.",
+   "test_result": "2 of 2 mutants killed, each reconfigured and rebuilt so the bridge wrote its dispatch table from the mutated body, and each verified on disk afterwards: slot-base: KILLED (test_rc=1, DIFFERENT=4, KeyError=0, dispatch_rows=9, rejected=False, mutation_survived_on_disk=True); slot-stride: KILLED (test_rc=1, DIFFERENT=3, KeyError=0, dispatch_rows=9, rejected=False, mutation_survived_on_disk=True)",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-23"
   },
   "Lexer_IsNumber": {
-   "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_digits",
+   "test_node": "tests/native/test_Lexer_IsNumber.py (10 cases: digits, letters, $4, 0x1f, aX, ax, aQ, $f/$g/$F/$G, ':' and '/')",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C0170: 8b442404 mov eax,[esp+4] (token); 8b5014 mov edx,[eax+0x14] (the token's text pointer, a 32-bit guest address); 8a0a mov cl,[edx]; 80f930/80f939 cmp cl,'0'/'9' (return 1 inside that range); 80f924 cmp cl,'$' then [edx+1] tested against '0'..'9', 'a'..'f' and 'A'..'F' (return 1); 80f930 cmp cl,'0'; 807a0178 cmp byte [edx+1],'x'; 807a0158 cmp byte [edx+1],'X' -- and the 'X' test does NOT re-test the leading byte, so any first byte followed by 'X' returns 1. b8 01000000 / 33c0 then ret.",
-   "fixture_provenance": "tests/native/test_Lexer_IsNumber.py builds tokens whose text word sits at +0x14 as a guest address and covers the four classes retail has: digits, letters, the '$' prefix, and the 0x/0X prefix. Two cases pin the asymmetry the disassembly shows -- a bare 'zX' returns 1 while 'zx' does not -- so the faithful quirk is asserted rather than smoothed away, and the '$' case asserts 'f' accepted against 'g' rejected.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C0170: 8b 44 24 04 mov eax,[esp+4]; 8b 50 14 mov edx,[eax+0x14]; 8a 0a mov cl,[edx]; then cmp cl,0x30 / jl / cmp cl,0x39 / jg -> mov eax,1; ret for a leading digit; cmp cl,0x24 ('$') then mov al,[edx+1] tested against '/'<c<':' , '`'<c<'g' and '@'<c<'G' -> mov eax,1; then cmp cl,0x30 / jne, cmp byte [edx+1],0x78 ('x') -> 1; and finally 80 7a 01 58 cmp byte [edx+1],0x58 ('X') at 0x004C01BA, reached whenever the earlier clauses fell through, so an uppercase 'X' in the second byte returns 1 REGARDLESS of the first byte; otherwise 33 c0 xor eax,eax at 0x004C01C6.",
+   "fixture_provenance": "tests/native/test_Lexer_IsNumber.py seeds a 0x20-byte token at 0x00B00000 whose text pointer at +0x14 points at 0x00B00100, and passes the NUL-terminated string in `mem=` so both sides read the same bytes. The cases are the branch classes rather than samples: '123' (digit run), 'abc' (no clause fires), '$4' (the '$' digit range), '0x1f' (which the fixture honestly notes reaches the DIGIT branch first and therefore does not exercise 0x), 'aX' (the unconditional uppercase X), 'ax' (lowercase x needs a leading 0), 'aQ' (the same first byte as 'aX' with a different second byte), and one case covering $f->1, $g->0, $F->1, $G->0, which is the exclusion at the top of each range.",
    "observables": [
-    "eax (1 or 0) versus retail for every case",
-    "the token struct and its text bytes, byte for byte, versus retail",
-    "eflags after the call"
+    "eax under the ABI mask for each branch class, against retail",
+    "guest memory writes over the token and text windows (the function writes nothing)",
+    "the harness's stack-pointer and callee-saved comparison where the runtime reports it"
    ],
-   "side_effects": [
-    "none: the body reads the token and its text and writes nothing"
-   ],
-   "test_result": "passed at 614286241 (base e29791744): dedicated cases green against the retail oracle; 20 golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+   "side_effects": "None: retail reads the token, its text pointer and two characters, and returns a constant.",
    "limitations": [
-    "Only the first two bytes are observed, because retail reads no further; a longer numeric string is classified by its first byte alone and is not a separate behaviour.",
-    "The read at [edx+1] is unconditional in retail, so a one-byte string reads the byte after its terminator; the fixtures keep a readable byte there rather than asserting on an out-of-bounds read.",
-    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors."
+    "The '0x1f' case reaches the digit branch first, so the lowercase-x clause is proven by 'ax'->0 and 'aX'->1 rather than by that case; the fixture says so in its own docstring.",
+    "The function reads token+0x14 as a 32-bit guest address; a token whose text pointer is null is not exercised, and retail would fault on it.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them; that is the #149/#156 contract, not a comparison that was made.",
+    "Mutation adequacy measured at this head per branch class rather than per function: 2/2 mutants killed. A mutant that survives says the fixture does not reach that branch, and the response was to add the case rather than to record a gap."
    ],
-   "notes": "The 'X' branch ignoring the first byte is retail's behaviour, not a transcription slip: 4c01b2 jumps over the '0'-only test straight to the 'X' comparison. The test named test_Lexer_IsNumber_second_byte_x_any_first_byte pins it.",
+   "notes": "Read against the image rather than adopted from the lane's draft: the unconditional second-byte 'X' clause at 0x004C01BA is the part no intuitive fixture covers, and 'aX'/'ax'/'aQ' pin both sides of it. The two boundary cases exist because a mutant widening the digit range to 'first < ;' survived the eight original cases; they pin ':' (0x3A, the first byte retail excludes) and '/' (0x2F, below the strict lower bound), and the same mutant now fails the fixture.",
+   "test_result": "2 of 2 mutants killed, each reconfigured and rebuilt so the bridge wrote its dispatch table from the mutated body, and each verified on disk afterwards: digit-range-widen: KILLED (test_rc=1, DIFFERENT=1, KeyError=0, dispatch_rows=9, rejected=False, mutation_survived_on_disk=True); hex-X-guard: KILLED (test_rc=1, DIFFERENT=1, KeyError=0, dispatch_rows=9, rejected=False, mutation_survived_on_disk=True)",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-23"
   },
   "SoundList_Find": {
-   "test_node": "tests/native/test_SoundList_Find.py::test_head_key_returns_head_node",
+   "test_node": "tests/native/test_SoundList_Find.py (4 cases: head key, tail key, missing key, second bucket)",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00496470: 8b442408 mov eax,[esp+8] (bucket index); 8b4c2404 mov ecx,[esp+4] (list base); 8d0440 lea eax,[eax+2*eax] (3*index); 8b0481 mov eax,[ecx+4*eax] (the bucket head, 0xC bytes per bucket); 8b08 mov ecx,[eax] (first next); 85c9 test ecx,ecx; je -> xor eax,eax; ret; 8b54240c mov edx,[esp+0xC] (key); 39500c cmp [eax+0xC],edx; je -> ret with eax = current node; 8bc1 mov eax,ecx; 8b09 mov ecx,[ecx]; loop. The last node is never compared, because the loop exits on a null next before reaching the compare.",
-   "fixture_provenance": "tests/native/test_SoundList_Find.py seeds two independent 0xC-byte buckets of singly linked nodes with distinct keys at +0xC and calls with the head's key, a middle key, a missing key and the second bucket's key, so the 3-dword bucket stride, the linked walk and the key offset are each exercised.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00496470: 8b 44 24 08 mov eax,[esp+8] (bucket); 8b 4c 24 04 mov ecx,[esp+4] (list base); 8d 04 40 lea eax,[eax+eax*2]; 8b 04 81 mov eax,[ecx+eax*4] -- the bucket head at list + bucket*12; 8b 08 mov ecx,[eax] (the CURRENT node's successor); 85 c9 test ecx,ecx; 74 11 je 0x00496495 -- a null successor returns 0 BEFORE the key is compared; 8b 54 24 0c mov edx,[esp+0xc]; 39 50 0c cmp [eax+0xC],edx; 74 0a je -> return eax; advance by mov eax,ecx / mov ecx,[ecx] / test / jne. So the LAST node of a bucket is never compared: its successor is null when the walk reaches it, and a key stored on the tail returns NULL rather than the tail node.",
+   "fixture_provenance": "tests/native/test_SoundList_Find.py seeds a list at 0x00B00200 with the same head node at bucket 0 and at bucket 1 (0x00B0020C, the 0xC stride), and two 0x40-byte nodes at 0x00B00300 and 0x00B00340 with successors at +0x00 and keys 7 and 9 at +0x0C, through `mem=`. Four cases: the head key returns the head node; the tail key returns NULL, which is retail's quirk and is named as such in the test; an absent key returns NULL; and bucket 1 returns the head node, which is what separates a stride of 0xC from a stride that would read bucket 0 (0 * any stride == 0, so bucket 0 alone could not prove the stride).",
    "observables": [
-    "eax (the returned node address, or null) versus retail for every case",
-    "both buckets and every node, byte for byte, versus retail",
-    "eflags after the call"
+    "eax for the four cases, including the tail-key null that an intuitive fixture would get wrong",
+    "the watched windows 0x00B00200..+0x18 and both nodes, which the function does not write"
    ],
-   "side_effects": [
-    "none: the body reads the lists and writes nothing"
-   ],
-   "test_result": "passed at 614286241 (base e29791744): dedicated cases green against the retail oracle; 20 golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+   "side_effects": "None: retail walks the bucket chain and returns a node address or 0.",
    "limitations": [
-    "A key that only the final node carries returns null in retail (the loop's exit precedes the compare); test_tail_key_returns_null pins that rather than treating it as a miss to fix.",
-    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors."
+    "A match on the last node is unreachable by construction, so there is no case where the walk returns a tail node; the fixture keeps a successor behind the node it expects to match, which is why the tail case asserts null.",
+    "The bucket index is not bounds-checked in retail, and no case exercises an out-of-range bucket.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them; that is the #149/#156 contract, not a comparison that was made.",
+    "Mutation adequacy measured at this head per branch class rather than per function: 2/2 mutants killed. A mutant that survives says the fixture does not reach that branch, and the response was to add the case rather than to record a gap."
    ],
-   "notes": "The body reproduces the compare-before-advance order exactly: node_next is loaded first, the null test comes before the key compare, and the returned node is the one whose +0xC was compared.",
+   "notes": "The tail-key null is asserted as retail behaviour rather than treated as a bug, with the reason written in the case docstring; a body that 'fixed' it would fail here.",
+   "test_result": "2 of 2 mutants killed, each reconfigured and rebuilt so the bridge wrote its dispatch table from the mutated body, and each verified on disk afterwards: bucket-stride: KILLED (test_rc=1, DIFFERENT=1, KeyError=0, dispatch_rows=9, rejected=False, mutation_survived_on_disk=True); node-key-offset: KILLED (test_rc=1, DIFFERENT=2, KeyError=0, dispatch_rows=9, rejected=False, mutation_survived_on_disk=True)",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-23"
   }
  }
