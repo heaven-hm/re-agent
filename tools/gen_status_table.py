@@ -75,6 +75,14 @@ def build_totals(root: Path) -> tuple[int, int, str]:
         if compiled and active:
             return int(compiled.group(1)), int(active.group(1)), "the generated dispatch table"
     session = _json_or_empty(root / SESSION)
+    # A tree with a build renders from the dispatch table and a tree without one renders from
+    # this record, so the two must describe the same tree or every hosted CI run contradicts a
+    # local gate run. `dispatch_current` is the re-measurement of the active set after
+    # activations; `dispatch` stays the session's own measurement, which is history.
+    current = session.get("dispatch_current") or {}
+    if isinstance(current.get("compiled"), int) and isinstance(current.get("active"), int):
+        return (current["compiled"], current["active"],
+                f"the dispatch totals re-measured at `{current.get('measured_head', '?')}`")
     dispatch = session.get("dispatch") or {}
     if isinstance(dispatch.get("compiled"), int) and isinstance(dispatch.get("active"), int):
         return (dispatch["compiled"], dispatch["active"],
