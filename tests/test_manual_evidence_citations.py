@@ -49,28 +49,50 @@ def _git(*args: str) -> int:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True).returncode
 
 
-@pytest.mark.parametrize("field", TEXT_FIELDS)
-def test_every_cited_head_resolves_and_is_reachable(field: str) -> None:
-    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
-    if head.returncode != 0:
-        pytest.skip("not a git checkout, so reachability cannot be checked")
-    head_sha = head.stdout.strip()
-    problems = []
+def _cited_heads() -> list[tuple[str, str, str]]:
+    """(symbol, field, sha) for every head a record cites in words."""
+    out = []
     for record in _records():
         manual = record.get("manual_review") or {}
-        text = manual.get(field)
-        if not isinstance(text, str):
-            continue
-        for match in CITATION.finditer(text):
-            sha = match.group(0).split()[-1]
-            if _git("cat-file", "-e", f"{sha}^{{commit}}") != 0:
-                if not LOST.search(text):
-                    problems.append(f"{record['symbol']}.{field}: {sha} does not resolve and the "
-                                    f"record does not say the head was lost")
+        for field in TEXT_FIELDS:
+            text = manual.get(field)
+            if not isinstance(text, str):
                 continue
-            if _git("merge-base", "--is-ancestor", sha, head_sha) != 0:
-                problems.append(f"{record['symbol']}.{field}: {sha} is not in this branch's history, "
-                                f"so a reader cannot check it out")
+            for match in CITATION.finditer(text):
+                out.append((record["symbol"], field, match.group(0).split()[-1]))
+    return out
+
+
+@pytest.mark.parametrize("field", TEXT_FIELDS)
+def test_every_cited_head_resolves_and_is_reachable(field: str) -> None:
+    cited = [c for c in _cited_heads() if c[1] == field]
+    if not cited:
+        pytest.skip(f"no heads are cited in {field}")
+    # Reachability needs history. CI checks out one commit, so the cited heads are simply absent
+    # and every citation reads as lost -- which is what this test reported the first time it ran
+    # there. A truncated clone cannot judge the question, so it skips and says so; a checkout with
+    # history behind it must pass. `--is-shallow-repository` is NOT the discriminator: this lane's
+    # clone is marked shallow and still carries the commits a citation names.
+    depth = subprocess.run(["git", "rev-list", "--count", "HEAD"], cwd=ROOT,
+                           capture_output=True, text=True)
+    commits = int(depth.stdout.strip()) if depth.returncode == 0 and depth.stdout.strip().isdigit() else 1
+    if commits < 100:
+        pytest.skip(f"truncated clone ({commits} commit(s)): a cited head cannot be judged reachable")
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    if head.returncode != 0:
+        pytest.skip("not a git checkout")
+    head_sha = head.stdout.strip()
+    problems = []
+    for symbol, _field, sha in cited:
+        if _git("cat-file", "-e", f"{sha}^{{commit}}") != 0:
+            text = (next(r for r in _records() if r["symbol"] == symbol).get("manual_review") or {}).get(field) or ""
+            if not LOST.search(text):
+                problems.append(f"{symbol}.{field}: {sha} does not resolve and the record does not "
+                                f"say the head was lost")
+            continue
+        if _git("merge-base", "--is-ancestor", sha, head_sha) != 0:
+            problems.append(f"{symbol}.{field}: {sha} is not in this branch's history, so a reader "
+                            f"cannot check it out")
     assert not problems, "unreachable evidence citations:\n  " + "\n  ".join(problems)
 
 
