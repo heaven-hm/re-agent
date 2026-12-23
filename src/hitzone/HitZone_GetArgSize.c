@@ -3,7 +3,7 @@
  *
  * Name      : HitZone_GetArgSize
  * Module    : hitzone
- * Signature : void HitZone_GetArgSize(void * dataPtr, int * intPtr)
+ * Signature : void HitZone_GetArgSize(void * task, int * out_size)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "hitzone.h"
 
-void HitZone_GetArgSize(void * dataPtr, int * intPtr)
+void HitZone_GetArgSize(void * task, int * out_size)
 {
-  rt_native_method_enter(0x00427F80u, "HitZone_GetArgSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
-  *out = 8;
+  rt_native_method_enter(0x00427F80u, "HitZone_GetArgSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(out_size)));
+  uint32_t task_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task)))));
+  uint32_t * size_out = (uint32_t *)igi_ptr((uintptr_t)(out_size));
+  *size_out = 8;
   return;
 
 }
