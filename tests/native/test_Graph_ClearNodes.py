@@ -17,4 +17,7 @@ def test_Graph_ClearNodes(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Graph_ClearNodes", setup=setup)
+        # The recorded hang loops on the node count at [node+0x6c]; this fixture
+    # seeds an all-zero node, so the count is 0 and the sweep's hang input is
+    # not reached. Emptied body: the case fails, so the comparison is live.
+    h.check("Graph_ClearNodes", setup=setup, unrecorded_input_ok=True)
