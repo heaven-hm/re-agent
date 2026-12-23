@@ -189,3 +189,62 @@ def test_the_unrecorded_class_is_grouped_by_what_its_reasons_say(gate):
     # The sentence has to be liftable into a release note as-is, with the body-fault split visible.
     assert sentence == ("62 declared, 0 recorded, 5 unrecorded (2 our bodies faulting on synthetic input, "
                         "1 the fixture is opt-in, 1 the oracle refused the call, 1 unclassified)")
+
+# --------------------------------------------------------------------------- #
+# Test-id rows: the skips no native symbol can name
+#
+# A group fixture covering several natives, a snake-cased parametrised id, and an opt-in reality
+# check have no symbol for a row to carry. Those were the skips left unaccountable, so the register
+# accepts a row keyed by the test id -- with the same measured-cause requirement, and refused when
+# the id is not a skipped case in the run, because a row matching nothing is a place to hide one.
+# --------------------------------------------------------------------------- #
+
+ID_SKIP = {
+    "test": "tests.test_us_verified_igire::test_texture_modifier",
+    "reason": "the group fixture covers four bodies and names none of them individually",
+}
+ID_ROW = ("test:tests.test_us_verified_igire::test_texture_modifier\tskipped"
+          "\tthe group fixture covers four bodies\tno single symbol names it; measured 2026-12-23")
+
+
+def test_a_test_id_row_records_a_skip_no_symbol_names(gate, tmp_path):
+    root = _root(tmp_path, debt_rows=[ID_ROW])
+    buckets = gate.classify_skips(root, [ID_SKIP])
+    assert len(buckets["recorded"]) == 1
+    assert not buckets["unrecorded"]
+    assert not gate.test_id_register_problems(root, [ID_SKIP])
+
+
+def test_a_test_id_row_without_a_cause_is_a_problem_not_an_exemption(gate, tmp_path):
+    root = _root(tmp_path, debt_rows=["test:tests.test_us_verified_igire::test_texture_modifier\tskipped\treason only"])
+    buckets = gate.classify_skips(root, [ID_SKIP])
+    assert not buckets["recorded"], "a row with no measured cause must not record anything"
+    assert len(buckets["unrecorded"]) == 1
+    problems = gate.test_id_register_problems(root, [ID_SKIP])
+    assert problems and "no measured cause" in problems[0]
+
+
+def test_a_test_id_row_that_names_nothing_in_the_run_fails_closed(gate, tmp_path):
+    """A typo in the id must not shrink the unrecorded count, and must be named."""
+    root = _root(tmp_path, debt_rows=[
+        "test:tests.test_us_verified_igire::test_texture_modifer\tskipped\treason\tcause measured"])
+    problems = gate.test_id_register_problems(root, [ID_SKIP])
+    assert problems and "test_texture_modifer" in problems[0]
+    assert "no skipped case with that id" in problems[0]
+    buckets = gate.classify_skips(root, [ID_SKIP])
+    assert not buckets["recorded"]
+    assert len(buckets["unrecorded"]) == 1
+
+
+def test_a_stale_test_id_row_for_a_passing_case_fails_closed(gate, tmp_path):
+    """The row records a skip; if the case now passes, the row is describing a run that is not this one."""
+    root = _root(tmp_path, debt_rows=[ID_ROW])
+    assert gate.test_id_register_problems(root, []) , "an empty run has no skipped case with that id"
+
+
+def test_a_symbol_row_is_not_read_as_a_test_id_row(gate, tmp_path):
+    """The two shapes stay separate: a symbol row must keep classifying by symbol."""
+    symbol_row = "DynCube_GetTree\t0x0048F530\tskipped\tdeclared hang\twaits on no loop and no call"
+    root = _root(tmp_path, debt_rows=[symbol_row])
+    rows, problems = gate.read_test_id_skip_rows(root)
+    assert rows == {} and not problems

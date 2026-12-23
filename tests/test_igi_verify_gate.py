@@ -451,6 +451,86 @@ def test_unregistered_untested_active_native_fails(tmp_path):
     assert "Thing_Old" not in check["detail"], "a reasoned row must not also be reported as missing"
 
 
+def test_ceiling_below_its_own_rows_fails(tmp_path):
+    """A ceiling of 1 beside two rows says "at most one" beside two exemptions."""
+    man = build_root(tmp_path)
+    _with_active_natives(
+        tmp_path,
+        tested={},
+        untested={"Thing_Old": "0x004014F0", "Thing_Extra": "0x00401500"},
+        register_ceiling=1,
+        register_rows={
+            "Thing_Old": "no fixture yet: the body is not reachable from a synthetic case",
+            "Thing_Extra": "no fixture yet: the body is not reachable from a synthetic case",
+        },
+    )
+    _write_index(tmp_path, ["TaskType_GetMask"])
+    _git_repo(tmp_path, {})
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD", "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    check = find_check(data, "active_native_tests")
+    assert check["status"] == "FAIL"
+    assert "declares ceiling_active_untested 1" in check["detail"]
+    assert "2 debt row(s)" in check["detail"]
+
+
+def test_ceiling_above_its_own_rows_fails(tmp_path):
+    """A ceiling of 3 beside one row is slack the reader cannot see without counting."""
+    man = build_root(tmp_path)
+    _with_active_natives(
+        tmp_path,
+        tested={},
+        untested={"Thing_Old": "0x004014F0"},
+        register_ceiling=3,
+        register_rows={"Thing_Old": "no fixture yet: the body is not reachable from a synthetic case"},
+    )
+    _write_index(tmp_path, ["TaskType_GetMask"])
+    _git_repo(tmp_path, {})
+
+    proc, data = run_cli(
+        tmp_path, "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD", "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    check = find_check(data, "active_native_tests")
+    assert check["status"] == "FAIL"
+    assert "declares ceiling_active_untested 3" in check["detail"]
+    assert "1 debt row(s)" in check["detail"]
+
+
+def test_a_test_id_row_is_validated_even_when_the_run_skips_nothing(tmp_path):
+    """The run with no skips is where a stale id row would otherwise be invisible.
+
+    The skip accounting only executes when something was skipped, so a row keyed by a test id used
+    to be validated only on runs that already had skips -- a stale row naming a case that now passes
+    sailed through the very run that proves it stale. The register is validated on every run now.
+    """
+    man = build_root(tmp_path)
+    register = tmp_path / "tools" / "golden_vector_debt.txt"
+    register.write_text(
+        "# hermetic register\n"
+        "test:tests.test_gate_probe::test_probe_passes\tskipped\tprobe reason\tprobe cause measured\n"
+    )
+    probe = tmp_path / "tests" / "test_gate_probe.py"
+    probe.parent.mkdir(parents=True, exist_ok=True)
+    probe.write_text("def test_probe_passes():\n    assert True\n")
+
+    proc, data = run_cli(
+        tmp_path, "--pytest-targets", str(probe),
+        "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD", "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    check = find_check(data, "differential")
+    assert check["status"] == "FAIL"
+    assert "test_gate_probe::test_probe_passes" in check["detail"]
+    assert "no skipped case with that id" in check["detail"]
+
+
 def test_stale_active_test_row_fails(tmp_path):
     """A row for a native that has since gained a test would mask a future regression."""
     man = build_root(tmp_path)

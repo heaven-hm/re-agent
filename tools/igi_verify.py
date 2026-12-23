@@ -2502,14 +2502,25 @@ def check_active_native_tests(root: Path, base_ref: str | None):
     if not (root / ACTIVE_TEST_DEBT_REL).is_file():
         failures.append(f"there is no {ACTIVE_TEST_DEBT_REL}, so no active native may be untested")
     else:
+        # The ceiling and the rows it governs are the same number or the register contradicts
+        # itself. Checked against the rows *as read*, before anything is compared to the tree:
+        # a ceiling below its own row count says "at most N" beside N+1 exemptions, and a
+        # ceiling above it is slack. Both are the register lying about its own contents, which
+        # is worse than a stale row because a reader has no way to see it without counting.
         if ceiling is None:
             failures.append(f"{ACTIVE_TEST_DEBT_REL} declares no ceiling; the count cannot ratchet without one")
-        elif ceiling > len(residual):
+        elif ceiling != len(rows):
+            failures.append(
+                f"{ACTIVE_TEST_DEBT_REL} declares ceiling_active_untested {ceiling} beside "
+                f"{len(rows)} debt row(s): the ceiling governs the rows, so the two are the same "
+                "number, and the measured count decides both"
+            )
+        if ceiling is not None and ceiling > len(residual):
             failures.append(
                 f"the ceiling says {ceiling} but only {len(residual)} active native(s) still have no "
                 f"dedicated test; a ceiling with slack is an invented number, so lower it to {len(residual)}"
             )
-        elif ceiling < len(residual):
+        elif ceiling is not None and ceiling < len(residual):
             failures.append(
                 f"{len(residual)} active native(s) have no dedicated test but the ceiling says {ceiling}; "
                 "the register may not grow, so the fix is a test for each newly active native, not a "
@@ -3371,6 +3382,77 @@ def _skip_symbol(test_id: str, known_symbols: set[str]) -> str:
     return ""
 
 
+TEST_ID_ROW_PREFIX = "test:"
+
+
+def read_test_id_skip_rows(root: Path) -> tuple[dict[str, dict], list[str]]:
+    """Skip-register rows keyed by test id, for the skips no native symbol can name.
+
+    Most skips name a native, and `_skip_symbol` finds it. Some cannot be named that way at all: a group
+    fixture covering several natives (`test_texture_modifier`), a parametrised id whose symbol is
+    snake-cased (`test_qvm_op_push_immediate[0-2]`), or an opt-in reality check that belongs to no single
+    body. Those are exactly the skips that were left unaccountable, so the register accepts a row that
+    names the **test id** instead, with the same requirement as a symbol row: it must carry a measured
+    cause, and a row without one is a register problem rather than an exemption.
+
+    Row shape, tab separated:
+
+        test:<test id><TAB>skipped<TAB>reason<TAB>cause
+
+    `<test id>` is the id as pytest reports it (`tests.<module>::<test>`), the same string the JUnit case
+    carries, because `test_id_register_problems` refuses a row whose id does not appear in the run.
+    """
+    path = root / "tools" / "golden_vector_debt.txt"
+    rows: dict[str, dict] = {}
+    problems: list[str] = []
+    if not path.is_file():
+        return rows, problems
+    for number, raw in enumerate(path.read_text().splitlines(), start=1):
+        line = raw.strip()
+        if not line or line.startswith("#") or line.startswith("ceiling_"):
+            continue
+        parts = [item.strip() for item in raw.split("\t")]
+        if not parts or not parts[0].startswith(TEST_ID_ROW_PREFIX):
+            continue
+        where = f"tools/golden_vector_debt.txt:{number}"
+        test_id = parts[0][len(TEST_ID_ROW_PREFIX):].strip()
+        if not test_id:
+            problems.append(f"{where} names no test id")
+            continue
+        klass = parts[1] if len(parts) > 1 else ""
+        reason = parts[2] if len(parts) > 2 else ""
+        cause = parts[3] if len(parts) > 3 else ""
+        if klass != "skipped":
+            problems.append(f"{where} ({test_id}) must carry the class `skipped`, not {klass or 'nothing'}")
+            continue
+        if not cause:
+            problems.append(f"{where} ({test_id}) has no measured cause")
+            continue
+        if test_id in rows:
+            problems.append(f"{where} repeats {test_id}")
+            continue
+        rows[test_id] = {"class": "skipped", "reason": reason, "cause": cause, "line": number}
+    return rows, problems
+
+
+def test_id_register_problems(root: Path, skipped_items: list[dict]) -> list[str]:
+    """Rows that name a test id the run does not have as a skipped case.
+
+    A row is only a record of a skip. If its id matches nothing in the run the row is a typo, and if it
+    matches a case that *passed* the row is stale -- both would let a skip be hidden behind a row that
+    looks accounted for, which is the fail-open direction this register exists to close.
+    """
+    rows, problems = read_test_id_skip_rows(root)
+    skipped_ids = {item.get("test") or "" for item in skipped_items}
+    for test_id, row in sorted(rows.items()):
+        if test_id not in skipped_ids:
+            problems.append(
+                f"tools/golden_vector_debt.txt:{row['line']} records `{test_id}` as a skipped case, but "
+                "this run has no skipped case with that id"
+            )
+    return problems
+
+
 def classify_skips(root: Path, skipped_items: list[dict]) -> dict[str, list[dict]]:
     """Split skipped differential tests into `declared`, `recorded`, and `unrecorded`.
 
@@ -3393,13 +3475,19 @@ def classify_skips(root: Path, skipped_items: list[dict]) -> dict[str, list[dict
         debt_entries = {}
     known_symbols = declared_names | set(debt_entries) | dispatch_meta_names(root)
     buckets: dict[str, list[dict]] = {"declared": [], "recorded": [], "unrecorded": []}
+    test_id_rows, _test_id_problems = read_test_id_skip_rows(root)
     for item in skipped_items:
         reason = item.get("reason") or ""
-        symbol = _skip_symbol(item.get("test") or "", known_symbols)
+        test_id = item.get("test") or ""
+        symbol = _skip_symbol(test_id, known_symbols)
         entry = debt_entries.get(symbol, {}) if symbol else {}
+        # A skip no symbol names is recorded only by an exact test-id row: an id route that guessed
+        # would be a substring match again, which is the fail-open direction this classifier avoids.
+        id_entry = test_id_rows.get(test_id, {}) if (not symbol and test_id) else {}
         if symbol and reason.startswith(DECLARED_SKIP_PREFIX) and symbol in declared_names:
             buckets["declared"].append({**item, "symbol": symbol})
-        elif entry.get("class") == "skipped" and entry.get("cause"):
+        elif (entry.get("class") == "skipped" and entry.get("cause")) or (
+                id_entry.get("class") == "skipped" and id_entry.get("cause")):
             buckets["recorded"].append({**item, "symbol": symbol})
         else:
             buckets["unrecorded"].append({**item, "symbol": symbol})
@@ -3630,6 +3718,26 @@ def _differential_status_from_parsed(parsed: dict, *, live: bool, targets, root:
             detail=f"pytest exited rc={parsed['rc']}; see log tail: "
                    + " | ".join(parsed.get("output_tail", []))[-1200:],
             evidence=evidence,
+        )
+
+    # Register rows are validated on **every** run, including one that skips nothing. A row keyed by a
+    # test id is a claim that the id is skipped in the run it describes; the run that has no skips at all
+    # is exactly where a stale row would otherwise be invisible, because the skip accounting below only
+    # executes when something was skipped. A check that runs only while the thing it guards is absent
+    # from the run is the "passes with the defect present" shape.
+    id_row_problems = test_id_register_problems(root, parsed.get("skipped_items", []))
+    if id_row_problems:
+        # The register's own error, not missing evidence: it fails closed here rather than shrinking
+        # the unrecorded count.
+        return make_check(
+            "differential", "Original x86 vs actual C11 differential / ABI / x87 tests", FAIL,
+            detail="; ".join(id_row_problems[:6])
+                   + (f"; ...and {len(id_row_problems) - 6} more" if len(id_row_problems) > 6 else ""),
+            evidence={**evidence, "test_id_row_problems": id_row_problems},
+            needed_input=(
+                "A test-id row must name a test id this run actually skips; remove it, or fix the id "
+                "to the one the JUnit carries."
+            ),
         )
 
     if parsed["skipped"] > 0:
