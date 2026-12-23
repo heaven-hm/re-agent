@@ -157,11 +157,47 @@ def test_verified_manifests_have_no_duplicate_or_missing_entries() -> None:
     assert not missing_sources, "manifest sources missing: " + ", ".join(missing_sources)
 
 
+def _entry_point_exemptions() -> dict[str, str]:
+    """Manifest entries that a register *and* a BLOCKED record excuse from needing a retail test.
+
+    An active process entry point cannot be called in isolation, so no fixture can compare its C11 body
+    against the retail x86 and no retail-oracle test can exist for it. The protocol's path for that is
+    `tools/entry_point_natives.txt` (address, reason, and what would unblock it) **plus** a BLOCKED-class
+    record in `docs/US_VERIFIED_BLOCKED.md` -- and both are required: a register row on its own is a
+    review finding, because it would let the register become a general escape hatch.
+
+    `docs/US_VERIFIED_BLOCKED.md` is generated in part from that register by
+    `tools/gen_blocked_evidence.py`, so the two files cannot silently disagree: a registered native gets
+    its record by construction.
+    """
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "igi_verify_entry_points", ROOT / "tools" / "igi_verify.py")
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    rows, errors = gate.parse_entry_point_register(ROOT)
+    assert not errors, f"the entry-point register is malformed: {errors}"
+    blocked = gate.parse_blocked_records(ROOT)
+    exempt: dict[str, str] = {}
+    for name in rows:
+        record = blocked.get(name)
+        assert record is not None, (
+            f"{name} is in tools/entry_point_natives.txt but has no BLOCKED record in "
+            "docs/US_VERIFIED_BLOCKED.md; run tools/gen_blocked_evidence.py to write it from the register"
+        )
+        exempt[name] = rows[name].get("why") or record["reason"]
+    return exempt
+
+
 def test_every_verified_native_is_executed_by_a_retail_differential_test() -> None:
     index = _retail_evidence_index()
+    exempt = _entry_point_exemptions()
     uncovered: list[str] = []
     for addr, name, _, manifest in _manifest_entries():
         if name in index or addr in index:
+            continue
+        if name in exempt:
             continue
         uncovered.append(f"{name} (0x{addr:08X}, {manifest})")
     assert not uncovered, (
