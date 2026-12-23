@@ -1527,6 +1527,203 @@ def _collected_test_ids(root: Path, test_path: Path):
     return ids, ""
 
 
+DISPATCH_TABLE_REL = Path("build") / "gen" / "src_dispatch.c"
+_DISPATCH_META = re.compile(
+    r'\{ 0x[0-9A-Fa-f]{8}u, "[a-z_]+", "([A-Za-z_]\w*)", 0x[0-9A-Fa-f]+u,'
+)
+
+
+def dispatch_meta_names(root: Path) -> set[str]:
+    """Active natives as the built binary dispatches them -- the canonical denominator.
+
+    The meta rows of ``build/gen/src_dispatch.c`` are what igi1 actually calls. Activation hooks
+    scanned out of ``src/`` are a superset: a hook the bridge refused is in the tree and never runs,
+    so counting hooks inflates the denominator with functions that cannot be called. The hooks set is
+    still worth printing, labelled, because the difference is exactly the refused set.
+    """
+    path = root / DISPATCH_TABLE_REL
+    if not path.is_file():
+        return set()
+    try:
+        return set(_DISPATCH_META.findall(path.read_text(errors="replace")))
+    except OSError:
+        return set()
+
+
+def golden_coverage(root: Path) -> dict:
+    """How many active natives can be replayed from a committed vector, and the register state.
+
+    Shared with ``--report``: one measurement, so the printed count and the enforced count cannot
+    disagree. Four numbers, four labels, one denominator -- meta rows when a build exists, hooks
+    with an explicit label when it does not, because a CI run of the static scope has no dispatch
+    table to read.
+    """
+    try:
+        from tools import golden_vectors
+    except Exception as exc:  # pragma: no cover - import failure is a tree problem
+        return {"error": repr(exc)}
+    hooks = _hooks_at(root, "HEAD")
+    dispatched = dispatch_meta_names(root)
+    if dispatched:
+        active, denominator_kind = dispatched, "dispatch meta rows"
+    else:
+        active, denominator_kind = hooks, "activation hooks (no dispatch table in this tree)"
+    corpus = golden_vectors.validate_corpus(root, active)
+    ceilings, exemptions = golden_vectors.read_debt_register(root)
+    with_vector = sorted(s for s in corpus.vectors if s in active)
+    missing = sorted(s for s in active if s not in corpus.vectors and s not in exemptions)
+    return {
+        "active": len(active),
+        "denominator": denominator_kind,
+        "hooks_at_head": len(hooks),
+        "hooks_only": sorted(hooks - active),
+        "with_vector": len(with_vector),
+        "missing": missing,
+        "missing_count": len(missing),
+        "exempt": sorted(exemptions),
+        "ceilings": ceilings,
+        "problems": [str(p) for p in corpus.problems],
+        "duplicates": list(corpus.duplicates),
+    }
+
+
+def check_golden_vectors(root: Path, base_ref: str | None):
+    """Every native this diff adds, changes or newly activates carries a replayable retail vector.
+
+    `strict-differential` needs `IGI.EXE`, which cannot live on a hosted runner, so a committed
+    golden vector recorded from the retail oracle is the only way required CI compares a C11 body
+    against retail behaviour. This check is where that becomes an entry condition.
+
+    Fail-closed for the diff, ratchet for the backlog. Every vector in the corpus must validate --
+    hash, executable pin, address, active, no unreplayable observable, no skip recorded as a
+    comparison -- and every native the diff touches must have one. The backlog is counted exactly
+    and compared against the register ceiling, which may only fall; with no ceiling declared the
+    count is reported rather than enforced, because a ceiling invented before the recorder ever ran
+    is not a measurement.
+    """
+    title = "New, changed or newly activated natives carry a retail-recorded golden vector CI can replay"
+    evidence = {"count_kind": "golden_vectors", "base_ref": base_ref}
+    if not base_ref:
+        return make_check(
+            "golden_vectors", title, FAIL,
+            detail=(
+                "no diff base was supplied, so the set of natives this change touches cannot be "
+                "determined and the entry condition cannot be checked; pass --base-ref"
+            ),
+            evidence=evidence,
+            needed_input="--base-ref <base commit or branch>",
+        )
+
+    try:
+        from tools import golden_vectors
+    except Exception as exc:
+        return make_check(
+            "golden_vectors", title, FAIL,
+            detail=f"the golden-vector reader could not be imported: {exc!r}",
+            evidence=evidence,
+            needed_input="tools/golden_vectors.py present and importable",
+        )
+
+    coverage = golden_coverage(root)
+    evidence.update({
+        "active": coverage.get("active"),
+        "with_vector": coverage.get("with_vector"),
+        "missing_vectors": coverage.get("missing_count"),
+        "ceilings": coverage.get("ceilings"),
+        "problems": coverage.get("problems"),
+        "duplicates": coverage.get("duplicates"),
+    })
+
+    failures: list[str] = []
+    for problem in coverage.get("problems") or []:
+        failures.append(f"vector failed validation: {problem}")
+    for duplicate in coverage.get("duplicates") or []:
+        failures.append(f"two vectors claim the same native: {duplicate}")
+
+    activation = activation_state(root, _merge_base(root, base_ref))
+    diff_based = _git(root, "diff", "--name-status", _merge_base(root, base_ref), "HEAD", "--", "src")
+    touched: list[str] = []
+    if diff_based.returncode == 0:
+        for line in diff_based.stdout.splitlines():
+            parts = line.split("\t")
+            if len(parts) >= 2 and parts[-1].strip().endswith(".c") and parts[-1].count("/") >= 2:
+                touched.append(Path(parts[-1].strip()).stem)
+    touched = sorted(set(touched) | set(activation.get("hooks") or []) | set(activation.get("audit") or []))
+    evidence["touched"] = touched
+
+    corpus = golden_vectors.load_vectors(root)
+    _ceilings, exemptions = golden_vectors.read_debt_register(root)
+    exempted_touched: dict[str, str] = {}
+    for name in touched:
+        if name in corpus.vectors:
+            continue
+        if name in exemptions:
+            reason = (exemptions[name] or "").strip()
+            if not reason:
+                failures.append(
+                    f"{name} is exempted in {golden_vectors.DEBT_REGISTER} with no reason. An "
+                    "exemption is a claim about why a vector cannot exist, so a bare symbol is "
+                    "not an exemption: state the mechanism (entry point not replayable in "
+                    "isolation, fixture faults before any comparison, and so on) or record a vector"
+                )
+            else:
+                exempted_touched[name] = reason
+            continue
+        failures.append(
+            f"{name} is new, changed or newly active in this diff and has no committed golden "
+            f"vector under {golden_vectors.GOLDEN_DIR}/, so its retail behaviour is not replayable "
+            "in required CI; record one with the corpus lane, or exempt it in "
+            f"{golden_vectors.DEBT_REGISTER} with the reason it cannot be recorded"
+        )
+
+    ceiling = (coverage.get("ceilings") or {}).get("missing_vectors")
+    missing_count = coverage.get("missing_count") or 0
+    if ceiling is not None and missing_count > ceiling:
+        failures.append(
+            f"golden-vector debt rose to {missing_count} (ceiling {ceiling}); the ceiling may only "
+            "fall, so record vectors or lower the register to the measured count in the same change"
+        )
+    evidence["ceiling"] = ceiling
+
+    if failures:
+        return make_check(
+            "golden_vectors", title, FAIL,
+            detail="; ".join(failures[:8]) + (f"; and {len(failures) - 8} more" if len(failures) > 8 else ""),
+            evidence=evidence,
+        )
+
+    ceiling_note = (f"ceiling {ceiling} may only fall" if ceiling is not None
+                    else "no ceiling declared yet, so the backlog is reported and not enforced")
+    exempt_note = ""
+    if exempted_touched:
+        exempt_note = "; exempted by register: " + "; ".join(
+            f"{name} ({reason})" for name, reason in sorted(exempted_touched.items())
+        )
+    hooks_note = ""
+    if coverage.get("hooks_only"):
+        hooks_note = (
+            f"; cross-check: {coverage.get('hooks_at_head')} activation hooks at HEAD, larger by "
+            f"construction because it counts {len(coverage.get('hooks_only'))} source(s) the bridge "
+            "refused and the binary never dispatches"
+        )
+    return make_check(
+        "golden_vectors", title, PASS,
+        detail=(
+            f"{coverage.get('with_vector')} of {coverage.get('active')} active native(s) "
+            f"({coverage.get('denominator')}) carry a replayable retail vector; {len(touched)} "
+            f"touched by this diff, all covered; {missing_count} still in debt ({ceiling_note})"
+            + exempt_note
+            + hooks_note
+        ),
+        evidence=evidence,
+    )
+
+
+def _merge_base(root: Path, base_ref: str) -> str:
+    result = _git(root, "merge-base", base_ref, "HEAD")
+    return result.stdout.strip() if result.returncode == 0 else base_ref
+
+
 def check_native_safety(root: Path, base_ref: str | None):
     """Guard every native this change adds or modifies.
 
@@ -1937,6 +2134,57 @@ def check_generated_markers(root: Path):
             "LIMITATION: this proves the markers exist, not that they match what the generator "
             "would emit -- that comparison needs the retail executable (generated_sources)"
         ),
+        evidence=evidence,
+    )
+
+
+RECORD_JUSTIFICATION_TOOL = Path("tools") / "independent_review.py"
+
+
+def check_record_justification(root: Path, tools_root: Path | None = None):
+    """Every VERIFIED record must regenerate from its own manual entry.
+
+    A record's *status* lives in ``docs/c11_native_independent_review.json`` and its
+    *justification* lives in ``docs/c11_manual_review.json``. A merge that takes one side
+    kept the status and dropped the entry, and nothing noticed: the record was still
+    VERIFIED, with nothing left to regenerate it from. At the time this check was written
+    that had already happened to sixteen certifications, so the two files are compared on
+    every run rather than trusted to stay in step.
+
+    The tool comes from ``tools_root`` when one is supplied -- the same rule as the rest of
+    the gate: a change is judged by the base branch's tools, not by its own.
+    """
+    title = "Every VERIFIED record regenerates from a manual entry that justifies it"
+    tools = Path(tools_root) if tools_root else root
+    tool = tools / RECORD_JUSTIFICATION_TOOL
+    evidence = {"count_kind": "record_justification", "tool": str(tool)}
+    if not tool.is_file():
+        return make_check(
+            "record_justification", title, FAIL,
+            detail=(
+                f"{tool} is missing, so the manual entries cannot be re-applied to the records. "
+                "A check that cannot run must not report a pass"
+            ),
+            evidence=evidence,
+        )
+    proc = subprocess.run(
+        [sys.executable, str(tool), "--check-manual-coverage"],
+        capture_output=True, text=True, cwd=str(root), timeout=600,
+    )
+    output = (proc.stdout + proc.stderr).strip()
+    evidence["output"] = output[-2000:]
+    if proc.returncode != 0:
+        return make_check(
+            "record_justification", title, FAIL,
+            detail=(
+                "a VERIFIED record no longer regenerates from its manual entry, so its status "
+                "and its justification have separated: " + output[-1200:]
+            ),
+            evidence=evidence,
+        )
+    return make_check(
+        "record_justification", title, PASS,
+        detail=output.splitlines()[-1] if output else "manual coverage reproduced",
         evidence=evidence,
     )
 
@@ -2836,7 +3084,10 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         checks.append(check_generated_markers(root))
         checks.append(check_ret_mask_holds(root))
         checks.append(check_declared_inputs(root))
+        checks.append(check_record_justification(root, tools_root))
         checks.append(check_zero_argument_tests(root))
+        # The entry condition for required CI: a retail vector CI can replay without IGI.EXE.
+        checks.append(check_golden_vectors(root, base_ref))
         # Always included: without a base reference this check FAILS rather than
         # silently disappearing from the verdict.
         checks.append(check_native_safety(root, base_ref))
@@ -2866,6 +3117,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
     report = {
         "tool": "tools/igi_verify.py",
         "schema": 1,
+        "golden_vectors": golden_coverage(root),
         "generated_at": _now(),
         "root": str(root),
         "strict": True,
