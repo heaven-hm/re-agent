@@ -722,6 +722,28 @@
       "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
       "reviewed_at": "2026-12-22"
     },
+    "Expr_IsUnary": {
+      "reviewed_at": "2026-12-23",
+      "test_node": "tests/native/test_Expr_IsUnary.py::test_Expr_IsUnary",
+      "source_inspected": true,
+      "retail_disassembly_inspected": true,
+      "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004BA340 with the same argument. Read from the binary: `mov eax,[esp+4]; add eax,-3; cmp eax,0x11; ja 0x4ba361; xor ecx,ecx; mov cl,byte [eax+0x4ba36c]; jmp [ecx*4+0x4ba364]`, with 0x004BA35B `mov eax,1; ret` and 0x004BA361 `xor eax,eax; ret`. The reviewer decoded both tables from the image: the 18-byte selector table at 0x004BA36C reads 00 00 01 01 01 01 01 01 01 01 00 01 01 01 01 01 01 00 and the dword table at 0x004BA364 holds exactly two targets, [0]=0x004BA35B and [1]=0x004BA361. Selector 0 appears at indices 0, 1, 10 and 17, i.e. opcodes 3, 4, 0x0D and 0x14; opcodes 0..2 underflow the `add eax,-3` and opcodes 0x15+ are `ja` on the unsigned compare, both to xor eax,eax.",
+      "fixture_provenance": "tests/native/test_Expr_IsUnary.py sweeps 68 inputs \u2014 the whole low range 0..0x3F plus 0x7FFFFFFF, 0x80000000 and 0xFFFFFFFF \u2014 through h.check and asserts eax == 1 exactly for {3,4,0x0D,0x14}. That covers both table edges in both directions: 0x13 in range but not unary, 0x14 in range and unary (the last selector slot), 0x15 out of range via `ja`, 0..2 underflowing the subtract, and the 32-bit extremes where `add eax,-3` wraps. The test skips when the native is absent from the active table, which is why its green result before this PR proved nothing: the native was rejected, so no case ran.",
+      "observables": [
+        "eax vs retail (ret_mask 0xFFFFFFFF) across 68 opcode inputs, covering the four unary opcodes, both edges of the table (0x14 in range, 0x15 out), the underflow range 0..2, and the 32-bit extremes"
+      ],
+      "side_effects": [
+        "none: no memory writes, no callees"
+      ],
+      "test_result": "1 passed (68 compared cases) on a from-scratch build of fix/takes-func-ptr-comments at 338754ced, where the native is active for the first time \u2014 the reviewer confirmed `\"Expr_IsUnary\"` in build/gen/src_dispatch.c and 44 takes-func-ptr rejections in build/gen/src_native_rejections.json, matching the audit's 1694->1695 and 45->44. The activation was reproduced at the scan itself, on the PARSED body the bridge actually scans (hook line stripped): the old raw-token scan returns 'Expr_Precedence' from the comment on line 22 and the new one returns None, so the comment alone was what held this native out. Two mutations, mutant text re-read on disk and the native still active in build/gen/src_dispatch.c after each build: dropping `case 0x14:` fails with eax(mask=FFFFFFFF,src=00000000,retail=00000001) \u2014 the in-range upper boundary where retail returns 1 \u2014 and adding `case 0x15:` fails at the out-of-range boundary, where retail returns 0. Both boundaries are therefore pinned by the test, not by the table.",
+      "limitations": [
+        "EFLAGS are not compared, and this is a real limitation rather than a formality: retail leaves the flags of `cmp eax,0x11` and the C switch need not reproduce them, so a caller that consumed flags after this call would be unverified. No caller in this tree does, and the harness does not compare flags anywhere, so the record is defensible \u2014 but the limitation is inherent to the evidence model, not dissolved by this function's shape.",
+        "The jump-table bytes were read from the image (the authoritative source per AGENTS.md section 2), not from a runtime trace. A trace would corroborate the image rather than supersede it, so this is a corroboration gap, not an evidence gap."
+      ],
+      "notes": "Every claim in the draft held when checked at the address, including the two things that are easy to get wrong from a written note: the selector table is 18 bytes while the dword table has only two entries (a read from the wrong base still yields four plausible opcodes), and the C switch on the unsigned value agrees with `add eax,-3` wrapping for the 32-bit extremes. The activation is legitimate: the rule change strips comments and string literals before the function-pointer scan and is accompanied by a measured activation audit (1694->1695, 45->44), and nothing else in the diff relaxes a check. Self-correction worth recording: my first reproduction of the old scan ran on the whole file and matched 'Expr_IsUnary' in the header comment and the rt_native_method_enter string; the bridge scans the PARSED body with the hook line stripped, where the only remaining hit is 'Expr_Precedence' in the comment \u2014 so the draft's attribution is right and my first measurement was of the wrong text.",
+      "accepted": true,
+      "reviewer": "Particle-1 (AI agent, Capy) - independent review lane"
+    },
     "Flow_GetFps": {
       "reviewed_at": "2026-12-22",
       "test_node": "tests/native/test_Flow_GetFps.py::test_Flow_GetFps",
