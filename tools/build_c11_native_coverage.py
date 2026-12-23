@@ -298,8 +298,10 @@ def session_provenance_lines(root: Path) -> list[str]:
     lines.append("")
     lines.append("| field | value |")
     lines.append("|---|---|")
+    measured_tree = session.get("measured_tree")
     lines.append(f"| measured tree | `{session.get('measured_head', '?')}`"
                  + (f" (`{session['measured_branch']}`)" if session.get("measured_branch") else "")
+                 + (f", tree `{measured_tree}`" if measured_tree else "")
                  + " |")
     if suite:
         lines.append(
@@ -312,6 +314,9 @@ def session_provenance_lines(root: Path) -> list[str]:
     if session.get("report"):
         lines.append(f"| runtime report | `{session['report']}` |")
     lines.append("")
+    if session.get("note"):
+        lines.append(str(session["note"]))
+        lines.append("")
     lines.append("The tree named above is the commit the run measured; this page rides one")
     lines.append("commit later, which is why the name is not the commit that carries it. A page")
     lines.append("whose head and tally do not come from the same run is the defect this section")

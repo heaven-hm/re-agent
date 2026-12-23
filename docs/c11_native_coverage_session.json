@@ -36,5 +36,8 @@
   "tests/test_coverage_consistency.py::test_published_verified_matches_the_ledger -- the page published VERIFIED 61 against the ledger's 64; this regeneration is that fix",
   "tests/test_igi_verify_gate.py (4 checks) -- the base tree's own gate self-tests fail at origin/develop 1d4d960a5 with no diff involved, reproduced on a clean develop worktree: 4 failed, 58 passed",
   "tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic -- native mode cannot execute AppMain_WinMain at 0048F530 (caller FDFDFD00), one function earlier than the AppContext_SetCountry refusal that test asserts"
- ]
+ ],
+ "note": "The active-native sweep raised `NameError: name 'entry_point_skip_reason' is not defined` from `8cac40996` until the entry-point lookup was restored, so no earlier run on this branch compared an active native at all. These figures are the first census whose sweep reached the harness and the first with a sweep-and-parity comparison behind them.",
+ "measured_tree": "1797bfd79601250ebedd6767757ad85111a40fb2",
+ "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py"
 }

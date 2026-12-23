@@ -63,7 +63,7 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | this page | 10 |
 | review ledger records (`functions[]`, 1467 entries) | 64 |
 | review ledger `summary` block | 64 |
-| this page, as last committed | 61 |
+| this page, as last committed | 10 |
 | the page published on `origin/develop` | 15 |
 
 ## Measured session
@@ -73,11 +73,13 @@ These figures come from one full-suite run on a from-scratch build, with
 
 | field | value |
 |---|---|
-| measured tree | `4c50cfcc7` (`docs/coverage-regen`) |
+| measured tree | `4c50cfcc7` (`docs/coverage-regen`), tree `1797bfd79601250ebedd6767757ad85111a40fb2` |
 | suite | 8077 passed, 6 failed, 1436 skipped in 3598.47 s |
 | window | 2026-12-23T10:25:41Z → 2026-12-23T11:25:41Z (UTC) |
 | build | from scratch (rm -rf build build/gen), cmake configure + ninja, IGI_EXE=US retail IGI.EXE |
 | runtime report | `build/reports/native_runtime_coverage.json` |
+
+The active-native sweep raised `NameError: name 'entry_point_skip_reason' is not defined` from `8cac40996` until the entry-point lookup was restored, so no earlier run on this branch compared an active native at all. These figures are the first census whose sweep reached the harness and the first with a sweep-and-parity comparison behind them.
 
 The tree named above is the commit the run measured; this page rides one
 commit later, which is why the name is not the commit that carries it. A page
@@ -88,7 +90,7 @@ The session's failures, named rather than averaged away:
 
 - tests/test_coverage_consistency.py::test_published_verified_matches_the_ledger -- the page published VERIFIED 61 against the ledger's 64; this regeneration is that fix
 - tests/test_igi_verify_gate.py (4 checks) -- the base tree's own gate self-tests fail at origin/develop 1d4d960a5 with no diff involved, reproduced on a clean develop worktree: 4 failed, 58 passed
-- tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic -- native mode cannot execute AppContext_SetCountry at 0048F300 (caller FDFDFD00)
+- tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic -- native mode cannot execute AppMain_WinMain at 0048F530 (caller FDFDFD00), one function earlier than the AppContext_SetCountry refusal that test asserts
 
 ## Per-module coverage
 
