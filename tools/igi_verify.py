@@ -1610,7 +1610,7 @@ def _collected_test_ids(root: Path, test_path: Path):
 
 DISPATCH_TABLE_REL = Path("build") / "gen" / "src_dispatch.c"
 _DISPATCH_META = re.compile(
-    r'\{ 0x[0-9A-Fa-f]{8}u, "[a-z_]+", "([A-Za-z_]\w*)", 0x[0-9A-Fa-f]+u,'
+    r'\{ 0x[0-9A-Fa-f]{8}u, "[a-z0-9_]+", "([A-Za-z_]\w*)", 0x[0-9A-Fa-f]+u,'
 )
 
 
