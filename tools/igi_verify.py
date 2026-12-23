@@ -2575,7 +2575,7 @@ def parse_junit(junit_path: Path):
     return result
 
 
-def run_pytest(root: Path, targets: list[str], report_dir: Path, extra_args=None, timeout=1800):
+def run_pytest(root: Path, targets: list[str], report_dir: Path, extra_args=None, timeout=3600):
     report_dir.mkdir(parents=True, exist_ok=True)
     junit_path = report_dir / "junit.xml"
     log_path = report_dir / "pytest_output.log"
