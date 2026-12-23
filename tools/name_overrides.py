@@ -141,8 +141,14 @@ def parse_source(text: str) -> dict | None:
     if include_index < 0:
         return None
     header = text[:include_index]
-    rest = text[include_index:].splitlines()
-    code = "\n".join(rest[1:]).lstrip("\n")
+    # A file can carry more than one include (some pull in us_guest_types.h first), so drop
+    # every preprocessor include rather than assuming the module header is the first line.
+    rest = [
+        line
+        for line in text[include_index:].splitlines()
+        if not line.lstrip().startswith("#include")
+    ]
+    code = "\n".join(rest).lstrip("\n")
     brace = code.find("\n{")
     if brace < 0:
         return None

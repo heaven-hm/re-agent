@@ -17,33 +17,33 @@
 
 void SCameraControl_Open(void)
 {
-  uint32_t type;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
-  uint16_t extraOutVar02;
-  uint16_t extraOutVar03;
-  uint8_t localVar_2f8 [676];
-  uint8_t localVar_54 [84];
+  uint32_t call_result;
+  uint16_t handler_high_a;
+  uint16_t handler_high_b;
+  uint16_t handler_high_c;
+  uint16_t handler_high_d;
+  uint16_t handler_high_e;
+  uint8_t param_name [676];
+  uint8_t param_value_text [84];
 
-  type = Terminal_GetType(0,0);
-  type = TaskType_New(string_SCameraControl_0053c580,0x2f8,type);
-  globalData_0057c174 = (uint16_t)type;
-  TaskType_SetHandler(type,0,SCameraControl_Create);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),1,SCameraControl_Run);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),2,SCameraControl_Delete);
-  type = Param_GetTableEvent(SCameraControl_GetParams);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),type);
-  type = Param_GetChangedEvent(SCameraControl_ParamsChanged);
-  TaskType_SetHandler(globalData_0057c174,type);
-  type = Level_GetActivateEvent(SCameraControl_AddSymbols);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),type);
-  type = Level_GetDeactivateEvent(SCameraControl_RemoveSymbols);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),type);
-  type = Terminal_GetParams();
-  globalData_0057c170 = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
-  type = Param_VarString(7,0);
-  ParamTable_Add(globalData_0057c170,localVar_2f8,localVar_54,type);
+  call_result = Terminal_GetType(0,0);
+  call_result = TaskType_New(string_SCameraControl_0053c580,0x2f8,call_result);
+  globalData_0057c174 = (uint16_t)call_result;
+  TaskType_SetHandler(call_result,0,SCameraControl_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(handler_high_a) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),1,SCameraControl_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(handler_high_b) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),2,SCameraControl_Delete);
+  call_result = Param_GetTableEvent(SCameraControl_GetParams);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(handler_high_d) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),call_result);
+  call_result = Param_GetChangedEvent(SCameraControl_ParamsChanged);
+  TaskType_SetHandler(globalData_0057c174,call_result);
+  call_result = Level_GetActivateEvent(SCameraControl_AddSymbols);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(handler_high_c) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),call_result);
+  call_result = Level_GetDeactivateEvent(SCameraControl_RemoveSymbols);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(handler_high_e) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),call_result);
+  call_result = Terminal_GetParams();
+  globalData_0057c170 = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(call_result)), (int)((int)0));
+  call_result = Param_VarString(7,0);
+  ParamTable_Add(globalData_0057c170,param_name,param_value_text,call_result);
   return;
 
 }
