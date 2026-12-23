@@ -1,0 +1,147 @@
+{
+  "module": "fadeout",
+  "functions": {
+    "FadeOut_Draw": {
+      "address": "004E9110",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "fadeOut",
+          "type": "FadeOut *",
+          "name": "fade_out"
+        },
+        {
+          "index": 1,
+          "original": "intValue",
+          "type": "int",
+          "name": "red_in"
+        },
+        {
+          "index": 2,
+          "original": "intValue5",
+          "type": "int",
+          "name": "green_in"
+        },
+        {
+          "index": 3,
+          "original": "intValue6",
+          "type": "int",
+          "name": "blue_in"
+        },
+        {
+          "index": 4,
+          "original": "intValue7",
+          "type": "int",
+          "name": "alpha_in"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "filePtr",
+          "type": "int32_t",
+          "name": "fade_object"
+        },
+        {
+          "index": 1,
+          "original": "result",
+          "type": "uint32_t",
+          "name": "red_value"
+        },
+        {
+          "index": 2,
+          "original": "group",
+          "type": "uint32_t",
+          "name": "green_value"
+        },
+        {
+          "index": 3,
+          "original": "valueB",
+          "type": "uint32_t",
+          "name": "blue_value"
+        },
+        {
+          "index": 5,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "ramp_level"
+        },
+        {
+          "index": 6,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "rect_edge_b"
+        },
+        {
+          "index": 7,
+          "original": "intValue3",
+          "type": "int32_t",
+          "name": "rect_edge_c"
+        },
+        {
+          "index": 8,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "rect_edge_d"
+        },
+        {
+          "index": 9,
+          "original": "uintValue5",
+          "type": "uint32_t",
+          "name": "fade_ramp"
+        },
+        {
+          "index": 10,
+          "original": "localVar_8",
+          "type": "int16_t",
+          "name": "rect_edge_a"
+        }
+      ],
+      "body_digest": "fe61428f50859da0a590160e29ced27a2294903c45a4e8d919d8fc558373bb15"
+    },
+    "FadeOut_SetRect": {
+      "address": "004E90C0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "fadeOut",
+          "type": "FadeOut *",
+          "name": "fade_out"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "filePtr",
+          "type": "int32_t",
+          "name": "fade_object"
+        },
+        {
+          "index": 1,
+          "original": "localVar_18",
+          "type": "uint32_t",
+          "name": "rect_x1"
+        },
+        {
+          "index": 2,
+          "original": "localVar_14",
+          "type": "uint32_t",
+          "name": "rect_y1"
+        },
+        {
+          "index": 3,
+          "original": "localVar_10",
+          "type": "uint32_t",
+          "name": "rect_x2"
+        },
+        {
+          "index": 4,
+          "original": "localVar_c",
+          "type": "uint32_t",
+          "name": "rect_y2"
+        }
+      ],
+      "body_digest": "2377404f7e495094a1679c0c766e81630a3b1cdb315496458fd2ebb2ae4807df"
+    }
+  }
+}
