@@ -3197,7 +3197,36 @@ def classify_skips(root: Path, skipped_items: list[dict]) -> dict[str, list[dict
     return buckets
 
 
-def skip_verdict(counts: dict[str, int]) -> tuple[bool, str]:
+SKIP_CAUSE_FAMILIES = (
+    ("our bodies faulting on synthetic input", "igi1 faulted on synthetic input"),
+    ("the oracle refused the call", "Unicorn oracle:"),
+    ("the fixture is opt-in", "reality check is opt-in"),
+    ("the native is not active", "not in active table"),
+    ("the native is not active", "has no active native"),
+)
+
+
+def skip_cause_breakdown(unrecorded: list[dict]) -> list[tuple[str, int]]:
+    """Group the unrecorded skips by what their reason says, largest first.
+
+    A count of unrecorded skips tells the release note how much is unaccounted for; the families tell it
+    what the work is. `igi1 faulted on synthetic input` is our own C11 body faulting, which is a quality
+    fact rather than a paperwork gap, and grouping it separately stops that distinction from being read
+    as "1,388 skips to write down".
+    """
+    families: dict[str, int] = {}
+    for item in unrecorded:
+        reason = item.get("reason") or ""
+        label = "unclassified"
+        for family_label, prefix in SKIP_CAUSE_FAMILIES:
+            if reason.startswith(prefix) or prefix in reason:
+                label = family_label
+                break
+        families[label] = families.get(label, 0) + 1
+    return sorted(families.items(), key=lambda pair: (-pair[1], pair[0]))
+
+
+def skip_verdict(counts: dict[str, int], causes: list[tuple[str, int]] | None = None) -> tuple[bool, str]:
     """Whether the skip classes permit a PASS, and the sentence the gate prints either way.
 
     The rule is not a loosening of the gate. A skipped test still counts as nothing verified; the only
@@ -3207,6 +3236,9 @@ def skip_verdict(counts: dict[str, int]) -> tuple[bool, str]:
     """
     sentence = (f"{counts['declared']} declared, {counts['recorded']} recorded, "
                 f"{counts['unrecorded']} unrecorded")
+    if causes:
+        detail = ", ".join(f"{amount} {label}" for label, amount in causes)
+        sentence = f"{sentence} ({detail})"
     return counts["unrecorded"] == 0, sentence
 
 
@@ -3394,7 +3426,8 @@ def _differential_status_from_parsed(parsed: dict, *, live: bool, targets, root:
     if parsed["skipped"] > 0:
         skip_classes = classify_skips(root, parsed.get("skipped_items", []))
         counts = {name: len(items) for name, items in skip_classes.items()}
-        permits_pass, sentence = skip_verdict(counts)
+        causes = skip_cause_breakdown(skip_classes["unrecorded"])
+        permits_pass, sentence = skip_verdict(counts, causes)
         evidence = {**evidence, "skip_classes": counts,
                     "unrecorded_skips": [
                         item["test"] for item in skip_classes["unrecorded"][:30]]}
