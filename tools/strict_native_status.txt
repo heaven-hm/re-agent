@@ -30,6 +30,6 @@ blocking_evidence: the bridge's safety stage refuses the body with evidence gate
 cleared_when: AppContext_SetCountry passes the recovery-confidence gate so it appears in build/gen/src_dispatch.c; the boot must then advance past 0x0048F300 with c11_calls_measured greater than 1 and a frontier further into the entry chain
 
 measured_at: 2026-12-23
-measured_head: 4fdbac1fc
+measured_head: f5ef967db
 measured_binary_sha256: 83bf80589c37994745d58b70489ed600aab92f0549c333b40d489bea78926b19
-measured_by: from-scratch build at 4fdbac1fc (rm -rf build build/gen, cmake -G Ninja -DCMAKE_BUILD_TYPE=Release), then two `IGI_EXEC_MODE=native IGI_HEADLESS=1 ./build/igi1` runs
+measured_by: from-scratch build at 4fdbac1fc (rm -rf build build/gen, cmake -G Ninja -DCMAKE_BUILD_TYPE=Release), then two `IGI_EXEC_MODE=native IGI_HEADLESS=1 ./build/igi1` runs; re-confirmed after merging origin/develop f6ee5d716 at f5ef967db, where the rebuilt igi1 has the same sha256 and the same frontier
