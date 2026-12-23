@@ -1941,6 +1941,57 @@ def check_generated_markers(root: Path):
     )
 
 
+RECORD_JUSTIFICATION_TOOL = Path("tools") / "independent_review.py"
+
+
+def check_record_justification(root: Path, tools_root: Path | None = None):
+    """Every VERIFIED record must regenerate from its own manual entry.
+
+    A record's *status* lives in ``docs/c11_native_independent_review.json`` and its
+    *justification* lives in ``docs/c11_manual_review.json``. A merge that takes one side
+    kept the status and dropped the entry, and nothing noticed: the record was still
+    VERIFIED, with nothing left to regenerate it from. At the time this check was written
+    that had already happened to sixteen certifications, so the two files are compared on
+    every run rather than trusted to stay in step.
+
+    The tool comes from ``tools_root`` when one is supplied -- the same rule as the rest of
+    the gate: a change is judged by the base branch's tools, not by its own.
+    """
+    title = "Every VERIFIED record regenerates from a manual entry that justifies it"
+    tools = Path(tools_root) if tools_root else root
+    tool = tools / RECORD_JUSTIFICATION_TOOL
+    evidence = {"count_kind": "record_justification", "tool": str(tool)}
+    if not tool.is_file():
+        return make_check(
+            "record_justification", title, FAIL,
+            detail=(
+                f"{tool} is missing, so the manual entries cannot be re-applied to the records. "
+                "A check that cannot run must not report a pass"
+            ),
+            evidence=evidence,
+        )
+    proc = subprocess.run(
+        [sys.executable, str(tool), "--check-manual-coverage"],
+        capture_output=True, text=True, cwd=str(root), timeout=600,
+    )
+    output = (proc.stdout + proc.stderr).strip()
+    evidence["output"] = output[-2000:]
+    if proc.returncode != 0:
+        return make_check(
+            "record_justification", title, FAIL,
+            detail=(
+                "a VERIFIED record no longer regenerates from its manual entry, so its status "
+                "and its justification have separated: " + output[-1200:]
+            ),
+            evidence=evidence,
+        )
+    return make_check(
+        "record_justification", title, PASS,
+        detail=output.splitlines()[-1] if output else "manual coverage reproduced",
+        evidence=evidence,
+    )
+
+
 def check_generated_sources(root: Path, exe: str | None, tools_root: Path | None = None):
     """Regenerate from the committed sources and fail when the tree differs.
 
@@ -2836,6 +2887,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         checks.append(check_generated_markers(root))
         checks.append(check_ret_mask_holds(root))
         checks.append(check_declared_inputs(root))
+        checks.append(check_record_justification(root, tools_root))
         checks.append(check_zero_argument_tests(root))
         # Always included: without a base reference this check FAILS rather than
         # silently disappearing from the verdict.
