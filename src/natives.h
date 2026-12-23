@@ -5738,6 +5738,13 @@ void crt_splitpath(const char * text, char * text2, char * dir, char * text3, ch
 char * crt_strlwr();
 char * crt_strncat();
 void crt_swap(char * text, char * text2, unsigned uintValue);
+/* Host/C-runtime boundary reached by an active native body (runtime/src/src_win32_bridge.c).
+ * Declared here because the strict gate's tree check resolves a call against src/natives.h
+ * and its static inlines, and the Win32 shim signatures in src/win32.h are not enough. */
+uint32_t Sleep(uint32_t milliseconds);
+uint32_t DestroyWindow(void *window_handle);
+int sprintf(char *destination, const char *format, ...);
+
 /* Guest x87 control-word accessors (runtime/src/main.c). */
 uint32_t igi_x87_control(void);
 void igi_x87_set_control(uint32_t control);
