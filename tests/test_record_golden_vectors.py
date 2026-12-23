@@ -106,15 +106,33 @@ def test_a_register_refresh_keeps_the_rows_it_does_not_own(tmp_path):
     header_before = [line for line in committed.read_text().splitlines()
                      if line.startswith("#") or line.startswith("ceiling_")]
 
-    recorder.write_debt_register(tmp_path, missing=[], recorded_nothing={})
+    skipped_symbols = [line.split("\t")[0] for line in before
+                       if "\tskipped\t" in line and not line.startswith("test:")]
+    assert skipped_symbols, "the committed register should carry symbol-keyed skips"
+
+    # A refresh is told every active native without a vector, which includes the skipped ones:
+    # that is exactly how a `missing` row would be written beside a `skipped` row and, because the
+    # reader keys by symbol, quietly replace it.
+    recorder.write_debt_register(tmp_path, missing=skipped_symbols + ["Some_Backlog_Native"],
+                                 recorded_nothing={})
 
     after_text = register.read_text()
     assert foreign(after_text) == before, "a refresh changed skips it does not own"
+    written = {}
+    for line in after_text.splitlines():
+        if line and not line.startswith("#") and not line.startswith("ceiling_"):
+            columns = line.split("\t")
+            written.setdefault(columns[0], []).append(columns)
+    duplicated = {symbol: rows for symbol, rows in written.items()
+                  if symbol in skipped_symbols and len(rows) > 1}
+    assert not duplicated, f"a skipped symbol also got a second row: {list(duplicated)[:3]}"
+    for symbol in skipped_symbols:
+        assert written[symbol][0][2] == "skipped", f"{symbol} lost its class to a missing row"
     assert [line for line in after_text.splitlines()
             if line.startswith("#") or line.startswith("ceiling_")] == header_before
     _ceilings, entries, problems = golden_vectors.read_debt_entries(tmp_path)
     assert not problems
-    assert len(entries) >= len(before)
+    assert len(entries) >= len(skipped_symbols), "a symbol-keyed skip was lost in the refresh"
 
 
 def test_a_refresh_writes_missing_rows_and_retires_paid_ones(tmp_path):

@@ -369,6 +369,7 @@ def write_debt_register(root: Path, missing: list[str],
     header: list[str] = []
     foreign_rows: list[str] = []
     prior_missing: dict[str, str] = {}
+    skipped_symbols: set[str] = set()
     if register.is_file():
         for raw in register.read_text().splitlines():
             line = raw.strip()
@@ -391,6 +392,8 @@ def write_debt_register(root: Path, missing: list[str],
                     columns[2] if len(columns) >= 3 else "")
             else:
                 foreign_rows.append(raw)
+                if debt_class == "skipped":
+                    skipped_symbols.add(symbol)
     if not header:
         header = [
             "# Natives still without a retail golden vector.",
@@ -402,6 +405,16 @@ def write_debt_register(root: Path, missing: list[str],
     lines = list(header)
     lines.extend(foreign_rows)
     for symbol in missing:
+        if symbol.startswith("test:"):
+            # A test id is a skipped case, not a backlog native: it has no address and no vector,
+            # so a `missing` row for it is a category error that would also shadow its skip row.
+            continue
+        if symbol in skipped_symbols:
+            # The reader keys rows by symbol, so a `missing` row written beside a preserved
+            # `skipped` row silently becomes the row -- the skip loses its class and cause and
+            # the differential leg blocks on it again. The skipped cause is the stronger fact:
+            # the fixture cannot compare, which is why no vector was recorded.
+            continue
         address = _address_of(root, symbol) or 0
         measured = recorded_nothing.get(symbol, {}).get("reason")
         reason = measured or prior_missing.get(symbol) or "no recording session has run for this native"
