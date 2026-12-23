@@ -105,7 +105,12 @@ def _case_id(index: int, test_id: str) -> str:
 
 
 def record_check(harness, name, args, mem, watch, res, index: int) -> Path | None:
-    """Write one case for a passing `Harness.check` call. Returns the vector path."""
+    """Write one case for a passing `Harness.check` call. Returns the vector path.
+
+    `mem` is the input state to pin: the caller passes the fixture's explicit
+    `mem=` when it declared one, otherwise the regions `Harness.check` actually
+    compared (which is how a `setup`-seeded fixture becomes recordable).
+    """
     root = _repo_root()
     out_dir = Path(os.environ.get("IGI_RECORD_GOLDEN_DIR") or "") if os.environ.get("IGI_RECORD_GOLDEN_DIR") else root
     emu = harness.emu
@@ -137,6 +142,12 @@ def record_check(harness, name, args, mem, watch, res, index: int) -> Path | Non
         },
         "uncompared": uncompared_reasons(res),
     }
+
+    if fn.name in gv.read_declared_non_terminating(root):
+        # The reader only accepts a vector for a declared non-terminating native when the
+        # case says the call actually compared; reaching this line means `Harness.check`
+        # returned instead of skipping, so the comparison ran against retail.
+        case["replay"] = {"compared": True}
 
     path = out_dir / gv.GOLDEN_DIR / fn.module / f"{fn.name}.json"
     existing = json.loads(path.read_text()) if path.is_file() else None
@@ -193,6 +204,47 @@ def _signature(root: Path, fn) -> str:
 # ---------------------------------------------------------------------------
 _COUNTS: dict[str, int] = {}
 _WRITTEN: list[str] = []
+_NOTHING: dict[str, dict[str, object]] = {}
+_DEFAULT_COUNTER = Path("build") / "reports" / "golden_record_counter.json"
+
+
+def _max_case_bytes() -> int:
+    return int(os.environ.get("IGI_RECORD_GOLDEN_MAX_BYTES") or 65536)
+
+
+def _nothing_reason(res, kwargs) -> str | None:
+    """Why this passing check yields no vector, or None when it does.
+
+    A fixture shape that records nothing has to say so: the corpus size is then
+    explained rather than assumed, and the debt register can carry the reason.
+    """
+    seeded = kwargs.get("mem") or getattr(res, "compared_regions", None) or {}
+    args = list(kwargs.get("_args") or getattr(res, "compared_args", None) or ())
+    if not seeded and not args:
+        return "fixture pins no inputs: no `mem=`, no compared regions, no arguments"
+    total = sum(len(bytes(d)) for d in seeded.values())
+    if total > _max_case_bytes():
+        return (f"input state is {total} bytes, above the {_max_case_bytes()}-byte "
+                f"per-case cap (IGI_RECORD_GOLDEN_MAX_BYTES)")
+    return None
+
+
+def _note_nothing(name: str, reason: str) -> None:
+    entry = _NOTHING.setdefault(name, {"reason": reason, "calls": 0})
+    entry["calls"] = int(entry["calls"]) + 1
+
+
+def _write_counter(root: Path) -> Path:
+    path = Path(os.environ.get("IGI_RECORD_GOLDEN_COUNTER") or root / _DEFAULT_COUNTER)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({
+        "at": _utc_now(),
+        "tree": _recorded_session(root)["tree"],
+        "recorded_cases": len(_WRITTEN),
+        "recorded_vectors": len(set(_WRITTEN)),
+        "recorded_nothing": _NOTHING,
+    }, indent=1, sort_keys=True) + "\n")
+    return path
 
 
 def pytest_configure(config):
@@ -204,20 +256,37 @@ def pytest_configure(config):
 
     def check(self, name, args=(), **kwargs):
         res = original(self, name, args=args, **kwargs)
-        if isinstance(name, str) and kwargs.get("mem"):
-            index = _COUNTS.get(name, 0)
-            _COUNTS[name] = index + 1
-            path = record_check(self, name, args, kwargs.get("mem"), kwargs.get("watch"), res, index)
-            if path is not None:
-                _WRITTEN.append(str(path))
+        if not isinstance(name, str):
+            return res
+        resolved = list(getattr(res, "compared_args", None) or args or ())
+        reason = _nothing_reason(res, {"mem": kwargs.get("mem"), "_args": resolved})
+        if reason is not None:
+            _note_nothing(name, reason)
+            return res
+        index = _COUNTS.get(name, 0)
+        _COUNTS[name] = index + 1
+        seeded = kwargs.get("mem") or getattr(res, "compared_regions", None) or {}
+        path = record_check(self, name, resolved, seeded, kwargs.get("watch"), res, index)
+        if path is not None:
+            _WRITTEN.append(str(path))
         return res
 
     harness_mod.Harness.check = check
 
 
 def pytest_sessionfinish(session, exitstatus):
-    if _WRITTEN and os.environ.get("IGI_RECORD_GOLDEN"):
-        print(f"\n[golden] recorded {len(_WRITTEN)} case(s) across {len(set(_WRITTEN))} vector file(s)")
+    if os.environ.get("IGI_RECORD_GOLDEN") not in ("1", "true", "yes"):
+        return
+    print(f"\n[golden] recorded {len(_WRITTEN)} case(s) across {len(set(_WRITTEN))} vector file(s)")
+    if _NOTHING:
+        calls = sum(int(v["calls"]) for v in _NOTHING.values())
+        print(f"[golden] recorded nothing for {calls} passing check(s) across {len(_NOTHING)} native(s):")
+        for symbol in sorted(_NOTHING):
+            entry = _NOTHING[symbol]
+            print(f"[golden]   {symbol}: {entry['reason']} ({entry['calls']} call(s))")
+    if _WRITTEN or _NOTHING:
+        path = _write_counter(_repo_root())
+        print(f"[golden] counter: {path}")
 
 
 # ---------------------------------------------------------------------------
@@ -254,6 +323,16 @@ def report(root: Path) -> int:
     corpus = gv.load_vectors(root)
     have = set(corpus.vectors)
     missing = sorted(set(active) - have)
+    counter_path = Path(os.environ.get("IGI_RECORD_GOLDEN_COUNTER") or root / _DEFAULT_COUNTER)
+    counter = json.loads(counter_path.read_text()) if counter_path.is_file() else {}
+    recorded_nothing = counter.get("recorded_nothing") or {}
+    for symbol in sorted(recorded_nothing)[:20]:
+        entry = recorded_nothing[symbol]
+        print(f"  recorded nothing  {symbol}: {entry['reason']} ({entry['calls']} call(s))")
+    if len(recorded_nothing) > 20:
+        print(f"  ... and {len(recorded_nothing) - 20} more in {counter_path}")
+    if not counter:
+        print("  no recording counter: run a recording session first, or the reasons are unknown")
     invalid = [p for p in corpus.problems]
     print(f"active natives:            {len(active)}")
     print(f"with a golden vector:      {len(have)}")
@@ -273,7 +352,8 @@ def report(root: Path) -> int:
     ]
     for sym in missing:
         addr = _address_of(root, sym) or 0
-        reason = existing.get(sym) or "no recordable dedicated fixture yet"
+        measured = recorded_nothing.get(sym, {}).get("reason")
+        reason = measured or existing.get(sym) or "no recording session has run for this native"
         lines.append(f"{sym} 0x{addr:08X} {reason}")
     register.write_text("\n".join(lines) + "\n")
     print(f"debt register:             {register.relative_to(root)} ({len(missing)} entries)")
