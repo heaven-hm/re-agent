@@ -3,7 +3,7 @@
  *
  * Name      : HitZone_ClearHit
  * Module    : hitzone
- * Signature : void HitZone_ClearHit(void * dataPtr, void ** dataPtr2)
+ * Signature : void HitZone_ClearHit(void * task, void ** arg_out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "hitzone.h"
 
-void HitZone_ClearHit(void * dataPtr, void ** dataPtr2)
+void HitZone_ClearHit(void * task, void ** arg_out)
 {
-  rt_native_method_enter(0x00427F90u, "HitZone_ClearHit", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(dataPtr2));
-  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*arg + 0x20)))) + 0x58)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*arg + 0x20)))) + 0x50)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*arg + 0x20)))) + 0x4c)))) = 0;
+  rt_native_method_enter(0x00427F90u, "HitZone_ClearHit", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg_out)));
+  uint32_t task_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task)))));
+  int32_t * arg_value = (int32_t *)igi_ptr((uintptr_t)(arg_out));
+  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*arg_value + 0x20)))) + 0x58)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*arg_value + 0x20)))) + 0x50)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*arg_value + 0x20)))) + 0x4c)))) = 0;
   return;
 
 }

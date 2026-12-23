@@ -1,0 +1,49 @@
+{
+  "module": "error",
+  "functions": {
+    "Error_SetMessageBoxHandler": {
+      "address": "004AF890",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "param",
+          "type": "uint32_t",
+          "name": "message_box_handler"
+        }
+      ],
+      "body_digest": "8feafe8b06e45555aacdc937aa5ac3748598297bfa39b7fdb30cf6f015bf1e8a"
+    },
+    "Error_SetUnusedFlag": {
+      "address": "004AF8B0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "flag_value"
+        }
+      ],
+      "body_digest": "4026011201203f777602170febf8eec0624efa5a7f674a0c44d5361923b53c3c"
+    },
+    "Error_SetUnusedHandler": {
+      "address": "004AF870",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "dataPtr",
+          "type": "void *",
+          "name": "handler_data"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "param",
+          "type": "uint32_t",
+          "name": "handler"
+        }
+      ],
+      "body_digest": "5d04183d3f21bb909eac11b6c6a5b998698fe9ad4d16e878aa7ac9d30e68711e"
+    }
+  }
+}
