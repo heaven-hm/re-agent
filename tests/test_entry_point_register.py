@@ -328,3 +328,38 @@ def test_an_incomplete_or_promoting_entry_emits_nothing(tmp_path, entry):
 
     assert module.apply_entry_points(functions, _manual(entry), root, "test", "deadbeef") == 0
     assert functions == []
+
+
+def test_every_registered_entry_point_has_a_blocked_record(gate) -> None:
+    """The register is only half the protocol; the record is the half a manifest check reads.
+
+    An active entry point cannot be compared by any fixture, so the manifest-wide evidence check accepts a
+    BLOCKED-class record for it *and* requires the native to be in `tools/entry_point_natives.txt`. A
+    registered native without that record is invisible to the check and shows up only in a live run — which
+    is exactly how `AppMain_WinMain` failed the v0.2.0 gate: the register still named it, the hand-written
+    record was gone.
+
+    `tools/gen_blocked_evidence.py` now writes the record from the register, so the two cannot disagree.
+    This test is what makes that a fact rather than a convention: it runs in the portable suite, where no
+    retail executable is needed.
+    """
+    rows, errors = gate.parse_entry_point_register(ROOT)
+    assert not errors, f"the entry-point register is malformed: {errors}"
+    assert rows, "the register is empty, so this guard would pass on nothing"
+
+    blocked = gate.parse_blocked_records(ROOT)
+    missing = sorted(name for name in rows if name not in blocked)
+    assert not missing, (
+        f"{', '.join(missing)} is registered in tools/entry_point_natives.txt but has no BLOCKED record in "
+        "docs/US_VERIFIED_BLOCKED.md; run `python3 tools/gen_blocked_evidence.py --base-ref origin/develop "
+        "--write` to write it from the register, because the manifest-wide evidence check reads the record"
+    )
+
+    for name, row in rows.items():
+        assert blocked[name]["reason"].strip(), f"{name} has a BLOCKED record with no reason"
+        assert blocked[name]["addr"] == row["address"], (
+            f"{name}: the record says 0x{blocked[name]['addr']:08X}, the register says "
+            f"0x{row['address']:08X} — a record for a different address is a record for a different function"
+        )
+        assert row["unblock"].strip(), (
+            f"{name} is registered without an unblock condition, so nobody can ever close it")
