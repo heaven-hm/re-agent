@@ -54,7 +54,12 @@ def test_a_tree_without_a_rejection_report_says_so(tmp_path, gate):
     assert "no bridge rejection report" in result["reason"]
 
 
-def test_without_the_model_the_pending_list_is_still_reported(tmp_path, gate):
+def test_without_the_model_the_pending_list_is_still_reported(tmp_path, gate, monkeypatch):
+    # The model now lives in the tree, so its absence has to be simulated: a None entry in
+    # sys.modules makes the import raise ImportError, which is what a tree without the
+    # module does. The claim under test is unchanged -- "not yet modelled" still reports
+    # the pending list rather than passing for lack of problems.
+    monkeypatch.setitem(sys.modules, "tools.abi_model", None)
     root = _root(tmp_path, [_record("AppMain_WinProc", 16), _record("Direct3D_EnumModeCB", 8)])
     result = gate.stdcall_validation(root)
     assert result["available"] is False
