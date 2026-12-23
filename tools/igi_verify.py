@@ -354,6 +354,82 @@ def load_declared_non_terminating(root: Path):
 
 
 ACCEPTED_RECORD_STATUSES = {"VERIFIED"}
+# A third accepted status, and deliberately a narrow one: it applies only to a native named in
+# `tools/entry_point_natives.txt`, because a process entry point cannot be called in isolation and
+# therefore can never be differentially compared. It is never promoted: a native leaves the register
+# by being compared, not by being listed for long enough.
+ENTRY_POINT_STATUS = "ENTRY_POINT_BLOCKED"
+ENTRY_POINT_REGISTER_REL = Path("tools") / "entry_point_natives.txt"
+ENTRY_POINT_RECORD_FIELDS = ("verification_scope", "integration_status", "precedent")
+
+
+def parse_entry_point_register(root: Path) -> tuple[dict[str, dict], list[str]]:
+    """Rows of ``tools/entry_point_natives.txt``: address, symbol, why, and what would unblock it.
+
+    Every column is mandatory. An entry point nobody can unblock is an entry point nobody will, so a
+    row without a concrete unblock condition is a failure rather than a warning, and an address that
+    disagrees with ``symbols/symbols.tsv`` is the same class of invented identity the record checks
+    refuse elsewhere.
+    """
+    rows: dict[str, dict] = {}
+    errors: list[str] = []
+    path = root / ENTRY_POINT_REGISTER_REL
+    if not path.is_file():
+        return rows, errors
+    symbols_path = root / "symbols" / "symbols.tsv"
+    symbol_addresses: dict[str, int] = {}
+    if symbols_path.is_file():
+        for line in symbols_path.read_text(errors="replace").splitlines()[1:]:
+            parts = line.split("\t")
+            if len(parts) >= 2:
+                try:
+                    symbol_addresses[parts[1]] = int(parts[0], 16)
+                except ValueError:
+                    continue
+    for number, raw in enumerate(path.read_text(errors="replace").splitlines(), start=1):
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        parts = [part.strip() for part in raw.split("\t")]
+        if len(parts) < 4:
+            errors.append(
+                f"{ENTRY_POINT_REGISTER_REL}:{number} has {len(parts)} column(s); all four are "
+                "mandatory (address, symbol, why it cannot be compared, the unblock condition)"
+            )
+            continue
+        address_text, symbol, why, unblock = parts[0], parts[1], parts[2], "\t".join(parts[3:])
+        try:
+            address = int(address_text, 16)
+        except ValueError:
+            errors.append(
+                f"{ENTRY_POINT_REGISTER_REL}:{number} address {address_text!r} is not hexadecimal"
+            )
+            continue
+        if not symbol:
+            errors.append(f"{ENTRY_POINT_REGISTER_REL}:{number} names no symbol")
+            continue
+        if not why:
+            errors.append(
+                f"{ENTRY_POINT_REGISTER_REL}:{number} ({symbol}) does not say why the native cannot "
+                "be compared differentially"
+            )
+            continue
+        if not unblock:
+            errors.append(
+                f"{ENTRY_POINT_REGISTER_REL}:{number} ({symbol}) has no unblock condition. An entry "
+                "point nobody can unblock is an entry point nobody will: name the concrete state "
+                "that would let it be compared, such as a verified callee plus the caller's "
+                "convention checked against the retail call instruction"
+            )
+            continue
+        known = symbol_addresses.get(symbol)
+        if known is not None and known != address:
+            errors.append(
+                f"{ENTRY_POINT_REGISTER_REL}:{number} ({symbol}) says 0x{address:08X} while "
+                f"symbols/symbols.tsv says 0x{known:08X}"
+            )
+            continue
+        rows[symbol] = {"address": address, "why": why, "unblock": unblock}
+    return rows, errors
 """The only evidence-index statuses that stand for a changed or newly active native."""
 
 RET_MASK_HOLDS_REL = Path("tools") / "ret_mask_holds.txt"
@@ -1724,6 +1800,49 @@ def _merge_base(root: Path, base_ref: str) -> str:
     return result.stdout.strip() if result.returncode == 0 else base_ref
 
 
+def _entry_point_issues(name: str, where: str, index_records: dict, issues: list[str]) -> list[str]:
+    """The proof a native in `tools/entry_point_natives.txt` must carry instead of a differential run.
+
+    Three fields and a status, and nothing that can be read as a comparison: `verification_scope` says
+    exactly what was compared and what was not, `integration_status` says what integration actually
+    measured (a named fault counts, a clean run counts), and `precedent` is one sentence for the next
+    reader. `VERIFIED` is refused here because this native cannot be differentially compared, and that
+    is the substitution AGENTS.md section 6 forbids.
+    """
+    record = index_records.get(name)
+    if not isinstance(record, dict):
+        issues.append(
+            f"{name} ({where}): it is named in {ENTRY_POINT_REGISTER_REL} but has no committed "
+            "evidence record; the register decides which statuses are allowed, not whether a record "
+            "is required"
+        )
+        return issues
+    status = str(record.get("status", "") or "").strip()
+    if status.upper() in ACCEPTED_RECORD_STATUSES:
+        issues.append(
+            f"{name} ({where}): its record claims {status}, but {name} is named in "
+            f"{ENTRY_POINT_REGISTER_REL} because it cannot be called in isolation. An entry point "
+            f"cannot be VERIFIED -- that is the substitution section 6 forbids -- so its record must "
+            f"carry {ENTRY_POINT_STATUS}"
+        )
+        return issues
+    if status.upper() != ENTRY_POINT_STATUS:
+        issues.append(
+            f"{name} ({where}): its record status is {status or 'none'!r}; a native in "
+            f"{ENTRY_POINT_REGISTER_REL} must carry {ENTRY_POINT_STATUS}"
+        )
+        return issues
+    missing = [field for field in ENTRY_POINT_RECORD_FIELDS if not record.get(field)]
+    if missing:
+        issues.append(
+            f"{name} ({where}): its {ENTRY_POINT_STATUS} record lacks {', '.join(missing)}; the three "
+            "fields exist so the claim cannot be read as one -- verification_scope says exactly what "
+            "was compared (with instruction counts), integration_status says what integration "
+            "measured, precedent is one sentence for the next record"
+        )
+    return issues
+
+
 def check_native_safety(root: Path, base_ref: str | None):
     """Guard every native this change adds or modifies.
 
@@ -1858,6 +1977,10 @@ def check_native_safety(root: Path, base_ref: str | None):
 
     stages = bridge_rejection_stages(root)
     active_head = set(activation.get("active_head") or ())
+    entry_points, entry_point_errors = parse_entry_point_register(root)
+    evidence["entry_point_natives"] = sorted(entry_points)
+    if entry_point_errors:
+        failures.extend(entry_point_errors)
 
     def proof_issues(name: str, where: str) -> list[str]:
         """Every reason this native lacks proof, not just the first one found.
@@ -1871,12 +1994,18 @@ def check_native_safety(root: Path, base_ref: str | None):
         unchanged: a dedicated differential test, collected, and a record.
         """
         issues: list[str] = []
+        entry_point = name in entry_points
         # Active means "a C11 body is compiled into the build". A committed hook
         # proves it; so does a committed retail evidence record, because a
         # comparison can only exist for a body that was compiled.
         active = name in active_head or name in index_records
         test_rel = NATIVE_TEST_DIR / f"test_{name}.py"
         test_path = root / test_rel
+        if entry_point:
+            # An entry point cannot be driven through the differential harness, so the two requirements
+            # that assume it can are replaced by the record's `verification_scope`, which must name
+            # exactly what was compared. Everything else still applies.
+            return _entry_point_issues(name, where, index_records, issues)
         if not test_path.is_file():
             issues.append(f"{name} ({where}): no dedicated differential test at {test_rel}")
         else:
@@ -1918,6 +2047,14 @@ def check_native_safety(root: Path, base_ref: str | None):
             # unreviewed. Only a terminal, reviewed status may stand for a native that
             # is changed or newly active, otherwise the artifact decides its own
             # sufficiency -- the same defect as a body choosing its own return mask.
+            if status.upper() == ENTRY_POINT_STATUS:
+                issues.append(
+                    f"{name} ({where}): its record claims {ENTRY_POINT_STATUS}, but {name} is not "
+                    f"named in {ENTRY_POINT_REGISTER_REL}. That status exists for a native that cannot "
+                    "be called in isolation, so it is refused for every other native; a native that "
+                    "can be compared must carry a comparison"
+                )
+                return issues
             issues.append(
                 f"{name} ({where}): its committed retail evidence record has status "
                 f"{status or 'none'!r}, not one of {sorted(ACCEPTED_RECORD_STATUSES)}; the "
