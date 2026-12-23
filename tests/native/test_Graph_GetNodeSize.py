@@ -29,6 +29,9 @@ def test_Graph_GetNodeSize(h, index: int) -> None:
         e.write(g + 0x1C, struct.pack("<h", TYPES[idx]))
         return g,
 
-    res = h.check("Graph_GetNodeSize", setup=setup)
+    # The recorded hang scans [type_table] until a terminator; this fixture
+    # writes a real four-entry type/size table with its terminator, so the scan
+    # ends. Each case asserts the returned size, so an empty body fails.
+    res = h.check("Graph_GetNodeSize", setup=setup, unrecorded_input_ok=True)
     assert res.oracle_eax == SIZES[index]
     assert res.eax == SIZES[index]

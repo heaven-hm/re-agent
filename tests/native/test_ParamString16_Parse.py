@@ -39,6 +39,10 @@ def test_ParamString16_Parse(h) -> None:
             [FIELD, CURSOR],
             mem=string_fixture(values, index, field_size=SIZE),
             watch={SCRATCH: SPAN},
+            # The recorded hang is the generic sweep's random seed; these cases
+            # pass the real Expr/argv/ScriptArgs/ParamCursor chain and assert the
+            # written buffer and advanced index, so they are not that input.
+            unrecorded_input_ok=True,
         )
         written = h.emu.read(FIELD, SIZE)
         expected = values[index][: SIZE - 1] + b"\x00"
