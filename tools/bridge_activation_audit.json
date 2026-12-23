@@ -90,6 +90,31 @@
    "rejected_by_this_rule": []
   },
   {
+   "rule": "uses-x87 (the entry-point register at tools/x87_entry_point_natives.txt)",
+   "branch": "laneC/x87-entry-point-register",
+   "activating": true,
+   "measured_with": "two standalone bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01 over the same tree, differing only in the register file: with it present and with it removed. The active set is the meta rows of build/gen/src_dispatch.c and the rejected set is src_native_rejections.json, both at b52775d5b",
+   "measurement": {
+    "commit": "b52775d5b",
+    "active_before": 1710,
+    "active_after": 1711,
+    "delta": 1,
+    "uses_x87_rejections_before": 823,
+    "uses_x87_rejections_after": 822,
+    "conclusion": "exactly one native moves: AppMain_WinMain (0x0048F530), whose record without the register is abi/uses-x87 with evidence fld d9442410 at 0x0048F7A5 and whose dispatch entry rt_src_0048F530 exists only with the row. The row covers that address alone and lists the two x87 instructions the body executes (fld m32 at 0x0048F7F5, fistp m64 at 0x0048F7F9), so it cannot accept a different function's x87 use; a row the abi stage no longer decides fails the build."
+   },
+   "records": {
+    "AppMain_WinMain": {
+     "address": "0x0048F530",
+     "reason": "uses-x87",
+     "rule": "the abi stage refuses any x87 use unless the body can be compared end to end, which a process entry point cannot be",
+     "measured": "activated by this row only: 1710 -> 1711 active and 823 -> 822 uses-x87 rejections, one run each way at b52775d5b",
+     "test": "tests/test_x87_entry_point_register.py (16 cases) + tests/test_x87_pair_appmain_winmain.py (46 cases); its record stays ENTRY_POINT_BLOCKED in docs/c11_native_independent_review.json"
+    }
+   },
+   "rejected_by_this_rule": []
+  },
+  {
    "rule": "unparsed-source (a rejected file must name the function it claims to be)",
    "branch": "fix/unparsed-source-rejection",
    "activating": false,
