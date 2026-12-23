@@ -74,6 +74,12 @@ def pytest_sessionfinish(session, exitstatus) -> None:
     if hm._shared is not None:
         hm._shared.close()
 
+    losses = getattr(hm._shared, "session_losses", []) if hm._shared is not None else []
+    if losses:
+        print(f"\nSESSION_LOST (the child exited; the session was restarted, these calls were NOT compared): {len(losses)}")
+        for loss in losses:
+            print(f"  {loss['native']}: {loss['detail'].splitlines()[0] if loss['detail'] else ''}")
+
     trips = hm.watchdog_trips()
     if trips:
         print(
