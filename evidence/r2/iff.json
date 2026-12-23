@@ -7,7 +7,7 @@
     {
      "addr": "0x005178E0",
      "bytes": 15,
-     "last": "jne 0x5178f1",
+     "last": "jne",
      "n_instr": 6,
      "succ": [
       {
@@ -23,11 +23,11 @@
     {
      "addr": "0x005178EF",
      "bytes": 2,
-     "last": "mov esi, dword [esi]",
+     "last": "mov",
      "n_instr": 1,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x005178F1"
       }
      ]
@@ -35,7 +35,7 @@
     {
      "addr": "0x005178F1",
      "bytes": 4,
-     "last": "je 0x517927",
+     "last": "je",
      "n_instr": 2,
      "succ": [
       {
@@ -51,7 +51,7 @@
     {
      "addr": "0x005178F5",
      "bytes": 13,
-     "last": "je 0x517908",
+     "last": "je",
      "n_instr": 4,
      "succ": [
       {
@@ -67,7 +67,7 @@
     {
      "addr": "0x00517902",
      "bytes": 4,
-     "last": "je 0x51792c",
+     "last": "je",
      "n_instr": 2,
      "succ": [
       {
@@ -83,11 +83,11 @@
     {
      "addr": "0x00517906",
      "bytes": 2,
-     "last": "jmp 0x517921",
+     "last": "jmp",
      "n_instr": 1,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "uncond",
        "to": "0x00517921"
       }
      ]
@@ -95,7 +95,7 @@
     {
      "addr": "0x00517908",
      "bytes": 4,
-     "last": "je 0x51792c",
+     "last": "je",
      "n_instr": 2,
      "succ": [
       {
@@ -111,7 +111,7 @@
     {
      "addr": "0x0051790C",
      "bytes": 7,
-     "last": "je 0x517921",
+     "last": "je",
      "n_instr": 3,
      "succ": [
       {
@@ -127,7 +127,7 @@
     {
      "addr": "0x00517913",
      "bytes": 14,
-     "last": "jne 0x517929",
+     "last": "jne",
      "n_instr": 6,
      "succ": [
       {
@@ -143,7 +143,7 @@
     {
      "addr": "0x00517921",
      "bytes": 6,
-     "last": "jne 0x5178f5",
+     "last": "jne",
      "n_instr": 3,
      "succ": [
       {
@@ -159,11 +159,11 @@
     {
      "addr": "0x00517927",
      "bytes": 2,
-     "last": "xor eax, eax",
+     "last": "xor",
      "n_instr": 1,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x00517929"
       }
      ]
@@ -237,7 +237,7 @@
     {
      "addr": "0x00517A00",
      "bytes": 21,
-     "last": "je 0x517a19",
+     "last": "je",
      "n_instr": 7,
      "succ": [
       {

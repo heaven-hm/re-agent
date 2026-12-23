@@ -7,7 +7,7 @@
     {
      "addr": "0x00439750",
      "bytes": 14,
-     "last": "je 0x439765",
+     "last": "je",
      "n_instr": 4,
      "succ": [
       {
@@ -23,7 +23,7 @@
     {
      "addr": "0x0043975E",
      "bytes": 7,
-     "last": "mov byte [eax + 0x1a8], 1",
+     "last": "mov",
      "n_instr": 1,
      "succ": [
       {

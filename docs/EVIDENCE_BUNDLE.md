@@ -28,8 +28,8 @@ output would be duplicate work rather than independent evidence.
 | `unicorn` | 0 | 1708 | 0 | 0 | 0.0% |
 | `r2` | 1708 | 0 | 0 | 0 | 100.0% |
 | `kuna` | 1603 | 0 | 0 | 105 | 93.9% |
-| `cfgdiff` | 5 | 1703 | 0 | 0 | 0.3% |
-| `angr` | 0 | 1708 | 0 | 0 | 0.0% |
+| `cfgdiff` | 1708 | 0 | 0 | 0 | 100.0% |
+| `angr` | 0 | 1647 | 0 | 61 | 0.0% |
 | **active natives** | **1708** | | | | |
 
 ## Registers: the debt is a number
@@ -41,11 +41,15 @@ cannot quietly weaken a check.
 
 | register | ceiling |
 | --- | ---: |
-| `ceiling_unicorn` | 1708 |
-| `ceiling_r2` | 1708 |
-| `ceiling_kuna` | 1708 |
-| `ceiling_cfgdiff` | 1708 |
+| `ceiling_r2` | 0 |
+| `ceiling_kuna` | 105 |
+| `ceiling_cfgdiff` | 0 |
 | `ceiling_angr` | 1708 |
+| `ceiling_unicorn` | see `tools/golden_vector_debt.txt` |
+
+`unicorn` has no ceiling here on purpose: the golden-vector corpus keeps its own register
+(`tools/golden_vector_debt.txt`), and two counts ratcheting one number is exactly the drift
+this page is meant to remove. The column above is a read-through of that corpus.
 
 ## State vocabulary
 
@@ -64,103 +68,109 @@ Staleness is only ever claimed when it can be proved; a source that records no b
 
 | module | natives | unicorn | r2 | kuna | cfgdiff | angr |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| addammo | 4 | 0 | 4 | 4 | 0 | 0 |
-| afterburner | 1 | 0 | 1 | 1 | 0 | 0 |
-| ai | 43 | 0 | 43 | 41 | 0 | 0 |
-| ambientarea | 2 | 0 | 2 | 2 | 0 | 0 |
-| anim | 78 | 0 | 78 | 74 | 0 | 0 |
-| asm | 3 | 0 | 3 | 3 | 0 | 0 |
-| camera | 36 | 0 | 36 | 30 | 0 | 0 |
-| chunk | 5 | 0 | 5 | 5 | 0 | 0 |
-| config | 14 | 0 | 14 | 13 | 0 | 0 |
-| core | 157 | 0 | 157 | 145 | 3 | 0 |
-| cursor | 5 | 0 | 5 | 4 | 0 | 0 |
-| cutscene | 9 | 0 | 9 | 9 | 0 | 0 |
-| d3d | 13 | 0 | 13 | 11 | 0 | 0 |
-| deathzone | 2 | 0 | 2 | 2 | 0 | 0 |
-| device | 18 | 0 | 18 | 1 | 0 | 0 |
-| discardterrain | 4 | 0 | 4 | 3 | 0 | 0 |
-| discardterrainarea | 2 | 0 | 2 | 2 | 0 | 0 |
-| display | 26 | 0 | 26 | 25 | 0 | 0 |
-| dragunov | 1 | 0 | 1 | 1 | 0 | 0 |
-| editcamera | 3 | 0 | 3 | 3 | 0 | 0 |
-| editormagicobj | 3 | 0 | 3 | 3 | 0 | 0 |
-| editrigidobj | 3 | 0 | 3 | 2 | 0 | 0 |
-| editrigidobjattachedtobone | 3 | 0 | 3 | 3 | 0 | 0 |
-| editvariable | 3 | 0 | 3 | 3 | 0 | 0 |
-| error | 6 | 0 | 6 | 6 | 0 | 0 |
-| fadeout | 2 | 0 | 2 | 2 | 0 | 0 |
-| flashbang | 1 | 0 | 1 | 1 | 0 | 0 |
-| flatsky | 3 | 0 | 3 | 3 | 0 | 0 |
-| flatwater | 2 | 0 | 2 | 2 | 0 | 0 |
-| fx | 66 | 0 | 66 | 63 | 0 | 0 |
-| gear | 2 | 0 | 2 | 2 | 0 | 0 |
-| generator | 1 | 0 | 1 | 1 | 0 | 0 |
-| genericphysicsobj | 2 | 0 | 2 | 2 | 0 | 0 |
-| genericpickup | 1 | 0 | 1 | 1 | 0 | 0 |
-| glass | 3 | 0 | 3 | 2 | 0 | 0 |
-| glassshatter | 2 | 0 | 2 | 2 | 0 | 0 |
-| globallight | 2 | 0 | 2 | 1 | 0 | 0 |
-| graph | 22 | 0 | 22 | 21 | 0 | 0 |
-| graphnode | 6 | 0 | 6 | 6 | 0 | 0 |
-| graphstream | 4 | 0 | 4 | 4 | 0 | 0 |
-| handicamfilter | 3 | 0 | 3 | 3 | 0 | 0 |
-| hatch | 1 | 0 | 1 | 1 | 0 | 0 |
-| hitzone | 4 | 0 | 4 | 4 | 0 | 0 |
-| human | 101 | 0 | 101 | 98 | 0 | 0 |
-| iff | 4 | 0 | 4 | 4 | 0 | 0 |
-| inputport | 1 | 0 | 1 | 1 | 0 | 0 |
-| introscreen | 1 | 0 | 1 | 1 | 0 | 0 |
-| joystick | 1 | 0 | 1 | 1 | 0 | 0 |
-| keyboard | 2 | 0 | 2 | 2 | 0 | 0 |
-| keys | 5 | 0 | 5 | 4 | 0 | 0 |
-| ladder | 4 | 0 | 4 | 4 | 0 | 0 |
-| light | 2 | 0 | 2 | 2 | 0 | 0 |
-| list | 2 | 0 | 2 | 2 | 1 | 0 |
-| localdevice | 10 | 0 | 10 | 10 | 0 | 0 |
-| lzss | 1 | 0 | 1 | 1 | 0 | 0 |
-| mem | 6 | 0 | 6 | 6 | 0 | 0 |
-| menu | 165 | 0 | 165 | 151 | 0 | 0 |
-| misc | 103 | 0 | 103 | 97 | 0 | 0 |
-| model | 5 | 0 | 5 | 5 | 0 | 0 |
-| modelfile | 2 | 0 | 2 | 2 | 0 | 0 |
-| modelviewbox | 1 | 0 | 1 | 1 | 0 | 0 |
-| movie | 3 | 0 | 3 | 2 | 0 | 0 |
-| mp | 1 | 0 | 1 | 1 | 0 | 0 |
-| nodegrid | 1 | 0 | 1 | 1 | 0 | 0 |
-| noiseqtask | 1 | 0 | 1 | 1 | 0 | 0 |
-| object | 41 | 0 | 41 | 38 | 0 | 0 |
-| offscreen | 3 | 0 | 3 | 2 | 0 | 0 |
-| origo | 2 | 0 | 2 | 2 | 0 | 0 |
-| patrolpath | 6 | 0 | 6 | 6 | 0 | 0 |
-| patrolpathcommand | 5 | 0 | 5 | 4 | 0 | 0 |
-| physics | 25 | 0 | 25 | 25 | 0 | 0 |
-| placeexplosivetba | 3 | 0 | 3 | 3 | 0 | 0 |
-| proxmine | 1 | 0 | 1 | 1 | 0 | 0 |
-| qtask | 62 | 0 | 62 | 59 | 1 | 0 |
-| radardish | 3 | 0 | 3 | 3 | 0 | 0 |
-| radio | 1 | 0 | 1 | 1 | 0 | 0 |
-| render | 99 | 0 | 99 | 94 | 0 | 0 |
-| rotatingobject | 3 | 0 | 3 | 3 | 0 | 0 |
-| scamera | 2 | 0 | 2 | 2 | 0 | 0 |
-| scameracontrol | 1 | 0 | 1 | 1 | 0 | 0 |
-| scameralens | 2 | 0 | 2 | 2 | 0 | 0 |
-| screen | 3 | 0 | 3 | 3 | 0 | 0 |
-| script | 120 | 0 | 120 | 116 | 0 | 0 |
-| simpointobj | 3 | 0 | 3 | 3 | 0 | 0 |
-| simpointobjgenerator | 1 | 0 | 1 | 1 | 0 | 0 |
-| sortrender | 3 | 0 | 3 | 3 | 0 | 0 |
-| sound | 82 | 0 | 82 | 79 | 0 | 0 |
-| sublevel | 4 | 0 | 4 | 4 | 0 | 0 |
-| sync | 4 | 0 | 4 | 3 | 0 | 0 |
-| tagitem | 1 | 0 | 1 | 1 | 0 | 0 |
-| terminal | 7 | 0 | 7 | 7 | 0 | 0 |
-| transparencylist | 4 | 0 | 4 | 4 | 0 | 0 |
-| varstring | 3 | 0 | 3 | 3 | 0 | 0 |
-| vehicle | 80 | 0 | 80 | 79 | 0 | 0 |
-| virmodel | 3 | 0 | 3 | 3 | 0 | 0 |
-| weapon | 70 | 0 | 70 | 69 | 0 | 0 |
-| world | 68 | 0 | 68 | 65 | 0 | 0 |
+| addammo | 4 | 0 | 4 | 4 | 4 | 0 |
+| afterburner | 1 | 0 | 1 | 1 | 1 | 0 |
+| ai | 43 | 0 | 43 | 41 | 43 | 0 |
+| ambientarea | 2 | 0 | 2 | 2 | 2 | 0 |
+| anim | 78 | 0 | 78 | 74 | 78 | 0 |
+| asm | 3 | 0 | 3 | 3 | 3 | 0 |
+| camera | 36 | 0 | 36 | 30 | 36 | 0 |
+| chunk | 5 | 0 | 5 | 5 | 5 | 0 |
+| config | 14 | 0 | 14 | 13 | 14 | 0 |
+| core | 157 | 0 | 157 | 145 | 157 | 0 |
+| cursor | 5 | 0 | 5 | 4 | 5 | 0 |
+| cutscene | 9 | 0 | 9 | 9 | 9 | 0 |
+| d3d | 13 | 0 | 13 | 11 | 13 | 0 |
+| deathzone | 2 | 0 | 2 | 2 | 2 | 0 |
+| device | 18 | 0 | 18 | 1 | 18 | 0 |
+| discardterrain | 4 | 0 | 4 | 3 | 4 | 0 |
+| discardterrainarea | 2 | 0 | 2 | 2 | 2 | 0 |
+| display | 26 | 0 | 26 | 25 | 26 | 0 |
+| dragunov | 1 | 0 | 1 | 1 | 1 | 0 |
+| editcamera | 3 | 0 | 3 | 3 | 3 | 0 |
+| editormagicobj | 3 | 0 | 3 | 3 | 3 | 0 |
+| editrigidobj | 3 | 0 | 3 | 2 | 3 | 0 |
+| editrigidobjattachedtobone | 3 | 0 | 3 | 3 | 3 | 0 |
+| editvariable | 3 | 0 | 3 | 3 | 3 | 0 |
+| error | 6 | 0 | 6 | 6 | 6 | 0 |
+| fadeout | 2 | 0 | 2 | 2 | 2 | 0 |
+| flashbang | 1 | 0 | 1 | 1 | 1 | 0 |
+| flatsky | 3 | 0 | 3 | 3 | 3 | 0 |
+| flatwater | 2 | 0 | 2 | 2 | 2 | 0 |
+| fx | 66 | 0 | 66 | 63 | 66 | 0 |
+| gear | 2 | 0 | 2 | 2 | 2 | 0 |
+| generator | 1 | 0 | 1 | 1 | 1 | 0 |
+| genericphysicsobj | 2 | 0 | 2 | 2 | 2 | 0 |
+| genericpickup | 1 | 0 | 1 | 1 | 1 | 0 |
+| glass | 3 | 0 | 3 | 2 | 3 | 0 |
+| glassshatter | 2 | 0 | 2 | 2 | 2 | 0 |
+| globallight | 2 | 0 | 2 | 1 | 2 | 0 |
+| graph | 22 | 0 | 22 | 21 | 22 | 0 |
+| graphnode | 6 | 0 | 6 | 6 | 6 | 0 |
+| graphstream | 4 | 0 | 4 | 4 | 4 | 0 |
+| handicamfilter | 3 | 0 | 3 | 3 | 3 | 0 |
+| hatch | 1 | 0 | 1 | 1 | 1 | 0 |
+| hitzone | 4 | 0 | 4 | 4 | 4 | 0 |
+| human | 101 | 0 | 101 | 98 | 101 | 0 |
+| iff | 4 | 0 | 4 | 4 | 4 | 0 |
+| inputport | 1 | 0 | 1 | 1 | 1 | 0 |
+| introscreen | 1 | 0 | 1 | 1 | 1 | 0 |
+| joystick | 1 | 0 | 1 | 1 | 1 | 0 |
+| keyboard | 2 | 0 | 2 | 2 | 2 | 0 |
+| keys | 5 | 0 | 5 | 4 | 5 | 0 |
+| ladder | 4 | 0 | 4 | 4 | 4 | 0 |
+| light | 2 | 0 | 2 | 2 | 2 | 0 |
+| list | 2 | 0 | 2 | 2 | 2 | 0 |
+| localdevice | 10 | 0 | 10 | 10 | 10 | 0 |
+| lzss | 1 | 0 | 1 | 1 | 1 | 0 |
+| mem | 6 | 0 | 6 | 6 | 6 | 0 |
+| menu | 165 | 0 | 165 | 151 | 165 | 0 |
+| misc | 103 | 0 | 103 | 97 | 103 | 0 |
+| model | 5 | 0 | 5 | 5 | 5 | 0 |
+| modelfile | 2 | 0 | 2 | 2 | 2 | 0 |
+| modelviewbox | 1 | 0 | 1 | 1 | 1 | 0 |
+| movie | 3 | 0 | 3 | 2 | 3 | 0 |
+| mp | 1 | 0 | 1 | 1 | 1 | 0 |
+| nodegrid | 1 | 0 | 1 | 1 | 1 | 0 |
+| noiseqtask | 1 | 0 | 1 | 1 | 1 | 0 |
+| object | 41 | 0 | 41 | 38 | 41 | 0 |
+| offscreen | 3 | 0 | 3 | 2 | 3 | 0 |
+| origo | 2 | 0 | 2 | 2 | 2 | 0 |
+| patrolpath | 6 | 0 | 6 | 6 | 6 | 0 |
+| patrolpathcommand | 5 | 0 | 5 | 4 | 5 | 0 |
+| physics | 25 | 0 | 25 | 25 | 25 | 0 |
+| placeexplosivetba | 3 | 0 | 3 | 3 | 3 | 0 |
+| proxmine | 1 | 0 | 1 | 1 | 1 | 0 |
+| qtask | 62 | 0 | 62 | 59 | 62 | 0 |
+| radardish | 3 | 0 | 3 | 3 | 3 | 0 |
+| radio | 1 | 0 | 1 | 1 | 1 | 0 |
+| render | 99 | 0 | 99 | 94 | 99 | 0 |
+| rotatingobject | 3 | 0 | 3 | 3 | 3 | 0 |
+| scamera | 2 | 0 | 2 | 2 | 2 | 0 |
+| scameracontrol | 1 | 0 | 1 | 1 | 1 | 0 |
+| scameralens | 2 | 0 | 2 | 2 | 2 | 0 |
+| screen | 3 | 0 | 3 | 3 | 3 | 0 |
+| script | 120 | 0 | 120 | 116 | 120 | 0 |
+| simpointobj | 3 | 0 | 3 | 3 | 3 | 0 |
+| simpointobjgenerator | 1 | 0 | 1 | 1 | 1 | 0 |
+| sortrender | 3 | 0 | 3 | 3 | 3 | 0 |
+| sound | 82 | 0 | 82 | 79 | 82 | 0 |
+| sublevel | 4 | 0 | 4 | 4 | 4 | 0 |
+| sync | 4 | 0 | 4 | 3 | 4 | 0 |
+| tagitem | 1 | 0 | 1 | 1 | 1 | 0 |
+| terminal | 7 | 0 | 7 | 7 | 7 | 0 |
+| transparencylist | 4 | 0 | 4 | 4 | 4 | 0 |
+| varstring | 3 | 0 | 3 | 3 | 3 | 0 |
+| vehicle | 80 | 0 | 80 | 79 | 80 | 0 |
+| virmodel | 3 | 0 | 3 | 3 | 3 | 0 |
+| weapon | 70 | 0 | 70 | 69 | 70 | 0 |
+| world | 68 | 0 | 68 | 65 | 68 | 0 |
+
+## Known limitations, measured
+
+- `angr` corroborates 0 of 1708 active natives right now (1708 gaps). The runs that produced nothing are recorded as `undecided` with the step and time budget they spent, or `errored` with the engine's message; they are not counted as passes. The gap is the register's number, not an exemption.
+- `kuna` has 105 gaps that are not failures of our code: the export merged our address into a larger function it analysed as one unit. `docs/KUNA_GAP.md` splits merged, failed and missing per module.
+- `unicorn` reads 0 here because the golden-vector corpus is a separate lane's artifact and no vectors are committed yet. The per-session differential ledger is not a substitute: it is overwritten by every test run and cannot be re-read by a gate.
 
 ## Using it
 

@@ -7,7 +7,7 @@
     {
      "addr": "0x00452C10",
      "bytes": 40,
-     "last": "jne 0x452c59",
+     "last": "jne",
      "n_instr": 16,
      "succ": [
       {
@@ -23,7 +23,7 @@
     {
      "addr": "0x00452C38",
      "bytes": 33,
-     "last": "add esp, 0xc",
+     "last": "add",
      "n_instr": 8,
      "succ": [
       {

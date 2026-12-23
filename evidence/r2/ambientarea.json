@@ -7,11 +7,11 @@
     {
      "addr": "0x0044C2C0",
      "bytes": 142,
-     "last": "mov esi, 8",
+     "last": "mov",
      "n_instr": 38,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x0044C34E"
       }
      ]
@@ -19,7 +19,7 @@
     {
      "addr": "0x0044C34E",
      "bytes": 8,
-     "last": "jne 0x44c34e",
+     "last": "jne",
      "n_instr": 4,
      "succ": [
       {

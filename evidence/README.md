@@ -108,3 +108,22 @@ python3 tools/evidence_bundle.py --report docs/EVIDENCE_BUNDLE.md \
 ```
 
 Order matters only in that cfgdiff reads the r2 artifact, so run r2 first.
+
+## Sensitivity check on the cfgdiff score
+
+A score that cannot fall is decoration. Measured on 2026-12-23 against the
+committed artifact for `List_Count` (`0x004AF9B0`, retail: three blocks with a
+loop): with its body intact the native scores **0.845**; with the loop body
+replaced by `(void)list; return 0;` it scores **0.433** — below the 0.70
+threshold, on the block count, the conditional count, the back edge and the
+out-degree distribution at once. The body was restored immediately afterwards and
+the native re-checked (`--check --require r2 List_Count` → OK).
+
+Command, if it ever needs repeating:
+
+```
+cp src/list/List_Count.c /tmp/List_Count.orig.c
+# replace the loop with `(void)list; return 0;`
+python3 tools/cfg_differential.py --names List_Count --out /tmp/cfgdiff-mutant --verbose
+cp /tmp/List_Count.orig.c src/list/List_Count.c
+```

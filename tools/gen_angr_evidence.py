@@ -39,6 +39,30 @@ from tools.evidence_bundle import (  # noqa: E402
 DEFAULT_PYTHON = "/Users/haseeb-mir/.capy/work/angr-env/bin/python"
 
 
+def parse_arity(signature: str) -> tuple[int, list[int]]:
+    """Argument count and pointer-argument indexes from a recovered C signature."""
+    if not signature or "(" not in signature:
+        return 0, []
+    params = signature[signature.index("(") + 1: signature.rindex(")")].strip()
+    if not params or params == "void":
+        return 0, []
+    depth, current, parts = 0, "", []
+    for character in params:
+        if character == "," and depth == 0:
+            parts.append(current)
+            current = ""
+            continue
+        if character in "([{":
+            depth += 1
+        elif character in ")]}":
+            depth -= 1
+        current += character
+    parts.append(current)
+    parameters = [parameter.strip() for parameter in parts if parameter.strip()]
+    pointer_indexes = [index for index, parameter in enumerate(parameters) if "*" in parameter]
+    return len(parameters), pointer_indexes
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -65,12 +89,12 @@ def main(argv: list[str] | None = None) -> int:
     natives = load_active(resolve_active_list(args.active_list))
     if args.names:
         wanted = set(args.names)
-        natives = [n for n in natives if n["name"] in wanted]
-        missing = wanted - {n["name"] for n in natives}
+        natives = [native for native in natives if native["name"] in wanted]
+        missing = wanted - {native["name"] for native in natives}
         if missing:
             raise SystemExit(f"not active natives: {', '.join(sorted(missing))}")
     if args.module:
-        natives = [n for n in natives if n["module"] == args.module]
+        natives = [native for native in natives if native["module"] == args.module]
     if args.limit:
         natives = natives[: args.limit]
     if not natives:
@@ -80,7 +104,10 @@ def main(argv: list[str] | None = None) -> int:
         "exe": str(exe),
         "steps": args.steps,
         "seconds": args.seconds,
-        "targets": [{"addr": n["addr"], "symbol": n["name"]} for n in natives],
+        "targets": [{"addr": native["addr"], "symbol": native["name"],
+                     "argc": parse_arity(native.get("signature", ""))[0],
+                     "arg_is_ptr": parse_arity(native.get("signature", ""))[1]}
+                    for native in natives],
     }
     proc = subprocess.run([args.python, str(ROOT / "tools" / "angr_worker.py")],
                           input=json.dumps(request), capture_output=True, text=True)
@@ -88,13 +115,13 @@ def main(argv: list[str] | None = None) -> int:
         tail = (proc.stderr or proc.stdout).strip().splitlines()[-6:]
         raise SystemExit("angr worker failed:\n  " + "\n  ".join(tail))
     payload = json.loads(proc.stdout)
-    by_symbol = {r["symbol"]: r for r in payload["results"]}
+    by_symbol = {result["symbol"]: result for result in payload["results"]}
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     by_module: dict[str, list[dict]] = {}
-    for n in natives:
-        by_module.setdefault(n["module"], []).append(n)
+    for native in natives:
+        by_module.setdefault(native["module"], []).append(native)
 
     totals = {"reached": 0, "no_predecessor": 0, "undecided": 0, "errored": 0}
     for module, rows in sorted(by_module.items()):
@@ -108,21 +135,22 @@ def main(argv: list[str] | None = None) -> int:
             except (OSError, json.JSONDecodeError):
                 existing = {}
         funcs = dict(existing)
-        for n in rows:
-            res = by_symbol.get(n["name"])
+        for native in rows:
+            res = by_symbol.get(native["name"])
             if res is None:
                 continue
             status = res.get("status", "errored")
             totals[status] = totals.get(status, 0) + 1
-            funcs[n["addr_hex"]] = {
-                "symbol": n["name"],
+            funcs[native["addr_hex"]] = {
+                "symbol": native["name"],
                 "module": module,
-                "addr": n["addr_hex"],
+                "addr": native["addr_hex"],
                 "status": status,
                 "detail": res.get("detail", ""),
                 "exe_sha256": RETAIL_SHA256,
-                "body_sha256": n["body_sha256"],
-                "predecessors": [f"0x{p:08X}" for p in res.get("predecessors", [])],
+                "body_sha256": native["body_sha256"],
+                "predecessors": [f"0x{predecessor:08X}"
+                                 for predecessor in res.get("predecessors", [])],
                 "predecessor_count": res.get("predecessor_count"),
                 "in_callgraph": res.get("in_callgraph"),
                 "reachable_from_entry": res.get("reachable_from_entry"),
@@ -138,6 +166,8 @@ def main(argv: list[str] | None = None) -> int:
                 "unconstrained": res.get("unconstrained"),
                 "eax": res.get("eax"),
                 "first_error": res.get("first_error"),
+                "argc": res.get("argc"),
+                "arg_is_ptr": res.get("arg_is_ptr"),
                 "angr_version": res.get("angr_version"),
                 "python": res.get("python"),
                 "venv": res.get("venv"),

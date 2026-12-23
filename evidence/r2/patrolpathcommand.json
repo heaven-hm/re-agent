@@ -45,7 +45,7 @@
     {
      "addr": "0x00453490",
      "bytes": 12,
-     "last": "jl 0x4534a1",
+     "last": "jl",
      "n_instr": 4,
      "succ": [
       {
@@ -61,7 +61,7 @@
     {
      "addr": "0x0045349C",
      "bytes": 5,
-     "last": "jl 0x4534a8",
+     "last": "jl",
      "n_instr": 2,
      "succ": [
       {
@@ -77,7 +77,7 @@
     {
      "addr": "0x004534A1",
      "bytes": 7,
-     "last": "mov dword [ecx + 0x20], 0xffffffff",
+     "last": "mov",
      "n_instr": 1,
      "succ": [
       {

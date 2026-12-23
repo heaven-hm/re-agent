@@ -1,0 +1,2108 @@
+{
+ "cc": "i686-w64-mingw32-gcc",
+ "cc_flags": [
+  "-std=c11",
+  "-O2",
+  "-fwrapv",
+  "-fno-strict-aliasing",
+  "-fsigned-char",
+  "-Wall",
+  "-Wno-int-conversion",
+  "-Wno-incompatible-pointer-types",
+  "-Wno-incompatible-function-pointer-types",
+  "-Wno-unused-variable",
+  "-Wno-unused-but-set-variable",
+  "-Wno-parentheses-equality",
+  "-Wno-return-type",
+  "-Wno-deprecated-non-prototype"
+ ],
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004F9160": {
+   "addr": "0x004F9160",
+   "below_threshold": false,
+   "body_sha256": "e2e3139675a1be2acaa4e931ba8d874d73bc13b4960e41db4e53f320dcd5c829",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000040"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000037"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000037",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000040",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 1,
+     "out_degree": [
+      2,
+      0,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 2,
+     "cond": 2,
+     "out_degree": [
+      3,
+      0,
+      2
+     ],
+     "ret": 3,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      1,
+      1,
+      1
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 0.6667,
+    "ret": 0.5,
+    "uncond": 1.0
+   },
+   "score": 0.875,
+   "score_raw": 0.65,
+   "source": "src/graph/Graph_Delete.c",
+   "status": "scored",
+   "symbol": "Graph_Delete",
+   "threshold": 0.7
+  },
+  "0x004F9200": {
+   "addr": "0x004F9200",
+   "below_threshold": false,
+   "body_sha256": "196bdf30e4e8b0824bbd42422e63afc560c16755d694bef20f005bac74374103",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/graph/Graph_GetParamTable.c",
+   "status": "scored",
+   "symbol": "Graph_GetParamTable",
+   "threshold": 0.7
+  },
+  "0x004F9210": {
+   "addr": "0x004F9210",
+   "below_threshold": false,
+   "body_sha256": "6a05c393d66c3bd9d656b61b2f99dfdaefafc3c851466f18c7027b4aa1d2f176",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/graph/Graph_GetType.c",
+   "status": "scored",
+   "symbol": "Graph_GetType",
+   "threshold": 0.7
+  },
+  "0x004F9220": {
+   "addr": "0x004F9220",
+   "below_threshold": false,
+   "body_sha256": "29c71e71153bec00ae79e164598631be5bebbd308420b2791eb6643684cfebae",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/graph/Graph_GetLoadEvent.c",
+   "status": "scored",
+   "symbol": "Graph_GetLoadEvent",
+   "threshold": 0.7
+  },
+  "0x004F9230": {
+   "addr": "0x004F9230",
+   "below_threshold": false,
+   "body_sha256": "d5e263f30a979980589cbfcdf974dda5e9f85458873dede7b962775c0d7c783a",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/graph/Graph_GetSaveEvent.c",
+   "status": "scored",
+   "symbol": "Graph_GetSaveEvent",
+   "threshold": 0.7
+  },
+  "0x004F9240": {
+   "addr": "0x004F9240",
+   "below_threshold": false,
+   "body_sha256": "5502fcbaa8d1fb6a193971ffcd695779f8e424f71721848a169f8e59360841a3",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/graph/Graph_GetNodeLoadEvent.c",
+   "status": "scored",
+   "symbol": "Graph_GetNodeLoadEvent",
+   "threshold": 0.7
+  },
+  "0x004F9250": {
+   "addr": "0x004F9250",
+   "below_threshold": false,
+   "body_sha256": "c6c6109a4bd3575fc41190bb5cc69c78dc8b4578516d1e050bd2b9dfd60e76cf",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/graph/Graph_GetUnusedEvent0.c",
+   "status": "scored",
+   "symbol": "Graph_GetUnusedEvent0",
+   "threshold": 0.7
+  },
+  "0x004F9260": {
+   "addr": "0x004F9260",
+   "below_threshold": false,
+   "body_sha256": "3f25ecc6de56e8fc81e7f80889e1fe056c74c1512656cf48fcec01346eab3a53",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/graph/Graph_GetNodeAddEvent.c",
+   "status": "scored",
+   "symbol": "Graph_GetNodeAddEvent",
+   "threshold": 0.7
+  },
+  "0x004F9270": {
+   "addr": "0x004F9270",
+   "below_threshold": false,
+   "body_sha256": "fc8b4dddfe5973e4eb37f1aafacf3c030672ef24e7efc27fc8fc1d26dd3699c0",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/graph/Graph_GetUnusedEvent1.c",
+   "status": "scored",
+   "symbol": "Graph_GetUnusedEvent1",
+   "threshold": 0.7
+  },
+  "0x004F9280": {
+   "addr": "0x004F9280",
+   "below_threshold": false,
+   "body_sha256": "eb6bed4a950827f0222a7044113b6914ff22a6418e07fee9b4a624838c08c8d9",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/graph/Graph_GetAllocEvent.c",
+   "status": "scored",
+   "symbol": "Graph_GetAllocEvent",
+   "threshold": 0.7
+  },
+  "0x004F94D0": {
+   "addr": "0x004F94D0",
+   "below_threshold": false,
+   "body_sha256": "cc4135b7624a8334de69e2f6df12c3a99ad336cadbdc756ce403b4dc604a2774",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000006D"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000060",
+     "last": "jg",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000081"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006D",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000060"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000074"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000074",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000081",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000090"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000090",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000090"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 2,
+     "blocks": 6,
+     "calls": 2,
+     "cond": 2,
+     "out_degree": [
+      1,
+      3,
+      2
+     ],
+     "ret": 1,
+     "uncond": 2
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 6,
+     "calls": 2,
+     "cond": 2,
+     "out_degree": [
+      1,
+      3,
+      2
+     ],
+     "ret": 1,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 2,
+     "blocks": 6,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      1,
+      3,
+      2
+     ],
+     "ret": 1,
+     "uncond": 1
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 0.5
+   },
+   "score": 0.925,
+   "score_raw": 0.925,
+   "source": "src/graph/Graph_GetNodeSize.c",
+   "status": "scored",
+   "symbol": "Graph_GetNodeSize",
+   "threshold": 0.7
+  },
+  "0x004F96E0": {
+   "addr": "0x004F96E0",
+   "below_threshold": false,
+   "body_sha256": "e3a488d1ddebf4909bea8248acaadf7bfeee09b4281474a8571db0cc95b0ad4b",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000050"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000048"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000048",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000050",
+     "last": "jle",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000048"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005E",
+     "last": "lea",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000070"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000070",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000070"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000007F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000007F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 2,
+     "blocks": 6,
+     "calls": 2,
+     "cond": 3,
+     "out_degree": [
+      2,
+      1,
+      3
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 10,
+     "calls": 2,
+     "cond": 5,
+     "out_degree": [
+      3,
+      2,
+      5
+     ],
+     "ret": 3,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 1,
+     "blocks": 6,
+     "calls": 1,
+     "cond": 3,
+     "out_degree": [
+      1,
+      2,
+      3
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 0.5,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 0.8333,
+    "ret": 0.5,
+    "uncond": 1.0
+   },
+   "score": 0.85,
+   "score_raw": 0.5,
+   "source": "src/graph/Graph_ClearNodes.c",
+   "status": "scored",
+   "symbol": "Graph_ClearNodes",
+   "threshold": 0.7
+  },
+  "0x004F9720": {
+   "addr": "0x004F9720",
+   "below_threshold": false,
+   "body_sha256": "3417dfbf130a67f2e495c7b115fd042c6eaf6448224e4e2e17e9481c76abfd55",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000070"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000048"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000048",
+     "last": "jle",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000070"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004D",
+     "last": "js",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000070"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000051"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000051",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000070",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 2,
+     "cond": 3,
+     "out_degree": [
+      2,
+      0,
+      3
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 13,
+     "calls": 2,
+     "cond": 7,
+     "out_degree": [
+      3,
+      3,
+      7
+     ],
+     "ret": 3,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 6,
+     "calls": 1,
+     "cond": 4,
+     "out_degree": [
+      2,
+      0,
+      4
+     ],
+     "ret": 2,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8333,
+    "cond": 0.75,
+    "out_degree": 0.9333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8983,
+   "score_raw": 0.4451,
+   "source": "src/graph/Graph_GetNode.c",
+   "status": "scored",
+   "symbol": "Graph_GetNode",
+   "threshold": 0.7
+  },
+  "0x004F9B80": {
+   "addr": "0x004F9B80",
+   "below_threshold": false,
+   "body_sha256": "35b38e38394d21d069b0aac6e5e5d594ec573caab0cc72ba765ba5c0e6115dd5",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "mov",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 7,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 6,
+     "calls": 16,
+     "cond": 2,
+     "out_degree": [
+      2,
+      2,
+      2
+     ],
+     "ret": 2,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 8,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.1667,
+   "source": "src/graph/Graph_AddLink.c",
+   "status": "scored",
+   "symbol": "Graph_AddLink",
+   "threshold": 0.7
+  },
+  "0x004FAE40": {
+   "addr": "0x004FAE40",
+   "below_threshold": false,
+   "body_sha256": "440417af8062bd3900212db560b245db8ef03aad569acf65d26edcb637848d20",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      0,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.5083,
+   "source": "src/graph/Graph_GetParams.c",
+   "status": "scored",
+   "symbol": "Graph_GetParams",
+   "threshold": 0.7
+  },
+  "0x004FAF50": {
+   "addr": "0x004FAF50",
+   "below_threshold": false,
+   "body_sha256": "543dbf2bbaf6267cb6fb04c9c144fad2218265442c487236f2acc224803dda5d",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 4,
+     "cond": 1,
+     "out_degree": [
+      2,
+      0,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.5083,
+   "source": "src/graph/Graph_ReadNodeID.c",
+   "status": "scored",
+   "symbol": "Graph_ReadNodeID",
+   "threshold": 0.7
+  },
+  "0x004FAF80": {
+   "addr": "0x004FAF80",
+   "below_threshold": false,
+   "body_sha256": "989af06f0ac99a21509133c4411a2730d9447cdf81d9b1cae76762f8d29b69f8",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/graph/Graph_ReadNodePosition.c",
+   "status": "scored",
+   "symbol": "Graph_ReadNodePosition",
+   "threshold": 0.7
+  },
+  "0x004FAFA0": {
+   "addr": "0x004FAFA0",
+   "below_threshold": false,
+   "body_sha256": "4fa676e840b6bee606a774cec45601d41e139bc7e7a84ff1e3de5ec2147703dc",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/graph/Graph_ReadNodeGamma.c",
+   "status": "scored",
+   "symbol": "Graph_ReadNodeGamma",
+   "threshold": 0.7
+  },
+  "0x004FAFC0": {
+   "addr": "0x004FAFC0",
+   "below_threshold": false,
+   "body_sha256": "3591bb34ccea59a43b2dc015cf49557eda3fb1ecb0d14b6279dd41b288a3ffad",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/graph/Graph_ReadNodeRadius.c",
+   "status": "scored",
+   "symbol": "Graph_ReadNodeRadius",
+   "threshold": 0.7
+  },
+  "0x004FB080": {
+   "addr": "0x004FB080",
+   "below_threshold": false,
+   "body_sha256": "5c3825109b485bddeff25595df643653712097b972382ec53e212fd756205717",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 1,
+     "out_degree": [
+      2,
+      0,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.5083,
+   "source": "src/graph/Graph_ReadLinkID1.c",
+   "status": "scored",
+   "symbol": "Graph_ReadLinkID1",
+   "threshold": 0.7
+  },
+  "0x004FB0B0": {
+   "addr": "0x004FB0B0",
+   "below_threshold": false,
+   "body_sha256": "0cf013088a1ee228681d446f2f28413c7c13707dccdb42b32355ec720021d707",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/graph/Graph_ReadLinkID2.c",
+   "status": "scored",
+   "symbol": "Graph_ReadLinkID2",
+   "threshold": 0.7
+  },
+  "0x004FB0D0": {
+   "addr": "0x004FB0D0",
+   "below_threshold": false,
+   "body_sha256": "1b51e260255cea0f768d5acdb0285d43099bf54ec52c8413f9649f8c5f9d291f",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 4,
+     "cond": 1,
+     "out_degree": [
+      2,
+      0,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graph",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.5083,
+   "source": "src/graph/Graph_ReadLinkType.c",
+   "status": "scored",
+   "symbol": "Graph_ReadLinkType",
+   "threshold": 0.7
+  }
+ },
+ "generated_by": "tools/cfg_differential.py",
+ "module": "graph",
+ "schema": 1,
+ "threshold": 0.7,
+ "tool": "radare2",
+ "weights": {
+  "back_edges": 0.1,
+  "blocks": 0.25,
+  "cond": 0.2,
+  "out_degree": 0.15,
+  "ret": 0.15,
+  "uncond": 0.15
+ }
+}

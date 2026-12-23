@@ -7,7 +7,7 @@
     {
      "addr": "0x004F2B50",
      "bytes": 15,
-     "last": "je 0x4f2b68",
+     "last": "je",
      "n_instr": 5,
      "succ": [
       {
@@ -23,11 +23,11 @@
     {
      "addr": "0x004F2B5F",
      "bytes": 9,
-     "last": "add esp, 4",
+     "last": "add",
      "n_instr": 3,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x004F2B68"
       }
      ]

@@ -26,7 +26,7 @@
     {
      "addr": "0x0046DC40",
      "bytes": 32,
-     "last": "je 0x46dc88",
+     "last": "je",
      "n_instr": 12,
      "succ": [
       {
@@ -42,7 +42,7 @@
     {
      "addr": "0x0046DC60",
      "bytes": 16,
-     "last": "je 0x46dc88",
+     "last": "je",
      "n_instr": 6,
      "succ": [
       {
@@ -58,11 +58,11 @@
     {
      "addr": "0x0046DC70",
      "bytes": 24,
-     "last": "add esp, 0xc",
+     "last": "add",
      "n_instr": 8,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x0046DC88"
       }
      ]

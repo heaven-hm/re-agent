@@ -296,7 +296,7 @@
     {
      "addr": "0x004E8090",
      "bytes": 33,
-     "last": "jne 0x4e80b6",
+     "last": "jne",
      "n_instr": 10,
      "succ": [
       {
@@ -312,11 +312,11 @@
     {
      "addr": "0x004E80B1",
      "bytes": 5,
-     "last": "call 0x4c1780",
+     "last": "call",
      "n_instr": 1,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x004E80B6"
       }
      ]
@@ -481,11 +481,11 @@
     {
      "addr": "0x004E8290",
      "bytes": 7,
-     "last": "mov eax, 0xa5ebe0",
+     "last": "mov",
      "n_instr": 2,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x004E8297"
       }
      ]
@@ -493,7 +493,7 @@
     {
      "addr": "0x004E8297",
      "bytes": 5,
-     "last": "je 0x4e82a8",
+     "last": "je",
      "n_instr": 2,
      "succ": [
       {
@@ -509,7 +509,7 @@
     {
      "addr": "0x004E829C",
      "bytes": 11,
-     "last": "jl 0x4e8297",
+     "last": "jl",
      "n_instr": 4,
      "succ": [
       {
@@ -650,7 +650,7 @@
     {
      "addr": "0x00520E80",
      "bytes": 10,
-     "last": "jl 0x520e91",
+     "last": "jl",
      "n_instr": 3,
      "succ": [
       {
@@ -666,11 +666,11 @@
     {
      "addr": "0x00520E8A",
      "bytes": 7,
-     "last": "mov dword [eax + 0x3c], 9",
+     "last": "mov",
      "n_instr": 1,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x00520E91"
       }
      ]
@@ -678,7 +678,7 @@
     {
      "addr": "0x00520E91",
      "bytes": 9,
-     "last": "jge 0x520e9d",
+     "last": "jge",
      "n_instr": 4,
      "succ": [
       {
@@ -694,11 +694,11 @@
     {
      "addr": "0x00520E9A",
      "bytes": 3,
-     "last": "mov dword [eax + 0x3c], edx",
+     "last": "mov",
      "n_instr": 1,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x00520E9D"
       }
      ]
@@ -706,7 +706,7 @@
     {
      "addr": "0x00520E9D",
      "bytes": 16,
-     "last": "je 0x520eb7",
+     "last": "je",
      "n_instr": 6,
      "succ": [
       {
@@ -722,11 +722,11 @@
     {
      "addr": "0x00520EAD",
      "bytes": 10,
-     "last": "lea edx, [ecx*4 + 0xba1e60]",
+     "last": "lea",
      "n_instr": 2,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x00520EB7"
       }
      ]
@@ -814,7 +814,7 @@
     {
      "addr": "0x00520F50",
      "bytes": 17,
-     "last": "je 0x520faa",
+     "last": "je",
      "n_instr": 6,
      "succ": [
       {
@@ -830,7 +830,7 @@
     {
      "addr": "0x00520F61",
      "bytes": 15,
-     "last": "je 0x520fe8",
+     "last": "je",
      "n_instr": 6,
      "succ": [
       {
@@ -846,7 +846,7 @@
     {
      "addr": "0x00520F70",
      "bytes": 11,
-     "last": "jne 0x520fe8",
+     "last": "jne",
      "n_instr": 3,
      "succ": [
       {
@@ -869,7 +869,7 @@
     {
      "addr": "0x00520FAA",
      "bytes": 7,
-     "last": "je 0x520fe8",
+     "last": "je",
      "n_instr": 3,
      "succ": [
       {
@@ -885,7 +885,7 @@
     {
      "addr": "0x00520FB1",
      "bytes": 11,
-     "last": "jne 0x520fe8",
+     "last": "jne",
      "n_instr": 3,
      "succ": [
       {
@@ -901,11 +901,11 @@
     {
      "addr": "0x00520FBC",
      "bytes": 44,
-     "last": "mov dword [esi + 8], ecx",
+     "last": "mov",
      "n_instr": 16,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x00520FE8"
       }
      ]

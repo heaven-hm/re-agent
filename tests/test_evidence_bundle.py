@@ -220,8 +220,11 @@ def test_debt_register_ceiling_tracks_the_measurement(tree):
     b = bundle(tree)
     eb.write_debt(b, eb.DEBT_PATH)
     ceilings = eb.read_debt(eb.DEBT_PATH)
-    for source in eb.SOURCES:
+    for source in eb.REGISTER_SOURCES:
         assert ceilings[f"ceiling_{source}"] == 1
+    # The unicorn column belongs to the golden-vector lane's own register; two
+    # ceilings for one number is the drift this register exists to prevent.
+    assert "ceiling_unicorn" not in ceilings
     assert ceilings["active_natives"] == 1
 
     write_r2(tree)
@@ -232,7 +235,7 @@ def test_debt_register_ceiling_tracks_the_measurement(tree):
     after = eb.read_debt(eb.DEBT_PATH)
     assert after["ceiling_r2"] == 0
     assert after["ceiling_kuna"] == 0
-    assert after["ceiling_unicorn"] == 1
+    assert "ceiling_unicorn" not in after
 
 
 def test_json_bundle_carries_the_pins_and_per_source_state(tree, tmp_path):

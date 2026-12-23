@@ -83,7 +83,7 @@
     {
      "addr": "0x004CEF40",
      "bytes": 62,
-     "last": "je 0x4cef90",
+     "last": "je",
      "n_instr": 18,
      "succ": [
       {
@@ -99,7 +99,7 @@
     {
      "addr": "0x004CEF7E",
      "bytes": 18,
-     "last": "jne 0x4cef7e",
+     "last": "jne",
      "n_instr": 7,
      "succ": [
       {

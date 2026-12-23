@@ -7,7 +7,7 @@
     {
      "addr": "0x00415450",
      "bytes": 12,
-     "last": "je 0x415465",
+     "last": "je",
      "n_instr": 5,
      "succ": [
       {
@@ -23,11 +23,11 @@
     {
      "addr": "0x0041545C",
      "bytes": 9,
-     "last": "add esp, 4",
+     "last": "add",
      "n_instr": 3,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x00415465"
       }
      ]
@@ -35,7 +35,7 @@
     {
      "addr": "0x00415465",
      "bytes": 8,
-     "last": "je 0x415474",
+     "last": "je",
      "n_instr": 4,
      "succ": [
       {
@@ -51,11 +51,11 @@
     {
      "addr": "0x0041546D",
      "bytes": 7,
-     "last": "pop ecx",
+     "last": "pop",
      "n_instr": 3,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x00415474"
       }
      ]
