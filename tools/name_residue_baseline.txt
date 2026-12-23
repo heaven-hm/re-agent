@@ -15,7 +15,7 @@ cursor	0
 cutscene	800
 d3d	2626
 datetime	0
-deathzone	125
+deathzone	0
 device	0
 discardterrain	146
 discardterrainarea	354
@@ -49,7 +49,7 @@ hitzone	0
 human	13525
 iff	0
 importthunk	0
-inputport	128
+inputport	0
 introscreen	0
 joystick	209
 keyboard	0
