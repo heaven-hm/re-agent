@@ -1,0 +1,287 @@
+{
+  "module": "datetime",
+  "functions": {
+    "DateTime_Compare": {
+      "address": "0052D630",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "dateTime",
+          "type": "const DateTime *",
+          "name": "left_date"
+        },
+        {
+          "index": 1,
+          "original": "dateTime2",
+          "type": "const DateTime *",
+          "name": "right_date"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "valueA",
+          "type": "uint32_t",
+          "name": "left_address"
+        },
+        {
+          "index": 1,
+          "original": "valueB",
+          "type": "uint32_t",
+          "name": "right_address"
+        },
+        {
+          "index": 2,
+          "original": "byteValue1",
+          "type": "uint8_t",
+          "name": "left_byte"
+        },
+        {
+          "index": 3,
+          "original": "bytePtr2",
+          "type": "uint8_t *",
+          "name": "left_cursor"
+        },
+        {
+          "index": 4,
+          "original": "bytePtr3",
+          "type": "uint8_t *",
+          "name": "right_cursor"
+        },
+        {
+          "index": 5,
+          "original": "byteValue4",
+          "type": "bool",
+          "name": "left_is_less"
+        },
+        {
+          "index": 6,
+          "original": "localVar_200",
+          "type": "uint8_t",
+          "name": "right_text"
+        },
+        {
+          "index": 7,
+          "original": "localVar_100",
+          "type": "uint8_t",
+          "name": "left_text"
+        }
+      ],
+      "body_digest": "96ff82153b986f84ddc24922875e34bef1d04ba9d10c8b1e74ce79587c8dd853"
+    },
+    "DateTime_Format": {
+      "address": "0052D4B0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "dateTime",
+          "type": "const DateTime *",
+          "name": "date_time"
+        },
+        {
+          "index": 1,
+          "original": "buf",
+          "type": "char *",
+          "name": "text"
+        },
+        {
+          "index": 2,
+          "original": "intValue",
+          "type": "int",
+          "name": "buffer_size"
+        },
+        {
+          "index": 3,
+          "original": "intValue2",
+          "type": "int",
+          "name": "include_date"
+        },
+        {
+          "index": 4,
+          "original": "intValue3",
+          "type": "int",
+          "name": "include_time"
+        },
+        {
+          "index": 5,
+          "original": "intValue5",
+          "type": "int",
+          "name": "include_milliseconds"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "deltaTime",
+          "type": "uint32_t",
+          "name": "date_address"
+        },
+        {
+          "index": 1,
+          "original": "buffer",
+          "type": "char *",
+          "name": "write_cursor"
+        },
+        {
+          "index": 2,
+          "original": "size",
+          "type": "uint32_t",
+          "name": "capacity"
+        },
+        {
+          "index": 3,
+          "original": "date",
+          "type": "int32_t",
+          "name": "date_field"
+        },
+        {
+          "index": 4,
+          "original": "time",
+          "type": "int32_t",
+          "name": "time_field"
+        },
+        {
+          "index": 5,
+          "original": "milliseconds",
+          "type": "int32_t",
+          "name": "millisecond_field"
+        },
+        {
+          "index": 6,
+          "original": "charValue1",
+          "type": "char",
+          "name": "copied_byte"
+        },
+        {
+          "index": 7,
+          "original": "byteValue2",
+          "type": "bool",
+          "name": "has_time_part"
+        },
+        {
+          "index": 8,
+          "original": "uintValue3",
+          "type": "uint32_t",
+          "name": "copy_length"
+        },
+        {
+          "index": 9,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "written"
+        },
+        {
+          "index": 10,
+          "original": "uintValue5",
+          "type": "uint32_t",
+          "name": "word_count"
+        },
+        {
+          "index": 11,
+          "original": "intValue6",
+          "type": "int32_t",
+          "name": "total_length"
+        },
+        {
+          "index": 12,
+          "original": "charPtr7",
+          "type": "char *",
+          "name": "copy_from"
+        },
+        {
+          "index": 13,
+          "original": "charPtr8",
+          "type": "char *",
+          "name": "copy_to"
+        },
+        {
+          "index": 14,
+          "original": "charPtr9",
+          "type": "char *",
+          "name": "copy_scan"
+        }
+      ],
+      "body_digest": "f8d89671cdbca9118c2c4046ca9c0f6428c6ab782ab47ec7223fcbbb4ff9abb1"
+    },
+    "DateTime_FormatDate": {
+      "address": "0052D5B0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "param1",
+          "type": "uint32_t *",
+          "name": "date_time"
+        },
+        {
+          "index": 1,
+          "original": "param2",
+          "type": "uint32_t",
+          "name": "text"
+        }
+      ],
+      "body_digest": "0dad30124fd7f3a9a2dc7bed4311edb57fcc4c160987afcacf809019907f0b3a"
+    },
+    "DateTime_FormatMs": {
+      "address": "0052D610",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "param1",
+          "type": "int32_t",
+          "name": "date_time"
+        },
+        {
+          "index": 1,
+          "original": "param2",
+          "type": "uint32_t",
+          "name": "text"
+        }
+      ],
+      "body_digest": "af9f1874b2c1ebe612e918187d00aa7dedc251e2827cf0b3ed5cad9ed06f507c"
+    },
+    "DateTime_FormatTime": {
+      "address": "0052D5E0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "param1",
+          "type": "int32_t",
+          "name": "date_time"
+        },
+        {
+          "index": 1,
+          "original": "param2",
+          "type": "uint32_t",
+          "name": "text"
+        }
+      ],
+      "body_digest": "c09f984f17ce07dc1328a1770879176b296c0682bd4f503ebf41c900fc3d594c"
+    },
+    "DateTime_Get": {
+      "address": "0052D440",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "dateTime",
+          "type": "DateTime *",
+          "name": "date_time"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "deltaTime",
+          "type": "uint32_t *",
+          "name": "date_address"
+        },
+        {
+          "index": 1,
+          "original": "localVar_14",
+          "type": "_SYSTEMTIME",
+          "name": "system_time"
+        }
+      ],
+      "body_digest": "2c7260e2d75aa432f2970816dff31687c46fb1b55fb8b20b2f9aa43dcdce695f"
+    }
+  }
+}

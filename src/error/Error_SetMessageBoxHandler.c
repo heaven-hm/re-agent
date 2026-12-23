@@ -3,7 +3,7 @@
  *
  * Name      : Error_SetMessageBoxHandler
  * Module    : error
- * Signature : uint32_t Error_SetMessageBoxHandler(uint32_t param)
+ * Signature : uint32_t Error_SetMessageBoxHandler(uint32_t message_box_handler)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "error.h"
 
-uint32_t Error_SetMessageBoxHandler(uint32_t param)
+uint32_t Error_SetMessageBoxHandler(uint32_t message_box_handler)
 {
-  rt_native_method_enter(0x004AF890u, "Error_SetMessageBoxHandler", 1u, (uint64_t)(uint32_t)(param));
-  _globalData_0093625c = param;
-  return param;
+  rt_native_method_enter(0x004AF890u, "Error_SetMessageBoxHandler", 1u, (uint64_t)(uint32_t)(message_box_handler));
+  _globalData_0093625c = message_box_handler;
+  return message_box_handler;
 }

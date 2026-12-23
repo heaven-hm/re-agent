@@ -5,6 +5,11 @@
 **Verification target:** Original US retail Project IGI v1.0  
 **Status:** Mandatory engineering policy
 
+**Companion:** [`CODING_STANDARDS.md`](./CODING_STANDARDS.md) — how the code is written and
+reviewed here (naming, evidence headers, comments, PR shape, the deterministic checks behind
+each rule). This file decides what counts as proof; that one decides what the code looks like
+on the way there.
+
 ---
 
 ## 1. Mission

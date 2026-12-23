@@ -1,0 +1,123 @@
+{
+  "module": "addammo",
+  "functions": {
+    "AddAmmo_Init": {
+      "address": "0046DB40",
+      "locals": [
+        {
+          "index": 0,
+          "original": "rootType",
+          "type": "uint32_t",
+          "name": "call_result"
+        },
+        {
+          "index": 1,
+          "original": "extraOutVar",
+          "type": "uint16_t",
+          "name": "handler_high_a"
+        },
+        {
+          "index": 2,
+          "original": "extraOutVar00",
+          "type": "uint16_t",
+          "name": "handler_high_b"
+        },
+        {
+          "index": 3,
+          "original": "extraOutVar01",
+          "type": "uint16_t",
+          "name": "handler_high_c"
+        },
+        {
+          "index": 4,
+          "original": "localVar_48",
+          "type": "uint8_t",
+          "name": "param_name"
+        },
+        {
+          "index": 5,
+          "original": "localVar_24",
+          "type": "uint8_t",
+          "name": "param_value_text"
+        },
+        {
+          "index": 6,
+          "original": "localVar_4",
+          "type": "uint8_t",
+          "name": "param_value_int"
+        }
+      ],
+      "body_digest": "e7ab34bfbc5c29ad07c8fee35e06a244c320fbce849698c431f0e13dcf507242"
+    },
+    "AddAmmo_Run": {
+      "address": "0046DC40",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "taskPtr",
+          "type": "AddAmmo *",
+          "name": "task_object"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "task",
+          "type": "int32_t",
+          "name": "task_address"
+        },
+        {
+          "index": 1,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "human"
+        },
+        {
+          "index": 2,
+          "original": "charValue2",
+          "type": "char",
+          "name": "is_human"
+        },
+        {
+          "index": 3,
+          "original": "type",
+          "type": "uint32_t",
+          "name": "human_type"
+        },
+        {
+          "index": 4,
+          "original": "find",
+          "type": "int32_t",
+          "name": "ammo_index"
+        }
+      ],
+      "body_digest": "fffa0eb75fb47f50f30b3dc58ec874701aa63628f374c5a55847edaa541f2d79"
+    },
+    "AddAmmo_Changed": {
+      "address": "0046DCB0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "taskPtr",
+          "type": "AddAmmo *",
+          "name": "task_object"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "task",
+          "type": "int32_t",
+          "name": "task_address"
+        },
+        {
+          "index": 1,
+          "original": "uintValue1",
+          "type": "uint32_t",
+          "name": "ammo_count"
+        }
+      ],
+      "body_digest": "6483e344576370f824e3f618267284ef67f8c01911e0d8fa96e3b10b674c2874"
+    }
+  }
+}
