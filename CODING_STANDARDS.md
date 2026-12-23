@@ -121,6 +121,22 @@ Enforced for renames by review plus `tools/check_names.py` (a rename must lower 
 count or leave it unchanged) and by the gate's requirement that a changed active native
 carry both a dedicated differential test and a terminal-VERIFIED independent record.
 
+### A names-only change is recognised, not assumed
+
+A rename cannot supply a dedicated test, a VERIFIED record or a golden vector, so the gate
+classifies a changed `src/*.c` as names-only when its canonical form equals the base's:
+parameters and locals mapped to their **declaration position**, `#include` lines preserved,
+comments stripped, and string literals, character literals, globals, callees and types left
+untouched. It prints `N changed / N names-only / K behaviour-changed`, fails when `K > 0`, and
+names every file it waved through (`tools/names_only.py`).
+
+**That canonicaliser is load-bearing.** It is the only thing standing between a rename and a
+behaviour change that lands with no test and no record, so any change to it re-runs the four
+must-fail probes in `tests/test_names_only.py` — a body edit, a renamed string literal, a
+renamed callee and a renamed global — and each must still be classified as a behaviour change.
+A permissive bug there approves real changes silently, which is the one failure this repository
+cannot detect afterwards.
+
 ## A fault is behaviour; a silent skip is a defect
 
 Retail faults, hangs, and reads unseeded memory. Each of those is a behaviour to assert, not
