@@ -1,0 +1,115 @@
+{
+  "module": "editvariable",
+  "functions": {
+    "EditVariable_Init": {
+      "address": "00488800",
+      "locals": [
+        {
+          "index": 0,
+          "original": "type",
+          "type": "uint32_t",
+          "name": "call_result"
+        },
+        {
+          "index": 1,
+          "original": "extraOutVar",
+          "type": "uint16_t",
+          "name": "handler_high_a"
+        },
+        {
+          "index": 2,
+          "original": "extraOutVar00",
+          "type": "uint16_t",
+          "name": "handler_high_b"
+        },
+        {
+          "index": 3,
+          "original": "extraOutVar01",
+          "type": "uint16_t",
+          "name": "handler_high_c"
+        },
+        {
+          "index": 4,
+          "original": "extraOutVar02",
+          "type": "uint16_t",
+          "name": "handler_high_d"
+        },
+        {
+          "index": 5,
+          "original": "extraOutVar03",
+          "type": "uint16_t",
+          "name": "handler_high_e"
+        },
+        {
+          "index": 6,
+          "original": "localVar_e0",
+          "type": "uint8_t",
+          "name": "param_name"
+        },
+        {
+          "index": 7,
+          "original": "localVar_c0",
+          "type": "uint8_t",
+          "name": "param_position"
+        },
+        {
+          "index": 8,
+          "original": "localVar_a8",
+          "type": "uint8_t",
+          "name": "param_text_a"
+        },
+        {
+          "index": 9,
+          "original": "localVar_58",
+          "type": "uint8_t",
+          "name": "param_text_b"
+        },
+        {
+          "index": 10,
+          "original": "localVar_8",
+          "type": "uint8_t",
+          "name": "param_value_int"
+        }
+      ],
+      "body_digest": "df6f5029ba188c03680995478a5a8c8b106c677749f78cae014bb2cb995fe765"
+    },
+    "EditVariable_Run": {
+      "address": "004889B0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "editVariable",
+          "type": "EditVariable *",
+          "name": "edit_variable"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "vector",
+          "type": "int32_t",
+          "name": "variable_address"
+        },
+        {
+          "index": 1,
+          "original": "expr",
+          "type": "char",
+          "name": "has_expression"
+        },
+        {
+          "index": 2,
+          "original": "floatValue2",
+          "type": "long double",
+          "name": "expression_value"
+        },
+        {
+          "index": 3,
+          "original": "stackInt_8",
+          "type": "int32_t",
+          "name": "rounded_value"
+        }
+      ],
+      "body_digest": "c6f53401e76b12794b3f28560fbf1f12d2611523d97abea0f35b113c96dbaa55"
+    }
+  }
+}
