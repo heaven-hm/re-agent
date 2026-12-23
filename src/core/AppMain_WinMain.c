@@ -66,11 +66,10 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
    * the same objects on its own stack. */
   extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
 
-  uint32_t windowClassAddr = scratch_alloc(sizeof(WNDCLASSA), 4);
+  uint32_t windowClassAddr = scratch_alloc(40u, 4u);  /* retail WNDCLASSA: ten dwords */
   uint32_t dxVersionAddr = scratch_alloc(sizeof(DWORD), 4);
   uint32_t dxWindowAddr = scratch_alloc(sizeof(HWND), 4);
   uint32_t messageAddr = scratch_alloc(sizeof(MSG), 4);
-  WNDCLASSA *windowClass = (WNDCLASSA *)igi_ptr((uintptr_t)windowClassAddr);
   DWORD *dxVersion = (DWORD *)igi_ptr((uintptr_t)dxVersionAddr);
   HWND *dxWindow = (HWND *)igi_ptr((uintptr_t)dxWindowAddr);
   MSG *message = (MSG *)igi_ptr((uintptr_t)messageAddr);
@@ -86,17 +85,23 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
   else {
     CoInitialize((LPVOID)0x0);
     windowHandle3 = igi_ptr((uintptr_t)(GetForegroundWindow()));
-    windowClass->style = 3;
-    windowClass->lpfnWndProc = (void *)(uintptr_t)0x0048F970u;  /* guest address of the retail window procedure */
-    windowClass->cbClsExtra = 0;
-    windowClass->cbWndExtra = 0;
-    windowClass->hInstance = param1;
-    windowClass->hIcon = LoadIconA(param1,(LPCSTR)0x7f00);
-    windowClass->hCursor = LoadCursorA((HINSTANCE)0x0,(LPCSTR)0x7f00);
-    windowClass->hbrBackground = (HBRUSH)(uintptr_t)0x00000007u;  /* &globalData_00000007 */
-    windowClass->lpszMenuName = (LPCSTR)(uintptr_t)(globalPointer_string_Innerloop_00541d68);
-    windowClass->lpszClassName = (LPCSTR)(uintptr_t)(globalPointer_string_Innerloop_00541d68);
-    RegisterClassA(windowClassAddr);
+    /* The WNDCLASSA fields are written as ten guest words at the retail offsets. The
+     * host struct in src/win32.h has 64-bit pointer members, so writing through
+     * `windowClass->field` uses a 72-byte host layout whose offsets do not match the
+     * retail 40-byte structure that the shim reads as RD32(wc + 36) (class name) and
+     * RD32(wc + 4) (window procedure). */
+    uint32_t *windowClassField = (uint32_t *)igi_ptr((uintptr_t)windowClassAddr);
+    windowClassField[0] = 3u;                                                    /* style */
+    windowClassField[1] = 0x0048F970u;                                           /* lpfnWndProc */
+    windowClassField[2] = 0u;                                                    /* cbClsExtra */
+    windowClassField[3] = 0u;                                                    /* cbWndExtra */
+    windowClassField[4] = igi_guest_addr(param1);                                /* hInstance */
+    windowClassField[5] = igi_guest_addr(LoadIconA(param1,(LPCSTR)0x7f00));      /* hIcon */
+    windowClassField[6] = igi_guest_addr(LoadCursorA((HINSTANCE)0x0,(LPCSTR)0x7f00));  /* hCursor */
+    windowClassField[7] = 0x00000007u;                                           /* hbrBackground */
+    windowClassField[8] = globalPointer_string_Innerloop_00541d68;               /* lpszMenuName */
+    windowClassField[9] = globalPointer_string_Innerloop_00541d68;               /* lpszClassName */
+    RegisterClassA(((WNDCLASSA *)igi_ptr((uintptr_t)((uint32_t)windowClassAddr))));
     AppContext_SetCmdLine((const char *)igi_ptr((uintptr_t)(param3)));
     AppContext_SethInstance(param1);
     AppContext_SetFileSysCfg((const char *)igi_ptr((uintptr_t)(string_filesys_cfg_00541ec0)));
@@ -185,14 +190,14 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
         if (globalData_005c8de8 == '\0') {
           DestroyWindow(windowHandle);
         }
-        while (PeekMessageA(messageAddr,(HWND)0x0,0,0,0) != 0) {
-          if (GetMessageA(messageAddr,(HWND)0x0,0,0) == 0) {
+        while (PeekMessageA(((void *)igi_ptr((uintptr_t)(message))),(HWND)0x0,0,0,0) != 0) {
+          if (GetMessageA(((void *)igi_ptr((uintptr_t)(message))),(HWND)0x0,0,0) == 0) {
             localVar_460 = (uint32_t)message->wParam;
             globalData_005c8de8 = 0;
             goto teardown;
           }
-          TranslateMessage(messageAddr);
-          DispatchMessageA(messageAddr);
+          TranslateMessage(((void *)igi_ptr((uintptr_t)(message))));
+          DispatchMessageA(((void *)igi_ptr((uintptr_t)(message))));
         }
       } while (globalData_005c8de8 != '\0');
 teardown:
