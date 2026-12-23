@@ -37,17 +37,6 @@
  * gate accepts the function). */
 static CHAR directx_msg[1024];
 
-/* The message loop's MSG (retail [esp+0x58]). File scope for the same reason as
- * the buffer above: the safety gate refuses an address taken from a host stack local. */
-static MSG appMain_msg;
-
-/* Window class and the DirectX version query's two out-parameters. Retail keeps
- * them on its stack; the safety gate refuses an address taken from a host stack
- * local, so they live here. AppMain_WinMain runs once per process. */
-static WNDCLASSA appMain_wc;
-static DWORD appMain_dxVersion;
-static HWND appMain_dxWindow;
-
 uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
 {
   rt_native_method_enter(0x0048F530u, "AppMain_WinMain", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(param1)), (uint64_t)(uint32_t)(param2), (uint64_t)(uint32_t)(param3));
@@ -70,6 +59,21 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
   void * objectHandle;
   uint32_t localVar_450;
   uint64_t localVar_424;
+  /* The structures Win32 writes through live in GUEST memory: the shim imports read
+   * and write guest addresses, so a host address there makes them interpret host bytes
+   * as guest bytes. scratch_alloc (runtime/src/memory.c, a known external in
+   * tools/verify_sources.py) is the runtime's guest-memory allocator, and retail keeps
+   * the same objects on its own stack. */
+  extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
+
+  uint32_t windowClassAddr = scratch_alloc(sizeof(WNDCLASSA), 4);
+  uint32_t dxVersionAddr = scratch_alloc(sizeof(DWORD), 4);
+  uint32_t dxWindowAddr = scratch_alloc(sizeof(HWND), 4);
+  uint32_t messageAddr = scratch_alloc(sizeof(MSG), 4);
+  WNDCLASSA *windowClass = (WNDCLASSA *)igi_ptr((uintptr_t)windowClassAddr);
+  DWORD *dxVersion = (DWORD *)igi_ptr((uintptr_t)dxVersionAddr);
+  HWND *dxWindow = (HWND *)igi_ptr((uintptr_t)dxWindowAddr);
+  MSG *message = (MSG *)igi_ptr((uintptr_t)messageAddr);
 
   objectHandle = igi_ptr((uintptr_t)(CreateMutexA((LPSECURITY_ATTRIBUTES)0x0,1,string_IGIMUTEX_00541ecc)));
   localVar_460 = 0;
@@ -82,17 +86,17 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
   else {
     CoInitialize((LPVOID)0x0);
     windowHandle3 = igi_ptr((uintptr_t)(GetForegroundWindow()));
-    appMain_wc.style = 3;
-    appMain_wc.lpfnWndProc = igi_ptr((uintptr_t)0x0048F970u);  /* guest address of the retail window procedure */
-    appMain_wc.cbClsExtra = 0;
-    appMain_wc.cbWndExtra = 0;
-    appMain_wc.hInstance = param1;
-    appMain_wc.hIcon = LoadIconA(param1,(LPCSTR)0x7f00);
-    appMain_wc.hCursor = LoadCursorA((HINSTANCE)0x0,(LPCSTR)0x7f00);
-    appMain_wc.hbrBackground = (HBRUSH)&globalData_00000007;
-    appMain_wc.lpszMenuName = (LPCSTR)igi_ptr((uintptr_t)(globalPointer_string_Innerloop_00541d68));
-    appMain_wc.lpszClassName = (LPCSTR)igi_ptr((uintptr_t)(globalPointer_string_Innerloop_00541d68));
-    RegisterClassA(&appMain_wc);
+    windowClass->style = 3;
+    windowClass->lpfnWndProc = (void *)(uintptr_t)0x0048F970u;  /* guest address of the retail window procedure */
+    windowClass->cbClsExtra = 0;
+    windowClass->cbWndExtra = 0;
+    windowClass->hInstance = param1;
+    windowClass->hIcon = LoadIconA(param1,(LPCSTR)0x7f00);
+    windowClass->hCursor = LoadCursorA((HINSTANCE)0x0,(LPCSTR)0x7f00);
+    windowClass->hbrBackground = (HBRUSH)(uintptr_t)0x00000007u;  /* &globalData_00000007 */
+    windowClass->lpszMenuName = (LPCSTR)(uintptr_t)(globalPointer_string_Innerloop_00541d68);
+    windowClass->lpszClassName = (LPCSTR)(uintptr_t)(globalPointer_string_Innerloop_00541d68);
+    RegisterClassA(windowClassAddr);
     AppContext_SetCmdLine((const char *)igi_ptr((uintptr_t)(param3)));
     AppContext_SethInstance(param1);
     AppContext_SetFileSysCfg((const char *)igi_ptr((uintptr_t)(string_filesys_cfg_00541ec0)));
@@ -121,8 +125,8 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
     AppMain_ParseCmdLineArgs(((void *)igi_ptr((uintptr_t)(string_WinInput_00541eac))),(void **)igi_ptr((uintptr_t)0x0048F920u));
     AppMain_ParseCmdLineArgs(((void *)igi_ptr((uintptr_t)(string_Germany_00541d60))),(void **)igi_ptr((uintptr_t)0x0048F930u));
     AppMain_ParseCmdLineArgs((char *)igi_ptr((uintptr_t)0x005382C8u),(void **)igi_ptr((uintptr_t)0x0048F950u));
-    DirectX_GetVersion(((DWORD *)igi_ptr((uintptr_t)((&appMain_dxVersion)))), ((DWORD *)igi_ptr((uintptr_t)((&appMain_dxWindow)))));
-    localVar_464 = appMain_dxVersion;
+    DirectX_GetVersion(((DWORD *)igi_ptr((uintptr_t)(dxVersionAddr))), ((DWORD *)igi_ptr((uintptr_t)(dxWindowAddr))));
+    localVar_464 = *dxVersion;
     lpParam = 0;
     if (localVar_464 < 0x700) {
       /* 0x0048F702 calls 0x004A53B3, which is the CRT's formatted output builtin
@@ -181,14 +185,14 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
         if (globalData_005c8de8 == '\0') {
           DestroyWindow(windowHandle);
         }
-        while (PeekMessageA(((void *)igi_ptr((uintptr_t)((&appMain_msg)))),(HWND)0x0,0,0,0) != 0) {
-          if (GetMessageA(((void *)igi_ptr((uintptr_t)((&appMain_msg)))),(HWND)0x0,0,0) == 0) {
-            localVar_460 = (uint32_t)appMain_msg.wParam;
+        while (PeekMessageA(messageAddr,(HWND)0x0,0,0,0) != 0) {
+          if (GetMessageA(messageAddr,(HWND)0x0,0,0) == 0) {
+            localVar_460 = (uint32_t)message->wParam;
             globalData_005c8de8 = 0;
             goto teardown;
           }
-          TranslateMessage(((void *)igi_ptr((uintptr_t)((&appMain_msg)))));
-          DispatchMessageA(((void *)igi_ptr((uintptr_t)((&appMain_msg)))));
+          TranslateMessage(messageAddr);
+          DispatchMessageA(messageAddr);
         }
       } while (globalData_005c8de8 != '\0');
 teardown:
