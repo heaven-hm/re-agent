@@ -210,3 +210,43 @@ def test_a_registered_native_with_its_record_passes(tmp_path, gate):
     )
     check = gate.check_native_safety(root, "HEAD~1")
     assert check["status"] == gate.PASS, check["detail"]
+
+
+def test_entry_point_coverage_reports_rows_and_errors(tmp_path):
+    root = tmp_path / "repo"
+    (root / "tools").mkdir(parents=True)
+    (root / "tools" / "entry_point_natives.txt").write_text(
+        f"{ENTRY_POINT_ADDR:08X}\t{ENTRY_POINT}\tentry point\tGame_DataSymbolLoad verified and active\n"
+    )
+    coverage = _load(ROOT / "tools" / "igi_verify.py", "igi_verify_entry_point_coverage").entry_point_coverage(root)
+    assert coverage["natives"] == [ENTRY_POINT]
+    assert coverage["rows"][ENTRY_POINT]["unblock"].startswith("Game_DataSymbolLoad")
+    assert coverage["rows"][ENTRY_POINT]["address"] == f"0x{ENTRY_POINT_ADDR:08X}"
+    assert coverage["errors"] == []
+
+
+def test_entry_point_coverage_reports_a_malformed_row(tmp_path):
+    root = tmp_path / "repo"
+    (root / "tools").mkdir(parents=True)
+    (root / "tools" / "entry_point_natives.txt").write_text(
+        f"{OTHER_ADDR:08X}\t{OTHER}\tentry point\n"
+    )
+    coverage = _load(ROOT / "tools" / "igi_verify.py", "igi_verify_entry_point_coverage2").entry_point_coverage(root)
+    assert coverage["natives"] == []
+    assert any("all four are mandatory" in error for error in coverage["errors"]), coverage["errors"]
+
+
+def test_names_only_coverage_states_when_it_cannot_measure(tmp_path):
+    module = _load(ROOT / "tools" / "igi_verify.py", "igi_verify_names_only_coverage")
+    result = module.names_only_coverage(tmp_path, None)
+    assert result["available"] is False
+    assert "no diff base" in result["reason"]
+
+
+def test_names_only_coverage_reports_the_four_counts(tmp_path):
+    project = _repo(tmp_path, register_body="")
+    module = _load(ROOT / "tools" / "igi_verify.py", "igi_verify_names_only_coverage2")
+    result = module.names_only_coverage(project, "HEAD~1")
+    assert result["available"] is True
+    assert result["changed"] == 1
+    assert result["behaviour_changed"] == [f"src/core/{ENTRY_POINT}.c"]
