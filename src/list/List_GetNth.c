@@ -3,7 +3,7 @@
  *
  * Name      : List_GetNth
  * Module    : list
- * Signature : Node * List_GetNth(List * list2, int intValue)
+ * Signature : Node * List_GetNth(List * list, int index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "list.h"
 
-Node * List_GetNth(List * list2, int intValue)
+Node * List_GetNth(List * list, int index)
 {
-  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(list2));
-  int32_t num = (int32_t)(intValue);
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
-  int32_t intValue3;
+  uint32_t * list_ptr = (uint32_t *)igi_ptr((uintptr_t)(list));
+  int32_t target_index = (int32_t)(index);
+  uint32_t * previous_node;
+  uint32_t * current_node;
+  int32_t current_index;
 
-  intValue3 = 0;
-  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*list)));
-  uintPtr2 = *((uint32_t **)igi_ptr((uintptr_t)(*list)));
+  current_index = 0;
+  previous_node = ((uint32_t *)igi_ptr((uintptr_t)(*list_ptr)));
+  current_node = *((uint32_t **)igi_ptr((uintptr_t)(*list_ptr)));
   while( true ) {
-    if (uintPtr2 == (uint32_t *)0x0) {
+    if (current_node == (uint32_t *)0x0) {
       return (Node *)((uint32_t *)0x0);
     }
-    if (intValue3 == num) break;
-    intValue3 = intValue3 + 1;
-    uintPtr1 = uintPtr2;
-    uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
+    if (current_index == target_index) break;
+    current_index = current_index + 1;
+    previous_node = current_node;
+    current_node = ((uint32_t *)igi_ptr((uintptr_t)(*current_node)));
   }
-  return (Node *)(uintPtr1);
+  return (Node *)(previous_node);
 
 }

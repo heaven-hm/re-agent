@@ -91,6 +91,21 @@ python3 tools/generate_sources.py \
 The generator is deterministic: running it twice produces byte-identical output. Files are
 named after functions, so a regeneration only changes a file whose function changed.
 
+The generator writes every file in `src/` from the export, so a variable name typed into a
+source file by hand does not survive this step. Readable names live in
+`tools/names/<module>.json` and are re-applied here:
+
+```sh
+python3 tools/apply_name_overrides.py
+```
+
+That pass is deterministic and idempotent, and it verifies each declaration's pinned digest,
+so it refuses to run when the body behind a name has changed. Re-bless a declaration only
+after confirming its names still describe the variables:
+`python3 tools/apply_name_overrides.py --rehash <module>`.
+`python3 tools/check_names.py` reports the decompiler residue still left per module, and
+`pytest tests/test_name_style.py` enforces the per-module ratchet.
+
 ## 6. Expected totals
 
 | Metric | Expected |

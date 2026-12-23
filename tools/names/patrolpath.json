@@ -1,0 +1,155 @@
+{
+  "module": "patrolpath",
+  "functions": {
+    "PatrolPath_Changed": {
+      "address": "00453680",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "patrolPath",
+          "type": "PatrolPath *",
+          "name": "patrol_path"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "param",
+          "type": "int32_t",
+          "name": "path_address"
+        },
+        {
+          "index": 1,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "task_id"
+        },
+        {
+          "index": 2,
+          "original": "uintValue2",
+          "type": "uint32_t",
+          "name": "command_count"
+        }
+      ],
+      "body_digest": "b4b2be7907ebea29377b6ed8ef9cc57ff282b763617d7529fef9b0bcedac65cf"
+    },
+    "PatrolPath_CountCommands": {
+      "address": "004536E0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "patrolPath",
+          "type": "PatrolPath *",
+          "name": "patrol_path"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "param",
+          "type": "int32_t",
+          "name": "path_address"
+        },
+        {
+          "index": 1,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "command_count"
+        },
+        {
+          "index": 2,
+          "original": "ptrVal2",
+          "type": "int32_t *",
+          "name": "command_node"
+        }
+      ],
+      "body_digest": "d54ee7b530967e152bbc0c46825257d25a3646c64b0dec4f95042476c21eb828"
+    },
+    "PatrolPath_Find": {
+      "address": "00453840",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "item_id"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "itemId",
+          "type": "int32_t",
+          "name": "wanted_id"
+        },
+        {
+          "index": 1,
+          "original": "uintPtr1",
+          "type": "uint32_t *",
+          "name": "next_entry"
+        },
+        {
+          "index": 2,
+          "original": "uintPtr2",
+          "type": "uint32_t *",
+          "name": "current_entry"
+        },
+        {
+          "index": 3,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "cursor_entry"
+        },
+        {
+          "index": 4,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "path_address"
+        }
+      ],
+      "body_digest": "342d3ac8ed0176e4c210c48835ad8b9dfa4c639f953e325547a454c77b91a264"
+    },
+    "PatrolPath_Open": {
+      "address": "00453550",
+      "locals": [
+        {
+          "index": 0,
+          "original": "rootType",
+          "type": "uint32_t",
+          "name": "call_result"
+        },
+        {
+          "index": 1,
+          "original": "extraOutVar",
+          "type": "uint16_t",
+          "name": "handler_high_a"
+        },
+        {
+          "index": 2,
+          "original": "extraOutVar00",
+          "type": "uint16_t",
+          "name": "handler_high_b"
+        },
+        {
+          "index": 3,
+          "original": "extraOutVar01",
+          "type": "uint16_t",
+          "name": "handler_high_c"
+        },
+        {
+          "index": 4,
+          "original": "uintPtrPtr2",
+          "type": "uint8_t **",
+          "name": "constant_names"
+        },
+        {
+          "index": 5,
+          "original": "intValue3",
+          "type": "int32_t",
+          "name": "constant_value"
+        }
+      ],
+      "body_digest": "cd7e60a8a2e186ca0e1bba0b0655bb632d54fcae957f258ff08f241e556e8300"
+    }
+  }
+}
