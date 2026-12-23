@@ -1,0 +1,269 @@
+"""Reader half of the golden-vector contract (`docs/GOLDEN_VECTORS.md`).
+
+A golden vector is a retail-recorded expectation a hosted runner can replay against the C11 body
+without `IGI.EXE`. This module loads and validates the committed corpus, so both the gate check and
+the replay test read one implementation instead of two.
+
+What it enforces, and why each one is a failure rather than a warning:
+
+- a vector must be `igi-golden-vector/1` and carry the retail pin, because an expectation recorded
+  against a different binary describes a different program;
+- `content_hash` must recompute over the record minus itself, and `fixture_sha256` over the inputs
+  only, so a hand-edited observable or a changed seeded byte is caught while a docstring edit is not;
+- every recorded observable must be one the host-side reader can actually compare. A field that is
+  recorded but never checked is a decoration, so an unknown or unreplayable observable fails the
+  vector instead of being ignored;
+- the vector's `target.address` must still be the symbol's address in `symbols/symbols.tsv`, and the
+  symbol must be active in the built dispatch table: a vector that cannot be replayed is not evidence.
+
+Only the reader lives here. `tools/record_golden_vectors.py` belongs to the corpus lane.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+SCHEMA = "igi-golden-vector/1"
+RETAIL_SHA256 = "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01"
+GOLDEN_DIR = "tests/golden"
+DEBT_REGISTER = "tools/golden_vector_debt.txt"
+
+REPLAYED_OBSERVABLES = frozenset({"status", "eax", "mem", "x87"})
+NOT_REPLAYED = frozenset({"esp_delta", "callee_saved_intact"})
+
+
+def canonical_json(obj) -> str:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def vector_content_hash(vector: dict) -> str:
+    body = {k: v for k, v in vector.items() if k != "content_hash"}
+    return sha256_text(canonical_json(body))
+
+
+def fixture_sha256(inputs: dict) -> str:
+    return sha256_text(canonical_json({"args": inputs.get("args"), "mem": inputs.get("mem") or []}))
+
+
+@dataclass
+class Problem:
+    symbol: str
+    case_id: str
+    kind: str
+    detail: str
+
+    def __str__(self) -> str:
+        where = f"{self.symbol}" + (f"[{self.case_id}]" if self.case_id else "")
+        return f"{where}: {self.kind}: {self.detail}"
+
+
+@dataclass
+class Vector:
+    path: Path
+    data: dict
+
+    @property
+    def symbol(self) -> str:
+        return self.data.get("target", {}).get("symbol") or self.path.stem
+
+    @property
+    def address(self):
+        return self.data.get("target", {}).get("address")
+
+    @property
+    def cases(self) -> list[dict]:
+        return self.data.get("cases") or []
+
+
+@dataclass
+class Corpus:
+    vectors: dict[str, Vector] = field(default_factory=dict)
+    problems: list[Problem] = field(default_factory=list)
+    duplicates: list[str] = field(default_factory=list)
+
+    @property
+    def ok(self) -> bool:
+        return not self.problems and not self.duplicates
+
+
+def load_vectors(root: Path) -> Corpus:
+    corpus = Corpus()
+    base = root / GOLDEN_DIR
+    if not base.is_dir():
+        return corpus
+    for path in sorted(base.rglob("*.json")):
+        try:
+            data = json.loads(path.read_text())
+        except json.JSONDecodeError as exc:
+            corpus.problems.append(Problem(path.stem, "", "unreadable", f"{path}: {exc}"))
+            continue
+        if not isinstance(data, dict):
+            corpus.problems.append(Problem(path.stem, "", "unreadable", f"{path}: not an object"))
+            continue
+        vec = Vector(path=path, data=data)
+        previous = corpus.vectors.get(vec.symbol)
+        if previous is not None and previous.address == vec.address:
+            corpus.duplicates.append(f"{vec.symbol} 0x{vec.address:08X} in {previous.path} and {path}")
+            continue
+        corpus.vectors[vec.symbol] = vec
+    return corpus
+
+
+def read_symbol_addresses(root: Path) -> dict[str, int]:
+    table: dict[str, int] = {}
+    path = root / "symbols" / "symbols.tsv"
+    if not path.is_file():
+        return table
+    with path.open() as handle:
+        header = handle.readline()
+        if "address" not in header or "name" not in header:
+            return table
+        for line in handle:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) < 2:
+                continue
+            try:
+                table[parts[1]] = int(parts[0], 16)
+            except ValueError:
+                continue
+    return table
+
+
+def validate_vector(
+    vector: Vector, symbol_addresses: dict[str, int], active: set[str] | None
+) -> list[Problem]:
+    problems: list[Problem] = []
+    data = vector.data
+    symbol = vector.symbol
+
+    def fail(kind: str, detail: str, case_id: str = "") -> None:
+        problems.append(Problem(symbol, case_id, kind, detail))
+
+    if data.get("schema") != SCHEMA:
+        fail("schema", f"expected {SCHEMA!r}, found {data.get('schema')!r}")
+        return problems
+
+    pin = (data.get("recorded") or {}).get("exe_sha256")
+    if pin != RETAIL_SHA256:
+        fail("pin", f"recorded against {pin!r}, the pinned retail executable is {RETAIL_SHA256}")
+
+    target = data.get("target") or {}
+    address = target.get("address")
+    if not isinstance(address, int):
+        fail("address", f"target.address must be an integer, found {address!r}")
+    elif symbol_addresses:
+        known = symbol_addresses.get(symbol)
+        if known is None:
+            fail("address", f"{symbol} is not in symbols/symbols.tsv")
+        elif known != address:
+            fail(
+                "address",
+                f"vector says 0x{address:08X}, symbols.tsv says 0x{known:08X}",
+            )
+    if active is None:
+        fail(
+            "active",
+            "no active set was supplied; a vector that cannot be checked against the dispatch table is not evidence",
+        )
+    elif symbol not in active:
+        fail("inactive", "the symbol is not active in the built dispatch table, so the vector cannot be replayed")
+
+    unavailable = set(data.get("observables_unavailable") or [])
+    for case in vector.cases:
+        case_id = case.get("case_id") or ""
+        if not case_id:
+            fail("case", "a case has no case_id", case_id)
+            continue
+        fixture = case.get("fixture_sha256")
+        inputs = case.get("inputs") or {}
+        if fixture != fixture_sha256(inputs):
+            fail("fixture", "fixture_sha256 does not recompute over the recorded inputs", case_id)
+        expected = case.get("expected") or {}
+        if expected.get("status") != "IDENTICAL":
+            fail(
+                "expectation",
+                f"only an IDENTICAL comparison is an expectation, found {expected.get('status')!r}",
+                case_id,
+            )
+        for name in expected:
+            if name in REPLAYED_OBSERVABLES:
+                continue
+            if name in NOT_REPLAYED:
+                fail(
+                    "unreplayable",
+                    f"{name} is recorded but no host-side reader compares it; record only what can be replayed",
+                    case_id,
+                )
+                continue
+            fail("observable", f"unknown observable {name!r} in expected", case_id)
+        for name in ("eflags",):
+            if expected.get(name) is not None:
+                fail("observable", f"{name} is not an observable of the differential runtime", case_id)
+        if not (expected.get("mem") is not None or expected.get("eax") is not None):
+            fail("expectation", "a case records neither eax nor memory, so it compares nothing", case_id)
+
+    if data.get("content_hash") != vector_content_hash(data):
+        fail("hash", "content_hash does not recompute, so the record was edited or re-sorted")
+
+    if unavailable and "eflags" not in unavailable:
+        fail("observable", "observables_unavailable must name eflags, the one the runtime never measures")
+    return problems
+
+
+def validate_corpus(root: Path, active: set[str] | None = None) -> Corpus:
+    corpus = load_vectors(root)
+    symbols = read_symbol_addresses(root)
+    for vector in corpus.vectors.values():
+        corpus.problems.extend(validate_vector(vector, symbols, active))
+    return corpus
+
+
+def read_debt_register(root: Path) -> tuple[dict[str, int], dict[str, str]]:
+    """Return (ceilings, exemptions) from `tools/golden_vector_debt.txt`.
+
+    Shape matches `tools/zero_argument_held_natives.txt`: comment header, then `ceiling_<source><TAB><n>`
+    lines that may only fall, then one `Symbol<TAB>address<TAB>reason` line per exempted native.
+    """
+    ceilings: dict[str, int] = {}
+    exemptions: dict[str, str] = {}
+    path = root / DEBT_REGISTER
+    if not path.is_file():
+        return ceilings, exemptions
+    for raw in path.read_text().splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("ceiling_"):
+            name, _, value = line.partition("\t")
+            try:
+                ceilings[name[len("ceiling_"):]] = int(value.strip())
+            except ValueError:
+                continue
+            continue
+        parts = raw.split("\t")
+        if len(parts) >= 2:
+            exemptions[parts[0].strip()] = parts[2].strip() if len(parts) > 2 else ""
+    return ceilings, exemptions
+
+
+def coverage(root: Path, active: set[str]) -> dict[str, object]:
+    """Counts the gate prints: active natives with a vector, and the ones still in debt."""
+    corpus = load_vectors(root)
+    with_vector = sorted(symbol for symbol in corpus.vectors if symbol in active)
+    without = sorted(symbol for symbol in active if symbol not in corpus.vectors)
+    ceilings, exemptions = read_debt_register(root)
+    return {
+        "active": len(active),
+        "with_vector": len(with_vector),
+        "without_vector": len(without),
+        "ceiling": ceilings.get("missing_vectors"),
+        "exempt": len(exemptions),
+        "problems": len(corpus.problems),
+        "duplicates": len(corpus.duplicates),
+    }

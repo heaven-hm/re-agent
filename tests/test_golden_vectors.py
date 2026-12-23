@@ -1,0 +1,180 @@
+"""Fixture tests for the golden-vector reader (`tools/golden_vectors.py`).
+
+Each case here is one of the ways a committed vector can lie: a hand-edited observable, an
+expectation recorded against a different executable, an address that no longer belongs to the
+symbol, a symbol that is not active so the vector cannot be replayed, and an observable that is
+recorded but that no host-side reader compares. A vector is only evidence if all of those are
+failures, so each is asserted to fail and to name what it caught.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from tools import golden_vectors as gv
+
+SYMBOL = "SoundList_Find"
+ADDRESS = 0x00471A40
+
+
+def _root(tmp_path: Path) -> Path:
+    (tmp_path / "symbols").mkdir()
+    (tmp_path / "symbols" / "symbols.tsv").write_text(
+        "address\tname\tsignature\tmodule\n"
+        f"{ADDRESS:08X}\t{SYMBOL}\tSound * {SYMBOL}(void)\tsound\n"
+    )
+    return tmp_path
+
+
+def _vector(**overrides) -> dict:
+    vector = {
+        "schema": gv.SCHEMA,
+        "recorded": {"exe_sha256": gv.RETAIL_SHA256, "by": "tests", "at": "2026-12-23T00:00:00Z"},
+        "target": {"symbol": SYMBOL, "address": ADDRESS, "module": "sound", "nargs": 3},
+        "observables_unavailable": ["eflags"],
+        "cases": [
+            {
+                "case_id": "head-key",
+                "provenance": {"test_node": "tests/native/test_SoundList_Find.py::case", "fixture_id": "head"},
+                "inputs": {"args": [0x00B00200, 0, 7], "mem": [{"addr": 0x00B00200, "bytes": "00030000"}]},
+                "fixture_sha256": "",
+                "expected": {
+                    "status": "IDENTICAL",
+                    "eax": 0x00B00300,
+                    "mem": [{"addr": 0x00B00200, "bytes": "00030000"}],
+                },
+            }
+        ],
+    }
+    vector["cases"][0]["fixture_sha256"] = gv.fixture_sha256(vector["cases"][0]["inputs"])
+    vector["content_hash"] = gv.vector_content_hash(vector)
+    for path, value in overrides.items():
+        node = vector
+        parts = path.split(".")
+        for part in parts[:-1]:
+            node = node[int(part)] if part.isdigit() else node[part]
+        node[parts[-1]] = value
+    return vector
+
+
+def _write(root: Path, vector: dict, name: str = "SoundList_Find.json") -> Path:
+    directory = root / gv.GOLDEN_DIR / "sound"
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / name
+    path.write_text(json.dumps(vector, indent=1))
+    return path
+
+
+_DEFAULT = object()
+
+
+def _proofs(root: Path, active=_DEFAULT):
+    corpus = gv.validate_corpus(root, {SYMBOL} if active is _DEFAULT else active)
+    return [str(problem) for problem in corpus.problems]
+
+
+def test_clean_vector_passes(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _write(root, _vector())
+    assert _proofs(root) == []
+
+
+def test_hand_edited_observable_fails_on_its_own_hash(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    vector = _vector()
+    vector["cases"][0]["expected"]["eax"] = 0x00B00340
+    _write(root, vector)
+    proofs = _proofs(root)
+    assert any("content_hash does not recompute" in proof for proof in proofs), proofs
+
+
+def test_expectation_recorded_against_another_executable_fails(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _write(root, _vector(**{"recorded.exe_sha256": "0" * 64}))
+    proofs = _proofs(root)
+    assert any("pin" in proof and gv.RETAIL_SHA256 in proof for proof in proofs), proofs
+
+
+def test_address_that_no_longer_matches_the_symbol_fails(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _write(root, _vector(**{"target.address": ADDRESS + 4}))
+    proofs = _proofs(root)
+    assert any("symbols.tsv says" in proof for proof in proofs), proofs
+
+
+def test_symbol_that_is_not_active_fails(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _write(root, _vector())
+    proofs = _proofs(root, active=set())
+    assert any("inactive" in proof for proof in proofs), proofs
+
+
+def test_missing_active_set_is_a_failure_not_a_pass(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _write(root, _vector())
+    proofs = _proofs(root, active=None)
+    assert any("no active set was supplied" in proof for proof in proofs), proofs
+
+
+def test_observable_no_reader_compares_fails(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    vector = _vector(**{"cases.0.expected.esp_delta": 8})
+    _write(root, vector)
+    proofs = _proofs(root)
+    assert any("unreplayable" in proof and "esp_delta" in proof for proof in proofs), proofs
+
+
+def test_flags_value_fails_because_the_runtime_never_measures_it(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _write(root, _vector(**{"cases.0.expected.eflags": 0x202}))
+    proofs = _proofs(root)
+    assert any("eflags" in proof for proof in proofs), proofs
+
+
+def test_a_faulting_case_is_not_an_expectation(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _write(root, _vector(**{"cases.0.expected.status": "FAULT"}))
+    proofs = _proofs(root)
+    assert any("only an IDENTICAL comparison is an expectation" in proof for proof in proofs), proofs
+
+
+def test_docstring_style_edit_does_not_invalidate_but_a_seeded_byte_does(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    vector = _vector()
+    before = gv.fixture_sha256(vector["cases"][0]["inputs"])
+
+    renamed = _vector(**{"cases.0.case_id": "head-key-renamed"})
+    renamed["cases"][0]["provenance"]["test_node"] = "tests/native/test_SoundList_Find.py::renamed"
+    renamed["content_hash"] = gv.vector_content_hash(renamed)
+    _write(root, renamed)
+    assert gv.fixture_sha256(renamed["cases"][0]["inputs"]) == before
+    assert _proofs(root) == []
+
+    changed = _vector(**{"cases.0.inputs.mem": [{"addr": 0x00B00200, "bytes": "01030000"}]})
+    assert gv.fixture_sha256(changed["cases"][0]["inputs"]) != before
+    _write(root, changed)
+    proofs = _proofs(root)
+    assert any("fixture_sha256 does not recompute" in proof for proof in proofs), proofs
+
+
+def test_two_vectors_for_one_address_are_reported_as_a_duplicate(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _write(root, _vector())
+    _write(root, _vector(), name="SoundList_Find-copy.json")
+    corpus = gv.validate_corpus(root, {SYMBOL})
+    assert corpus.duplicates and SYMBOL in corpus.duplicates[0]
+
+
+def test_debt_register_parses_ceilings_and_exemptions(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    (root / gv.DEBT_REGISTER).parent.mkdir(parents=True, exist_ok=True)
+    (root / gv.DEBT_REGISTER).write_text(
+        "# header\n"
+        "ceiling_missing_vectors\t1132\n"
+        "Some_Native\t0x00401000\tmeasured: no fixture seeds state\n"
+    )
+    ceilings, exemptions = gv.read_debt_register(root)
+    assert ceilings == {"missing_vectors": 1132}
+    assert exemptions == {"Some_Native": "measured: no fixture seeds state"}
