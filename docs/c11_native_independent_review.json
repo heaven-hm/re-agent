@@ -11,9 +11,9 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 57,
+  "VERIFIED": 64,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE": 1406,
+  "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
   "NOT_REVIEWED": 0,
   "ENTRY_POINT_BLOCKED": 1
@@ -25,16 +25,17 @@
   "INSUFFICIENT_EVIDENCE": 67
  },
  "headline": {
-  "VERIFIED_total": 57,
-  "VERIFIED_oracle_bucket": 57,
+  "ENTRY_POINT_BLOCKED": 1,
+  "VERIFIED_total": 64,
+  "VERIFIED_oracle_bucket": 64,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE_total": 1473,
-  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1406,
+  "INSUFFICIENT_EVIDENCE_total": 1469,
+  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1402,
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 1716
+  "total_records": 1720
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -185994,7 +185995,29 @@
      "verified_on_disk_after_build": true
     }
    ],
-   "manual_review": null,
+   "manual_review": {
+    "test_node": "tests/test_direct_diff_setcountry.py::test_AppContext_SetCountry_matches_retail (8 parametrised cases)",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048F300: 56 push esi; 57 push edi; 8B 7C 24 0C mov edi,[esp+0xc]; 83 C9 FF or ecx,-1; 33 C0 xor eax,eax; F2 AE repne scasb al; F7 D1 not ecx; 2B F9 sub edi,ecx; 8B C1 mov eax,ecx; 8B F7 mov esi,edi; BF 20 8C 5C 00 mov edi,0x005C8C20; C1 E9 02 shr ecx,2; F3 A5 rep movsd; 8B C8 mov ecx,eax; 83 E1 03 and ecx,3; F3 A4 rep movsb; 5F pop edi; 5E pop esi; C3 ret. An inline strlen followed by a dword copy and a byte-remainder copy of strlen+1 bytes into the fixed buffer at 0x005C8C20, with no bounds check.",
+    "fixture_provenance": "tests/test_direct_diff_setcountry.py drives the COMPILED C11 body through the igi_direct_diff harness and runs the retail bytes at 0x0048F300 in the Unicorn oracle over the same guest image and the same argument. Eight cases: USA, Germany, empty, one-byte, remainder-1 (Spain, 5 bytes), remainder-3 (UKR), long (33 bytes) and a UTF-8 string. Both sides start with the 64-byte destination window filled with the 0xAA sentinel, and the fixture compares the full 64 bytes against retail, then asserts the copy is exactly the NUL-terminated argument and that nothing past the terminator was written.",
+    "observables": [
+     "the 64 bytes at 0x005C8C20 after the call, byte for byte against retail, over 8 inputs",
+     "the destination as an exact NUL-terminated C string equal to the argument",
+     "the untouched 0xAA sentinel past the terminator, which is what catches an over-long dword copy"
+    ],
+    "side_effects": "Writes strlen+1 bytes into the fixed global buffer at 0x005C8C20, which AppContext_GetCountry, AppContext_IsUSA and AppContext_Open read. Nothing else.",
+    "test_result": "8 passed at e137b7291 in my own worktree. The promotion is of an existing measurement, not of a new one: the harness compares the actual C11 body against the retail x86 directly, which is what symbols.tsv's gate=FAIL (confidence 4/6) does not describe -- that column is a recovery-confidence statement about the decompiler's CFG match, not a differential verdict.",
+    "limitations": [
+     "eax is not compared and this is a measured gap rather than an ABI exemption: retail leaves strlen+1 in eax at 0x0048F328 (mov eax,ecx at 0x0048F311 survives both copy loops) while the recovered signature is void. Of the three direct call sites, 0x0048F669 reaches call 0x0048F200 at 0x0048F66F next, which overwrites eax before it is used (xor eax,eax at 0x0048F679); the other two, 0x0048F935 and 0x0048F955, are thunk bodies with no rel32 call site anywhere in the image -- they are registered as function pointers by AppMain_ParseCmdLineArgs at 0x0048F930 and 0x0048F950, so their return value reaches an indirect dispatcher I have not bounded. If that dispatcher reads eax, this is a real divergence and not a limit.",
+     "No bounds check exists in retail, so a long argument overruns the 0x005C8C20 buffer; the body is faithful and the 33-byte case stays inside the compared window rather than testing the overrun.",
+     "The body is still refused by the source bridge, so there is no active native hook and the direct-diff harness is the only differential that exists for it."
+    ],
+    "notes": "Recorded from direct-diff evidence in the shape the index already carries for List_Count, StatusScreen_GetPortraitNames and Expr_IsUnary: ledger null, six automated checks, an accepted manual entry. The promotion corrects a status, not a behaviour -- the differential already passed.",
+    "accepted": true,
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "reviewed_at": "2026-12-23"
+   },
    "status": "VERIFIED",
    "automated_checks": [
     {
