@@ -3388,6 +3388,17 @@ def _golden_vectors_module():
     return golden_vectors
 
 
+def read_test_id_skip_rows(root: Path):
+    """The register's `test:<id>` rows. A delegating name, not a second parser.
+
+    The format is `tools/golden_vectors.py`'s, beside `read_debt_register` and `read_debt_entries`,
+    because two parsers over one file is how a row class ends up with two behaviours -- #174's
+    call-site patch fixed the reader that reported the problem and left the other one leaking a test
+    id into a symbol map. This name stays so the gate and the register tests read one shape.
+    """
+    return _golden_vectors_module().read_test_id_rows(root)
+
+
 def test_id_register_problems(root: Path, skipped_items: list[dict]) -> list[str]:
     """Rows that name a test id the run does not have as a skipped case.
 
