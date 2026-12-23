@@ -43,8 +43,6 @@ cannot quietly weaken a check.
 | --- | ---: |
 | `ceiling_r2` | 0 |
 | `ceiling_kuna` | 105 |
-| `ceiling_cfgdiff` | 0 |
-| `ceiling_angr` | 1708 |
 | `ceiling_unicorn` | see `tools/golden_vector_debt.txt` |
 
 `unicorn` has no ceiling here on purpose: the golden-vector corpus keeps its own register
@@ -165,6 +163,13 @@ Staleness is only ever claimed when it can be proved; a source that records no b
 | virmodel | 3 | 0 | 3 | 3 | 3 | 0 |
 | weapon | 70 | 0 | 70 | 69 | 70 | 0 |
 | world | 68 | 0 | 68 | 65 | 68 | 0 |
+
+## Required, diagnostic and optional
+
+Required for the entry condition: `unicorn`, `r2`, `kuna` -- execution, retail structure,
+decompiler corroboration. `cfgdiff` is a scored diagnostic: its 220 outliers are a triage
+list (`docs/CFG_DIFFERENTIAL_TRIAGE.md`), not defects, because a compiler-generation gap
+moves block counts without moving behaviour. `angr` is an optional deep-dive tool.
 
 ## Known limitations, measured
 

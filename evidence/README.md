@@ -120,6 +120,20 @@ python3 tools/evidence_bundle.py --report docs/EVIDENCE_BUNDLE.md \
 
 Order matters only in that cfgdiff reads the r2 artifact, so run r2 first.
 
+## Triage of the below-threshold scores
+
+`tools/cfg_differential.py --triage docs/CFG_DIFFERENTIAL_TRIAGE.md --triage-json
+docs/cfg_differential_triage.json` sorts the outliers from the committed artifacts alone
+(no compilation): 157 `retail-primitive` (retail does in one `rep`/x87 instruction what our
+body does with a loop or helper), 43 `body-richer`, 19 `shape-differs`, 1 `body-simpler`.
+
+The one `body-simpler` candidate, `Keys_WndProc` `0x0048A730`, was inspected and is a
+codegen difference rather than missing logic: retail compiles the key switch as a compare
+chain with twelve `Keys_Push` call sites (20 blocks), ours as a jump table with one shared
+call (7 blocks). The triage rule flags a body with half the blocks and fewer callees, which
+is the right suspicion; it cannot read the switch. Record this kind of inspection beside the
+triage output when it is done, since the report itself is regenerated.
+
 ## Sensitivity check on the cfgdiff score
 
 A score that cannot fall is decoration. Measured on 2026-12-23 against the committed

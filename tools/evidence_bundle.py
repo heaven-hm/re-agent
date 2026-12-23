@@ -68,12 +68,20 @@ sys.path.insert(0, str(ROOT))
 RETAIL_SHA256 = "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01"
 SCHEMA = 1
 SOURCES = ("unicorn", "r2", "kuna", "cfgdiff", "angr")
-CONDITION_SOURCES = SOURCES
-# Sources whose debt ceiling this register owns. `unicorn` is excluded on purpose:
-# the golden-vector corpus has one register (`tools/golden_vector_debt.txt`, written
-# by the vector lane) and two ceilings for one number is the drift this is meant to
-# remove. The bundle still reports the unicorn column as a read-through.
-REGISTER_SOURCES = ("r2", "kuna", "cfgdiff", "angr")
+# The entry condition: one source per question, each irreplaceable.
+#   unicorn  executes retail x86 against our body
+#   r2       the retail structure everything else is compared against
+#   kuna     decompiler corroboration of the address, name and size
+# cfgdiff is a scored diagnostic, not a requirement: a compiler-generation gap makes
+# its score a review signal, never a pass/fail. angr is an optional deep-dive tool --
+# measured at 0 of 61 corroborated on this binary (the functions dereference object
+# graphs the binary does not contain), so requiring it would be requiring a zero.
+CONDITION_SOURCES = ("unicorn", "r2", "kuna")
+DIAGNOSTIC_SOURCES = ("cfgdiff", "angr")
+# One ceiling per required source, minus `unicorn`: the golden-vector corpus keeps
+# its own register (`tools/golden_vector_debt.txt`), and two ceilings for one number
+# is the drift this file exists to prevent. A diagnostic has no ceiling.
+REGISTER_SOURCES = ("r2", "kuna")
 OK_STATES = frozenset({"present"})
 ABSENT_STATES = frozenset({"absent", "stale", "unverifiable"})
 
@@ -490,10 +498,14 @@ def debt_lines(bundle: dict) -> list[str]:
         "# blanket waiver and no all-five exemption -- each source ratchets on its own, because a",
         "# single all-five count is 0 today and cannot fall.",
         "#",
-        "# One source is deliberately absent: `unicorn` (the golden-vector corpus) has a single",
-        "# register of its own, `tools/golden_vector_debt.txt`, written by the vector lane. Two",
-        "# ceilings for one number is the drift this file exists to prevent; the bundle still",
+        "# One required source is deliberately absent: `unicorn` (the golden-vector corpus) has a",
+        "# single register of its own, `tools/golden_vector_debt.txt`, written by the vector lane.",
+        "# Two ceilings for one number is the drift this file exists to prevent; the bundle still",
         "# reports the unicorn column as a read-through.",
+        "#",
+        "# `cfgdiff` and `angr` carry no ceiling: cfgdiff is a scored diagnostic whose outliers are",
+        "# a triage list (docs/CFG_DIFFERENTIAL_TRIAGE.md), and angr corroborates nothing on this",
+        "# binary yet, so a ceiling it could never meet would be a permanently red check.",
         "#",
         "# r2/cfgdiff/angr artifacts carry body_sha256 and can go stale on a body edit; the Kuna",
         "# row cannot, so its staleness is caught by address and executable pin only.",
@@ -781,6 +793,13 @@ def render_report(bundle: dict, debt: dict[str, int] | None = None) -> str:
     angr_counts = bundle["counts"]["angr"]
     angr_gap = angr_counts["absent"] + angr_counts["unverifiable"]
     lines += [
+        "",
+        "## Required, diagnostic and optional",
+        "",
+        "Required for the entry condition: `unicorn`, `r2`, `kuna` -- execution, retail structure,",
+        "decompiler corroboration. `cfgdiff` is a scored diagnostic: its 220 outliers are a triage",
+        "list (`docs/CFG_DIFFERENTIAL_TRIAGE.md`), not defects, because a compiler-generation gap",
+        "moves block counts without moving behaviour. `angr` is an optional deep-dive tool.",
         "",
         "## Known limitations, measured",
         "",
