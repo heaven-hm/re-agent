@@ -1,0 +1,139 @@
+{
+  "module": "hitzone",
+  "functions": {
+    "HitZone_ClearHit": {
+      "address": "00427F90",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "dataPtr",
+          "type": "void *",
+          "name": "task"
+        },
+        {
+          "index": 1,
+          "original": "dataPtr2",
+          "type": "void **",
+          "name": "arg_out"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "task",
+          "type": "uint32_t",
+          "name": "task_address"
+        },
+        {
+          "index": 1,
+          "original": "arg",
+          "type": "int32_t *",
+          "name": "arg_value"
+        }
+      ],
+      "body_digest": "1e3555751568d1b9579f502dcdf12ac545d01a7e9bef2bdce1d9975390522c14"
+    },
+    "HitZone_Create": {
+      "address": "00427F30",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "vehiclePart",
+          "type": "VehiclePart *",
+          "name": "vehicle_part"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "param",
+          "type": "int32_t",
+          "name": "vehicle_address"
+        }
+      ],
+      "body_digest": "787b91c244752edb4281e10562c833a639adf462a802ca9fa6aba6362d66f539"
+    },
+    "HitZone_GetArgSize": {
+      "address": "00427F80",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "dataPtr",
+          "type": "void *",
+          "name": "task"
+        },
+        {
+          "index": 1,
+          "original": "intPtr",
+          "type": "int *",
+          "name": "out_size"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "task",
+          "type": "uint32_t",
+          "name": "task_address"
+        },
+        {
+          "index": 1,
+          "original": "out",
+          "type": "uint32_t *",
+          "name": "size_out"
+        }
+      ],
+      "body_digest": "7fe0fae5c6096d30b93c919e173bf7c846302e51e48b4a7039b55df5395bd5a8"
+    },
+    "HitZone_ParseArgs": {
+      "address": "00427F50",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "dataPtr",
+          "type": "void *",
+          "name": "task"
+        },
+        {
+          "index": 1,
+          "original": "partScriptArg",
+          "type": "PartScriptArg *",
+          "name": "script_arg"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "task",
+          "type": "uint32_t",
+          "name": "task_address"
+        },
+        {
+          "index": 1,
+          "original": "valueA",
+          "type": "uint32_t *",
+          "name": "arg_block"
+        },
+        {
+          "index": 2,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "first_arg_index"
+        },
+        {
+          "index": 3,
+          "original": "floatPtr2",
+          "type": "float *",
+          "name": "output_vector"
+        },
+        {
+          "index": 4,
+          "original": "argReal",
+          "type": "long double",
+          "name": "arg_value"
+        }
+      ],
+      "body_digest": "5d59dc3658c4336aad7dca3c8c9524f81c630b5d320a51115858d431ccf28ade"
+    }
+  }
+}

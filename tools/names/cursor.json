@@ -1,0 +1,53 @@
+{
+  "module": "cursor",
+  "functions": {
+    "Cursor_RunHandler": {
+      "address": "00424CE0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "count",
+          "type": "int32_t",
+          "name": "cursor_address"
+        },
+        {
+          "index": 1,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "delta_y"
+        },
+        {
+          "index": 4,
+          "original": "byteValue4",
+          "type": "bool",
+          "name": "was_negative"
+        },
+        {
+          "index": 5,
+          "original": "stackInt_8",
+          "type": "int32_t",
+          "name": "delta_pixels"
+        }
+      ],
+      "body_digest": "99589a7866d88cd401183254158cc9e520c1c759ee3f92ead348d72fe4376839"
+    },
+    "Cursor_GetState": {
+      "address": "00424E50",
+      "parameters": [
+        {
+          "index": 1,
+          "original": "intPtr",
+          "type": "int *",
+          "name": "out_x"
+        },
+        {
+          "index": 2,
+          "original": "intPtr2",
+          "type": "int *",
+          "name": "out_y"
+        }
+      ],
+      "body_digest": "32cc4ac1edce5346c0d0763bd81ab96d874dd928ccd65a72e47047d0f314afed"
+    }
+  }
+}

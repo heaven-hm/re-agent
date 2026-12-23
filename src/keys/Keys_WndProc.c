@@ -3,7 +3,7 @@
  *
  * Name      : Keys_WndProc
  * Module    : keys
- * Signature : int Keys_WndProc(void * dataPtr, unsigned msg, int intValue)
+ * Signature : int Keys_WndProc(void * window_handle, unsigned message, int key_code)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "keys.h"
 
-int Keys_WndProc(void * dataPtr, unsigned msg, int intValue)
+int Keys_WndProc(void * window_handle, unsigned message, int key_code)
 {
-  rt_native_method_enter(0x0048A730u, "Keys_WndProc", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)(msg), (uint64_t)(uint32_t)(intValue));
-  uint32_t hwnd = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
-  int32_t message = (int32_t)(msg);
-  int32_t key = (int32_t)(intValue);
-  if (message == 0x100) {
-    switch(key) {
+  rt_native_method_enter(0x0048A730u, "Keys_WndProc", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(window_handle)), (uint64_t)(uint32_t)(message), (uint64_t)(uint32_t)(key_code));
+  uint32_t window_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((window_handle)))));
+  int32_t window_message = (int32_t)(message);
+  int32_t virtual_key = (int32_t)(key_code);
+  if (window_message == 0x100) {
+    switch(virtual_key) {
     case 8:
       Keys_Push((int)(0xfffffffb));
       return (int)(1);
@@ -58,8 +58,8 @@ int Keys_WndProc(void * dataPtr, unsigned msg, int intValue)
       return (int)(1);
     }
   }
-  else if ((((message == 0x102) && (key != 8)) && (key != 0xd)) && (key != 0x1b)) {
-    Keys_Push((int)(key));
+  else if ((((window_message == 0x102) && (virtual_key != 8)) && (virtual_key != 0xd)) && (virtual_key != 0x1b)) {
+    Keys_Push((int)(virtual_key));
     return (int)(1);
   }
   return (int)(1);
