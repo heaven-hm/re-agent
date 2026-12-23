@@ -1653,6 +1653,28 @@ def names_only_paths(root: Path, base: str) -> tuple[set[str], dict]:
     return set(result.names_only), evidence
 
 
+def entry_point_coverage(root: Path) -> dict:
+    """The entry-point register as the report states it, including anything malformed in it."""
+    rows, errors = parse_entry_point_register(root)
+    return {
+        "natives": sorted(rows),
+        "rows": {symbol: {"address": f"0x{row['address']:08X}", "unblock": row["unblock"]}
+                 for symbol, row in sorted(rows.items())},
+        "errors": errors,
+    }
+
+
+def names_only_coverage(root: Path, base_ref: str | None) -> dict:
+    """The four counts the native guard prints, for the report, or a stated reason they are absent."""
+    if not base_ref:
+        return {"available": False, "reason": "no diff base was supplied"}
+    base = _merge_base(root, base_ref)
+    paths, evidence = names_only_paths(root, base)
+    if evidence.get("error"):
+        return {"available": False, "reason": evidence["error"]}
+    return {"available": True, "base": base, **evidence}
+
+
 def golden_coverage(root: Path) -> dict:
     """How many active natives can be replayed from a committed vector, and the register state.
 
@@ -3301,6 +3323,8 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         "tool": "tools/igi_verify.py",
         "schema": 1,
         "golden_vectors": golden_coverage(root),
+        "entry_point_natives": entry_point_coverage(root),
+        "names_only": names_only_coverage(root, base_ref),
         "generated_at": _now(),
         "root": str(root),
         "strict": True,
