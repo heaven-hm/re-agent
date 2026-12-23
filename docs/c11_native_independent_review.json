@@ -746,7 +746,7 @@
     "side_effects": [
      "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
     ],
-    "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
+    "test_result": "passed on 8e5989cee: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
     "limitations": [
      "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
      "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
@@ -12629,7 +12629,7 @@
     "side_effects": [
      "stores the two arguments into globalData_005c8c18 and globalData_005c8c1c"
     ],
-    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=2222BBBB,retail=1111AAAA) and eax(src=00000009,retail=00000007) when the body returned the second argument.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
+    "test_result": "10 passed for the group at head c772348fe (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=2222BBBB,retail=1111AAAA) and eax(src=00000009,retail=00000007) when the body returned the second argument.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -13986,7 +13986,7 @@
     "side_effects": [
      "stores the flag argument into globalData_005c8c08"
     ],
-    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=1234ABCD) and eax(src=00000001,retail=00000003).  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
+    "test_result": "10 passed for the group at head c772348fe (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=1234ABCD) and eax(src=00000001,retail=00000003).  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -14874,7 +14874,7 @@
     "side_effects": [
      "stores the hInstance argument into globalData_005c8bc0"
     ],
-    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=00400000) and eax(src=00000001,retail=10000000).  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
+    "test_result": "10 passed for the group at head c772348fe (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=00400000) and eax(src=00000001,retail=10000000).  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -15015,7 +15015,7 @@
     "side_effects": [
      "stores the hWnd argument into globalData_005c8bc4"
     ],
-    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=00ABCDEF) and eax(src=00000001,retail=00123456).  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
+    "test_result": "10 passed for the group at head c772348fe (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=00000001,retail=00ABCDEF) and eax(src=00000001,retail=00123456).  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -19128,7 +19128,7 @@
     "side_effects": [
      "stores the matrix argument into 0xA538EC and the quat argument into 0xA538E8"
     ],
-    "test_result": "10 passed for the group at head 798734b86 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=03000040,retail=03000010) and eax(src=04000080,retail=04000010) when the body returned the quat.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
+    "test_result": "10 passed for the group at head c772348fe (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): every case in the group's five test files went red (10 failed). Mutation B (plausible-but-wrong return, same on-disk re-read): every case went red with eax(src=03000040,retail=03000010) and eax(src=04000080,retail=04000010) when the body returned the quat.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -28876,7 +28876,7 @@
     "side_effects": [
      "stores the flags argument at object+0x20"
     ],
-    "test_result": "7 passed for the group at head 3e14df66a (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=5A5A0007) and eax(src=02000010,retail=0000C0DE) when the body returned the object pointer.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
+    "test_result": "7 passed for the group at head 4a12d23d4 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=5A5A0007) and eax(src=02000010,retail=0000C0DE) when the body returned the object pointer.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -30032,7 +30032,7 @@
     "side_effects": [
      "stores the callback argument into the per-index slot table"
     ],
-    "test_result": "7 passed for the group at head 3e14df66a (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=0046CA11) and eax(src=02000010,retail=0046D2B2) when the body returned param1.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
+    "test_result": "7 passed for the group at head 4a12d23d4 (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=0046CA11) and eax(src=02000010,retail=0046D2B2) when the body returned param1.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -41533,7 +41533,7 @@
     "side_effects": [
      "writes next = *param2 and fn = param1 into the slot and stores the slot address through param2"
     ],
-    "test_result": "8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the pool base 0xBCAD20 instead of the slot): the seeded case is red \u2014 eax(src=00BCAD20,retail=00BCAD30) \u2014 while the empty-pool case passes, which is correct-by-value because slot 0 IS the base; that is why the seeded case exists.",
+    "test_result": "8 passed for the group at head 12ccf7f7e (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the pool base 0xBCAD20 instead of the slot): the seeded case is red \u2014 eax(src=00BCAD20,retail=00BCAD30) \u2014 while the empty-pool case passes, which is correct-by-value because slot 0 IS the base; that is why the seeded case exists.",
     "limitations": [
      "EFLAGS are not compared by the harness; the loop bodies use only cmp/jl on eax against constants, and the compared observables are eax and the pool writes.",
      "x87 state is not applicable: no floating-point instruction in the retail body.",
@@ -41675,7 +41675,7 @@
     "side_effects": [
      "the callee fills one pool slot and moves the head; both are watched and asserted"
     ],
-    "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00BCAD20,retail=00BCAD30); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.",
+    "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head f31671dc8 on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00BCAD20,retail=00BCAD30); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.",
     "limitations": [
      "EFLAGS not compared; not an observable here"
     ],
@@ -41815,7 +41815,7 @@
     "side_effects": [
      "the callee fills one pool slot and moves the head; both are watched and asserted"
     ],
-    "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00BCAD20,retail=00BCAD28); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.",
+    "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head f31671dc8 on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00BCAD20,retail=00BCAD28); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.",
     "limitations": [
      "EFLAGS not compared; not an observable here"
     ],
@@ -41955,7 +41955,7 @@
     "side_effects": [
      "the callee fills one pool slot and moves the head; both are watched and asserted"
     ],
-    "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00BCAD20,retail=00BCAD38); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.",
+    "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head f31671dc8 on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00BCAD20,retail=00BCAD38); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.",
     "limitations": [
      "EFLAGS not compared; not an observable here"
     ],
@@ -43853,7 +43853,7 @@
     "side_effects": [
      "zeroes the uint32_t at the out-pointer"
     ],
-    "test_result": "7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000030,retail=02000010) when the body returned the task pointer.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
+    "test_result": "7 passed for the group at head 4a12d23d4 (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000030,retail=02000010) when the body returned the task pointer.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -44158,7 +44158,7 @@
     "side_effects": [
      "writes the old list head and the callback into the slot and stores the slot address through listHead"
     ],
-    "test_result": "8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the base 0xC28A40 instead of the slot): the seeded case is red \u2014 eax(src=00C28A40,retail=00C28A58) \u2014 and the empty-pool case passes because slot 0 is the base.",
+    "test_result": "8 passed for the group at head 12ccf7f7e (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the base 0xC28A40 instead of the slot): the seeded case is red \u2014 eax(src=00C28A40,retail=00C28A58) \u2014 and the empty-pool case passes because slot 0 is the base.",
     "limitations": [
      "EFLAGS are not compared by the harness; the loop bodies use only cmp/jl on eax against constants, and the compared observables are eax and the pool writes.",
      "x87 state is not applicable: no floating-point instruction in the retail body.",
@@ -44305,7 +44305,7 @@
     "side_effects": [
      "the callee fills one pool slot and moves the head; both are watched and asserted"
     ],
-    "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00C28A40,retail=00C28A58); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.",
+    "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head f31671dc8 on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00C28A40,retail=00C28A58); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.",
     "limitations": [
      "EFLAGS not compared; not an observable here"
     ],
@@ -44450,7 +44450,7 @@
     "side_effects": [
      "the callee fills one pool slot and moves the head; both are watched and asserted"
     ],
-    "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00C28A40,retail=00C28A50); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.",
+    "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head f31671dc8 on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00C28A40,retail=00C28A50); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds.",
     "limitations": [
      "EFLAGS not compared; not an observable here"
     ],
@@ -46783,7 +46783,7 @@
     "side_effects": [
      "stores the masked red, green and blue channels"
     ],
-    "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return red unmasked, `return red;`): measured in both fixture orders \u2014 with the ORIGINAL fixture the mutant is green on the 0x7F case and red only on 0x1234 (eax(src=00001234,retail=00000034)), so the reported 'second mutation is equivalent' was input-local, not a property of the function; with the STRENGTHENED 0xFFFFFF7F case both are red (eax(src=FFFFFF7F,retail=0000007F)). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) ",
+    "test_result": "6 passed for the group at head 7d4283862 (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return red unmasked, `return red;`): measured in both fixture orders \u2014 with the ORIGINAL fixture the mutant is green on the 0x7F case and red only on 0x1234 (eax(src=00001234,retail=00000034)), so the reported 'second mutation is equivalent' was input-local, not a property of the function; with the STRENGTHENED 0xFFFFFF7F case both are red (eax(src=FFFFFF7F,retail=0000007F)). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) ",
     "limitations": [
      "EFLAGS are not compared by the harness; irrelevant here because the bodies are straight-line arithmetic with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -52906,7 +52906,7 @@
     "side_effects": [
      "writes the one handler global; no callee, no other memory"
     ],
-    "test_result": "passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
+    "test_result": "passed on a from-scratch build of 43ef24ef0: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
     "limitations": [
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
@@ -53047,7 +53047,7 @@
     "side_effects": [
      "writes the one handler global; no callee, no other memory"
     ],
-    "test_result": "passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
+    "test_result": "passed on a from-scratch build of 43ef24ef0: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
     "limitations": [
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
@@ -53188,7 +53188,7 @@
     "side_effects": [
      "writes the one handler global; no callee, no other memory"
     ],
-    "test_result": "passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
+    "test_result": "passed on a from-scratch build of 43ef24ef0: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
     "limitations": [
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
@@ -53453,7 +53453,7 @@
     "side_effects": [
      "writes the one handler global; no callee, no other memory"
     ],
-    "test_result": "passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
+    "test_result": "passed on a from-scratch build of 43ef24ef0: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
     "limitations": [
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
@@ -69623,7 +69623,7 @@
     "side_effects": [
      "writes the count word and the vacated slot of the camera listener list; no other memory"
     ],
-    "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5, and the test fails when the shared QTaskList_Remove is mutated (checked with two mutants).",
+    "test_result": "passed on 8e5989cee: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5, and the test fails when the shared QTaskList_Remove is mutated (checked with two mutants).",
     "limitations": [
      "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop.",
      "Camera_GetListeners is a one-instruction global read, so the list identity is pinned by the fixture's global word rather than by a deeper chain."
@@ -77435,7 +77435,7 @@
     "side_effects": [
      "zeroes the guest reference word at camera+0x68"
     ],
-    "test_result": "7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=7FFFFFFF,retail=02000010) when the body returned the cleared reference value.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
+    "test_result": "7 passed for the group at head 4a12d23d4 (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=7FFFFFFF,retail=02000010) when the body returned the cleared reference value.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -94087,7 +94087,7 @@
     "side_effects": [
      "none: no writes and no callees on either side"
     ],
-    "test_result": "passed on a from-scratch build of 3d0d665d6 (1696 active). Mutations rerun by the reviewer, each with the mutated body confirmed on disk after the build: return 0 -> eax(src=0, retail=2); off-by-one (return intValue2 + 1) -> eax(src=3, retail=2); the develop pre-fix body -> src_fault_signal_11 on a three-node chain.",
+    "test_result": "passed on a from-scratch build of 25f5f496b (1696 active). Mutations rerun by the reviewer, each with the mutated body confirmed on disk after the build: return 0 -> eax(src=0, retail=2); off-by-one (return intValue2 + 1) -> eax(src=3, retail=2); the develop pre-fix body -> src_fault_signal_11 on a three-node chain.",
     "limitations": [
      "The committed test sweeps one chain length (three nodes). The one-node case the docstring mentions is not asserted in the file, so I measured it separately: retail returns 0 on a one-node chain.",
      "The empty-body mutation is covered by the return 0 case, which is what an empty int body compiles to."
@@ -101149,7 +101149,7 @@
     "side_effects": [
      "copies globalData_0057bae0 into the out slot"
     ],
-    "test_result": "7 passed for the group at head 3e14df66a (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=00400000,retail=02000010) when the body returned the task pointer.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
+    "test_result": "7 passed for the group at head 4a12d23d4 (1 case here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=00400000,retail=02000010) when the body returned the task pointer.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code.",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line moves with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -123450,7 +123450,7 @@
     "side_effects": [
      "copies the path into out and terminates it, dropping the last separator"
     ],
-    "test_result": "8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (terminate one byte AFTER the last separator, the mistake the lane first made): red on the separator case only \u2014 mem@02000018(src=5C316C65,retail=00316C65), i.e. the mutant kept '\\' where retail has NUL. Mutation C (drop the no-separator terminator at out[0]): red on the no-separator case only \u2014 mem@02000010(src=69616C70,retail=69616C00). Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
+    "test_result": "8 passed for the group at head 8a71aaccc (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (terminate one byte AFTER the last separator, the mistake the lane first made): red on the separator case only \u2014 mem@02000018(src=5C316C65,retail=00316C65), i.e. the mutant kept '\\' where retail has NUL. Mutation C (drop the no-separator terminator at out[0]): red on the no-separator case only \u2014 mem@02000010(src=69616C70,retail=69616C00). Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -129838,7 +129838,7 @@
     "side_effects": [
      "stores the previous head into the slot, advances the head global and stores the callback"
     ],
-    "test_result": "8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the callback argument): both cases red \u2014 eax(src=004D2B11,retail=00A4EEB8) and eax(src=004D2B11,retail=00A4EEA8). Equivalence claim tested: mutation C (return globalData_00a538e4, the global the body has just written) stays GREEN on both cases, and that is genuinely equivalent rather than a fixture gap \u2014 the body writes the slot address into that global and never rewrites it, so the returned value is byte-identical to eax; passes A and B show the same fixture rejects 0 and the callback.",
+    "test_result": "8 passed for the group at head 12ccf7f7e (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the callback argument): both cases red \u2014 eax(src=004D2B11,retail=00A4EEB8) and eax(src=004D2B11,retail=00A4EEA8). Equivalence claim tested: mutation C (return globalData_00a538e4, the global the body has just written) stays GREEN on both cases, and that is genuinely equivalent rather than a fixture gap \u2014 the body writes the slot address into that global and never rewrites it, so the returned value is byte-identical to eax; passes A and B show the same fixture rejects 0 and the callback.",
     "limitations": [
      "EFLAGS are not compared by the harness; the loop bodies use only cmp/jl on eax against constants, and the compared observables are eax and the pool writes.",
      "x87 state is not applicable: no floating-point instruction in the retail body.",
@@ -130852,7 +130852,7 @@
     "side_effects": [
      "stores the data argument at object+0x48"
     ],
-    "test_result": "8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (store at object+0x44 instead of +0x48): red on both cases, and the detail is the memory, not the return \u2014 mem@02000054(src=03000010,retail=00000000), i.e. retail's +0x48 slot stayed zero while the mutant wrote four bytes early. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
+    "test_result": "8 passed for the group at head 8a71aaccc (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (store at object+0x44 instead of +0x48): red on both cases, and the detail is the memory, not the return \u2014 mem@02000054(src=03000010,retail=00000000), i.e. retail's +0x48 slot stayed zero while the mutant wrote four bytes early. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -131243,7 +131243,7 @@
     "side_effects": [
      "writes the count word and the vacated item slot; no callee on the found path, and the not-found path calls Error_Show then never returns, which is why only the found path is swept"
     ],
-    "test_result": "passed on d7010cc03: 9 dedicated cases green; the ledger records oracle_verified with oracle_ok=9 and the DIFF leg IDENTICAL on every case. Two mutants were rejected by all six tests in this PR: dropping the last-entry move and decrementing the count by two.",
+    "test_result": "passed on 8e5989cee: 9 dedicated cases green; the ledger records oracle_verified with oracle_ok=9 and the DIFF leg IDENTICAL on every case. Two mutants were rejected by all six tests in this PR: dropping the last-entry move and decrementing the count by two.",
     "limitations": [
      "The not-found path is not swept, because retail prints Error_Show and then loops forever, so there is no final state to compare; the C11 body mirrors that spin and nothing claims otherwise.",
      "The store order is not observable: retail writes the count before copying the last element, and the C11 body writes both before returning, which is indistinguishable in the final memory state.",
@@ -135313,7 +135313,7 @@
     "side_effects": [
      "stores the callback in the global at 0xA76CC4"
     ],
-    "test_result": "8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (the global store dropped, return kept): red on both cases through memory \u2014 mem@00A76CC4(src=00000000,retail=004F80E1) and (retail=004F80F2) \u2014 while eax matched. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
+    "test_result": "8 passed for the group at head 8a71aaccc (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (the global store dropped, return kept): red on both cases through memory \u2014 mem@00A76CC4(src=00000000,retail=004F80E1) and (retail=004F80F2) \u2014 while eax matched. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -139178,7 +139178,7 @@
     "side_effects": [
      "stores the callback word in the mode's method table"
     ],
-    "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return the tablet ADDRESS instead of the index): both red \u2014 eax(src=00A954C0,retail=00000107) and eax(src=00A952C8,retail=00000089). Mutation C (the 65-versus-130 slip, `return method + 65*mode`): both red \u2014 eax(src=00000085,retail=00000107). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) ",
+    "test_result": "6 passed for the group at head 7d4283862 (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return the tablet ADDRESS instead of the index): both red \u2014 eax(src=00A954C0,retail=00000107) and eax(src=00A952C8,retail=00000089). Mutation C (the 65-versus-130 slip, `return method + 65*mode`): both red \u2014 eax(src=00000085,retail=00000107). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) ",
     "limitations": [
      "EFLAGS are not compared by the harness; irrelevant here because the bodies are straight-line arithmetic with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -143643,7 +143643,7 @@
     "side_effects": [
      "none: the function writes no memory, and its only callee, Expr_EvalInt on a constant node, returns the node value without writing"
     ],
-    "test_result": "passed on 1eee622dd: full suite green (7297 passed, 1481 skipped, 0 failed, 9m39s); ledger records oracle_verified with oracle_ok=8, diff_identical=9 and 8 dedicated differential cases",
+    "test_result": "passed on b33f893ce: full suite green (7297 passed, 1481 skipped, 0 failed, 9m39s); ledger records oracle_verified with oracle_ok=8, diff_identical=9 and 8 dedicated differential cases",
     "limitations": [
      "Only the expression branch (ScriptArgs.vm == 0) is exercised; no fixture sets vm != 0, so the Qvm_GetIntArg path at 0x004BCAB0 is covered by the disassembly and by the source's argument order, not by a differential case.",
      "The harness compares only the faked-call log, and this test declares no fakes, so the fact that the callee is invoked is evidenced by the disassembly rather than by the test.",
@@ -143794,7 +143794,7 @@
     "side_effects": [
      "writes the caller buffer: retail zero-fills it and copies the value truncated to size-1, so the padding is NUL rather than the sentinel, which the test asserts explicitly"
     ],
-    "test_result": "passed on 1eee622dd: full suite green (7297 passed, 1481 skipped, 0 failed, 9m39s); ledger records oracle_verified with oracle_ok=8, diff_identical=9 and 8 dedicated differential cases",
+    "test_result": "passed on b33f893ce: full suite green (7297 passed, 1481 skipped, 0 failed, 9m39s); ledger records oracle_verified with oracle_ok=8, diff_identical=9 and 8 dedicated differential cases",
     "limitations": [
      "Only the expression branch (ScriptArgs.vm == 0) is exercised; no fixture sets vm != 0, so the Qvm_GetStringArg path at 0x004BD040 is covered by the disassembly, not by a differential case.",
      "The harness compares only the faked-call log, and this test declares no fakes, so the callee invocation is evidenced by the disassembly rather than by the test.",
@@ -154019,7 +154019,7 @@
     "side_effects": [
      "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
     ],
-    "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
+    "test_result": "passed on 8e5989cee: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
     "limitations": [
      "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
      "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
@@ -156367,7 +156367,7 @@
     "side_effects": [
      "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
     ],
-    "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
+    "test_result": "passed on 8e5989cee: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
     "limitations": [
      "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
      "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
@@ -158024,7 +158024,7 @@
     "side_effects": [
      "writes the count word and the vacated slot of the shared list through QTaskList_Remove; no other memory and no other callee"
     ],
-    "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
+    "test_result": "passed on 8e5989cee: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee.",
     "limitations": [
      "Only the found path is swept: a missing node sends retail into Error_Show and an infinite loop, so there is no final state to compare.",
      "This native's own body is a single tail call, so the test observes the callee's effects rather than any state the dependent keeps; that is what the function does, but it means the case coverage is really coverage of the shared list operation."
@@ -161586,7 +161586,7 @@
     "side_effects": [
      "none: no memory writes and no callees"
     ],
-    "test_result": "passed on f3ae2b8ab (1 case); the body replaced with `return 0;` fails the same test, so the comparison is not vacuous",
+    "test_result": "passed on 0df972753, a branch head that no longer resolves after the 2026-12-23 develop history rewrite (authors only, trees identical) and is not in the rewrite map, so the head is stated rather than cited as checkable (1 case); the body replaced with `return 0;` fails the same test, so the comparison is not vacuous",
     "limitations": [
      "Only the returned address is compared; the contents of the table at 0x00540B60 are not part of this native and are not verified here.",
      "The committed body is the generator's output, including the rt_native_method_enter(0x004871A0u, ...) line the bridge emits; it is what tests/test_source_bridge.py and the generated-sources gate compare against."
@@ -162047,7 +162047,7 @@
     "side_effects": [
      "clears one byte at text+0x20"
     ],
-    "test_result": "8 passed for the group at head 9f5f46cac (1 case here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (dword store instead of byte): red, and again through memory \u2014 mem@02000030(src=00000000,retail=11223300): the mutant wiped the neighbouring bytes that retail leaves at 0x33 0x22 0x11. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
+    "test_result": "8 passed for the group at head 8a71aaccc (1 case here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (dword store instead of byte): red, and again through memory \u2014 mem@02000030(src=00000000,retail=11223300): the mutant wiped the neighbouring bytes that retail leaves at 0x33 0x22 0x11. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -164461,7 +164461,7 @@
     "side_effects": [
      "clears the used byte of the 256-entry task event table"
     ],
-    "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (drop the mask, `return 3u * index;`): the 0x1FF case is red \u2014 eax(src=000005FD,retail=000002FD) \u2014 while the low-index case stays green, which is the correct value there and is why the masked case exists. Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) ",
+    "test_result": "6 passed for the group at head 7d4283862 (2 cases here). Mutation A (`return 0;`): both red. Mutation B (drop the mask, `return 3u * index;`): the 0x1FF case is red \u2014 eax(src=000005FD,retail=000002FD) \u2014 while the low-index case stays green, which is the correct value there and is why the masked case exists. Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) ",
     "limitations": [
      "EFLAGS are not compared by the harness; irrelevant here because the bodies are straight-line arithmetic with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -164611,7 +164611,7 @@
     "side_effects": [
      "clears the used byte of the task event slot the callee selects"
     ],
-    "test_result": "3 passed at head 95c20cf2b. Mutation A, the effect mutation the defect class hides behind (call the callee, then `return index`): all 3 cases red on eax ALONE \u2014 writes=0 and no memory difference in the detail, eax(src=00000105,retail=0000000F) and eax(src=000000FF,retail=000002FD) \u2014 because the callee still ran and still cleared its slot, so every memory assertion passes and only the return comparison catches it. Mutation B (inline 3*(index&0xff) and skip the call): the mirror image, eax identical and memory different \u2014 mem@0054F950(src=BBAA7F01,retail=BBAA7F00) \u2014 so the fixture pins the callee's execution as well as the return. Mutation C (call the callee, `return 0`): 3 red. Activation check after every build: present in build/gen/src_dispatch.c, source_file absent from build/gen/src_native_rejections.json, failure detail carrying the mutant's own value.",
+    "test_result": "3 passed at head 5bd96a36f. Mutation A, the effect mutation the defect class hides behind (call the callee, then `return index`): all 3 cases red on eax ALONE \u2014 writes=0 and no memory difference in the detail, eax(src=00000105,retail=0000000F) and eax(src=000000FF,retail=000002FD) \u2014 because the callee still ran and still cleared its slot, so every memory assertion passes and only the return comparison catches it. Mutation B (inline 3*(index&0xff) and skip the call): the mirror image, eax identical and memory different \u2014 mem@0054F950(src=BBAA7F01,retail=BBAA7F00) \u2014 so the fixture pins the callee's execution as well as the return. Mutation C (call the callee, `return 0`): 3 red. Activation check after every build: present in build/gen/src_dispatch.c, source_file absent from build/gen/src_native_rejections.json, failure detail carrying the mutant's own value.",
     "limitations": [
      "EFLAGS are not compared by the harness; the wrapper has no flag-dependent observable and the callee's flags are not propagated.",
      "x87 state is not applicable: no floating-point instruction in the wrapper or the callee."
@@ -166230,7 +166230,7 @@
     "side_effects": [
      "clears the two words the pointers address"
     ],
-    "test_result": "8 passed for the group at head 9f5f46cac (1 case here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (drop the second clear): red on the memory \u2014 mem@02000030(src=22222222,retail=00000000) \u2014 while eax still matched, which is exactly the signature of a missing store rather than a wrong return. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
+    "test_result": "8 passed for the group at head 8a71aaccc (1 case here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (drop the second clear): red on the memory \u2014 mem@02000030(src=22222222,retail=00000000) \u2014 while eax still matched, which is exactly the signature of a missing store rather than a wrong return. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. ",
     "limitations": [
      "EFLAGS are not compared by the harness; these bodies are straight-line copies and stores with no flag-dependent observable.",
      "x87 state is not applicable: no floating-point instruction in the retail body."
@@ -178455,7 +178455,7 @@
     "side_effects": [
      "writes the callback argument into slot 2 of the 15-entry viewport callback table"
     ],
-    "test_result": "8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (found path returns the slot address instead of the callback, full path returns 0): both cases red \u2014 eax(src=00A5EBE8,retail=004E8211) and eax(src=00000000,retail=00A5EC1C). Mutation C (found path returns the table base 0xA5EBE0): red \u2014 eax(src=00A5EBE0,retail=004E8211).",
+    "test_result": "8 passed for the group at head 12ccf7f7e (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (found path returns the slot address instead of the callback, full path returns 0): both cases red \u2014 eax(src=00A5EBE8,retail=004E8211) and eax(src=00000000,retail=00A5EC1C). Mutation C (found path returns the table base 0xA5EBE0): red \u2014 eax(src=00A5EBE0,retail=004E8211).",
     "limitations": [
      "EFLAGS are not compared by the harness; the loop bodies use only cmp/jl on eax against constants, and the compared observables are eax and the pool writes.",
      "x87 state is not applicable: no floating-point instruction in the retail body.",
@@ -180117,7 +180117,7 @@
     "side_effects": [
      "writes the one handler global; no callee, no other memory"
     ],
-    "test_result": "passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
+    "test_result": "passed on a from-scratch build of 43ef24ef0: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green.",
     "limitations": [
      "The active table still records a void return (ret_mask 0), so any caller that relies on the table's mask rather than on the widened test mask would not see eax; the record certifies the body, not the table entry.",
      "The global is written before the return, so a fault between the two is not observable; retail has the same order."
@@ -185760,7 +185760,7 @@
     "side_effects": [
      "none: no memory writes, no callees"
     ],
-    "test_result": "1 passed (68 compared cases) on a from-scratch build of fix/takes-func-ptr-comments at 338754ced, where the native is active for the first time \u2014 the reviewer confirmed `\"Expr_IsUnary\"` in build/gen/src_dispatch.c and 44 takes-func-ptr rejections in build/gen/src_native_rejections.json, matching the audit's 1694->1695 and 45->44. The activation was reproduced at the scan itself, on the PARSED body the bridge actually scans (hook line stripped): the old raw-token scan returns 'Expr_Precedence' from the comment on line 22 and the new one returns None, so the comment alone was what held this native out. Two mutations, mutant text re-read on disk and the native still active in build/gen/src_dispatch.c after each build: dropping `case 0x14:` fails with eax(mask=FFFFFFFF,src=00000000,retail=00000001) \u2014 the in-range upper boundary where retail returns 1 \u2014 and adding `case 0x15:` fails at the out-of-range boundary, where retail returns 0. Both boundaries are therefore pinned by the test, not by the table.",
+    "test_result": "1 passed (68 compared cases) on a from-scratch build of fix/takes-func-ptr-comments at 96d53e1d4, where the native is active for the first time \u2014 the reviewer confirmed `\"Expr_IsUnary\"` in build/gen/src_dispatch.c and 44 takes-func-ptr rejections in build/gen/src_native_rejections.json, matching the audit's 1694->1695 and 45->44. The activation was reproduced at the scan itself, on the PARSED body the bridge actually scans (hook line stripped): the old raw-token scan returns 'Expr_Precedence' from the comment on line 22 and the new one returns None, so the comment alone was what held this native out. Two mutations, mutant text re-read on disk and the native still active in build/gen/src_dispatch.c after each build: dropping `case 0x14:` fails with eax(mask=FFFFFFFF,src=00000000,retail=00000001) \u2014 the in-range upper boundary where retail returns 1 \u2014 and adding `case 0x15:` fails at the out-of-range boundary, where retail returns 0. Both boundaries are therefore pinned by the test, not by the table.",
     "limitations": [
      "EFLAGS are not compared, and this is a real limitation rather than a formality: retail leaves the flags of `cmp eax,0x11` and the C switch need not reproduce them, so a caller that consumed flags after this call would be unverified. No caller in this tree does, and the harness does not compare flags anywhere, so the record is defensible \u2014 but the limitation is inherent to the evidence model, not dissolved by this function's shape.",
      "The jump-table bytes were read from the image (the authoritative source per AGENTS.md section 2), not from a runtime trace. A trace would corroborate the image rather than supersede it, so this is a corroboration gap, not an evidence gap."
@@ -185802,7 +185802,7 @@
      "eax at the exit path: msg.wParam loaded at 0x0048F898 from [esp+0x60], which is the message buffer at esp+0x58 plus 8, and returned through [esp+0x14] at 0x0048F8D0"
     ],
     "side_effects": "The measured end-to-end run does not reach the loop or the teardown: it faults first (see integration_status). In the body the exposed side effects are the window registration and creation, sixteen AppContext_Set* config writes, Game_Start, DestroyWindow on the quit flag, and the teardown calls SetForegroundWindow / UnregisterClassA / CoUninitialize / ReleaseMutex in that retail order.",
-    "test_result": "tests/test_x87_pair_appmain_winmain.py: 46 passed in 0.23s in my own worktree at head 5aff88298. Activation measured by the bridge myself on two heads: at e35d093be the function is REFUSED at stage abi / uses-x87 with evidence address 0x0048F7F5, mnemonic fld, bytes d9442410, 0 dispatch rows; at 5aff88298 it is ACTIVE with 7 dispatch rows in build/gen/src_dispatch.c and 0 rejections. RECORD NOT PROMOTED: no comparison of retail x86 against this body exists, so this entry is stored with accepted=false and the function stays out of the verified count.",
+    "test_result": "tests/test_x87_pair_appmain_winmain.py: 46 passed in 0.23s in my own worktree at head bd0992d0f. Activation measured by the bridge myself on two heads: at 6816ebba4 the function is REFUSED at stage abi / uses-x87 with evidence address 0x0048F7F5, mnemonic fld, bytes d9442410, 0 dispatch rows; at bd0992d0f it is ACTIVE with 7 dispatch rows in build/gen/src_dispatch.c and 0 rejections. RECORD NOT PROMOTED: no comparison of retail x86 against this body exists, so this entry is stored with accepted=false and the function stays out of the verified count.",
     "limitations": [
      "The three regions proven at instruction level are 9 + 39 + 17 = 65 of 263 instructions, 24.7% of the body. The 185-instruction setup path (70.3%): RegisterClassA, the sixteen AppContext_Set* calls, DirectX_GetVersion, CreateWindowExA, Game_Start - is NOT covered by any comparison and is named here so the three regions cannot be read as the whole function.",
      "There is no differential of our C11 body against the retail x86 for this function, and there cannot be one in isolation: it is a process entry point that only runs under mode=native.",
@@ -185951,7 +185951,7 @@
      "the harness's callee-saved register and stack-pointer comparison, which the DIFF phase applies to both sides"
     ],
     "side_effects": "The found path writes no memory and calls no callee: retail only walks guest nodes and returns the matching one, and the C11 body does the same. The not-found path would call Error_Show at 0x004AF7B0 and then loop forever, which is why no case exercises it.",
-    "test_result": "From-scratch build at c1da90ac7 (removed build and build/gen, configured, built): CONFIGURE_EXIT=0, BUILD_EXIT=0, 2 passed, native live with 6 dispatch rows for File_FindLoaded and 0 safety rejections. Three mutations, each reconfigured before rebuild and each confirmed present on disk after the build: (1) return the head instead of the matching node - still active, both cases DIFFERENT, eax(mask=FFFFFFFF, src=02000010, retail=02000060) and (src=02000010, retail=020000B0); (2) payload offset +0x18 -> +0x1C - still active, both cases trip the watchdog (phase=src, budget_ms=10000), so nothing was compared and I count it as a hang rather than a comparison; (3) equality compare -> greater-than - still active, both cases DIFFERENT with the same two retail values. The old body at f33147dc3 is refused by the bridge (implicit-int-to-ptr-assign, uintPtr2 = globalData_00943970), so the test cannot pass on it but fails as native-absent KeyError rather than as a clean eax mismatch; I do not count that as a comparison either.",
+    "test_result": "From-scratch build at 999d2a6be (removed build and build/gen, configured, built): CONFIGURE_EXIT=0, BUILD_EXIT=0, 2 passed, native live with 6 dispatch rows for File_FindLoaded and 0 safety rejections. Three mutations, each reconfigured before rebuild and each confirmed present on disk after the build: (1) return the head instead of the matching node - still active, both cases DIFFERENT, eax(mask=FFFFFFFF, src=02000010, retail=02000060) and (src=02000010, retail=020000B0); (2) payload offset +0x18 -> +0x1C - still active, both cases trip the watchdog (phase=src, budget_ms=10000), so nothing was compared and I count it as a hang rather than a comparison; (3) equality compare -> greater-than - still active, both cases DIFFERENT with the same two retail values. The old body at 98012b129 is refused by the bridge (implicit-int-to-ptr-assign, uintPtr2 = globalData_00943970), so the test cannot pass on it but fails as native-absent KeyError rather than as a clean eax mismatch; I do not count that as a comparison either.",
     "limitations": [
      "A tail-node match is unreachable by construction (retail tests the successor before comparing the payload), so the fixture always keeps a successor behind the node it expects to match and there is no case where a match happens on the last node.",
      "The not-found path cannot be compared: retail calls Error_Show and then never returns, so there is no final state; the +0x1C mutation reaches it and trips the watchdog instead of producing a mismatch.",
@@ -186007,7 +186007,7 @@
      "the untouched 0xAA sentinel past the terminator, which is what catches an over-long dword copy"
     ],
     "side_effects": "Writes strlen+1 bytes into the fixed global buffer at 0x005C8C20, which AppContext_GetCountry, AppContext_IsUSA and AppContext_Open read. Nothing else.",
-    "test_result": "8 passed at e137b7291 in my own worktree. The promotion is of an existing measurement, not of a new one: the harness compares the actual C11 body against the retail x86 directly, which is what symbols.tsv's gate=FAIL (confidence 4/6) does not describe -- that column is a recovery-confidence statement about the decompiler's CFG match, not a differential verdict.",
+    "test_result": "8 passed at 39ce83ed6 in my own worktree. The promotion is of an existing measurement, not of a new one: the harness compares the actual C11 body against the retail x86 directly, which is what symbols.tsv's gate=FAIL (confidence 4/6) does not describe -- that column is a recovery-confidence statement about the decompiler's CFG match, not a differential verdict.",
     "limitations": [
      "eax is not compared and this is a measured gap rather than an ABI exemption: retail leaves strlen+1 in eax at 0x0048F328 (mov eax,ecx at 0x0048F311 survives both copy loops) while the recovered signature is void. Of the three direct call sites, 0x0048F669 reaches call 0x0048F200 at 0x0048F66F next, which overwrites eax before it is used (xor eax,eax at 0x0048F679); the other two, 0x0048F935 and 0x0048F955, are thunk bodies with no rel32 call site anywhere in the image -- they are registered as function pointers by AppMain_ParseCmdLineArgs at 0x0048F930 and 0x0048F950, so their return value reaches an indirect dispatcher I have not bounded. If that dispatcher reads eax, this is a real divergence and not a limit.",
      "No bounds check exists in retail, so a long argument overruns the 0x005C8C20 buffer; the body is faithful and the 33-byte case stays inside the compared window rather than testing the overrun.",
@@ -186170,7 +186170,7 @@
      "the watched windows 0x005C8BFC, 0x005C8C18 and 0x005C8C1C byte for byte, and eax (void signature, so the ABI mask is 0)"
     ],
     "side_effects": "Stores the sign-extended flag at 0x005C8BFC on both paths, and calls the registered notification through the guest code pointer when it is non-null. No other memory and no other callee.",
-    "test_result": "At e137b7291 on a from-scratch build (BUILD_EXIT=0, 6 dispatch rows for AppContext_SetActive, 0 rejections): 10 passed across the two fixtures plus the SetCountry direct diff. The session ledger records oracle_verified with diff_identical=13 and oracle_ok=13. Two mutants, each reconfigured before rebuild and each confirmed still active (6 dispatch rows): (a) pass the sign-extended value to the notification instead of the raw argument -- the notification fixture FAILS while the store fixture PASSES, which is the discriminating pair; (b) store the raw slot instead of the sign-extended byte -- both fixtures FAIL, since the store fixture asserts the extended store and the notification fixture also watches that word. Together the two mutants isolate the call path (a) and the store path (b).",
+    "test_result": "At 39ce83ed6 on a from-scratch build (BUILD_EXIT=0, 6 dispatch rows for AppContext_SetActive, 0 rejections): 10 passed across the two fixtures plus the SetCountry direct diff. The session ledger records oracle_verified with diff_identical=13 and oracle_ok=13. Two mutants, each reconfigured before rebuild and each confirmed still active (6 dispatch rows): (a) pass the sign-extended value to the notification instead of the raw argument -- the notification fixture FAILS while the store fixture PASSES, which is the discriminating pair; (b) store the raw slot instead of the sign-extended byte -- both fixtures FAIL, since the store fixture asserts the extended store and the notification fixture also watches that word. Together the two mutants isolate the call path (a) and the store path (b).",
     "limitations": [
      "The GUEST branch is proven by the decision test and by strict-mode refusing it, NOT by an end-to-end hybrid execution: the harness runs strict native on both phases, so a resolution that would run the guest must abort by construction rather than be observed running.",
      "On the boot path the notification pointer is null, so the call is never taken in the failing boot run; the taken path is proven only by the second fixture, which registers a real native.",
