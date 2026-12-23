@@ -348,3 +348,52 @@ def test_coverage_counts_recorded_missing_skipped_and_unreasoned_separately(tmp_
     assert counts["debt_skipped"] == 1
     assert counts["debt_skipped_symbols"] == ["Skipped_One"]
     assert counts["debt_unreasoned"] == 1
+
+
+def test_an_asserted_register_claim_is_refused_not_believed(tmp_path: Path) -> None:
+    # The recorder used to write `"callee_saved_intact": true` as a literal while nothing compared a
+    # register. A concrete value in that field is a fabricated pass inside the evidence file, so the
+    # reader refuses it even though `true` looks like the reassuring answer.
+    root = _root(tmp_path)
+    _write(root, _vector(**{"cases.0.expected.callee_saved_intact": True}))
+    proofs = _proofs(root)
+    assert any("callee_saved_intact" in proof and "nothing on the host side reports it" in proof
+               for proof in proofs), proofs
+
+
+def test_an_uncompared_observable_must_carry_a_reason(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _write(root, _vector(**{"cases.0.expected.esp_delta": gv.UNCOMPARED}))
+    proofs = _proofs(root)
+    assert any("uncompared" in proof and "without a reason" in proof for proof in proofs), proofs
+
+
+def test_an_uncompared_observable_with_a_reason_is_accepted_and_counted(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    vector = _vector(**{
+        "cases.0.expected.esp_delta": gv.UNCOMPARED,
+        "cases.0.expected.callee_saved_intact": gv.UNCOMPARED,
+    })
+    vector["cases"][0]["uncompared"] = {
+        "esp_delta": "neither the C11 host nor the oracle reports the stack pointer",
+        "callee_saved_intact": "no host-side reader observes ebx/esi/edi/ebp across the call",
+    }
+    _write(root, _reseal(vector))
+
+    assert _proofs(root) == []
+
+    corpus = gv.load_vectors(root)
+    totals = gv.uncompared_totals(corpus)
+    assert totals["cases"] == 1
+    assert totals["observables"] == {"callee_saved_intact": 1, "esp_delta": 1}
+
+
+def test_the_recorder_does_not_write_either_observable_as_a_constant() -> None:
+    # A source-level pin, because the defect was a literal in a dict: the reader can only refuse what it
+    # sees, and the recorder is the thing that must stop inventing values.
+    source = (Path(__file__).resolve().parent.parent / "tools" / "record_golden_vectors.py").read_text()
+
+    assert '"esp_delta": None' not in source
+    assert '"callee_saved_intact": True' not in source
+    assert '"esp_delta": gv.UNCOMPARED' in source
+    assert '"callee_saved_intact": gv.UNCOMPARED' in source

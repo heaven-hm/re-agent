@@ -101,10 +101,20 @@ def record_check(harness, name, args, mem, watch, res, index: int) -> Path | Non
         "expected": {
             "status": "IDENTICAL",
             "eax": int(res.oracle_eax if getattr(res, "oracle_eax", None) is not None else res.eax),
-            "esp_delta": None,
-            "callee_saved_intact": True,
+            # Not measured by anything on the host side yet, so not asserted. These two fields used to be
+            # written as literals -- `None` and `True` -- which put a fabricated pass inside the evidence
+            # file: `callee_saved_intact: true` claimed a register comparison that never happened.
+            "esp_delta": gv.UNCOMPARED,
+            "callee_saved_intact": gv.UNCOMPARED,
             "x87": ({"fcw": res.fcw} if getattr(res, "fcw", None) is not None else None),
             "mem": [{"addr": a, "bytes": d.hex()} for a, d in sorted(post.items())],
+        },
+        "uncompared": {
+            "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before "
+                         "and after the call nor the callee-saved registers; comparing this needs the "
+                         "harness to expose them",
+            "callee_saved_intact": "the same missing register report: no host-side reader observes "
+                                   "ebx/esi/edi/ebp across the call",
         },
     }
 
