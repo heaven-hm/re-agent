@@ -24,6 +24,9 @@ from pathlib import Path
 
 import pytest
 
+# Needs the configured build tree (build/gen) and the retail IGI.EXE: exe-gated suite.
+pytestmark = pytest.mark.retail
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SRC = REPO_ROOT / "src"
 ACTIVE = REPO_ROOT / "build" / "gen" / "active_src_files.txt"

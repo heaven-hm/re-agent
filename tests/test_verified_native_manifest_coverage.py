@@ -27,6 +27,10 @@ from __future__ import annotations
 
 import ast
 from pathlib import Path
+import pytest
+
+# Needs the configured build tree (build/gen) and the retail IGI.EXE: exe-gated suite.
+pytestmark = pytest.mark.retail
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFESTS = (

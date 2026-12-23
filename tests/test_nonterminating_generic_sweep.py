@@ -30,6 +30,9 @@ import pytest
 from tests import declared_non_terminating
 from tests.emu import Emu
 from tests.generic_sweep import blocked_pairs, load_records, seed_arguments
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 PROBE_BUDGET_MS = 1000
 """CPU-time budget for the probe. A real recovered function finishes in microseconds,

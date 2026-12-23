@@ -24,6 +24,9 @@ from pathlib import Path
 import pytest
 
 from tests.emu import find_igi1_binary, find_retail_exe, verify_retail_sha256
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 
 def _run_headless(tmp_path: Path, input_script: str, required: list[str],

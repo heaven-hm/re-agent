@@ -19,6 +19,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools" / "recomp"))
 
 from tests.emu import Emu, find_retail_exe  # noqa: E402
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 NEW_ACTIVE_FILES = [
     "src/anim/BoneObj_PruneBone.c",
