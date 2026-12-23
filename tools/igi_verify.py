@@ -1692,6 +1692,75 @@ def dispatch_accounting(root: Path) -> dict:
 
 
 
+STDCALL_REASON = "stdcall-ret-imm"
+
+
+def stdcall_validation(root: Path) -> dict:
+    """Cross-check every stdcall rejection's `ret imm16` against its declared arity.
+
+    The bridge rejects a native whose `ret imm16` implies a different byte count from its parameter
+    list; that decision belongs in `tools/abi_model.py` (PROJ-14), which is the one place the convention
+    is modelled. The gate does not re-derive it: it feeds the measured immediate and the declared
+    parameter count to the model and reports what the model said. With no model in the tree the answer
+    is `available: false` plus the pending list, because "not yet modelled" is not "no problems".
+    """
+    path = root / REJECTIONS_REL
+    if not path.is_file():
+        return {"available": False, "reason": "no bridge rejection report in this tree"}
+    try:
+        report = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        return {"available": False, "reason": f"the rejection report could not be read: {exc}"}
+    pending = []
+    for record in report.get("records") or []:
+        if record.get("primary_reason") != STDCALL_REASON:
+            continue
+        evidence = record.get("evidence") or {}
+        pending.append({
+            "symbol": record.get("function"),
+            "source": record.get("source_file"),
+            "ret_imm16": evidence.get("imm"),
+        })
+    try:
+        from tools import abi_model  # type: ignore
+    except Exception as exc:  # pragma: no cover - absent until PROJ-14 lands the module
+        return {
+            "available": False,
+            "reason": f"tools/abi_model.py is not in this tree ({exc.__class__.__name__})",
+            "pending": pending,
+        }
+    results = []
+    for item in pending:
+        try:
+            problems = abi_model.validate_stdcall(item["ret_imm16"], declared_params_for(root, item["symbol"]))
+        except Exception as exc:
+            results.append({**item, "checked": False, "error": f"{exc.__class__.__name__}: {exc}"})
+            continue
+        results.append({**item, "checked": True, "problems": list(problems or [])})
+    return {"available": True, "checked": sum(1 for r in results if r["checked"]), "results": results}
+
+
+def declared_params_for(root: Path, symbol: str | None) -> list[str]:
+    """The declared parameter list of one symbol, read from `symbols/symbols.tsv`."""
+    if not symbol:
+        return []
+    path = root / "symbols" / "symbols.tsv"
+    if not path.is_file():
+        return []
+    with path.open() as handle:
+        for line in handle:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 3 and parts[1] == symbol:
+                signature = parts[2]
+                if "(" not in signature or ")" not in signature:
+                    return []
+                inner = signature[signature.find("(") + 1 : signature.rfind(")")].strip()
+                if not inner or inner == "void":
+                    return []
+                return [part.strip() for part in inner.split(",") if part.strip()]
+    return []
+
+
 def entry_point_coverage(root: Path) -> dict:
     """The entry-point register as the report states it, including anything malformed in it."""
     rows, errors = parse_entry_point_register(root)
@@ -3363,6 +3432,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         "schema": 1,
         "golden_vectors": golden_coverage(root),
         "dispatch_accounting": dispatch_accounting(root),
+        "stdcall_validation": stdcall_validation(root),
         "entry_point_natives": entry_point_coverage(root),
         "names_only": names_only_coverage(root, base_ref),
         "generated_at": _now(),
