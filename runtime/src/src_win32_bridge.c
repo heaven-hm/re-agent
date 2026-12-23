@@ -256,6 +256,10 @@ BRIDGE_7_INT(SetWindowPos, "SetWindowPos")
 BRIDGE_2_INT(SetWindowTextA, "SetWindowTextA")
 BRIDGE_1_INT(ShowCursor, "ShowCursor")
 BRIDGE_2_INT(ShowWindow, "ShowWindow")
+/* Used by the recovered AppMain_WinMain body (0x0048F822 Sleep, 0x0048F836
+ * DestroyWindow); both resolve through the same shim imports the retail IAT uses. */
+BRIDGE_1_INT(Sleep, "Sleep")
+BRIDGE_1_INT(DestroyWindow, "DestroyWindow")
 BRIDGE_1_INT(TranslateMessage, "TranslateMessage")
 BRIDGE_2_INT(UnregisterClassA, "UnregisterClassA")
 BRIDGE_1_INT(UpdateWindow, "UpdateWindow")

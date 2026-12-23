@@ -115,7 +115,7 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
     lpParam = 0;
     if (localVar_464 < 0x700) {
       Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(directx_msg))),string_This_application_requires_Direct_00541e68,7);
-      MessageBoxA((HWND)0x0,directx_msg,string_Error_00541e60,0x10);
+      MessageBoxA((HWND)0x0,directx_msg,(const char *)igi_ptr((uintptr_t)(string_Error_00541e60)),0x10);
       lpParam = ((void *)igi_ptr((uintptr_t)(1)));
       Crt_ProcessExit(1);  /* 0x0048F71D push 1; the callee reads [esp+0xc] */
     }
@@ -175,7 +175,7 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
       } while (globalData_005c8de8 != '\0');
 teardown:
       SetForegroundWindow(windowHandle3);
-      UnregisterClassA(globalPointer_string_Innerloop_00541d68,param1);
+      UnregisterClassA((const char *)igi_ptr((uintptr_t)(globalPointer_string_Innerloop_00541d68)),param1);
       CoUninitialize();
       ReleaseMutex(objectHandle);
       return localVar_460;
