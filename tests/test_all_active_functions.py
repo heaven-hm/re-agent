@@ -8,12 +8,15 @@ the same registry and the same marker the harness uses, so a skip of this kind i
 counted in one bucket wherever it happens. Every such call is re-proven non-terminating by
 tests/test_nonterminating_generic_sweep.py; see tests/generic_sweep.py."""
 import random
+from pathlib import Path
 
 import pytest
 
 from tests import declared_non_terminating
 from tests.emu import Emu
 from tests.generic_sweep import blocked_pairs, recorded_blocked_pairs, seed_arguments
+
+ENTRY_POINT_REGISTER = Path(__file__).resolve().parent.parent / "tools" / "entry_point_natives.txt"
 
 _names = None
 
@@ -431,6 +434,26 @@ def _active():
     return _names
 
 
+def _entry_point_names():
+    """Symbols registered in tools/entry_point_natives.txt.
+
+    These natives cannot be called in isolation -- a process entry point runs only under the
+    loader -- and the sweep must not call them: `AppMain_WinMain` takes the shared difftest
+    process down with it (igi1 exits rc=1 with empty stderr, measured 2026-12-23), so one
+    registered native turns every later case in the session into a BrokenPipeError and the
+    whole run reads as thousands of failures. The register is the wrong place to compare them
+    from, by design.
+    """
+    names = set()
+    for line in ENTRY_POINT_REGISTER.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        columns = line.split("\t")
+        if len(columns) >= 2:
+            names.add(columns[1].strip())
+    return names
+
+
 def pytest_generate_tests(metafunc):
     if "fn_ref" in metafunc.fixturenames:
         ids = _active()
@@ -442,6 +465,14 @@ def test_function_matches_retail_x86(h, fn_ref, seed):
     module, name = fn_ref
     fn = h.emu._funcs_by_name[name]
     rng = random.Random(f"{name}:{seed}")
+
+    if name in _entry_point_names():
+        pytest.skip(
+            f"{name} is registered in tools/entry_point_natives.txt: it cannot be called in "
+            f"isolation, so this sweep cannot compare it -- and calling it kills the shared "
+            f"difftest process, which turns every later case in the session into a failure. "
+            f"Not a pass, not a comparison."
+        )
 
     modelled = _modelled_setup(name, rng)
     if modelled is not None:
