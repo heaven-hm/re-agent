@@ -92,8 +92,13 @@ def test_absent_sources_are_reported_and_check_fails(tree, capsys):
                   "--check", "QTaskList_Remove"])
     out = capsys.readouterr().out
     assert rc == 1
-    for source in eb.SOURCES:
+    for source in eb.CONDITION_SOURCES:
         assert f"source={source}" in out
+
+    rc = eb.main(["--active-list", str(tree / "active.txt"),
+                  "--check", "--require", "cfgdiff", "QTaskList_Remove"])
+    assert rc == 1
+    assert "source=cfgdiff" in capsys.readouterr().out
 
 
 def test_artifact_pinned_to_another_executable_is_stale(tree):
@@ -252,6 +257,13 @@ def test_require_narrows_the_entry_condition(tree):
     rc = eb.main(["--active-list", str(tree / "active.txt"),
                   "--check", "QTaskList_Remove", "--require", "r2,unicorn"])
     assert rc == 1
+
+
+def test_only_required_sources_carry_a_ceiling(tree):
+    # cfgdiff is a diagnostic and angr an optional tool; a ceiling they could never
+    # meet would be a permanently red check, and unicorn's lives in its own register.
+    assert eb.REGISTER_SOURCES == ("r2", "kuna")
+    assert set(eb.CONDITION_SOURCES) == {"unicorn", "r2", "kuna"}
 
 
 def test_debt_register_ceiling_tracks_the_measurement(tree):
