@@ -1,0 +1,61 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00452C10": {
+   "addr": "0x00452C10",
+   "blocks": [
+    {
+     "addr": "0x00452C10",
+     "bytes": 40,
+     "last": "jne 0x452c59",
+     "n_instr": 16,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00452C59"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00452C38"
+      }
+     ]
+    },
+    {
+     "addr": "0x00452C38",
+     "bytes": 33,
+     "last": "add esp, 0xc",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00452C59"
+      }
+     ]
+    },
+    {
+     "addr": "0x00452C59",
+     "bytes": 2,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4d4aa64390ea1bb1eb22400048622cfecac843917fa38c376f2d6dec355a7c32",
+   "calls": [
+    "0x00452C29",
+    "0x00452C39",
+    "0x00452C51"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "nodegrid",
+   "n_instr": 26,
+   "size": 75,
+   "symbol": "NodeGrid_Release"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "nodegrid",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

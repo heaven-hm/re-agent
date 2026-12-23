@@ -1,0 +1,20 @@
+# Evidence-bundle debt register: active natives missing one of the five sources.
+#
+# One ceiling per source, written by `tools/evidence_bundle.py --write-debt` from the
+# bundle it just measured. A ceiling is how many active natives still lack that source
+# and may only move down: the gate fails when a measurement exceeds it. There is no
+# blanket waiver and no all-five exemption -- each source ratchets on its own, because a
+# single all-five count is 0 today and cannot fall.
+#
+# `.` marks a source whose artifacts carry body_sha256 and so can notice a body edit;
+# the unicorn vector and the Kuna row cannot, so their staleness is caught by address
+# and executable pin only.
+#
+# Format: `ceiling_<source><TAB><count>`, then nothing else. Hand edits are a review
+# finding.
+ceiling_unicorn	1708
+ceiling_r2	1708
+ceiling_kuna	1708
+ceiling_cfgdiff	1708
+ceiling_angr	1708
+active_natives	1708

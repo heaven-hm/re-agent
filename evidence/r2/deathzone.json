@@ -1,0 +1,51 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00466210": {
+   "addr": "0x00466210",
+   "blocks": [
+    {
+     "addr": "0x00466210",
+     "bytes": 28,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4dceacfbeb44b650151556c1838efa3bee1c8b81f570bce2c5d7667f9040de73",
+   "calls": [
+    "0x00466217",
+    "0x00466223"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "deathzone",
+   "n_instr": 8,
+   "size": 28,
+   "symbol": "DeathZone_Close"
+  },
+  "0x00466230": {
+   "addr": "0x00466230",
+   "blocks": [
+    {
+     "addr": "0x00466230",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "611f5cf7db484ec3953610d958b371f644b8de614d3a574e443ab195924f7ec3",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "deathzone",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "DeathZone_GetEvent"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "deathzone",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

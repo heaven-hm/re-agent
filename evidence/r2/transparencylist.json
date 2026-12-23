@@ -1,0 +1,99 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00531F60": {
+   "addr": "0x00531F60",
+   "blocks": [
+    {
+     "addr": "0x00531F60",
+     "bytes": 54,
+     "last": "ret",
+     "n_instr": 18,
+     "succ": []
+    }
+   ],
+   "body_sha256": "1a8275e4720ad409850d89fa8511ec0b57ce1f132cd11fa2fbbbe4da95d731e6",
+   "calls": [
+    "0x00531F6C",
+    "0x00531F75",
+    "0x00531F85"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "transparencylist",
+   "n_instr": 18,
+   "size": 54,
+   "symbol": "TransparencyList_Delete"
+  },
+  "0x00532100": {
+   "addr": "0x00532100",
+   "blocks": [
+    {
+     "addr": "0x00532100",
+     "bytes": 56,
+     "last": "ret",
+     "n_instr": 17,
+     "succ": []
+    }
+   ],
+   "body_sha256": "9179abe35b27a52fb9cc584ea77e2a23529e4273add9db8af5c6aae84a9cc454",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "transparencylist",
+   "n_instr": 17,
+   "size": 56,
+   "symbol": "TransparencyList_Start"
+  },
+  "0x00532140": {
+   "addr": "0x00532140",
+   "blocks": [
+    {
+     "addr": "0x00532140",
+     "bytes": 121,
+     "last": "ret",
+     "n_instr": 34,
+     "succ": []
+    }
+   ],
+   "body_sha256": "716011df702a3f901dbab58cf90b697261b7584be2d830ae25e58a4d335d2ae2",
+   "calls": [
+    "0x00532143",
+    "0x0053215B",
+    "0x00532162",
+    "0x0053217B"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "transparencylist",
+   "n_instr": 34,
+   "size": 121,
+   "symbol": "TransparencyList_Render"
+  },
+  "0x005321C0": {
+   "addr": "0x005321C0",
+   "blocks": [
+    {
+     "addr": "0x005321C0",
+     "bytes": 40,
+     "last": "ret",
+     "n_instr": 11,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4fa4b5280c342f81100de400ecdcfe1442f2308726e2ed67c67a10b31d57f05e",
+   "calls": [
+    "0x005321C7",
+    "0x005321D3",
+    "0x005321DF"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "transparencylist",
+   "n_instr": 11,
+   "size": 40,
+   "symbol": "TransparencyList_Shutdown"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "transparencylist",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

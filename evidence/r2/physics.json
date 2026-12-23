@@ -1,0 +1,697 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00452920": {
+   "addr": "0x00452920",
+   "blocks": [
+    {
+     "addr": "0x00452920",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "23b1fc31d901971430dc4d38815f245c88b7cf177606a79407533f2a99371a5a",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 3,
+   "size": 8,
+   "symbol": "MoveItem_GetPos"
+  },
+  "0x004C5810": {
+   "addr": "0x004C5810",
+   "blocks": [
+    {
+     "addr": "0x004C5810",
+     "bytes": 28,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "b4bf34cdc551ca0046d95da1d3fba4f6b71b888054c1befb62bab134737686fa",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 7,
+   "size": 28,
+   "symbol": "Coll_ResetMods"
+  },
+  "0x004C5830": {
+   "addr": "0x004C5830",
+   "blocks": [
+    {
+     "addr": "0x004C5830",
+     "bytes": 57,
+     "last": "ret",
+     "n_instr": 11,
+     "succ": []
+    }
+   ],
+   "body_sha256": "1d0bcb95aab540574ecf358c8ba9c2277dc8720ed07dcdde8f988f0344b9c2fe",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 11,
+   "size": 57,
+   "symbol": "Coll_SaveMods"
+  },
+  "0x004C5870": {
+   "addr": "0x004C5870",
+   "blocks": [
+    {
+     "addr": "0x004C5870",
+     "bytes": 57,
+     "last": "ret",
+     "n_instr": 11,
+     "succ": []
+    }
+   ],
+   "body_sha256": "ec519214d4c69d1041d2d238766166580e7af6c7616ce045404dee2e59542fa7",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 11,
+   "size": 57,
+   "symbol": "Coll_RestoreMods"
+  },
+  "0x004CE390": {
+   "addr": "0x004CE390",
+   "blocks": [
+    {
+     "addr": "0x004CE390",
+     "bytes": 18,
+     "last": "xor esi, esi",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CE3A2"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CE3A2",
+     "bytes": 28,
+     "last": "jl 0x4ce3a2",
+     "n_instr": 13,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004CE3A2"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004CE3BE"
+      }
+     ]
+    },
+    {
+     "addr": "0x004CE3BE",
+     "bytes": 5,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "56eca8ecffc8eb8cbb33d10ca4743fc10a879530abb6ded8226390c3b8e4d2f9",
+   "calls": [
+    "0x004CE3B0"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 26,
+   "size": 51,
+   "symbol": "Coll_SendEventAll"
+  },
+  "0x004CFBB0": {
+   "addr": "0x004CFBB0",
+   "blocks": [
+    {
+     "addr": "0x004CFBB0",
+     "bytes": 31,
+     "last": "ret",
+     "n_instr": 12,
+     "succ": []
+    }
+   ],
+   "body_sha256": "bb8346c2f081f9085967d61b4a1dd5dcd364d6c71a79a4d6ec72831de1d22a21",
+   "calls": [
+    "0x004CFBB9",
+    "0x004CFBBF",
+    "0x004CFBC5"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 12,
+   "size": 31,
+   "symbol": "CollMesh_Free"
+  },
+  "0x004EDFB0": {
+   "addr": "0x004EDFB0",
+   "blocks": [
+    {
+     "addr": "0x004EDFB0",
+     "bytes": 39,
+     "last": "ret",
+     "n_instr": 11,
+     "succ": []
+    }
+   ],
+   "body_sha256": "b7153a8e01486027b2a24cade6833ad657ccedd041af1ac5ad5323c01fb9f902",
+   "calls": [
+    "0x004EDFB6",
+    "0x004EDFC2",
+    "0x004EDFCE"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 11,
+   "size": 39,
+   "symbol": "PhysicsObjType_Close"
+  },
+  "0x004EDFE0": {
+   "addr": "0x004EDFE0",
+   "blocks": [
+    {
+     "addr": "0x004EDFE0",
+     "bytes": 24,
+     "last": "jne 0x4ee016",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EE016"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004EDFF8"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EDFF8",
+     "bytes": 15,
+     "last": "je 0x4ee019",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EE019"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004EE007"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EE007",
+     "bytes": 15,
+     "last": "add esp, 8",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EE016"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EE016",
+     "bytes": 3,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    },
+    {
+     "addr": "0x004EE019",
+     "bytes": 14,
+     "last": "add esp, 8",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EE027"
+      }
+     ]
+    },
+    {
+     "addr": "0x004EE027",
+     "bytes": 2,
+     "last": "jmp 0x4ee027",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004EE027"
+      }
+     ]
+    }
+   ],
+   "body_sha256": "fb5950877eba89676eda0822d568ea0ebb1c7117ee0de02333e1221b2b6151da",
+   "calls": [
+    "0x004EDFEC",
+    "0x004EDFF9",
+    "0x004EE008",
+    "0x004EE00E",
+    "0x004EE01F"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 28,
+   "size": 73,
+   "symbol": "PhysicsObjType_ParseConfigFile"
+  },
+  "0x004EE0E0": {
+   "addr": "0x004EE0E0",
+   "blocks": [
+    {
+     "addr": "0x004EE0E0",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "7860671d2584a791acf6ee47bcc5eed68ca155093af35a2932d19359baeecdbc",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "PhysicsObjType_GetParseEvent"
+  },
+  "0x004EE0F0": {
+   "addr": "0x004EE0F0",
+   "blocks": [
+    {
+     "addr": "0x004EE0F0",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "83c6e0e56891f9930d6801c3e771729e683df5182d6971ed5a99ac065d2b8052",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "PhysicsObjType_GetSizeEvent"
+  },
+  "0x004EE100": {
+   "addr": "0x004EE100",
+   "blocks": [
+    {
+     "addr": "0x004EE100",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "e7a20d13a3f30af5d8d12f4b3b1b5ff75aa7d20e330e79dd227f950e5796342a",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "PhysicsObjType_GetFreeEvent"
+  },
+  "0x004EE110": {
+   "addr": "0x004EE110",
+   "blocks": [
+    {
+     "addr": "0x004EE110",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "b91f3dcee4f1324fdba49f5ae713a22664a33bd65c96efe124f64f6bff360cc3",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "PhysicsObjType_GetCount"
+  },
+  "0x004EE120": {
+   "addr": "0x004EE120",
+   "blocks": [
+    {
+     "addr": "0x004EE120",
+     "bytes": 21,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "cb6faacb896ae262be5b497cd3c45380a8364fa99afd18828191edb565a23552",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 6,
+   "size": 21,
+   "symbol": "PhysicsObjType_Get"
+  },
+  "0x004FB290": {
+   "addr": "0x004FB290",
+   "blocks": [
+    {
+     "addr": "0x004FB290",
+     "bytes": 13,
+     "last": "add esp, 4",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004FB29D"
+      }
+     ]
+    },
+    {
+     "addr": "0x004FB29D",
+     "bytes": 2,
+     "last": "jmp 0x4fb29d",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004FB29D"
+      }
+     ]
+    }
+   ],
+   "body_sha256": "4921b4baf18bbbb7de7ca463a67affb17afd5f99ebc853f36676c2e3d593ebcb",
+   "calls": [
+    "0x004FB295"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 4,
+   "size": 15,
+   "symbol": "PhysicsObj_CreateHandler"
+  },
+  "0x004FB2A0": {
+   "addr": "0x004FB2A0",
+   "blocks": [
+    {
+     "addr": "0x004FB2A0",
+     "bytes": 13,
+     "last": "add esp, 4",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004FB2AD"
+      }
+     ]
+    },
+    {
+     "addr": "0x004FB2AD",
+     "bytes": 2,
+     "last": "jmp 0x4fb2ad",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004FB2AD"
+      }
+     ]
+    }
+   ],
+   "body_sha256": "03eadf963c30a2b86346473e2425db76212f54b451eea4d5ef91675421f069b9",
+   "calls": [
+    "0x004FB2A5"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 4,
+   "size": 15,
+   "symbol": "PhysicsObj_DeleteHandler"
+  },
+  "0x004FB2B0": {
+   "addr": "0x004FB2B0",
+   "blocks": [
+    {
+     "addr": "0x004FB2B0",
+     "bytes": 13,
+     "last": "add esp, 4",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004FB2BD"
+      }
+     ]
+    },
+    {
+     "addr": "0x004FB2BD",
+     "bytes": 2,
+     "last": "jmp 0x4fb2bd",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004FB2BD"
+      }
+     ]
+    }
+   ],
+   "body_sha256": "315298ecda23ae2e4da7d95adfea9f669e58f749dd0e7febe4677008a1eb674e",
+   "calls": [
+    "0x004FB2B5"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 4,
+   "size": 15,
+   "symbol": "PhysicsObj_RunHandler"
+  },
+  "0x004FB5E0": {
+   "addr": "0x004FB5E0",
+   "blocks": [
+    {
+     "addr": "0x004FB5E0",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "ec2104381813ee65dbbbded55df2d438c869e207fb9b30db9574491c2d7c0c34",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "PhysicsObj_GetType"
+  },
+  "0x004FB980": {
+   "addr": "0x004FB980",
+   "blocks": [
+    {
+     "addr": "0x004FB980",
+     "bytes": 27,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "0c5ea32c46e9b3d11b87b51bef6a47c5194898ea85cd971752c69097a8954608",
+   "calls": [
+    "0x004FB994"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 7,
+   "size": 27,
+   "symbol": "PhysicsObj_Free"
+  },
+  "0x004FC840": {
+   "addr": "0x004FC840",
+   "blocks": [
+    {
+     "addr": "0x004FC840",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d18702cde31f9dd2b09c05d657e18f0525a508c87a8685e0b6306028d188db08",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "PhysicsObj_GetEvent0"
+  },
+  "0x004FC850": {
+   "addr": "0x004FC850",
+   "blocks": [
+    {
+     "addr": "0x004FC850",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "ccb32a1191e99394ba10c6ff07e0bcad9ebfd8dc4a47c88187a7fed71d8d20a6",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "PhysicsObj_GetMotionEvent"
+  },
+  "0x004FC860": {
+   "addr": "0x004FC860",
+   "blocks": [
+    {
+     "addr": "0x004FC860",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "e3fcbae025545d112234f7fbeb57f57f9506e15e1fec156ce1f04c5b978a5be9",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "PhysicsObj_GetHitEvent"
+  },
+  "0x00504250": {
+   "addr": "0x00504250",
+   "blocks": [
+    {
+     "addr": "0x00504250",
+     "bytes": 15,
+     "last": "je 0x504273",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00504273"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0050425F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0050425F",
+     "bytes": 12,
+     "last": "je 0x504273",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00504273"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0050426B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0050426B",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    },
+    {
+     "addr": "0x00504273",
+     "bytes": 5,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d81c63b36f147955ec6128024b128a70ab6c444fd717f18117b738bb7757adcd",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 16,
+   "size": 40,
+   "symbol": "PhysicsMagicObj_Slot12"
+  },
+  "0x00504280": {
+   "addr": "0x00504280",
+   "blocks": [
+    {
+     "addr": "0x00504280",
+     "bytes": 25,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "body_sha256": "94206caf3cca71f6acf364df0e413fcfcbbbbb47cbd85efa220ca0cf0c8e672e",
+   "calls": [
+    "0x00504287"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 6,
+   "size": 25,
+   "symbol": "PhysicsMagicObj_Close"
+  },
+  "0x005042A0": {
+   "addr": "0x005042A0",
+   "blocks": [
+    {
+     "addr": "0x005042A0",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "437acf991e3682a60227b66afec4c263e44a5e64e2b8d5ef24a5130e260e4c8c",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "PhysicsMagicObj_GetType"
+  },
+  "0x0051FA90": {
+   "addr": "0x0051FA90",
+   "blocks": [
+    {
+     "addr": "0x0051FA90",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "de9be0a6258a0fc31d53399a81456d0abe6922a4d37881049e4bf17f22ed62d8",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "physics",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "MoveRigidObj_GetParams"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "physics",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}
