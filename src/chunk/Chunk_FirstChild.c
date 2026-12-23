@@ -3,7 +3,7 @@
  *
  * Name      : Chunk_FirstChild
  * Module    : chunk
- * Signature : Chunk * Chunk_FirstChild(Chunk * chunk)
+ * Signature : Chunk * Chunk_FirstChild(Chunk * block)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "chunk.h"
 
-Chunk * Chunk_FirstChild(Chunk * chunk)
+Chunk * Chunk_FirstChild(Chunk * block)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(chunk));
-  uint32_t uintValue1;
+  int32_t block_address = (int32_t)igi_guest_addr((const void *)(block));
+  uint32_t block_size;
 
-  if ((count != 0) && (*((uint32_t *)igi_ptr((uintptr_t)((count + 4)))) != 0)) {
-    uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((count + 8))));
-    if ((~(uintValue1 - 1) & uintValue1) == uintValue1) {
-      uintValue1 = uintValue1 + 0x13 & ~(uintValue1 - 1);
-      if (uintValue1 < *((uint32_t *)igi_ptr((uintptr_t)((count + 4))))) {
-        return (Chunk *)igi_guest_ptr((uint32_t)(uintValue1 + count));
+  if ((block_address != 0) && (*((uint32_t *)igi_ptr((uintptr_t)((block_address + 4)))) != 0)) {
+    block_size = *((uint32_t *)igi_ptr((uintptr_t)((block_address + 8))));
+    if ((~(block_size - 1) & block_size) == block_size) {
+      block_size = block_size + 0x13 & ~(block_size - 1);
+      if (block_size < *((uint32_t *)igi_ptr((uintptr_t)((block_address + 4))))) {
+        return (Chunk *)igi_guest_ptr((uint32_t)(block_size + block_address));
       }
     }
     else {

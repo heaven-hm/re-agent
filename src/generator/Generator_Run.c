@@ -3,7 +3,7 @@
  *
  * Name      : Generator_Run
  * Module    : generator
- * Signature : void Generator_Run(Generator * generator)
+ * Signature : void Generator_Run(Generator * generator_object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "generator.h"
 
-void Generator_Run(Generator * generator)
+void Generator_Run(Generator * generator_object)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(generator));
-  char charValue1;
-  char expr;
-  uint32_t type;
-  int32_t intValue4;
-  long double floatValue5;
-  uint32_t stackUint_8;
+  int32_t generator_address = (int32_t)igi_guest_addr((const void *)(generator_object));
+  char was_enabled;
+  char has_expression;
+  uint32_t object_type;
+  int32_t sound_handle;
+  long double expression_value;
+  uint32_t rounded_value;
 
-  charValue1 = *(char *)(group + 0x23c);
-  type = ExplodeObject_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(group);
-  if (*(char *)(group + 400) == '\0') {
-    expr = VarString_HasExpr((VarString *)(uintptr_t)(group + 0x240));
-    if (expr != '\0') {
-      floatValue5 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(group + 0x240), (Task *)(uintptr_t)(group));
-      igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackUint_8))){(const void *)&(stackUint_8)}), 0, (uint8_t)(int64_t)ROUND(floatValue5));
-      *(uint8_t *)(group + 0x23c) = (uint8_t)stackUint_8;
+  was_enabled = *(char *)(generator_address + 0x23c);
+  object_type = ExplodeObject_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (object_type & 0xffff) * 4))(generator_address);
+  if (*(char *)(generator_address + 400) == '\0') {
+    has_expression = VarString_HasExpr((VarString *)(uintptr_t)(generator_address + 0x240));
+    if (has_expression != '\0') {
+      expression_value = (long double)VarString_EvalReal((VarString *)(uintptr_t)(generator_address + 0x240), (Task *)(uintptr_t)(generator_address));
+      igi_store_subpiece8((void *)&((__typeof__((const void *)&(rounded_value))){(const void *)&(rounded_value)}), 0, (uint8_t)(int64_t)ROUND(expression_value));
+      *(uint8_t *)(generator_address + 0x23c) = (uint8_t)rounded_value;
     }
   }
   else {
-    *(uint8_t *)(group + 0x23c) = 0;
+    *(uint8_t *)(generator_address + 0x23c) = 0;
   }
-  if (*(char *)(group + 0x2b4) != '\0') {
-    if ((*(char *)(group + 0x23c) == '\0') && (*(int32_t *)(group + 0x2b8) == -1)) {
-      stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)(group + 0x2b0) * 30.0);
-      *(uint32_t *)(group + 0x2b8) = stackUint_8;
+  if (*(char *)(generator_address + 0x2b4) != '\0') {
+    if ((*(char *)(generator_address + 0x23c) == '\0') && (*(int32_t *)(generator_address + 0x2b8) == -1)) {
+      rounded_value = (uint32_t)(int64_t)ROUND(*(float *)(generator_address + 0x2b0) * 30.0);
+      *(uint32_t *)(generator_address + 0x2b8) = rounded_value;
     }
-    if (*(int32_t *)(group + 0x2b8) < 1) {
-      *(uint8_t *)(group + 0x23c) = 1;
+    if (*(int32_t *)(generator_address + 0x2b8) < 1) {
+      *(uint8_t *)(generator_address + 0x23c) = 1;
     }
     else {
-      *(int32_t *)(group + 0x2b8) = *(int32_t *)(group + 0x2b8) + -1;
+      *(int32_t *)(generator_address + 0x2b8) = *(int32_t *)(generator_address + 0x2b8) + -1;
     }
   }
-  intValue4 = *(int32_t *)(group + 0x238);
-  if (*(char *)(group + 0x23c) == '\0') {
-    if (intValue4 != 0) {
-      Sound_Stop(intValue4);
-      *(uint32_t *)(group + 0x238) = 0;
+  sound_handle = *(int32_t *)(generator_address + 0x238);
+  if (*(char *)(generator_address + 0x23c) == '\0') {
+    if (sound_handle != 0) {
+      Sound_Stop(sound_handle);
+      *(uint32_t *)(generator_address + 0x238) = 0;
     }
-    if (charValue1 != '\0') {
-      intValue4 = Sound_Play(group,group + 0x2a0);
-      if (intValue4 != 0) {
-        Sound_SetPos((Task *)(uintptr_t)(intValue4), (Vec3d *)(uintptr_t)(group + 0x20));
+    if (was_enabled != '\0') {
+      sound_handle = Sound_Play(generator_address,generator_address + 0x2a0);
+      if (sound_handle != 0) {
+        Sound_SetPos((Task *)(uintptr_t)(sound_handle), (Vec3d *)(uintptr_t)(generator_address + 0x20));
       }
     }
   }
-  else if ((intValue4 == 0) && (*(char *)(group + 0x290) != '\0')) {
-    intValue4 = Sound_Play(group,group + 0x290);
-    *(int32_t *)(group + 0x238) = intValue4;
-    if (intValue4 != 0) {
-      Sound_SetPos((Task *)(uintptr_t)(intValue4), (Vec3d *)(uintptr_t)(group + 0x20));
+  else if ((sound_handle == 0) && (*(char *)(generator_address + 0x290) != '\0')) {
+    sound_handle = Sound_Play(generator_address,generator_address + 0x290);
+    *(int32_t *)(generator_address + 0x238) = sound_handle;
+    if (sound_handle != 0) {
+      Sound_SetPos((Task *)(uintptr_t)(sound_handle), (Vec3d *)(uintptr_t)(generator_address + 0x20));
       return;
     }
   }

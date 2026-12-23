@@ -1,0 +1,245 @@
+{
+  "module": "terminal",
+  "functions": {
+    "Terminal_MapHandler": {
+      "address": "00443DC0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "rigidDynCubeObj",
+          "type": "RigidDynCubeObj *",
+          "name": "terminal_object"
+        },
+        {
+          "index": 1,
+          "original": "text",
+          "type": "char *",
+          "name": "map_query"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "object",
+          "type": "int32_t",
+          "name": "object_address"
+        },
+        {
+          "index": 1,
+          "original": "arg",
+          "type": "int32_t",
+          "name": "query_address"
+        },
+        {
+          "index": 2,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "marker_scale"
+        },
+        {
+          "index": 3,
+          "original": "radius",
+          "type": "long double",
+          "name": "model_radius"
+        }
+      ],
+      "body_digest": "f871fa74320bfa4a33c7bca336aee335cb6c39fe6bbae161f22b2fb263e4b5d7"
+    },
+    "Terminal_Open": {
+      "address": "00443680",
+      "locals": [
+        {
+          "index": 0,
+          "original": "type",
+          "type": "uint32_t",
+          "name": "call_result"
+        },
+        {
+          "index": 1,
+          "original": "extraOutVar",
+          "type": "uint16_t",
+          "name": "handler_high_a"
+        },
+        {
+          "index": 2,
+          "original": "extraOutVar00",
+          "type": "uint16_t",
+          "name": "handler_high_b"
+        },
+        {
+          "index": 3,
+          "original": "extraOutVar01",
+          "type": "uint16_t",
+          "name": "handler_high_c"
+        },
+        {
+          "index": 4,
+          "original": "extraOutVar02",
+          "type": "uint16_t",
+          "name": "handler_high_d"
+        },
+        {
+          "index": 5,
+          "original": "extraOutVar03",
+          "type": "uint16_t",
+          "name": "handler_high_e"
+        },
+        {
+          "index": 6,
+          "original": "extraOutVar04",
+          "type": "uint16_t",
+          "name": "handler_high_f"
+        },
+        {
+          "index": 7,
+          "original": "extraOutVar05",
+          "type": "uint16_t",
+          "name": "handler_high_g"
+        },
+        {
+          "index": 8,
+          "original": "extraOutVar06",
+          "type": "uint16_t",
+          "name": "handler_high_h"
+        },
+        {
+          "index": 9,
+          "original": "localVar_2a0",
+          "type": "uint8_t",
+          "name": "param_name"
+        },
+        {
+          "index": 10,
+          "original": "localVar_54",
+          "type": "uint8_t",
+          "name": "param_value_real"
+        },
+        {
+          "index": 11,
+          "original": "localVar_50",
+          "type": "uint8_t",
+          "name": "param_value_text"
+        }
+      ],
+      "body_digest": "32c77151978b0be5a2351586a2d4e0cc9d9eb679c6ae671a202f431cac0dfa4a"
+    },
+    "Terminal_CheckUse": {
+      "address": "00443C80",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "terminal",
+          "type": "Terminal *",
+          "name": "terminal_object"
+        },
+        {
+          "index": 1,
+          "original": "text",
+          "type": "char *",
+          "name": "use_query"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "task",
+          "type": "int32_t",
+          "name": "terminal_address"
+        },
+        {
+          "index": 1,
+          "original": "user",
+          "type": "int32_t",
+          "name": "query_address"
+        },
+        {
+          "index": 2,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "lateral_offset"
+        },
+        {
+          "index": 3,
+          "original": "stackDouble_30",
+          "type": "double",
+          "name": "world_x"
+        },
+        {
+          "index": 4,
+          "original": "stackDouble_28",
+          "type": "double",
+          "name": "world_y"
+        },
+        {
+          "index": 5,
+          "original": "stackDouble_20",
+          "type": "double",
+          "name": "world_z"
+        },
+        {
+          "index": 6,
+          "original": "stackDouble_18",
+          "type": "double",
+          "name": "offset_x"
+        },
+        {
+          "index": 7,
+          "original": "stackDouble_10",
+          "type": "double",
+          "name": "offset_y"
+        },
+        {
+          "index": 8,
+          "original": "stackDouble_8",
+          "type": "double",
+          "name": "offset_z"
+        }
+      ],
+      "body_digest": "88d03f11539427877f5afe58b58bd4090496298ac9685a2a07e7bbb6d2f1366b"
+    },
+    "Terminal_Run": {
+      "address": "004438E0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "terminal",
+          "type": "Terminal *",
+          "name": "terminal_object"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "task",
+          "type": "int32_t",
+          "name": "terminal_address"
+        },
+        {
+          "index": 1,
+          "original": "expr",
+          "type": "char",
+          "name": "has_expression"
+        },
+        {
+          "index": 2,
+          "original": "type",
+          "type": "uint32_t",
+          "name": "object_type"
+        },
+        {
+          "index": 3,
+          "original": "floatValue3",
+          "type": "long double",
+          "name": "expression_value"
+        },
+        {
+          "index": 4,
+          "original": "stackUint_8",
+          "type": "uint8_t",
+          "name": "rounded_value"
+        }
+      ],
+      "body_digest": "a4eec8bbfc1a8a980fced775f0ca95684e54edbfb0b8e98e1104a7cc4d6cb9e1"
+    }
+  }
+}
