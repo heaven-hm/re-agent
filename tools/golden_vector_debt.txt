@@ -618,3 +618,4 @@ test:tests.test_us_verified_igire::test_texture_modifier	skipped	the case is ski
 test:tests.test_us_verified_igire::test_param_strings	skipped	the case is skipped in the suite and no native symbol can name it	Unicorn oracle: FAULT Invalid memory read (UC_ERR_READ_UNMAPPED) (called without a stub: HeapAlloc) (last guest instruction 001352E8)
 test:tests.test_us_verified_igire::test_param_init_and_types	skipped	the case is skipped in the suite and no native symbol can name it	Unicorn oracle: FAULT Invalid memory read (UC_ERR_READ_UNMAPPED) (last guest instruction 004017C0)
 test:tests.test_us_verified_igire::test_script_misc	skipped	the case is skipped in the suite and no native symbol can name it	igi1 faulted on synthetic input: signal_10
+test:tests.test_manual_evidence_citations::test_every_cited_head_resolves_and_is_reachable[notes]	skipped	the case is skipped in the suite and no native symbol can name it	no heads are cited in notes
