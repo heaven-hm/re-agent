@@ -22,23 +22,6 @@
    "addr": "0x00440E40",
    "below_threshold": false,
    "body_sha256": "fcb1b5d70a19ae1cf253ab0ab4516ce242c949b8e118fc75e8cda87300156415",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000003F"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000003F",
-     "last": "ret",
-     "succ": []
-    }
-   ],
    "cc": "i686-w64-mingw32-gcc",
    "cc_flags": [
     "-std=c11",

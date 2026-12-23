@@ -435,12 +435,6 @@ def main(argv: list[str] | None = None) -> int:
                     "below_threshold": score < THRESHOLD,
                     "score_raw": score_raw,
                     "metrics": {"retail": retail_metrics, "c11": c11_metrics, "c11_raw": raw_metrics},
-                    "c11_blocks": [
-                        {"addr": f"0x{node['addr']:08X}", "last": node["last"],
-                         "succ": [{"to": f"0x{edge['to']:08X}", "kind": edge["kind"]}
-                                  for edge in node["succ"]]}
-                        for node in blocks
-                    ],
                 })
                 summary["scored"] += 1
                 scores.append(score)
