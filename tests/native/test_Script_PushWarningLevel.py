@@ -14,4 +14,8 @@ def test_Script_PushWarningLevel(h) -> None:
         [3],
         mem={0x00A96598: u32(7, 1), 0x00A965C0: bytes(16)},
         watch={0x00A96598: 8, 0x00A965C0: 16},
+        # The recorded hang is the generic sweep's random seed; this fixture
+        # seeds the warning-level globals and watches both windows, so the
+        # stored effect is compared rather than the sweep's input.
+        unrecorded_input_ok=True,
     )
