@@ -511,3 +511,61 @@ def test_a_restart_spanning_comparison_is_uncompared_like_any_other(tmp_path: Pa
     totals = gv.uncompared_totals(gv.load_vectors(root))
     assert totals["cases"] == 1
     assert totals["observables"]["esp_delta"] == 1
+
+# --------------------------------------------------------------------------- #
+# The seam: a `test:` row is not a symbol, for every consumer at once
+#
+# #174's register carried a row keyed by a test id and the golden-vector check reported a vector as
+# failing validation, because `read_debt_register` returned the id in a map every caller expects to
+# be keyed by natives. Sealing that reader and this one means the leak cannot be reintroduced per
+# call site -- so the proof enumerates the consumers rather than trusting the next one to remember.
+# --------------------------------------------------------------------------- #
+
+TEST_ONLY_REGISTER = (
+    "# register\n"
+    "test:tests.modules.test_dyncube_tree::test_dyn_cube_get_tree_valid_categories[1]\tskipped\t"
+    "an opt-in reality check that names no single body\tmeasured: opt-in only, no retail comparison\n"
+)
+
+
+def _test_only_root(tmp_path: Path) -> Path:
+    register = tmp_path / gv.DEBT_REGISTER
+    register.parent.mkdir(parents=True, exist_ok=True)
+    register.write_text(TEST_ONLY_REGISTER)
+    return tmp_path
+
+
+def test_a_test_id_row_is_never_a_symbol_entry(tmp_path):
+    """Every symbol-keyed reader returns nothing for a register of one `test:` row."""
+    root = _test_only_root(tmp_path)
+    ceilings, exemptions = gv.read_debt_register(root)
+    assert exemptions == {}, f"read_debt_register leaked a test id as a symbol: {exemptions}"
+    _ceilings, entries, problems = gv.read_debt_entries(root)
+    assert entries == {}, f"read_debt_entries leaked a test id as a symbol: {entries}"
+    assert not problems, problems
+
+
+def test_the_only_door_for_test_id_rows_returns_it(tmp_path):
+    root = _test_only_root(tmp_path)
+    rows, problems = gv.read_test_id_rows(root)
+    assert not problems
+    assert list(rows) == ["tests.modules.test_dyncube_tree::test_dyn_cube_get_tree_valid_categories[1]"]
+    assert rows[next(iter(rows))]["cause"]
+
+
+def test_no_symbol_keyed_consumer_mentions_the_test_id(tmp_path):
+    """Enumerated consumers, so a new one is caught by this list rather than by a report later."""
+    root = _test_only_root(tmp_path)
+    test_id = "tests.modules.test_dyncube_tree::test_dyn_cube_get_tree_valid_categories[1]"
+    seen = {}
+    seen["read_debt_register"] = dict(gv.read_debt_register(root)[1])
+    seen["read_debt_entries"] = dict(gv.read_debt_entries(root)[1])
+    for name, mapping in seen.items():
+        assert not [key for key in mapping if test_id in key or key.startswith(gv.TEST_ID_PREFIX)], (
+            f"{name} exposes the test id as a symbol key"
+        )
+    # The gate's golden-vector check reads the register through read_debt_entries; a vector's symbol
+    # can therefore never coincide with a test id, which is the shape of #174's failure.
+    from tools import igi_verify
+    gate_entries = igi_verify._golden_vectors_module().read_debt_entries(root)[1]
+    assert gate_entries == {}

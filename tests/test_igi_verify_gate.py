@@ -531,6 +531,34 @@ def test_a_test_id_row_is_validated_even_when_the_run_skips_nothing(tmp_path):
     assert "no skipped case with that id" in check["detail"]
 
 
+def test_a_test_id_row_with_no_cause_fails_the_static_scope(tmp_path):
+    """A malformed `test:` row must fail where there is no oracle, not only in the live leg.
+
+    `read_debt_entries` reads symbol rows only, so the id rows were validated exclusively by the
+    differential leg -- and a tree with no retail run that day passed the deterministic gate with a
+    `test:` row that had no measured cause. The static scope validates them now.
+    """
+    man = build_root(tmp_path)
+    register = tmp_path / "tools" / "golden_vector_debt.txt"
+    register.write_text(
+        "# hermetic register\n"
+        "test:tests.test_gate_probe::test_probe_is_skipped\tskipped\tthe fixture is opt-in\t\n"
+    )
+
+    proc, data = run_cli(
+        tmp_path, "--scope", "static",
+        "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD", "--manifests", str(man),
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    check = find_check(data, "golden_vectors")
+    assert check["status"] == "FAIL"
+    detail = " ".join(check["evidence"]["problems"])
+    assert "tests.test_gate_probe::test_probe_is_skipped" in detail
+    assert "no measured cause" in detail
+    assert "golden_vector_debt.txt:2" in detail
+
+
 def test_stale_active_test_row_fails(tmp_path):
     """A row for a native that has since gained a test would mask a future regression."""
     man = build_root(tmp_path)
