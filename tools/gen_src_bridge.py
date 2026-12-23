@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "recomp"))
 from analyze import Analyzer  # noqa: E402
 import tick_rate  # noqa: E402
 import abi_analysis  # noqa: E402
+import abi_model as abi_conventions  # noqa: E402  (the local AbiModel instance is `abi_model`)
 
 
 # Functions already replaced by recomp/runtime/tick_rate/HLE/PATCHES/NATIVE.
@@ -1143,6 +1144,25 @@ def main() -> int:
                     for e in reads):
                 # The C parameters are as narrow as the machine-code reads, so
                 # neither side can observe the upper bits of the argument slots.
+                ok_bin, r_bin = True, "ok"
+        # A declared stdcall function returns with `ret imm16`, which the cdecl
+        # classifier refuses. The immediate is the argument byte count, so it validates
+        # the declaration against the bytes: `imm == 4 * params` accepts, anything else
+        # is refused here with both numbers. A function without the marker is untouched.
+        if not ok_bin and r_bin == "stdcall-ret-imm":
+            signature = str(row.get("signature", ""))
+            if abi_conventions.convention_for(signature) == abi_conventions.STDCALL:
+                import_ = (ev_bin or {}).get("imm")
+                try:
+                    params_declared = abi_conventions.declared_params(signature)
+                except ValueError:
+                    params_declared = -1
+                problems = abi_conventions.validate_stdcall(import_, params_declared)
+                if problems:
+                    reject(p, "abi", "stdcall-arity-mismatch",
+                           {"detail": "; ".join(problems), "imm": import_,
+                            "declared_params": params_declared, "signature": signature})
+                    continue
                 ok_bin, r_bin = True, "ok"
         if not ok_bin and not (r_bin == "uses-x87" and addr in x87_verified):
             reject(p, "abi", r_bin, ev_bin)
