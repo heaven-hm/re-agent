@@ -8,6 +8,7 @@ failures, so each is asserted to fail and to name what it caught.
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 from pathlib import Path
 
@@ -124,12 +125,14 @@ def test_missing_active_set_is_a_failure_not_a_pass(tmp_path: Path) -> None:
     assert any("no active set was supplied" in proof for proof in proofs), proofs
 
 
-def test_observable_no_reader_compares_fails(tmp_path: Path) -> None:
+def test_a_lone_stack_delta_is_not_a_measurement(tmp_path: Path) -> None:
+    # The harness reports esp_delta and the four registers together, so one of them alone is neither the
+    # measured form nor an honest `uncompared`: it is a claim about a comparison that was not made.
     root = _root(tmp_path)
     vector = _vector(**{"cases.0.expected.esp_delta": 8})
     _write(root, vector)
     proofs = _proofs(root)
-    assert any("unreplayable" in proof and "esp_delta" in proof for proof in proofs), proofs
+    assert any("esp_delta" in proof and "does not carry" in proof for proof in proofs), proofs
 
 
 def test_flags_value_fails_because_the_runtime_never_measures_it(tmp_path: Path) -> None:
@@ -357,7 +360,7 @@ def test_an_asserted_register_claim_is_refused_not_believed(tmp_path: Path) -> N
     root = _root(tmp_path)
     _write(root, _vector(**{"cases.0.expected.callee_saved_intact": True}))
     proofs = _proofs(root)
-    assert any("callee_saved_intact" in proof and "nothing on the host side reports it" in proof
+    assert any("callee_saved_intact" in proof and "without the named registers" in proof
                for proof in proofs), proofs
 
 
@@ -388,12 +391,123 @@ def test_an_uncompared_observable_with_a_reason_is_accepted_and_counted(tmp_path
     assert totals["observables"] == {"callee_saved_intact": 1, "esp_delta": 1}
 
 
-def test_the_recorder_does_not_write_either_observable_as_a_constant() -> None:
+def test_the_recorder_does_not_write_the_observables_as_constants() -> None:
     # A source-level pin, because the defect was a literal in a dict: the reader can only refuse what it
-    # sees, and the recorder is the thing that must stop inventing values.
+    # sees, and the recorder is the thing that must stop inventing values. The fields now come from
+    # `stack_and_register_observables(res)` -- measured when the harness reports them, `uncompared` otherwise.
     source = (Path(__file__).resolve().parent.parent / "tools" / "record_golden_vectors.py").read_text()
 
     assert '"esp_delta": None' not in source
     assert '"callee_saved_intact": True' not in source
-    assert '"esp_delta": gv.UNCOMPARED' in source
-    assert '"callee_saved_intact": gv.UNCOMPARED' in source
+    assert "**stack_and_register_observables(res)" in source
+
+
+def test_the_recorder_writes_measured_values_when_the_harness_reports_them() -> None:
+    spec = importlib.util.spec_from_file_location(
+        "record_golden_vectors",
+        Path(__file__).resolve().parent.parent / "tools" / "record_golden_vectors.py")
+    recorder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(recorder)
+
+    class Measured:
+        esp_delta = 4
+        ebx = True
+        esi = True
+        edi = True
+        ebp = False
+
+    class NotReported:
+        pass
+
+    assert recorder.stack_and_register_observables(Measured()) == {
+        "esp_delta": 4, "ebx": True, "esi": True, "edi": True, "ebp": False}
+    assert recorder.uncompared_reasons(Measured()) == {}
+    assert recorder.stack_and_register_observables(NotReported()) == {
+        name: gv.UNCOMPARED for name in ("esp_delta", "ebx", "esi", "edi", "ebp")}
+    assert set(recorder.uncompared_reasons(NotReported())) == {
+        "esp_delta", "ebx", "esi", "edi", "ebp"}
+
+
+MEASURED_FIVE = {
+    "esp_delta": 4,
+    "ebx": True,
+    "esi": True,
+    "edi": True,
+    "ebp": True,
+}
+
+
+def test_the_whole_five_key_measurement_is_accepted(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    vector = _vector(**{f"cases.0.expected.{name}": value for name, value in MEASURED_FIVE.items()})
+    _write(root, _reseal(vector))
+
+    assert _proofs(root) == []
+    totals = gv.uncompared_totals(gv.load_vectors(root))
+    assert totals == {"cases": 0, "observables": {}}, "a measured case is not an uncompared one"
+
+
+def test_a_partial_measurement_is_refused(tmp_path: Path) -> None:
+    # ebx measured beside esi/edi/ebp absent reads as "the callee-saved registers were checked" when three of
+    # them were not, which is the same fabrication as the constant this contract replaced.
+    root = _root(tmp_path)
+    vector = _vector(**{"cases.0.expected.esp_delta": 4, "cases.0.expected.ebx": True})
+    _write(root, _reseal(vector))
+
+    proofs = _proofs(root)
+    assert any("does not carry" in proof and "esi" in proof for proof in proofs), proofs
+
+
+def test_a_mixed_measured_and_uncompared_class_is_refused(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    vector = _vector(**{f"cases.0.expected.{name}": value for name, value in MEASURED_FIVE.items()})
+    vector["cases"][0]["expected"]["esi"] = gv.UNCOMPARED
+    vector["cases"][0]["uncompared"] = {"esi": "the register report was not available for this call"}
+    _write(root, _reseal(vector))
+
+    proofs = _proofs(root)
+    assert any("esi is `uncompared` while the rest of the same comparison is measured" in proof
+               for proof in proofs), proofs
+
+
+def test_a_stack_delta_that_is_not_whole_words_is_refused(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    values = dict(MEASURED_FIVE, esp_delta=6)
+    vector = _vector(**{f"cases.0.expected.{name}": value for name, value in values.items()})
+    _write(root, _reseal(vector))
+
+    proofs = _proofs(root)
+    assert any("not a multiple of 4" in proof for proof in proofs), proofs
+
+
+def test_a_register_carrying_a_number_is_refused(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    values = dict(MEASURED_FIVE, ebx=0x12345678)
+    vector = _vector(**{f"cases.0.expected.{name}": value for name, value in values.items()})
+    _write(root, _reseal(vector))
+
+    proofs = _proofs(root)
+    assert any("ebx must be a boolean" in proof for proof in proofs), proofs
+
+
+def test_a_restart_spanning_comparison_is_uncompared_like_any_other(tmp_path: Path) -> None:
+    # A comparison whose entry and exit values came from different children is not a delta; the harness says
+    # so and the reader accepts the reason rather than treating it as a defect.
+    root = _root(tmp_path)
+    vector = _vector(**{
+        "cases.0.expected.esp_delta": gv.UNCOMPARED,
+        "cases.0.expected.ebx": gv.UNCOMPARED,
+        "cases.0.expected.esi": gv.UNCOMPARED,
+        "cases.0.expected.edi": gv.UNCOMPARED,
+        "cases.0.expected.ebp": gv.UNCOMPARED,
+    })
+    vector["cases"][0]["uncompared"] = {
+        name: "the comparison spans a harness restart: entry and exit values came from different children"
+        for name in ("esp_delta", "ebx", "esi", "edi", "ebp")
+    }
+    _write(root, _reseal(vector))
+
+    assert _proofs(root) == []
+    totals = gv.uncompared_totals(gv.load_vectors(root))
+    assert totals["cases"] == 1
+    assert totals["observables"]["esp_delta"] == 1
