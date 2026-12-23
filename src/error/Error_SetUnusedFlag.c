@@ -3,7 +3,7 @@
  *
  * Name      : Error_SetUnusedFlag
  * Module    : error
- * Signature : void Error_SetUnusedFlag(int intValue)
+ * Signature : void Error_SetUnusedFlag(int flag_value)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "error.h"
 
-void Error_SetUnusedFlag(int intValue)
+void Error_SetUnusedFlag(int flag_value)
 {
-  rt_native_method_enter(0x004AF8B0u, "Error_SetUnusedFlag", 1u, (uint64_t)(uint32_t)(intValue));
-  _globalData_0093627c = (uint32_t)intValue;
+  rt_native_method_enter(0x004AF8B0u, "Error_SetUnusedFlag", 1u, (uint64_t)(uint32_t)(flag_value));
+  _globalData_0093627c = (uint32_t)flag_value;
   return;
 
 }

@@ -185783,11 +185783,11 @@
    "ledger": null,
    "status": "ENTRY_POINT_BLOCKED",
    "verification_scope": "PART (a), measured: the isolated x87 pair, 46 cases, retail bytes executed in Unicorn under control words 0x0E7F (truncation, the mode in force) and 0x027F (nearest), compared against an independent model of both modes. PART (b), reviewed at instruction level: the FPU self-check (9 instructions, expects -1 not -2), the message loop at 0x0048F841 (39 instructions: PeekMessageA(PM_NOREMOVE), GetMessageA whose zero return carries msg.wParam out, TranslateMessage, DispatchMessageA, exit to teardown on the quit flag) and the teardown at 0x0048F8A7 (17 instructions ending in ret 0x10 at 0x0048F8DE). COVERED SHARE: 65 of 263 instructions = 24.7%. NOT COVERED: the 185-instruction setup path (70.3%), and the 6-instruction self-check failure path at 0x0048F8E1.",
-   "integration_status": "PART (c), measured and negative in the honest direction. At head 5aff88298 with the row landed, mode=native dispatches AppMain_WinMain to the C11 body, the body runs, registers the window class, and advances to AppContext_SetActive @ 0x0048F140, where it is REFUSED at safety/uses-CodePointer: the entry does not boot under strict native. Retail at 0x0048F140 is 8b 44 24 04 mov eax,[esp+4]; 0f be c8 movsx ecx,al; 89 0d fc 8b 5c 00 mov [0x005C8BFC],ecx; 8b 0d 18 8c 5c 00 mov ecx,[0x005C8C18]; 85 c9 test ecx,ecx; 74 0d je 0x0048F164; 8b 15 1c 8c 5c 00 mov edx,[0x005C8C1C]; 52 push edx; 50 push eax; ff d1 call ecx; 83 c4 08 add esp,8; c3 ret - a guarded indirect call through the global at 0x005C8C18 with its context at 0x005C8C1C, so the refusal is retail's own shape and not a decompiler artefact; and because the guard at 0x0048F155 is not taken at boot (that global is still null), the native is refused for a construct this path does not execute at all. The next increment is therefore an adapter that models the guest code pointer, not a body edit. An earlier head, e35d093be, refused the function outright at abi/uses-x87 (0x0048F7F5 fld, bytes d9442410), so the row landed between those two heads.",
-   "precedent": "For a function that cannot be called in isolation, transcription plus isolated instruction evidence is BLOCKED, never VERIFIED; the end-to-end observation is integration status, and a failed boot with a named fault is a valid record of progress and an invalid claim of verification. UNBLOCK CONDITION: Game_DataSymbolLoad verified and active, then the caller's argument convention checked against the retail instruction at the call site - after which the setup path can be compared region by region and the boot re-run.",
+   "integration_status": "PART (c), measured and negative in the honest direction, at src/core/AppMain_WinMain.c byte-identical to #130's head 12ff962e9. mode=native dispatches AppMain_WinMain to the C11 body, the body runs and registers the window class at 0x0048F57E, and advances to the call at 0x0048F615 (e8 26 fb ff ff call 0x0048F140, argument push 1 at 0x0048F613), where it is REFUSED. VERBATIM RUNTIME LINE: 'native mode: cannot execute AppContext_SetActive @ 0048F140 (caller FDFDFD00): no registered native implementation'. The entry does not boot under strict native. The refusal is retail's own construct rather than a defect in the body: 0x0048F140 is 8B 44 24 04 mov eax,[esp+4]; 0F BE C8 movsx ecx,al; 89 0D FC 8B 5C 00 mov [0x005C8BFC],ecx; 8B 0D 18 8C 5C 00 mov ecx,[0x005C8C18]; 85 C9 test ecx,ecx; 74 0D je 0x0048F164; 8B 15 1C 8C 5C 00 mov edx,[0x005C8C1C]; 52 50 push edx; push eax; FF D1 call ecx; 83 C4 08 add esp,8; C3 ret - a guarded indirect call through the guest code pointer at 0x005C8C18 with its context at 0x005C8C1C. Because the guard at 0x0048F155 is not taken at boot (that global is still null), the native is refused for a construct this path does not execute, so the next increment is an adapter that models the guest code pointer, not a body edit. The earlier Game_DataSymbolLoad fault recorded in the first version of this record no longer happens; the frontier is this refusal. An earlier head, e35d093be, refused the function outright at abi/uses-x87 (0x0048F7F5 fld, bytes d9442410), so the row landed between that head and 5aff88298.",
+   "precedent": "For a function that cannot be called in isolation, transcription plus isolated instruction evidence is BLOCKED, never VERIFIED; the end-to-end observation is integration status, and a failed boot with a named fault is a valid record of progress and an invalid claim of verification. UNBLOCK CONDITION (current): AppContext_SetActive 0x0048F140 given a native implementation that models the guest code pointer at 0x005C8C18 with its context at 0x005C8C1C, after which the setup path can be compared region by region and the mode=native boot re-run. The Game_DataSymbolLoad condition in the first version of this record is cleared - that fault no longer occurs - so this record is not a resting place for a hard function: it names the refusal that happens now.",
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "f35913c15",
+    "review_commit": "9a34bf348",
     "reviewed_at": "",
     "test_node": "tests/native/test_AppMain_WinMain.py (4 cases) + tests/test_x87_pair_appmain_winmain.py (46 cases)",
     "source_inspected": true,
@@ -185812,6 +185812,155 @@
     "notes": "Written by the independent verification lane after its own disassembly, not from the lane's prose. Ratified precedent: entry points are recorded through tools/entry_point_natives.txt and never promoted to VERIFIED. The 46 x87 cases are evidence about the retail bytes; they are not evidence about our body, which is why parts (a) and (b) live under verification_scope and (c) under integration_status.",
     "accepted": true
    }
+  },
+  {
+   "symbol": "File_FindLoaded",
+   "address": "0x004B1A90",
+   "module": "core",
+   "source": "src/core/File_FindLoaded.c",
+   "signature": "LoadedFile * File_FindLoaded(void * dataPtr)",
+   "return_type": "LoadedFile *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_File_FindLoaded.py::test_File_FindLoaded[1]",
+    "tests/native/test_File_FindLoaded.py::test_File_FindLoaded[2]",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/File_FindLoaded-1]",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/File_FindLoaded-2]",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
+   ],
+   "test_files": [
+    "tests/native/test_File_FindLoaded.py",
+    "tests/test_active_catalog_parity.py",
+    "tests/test_all_active_functions.py",
+    "tests/test_unicorn_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_File_FindLoaded.py::test_File_FindLoaded[1]": "handwritten",
+    "tests/native/test_File_FindLoaded.py::test_File_FindLoaded[2]": "handwritten",
+    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/File_FindLoaded-1]": "generic_sweep",
+    "tests/test_all_active_functions.py::test_function_matches_retail_x86[core/File_FindLoaded-2]": "generic_sweep",
+    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_File_FindLoaded.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "watch": [
+     "tests/native/test_File_FindLoaded.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "direct_check": [
+     "tests/native/test_File_FindLoaded.py",
+     "tests/test_all_active_functions.py"
+    ],
+    "emu_diff": [
+     "tests/test_active_catalog_parity.py",
+     "tests/test_unicorn_parity.py"
+    ],
+    "mem": [
+     "tests/test_all_active_functions.py"
+    ],
+    "memory_assert": [
+     "tests/test_unicorn_parity.py"
+    ],
+    "direct_oracle_run": [
+     "tests/test_unicorn_parity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 4,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "signal_10",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004B1A90: File_FindLoaded"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/File_FindLoaded.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "6 nodes in 4 files (4 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 6"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "f33147dc3",
+    "reviewed_at": "2026-12-23",
+    "test_node": "tests/native/test_File_FindLoaded.py::test_File_FindLoaded",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B1A90: a1 70 39 94 00 mov eax,[0x00943970]; 8b 54 24 04 mov edx,[esp+4]; 8b 08 mov ecx,[eax]; 85 c9 test ecx,ecx; 74 0d je 0x004B1AAC; 39 50 18 cmp [eax+0x18],edx; 74 18 je 0x004B1ABC; 8b c1 mov eax,ecx; 8b 09 mov ecx,[ecx]; 85 c9 test ecx,ecx; 75 f3 jne 0x004B1A9F; and the not-found path at 0x004B1AAC: 52 push edx; 68 70 6f 54 00 push 0x00546F70; e8 f9 dc ff ff call 0x004AF7B0; 83 c4 08 add esp,8; eb fe jmp itself. Two consequences the fixture depends on: at every iteration the null test on the current node's successor precedes the payload compare of that node (the first pass at 0x004B1A9B, later passes by the 0x75F3 edge into 0x004B1A9F only when ecx is non-zero, since a zero falls through to the error path), so a node with no successor takes the error path even when its payload matches; and the found path returns eax itself at 0x004B1ABC (c3 ret), which is the matching node address, not a payload field and not a constant. Bytes re-read with capstone on 2026-12-23 from the retail image whose SHA-256 is recorded above.",
+    "fixture_provenance": "tests/native/test_File_FindLoaded.py allocates four 0x40-byte guest nodes through the harness allocator, writes each node's successor at +0x00 and its payload at +0x18, writes 0xDEADBEEF at +0x1C so a wrong-offset read cannot accidentally match, and points the 0x00943970 global at the head. Payloads are 0xAAAA0000, 0x11223344, 0x55667788, 0x99AABBCC and the two parametrised cases search payloads[1] and payloads[2], whose nodes are 0x02000060 and 0x020000B0 on this build; each matched node keeps a successor behind it, because a tail-node match is unreachable. The same guest memory is seen by the retail x86 in the oracle and by the C11 body, and the watch is the 4-byte head global.",
+    "observables": [
+     "eax under a full 0xFFFFFFFF mask: the matching node address (0x02000060 for hit=1, 0x020000B0 for hit=2)",
+     "guest memory writes over the watched 0x00943970 head word, which the found path must not change (writes=0 on both sides)",
+     "the harness's callee-saved register and stack-pointer comparison, which the DIFF phase applies to both sides"
+    ],
+    "side_effects": "The found path writes no memory and calls no callee: retail only walks guest nodes and returns the matching one, and the C11 body does the same. The not-found path would call Error_Show at 0x004AF7B0 and then loop forever, which is why no case exercises it.",
+    "test_result": "From-scratch build at c1da90ac7 (removed build and build/gen, configured, built): CONFIGURE_EXIT=0, BUILD_EXIT=0, 2 passed, native live with 6 dispatch rows for File_FindLoaded and 0 safety rejections. Three mutations, each reconfigured before rebuild and each confirmed present on disk after the build: (1) return the head instead of the matching node - still active, both cases DIFFERENT, eax(mask=FFFFFFFF, src=02000010, retail=02000060) and (src=02000010, retail=020000B0); (2) payload offset +0x18 -> +0x1C - still active, both cases trip the watchdog (phase=src, budget_ms=10000), so nothing was compared and I count it as a hang rather than a comparison; (3) equality compare -> greater-than - still active, both cases DIFFERENT with the same two retail values. The old body at f33147dc3 is refused by the bridge (implicit-int-to-ptr-assign, uintPtr2 = globalData_00943970), so the test cannot pass on it but fails as native-absent KeyError rather than as a clean eax mismatch; I do not count that as a comparison either.",
+    "limitations": [
+     "A tail-node match is unreachable by construction (retail tests the successor before comparing the payload), so the fixture always keeps a successor behind the node it expects to match and there is no case where a match happens on the last node.",
+     "The not-found path cannot be compared: retail calls Error_Show and then never returns, so there is no final state; the +0x1C mutation reaches it and trips the watchdog instead of producing a mismatch.",
+     "Both parameter positions search for a payload that is present, so the test proves the walk and the return value but not any miss behaviour.",
+     "The argument is passed as a guest address and the body round-trips it (igi_ptr then igi_guest_addr), which is exercised only for guest-address arguments, the only form the dispatch passes.",
+     "The ledger for this session records diff_fault=4 alongside the two identical cases: the generic sweeps (test_all_active_functions[core/File_FindLoaded-1/-2] and their parity counterparts) drive the walk into the not-found path, which calls Error_Show and never returns, so they fault rather than compare. Those four faults are the same non-termination the fixture avoids by always leaving a successor behind the matched node; they are not mismatches and they do not carry a verdict."
+    ],
+    "notes": "The two positions return different retail values (0x02000060 and 0x020000B0), so eax follows arg0 and a constant-return body cannot pass; the old committed body did return the constant 0 and I measured it inactive rather than divergent. Mutations 1 and 3 compare on two different axes - the returned expression and the compared predicate - and the head node 0x02000010 is the value both mutants return, which is how I know the observed retail values are the matching nodes and not an artefact of the walk.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "faults": [
