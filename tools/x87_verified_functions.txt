@@ -15,4 +15,10 @@
 0x004B3320 Vec3d_IsZero src/core/Vec3d_IsZero.c  # x87: fld m64, fcomp m64, fnstsw (C3 test only)
 0x004B3360 Vec3d_Equal src/core/Vec3d_Equal.c  # x87: fld m64, fcomp m64, fnstsw (C3 test only)
 0x0051EE80 MipMapControl_Create src/misc/MipMapControl_Create.c  # x87: fld m32, fstp m32 (same value)
-0x0048F530 AppMain_WinMain src/core/AppMain_WinMain.c  # x87: fld m32, fistp m64 (rounding-mode self-check on -1.75 under RC=truncate; instruction-scope proof in tests/test_x87_pair_appmain_winmain.py)
+# 0x0048F530 AppMain_WinMain is deliberately ABSENT. Its fld m32 / fistp m64 pair is proven
+#   in isolation (tests/test_x87_pair_appmain_winmain.py, 46 cases) but the function is not a
+#   clean x87 promotion candidate: the flow analysis cannot prove the x87 stack across its
+#   `call 0x00498460` sites, so its stack_summary stays unproven; and it can never satisfy the
+#   contract this list states above, because a process entry point has no passing
+#   igi1-versus-oracle differential in tests/test_x87_native_batch.py. Its record is
+#   ENTRY_POINT_BLOCKED in docs/c11_native_independent_review.json.
