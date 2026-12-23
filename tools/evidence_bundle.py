@@ -681,8 +681,9 @@ SOURCE_DOC = {
         "basic-block-graph comparison of the compiled C11 body against retail",
         "`evidence/cfgdiff/<module>.json`",
         "`python3 tools/cfg_differential.py`",
-        "Compiles the body for 32-bit x86 with the project's flags, disassembles it with radare2 and "
-        "scores the graph against retail's on metrics that survive a compiler change.",
+        "Compiles the body for 32-bit x86 with the project's flags, recovers its basic blocks by "
+        "recursive descent and scores the graph against retail's on metrics that survive a compiler "
+        "change (log-tolerant counts with a hard zero rule for a missing feature).",
     ),
     "angr": (
         "bounded symbolic reachability and path feasibility",

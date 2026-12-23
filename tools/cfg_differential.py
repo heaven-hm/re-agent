@@ -62,10 +62,10 @@ sys.path.insert(0, str(ROOT))
 from tools.cfg_basics import (  # noqa: E402
     THRESHOLD,
     WEIGHTS,
-    build_graph,
     cfg_metrics,
     score_cfgs,
 )
+from tools.cfg_c11 import read_coff_text, recover_blocks  # noqa: E402
 from tools.evidence_bundle import (  # noqa: E402
     EVIDENCE,
     RETAIL_SHA256,
@@ -135,41 +135,24 @@ def compile_body(src: Path, out: Path, cc: str, includes: list[Path]) -> tuple[b
     return True, ""
 
 
-def r2_cfg(r2: str, obj: Path, symbol: str) -> tuple[list[dict], int, str]:
-    """Blocks and call count for one compiled object."""
-    cmd = [r2, "-2", "-q", "-e", "scr.color=0", "-e", "scr.html=false",
-           "-c", f"aa; s sym._{symbol}; af; ?e ===blocks===; afbj", str(obj)]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
-    lines = (proc.stdout or "").splitlines()
-    blocks: list[dict] = []
-    for i, line in enumerate(lines):
-        if line.strip() == "===blocks===":
-            for following_line in lines[i + 1:]:
-                if following_line.strip().startswith("["):
-                    try:
-                        blocks = json.loads(following_line)
-                    except json.JSONDecodeError:
-                        blocks = []
-                    break
-            break
+def r2_cfg(obj: Path) -> tuple[list[dict], int, str]:
+    """Blocks and call count for one compiled object, by recursive descent.
+
+    radare2's function analysis truncates some compiled bodies and a linear sweep
+    of the section picks up the neighbouring code, so the compiled side is
+    recovered from the section bytes the standard way: decode from the entry,
+    follow branch targets and fall-throughs, stop at returns and traps. The retail
+    side keeps its radare2 graph -- that is committed evidence, and it is not
+    bounded by a compiled object's layout.
+    """
+    try:
+        image = read_coff_text(obj)
+    except (OSError, ValueError) as exc:
+        return [], 0, str(exc)
+    blocks, calls = recover_blocks(image)
     if not blocks:
-        return [], 0, "r2 found no blocks for the compiled symbol"
-    disasm: list[dict] = []
-    extent = max((int(block["addr"]) + int(block.get("size") or 1) for block in blocks), default=0)
-    cmd = [r2, "-2", "-q", "-e", "scr.color=0",
-           "-c", f"s 0; pDj {max(extent, 1)}", str(obj)]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
-    for line in (proc.stdout or "").splitlines():
-        if line.strip().startswith("["):
-            try:
-                disasm = json.loads(line)
-            except json.JSONDecodeError:
-                disasm = []
-            break
-    calls = sum(1 for ins in disasm
-                if (ins.get("type") or "").startswith("call")
-                and HOOK_CALL not in (ins.get("opcode") or ""))
-    return build_graph(blocks, disasm), calls, ""
+        return [], 0, "recursive descent produced no blocks"
+    return blocks, calls, ""
 
 
 def retail_cfg(module: str, addr_hex: str) -> tuple[dict | None, str]:
@@ -203,7 +186,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--names", nargs="*", default=None)
     ap.add_argument("--module", default=None)
     ap.add_argument("--out", default=str(EVIDENCE / "cfgdiff"))
-    ap.add_argument("--r2", default="r2")
+    ap.add_argument("--r2", default="r2", help="kept for the retail artifact; the compiled "
+                                                "side is decoded in-process")
     ap.add_argument("--cc", default=CC)
     ap.add_argument("--report", default=None, help="write a markdown report here")
     ap.add_argument("--from-artifacts", action="store_true",
@@ -270,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
                     if args.verbose:
                         print(f"COMPILE_FAILED {native['name']}: {err}")
                     continue
-                raw_blocks, raw_calls, err = r2_cfg(args.r2, obj, native["name"])
+                raw_blocks, raw_calls, err = r2_cfg(obj)
                 if not raw_blocks:
                     rec.update({"status": "no_c11_cfg", "detail": err})
                     summary["no_cfg"] += 1
@@ -289,7 +273,7 @@ def main(argv: list[str] | None = None) -> int:
                     if args.verbose:
                         print(f"COMPILE_FAILED(normalized) {native['name']}: {err}")
                     continue
-                blocks, calls, err = r2_cfg(args.r2, norm_obj, native["name"])
+                blocks, calls, err = r2_cfg(norm_obj)
                 if not blocks:
                     rec.update({"status": "no_c11_cfg", "detail": f"normalized: {err}"})
                     summary["no_cfg"] += 1
@@ -406,15 +390,19 @@ def render_report(summary: dict, below: list[dict], scores: list[float], cmdline
         "",
         "| metric | weight | agreement |",
         "| --- | ---: | --- |",
-        "| blocks | 0.25 | `min/max` of the basic-block count |",
-        "| cond | 0.20 | `min/max` of blocks with a conditional branch |",
-        "| uncond | 0.15 | `min/max` of blocks ending in an unconditional jump |",
-        "| ret | 0.15 | `min/max` of blocks ending in a return |",
+        "| blocks | 0.25 | log-tolerant agreement between the basic-block counts |",
+        "| cond | 0.20 | log-tolerant agreement between the conditional-branch counts |",
+        "| uncond | 0.15 | log-tolerant agreement between the unconditional-jump counts |",
+        "| ret | 0.15 | log-tolerant agreement between the return counts |",
         "| out_degree | 0.15 | `1 - 0.5*sum|p-q|` over the 0/1/2-successor distribution |",
-        "| back_edges | 0.10 | `min/max` of jumps to an address at or before their block |",
+        "| back_edges | 0.10 | log-tolerant agreement between the loop back-edge counts |",
         "",
-        "Instruction counts and instruction selection are recorded but never scored: the",
-        "retail binary was built by a different compiler.",
+        "Count agreement is logarithmic: equal is 1.0, twice is 0.67, four times is 0.50. A",
+        "feature present on one side and absent on the other scores 0.0 whatever the other count,",
+        "so a body with no loop can never score as if it had one. Without that tolerance the",
+        "metric reports the compiler, not the body: a 2000-era MSVC build and today's gcc differ",
+        "by a factor of two to three on block counts for the same logic. Instruction counts and",
+        "instruction selection are recorded and never scored.",
         "",
         "Two properties of the comparison are worth knowing before reading a low score:",
         "",
@@ -422,6 +410,10 @@ def render_report(summary: dict, below: list[dict], scores: list[float], cmdline
         "  which is what the 32-bit guest ran). The build's own graph is recorded as",
         "  `metrics.c11_raw` and scored as `score_raw`; on a 64-bit host its translation guards",
         "  add branch diamonds that are scaffolding, not logic.",
+        "- The compiled graph is recovered by recursive descent from the entry (`tools/cfg_c11.py`),",
+        "  not by radare2's function analysis: that analysis truncates some compiled bodies, and a",
+        "  linear sweep of the section would count the neighbouring code. The retail graph is",
+        "  radare2's, from the committed artifact.",
         "- A body that inlines a helper the retail compiler had as one instruction scores lower",
         "  for that reason alone: `igi_x87_equal` expands to several blocks where retail has one",
         "  `fcomp`. For those natives the score is a lower bound, and the finding is the",

@@ -25,6 +25,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jmp",
      "succ": [
       {
@@ -36,7 +46,12 @@
     {
      "addr": "0x00000043",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -60,29 +75,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 2,
+     "blocks": 3,
      "calls": 1,
      "cond": 0,
      "out_degree": [
-      1,
-      1,
+      0,
+      3,
       0
      ],
-     "ret": 1,
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 6,
+     "back_edges": 2,
+     "blocks": 7,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       1,
-      3,
+      4,
       2
      ],
      "ret": 1,
-     "uncond": 2
+     "uncond": 3
     },
     "retail": {
      "back_edges": 0,
@@ -101,14 +116,14 @@
    "module": "glassshatter",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.2167,
+   "score": 0.4667,
+   "score_raw": 0.2964,
    "source": "src/glassshatter/GlassShatter_Delete.c",
    "status": "scored",
    "symbol": "GlassShatter_Delete",
@@ -121,6 +136,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -146,12 +181,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -159,12 +194,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -187,14 +222,14 @@
    "module": "glassshatter",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/glassshatter/GlassShatter_Close.c",
    "status": "scored",
    "symbol": "GlassShatter_Close",

@@ -25,6 +25,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -50,12 +60,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -63,15 +73,15 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 12,
+     "blocks": 13,
      "calls": 1,
      "cond": 5,
      "out_degree": [
-      4,
-      3,
+      6,
+      2,
       5
      ],
-     "ret": 4,
+     "ret": 6,
      "uncond": 1
     },
     "retail": {
@@ -91,14 +101,14 @@
    "module": "patrolpath",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.1083,
+   "score": 0.8684,
+   "score_raw": 0.252,
    "source": "src/patrolpath/PatrolPath_Create.c",
    "status": "scored",
    "symbol": "PatrolPath_Create",
@@ -111,6 +121,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jne",
      "succ": [
       {
@@ -131,7 +151,12 @@
     {
      "addr": "0x00000040",
      "last": "jmp",
-     "succ": []
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000050"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -155,29 +180,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
+      1,
       2,
-      0,
       1
      ],
-     "ret": 2,
-     "uncond": 0
+     "ret": 1,
+     "uncond": 1
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 12,
+     "blocks": 13,
      "calls": 1,
-     "cond": 5,
+     "cond": 6,
      "out_degree": [
-      2,
-      5,
-      5
+      3,
+      4,
+      6
      ],
-     "ret": 2,
-     "uncond": 2
+     "ret": 3,
+     "uncond": 3
     },
     "retail": {
      "back_edges": 0,
@@ -196,14 +221,14 @@
    "module": "patrolpath",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
-    "uncond": 1.0
+    "blocks": 0.8614,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
+    "ret": 1.0,
+    "uncond": 0.0
    },
-   "score": 0.775,
-   "score_raw": 0.4425,
+   "score": 0.7451,
+   "score_raw": 0.5862,
    "source": "src/patrolpath/PatrolPath_Delete.c",
    "status": "scored",
    "symbol": "PatrolPath_Delete",
@@ -216,6 +241,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -241,12 +276,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -254,12 +289,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -282,14 +317,14 @@
    "module": "patrolpath",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/patrolpath/PatrolPath_GetParams.c",
    "status": "scored",
    "symbol": "PatrolPath_GetParams",
@@ -302,6 +337,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000031"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000031",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000039"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000039",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000043"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000043",
      "last": "je",
      "succ": [
       {
@@ -330,13 +395,18 @@
     },
     {
      "addr": "0x00000054",
-     "last": "mov",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x0000006B"
+       "to": "0x00000067"
       }
      ]
+    },
+    {
+     "addr": "0x00000067",
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x0000006B",
@@ -345,6 +415,16 @@
     },
     {
      "addr": "0x00000078",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000084"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000084",
      "last": "jmp",
      "succ": [
       {
@@ -375,28 +455,28 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 10,
      "calls": 5,
      "cond": 2,
      "out_degree": [
-      1,
       2,
+      6,
       2
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 3,
-     "blocks": 22,
-     "calls": 9,
-     "cond": 11,
+     "blocks": 34,
+     "calls": 11,
+     "cond": 13,
      "out_degree": [
-      4,
-      7,
-      11
+      8,
+      13,
+      13
      ],
-     "ret": 4,
+     "ret": 8,
      "uncond": 2
     },
     "retail": {
@@ -416,14 +496,14 @@
    "module": "patrolpath",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.6958,
+    "cond": 0.7307,
+    "out_degree": 0.8,
+    "ret": 0.7737,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.302,
+   "score": 0.5561,
+   "score_raw": 0.4414,
    "source": "src/patrolpath/PatrolPath_Changed.c",
    "status": "scored",
    "symbol": "PatrolPath_Changed",
@@ -436,6 +516,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -461,12 +561,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -474,12 +574,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -502,14 +602,14 @@
    "module": "patrolpath",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/patrolpath/PatrolPath_Close.c",
    "status": "scored",
    "symbol": "PatrolPath_Close",
@@ -522,6 +622,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -547,12 +657,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -560,15 +670,15 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
-      1,
+      2,
       2,
       2
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 1
     },
     "retail": {
@@ -588,14 +698,14 @@
    "module": "patrolpath",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.23,
+   "score": 0.8684,
+   "score_raw": 0.2974,
    "source": "src/patrolpath/PatrolPath_FromNode.c",
    "status": "scored",
    "symbol": "PatrolPath_FromNode",

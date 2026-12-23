@@ -20,11 +20,21 @@
  "functions": {
   "0x00404390": {
    "addr": "0x00404390",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "77d6825e3b469814dd10afb6d8ff08eae565eb025f42c01ecbad56f69103b1b1",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "je",
      "succ": [
       {
@@ -90,14 +100,76 @@
      ]
     },
     {
-     "addr": "0x00000110",
-     "last": "mov",
+     "addr": "0x00000090",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000114"
+       "to": "0x000000B1"
       }
      ]
+    },
+    {
+     "addr": "0x0000009C",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000B1"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000B1",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000EC"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000B5"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000B5",
+     "last": "jg",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000090"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000F5"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000EC",
+     "last": "jg",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000090"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000F5"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000F5",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000110",
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000114",
@@ -125,30 +197,30 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 0,
-     "blocks": 7,
-     "calls": 2,
-     "cond": 4,
+     "back_edges": 2,
+     "blocks": 14,
+     "calls": 3,
+     "cond": 7,
      "out_degree": [
-      1,
-      2,
-      4
+      3,
+      4,
+      7
      ],
-     "ret": 1,
+     "ret": 3,
      "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 3,
-     "blocks": 13,
-     "calls": 2,
-     "cond": 8,
+     "back_edges": 5,
+     "blocks": 28,
+     "calls": 3,
+     "cond": 17,
      "out_degree": [
-      2,
-      3,
-      8
+      5,
+      6,
+      17
      ],
-     "ret": 2,
-     "uncond": 2
+     "ret": 5,
+     "uncond": 3
     },
     "retail": {
      "back_edges": 2,
@@ -166,15 +238,15 @@
    },
    "module": "config",
    "parts": {
-    "back_edges": 0.0,
-    "blocks": 0.4118,
-    "cond": 0.4,
-    "out_degree": 0.916,
-    "ret": 1.0,
+    "back_edges": 1.0,
+    "blocks": 0.8838,
+    "cond": 0.8132,
+    "out_degree": 0.8445,
+    "ret": 0.6667,
     "uncond": 1.0
    },
-   "score": 0.6203,
-   "score_raw": 0.6995,
+   "score": 0.8603,
+   "score_raw": 0.7131,
    "source": "src/config/Config_AddDisplayMode.c",
    "status": "scored",
    "symbol": "Config_AddDisplayMode",
@@ -187,6 +259,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -212,12 +294,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -225,12 +307,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -253,14 +335,14 @@
    "module": "config",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/config/Config_GetGraphicOptions.c",
    "status": "scored",
    "symbol": "Config_GetGraphicOptions",
@@ -273,6 +355,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -298,12 +390,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -311,12 +403,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -339,14 +431,14 @@
    "module": "config",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/config/Config_GetSoundOptions.c",
    "status": "scored",
    "symbol": "Config_GetSoundOptions",
@@ -359,6 +451,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "jne",
      "succ": [
       {
@@ -378,6 +480,16 @@
     },
     {
      "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000045"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000045",
      "last": "ret",
      "succ": []
     }
@@ -403,12 +515,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -416,12 +528,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -444,14 +556,14 @@
    "module": "config",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.875,
-   "score_raw": 0.875,
+   "score": 0.8895,
+   "score_raw": 0.8895,
    "source": "src/config/Config_RemoveLanguageAlias.c",
    "status": "scored",
    "symbol": "Config_RemoveLanguageAlias",
@@ -464,6 +576,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000038"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000038",
      "last": "je",
      "succ": [
       {
@@ -482,12 +614,42 @@
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x00000046"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000046",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
        "to": "0x0000004E"
       }
      ]
     },
     {
      "addr": "0x0000004E",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000053"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000053",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000058"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000058",
      "last": "jmp",
      "succ": [
       {
@@ -498,16 +660,26 @@
     },
     {
      "addr": "0x00000061",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000068"
+       "to": "0x0000006D"
       }
      ]
     },
     {
      "addr": "0x00000068",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006D",
      "last": "jmp",
      "succ": [
       {
@@ -538,12 +710,12 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 5,
-     "calls": 7,
+     "blocks": 11,
+     "calls": 8,
      "cond": 1,
      "out_degree": [
       0,
-      4,
+      10,
       1
      ],
      "ret": 0,
@@ -551,12 +723,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 7,
-     "calls": 7,
+     "blocks": 13,
+     "calls": 9,
      "cond": 2,
      "out_degree": [
       0,
-      5,
+      11,
       2
      ],
      "ret": 0,
@@ -579,14 +751,14 @@
    "module": "config",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 0.6,
+    "blocks": 0.5579,
     "cond": 1.0,
-    "out_degree": 0.2,
+    "out_degree": 0.0909,
     "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.38,
-   "score_raw": 0.25,
+   "score": 0.3531,
+   "score_raw": 0.3091,
    "source": "src/config/Config_Read.c",
    "status": "scored",
    "symbol": "Config_Read",
@@ -599,6 +771,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000049"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000049",
      "last": "je",
      "succ": [
       {
@@ -613,6 +805,26 @@
     },
     {
      "addr": "0x00000051",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000067"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000067",
      "last": "jle",
      "succ": [
       {
@@ -627,16 +839,26 @@
     },
     {
      "addr": "0x00000076",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000080"
+       "to": "0x0000008F"
       }
      ]
     },
     {
      "addr": "0x00000080",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000008F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000008F",
      "last": "jg",
      "succ": [
       {
@@ -651,16 +873,36 @@
     },
     {
      "addr": "0x0000009C",
-     "last": "mov",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x000000A0"
+       "to": "0x000000A8"
       }
      ]
     },
     {
      "addr": "0x000000A0",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000A8"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000A8",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000AD"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000AD",
      "last": "jne",
      "succ": [
       {
@@ -680,6 +922,16 @@
     },
     {
      "addr": "0x000000BD",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000C5"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000C5",
      "last": "jmp",
      "succ": [
       {
@@ -690,8 +942,33 @@
     },
     {
      "addr": "0x000000D9",
-     "last": "mov",
-     "succ": []
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000EF"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000EF",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x000000F0"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000F0",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x000000F0"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -714,30 +991,30 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 1,
-     "blocks": 9,
-     "calls": 8,
+     "back_edges": 2,
+     "blocks": 19,
+     "calls": 11,
      "cond": 4,
      "out_degree": [
-      2,
-      3,
-      4
-     ],
-     "ret": 2,
-     "uncond": 1
-    },
-    "c11_raw": {
-     "back_edges": 4,
-     "blocks": 14,
-     "calls": 10,
-     "cond": 6,
-     "out_degree": [
       1,
-      7,
-      6
+      14,
+      4
      ],
      "ret": 1,
      "uncond": 3
+    },
+    "c11_raw": {
+     "back_edges": 4,
+     "blocks": 27,
+     "calls": 13,
+     "cond": 6,
+     "out_degree": [
+      2,
+      19,
+      6
+     ],
+     "ret": 2,
+     "uncond": 6
     },
     "retail": {
      "back_edges": 2,
@@ -755,15 +1032,15 @@
    },
    "module": "config",
    "parts": {
-    "back_edges": 0.5,
-    "blocks": 0.8889,
+    "back_edges": 1.0,
+    "blocks": 0.6345,
     "cond": 1.0,
-    "out_degree": 0.9028,
-    "ret": 0.5,
-    "uncond": 1.0
+    "out_degree": 0.6382,
+    "ret": 1.0,
+    "uncond": 0.6667
    },
-   "score": 0.8326,
-   "score_raw": 0.6574,
+   "score": 0.8044,
+   "score_raw": 0.667,
    "source": "src/config/Config_Write.c",
    "status": "scored",
    "symbol": "Config_Write",
@@ -776,6 +1053,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -801,12 +1088,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -814,12 +1101,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -842,14 +1129,14 @@
    "module": "config",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/config/Config_GetDefaultKeys.c",
    "status": "scored",
    "symbol": "Config_GetDefaultKeys",
@@ -862,6 +1149,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000052"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000052",
      "last": "je",
      "succ": [
       {
@@ -876,11 +1173,15 @@
     },
     {
      "addr": "0x00000056",
-     "last": "mov",
+     "last": "je",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x0000007F"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x00000067"
+       "to": "0x0000006B"
       }
      ]
     },
@@ -900,13 +1201,8 @@
     },
     {
      "addr": "0x0000006B",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000007F"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x0000007F",
@@ -935,28 +1231,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 5,
-     "calls": 1,
-     "cond": 2,
-     "out_degree": [
-      1,
-      2,
-      2
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 1,
-     "blocks": 7,
+     "blocks": 6,
      "calls": 1,
      "cond": 3,
      "out_degree": [
       2,
-      2,
+      1,
       3
      ],
      "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 8,
+     "calls": 1,
+     "cond": 3,
+     "out_degree": [
+      4,
+      1,
+      3
+     ],
+     "ret": 4,
      "uncond": 0
     },
     "retail": {
@@ -976,14 +1272,14 @@
    "module": "config",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.8999,
+    "cond": 0.8281,
+    "out_degree": 0.7667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.6698,
+   "score": 0.8717,
+   "score_raw": 0.7044,
    "source": "src/config/Config_GetKey.c",
    "status": "scored",
    "symbol": "Config_GetKey",
@@ -996,6 +1292,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -1021,12 +1327,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1034,12 +1340,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1062,14 +1368,14 @@
    "module": "config",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/config/Config_GetKeyCount.c",
    "status": "scored",
    "symbol": "Config_GetKeyCount",
@@ -1082,6 +1388,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000052"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000052",
      "last": "je",
      "succ": [
       {
@@ -1096,11 +1412,15 @@
     },
     {
      "addr": "0x00000056",
-     "last": "mov",
+     "last": "je",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x0000007F"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x00000067"
+       "to": "0x0000006B"
       }
      ]
     },
@@ -1120,13 +1440,8 @@
     },
     {
      "addr": "0x0000006B",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000007F"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x0000007F",
@@ -1155,28 +1470,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 5,
-     "calls": 1,
-     "cond": 2,
-     "out_degree": [
-      1,
-      2,
-      2
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 1,
-     "blocks": 7,
+     "blocks": 6,
      "calls": 1,
      "cond": 3,
      "out_degree": [
       2,
-      2,
+      1,
       3
      ],
      "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 8,
+     "calls": 1,
+     "cond": 3,
+     "out_degree": [
+      4,
+      1,
+      3
+     ],
+     "ret": 4,
      "uncond": 0
     },
     "retail": {
@@ -1196,14 +1511,14 @@
    "module": "config",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.8999,
+    "cond": 0.8281,
+    "out_degree": 0.7667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.6698,
+   "score": 0.8717,
+   "score_raw": 0.7044,
    "source": "src/config/Config_GetAction.c",
    "status": "scored",
    "symbol": "Config_GetAction",
@@ -1216,6 +1531,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -1241,12 +1566,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1254,12 +1579,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1282,14 +1607,14 @@
    "module": "config",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/config/Config_GetActionCount.c",
    "status": "scored",
    "symbol": "Config_GetActionCount",
@@ -1302,6 +1627,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -1327,12 +1662,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1340,12 +1675,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1368,14 +1703,14 @@
    "module": "config",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/config/Config_GetLanguageCount.c",
    "status": "scored",
    "symbol": "Config_GetLanguageCount",
@@ -1388,6 +1723,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -1413,12 +1758,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1426,12 +1771,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1454,14 +1799,14 @@
    "module": "config",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/config/Config_GetLanguageName.c",
    "status": "scored",
    "symbol": "Config_GetLanguageName",
@@ -1474,6 +1819,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -1499,12 +1854,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1512,12 +1867,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1540,14 +1895,14 @@
    "module": "config",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/config/Config_GetDifficultyName.c",
    "status": "scored",
    "symbol": "Config_GetDifficultyName",

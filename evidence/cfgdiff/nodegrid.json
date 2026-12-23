@@ -25,6 +25,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000052"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000052",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006E",
      "last": "je",
      "succ": [
       {
@@ -44,6 +64,16 @@
     },
     {
      "addr": "0x00000080",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000088"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000088",
      "last": "jmp",
      "succ": [
       {
@@ -55,7 +85,12 @@
     {
      "addr": "0x000000B2",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000C0"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -79,25 +114,25 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 7,
      "calls": 3,
      "cond": 1,
      "out_degree": [
-      2,
       1,
+      5,
       1
      ],
-     "ret": 2,
+     "ret": 1,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 8,
      "calls": 3,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      4,
       2
      ],
      "ret": 2,
@@ -120,14 +155,14 @@
    "module": "nodegrid",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.8333,
-    "ret": 0.5,
+    "blocks": 0.6667,
+    "cond": 0.7737,
+    "out_degree": 0.619,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.5875,
-   "score_raw": 0.655,
+   "score": 0.6643,
+   "score_raw": 0.6988,
    "source": "src/nodegrid/NodeGrid_Release.c",
    "status": "scored",
    "symbol": "NodeGrid_Release",

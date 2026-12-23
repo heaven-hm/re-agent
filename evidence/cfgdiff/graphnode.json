@@ -25,6 +25,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "jmp",
      "succ": [
       {
@@ -79,7 +89,12 @@
     {
      "addr": "0x00000098",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000A0"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -103,29 +118,29 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 6,
+     "blocks": 7,
      "calls": 1,
      "cond": 2,
      "out_degree": [
-      2,
-      2,
-      2
-     ],
-     "ret": 2,
-     "uncond": 2
-    },
-    "c11_raw": {
-     "back_edges": 2,
-     "blocks": 6,
-     "calls": 1,
-     "cond": 3,
-     "out_degree": [
       1,
-      2,
-      3
+      4,
+      2
      ],
      "ret": 1,
      "uncond": 2
+    },
+    "c11_raw": {
+     "back_edges": 4,
+     "blocks": 15,
+     "calls": 1,
+     "cond": 6,
+     "out_degree": [
+      2,
+      7,
+      6
+     ],
+     "ret": 2,
+     "uncond": 6
     },
     "retail": {
      "back_edges": 1,
@@ -144,14 +159,14 @@
    "module": "graphnode",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.8333,
+    "blocks": 0.8281,
     "cond": 1.0,
-    "out_degree": 0.8667,
-    "ret": 1.0,
+    "out_degree": 0.6286,
+    "ret": 0.7737,
     "uncond": 0.0
    },
-   "score": 0.7883,
-   "score_raw": 0.5817,
+   "score": 0.7174,
+   "score_raw": 0.5907,
    "source": "src/graphnode/GraphNode_AddLink.c",
    "status": "scored",
    "symbol": "GraphNode_AddLink",
@@ -164,6 +179,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "jmp",
      "succ": [
       {
@@ -202,13 +227,8 @@
     },
     {
      "addr": "0x00000071",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000007C"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x0000007C",
@@ -237,29 +257,29 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
-      1,
+      2,
       2,
       2
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 4,
-     "blocks": 14,
+     "blocks": 15,
      "calls": 1,
      "cond": 6,
      "out_degree": [
-      2,
+      3,
       6,
       6
      ],
-     "ret": 2,
-     "uncond": 4
+     "ret": 3,
+     "uncond": 5
     },
     "retail": {
      "back_edges": 1,
@@ -278,14 +298,14 @@
    "module": "graphnode",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.8999,
     "cond": 1.0,
-    "out_degree": 0.8,
-    "ret": 0.5,
+    "out_degree": 0.8667,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.745,
-   "score_raw": 0.4424,
+   "score": 0.805,
+   "score_raw": 0.575,
    "source": "src/graphnode/GraphNode_RemoveLink.c",
    "status": "scored",
    "symbol": "GraphNode_RemoveLink",
@@ -298,189 +318,17 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 11,
-     "calls": 1,
-     "cond": 5,
-     "out_degree": [
-      5,
-      1,
-      5
-     ],
-     "ret": 5,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "graphnode",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.3709,
-   "source": "src/graphnode/GraphNode_Create.c",
-   "status": "scored",
-   "symbol": "GraphNode_Create",
-   "threshold": 0.7
-  },
-  "0x005188B0": {
-   "addr": "0x005188B0",
-   "below_threshold": false,
-   "body_sha256": "2b0f949e81cec148ce696379b736eaa26f6c39e449c45c33a7b6041a1f6d8e80",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "graphnode",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.5083,
-   "source": "src/graphnode/GraphNode_GetParamTable.c",
-   "status": "scored",
-   "symbol": "GraphNode_GetParamTable",
-   "threshold": 0.7
-  },
-  "0x005188C0": {
-   "addr": "0x005188C0",
-   "below_threshold": true,
-   "body_sha256": "649ecfc844a022afbcca5edf3e434afc9d3f39fb85003dcd1cca1175a746ec95",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "jmp",
+     "last": "call",
      "succ": [
       {
-       "kind": "uncond",
-       "to": "0x0000003D"
+       "kind": "fallthrough",
+       "to": "0x00000040"
       }
      ]
     },
     {
-     "addr": "0x0000003D",
-     "last": "nop",
+     "addr": "0x00000040",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -514,7 +362,103 @@
       0
      ],
      "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 13,
+     "calls": 1,
+     "cond": 5,
+     "out_degree": [
+      6,
+      2,
+      5
+     ],
+     "ret": 6,
      "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graphnode",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.252,
+   "source": "src/graphnode/GraphNode_Create.c",
+   "status": "scored",
+   "symbol": "GraphNode_Create",
+   "threshold": 0.7
+  },
+  "0x005188B0": {
+   "addr": "0x005188B0",
+   "below_threshold": false,
+   "body_sha256": "2b0f949e81cec148ce696379b736eaa26f6c39e449c45c33a7b6041a1f6d8e80",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
@@ -522,12 +466,123 @@
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
       2,
+      1,
       1
      ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
      "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "graphnode",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/graphnode/GraphNode_GetParamTable.c",
+   "status": "scored",
+   "symbol": "GraphNode_GetParamTable",
+   "threshold": 0.7
+  },
+  "0x005188C0": {
+   "addr": "0x005188C0",
+   "below_threshold": true,
+   "body_sha256": "649ecfc844a022afbcca5edf3e434afc9d3f39fb85003dcd1cca1175a746ec95",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000003D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003D",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      0,
+      3,
+      0
+     ],
+     "ret": 0,
      "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      0,
+      4,
+      1
+     ],
+     "ret": 0,
+     "uncond": 2
     },
     "retail": {
      "back_edges": 0,
@@ -546,14 +601,14 @@
    "module": "graphnode",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.35,
+   "score": 0.4667,
+   "score_raw": 0.2395,
    "source": "src/graphnode/GraphNode_Run.c",
    "status": "scored",
    "symbol": "GraphNode_Run",
@@ -566,6 +621,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "je",
      "succ": [
       {
@@ -580,11 +645,15 @@
     },
     {
      "addr": "0x00000036",
-     "last": "add",
+     "last": "jne",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x00000050"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x0000003C"
+       "to": "0x00000042"
       }
      ]
     },
@@ -623,6 +692,16 @@
     },
     {
      "addr": "0x00000050",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005C",
      "last": "jmp",
      "succ": [
       {
@@ -653,29 +732,29 @@
    "metrics": {
     "c11": {
      "back_edges": 2,
-     "blocks": 6,
+     "blocks": 8,
      "calls": 2,
-     "cond": 3,
+     "cond": 4,
      "out_degree": [
       1,
-      2,
-      3
+      3,
+      4
      ],
      "ret": 1,
      "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 4,
-     "blocks": 13,
+     "back_edges": 5,
+     "blocks": 15,
      "calls": 2,
-     "cond": 7,
+     "cond": 8,
      "out_degree": [
       2,
-      4,
-      7
+      5,
+      8
      ],
      "ret": 2,
-     "uncond": 2
+     "uncond": 3
     },
     "retail": {
      "back_edges": 1,
@@ -693,15 +772,15 @@
    },
    "module": "graphnode",
    "parts": {
-    "back_edges": 0.5,
-    "blocks": 0.8571,
-    "cond": 1.0,
-    "out_degree": 0.9048,
+    "back_edges": 0.7737,
+    "blocks": 0.9217,
+    "cond": 0.8614,
+    "out_degree": 0.9286,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.75,
-   "score_raw": 0.4522,
+   "score": 0.7693,
+   "score_raw": 0.599,
    "source": "src/graphnode/GraphNode_Delete.c",
    "status": "scored",
    "symbol": "GraphNode_Delete",

@@ -25,6 +25,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003B",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000061"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000061",
      "last": "ret",
      "succ": []
     }
@@ -50,12 +80,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -63,15 +93,15 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 8,
      "calls": 3,
      "cond": 2,
      "out_degree": [
-      2,
-      1,
+      3,
+      3,
       2
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 0
     },
     "retail": {
@@ -91,14 +121,14 @@
    "module": "sortrender",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.435,
+   "score": 0.788,
+   "score_raw": 0.5262,
    "source": "src/sortrender/SortRender_Submit.c",
    "status": "scored",
    "symbol": "SortRender_Submit",
@@ -111,6 +141,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -136,12 +176,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -149,12 +189,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -177,14 +217,14 @@
    "module": "sortrender",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/sortrender/SortRender_Begin.c",
    "status": "scored",
    "symbol": "SortRender_Begin",
@@ -197,6 +237,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000032"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000032",
      "last": "ret",
      "succ": []
     }
@@ -222,12 +282,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -235,12 +295,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -263,14 +323,14 @@
    "module": "sortrender",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/sortrender/SortRender_Shutdown.c",
    "status": "scored",
    "symbol": "SortRender_Shutdown",

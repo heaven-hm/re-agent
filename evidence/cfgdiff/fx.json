@@ -25,6 +25,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -50,12 +60,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -63,12 +73,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       3,
-      0,
+      1,
       2
      ],
      "ret": 3,
@@ -91,14 +101,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.44,
+   "score": 0.8684,
+   "score_raw": 0.5563,
    "source": "src/fx/BackgroundFX_Create.c",
    "status": "scored",
    "symbol": "BackgroundFX_Create",
@@ -106,11 +116,21 @@
   },
   "0x00419950": {
    "addr": "0x00419950",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "b05ff23180aedc95f1bfd6447c6a71ee1a630a689990eb07ccf57ecb4003c56e",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000047"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000047",
      "last": "jne",
      "succ": [
       {
@@ -139,16 +159,26 @@
     },
     {
      "addr": "0x00000054",
-     "last": "xor",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000060"
+       "to": "0x00000077"
       }
      ]
     },
     {
      "addr": "0x00000060",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000077"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000077",
      "last": "jg",
      "succ": [
       {
@@ -163,11 +193,15 @@
     },
     {
      "addr": "0x0000007C",
-     "last": "mov",
+     "last": "jne",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x000000B0"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x00000084"
+       "to": "0x0000008B"
       }
      ]
     },
@@ -192,6 +226,16 @@
     },
     {
      "addr": "0x000000A0",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000AC"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000AC",
      "last": "jmp",
      "succ": [
       {
@@ -213,7 +257,12 @@
     {
      "addr": "0x000000C8",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000D0"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -237,29 +286,29 @@
    "metrics": {
     "c11": {
      "back_edges": 2,
-     "blocks": 10,
-     "calls": 3,
-     "cond": 4,
+     "blocks": 13,
+     "calls": 4,
+     "cond": 5,
      "out_degree": [
-      2,
-      4,
-      4
+      1,
+      7,
+      5
      ],
-     "ret": 2,
+     "ret": 1,
      "uncond": 2
     },
     "c11_raw": {
-     "back_edges": 6,
-     "blocks": 10,
-     "calls": 3,
-     "cond": 7,
+     "back_edges": 9,
+     "blocks": 26,
+     "calls": 6,
+     "cond": 14,
      "out_degree": [
-      0,
-      3,
-      7
+      1,
+      11,
+      14
      ],
-     "ret": 0,
-     "uncond": 3
+     "ret": 1,
+     "uncond": 5
     },
     "retail": {
      "back_edges": 1,
@@ -277,15 +326,15 @@
    },
    "module": "fx",
    "parts": {
-    "back_edges": 0.5,
-    "blocks": 0.9,
-    "cond": 1.0,
-    "out_degree": 0.9111,
-    "ret": 0.5,
+    "back_edges": 0.7737,
+    "blocks": 0.8047,
+    "cond": 0.8838,
+    "out_degree": 0.906,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.6867,
-   "score_raw": 0.4676,
+   "score": 0.7412,
+   "score_raw": 0.5894,
    "source": "src/fx/BackgroundFX_DrawShape.c",
    "status": "scored",
    "symbol": "BackgroundFX_DrawShape",
@@ -298,6 +347,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -323,12 +392,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -336,12 +405,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -364,14 +433,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/fx/BackgroundFX_Shutdown.c",
    "status": "scored",
    "symbol": "BackgroundFX_Shutdown",
@@ -384,6 +453,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "jmp",
      "succ": [
       {
@@ -395,6 +474,107 @@
     {
      "addr": "0x00000067",
      "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000070"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      0,
+      3,
+      0
+     ],
+     "ret": 0,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 20,
+     "calls": 1,
+     "cond": 8,
+     "out_degree": [
+      7,
+      5,
+      8
+     ],
+     "ret": 7,
+     "uncond": 4
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "score": 0.4667,
+   "score_raw": 0.2202,
+   "source": "src/fx/RainEffect_Create.c",
+   "status": "scored",
+   "symbol": "RainEffect_Create",
+   "threshold": 0.7
+  },
+  "0x00436A40": {
+   "addr": "0x00436A40",
+   "below_threshold": false,
+   "body_sha256": "a7bc60783da33c1549a2305c6096bde01ad46762b1fe0b324899adbb691d1dce",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -428,102 +608,16 @@
       0
      ],
      "ret": 1,
-     "uncond": 1
-    },
-    "c11_raw": {
-     "back_edges": 2,
-     "blocks": 18,
-     "calls": 1,
-     "cond": 8,
-     "out_degree": [
-      4,
-      6,
-      8
-     ],
-     "ret": 4,
-     "uncond": 2
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "fx",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 0.5,
-    "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
-    "uncond": 0.0
-   },
-   "score": 0.65,
-   "score_raw": 0.0847,
-   "source": "src/fx/RainEffect_Create.c",
-   "status": "scored",
-   "symbol": "RainEffect_Create",
-   "threshold": 0.7
-  },
-  "0x00436A40": {
-   "addr": "0x00436A40",
-   "below_threshold": false,
-   "body_sha256": "a7bc60783da33c1549a2305c6096bde01ad46762b1fe0b324899adbb691d1dce",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -546,14 +640,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/fx/RainEffect_GetParams.c",
    "status": "scored",
    "symbol": "RainEffect_GetParams",
@@ -561,13 +655,38 @@
   },
   "0x00437B90": {
    "addr": "0x00437B90",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "46cba5589c3f0bf0c0eb9fc449b769747792de3b4674a950794cb592e2a4dd48",
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "mov",
-     "succ": []
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000036"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000036",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000149"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000149",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000160"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -591,28 +710,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
+     "blocks": 3,
+     "calls": 2,
      "cond": 0,
      "out_degree": [
-      1,
       0,
+      3,
       0
      ],
-     "ret": 1,
-     "uncond": 0
+     "ret": 0,
+     "uncond": 1
     },
     "c11_raw": {
      "back_edges": 3,
-     "blocks": 81,
-     "calls": 2,
-     "cond": 40,
+     "blocks": 83,
+     "calls": 3,
+     "cond": 41,
      "out_degree": [
-      4,
       37,
-      40
+      5,
+      41
      ],
-     "ret": 4,
+     "ret": 37,
      "uncond": 2
     },
     "retail": {
@@ -632,14 +751,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
    },
-   "score": 1.0,
-   "score_raw": 0.048,
+   "score": 0.4667,
+   "score_raw": 0.1825,
    "source": "src/fx/Smoke_Create.c",
    "status": "scored",
    "symbol": "Smoke_Create",
@@ -652,6 +771,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -677,12 +806,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -690,12 +819,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -718,14 +847,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/fx/Smoke_GetParams.c",
    "status": "scored",
    "symbol": "Smoke_GetParams",
@@ -738,6 +867,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -763,12 +902,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -776,12 +915,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -804,14 +943,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/fx/ExplodeMagicObj_GetArgSize.c",
    "status": "scored",
    "symbol": "ExplodeMagicObj_GetArgSize",
@@ -824,6 +963,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -849,12 +1008,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -862,12 +1021,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -890,14 +1049,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/fx/ExplodeMagicObj_Close.c",
    "status": "scored",
    "symbol": "ExplodeMagicObj_Close",
@@ -910,6 +1069,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003B",
      "last": "je",
      "succ": [
       {
@@ -924,13 +1093,8 @@
     },
     {
      "addr": "0x00000062",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x000000BE"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x000000BE",
@@ -959,28 +1123,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 20,
+     "blocks": 23,
      "calls": 1,
-     "cond": 13,
+     "cond": 15,
      "out_degree": [
-      1,
       6,
-      13
+      2,
+      15
      ],
-     "ret": 1,
+     "ret": 6,
      "uncond": 1
     },
     "retail": {
@@ -1000,14 +1164,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.8614,
     "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.3054,
+   "score": 0.9064,
+   "score_raw": 0.37,
    "source": "src/fx/BulletHole_Delete.c",
    "status": "scored",
    "symbol": "BulletHole_Delete",
@@ -1020,6 +1184,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -1045,12 +1219,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1058,12 +1232,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1086,14 +1260,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/fx/BulletHole_GetEvent.c",
    "status": "scored",
    "symbol": "BulletHole_GetEvent",
@@ -1106,6 +1280,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -1131,12 +1315,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1144,15 +1328,15 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 7,
+     "blocks": 8,
      "calls": 1,
      "cond": 3,
      "out_degree": [
-      3,
+      4,
       1,
       3
      ],
-     "ret": 3,
+     "ret": 4,
      "uncond": 0
     },
     "retail": {
@@ -1172,14 +1356,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.4,
+   "score": 0.8684,
+   "score_raw": 0.5352,
    "source": "src/fx/Explosion_CreateHandler.c",
    "status": "scored",
    "symbol": "Explosion_CreateHandler",
@@ -1192,6 +1376,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -1217,12 +1411,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1230,12 +1424,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1258,14 +1452,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/fx/ExplodeObject_GetType.c",
    "status": "scored",
    "symbol": "ExplodeObject_GetType",
@@ -1278,6 +1472,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -1303,12 +1507,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1316,12 +1520,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1344,14 +1548,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/fx/ExplodeObject_GetParams.c",
    "status": "scored",
    "symbol": "ExplodeObject_GetParams",
@@ -1364,6 +1568,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -1389,12 +1603,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1402,12 +1616,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -1430,14 +1644,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/fx/ExplodeObject_GetParamTableHandler.c",
    "status": "scored",
    "symbol": "ExplodeObject_GetParamTableHandler",
@@ -1450,6 +1664,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002E",
      "last": "ret",
      "succ": []
     }
@@ -1475,12 +1709,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -1488,12 +1722,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -1516,14 +1750,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/fx/Rain_Close.c",
    "status": "scored",
    "symbol": "Rain_Close",
@@ -1536,6 +1770,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -1561,12 +1805,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1574,12 +1818,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1602,14 +1846,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/fx/Rain_Enable.c",
    "status": "scored",
    "symbol": "Rain_Enable",
@@ -1622,6 +1866,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -1647,12 +1901,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1660,12 +1914,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1688,14 +1942,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/fx/Rain_IsEnabled.c",
    "status": "scored",
    "symbol": "Rain_IsEnabled",
@@ -1708,6 +1962,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003E",
      "last": "jmp",
      "succ": [
       {
@@ -1719,7 +1993,12 @@
     {
      "addr": "0x0000004B",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -1743,29 +2022,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
-      1,
-      1,
+      0,
+      4,
       0
      ],
-     "ret": 1,
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 12,
+     "blocks": 15,
      "calls": 4,
-     "cond": 4,
+     "cond": 5,
      "out_degree": [
-      1,
-      7,
-      4
+      2,
+      8,
+      5
      ],
-     "ret": 1,
-     "uncond": 3
+     "ret": 2,
+     "uncond": 4
     },
     "retail": {
      "back_edges": 0,
@@ -1784,14 +2063,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.1833,
+   "score": 0.4505,
+   "score_raw": 0.2361,
    "source": "src/fx/BandFilter_Delete.c",
    "status": "scored",
    "symbol": "BandFilter_Delete",
@@ -1804,103 +2083,17 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 0,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    }
-   },
-   "module": "fx",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 0.3333,
-    "cond": 0.0,
-    "out_degree": 0.6667,
-    "ret": 0.5,
-    "uncond": 1.0
-   },
-   "score": 0.5083,
-   "score_raw": 0.5083,
-   "source": "src/fx/BandFilter_NextCamera.c",
-   "status": "scored",
-   "symbol": "BandFilter_NextCamera",
-   "threshold": 0.7
-  },
-  "0x004DA160": {
-   "addr": "0x004DA160",
-   "below_threshold": true,
-   "body_sha256": "5579d15f872f33d38228dfebcc718ce998a58c5f2d25d0ce633313170448646a",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "jmp",
+     "last": "call",
      "succ": [
       {
-       "kind": "uncond",
-       "to": "0x0000004C"
+       "kind": "fallthrough",
+       "to": "0x0000001F"
       }
      ]
     },
     {
-     "addr": "0x0000004C",
-     "last": "nop",
+     "addr": "0x0000001F",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -1926,7 +2119,7 @@
     "c11": {
      "back_edges": 0,
      "blocks": 2,
-     "calls": 2,
+     "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
@@ -1934,16 +2127,137 @@
       0
      ],
      "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 0,
+     "cond": 1,
+     "out_degree": [
+      2,
+      0,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    }
+   },
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8281,
+    "cond": 0.0,
+    "out_degree": 0.5,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "score": 0.6481,
+   "score_raw": 0.6481,
+   "source": "src/fx/BandFilter_NextCamera.c",
+   "status": "scored",
+   "symbol": "BandFilter_NextCamera",
+   "threshold": 0.7
+  },
+  "0x004DA160": {
+   "addr": "0x004DA160",
+   "below_threshold": true,
+   "body_sha256": "5579d15f872f33d38228dfebcc718ce998a58c5f2d25d0ce633313170448646a",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000004C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004C",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      0,
+      4,
+      0
+     ],
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       1,
-      1,
+      3,
       1
      ],
      "ret": 1,
@@ -1966,14 +2280,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.3833,
+   "score": 0.4505,
+   "score_raw": 0.4195,
    "source": "src/fx/HazeLayer_Delete.c",
    "status": "scored",
    "symbol": "HazeLayer_Delete",
@@ -1986,6 +2300,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -2011,12 +2335,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2024,12 +2348,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -2052,14 +2376,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/fx/HazeLayer_Push.c",
    "status": "scored",
    "symbol": "HazeLayer_Push",
@@ -2072,6 +2396,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jne",
      "succ": [
       {
@@ -2086,13 +2420,8 @@
     },
     {
      "addr": "0x0000003A",
-     "last": "add",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000058"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000058",
@@ -2121,28 +2450,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
-      2,
+      3,
       1,
       2
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 0
     },
     "retail": {
@@ -2162,14 +2491,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.8614,
     "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.705,
+   "score": 0.9064,
+   "score_raw": 0.8078,
    "source": "src/fx/HazeLayer_Enter.c",
    "status": "scored",
    "symbol": "HazeLayer_Enter",
@@ -2182,6 +2511,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -2207,12 +2546,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2220,12 +2559,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -2248,14 +2587,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/fx/HazeLayer_Pop.c",
    "status": "scored",
    "symbol": "HazeLayer_Pop",
@@ -2268,6 +2607,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "jne",
      "succ": [
       {
@@ -2282,13 +2631,8 @@
     },
     {
      "addr": "0x0000003D",
-     "last": "sub",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000049"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000049",
@@ -2317,28 +2661,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
-      2,
+      3,
       1,
       2
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 0
     },
     "retail": {
@@ -2358,14 +2702,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.8614,
     "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.705,
+   "score": 0.9064,
+   "score_raw": 0.8078,
    "source": "src/fx/HazeLayer_Leave.c",
    "status": "scored",
    "symbol": "HazeLayer_Leave",
@@ -2378,6 +2722,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002E",
      "last": "ret",
      "succ": []
     }
@@ -2403,12 +2767,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2416,12 +2780,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2444,14 +2808,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/fx/HazeLayer_Close.c",
    "status": "scored",
    "symbol": "HazeLayer_Close",
@@ -2464,6 +2828,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -2489,12 +2863,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2502,12 +2876,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2530,14 +2904,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/fx/Haze_ResetFrame.c",
    "status": "scored",
    "symbol": "Haze_ResetFrame",
@@ -2550,6 +2924,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -2575,12 +2969,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2588,12 +2982,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2616,14 +3010,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/fx/GlowTask_Shutdown.c",
    "status": "scored",
    "symbol": "GlowTask_Shutdown",
@@ -2636,6 +3030,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000053"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000053",
      "last": "ret",
      "succ": []
     }
@@ -2661,12 +3075,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2674,12 +3088,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2702,14 +3116,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/fx/GlowTask_New.c",
    "status": "scored",
    "symbol": "GlowTask_New",
@@ -2717,12 +3131,99 @@
   },
   "0x004F6C00": {
    "addr": "0x004F6C00",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "a92d03fd4f42691636a8f625eb9ddf72a26250fde45a0bf0442e4f898eb2327f",
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "mov",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000001B1"
+      }
+     ]
+    },
+    {
+     "addr": "0x000001B1",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000001C9"
+      }
+     ]
+    },
+    {
+     "addr": "0x000001C9",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000001E7"
+      }
+     ]
+    },
+    {
+     "addr": "0x000001E7",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000218"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000206"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000200",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000218"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000206"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000206",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000200"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000210"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000210",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000218",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -2746,29 +3247,29 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
+     "back_edges": 1,
+     "blocks": 9,
+     "calls": 4,
+     "cond": 3,
      "out_degree": [
-      1,
-      0,
-      0
+      2,
+      4,
+      3
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 3,
-     "calls": 4,
-     "cond": 1,
+     "back_edges": 2,
+     "blocks": 12,
+     "calls": 5,
+     "cond": 4,
      "out_degree": [
-      1,
-      1,
-      1
+      2,
+      6,
+      4
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 1
     },
     "retail": {
@@ -2787,15 +3288,15 @@
    },
    "module": "fx",
    "parts": {
-    "back_edges": 0.0,
-    "blocks": 0.2,
-    "cond": 0.0,
-    "out_degree": 0.4,
-    "ret": 0.5,
+    "back_edges": 1.0,
+    "blocks": 0.7307,
+    "cond": 0.8281,
+    "out_degree": 0.7556,
+    "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.335,
-   "score_raw": 0.555,
+   "score": 0.8616,
+   "score_raw": 0.639,
    "source": "src/fx/RainObj_CreateHandler.c",
    "status": "scored",
    "symbol": "RainObj_CreateHandler",
@@ -2808,6 +3309,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "je",
      "succ": [
       {
@@ -2836,23 +3347,13 @@
     },
     {
      "addr": "0x00000052",
-     "last": "lea",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000078"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000078",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000007E"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x0000007E",
@@ -2881,29 +3382,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
+      3,
       1,
-      2,
       2
      ],
-     "ret": 1,
+     "ret": 3,
      "uncond": 0
     },
     "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
+     "back_edges": 2,
+     "blocks": 16,
      "calls": 1,
-     "cond": 2,
+     "cond": 7,
      "out_degree": [
-      1,
-      0,
-      2
+      6,
+      3,
+      7
      ],
-     "ret": 1,
-     "uncond": 0
+     "ret": 6,
+     "uncond": 2
     },
     "retail": {
      "back_edges": 0,
@@ -2922,14 +3423,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.8999,
     "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "out_degree": 0.7,
+    "ret": 0.6667,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.84,
+   "score": 0.88,
+   "score_raw": 0.4568,
    "source": "src/fx/RainObj_RemoveDrop.c",
    "status": "scored",
    "symbol": "RainObj_RemoveDrop",
@@ -2942,11 +3443,45 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000070"
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003E",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004C",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000A0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000074"
       }
      ]
     },
@@ -2980,6 +3515,16 @@
     },
     {
      "addr": "0x0000007E",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000097"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000097",
      "last": "ret",
      "succ": []
     },
@@ -3015,26 +3560,26 @@
    "metrics": {
     "c11": {
      "back_edges": 2,
-     "blocks": 5,
+     "blocks": 9,
      "calls": 4,
-     "cond": 2,
+     "cond": 3,
      "out_degree": [
       1,
-      2,
-      2
+      5,
+      3
      ],
      "ret": 1,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 3,
-     "blocks": 8,
-     "calls": 4,
-     "cond": 3,
+     "blocks": 12,
+     "calls": 5,
+     "cond": 4,
      "out_degree": [
       1,
-      4,
-      3
+      7,
+      4
      ],
      "ret": 1,
      "uncond": 2
@@ -3055,15 +3600,15 @@
    },
    "module": "fx",
    "parts": {
-    "back_edges": 0.5,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 0.8,
-    "ret": 0.5,
+    "back_edges": 0.7737,
+    "blocks": 0.7307,
+    "cond": 0.8281,
+    "out_degree": 0.6444,
+    "ret": 0.7737,
     "uncond": 0.0
    },
-   "score": 0.695,
-   "score_raw": 0.5029,
+   "score": 0.6384,
+   "score_raw": 0.5819,
    "source": "src/fx/RainObj_DeleteHandler.c",
    "status": "scored",
    "symbol": "RainObj_DeleteHandler",
@@ -3076,6 +3621,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -3101,12 +3656,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3114,12 +3669,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -3142,14 +3697,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/fx/RainObj_GetParamTableHandler.c",
    "status": "scored",
    "symbol": "RainObj_GetParamTableHandler",
@@ -3162,6 +3717,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003B",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000061"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000061",
      "last": "ret",
      "succ": []
     }
@@ -3187,12 +3772,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -3200,15 +3785,15 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 8,
      "calls": 3,
      "cond": 2,
      "out_degree": [
-      2,
-      1,
+      3,
+      3,
       2
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 0
     },
     "retail": {
@@ -3228,14 +3813,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.435,
+   "score": 0.788,
+   "score_raw": 0.5262,
    "source": "src/fx/RainObj_QueueDraw.c",
    "status": "scored",
    "symbol": "RainObj_QueueDraw",
@@ -3248,6 +3833,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000037"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000037",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003C",
      "last": "je",
      "succ": [
       {
@@ -3262,11 +3867,21 @@
     },
     {
      "addr": "0x00000040",
-     "last": "mov",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x0000005A"
+       "to": "0x00000054"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000054",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000080"
       }
      ]
     },
@@ -3301,6 +3916,36 @@
     },
     {
      "addr": "0x000000B0",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000B5"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000B5",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000C9"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000C9",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000D4"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000D4",
      "last": "jmp",
      "succ": [
       {
@@ -3331,29 +3976,29 @@
    "metrics": {
     "c11": {
      "back_edges": 2,
-     "blocks": 6,
+     "blocks": 12,
      "calls": 6,
      "cond": 2,
      "out_degree": [
       1,
-      3,
+      9,
       2
      ],
      "ret": 1,
-     "uncond": 2
+     "uncond": 3
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 6,
-     "calls": 6,
-     "cond": 4,
+     "back_edges": 6,
+     "blocks": 21,
+     "calls": 7,
+     "cond": 8,
      "out_degree": [
-      0,
       2,
-      4
+      11,
+      8
      ],
-     "ret": 0,
-     "uncond": 1
+     "ret": 2,
+     "uncond": 4
     },
     "retail": {
      "back_edges": 1,
@@ -3371,15 +4016,15 @@
    },
    "module": "fx",
    "parts": {
-    "back_edges": 0.5,
-    "blocks": 0.8571,
-    "cond": 0.6667,
-    "out_degree": 0.9048,
+    "back_edges": 0.7737,
+    "blocks": 0.7406,
+    "cond": 0.8281,
+    "out_degree": 0.6786,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.6833,
-   "score_raw": 0.5786,
+   "score": 0.6799,
+   "score_raw": 0.575,
    "source": "src/fx/RainObj_AllocDrops.c",
    "status": "scored",
    "symbol": "RainObj_AllocDrops",
@@ -3392,6 +4037,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -3417,12 +4072,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3430,12 +4085,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3458,14 +4113,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/fx/RainDynCubeObj_SetCallback.c",
    "status": "scored",
    "symbol": "RainDynCubeObj_SetCallback",
@@ -3478,6 +4133,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000053"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000053",
      "last": "jmp",
      "succ": [
       {
@@ -3502,11 +4167,15 @@
     },
     {
      "addr": "0x00000086",
-     "last": "add",
+     "last": "jle",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x00000080"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x0000009F"
+       "to": "0x000000A9"
       }
      ]
     },
@@ -3550,29 +4219,29 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 1,
-     "blocks": 5,
+     "back_edges": 2,
+     "blocks": 6,
      "calls": 1,
-     "cond": 2,
+     "cond": 3,
      "out_degree": [
       1,
       2,
-      2
+      3
      ],
      "ret": 1,
      "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 10,
+     "back_edges": 2,
+     "blocks": 12,
      "calls": 1,
-     "cond": 6,
+     "cond": 9,
      "out_degree": [
+      2,
       1,
-      3,
-      6
+      9
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "retail": {
@@ -3591,15 +4260,15 @@
    },
    "module": "fx",
    "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
+    "back_edges": 0.7737,
+    "blocks": 0.8999,
+    "cond": 0.8281,
+    "out_degree": 0.9,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.85,
-   "score_raw": 0.7117,
+   "score": 0.753,
+   "score_raw": 0.7085,
    "source": "src/fx/RainDynCubeObj_GetHits.c",
    "status": "scored",
    "symbol": "RainDynCubeObj_GetHits",
@@ -3612,6 +4281,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -3637,12 +4316,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3650,15 +4329,15 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 43,
+     "blocks": 44,
      "calls": 1,
-     "cond": 21,
+     "cond": 22,
      "out_degree": [
-      5,
-      17,
-      21
+      21,
+      1,
+      22
      ],
-     "ret": 5,
+     "ret": 21,
      "uncond": 0
     },
     "retail": {
@@ -3678,14 +4357,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.2033,
+   "score": 0.8684,
+   "score_raw": 0.3536,
    "source": "src/fx/Particle2D_Create.c",
    "status": "scored",
    "symbol": "Particle2D_Create",
@@ -3698,6 +4377,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "je",
      "succ": [
       {
@@ -3726,23 +4415,13 @@
     },
     {
      "addr": "0x00000052",
-     "last": "lea",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000076"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000076",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000007C"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x0000007C",
@@ -3771,29 +4450,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
+      3,
       1,
-      2,
       2
      ],
-     "ret": 1,
+     "ret": 3,
      "uncond": 0
     },
     "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
+     "back_edges": 2,
+     "blocks": 17,
      "calls": 1,
-     "cond": 2,
+     "cond": 8,
      "out_degree": [
-      1,
-      0,
-      2
+      6,
+      3,
+      8
      ],
-     "ret": 1,
-     "uncond": 0
+     "ret": 6,
+     "uncond": 2
     },
     "retail": {
      "back_edges": 0,
@@ -3812,14 +4491,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.8999,
     "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "out_degree": 0.7,
+    "ret": 0.6667,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.84,
+   "score": 0.88,
+   "score_raw": 0.4463,
    "source": "src/fx/Particle2D_Remove.c",
    "status": "scored",
    "symbol": "Particle2D_Remove",
@@ -3832,6 +4511,86 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003B",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004D",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000071"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000071",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000083"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000083",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000095"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000095",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000AE"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000AE",
      "last": "ret",
      "succ": []
     }
@@ -3857,29 +4616,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 9,
      "calls": 8,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      8,
       0
      ],
      "ret": 1,
      "uncond": 0
     },
     "c11_raw": {
-     "back_edges": 4,
-     "blocks": 20,
+     "back_edges": 7,
+     "blocks": 45,
      "calls": 14,
-     "cond": 9,
+     "cond": 16,
      "out_degree": [
-      5,
-      6,
-      9
+      9,
+      20,
+      16
      ],
-     "ret": 5,
-     "uncond": 3
+     "ret": 9,
+     "uncond": 6
     },
     "retail": {
      "back_edges": 0,
@@ -3898,14 +4657,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.4628,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.1111,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.08,
+   "score": 0.7324,
+   "score_raw": 0.1761,
    "source": "src/fx/Particle2D_Delete.c",
    "status": "scored",
    "symbol": "Particle2D_Delete",
@@ -3918,6 +4677,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -3943,12 +4712,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3956,12 +4725,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3984,14 +4753,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/fx/Particle2D_GetCollideEvent.c",
    "status": "scored",
    "symbol": "Particle2D_GetCollideEvent",
@@ -4004,6 +4773,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000047"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000047",
      "last": "jle",
      "succ": [
       {
@@ -4018,11 +4797,15 @@
     },
     {
      "addr": "0x00000051",
-     "last": "xor",
+     "last": "jg",
      "succ": [
       {
-       "kind": "fallthrough",
+       "kind": "cond",
        "to": "0x00000060"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006F"
       }
      ]
     },
@@ -4042,13 +4825,8 @@
     },
     {
      "addr": "0x0000006F",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000073"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000073",
@@ -4077,28 +4855,28 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
-     "cond": 2,
+     "cond": 3,
      "out_degree": [
-      1,
       2,
-      2
+      1,
+      3
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 12,
+     "blocks": 13,
      "calls": 1,
-     "cond": 6,
+     "cond": 7,
      "out_degree": [
-      2,
       4,
-      6
+      2,
+      7
      ],
-     "ret": 2,
+     "ret": 4,
      "uncond": 1
     },
     "retail": {
@@ -4118,14 +4896,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.8999,
+    "cond": 0.8281,
+    "out_degree": 0.7667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.4808,
+   "score": 0.8717,
+   "score_raw": 0.5757,
    "source": "src/fx/Particle2D_SetLevel.c",
    "status": "scored",
    "symbol": "Particle2D_SetLevel",
@@ -4138,6 +4916,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000032"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000032",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000045"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000045",
      "last": "ret",
      "succ": []
     }
@@ -4163,12 +4971,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -4176,12 +4984,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -4204,14 +5012,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.788,
+   "score_raw": 0.788,
    "source": "src/fx/Glow_Shutdown.c",
    "status": "scored",
    "symbol": "Glow_Shutdown",
@@ -4224,6 +5032,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000042"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000042",
      "last": "ret",
      "succ": []
     }
@@ -4249,12 +5077,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -4262,12 +5090,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -4290,14 +5118,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/fx/Water_Delete.c",
    "status": "scored",
    "symbol": "Water_Delete",
@@ -4310,6 +5138,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -4335,12 +5173,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4348,12 +5186,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -4376,14 +5214,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/fx/Water_GetParamTable.c",
    "status": "scored",
    "symbol": "Water_GetParamTable",
@@ -4396,6 +5234,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "jle",
      "succ": [
       {
@@ -4410,11 +5258,15 @@
     },
     {
      "addr": "0x00000043",
-     "last": "lea",
+     "last": "jne",
      "succ": [
       {
-       "kind": "fallthrough",
+       "kind": "cond",
        "to": "0x00000060"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000078"
       }
      ]
     },
@@ -4464,28 +5316,28 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
-     "cond": 2,
+     "cond": 3,
      "out_degree": [
       2,
       1,
-      2
+      3
      ],
      "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 11,
+     "back_edges": 2,
+     "blocks": 12,
      "calls": 1,
-     "cond": 5,
+     "cond": 7,
      "out_degree": [
-      3,
-      3,
-      5
+      4,
+      1,
+      7
      ],
-     "ret": 3,
+     "ret": 4,
      "uncond": 0
     },
     "retail": {
@@ -4505,14 +5357,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.7143,
-    "cond": 0.6667,
-    "out_degree": 0.7429,
-    "ret": 0.5,
+    "blocks": 0.9121,
+    "cond": 1.0,
+    "out_degree": 0.7381,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.7483,
-   "score_raw": 0.7057,
+   "score": 0.9048,
+   "score_raw": 0.7344,
    "source": "src/fx/Water_FindById.c",
    "status": "scored",
    "symbol": "Water_FindById",
@@ -4525,6 +5377,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -4550,12 +5412,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4563,12 +5425,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -4591,14 +5453,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/fx/Water_SetTint.c",
    "status": "scored",
    "symbol": "Water_SetTint",
@@ -4606,11 +5468,21 @@
   },
   "0x00521040": {
    "addr": "0x00521040",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "54d417142cef73013a902a47f0ecd5189f34fad46fdb7f9d6d797eb45878cf61",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "jne",
      "succ": [
       {
@@ -4666,7 +5538,22 @@
      ]
     },
     {
+     "addr": "0x0000004C",
+     "last": "ret",
+     "succ": []
+    },
+    {
      "addr": "0x00000068",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000070"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000070",
      "last": "je",
      "succ": [
       {
@@ -4681,6 +5568,16 @@
     },
     {
      "addr": "0x00000089",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000091"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000091",
      "last": "je",
      "succ": [
       {
@@ -4695,6 +5592,16 @@
     },
     {
      "addr": "0x000000AA",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000B2"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000B2",
      "last": "je",
      "succ": [
       {
@@ -4709,8 +5616,23 @@
     },
     {
      "addr": "0x000000CB",
-     "last": "mov",
-     "succ": []
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000D3"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000D3",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000004C"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -4733,30 +5655,30 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 3,
-     "blocks": 8,
+     "back_edges": 4,
+     "blocks": 14,
      "calls": 5,
      "cond": 7,
      "out_degree": [
       1,
-      0,
+      6,
       7
      ],
      "ret": 1,
-     "uncond": 0
+     "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 3,
-     "blocks": 8,
+     "back_edges": 4,
+     "blocks": 14,
      "calls": 5,
      "cond": 7,
      "out_degree": [
       1,
-      0,
+      6,
       7
      ],
      "ret": 1,
-     "uncond": 0
+     "uncond": 1
     },
     "retail": {
      "back_edges": 0,
@@ -4775,14 +5697,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 0.8889,
-    "cond": 0.5714,
-    "out_degree": 0.5556,
+    "blocks": 0.7737,
+    "cond": 0.7468,
+    "out_degree": 0.9444,
     "ret": 1.0,
-    "uncond": 1.0
+    "uncond": 0.0
    },
-   "score": 0.7198,
-   "score_raw": 0.7198,
+   "score": 0.6345,
+   "score_raw": 0.6345,
    "source": "src/fx/Lightmap_FreeBuffers.c",
    "status": "scored",
    "symbol": "Lightmap_FreeBuffers",
@@ -4795,6 +5717,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000045"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000045",
      "last": "ret",
      "succ": []
     }
@@ -4820,12 +5762,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -4833,12 +5775,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -4861,14 +5803,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/fx/Lightmap_GetDir.c",
    "status": "scored",
    "symbol": "Lightmap_GetDir",
@@ -4881,6 +5823,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "je",
      "succ": [
       {
@@ -4900,6 +5852,16 @@
     },
     {
      "addr": "0x00000040",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000059"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000059",
      "last": "je",
      "succ": [
       {
@@ -4939,12 +5901,12 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 4,
+     "blocks": 6,
      "calls": 2,
      "cond": 2,
      "out_degree": [
       2,
-      0,
+      2,
       2
      ],
      "ret": 2,
@@ -4952,15 +5914,15 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 6,
+     "blocks": 8,
      "calls": 2,
-     "cond": 3,
+     "cond": 4,
      "out_degree": [
-      1,
       2,
-      3
+      2,
+      4
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "retail": {
@@ -4980,14 +5942,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 1.0,
+    "blocks": 0.8047,
     "cond": 1.0,
-    "out_degree": 0.75,
-    "ret": 0.5,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.7875,
-   "score_raw": 0.8375,
+   "score": 0.7922,
+   "score_raw": 0.8378,
    "source": "src/fx/LightmapInfo_ScanFile.c",
    "status": "scored",
    "symbol": "LightmapInfo_ScanFile",
@@ -5000,6 +5962,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003C",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000044"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000044",
      "last": "jmp",
      "succ": [
       {
@@ -5011,7 +6003,12 @@
     {
      "addr": "0x0000008B",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000090"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -5035,25 +6032,25 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 2,
+     "blocks": 5,
      "calls": 3,
      "cond": 0,
      "out_degree": [
-      1,
-      1,
+      0,
+      5,
       0
      ],
-     "ret": 1,
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 5,
-     "calls": 4,
+     "blocks": 9,
+     "calls": 6,
      "cond": 1,
      "out_degree": [
       0,
-      4,
+      8,
       1
      ],
      "ret": 0,
@@ -5076,14 +6073,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.5579,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.05,
+   "score": 0.4395,
+   "score_raw": 0.1157,
    "source": "src/fx/LightmapTex_Free.c",
    "status": "scored",
    "symbol": "LightmapTex_Free",
@@ -5096,6 +6093,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -5121,12 +6128,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5134,12 +6141,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -5162,14 +6169,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/fx/LightmapInfo_GetParams.c",
    "status": "scored",
    "symbol": "LightmapInfo_GetParams",
@@ -5182,6 +6189,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003B",
      "last": "jne",
      "succ": [
       {
@@ -5210,6 +6227,16 @@
     },
     {
      "addr": "0x00000060",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006E",
      "last": "jg",
      "succ": [
       {
@@ -5224,13 +6251,8 @@
     },
     {
      "addr": "0x00000078",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000086"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000086",
@@ -5259,28 +6281,28 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 7,
      "calls": 2,
      "cond": 3,
      "out_degree": [
-      1,
-      1,
+      2,
+      2,
       3
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 3,
-     "blocks": 18,
-     "calls": 2,
-     "cond": 9,
+     "blocks": 20,
+     "calls": 3,
+     "cond": 10,
      "out_degree": [
-      1,
-      8,
-      9
+      5,
+      5,
+      10
      ],
-     "ret": 1,
+     "ret": 5,
      "uncond": 2
     },
     "retail": {
@@ -5300,14 +6322,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.7143,
+    "blocks": 1.0,
     "cond": 1.0,
-    "out_degree": 0.7714,
-    "ret": 1.0,
+    "out_degree": 0.8571,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.8943,
-   "score_raw": 0.4841,
+   "score": 0.9446,
+   "score_raw": 0.5366,
    "source": "src/fx/Lightmap_UploadObject.c",
    "status": "scored",
    "symbol": "Lightmap_UploadObject",
@@ -5315,11 +6337,31 @@
   },
   "0x0052B320": {
    "addr": "0x0052B320",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "3ebdc7ab33a83ef44480bf7a3d280b7f519f4b4699dc3e251b485cb71d0ebb88",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000D8"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000D8",
      "last": "je",
      "succ": [
       {
@@ -5334,7 +6376,35 @@
     },
     {
      "addr": "0x000000E1",
-     "last": "mov",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000F0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000FB"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000F0",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000F0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000FB"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000FB",
+     "last": "ret",
      "succ": []
     },
     {
@@ -5363,30 +6433,30 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 0,
-     "blocks": 3,
+     "back_edges": 1,
+     "blocks": 7,
      "calls": 2,
-     "cond": 1,
+     "cond": 3,
      "out_degree": [
       2,
-      0,
-      1
+      2,
+      3
      ],
      "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
+     "back_edges": 2,
+     "blocks": 9,
      "calls": 2,
-     "cond": 1,
+     "cond": 4,
      "out_degree": [
       2,
-      0,
-      1
+      3,
+      4
      ],
      "ret": 2,
-     "uncond": 0
+     "uncond": 1
     },
     "retail": {
      "back_edges": 1,
@@ -5404,15 +6474,15 @@
    },
    "module": "fx",
    "parts": {
-    "back_edges": 0.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.5833,
-    "ret": 0.5,
+    "back_edges": 1.0,
+    "blocks": 0.7468,
+    "cond": 0.8281,
+    "out_degree": 0.9286,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.6,
-   "score_raw": 0.6,
+   "score": 0.8577,
+   "score_raw": 0.6437,
    "source": "src/fx/CubeModifier_Create.c",
    "status": "scored",
    "symbol": "CubeModifier_Create",
@@ -5425,6 +6495,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "je",
      "succ": [
       {
@@ -5453,11 +6533,15 @@
     },
     {
      "addr": "0x0000004A",
-     "last": "lea",
+     "last": "jne",
      "succ": [
       {
-       "kind": "fallthrough",
+       "kind": "cond",
        "to": "0x00000050"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000059"
       }
      ]
     },
@@ -5507,26 +6591,26 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 6,
+     "blocks": 7,
      "calls": 1,
-     "cond": 3,
+     "cond": 4,
      "out_degree": [
       2,
       1,
-      3
+      4
      ],
      "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 7,
+     "blocks": 8,
      "calls": 1,
-     "cond": 3,
+     "cond": 4,
      "out_degree": [
       2,
       2,
-      3
+      4
      ],
      "ret": 2,
      "uncond": 1
@@ -5548,14 +6632,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.8333,
-    "cond": 0.6667,
-    "out_degree": 0.9,
+    "blocks": 0.8281,
+    "cond": 0.7307,
+    "out_degree": 0.8286,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.8767,
-   "score_raw": 0.6448,
+   "score": 0.8775,
+   "score_raw": 0.6944,
    "source": "src/fx/CubeModifier_Delete.c",
    "status": "scored",
    "symbol": "CubeModifier_Delete",
@@ -5568,6 +6652,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -5593,12 +6687,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5606,12 +6700,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -5634,14 +6728,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/fx/CubeModifier_GetParams.c",
    "status": "scored",
    "symbol": "CubeModifier_GetParams",
@@ -5654,6 +6748,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -5679,12 +6783,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5692,12 +6796,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -5720,14 +6824,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/fx/SkyTask_GetParams.c",
    "status": "scored",
    "symbol": "SkyTask_GetParams",
@@ -5740,6 +6844,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000060"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000060",
      "last": "ret",
      "succ": []
     }
@@ -5765,29 +6889,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
      "uncond": 0
     },
     "c11_raw": {
-     "back_edges": 0,
-     "blocks": 9,
-     "calls": 2,
+     "back_edges": 1,
+     "blocks": 12,
+     "calls": 3,
      "cond": 4,
      "out_degree": [
       4,
-      1,
+      4,
       4
      ],
      "ret": 4,
-     "uncond": 0
+     "uncond": 1
     },
     "retail": {
      "back_edges": 0,
@@ -5806,14 +6930,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.3819,
+   "score": 0.8167,
+   "score_raw": 0.2467,
    "source": "src/fx/SkyTask_Create.c",
    "status": "scored",
    "symbol": "SkyTask_Create",
@@ -5821,11 +6945,21 @@
   },
   "0x0052CFA0": {
    "addr": "0x0052CFA0",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "1d898bb10282b1049e59cfe24ce88f31849a1d0625b25583a26cbef98d2ec439",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "jmp",
      "succ": [
       {
@@ -5836,11 +6970,15 @@
     },
     {
      "addr": "0x00000040",
-     "last": "add",
+     "last": "jne",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x00000040"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x00000043"
+       "to": "0x00000061"
       }
      ]
     },
@@ -5860,7 +6998,69 @@
     },
     {
      "addr": "0x00000061",
-     "last": "lea",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x000000C2"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000070",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x000000C2"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000C0",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000C0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000F5"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000C2",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000C0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000F5"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000F5",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000070"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000010D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000010D",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -5884,30 +7084,30 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 1,
-     "blocks": 4,
+     "back_edges": 5,
+     "blocks": 10,
      "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      1,
-      2,
-      1
-     ],
-     "ret": 1,
-     "uncond": 1
-    },
-    "c11_raw": {
-     "back_edges": 2,
-     "blocks": 8,
-     "calls": 1,
-     "cond": 3,
+     "cond": 5,
      "out_degree": [
       1,
       4,
-      3
+      5
      ],
      "ret": 1,
-     "uncond": 2
+     "uncond": 3
+    },
+    "c11_raw": {
+     "back_edges": 6,
+     "blocks": 14,
+     "calls": 1,
+     "cond": 7,
+     "out_degree": [
+      1,
+      6,
+      7
+     ],
+     "ret": 1,
+     "uncond": 5
     },
     "retail": {
      "back_edges": 3,
@@ -5925,15 +7125,15 @@
    },
    "module": "fx",
    "parts": {
-    "back_edges": 0.3333,
-    "blocks": 0.5714,
-    "cond": 0.3333,
-    "out_degree": 0.8214,
+    "back_edges": 0.7737,
+    "blocks": 0.8132,
+    "cond": 0.7737,
+    "out_degree": 0.9286,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.5161,
-   "score_raw": 0.7747,
+   "score": 0.7247,
+   "score_raw": 0.6659,
    "source": "src/fx/SkyDome_InitIndices.c",
    "status": "scored",
    "symbol": "SkyDome_InitIndices",
@@ -5941,13 +7141,38 @@
   },
   "0x0052D2B0": {
    "addr": "0x0052D2B0",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "ea800a7f74b351d953558fc6b9fde71d92a69ae239a3f8b8d442b0c20365193f",
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "mov",
-     "succ": []
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000008B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000008B",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000109"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000109",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000110"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -5971,29 +7196,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 1,
      "cond": 0,
      "out_degree": [
-      1,
       0,
+      3,
       0
      ],
-     "ret": 1,
-     "uncond": 0
+     "ret": 0,
+     "uncond": 1
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 1,
-     "cond": 0,
+     "cond": 1,
      "out_degree": [
       1,
-      0,
-      0
+      2,
+      1
      ],
      "ret": 1,
-     "uncond": 0
+     "uncond": 1
     },
     "retail": {
      "back_edges": 0,
@@ -6012,14 +7237,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.4667,
+   "score_raw": 0.438,
    "source": "src/fx/SkyDome_SetColors.c",
    "status": "scored",
    "symbol": "SkyDome_SetColors",
@@ -6032,6 +7257,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -6057,12 +7292,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6070,12 +7305,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -6098,14 +7333,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/fx/Sky_SetTint.c",
    "status": "scored",
    "symbol": "Sky_SetTint",
@@ -6118,6 +7353,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000031"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000031",
      "last": "ret",
      "succ": []
     }
@@ -6143,12 +7398,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -6156,12 +7411,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -6184,14 +7439,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/fx/Sky_Init.c",
    "status": "scored",
    "symbol": "Sky_Init",
@@ -6204,6 +7459,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000032"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000032",
      "last": "ret",
      "succ": []
     }
@@ -6229,12 +7504,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -6242,12 +7517,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -6270,14 +7545,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/fx/WaterMesh_Close.c",
    "status": "scored",
    "symbol": "WaterMesh_Close",
@@ -6290,6 +7565,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004A",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000055"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000055",
      "last": "ret",
      "succ": []
     }
@@ -6315,29 +7620,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
      "uncond": 0
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 10,
+     "back_edges": 3,
+     "blocks": 17,
      "calls": 6,
-     "cond": 5,
+     "cond": 6,
      "out_degree": [
       3,
-      2,
-      5
+      8,
+      6
      ],
      "ret": 3,
-     "uncond": 1
+     "uncond": 2
     },
     "retail": {
      "back_edges": 0,
@@ -6356,14 +7661,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.12,
+   "score": 0.788,
+   "score_raw": 0.2232,
    "source": "src/fx/ParticleSystem_Delete.c",
    "status": "scored",
    "symbol": "ParticleSystem_Delete",
@@ -6376,6 +7681,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -6401,12 +7726,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -6414,12 +7739,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -6442,14 +7767,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/fx/ParticleSystem_Shutdown.c",
    "status": "scored",
    "symbol": "ParticleSystem_Shutdown",
@@ -6462,6 +7787,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -6487,12 +7822,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6500,12 +7835,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6528,14 +7863,14 @@
    "module": "fx",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/fx/ParticleSystem_GetType.c",
    "status": "scored",
    "symbol": "ParticleSystem_GetType",

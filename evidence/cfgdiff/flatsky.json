@@ -25,7 +25,37 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "mov",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000007F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000007F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000084"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000084",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -50,12 +80,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -63,15 +93,15 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 18,
+     "blocks": 57,
      "calls": 3,
-     "cond": 8,
+     "cond": 27,
      "out_degree": [
+      26,
       4,
-      6,
-      8
+      27
      ],
-     "ret": 4,
+     "ret": 26,
      "uncond": 1
     },
     "retail": {
@@ -91,14 +121,14 @@
    "module": "flatsky",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.0847,
+   "score": 0.788,
+   "score_raw": 0.1935,
    "source": "src/flatsky/FlatSky_Create.c",
    "status": "scored",
    "symbol": "FlatSky_Create",
@@ -111,6 +141,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003E",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000055"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000055",
      "last": "ret",
      "succ": []
     }
@@ -136,29 +196,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
      "uncond": 0
     },
     "c11_raw": {
-     "back_edges": 2,
-     "blocks": 9,
+     "back_edges": 3,
+     "blocks": 18,
      "calls": 6,
-     "cond": 4,
+     "cond": 6,
      "out_degree": [
       3,
-      2,
-      4
+      9,
+      6
      ],
      "ret": 3,
-     "uncond": 2
+     "uncond": 3
     },
     "retail": {
      "back_edges": 0,
@@ -177,14 +237,14 @@
    "module": "flatsky",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.1278,
+   "score": 0.788,
+   "score_raw": 0.2203,
    "source": "src/flatsky/FlatSky_Delete.c",
    "status": "scored",
    "symbol": "FlatSky_Delete",
@@ -197,6 +257,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -222,12 +292,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -235,12 +305,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -263,14 +333,14 @@
    "module": "flatsky",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/flatsky/FlatSky_GetParams.c",
    "status": "scored",
    "symbol": "FlatSky_GetParams",

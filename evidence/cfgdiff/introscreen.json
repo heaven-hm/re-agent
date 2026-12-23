@@ -25,6 +25,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jne",
      "succ": [
       {
@@ -58,6 +68,16 @@
     },
     {
      "addr": "0x00000048",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000050",
      "last": "je",
      "succ": [
       {
@@ -83,7 +103,12 @@
     {
      "addr": "0x00000064",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000070"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -107,28 +132,28 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 6,
+     "blocks": 8,
      "calls": 2,
      "cond": 3,
      "out_degree": [
-      2,
       1,
+      4,
       3
      ],
-     "ret": 2,
+     "ret": 1,
      "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 3,
-     "blocks": 14,
+     "back_edges": 4,
+     "blocks": 17,
      "calls": 3,
-     "cond": 6,
+     "cond": 8,
      "out_degree": [
-      2,
+      3,
       6,
-      6
+      8
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 3
     },
     "retail": {
@@ -148,14 +173,14 @@
    "module": "introscreen",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 0.8333,
-    "cond": 0.6667,
-    "out_degree": 0.7667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.8281,
+    "out_degree": 0.9,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.5317,
-   "score_raw": 0.3724,
+   "score": 0.6441,
+   "score_raw": 0.4905,
    "source": "src/introscreen/IntroScreen_Delete.c",
    "status": "scored",
    "symbol": "IntroScreen_Delete",
