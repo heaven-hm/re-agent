@@ -12,6 +12,19 @@ Two things have to stay true, and a restart that only does the first is a fake f
 
 The fixture kills the child deliberately, between cases, because that is the failure a real native produces
 with the same visible effect and without depending on which body happens to crash today.
+
+**What this file does NOT cover, measured 2026-12-23.** These are mechanism tests: one restarts through
+`Emu.restart()` itself, the other makes the child die inside the src call. Neither lets a case *begin* against
+a dead child, which is what actually happens — the child dies during the previous case, so the first command to
+meet the dead pipe is the next case's `RESET`, outside the per-call guard. Both of these passed while that
+defect was live in the case-boundary handler. The sequence coverage lives in
+`tests/test_emulator_restart.py`, which fails if the whole-case guard is removed; treat that file as the
+regression test for the cascade and this one as the test for the restart recipe and the attribution call.
+
+**Known debt:** `tests/harness.py` handles `SessionLost` in two places — `_run_src` (inner) and the whole-case
+`check`. They cannot double-record, because the inner handler raises `pytest.skip`, which the outer does not
+catch, but the inner one is redundant for attribution and differs only in its message. It should collapse to the
+case boundary alone.
 """
 from __future__ import annotations
 
