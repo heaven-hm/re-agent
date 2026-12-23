@@ -1554,6 +1554,79 @@
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
    "reviewed_at": "2026-12-22"
+  },
+  "Game_GetPlayer": {
+   "test_node": "tests/native/test_Game_GetPlayer.py::test_Game_GetPlayer_first_slot",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00416A70: 8b442404 mov eax,[esp+4] (player index); 8b0dbcba5700 mov ecx,[0x0057BABC] (the player table base); 8b8c81c0000000 mov ecx,[ecx+4*eax+0xC0] (the slot); 33c0 xor eax,eax; 85c9 test ecx,ecx; 7402 je +2; 8b01 mov eax,[ecx]; c3 ret. Eight instructions with no call and no branch other than the null-slot test, so the return is the slot's first dword when the slot is non-null and 0 when it is null.",
+   "fixture_provenance": "tests/native/test_Game_GetPlayer.py seeds the four-byte slot table at 0x57BABC+0xC0 through a guest allocation and calls with slot 0, slot 2 and slot 3, so the 4-byte stride and the 0xC0 offset are both exercised; one case seeds a null slot and one seeds two slots with distinct handles to prove the index selects the slot rather than reading a fixed word.",
+   "observables": [
+    "eax (the returned handle) versus retail for every case",
+    "the slot table and the player objects, byte for byte, versus retail",
+    "eflags after the call"
+   ],
+   "side_effects": [
+    "none: the body only reads guest memory and writes no state"
+   ],
+   "test_result": "passed at 614286241 (base e29791744): dedicated cases green against the retail oracle; 20 golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "No case indexes past the seeded table: an out-of-range index reads whatever guest word follows in retail, which is not a behaviour worth pinning.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them; that is the #149 contract, not a comparison that was made."
+   ],
+   "notes": "The slot is read at dword width from the guest table and the stored value is then translated as a guest address before the handle is read, which is what the two dereferences in the retail instruction pair (mov ecx,[ecx+4*eax+0xC0]; mov eax,[ecx]) do.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "reviewed_at": "2026-12-23"
+  },
+  "Lexer_IsNumber": {
+   "test_node": "tests/native/test_Lexer_IsNumber.py::test_Lexer_IsNumber_digits",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C0170: 8b442404 mov eax,[esp+4] (token); 8b5014 mov edx,[eax+0x14] (the token's text pointer, a 32-bit guest address); 8a0a mov cl,[edx]; 80f930/80f939 cmp cl,'0'/'9' (return 1 inside that range); 80f924 cmp cl,'$' then [edx+1] tested against '0'..'9', 'a'..'f' and 'A'..'F' (return 1); 80f930 cmp cl,'0'; 807a0178 cmp byte [edx+1],'x'; 807a0158 cmp byte [edx+1],'X' -- and the 'X' test does NOT re-test the leading byte, so any first byte followed by 'X' returns 1. b8 01000000 / 33c0 then ret.",
+   "fixture_provenance": "tests/native/test_Lexer_IsNumber.py builds tokens whose text word sits at +0x14 as a guest address and covers the four classes retail has: digits, letters, the '$' prefix, and the 0x/0X prefix. Two cases pin the asymmetry the disassembly shows -- a bare 'zX' returns 1 while 'zx' does not -- so the faithful quirk is asserted rather than smoothed away, and the '$' case asserts 'f' accepted against 'g' rejected.",
+   "observables": [
+    "eax (1 or 0) versus retail for every case",
+    "the token struct and its text bytes, byte for byte, versus retail",
+    "eflags after the call"
+   ],
+   "side_effects": [
+    "none: the body reads the token and its text and writes nothing"
+   ],
+   "test_result": "passed at 614286241 (base e29791744): dedicated cases green against the retail oracle; 20 golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "Only the first two bytes are observed, because retail reads no further; a longer numeric string is classified by its first byte alone and is not a separate behaviour.",
+    "The read at [edx+1] is unconditional in retail, so a one-byte string reads the byte after its terminator; the fixtures keep a readable byte there rather than asserting on an out-of-bounds read.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors."
+   ],
+   "notes": "The 'X' branch ignoring the first byte is retail's behaviour, not a transcription slip: 4c01b2 jumps over the '0'-only test straight to the 'X' comparison. The test named test_Lexer_IsNumber_second_byte_x_any_first_byte pins it.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "reviewed_at": "2026-12-23"
+  },
+  "SoundList_Find": {
+   "test_node": "tests/native/test_SoundList_Find.py::test_head_key_returns_head_node",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00496470: 8b442408 mov eax,[esp+8] (bucket index); 8b4c2404 mov ecx,[esp+4] (list base); 8d0440 lea eax,[eax+2*eax] (3*index); 8b0481 mov eax,[ecx+4*eax] (the bucket head, 0xC bytes per bucket); 8b08 mov ecx,[eax] (first next); 85c9 test ecx,ecx; je -> xor eax,eax; ret; 8b54240c mov edx,[esp+0xC] (key); 39500c cmp [eax+0xC],edx; je -> ret with eax = current node; 8bc1 mov eax,ecx; 8b09 mov ecx,[ecx]; loop. The last node is never compared, because the loop exits on a null next before reaching the compare.",
+   "fixture_provenance": "tests/native/test_SoundList_Find.py seeds two independent 0xC-byte buckets of singly linked nodes with distinct keys at +0xC and calls with the head's key, a middle key, a missing key and the second bucket's key, so the 3-dword bucket stride, the linked walk and the key offset are each exercised.",
+   "observables": [
+    "eax (the returned node address, or null) versus retail for every case",
+    "both buckets and every node, byte for byte, versus retail",
+    "eflags after the call"
+   ],
+   "side_effects": [
+    "none: the body reads the lists and writes nothing"
+   ],
+   "test_result": "passed at 614286241 (base e29791744): dedicated cases green against the retail oracle; 20 golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "A key that only the final node carries returns null in retail (the loop's exit precedes the compare); test_tail_key_returns_null pins that rather than treating it as a miss to fix.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors."
+   ],
+   "notes": "The body reproduces the compare-before-advance order exactly: node_next is loaded first, the null test comes before the key compare, and the returned node is the one whose +0xC was compared.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "reviewed_at": "2026-12-23"
   }
  }
 }
