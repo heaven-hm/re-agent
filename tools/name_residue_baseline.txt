@@ -8,7 +8,7 @@ ambientarea	198
 anim	12025
 asm	205
 camera	1553
-chunk	33
+chunk	0
 config	942
 core	7343
 cursor	0
@@ -34,7 +34,7 @@ flatsky	170
 flatwater	403
 fx	9094
 gear	281
-generator	34
+generator	0
 genericphysicsobj	179
 genericpickup	174
 glass	81
@@ -92,10 +92,10 @@ simpointobj	0
 simpointobjgenerator	67
 sortrender	167
 sound	3396
-sublevel	23
+sublevel	0
 sync	47
 tagitem	113
-terminal	24
+terminal	0
 transparencylist	0
 unknown	5343
 varstring	171
