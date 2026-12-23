@@ -26,7 +26,11 @@ SUBJECT = "AddAmmo_GetParams"       # an ordinary active native, safe to call in
 
 @pytest.fixture(scope="module")
 def h():
-    harness = Harness()
+    """A session harness, or a skip where the instrument is absent (CI has no IGI.EXE)."""
+    try:
+        harness = Harness()
+    except Exception as exc:       # no retail executable / no built igi1 on this host
+        pytest.skip(f"harness unavailable: {exc}")
     try:
         yield harness
     finally:
