@@ -17,21 +17,21 @@
 
 void Glass_Hit(Glass * glass, HitArg * hitArg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(glass));
+  int32_t glass_object = (int32_t)igi_guest_addr((const void *)(glass));
   uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(hitArg));
-  float floatValue1;
-  float stackFloat_c;
-  float stackFloat_8;
-  float stackFloat_4;
+  float accumulated_damage;
+  float impact_x;
+  float impact_y;
+  float impact_z;
 
-  floatValue1 = (float)arg[1] + *(float *)(group + 0x13c);
-  *(float *)(group + 0x13c) = floatValue1;
-  if ((*(float *)(group + 0x140) <= floatValue1) && (*(char *)(group + 0x144) == '\0')) {
-    *(uint8_t *)(group + 0x144) = 1;
-    stackFloat_c = (float)arg[2] * 0.007;
-    stackFloat_8 = (float)arg[3] * 0.007;
-    stackFloat_4 = (float)arg[4] * 0.007;
-    GlassShatter_Spawn((void **)(uintptr_t)(*(uint32_t *)(group + 0x6c)), (Vec3f *)(uintptr_t)(&stackFloat_c), (Vec3d *)(uintptr_t)(group + 0x20), (Matrix *)(uintptr_t)(group + 0x70), (void *)(uintptr_t)(*arg));
+  accumulated_damage = (float)arg[1] + *(float *)(glass_object + 0x13c);
+  *(float *)(glass_object + 0x13c) = accumulated_damage;
+  if ((*(float *)(glass_object + 0x140) <= accumulated_damage) && (*(char *)(glass_object + 0x144) == '\0')) {
+    *(uint8_t *)(glass_object + 0x144) = 1;
+    impact_x = (float)arg[2] * 0.007;
+    impact_y = (float)arg[3] * 0.007;
+    impact_z = (float)arg[4] * 0.007;
+    GlassShatter_Spawn((void **)(uintptr_t)(*(uint32_t *)(glass_object + 0x6c)), (Vec3f *)(uintptr_t)(&impact_x), (Vec3d *)(uintptr_t)(glass_object + 0x20), (Matrix *)(uintptr_t)(glass_object + 0x70), (void *)(uintptr_t)(*arg));
   }
   return;
 

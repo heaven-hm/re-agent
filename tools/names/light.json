@@ -1,0 +1,211 @@
+{
+  "module": "light",
+  "functions": {
+    "Light_Add": {
+      "address": "004DAA60",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "dir",
+          "type": "const Vec3f *",
+          "name": "direction_in"
+        },
+        {
+          "index": 1,
+          "original": "vec3F",
+          "type": "const Vec3f *",
+          "name": "color_in"
+        },
+        {
+          "index": 2,
+          "original": "vec3F2",
+          "type": "const Vec3f *",
+          "name": "attenuation_in"
+        },
+        {
+          "index": 3,
+          "original": "character",
+          "type": "char",
+          "name": "kind"
+        },
+        {
+          "index": 4,
+          "original": "character2",
+          "type": "char",
+          "name": "enabled_in"
+        }
+      ],
+      "locals": [
+        {
+          "index": 5,
+          "original": "uintPtr1",
+          "type": "uint32_t *",
+          "name": "light_entry"
+        }
+      ],
+      "body_digest": "8a88bcfeae01defabff561bd7f61a656b1a8301fc9dc9a40ca7e4d01c596e99e"
+    },
+    "Light_GetActive": {
+      "address": "004DAA20",
+      "locals": [
+        {
+          "index": 0,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "pending_count"
+        },
+        {
+          "index": 1,
+          "original": "uintPtr2",
+          "type": "uint32_t *",
+          "name": "pending_entry"
+        },
+        {
+          "index": 2,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "active_entry"
+        }
+      ],
+      "body_digest": "f1510a0fef743bd8233355e60452048d68fd1864c2ac62926cba2dd905f87813"
+    },
+    "Light_PushPoint": {
+      "address": "004DA8D0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "pos",
+          "type": "const Vec3d *",
+          "name": "position_in"
+        },
+        {
+          "index": 1,
+          "original": "vec3F",
+          "type": "const Vec3f *",
+          "name": "color_in"
+        },
+        {
+          "index": 2,
+          "original": "floatValue",
+          "type": "float",
+          "name": "range_in"
+        }
+      ],
+      "locals": [
+        {
+          "index": 4,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "word_count"
+        },
+        {
+          "index": 5,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "entry_cursor"
+        }
+      ],
+      "body_digest": "9596b72c0f6c8a2e924d3bc7fa5abc645d91ad13b5bf33a737fbc0ae84b9b07f"
+    },
+    "Light_PushSpot": {
+      "address": "004DA950",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "pos",
+          "type": "const Vec3d *",
+          "name": "position_in"
+        },
+        {
+          "index": 1,
+          "original": "vec3F",
+          "type": "const Vec3f *",
+          "name": "color_in"
+        },
+        {
+          "index": 2,
+          "original": "floatValue",
+          "type": "float",
+          "name": "range_in"
+        },
+        {
+          "index": 3,
+          "original": "dir",
+          "type": "const Vec3f *",
+          "name": "direction_in"
+        },
+        {
+          "index": 4,
+          "original": "floatValue2",
+          "type": "float",
+          "name": "cone_angle"
+        }
+      ],
+      "locals": [
+        {
+          "index": 6,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "word_count"
+        },
+        {
+          "index": 7,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "entry_cursor"
+        },
+        {
+          "index": 8,
+          "original": "floatValue4",
+          "type": "long double",
+          "name": "half_angle_cosine"
+        }
+      ],
+      "body_digest": "1b59ca7f87cdec85153236ae0dbcf78b3e2302c4011fd2751f636871bdcbd6ea"
+    },
+    "Light_Remove": {
+      "address": "004DAAF0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "light",
+          "type": "Light *",
+          "name": "light_handle"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "length",
+          "type": "int32_t",
+          "name": "light_address"
+        },
+        {
+          "index": 1,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "light_index"
+        },
+        {
+          "index": 2,
+          "original": "uintValue2",
+          "type": "uint32_t",
+          "name": "moved_light_index"
+        },
+        {
+          "index": 3,
+          "original": "intValue3",
+          "type": "int32_t",
+          "name": "last_light_index"
+        },
+        {
+          "index": 4,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "last_entry_offset"
+        }
+      ],
+      "body_digest": "5415efedb51487c96e159925e9523afcce994b6f8250bdbffbdbfcab5373be8e"
+    }
+  }
+}

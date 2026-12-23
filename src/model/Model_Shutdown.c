@@ -18,20 +18,20 @@
 void Model_Shutdown(void)
 {
   rt_native_method_enter(0x004CEF40u, "Model_Shutdown", 0u);
-  int32_t intValue1;
-  int32_t intValue2;
-  int32_t intValue3;
+  int32_t next_file;
+  int32_t current_file;
+  int32_t following_file;
 
   RenderMode_DeleteMethod((int)(globalData_0054820c));
   RenderMode_DeleteMethod((int)(globalData_00548208));
   RenderMode_DeleteMethod((int)(globalData_00548204));
   RenderMode_DeleteMethod((int)(globalData_00548200));
-  intValue3 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a4ec68 + 4))));
-  intValue2 = globalData_00a4ec68;
-  while (intValue1 = intValue3, intValue1 != 0) {
-    ModelFile_Free(((ModelFile *)igi_ptr((uintptr_t)((intValue2)))));
-    intValue2 = intValue1;
-    intValue3 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 4))));
+  following_file = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a4ec68 + 4))));
+  current_file = globalData_00a4ec68;
+  while (next_file = following_file, next_file != 0) {
+    ModelFile_Free(((ModelFile *)igi_ptr((uintptr_t)((current_file)))));
+    current_file = next_file;
+    following_file = *((int32_t *)igi_ptr((uintptr_t)((next_file + 4))));
   }
   return;
 

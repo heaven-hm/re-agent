@@ -29,7 +29,7 @@ editrigidobjattachedtobone	0
 editvariable	0
 error	0
 fadeout	0
-flashbang	80
+flashbang	0
 flatsky	170
 flatwater	403
 fx	9094
@@ -37,7 +37,7 @@ gear	281
 generator	0
 genericphysicsobj	179
 genericpickup	174
-glass	81
+glass	0
 glassshatter	1224
 globallight	346
 graph	636
@@ -55,7 +55,7 @@ joystick	209
 keyboard	0
 keys	0
 ladder	201
-light	78
+light	0
 list	0
 localdevice	426
 lzss	172
@@ -63,7 +63,7 @@ mathsys	76
 mem	0
 menu	6720
 misc	8645
-model	89
+model	0
 modelfile	221
 modelviewbox	0
 movie	645
