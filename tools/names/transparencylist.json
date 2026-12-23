@@ -1,0 +1,83 @@
+{
+  "module": "transparencylist",
+  "functions": {
+    "TransparencyList_Draw": {
+      "address": "00532030",
+      "locals": [
+        {
+          "index": 1,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "sprite_stride"
+        },
+        {
+          "index": 2,
+          "original": "uintValue2",
+          "type": "uint32_t",
+          "name": "texture_handle"
+        },
+        {
+          "index": 3,
+          "original": "intValue3",
+          "type": "int32_t",
+          "name": "sprite_count"
+        },
+        {
+          "index": 4,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "record_address"
+        },
+        {
+          "index": 5,
+          "original": "localVar_4",
+          "type": "int32_t",
+          "name": "entry_count"
+        }
+      ],
+      "body_digest": "c25adc544daeb38342d99682ef51d74d8c7da7821528394ddb6ca03d01c916e3"
+    },
+    "TransparencyList_Render": {
+      "address": "00532140",
+      "locals": [
+        {
+          "index": 0,
+          "original": "length",
+          "type": "int32_t",
+          "name": "list_address"
+        },
+        {
+          "index": 1,
+          "original": "uintValue1",
+          "type": "uint32_t",
+          "name": "pass_handle"
+        },
+        {
+          "index": 2,
+          "original": "alloc",
+          "type": "int32_t",
+          "name": "frame_record"
+        }
+      ],
+      "body_digest": "17ec42b3f213ef84d0f11f1814087a4600a0d4d40387b47f1f73f3a007df0817"
+    },
+    "TransparencyList_Start": {
+      "address": "00532100",
+      "locals": [
+        {
+          "index": 0,
+          "original": "num",
+          "type": "int32_t",
+          "name": "list_address"
+        },
+        {
+          "index": 1,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "list_state"
+        }
+      ],
+      "body_digest": "8c83dd250b755019a1f2de1be181379448e53924ccf8d764956f54960c90ae40"
+    }
+  }
+}
