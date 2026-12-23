@@ -719,6 +719,11 @@ def parse_src_signature(path: Path):
     # before the body so the wrapper is parsed as the function signature.
     decl_end = head.rfind(";")
     def_line = head[decl_end + 1:].strip() if decl_end >= 0 else head
+    # A calling-convention marker is a property of the retail function, declared once in
+    # `symbols/symbols.tsv`, so a generated body that repeats it must not make the file unparsed.
+    # Tolerating and discarding the token here keeps the convention in one place and keeps the
+    # declaration regex from meeting a keyword it does not describe.
+    def_line = re.sub(r"^(?:__stdcall|__cdecl|WINAPI|APIENTRY|CALLBACK)\s+", "", def_line)
     body = code[brace + 1 :]
     m = re.match(r"^(?P<ret>.+?)\s+(?P<name>[A-Za-z_]\w*)\s*\((?P<params>.*)\)$", def_line)
     if not m:
