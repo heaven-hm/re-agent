@@ -2,12 +2,12 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "summary": {
   "count": 1102,
-  "with_passing_retail_comparison": 868,
-  "without_passing_retail_comparison": 234,
+  "with_passing_retail_comparison": 872,
+  "without_passing_retail_comparison": 230,
   "without_dedicated_test_file": 248,
   "classes": {
-   "PARTIALLY_TESTED": 232,
-   "DIFFERENTIALLY_TESTED": 868,
+   "PARTIALLY_TESTED": 228,
+   "DIFFERENTIALLY_TESTED": 872,
    "NO_TEST": 2
   }
  },
@@ -2758,9 +2758,9 @@
   },
   {
    "name": "Graph_ClearNodes",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/native/test_Graph_ClearNodes.py"
   },
   {
@@ -4879,9 +4879,9 @@
   },
   {
    "name": "ParamString16_Parse",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/native/test_ParamString16_Parse.py"
   },
   {
@@ -5397,9 +5397,9 @@
   },
   {
    "name": "Qvm_OpPop",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "fault",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/modules/test_qvm.py"
   },
   {
@@ -7273,9 +7273,9 @@
   },
   {
    "name": "Timer_GetMs",
-   "classification": "PARTIALLY_TESTED",
-   "ledger_status": "harness_identical",
-   "retail_oracle_ok": false,
+   "classification": "DIFFERENTIALLY_TESTED",
+   "ledger_status": "oracle_verified",
+   "retail_oracle_ok": true,
    "retail_oracle_tests": "tests/native/test_qtask.py"
   },
   {

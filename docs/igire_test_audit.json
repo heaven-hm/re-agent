@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "9e262eafaad0824847a1c8c30a0bd837a0d09d4f",
+  "head": "89f5422e37b6a718721433e4cab966f03b7d3312",
   "branch": "docs/coverage-regen",
-  "describe": "9e262eafa Merge pull request #104 from heaven-hm/coverage/fault-triage-b8",
-  "base": "9e262eafaad0824847a1c8c30a0bd837a0d09d4f",
-  "develop": "9d38e25a8aeb31d6212c1336da6b8398a021f5ef"
+  "describe": "89f5422e3 Assert the boot frontier's property, not its symbol",
+  "base": "78c351e4412b79a1fa0fcafd77d3f4ecaf60e75b",
+  "develop": "c6baa7a7ee66e384ce3e10186973782f3f09f011"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,7 +16,7 @@
   "junit_present": true
  },
  "scope": {
-  "active_natives": 1707,
+  "active_natives": 1708,
   "manifest_entries": 183,
   "manifest_unique_names": 183,
   "manifest_unique_addresses": 183,
@@ -24,16 +24,16 @@
   "targets": 1102,
   "native_test_files": 1695,
   "module_test_files": 60,
-  "runtime_test_files": 57,
-  "test_modules_total": 1812,
-  "test_modules_reaching_oracle": 1655
+  "runtime_test_files": 75,
+  "test_modules_total": 1830,
+  "test_modules_reaching_oracle": 1666
  },
  "suite": {
-  "modules": 1817,
-  "passed": 7585,
+  "modules": 1835,
+  "passed": 7873,
   "failed": 1,
-  "skipped": 1559,
-  "total": 9145
+  "skipped": 1450,
+  "total": 9324
  },
  "verified_manifest": {
   "rows": [
@@ -1553,7 +1553,7 @@
     "dedicated_file": "tests/native/test_DynCube_GetTree.py",
     "retail_oracle_test": "tests/modules/test_dyncube_tree.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 1
+    "oracle_ok": 89
    },
    {
     "name": "QCube_AddCallback",
@@ -1773,7 +1773,7 @@
     "dedicated_file": "tests/native/test_Graph_GetNodeSize.py",
     "retail_oracle_test": "tests/native/test_Graph_GetNodeSize.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 1
+    "oracle_ok": 5
    },
    {
     "name": "TextureModifier_Create",
@@ -1850,7 +1850,7 @@
     "dedicated_file": "tests/native/test_HeightMap_Collect.py",
     "retail_oracle_test": "tests/modules/test_world_heightmap_area.py",
     "ledger_status": "oracle_verified",
-    "oracle_ok": 14
+    "oracle_ok": 15
    },
    {
     "name": "EditCamera_GetFilterEnum",
@@ -2057,12 +2057,12 @@
  },
  "targets": {
   "count": 1102,
-  "with_passing_retail_comparison": 868,
-  "without_passing_retail_comparison": 234,
+  "with_passing_retail_comparison": 872,
+  "without_passing_retail_comparison": 230,
   "without_dedicated_test_file": 248,
   "classes": {
-   "PARTIALLY_TESTED": 232,
-   "DIFFERENTIALLY_TESTED": 868,
+   "PARTIALLY_TESTED": 228,
+   "DIFFERENTIALLY_TESTED": 872,
    "NO_TEST": 2
   },
   "gap_names": [
@@ -2159,7 +2159,6 @@
    "GraphNode_Run",
    "GraphStream_WriteBlob",
    "Graph_AddLink",
-   "Graph_ClearNodes",
    "Grid_Free",
    "GuardGenerator_Changed",
    "GuardGenerator_Close",
@@ -2204,7 +2203,6 @@
    "Palette_Free",
    "Palette_Load",
    "ParamEnum_AddConstants",
-   "ParamString16_Parse",
    "Particle2D_Delete",
    "ParticleSystem_Delete",
    "PatrolPathCommand_Close",
@@ -2223,7 +2221,6 @@
    "QvmDis_OpPlain",
    "Qvm_Free",
    "Qvm_OpNotImplemented",
-   "Qvm_OpPop",
    "RainObj_QueueDraw",
    "Resource_FreeAll",
    "Resource_Register",
@@ -2282,7 +2279,6 @@
    "Text_Load",
    "Text_SetString",
    "Texture_Free",
-   "Timer_GetMs",
    "Timer_Open",
    "Train_Close",
    "Train_LoadState",
@@ -2606,6 +2602,7 @@
    "Glow_Shutdown",
    "GraphNode_Create",
    "GraphNode_GetParamTable",
+   "Graph_ClearNodes",
    "Graph_Delete",
    "Graph_GetNode",
    "Graph_GetParamTable",
@@ -2863,6 +2860,7 @@
    "ParamReal64_Copy",
    "ParamReal64_Paste",
    "ParamReal64x3_Size",
+   "ParamString16_Parse",
    "ParamString256_Parse",
    "ParamString32_Parse",
    "Param_Close",
@@ -2918,6 +2916,7 @@
    "Qvm_OpBrk",
    "Qvm_OpIllegal",
    "Qvm_OpNop",
+   "Qvm_OpPop",
    "Qvm_OpPush0",
    "Qvm_OpPush1",
    "Qvm_OpPushB",
@@ -3127,6 +3126,7 @@
    "TextureModifier_GetParams",
    "TextureModifier_Leave",
    "Texture_ResetColorParams",
+   "Timer_GetMs",
    "ToggleBox_GetParams",
    "Train_GetParams",
    "Train_GetSoundSource",
@@ -6312,10 +6312,10 @@
    },
    {
     "name": "Graph_ClearNodes",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": "tests/native/test_Graph_ClearNodes.py",
-    "ledger_status": "harness_identical",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/native/test_Graph_ClearNodes.py"
    },
    {
@@ -8736,10 +8736,10 @@
    },
    {
     "name": "ParamString16_Parse",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": "tests/native/test_ParamString16_Parse.py",
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/native/test_ParamString16_Parse.py"
    },
    {
@@ -9328,10 +9328,10 @@
    },
    {
     "name": "Qvm_OpPop",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": "tests/native/test_Qvm_OpPop.py",
-    "ledger_status": "fault",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/modules/test_qvm.py"
    },
    {
@@ -11472,10 +11472,10 @@
    },
    {
     "name": "Timer_GetMs",
-    "classification": "PARTIALLY_TESTED",
+    "classification": "DIFFERENTIALLY_TESTED",
     "dedicated_file": null,
-    "ledger_status": "harness_identical",
-    "retail_oracle_ok": false,
+    "ledger_status": "oracle_verified",
+    "retail_oracle_ok": true,
     "retail_oracle_tests": "tests/native/test_qtask.py"
    },
    {
@@ -11993,9 +11993,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 1707,
-  "with_passing_retail_comparison": 1460,
-  "without_passing_retail_comparison": 247,
+  "active_natives": 1708,
+  "with_passing_retail_comparison": 1466,
+  "without_passing_retail_comparison": 242,
   "without_names": [
    "AIActivate_Check",
    "AIClaim_Release",
@@ -12093,7 +12093,6 @@
    "GraphStream_ReadBlob",
    "GraphStream_WriteBlob",
    "Graph_AddLink",
-   "Graph_ClearNodes",
    "Graph_ReadLinkType",
    "Grid_Free",
    "GuardGenerator_Changed",
@@ -12142,7 +12141,6 @@
    "Palette_Free",
    "Palette_Load",
    "ParamEnum_AddConstants",
-   "ParamString16_Parse",
    "Particle2D_Delete",
    "ParticleSystem_Delete",
    "PatrolPathCommand_Close",
@@ -12163,7 +12161,6 @@
    "QvmDis_OpPlain",
    "Qvm_Free",
    "Qvm_OpNotImplemented",
-   "Qvm_OpPop",
    "RainObj_DeleteHandler",
    "RainObj_QueueDraw",
    "Resource_FreeAll",
@@ -12176,7 +12173,6 @@
    "Script_Free",
    "Script_FreeRefBlock",
    "Script_InitSymbols",
-   "Script_PushWarningLevel",
    "Script_RegisterFunction",
    "Script_RegisterFunctionEx",
    "Script_RegisterIntFunction",
@@ -12224,7 +12220,6 @@
    "Text_Load",
    "Text_SetString",
    "Texture_Free",
-   "Timer_GetMs",
    "Timer_Open",
    "Train_Close",
    "Train_LoadState",
@@ -12337,7 +12332,6 @@
   "GraphStream_ReadBlob",
   "GraphStream_WriteBlob",
   "Graph_AddLink",
-  "Graph_ClearNodes",
   "Grid_Free",
   "GuardGenerator_Changed",
   "GuardGenerator_Close",
@@ -12383,7 +12377,6 @@
   "Palette_Free",
   "Palette_Load",
   "ParamEnum_AddConstants",
-  "ParamString16_Parse",
   "Particle2D_Delete",
   "ParticleSystem_Delete",
   "PatrolPathCommand_Close",
@@ -12402,7 +12395,6 @@
   "QvmDis_OpPlain",
   "Qvm_Free",
   "Qvm_OpNotImplemented",
-  "Qvm_OpPop",
   "RainObj_QueueDraw",
   "Resource_FreeAll",
   "Resource_Register",
@@ -12461,7 +12453,6 @@
   "Text_Load",
   "Text_SetString",
   "Texture_Free",
-  "Timer_GetMs",
   "Timer_Open",
   "Train_Close",
   "Train_LoadState",
@@ -12496,6 +12487,18 @@
    "failed": 0
   },
   {
+   "module": "tests/test_release_check.py",
+   "passed": 30,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_golden_vectors.py",
+   "passed": 15,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
    "module": "tests/test_difftest_watchdog.py",
    "passed": 13,
    "skipped": 0,
@@ -12520,6 +12523,12 @@
    "failed": 0
   },
   {
+   "module": "tests/test_zero_argument_held_natives.py",
+   "passed": 11,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
    "module": "tests/test_c11_native_coverage.py",
    "passed": 9,
    "skipped": 0,
@@ -12528,6 +12537,12 @@
   {
    "module": "tests/test_harness_effect_window.py",
    "passed": 9,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_bridge_signature.py",
+   "passed": 8,
    "skipped": 0,
    "failed": 0
   },
@@ -12562,7 +12577,19 @@
    "failed": 0
   },
   {
+   "module": "tests/test_record_golden_vectors.py",
+   "passed": 7,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
    "module": "tests/native/test_ParamVarString_Paste.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_dispatch_accounting.py",
    "passed": 6,
    "skipped": 0,
    "failed": 0
@@ -12610,6 +12637,18 @@
    "failed": 0
   },
   {
+   "module": "tests/test_stdcall_validation.py",
+   "passed": 6,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
+   "module": "tests/test_native_instrumentation.py",
+   "passed": 4,
+   "skipped": 0,
+   "failed": 0
+  },
+  {
    "module": "tests/test_boot_sentinels.py",
    "passed": 3,
    "skipped": 0,
@@ -12620,12 +12659,6 @@
    "passed": 3,
    "skipped": 0,
    "failed": 0
-  },
-  {
-   "module": "tests/test_native_instrumentation.py",
-   "passed": 3,
-   "skipped": 0,
-   "failed": 1
   },
   {
    "module": "tests/test_native_inventory.py",
@@ -13362,28 +13395,28 @@
  ],
  "absent_relative_to_base": [
   {
-   "path": "tests/test_activation_state_symmetry.py",
-   "kind": "test module",
+   "path": "tests/native/test_File_FindLoaded.py",
+   "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "6ab0ffaf9 Gate: read both sides of the activation comparison from git"
+   "introduced_on_base": "c1da90ac7 core/File_FindLoaded: return the matching node, and record three measured blockers"
   },
   {
-   "path": "tests/test_declared_tool_inputs.py",
+   "path": "tests/test_cfg_differential.py",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "ef444c16b Gate: a file the tooling reads must be in the tree, not just on my disk"
+   "introduced_on_base": "10791c66b evidence: recover the compiled body by recursive descent, and score counts on a log scale"
   },
   {
-   "path": "tests/test_workflow_push_base.py",
+   "path": "tests/test_evidence_bundle.py",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "0f96c07cb CI: a push to develop is judged by its previous head on both sides"
+   "introduced_on_base": "4c36a8b55 evidence: three required sources, and a triage of the CFG-differential outliers"
   },
   {
-   "path": "tests/test_zero_argument_held_natives.py",
+   "path": "tests/test_name_style.py",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "ed5943ffd Gate: a held native may not be covered only by a test that passes zero"
+   "introduced_on_base": "fc3a6b4b2 Naming: readable names that survive a source regeneration"
   }
  ]
 }
