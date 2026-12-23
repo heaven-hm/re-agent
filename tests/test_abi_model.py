@@ -57,12 +57,17 @@ def test_void_stdcall_with_one_argument_matches_ret_0x4() -> None:
     assert abi_model.validate_stdcall(0x04, 1) == []
 
 
-def test_zero_argument_stdcall_is_indistinguishable_from_cdecl() -> None:
+def test_zero_argument_stdcall_is_accepted_as_cdecl_and_recorded_undecidable() -> None:
     """A stdcall with no arguments returns `ret 0x00`, which the reader cannot tell from a
-    plain `ret`. Refusing to certify it is the correct answer, not a gap: the model says
-    so with the reason rather than passing a claim the bytes cannot support."""
-    messages = abi_model.validate_stdcall(0, 0)
-    assert messages and "no immediate" in messages[0]
+    plain `ret`. Refusing it would reject a legitimate function over an unobservable
+    difference, so the model accepts it, reports the weaker claim (cdecl), and records the
+    convention as undecidable rather than resolving it in either direction."""
+    assert abi_model.validate_stdcall(0, 0) == []
+    assert abi_model.convention_for("__stdcall void AppContext_SetActiveCallback(void)") == abi_model.CDECL
+    assert abi_model.convention_for("__stdcall void AppMain_WinProc(uint32_t,uint32_t,uint32_t,uint32_t)") == abi_model.STDCALL
+    assert abi_model.convention_is_undecidable(0, 0)
+    assert abi_model.convention_is_undecidable(None, 0)
+    assert not abi_model.convention_is_undecidable(0x10, 4)
 
 
 def test_arity_disagreement_is_refused_with_both_numbers() -> None:

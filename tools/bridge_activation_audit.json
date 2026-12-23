@@ -36,5 +36,40 @@
    "test": "tests/native/test_Expr_IsUnary.py"
   }
  },
- "rejected_by_this_rule": []
+ "rejected_by_this_rule": [],
+ "rule_changes": [
+  {
+   "rule": "takes-func-ptr (comment and string stripping)",
+   "branch": "fix/takes-func-ptr-comments",
+   "activating": true,
+   "measured_with": "cmake configure on a from-scratch build at origin/develop b7326d2c9, twice: once with the token scan reading the raw body and once with comments and string literals stripped first. The active set is the meta rows of build/gen/src_dispatch.c.",
+   "measurement": {
+    "commit": "b7326d2c9",
+    "active_before": 1694,
+    "active_after": 1695,
+    "delta": 1,
+    "takes_func_ptr_rejections_before": 45,
+    "takes_func_ptr_rejections_after": 44,
+    "conclusion": "one native was rejected only because a comment named another function; with comments stripped it is eligible and active. The 44 that remain name a function in code without calling it -- genuine function-pointer uses."
+   }
+  },
+  {
+   "rule": "stdcall-ret-imm arity validation (abi_model.validate_stdcall)",
+   "branch": "laneC/appmain-body",
+   "activating": false,
+   "measured_with": "bridge run over the retail executable at laneC/appmain-body d462253a6, counting the meta rows of build/gen/src_native_hooks.json; the rule selects only signatures that declare __stdcall in symbols/symbols.tsv",
+   "measurement": {
+    "commit": "d462253a6",
+    "active_before": 1710,
+    "active_after": 1710,
+    "delta": 0,
+    "stdcall_signatures_in_symbols_tsv": 0,
+    "signatures_total": 5734,
+    "stdcall_ret_imm_rejections": 7,
+    "conclusion": "the branch is guarded by convention_for(signature) == STDCALL and no recovered signature carries the marker yet, so it cannot accept a native that the previous bridge refused: 0 of 5734 signatures select it and the active set is 1710 before and after. The seven stdcall-ret-imm rejections stay rejected; they become active only when a signature gains the marker and its immediate closes against the declared arity."
+   },
+   "records": {},
+   "rejected_by_this_rule": []
+  }
+ ]
 }

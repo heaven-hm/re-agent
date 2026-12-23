@@ -59,11 +59,38 @@ class Resolution:
 
 
 def convention_for(signature: str) -> str:
-    """The convention a recovered signature declares. cdecl unless a marker says otherwise."""
+    """The convention a recovered signature declares; cdecl unless a marker says otherwise.
+
+    A zero-argument `stdcall` resolves to cdecl: it pops nothing, so it is behaviourally
+    identical to a caller-popping function and the recovered signature cannot tell them
+    apart. The model reports the weaker claim rather than a distinction nobody can observe
+    (see `convention_is_undecidable`).
+    """
     for marker, convention in CONVENTION_MARKERS.items():
         if re.search(rf"\b{re.escape(marker)}\b", signature):
+            if convention == STDCALL and _declared_params_or_none(signature) == 0:
+                return CDECL
             return convention
     return CDECL
+
+
+def _declared_params_or_none(signature: str) -> int | None:
+    """`declared_params` for a signature that may not parse, None instead of raising."""
+    try:
+        return declared_params(signature)
+    except ValueError:
+        return None
+
+
+def convention_is_undecidable(ret_imm: int | None, declared_params_: int) -> bool:
+    """True when the bytes cannot distinguish stdcall from cdecl, because nothing is popped.
+
+    A zero-argument callee returns with `ret` or `ret 0x00`, which are the same instruction
+    in effect. The model accepts such a function, treats it as cdecl, and records that the
+    convention is undecidable rather than refusing a legitimate function over a difference
+    that has no observable consequence.
+    """
+    return declared_params_ == 0 and ret_imm in (0, None)
 
 
 def strip_convention_markers(signature: str) -> str:
@@ -105,6 +132,8 @@ def validate_stdcall(ret_imm: int | None, declared_params_: int) -> list[str]:
     return could be read at all). Every message carries both numbers so a reader can
     check the disagreement without re-running anything.
     """
+    if convention_is_undecidable(ret_imm, declared_params_):
+        return []
     expected = declared_params_ * ARGUMENT_BYTES
     if ret_imm is None:
         return [
