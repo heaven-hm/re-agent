@@ -1820,6 +1820,9 @@ def golden_coverage(root: Path) -> dict:
         "debt_missing": sum(1 for entry in debt_entries.values() if entry["class"] == "missing"),
         "debt_skipped": sum(1 for entry in debt_entries.values() if entry["class"] == "skipped"),
         "duplicates": list(corpus.duplicates),
+        # Recorded-but-uncompared observables are printed beside the vector count so a corpus that compares
+        # less than its case count suggests says so, instead of reading as full coverage.
+        "uncompared": golden_vectors.uncompared_totals(corpus),
     }
 
 
