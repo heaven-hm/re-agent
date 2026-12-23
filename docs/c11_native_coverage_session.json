@@ -8,6 +8,23 @@
  "build": "from scratch (rm -rf build build/gen), cmake configure + ninja, IGI_EXE=US retail IGI.EXE",
  "report": "build/reports/native_runtime_coverage.json",
  "golden_recorder": true,
+ "dispatch": {
+  "compiled": 5724,
+  "active": 1710,
+  "source": "build/gen/src_dispatch.c at 4c50cfcc7 (g_src_compiled_total, g_src_active_total)"
+ },
+ "runtime_totals": {
+  "active_functions_executed": 186,
+  "active_functions_registered": 1710,
+  "differential_mismatch": 0,
+  "guest_fallback_invoked": 712,
+  "hook_entered": 1339,
+  "native_failed": 0,
+  "returned_ok": 627,
+  "trampoline_calls": 44,
+  "trampolines_executed": 14,
+  "trampolines_generated": 220
+ },
  "suite": {
   "passed": 8077,
   "failed": 6,
@@ -18,6 +35,6 @@
  "failures": [
   "tests/test_coverage_consistency.py::test_published_verified_matches_the_ledger -- the page published VERIFIED 61 against the ledger's 64; this regeneration is that fix",
   "tests/test_igi_verify_gate.py (4 checks) -- the base tree's own gate self-tests fail at origin/develop 1d4d960a5 with no diff involved, reproduced on a clean develop worktree: 4 failed, 58 passed",
-  "tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic -- native mode cannot execute AppContext_SetCountry at 0048F300 (caller FDFDFD00)"
+  "tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic -- native mode cannot execute AppMain_WinMain at 0048F530 (caller FDFDFD00), one function earlier than the AppContext_SetCountry refusal that test asserts"
  ]
 }
