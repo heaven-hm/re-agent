@@ -27,3 +27,4 @@
 # `ceiling: null` until the recorder measures one. The count the gate prints comes from the tree, not
 # from here.
 AppMain_WinMain	0x0048F530	entry point cannot be replayed in isolation; proven by instruction-scope harness tests/test_x87_pair_appmain_winmain.py (46 cases) plus per-region instruction equivalence
+AppMain_ParseCmdLineArgs	0x0048F360	not an active native: still refused at safety/indirect-call (a callback reached as (*param2)(...)), so no C11 body exists for a recorded vector to replay; the record is owed with the stdcall/guest-call model, not before it
