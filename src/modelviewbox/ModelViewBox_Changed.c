@@ -22,7 +22,7 @@ void ModelViewBox_Changed(ModelViewBox * modelViewBox, void * dataPtr)
   uint32_t changedEvent;
   uint32_t type;
   uint32_t find;
-  int32_t intValue4;
+  int32_t cube_task;
 
   globalData_00b818ac = 0x3f000000;
   globalData_00b818b0 = 0x3f000000;
@@ -33,17 +33,17 @@ void ModelViewBox_Changed(ModelViewBox * modelViewBox, void * dataPtr)
   find = VirModel_Find((const char *)(uintptr_t)(string_minefield_0053b868));
   *(uint32_t *)(moveValue + 0xc0) = find;
   find = RigidDynCubeObj_GetType(0);
-  intValue4 = Task_New(moveValue,find);
-  *(uint32_t *)(intValue4 + 0x20) = 0;
-  *(uint32_t *)(intValue4 + 0x28) = 0;
-  *(uint32_t *)(intValue4 + 0x30) = 0;
-  *(uint32_t *)(intValue4 + 0x24) = 0;
-  *(uint32_t *)(intValue4 + 0x2c) = 0;
-  *(uint32_t *)(intValue4 + 0x34) = 0;
+  cube_task = Task_New(moveValue,find);
+  *(uint32_t *)(cube_task + 0x20) = 0;
+  *(uint32_t *)(cube_task + 0x28) = 0;
+  *(uint32_t *)(cube_task + 0x30) = 0;
+  *(uint32_t *)(cube_task + 0x24) = 0;
+  *(uint32_t *)(cube_task + 0x2c) = 0;
+  *(uint32_t *)(cube_task + 0x34) = 0;
   RigidDynCubeObj_Init
-            (*(uint32_t *)(moveValue + 0x58),intValue4,*(uint32_t *)(moveValue + 0xc0));
-  DynCube_ListAdd((Terrain *)(uintptr_t)(*(uint32_t *)(moveValue + 0x58)), (DynCubeObj *)(uintptr_t)(intValue4), (int)(1));
-  *(int32_t *)(moveValue + 0xc4) = intValue4;
+            (*(uint32_t *)(moveValue + 0x58),cube_task,*(uint32_t *)(moveValue + 0xc0));
+  DynCube_ListAdd((Terrain *)(uintptr_t)(*(uint32_t *)(moveValue + 0x58)), (DynCubeObj *)(uintptr_t)(cube_task), (int)(1));
+  *(int32_t *)(moveValue + 0xc4) = cube_task;
   return;
 
 }

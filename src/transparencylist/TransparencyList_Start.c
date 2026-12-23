@@ -18,14 +18,14 @@
 void TransparencyList_Start(TransListNode * transListNode)
 {
   rt_native_method_enter(0x00532100u, "TransparencyList_Start", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(transListNode)));
-  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((transListNode)))));
-  int32_t intValue1;
+  int32_t list_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((transListNode)))));
+  int32_t list_state;
 
-  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((num + 0xc))));
-  _globalData_00a84620 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x74)))) + *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x70))));
-  _globalData_00a8462c = intValue1 + 0x70;
-  globalData_00a84630 = intValue1 + 0x6c;
-  _globalData_00a84624 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x78)))) + *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x6c)))) * 8;
+  list_state = *((int32_t *)igi_ptr((uintptr_t)((list_address + 0xc))));
+  _globalData_00a84620 = *((int32_t *)igi_ptr((uintptr_t)((list_state + 0x74)))) + *((int32_t *)igi_ptr((uintptr_t)((list_state + 0x70))));
+  _globalData_00a8462c = list_state + 0x70;
+  globalData_00a84630 = list_state + 0x6c;
+  _globalData_00a84624 = *((int32_t *)igi_ptr((uintptr_t)((list_state + 0x78)))) + *((int32_t *)igi_ptr((uintptr_t)((list_state + 0x6c)))) * 8;
   return;
 
 }
