@@ -65,10 +65,23 @@ def build_totals(root: Path) -> tuple[int, int, str]:
 
 
 def review_counts(root: Path) -> dict[str, int]:
+    """The review ledger's counts, from the summary block its own generator writes.
+
+    `menu`: the ledger has two surfaces, the records and the `summary` block, and they have
+    disagreed (57 against 64). One generator owns the block -- `independent_review.py
+    --resummarize` -- so this reads the block rather than keeping a second recount that
+    would drift from it. Where the block is absent or empty, the records are counted so a
+    tree without a generated summary still produces a table, and the note says which
+    happened.
+    """
     path = root / LEDGER
     if not path.is_file():
         return {}
     data = json.loads(path.read_text())
+    summary = {k: int(v) for k, v in (data.get("summary") or {}).items()
+               if isinstance(v, int) and k.isupper()}
+    if summary:
+        return summary
     counts: dict[str, int] = {}
     for record in data.get("functions") or []:
         status = record.get("status") or "UNKNOWN"
@@ -119,12 +132,18 @@ def render(root: Path) -> str:
         generated, executed = tramp
         lines.append(f"| Trampolines generated | **{generated:,}** | {executed:,} natives exercised |")
     if reviews:
+        # Every status the ledger actually carries, in a stable order, so a status nobody
+        # expected appears in the table rather than being silently dropped. Counting only a
+        # hard-coded list is how `ENTRY_POINT_BLOCKED` went missing from the summary once.
+        preferred = ("VERIFIED", "ENTRY_POINT_BLOCKED", "INSUFFICIENT_EVIDENCE", "BLOCKED",
+                     "REVIEW_FAILED", "NOT_REVIEWED")
+        ordered = [s for s in preferred if s in reviews] + \
+                  sorted(s for s in reviews if s not in preferred)
         lines += ["",
                   "| Independent review | Records | Share of active |",
-                  "| :----------------- | ------: | --------------: |",
-                  f"| VERIFIED | **{reviews.get('VERIFIED', 0):,}** | {_share(reviews.get('VERIFIED', 0), active)} |",
-                  f"| ENTRY_POINT_BLOCKED | **{reviews.get('ENTRY_POINT_BLOCKED', 0):,}** | {_share(reviews.get('ENTRY_POINT_BLOCKED', 0), active)} |",
-                  f"| INSUFFICIENT_EVIDENCE | **{reviews.get('INSUFFICIENT_EVIDENCE', 0):,}** | {_share(reviews.get('INSUFFICIENT_EVIDENCE', 0), active)} |"]
+                  "| :----------------- | ------: | --------------: |"]
+        lines += [f"| {status} | **{reviews[status]:,}** | {_share(reviews[status], active)} |"
+                  for status in ordered]
     note = (f"*Counts read from {provenance} and the review ledger's records; commit `{sha}`, {today}. "
             f"Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*")
     return "\n".join(lines), note
