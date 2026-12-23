@@ -1,0 +1,247 @@
+{
+  "module": "list",
+  "functions": {
+    "List_AddHead": {
+      "address": "004AF910",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "list2",
+          "type": "List *",
+          "name": "list"
+        },
+        {
+          "index": 1,
+          "original": "node2",
+          "type": "Node *",
+          "name": "node"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "list",
+          "type": "int32_t *",
+          "name": "list_ptr"
+        },
+        {
+          "index": 1,
+          "original": "node",
+          "type": "int32_t *",
+          "name": "node_ptr"
+        },
+        {
+          "index": 2,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "first_node"
+        }
+      ],
+      "body_digest": "c8cd194819ce69abb90bc6373a157b96d4568b5dbd92c329c60237690cb7d385"
+    },
+    "List_AddTail": {
+      "address": "004AF8F0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "list2",
+          "type": "List *",
+          "name": "list"
+        },
+        {
+          "index": 1,
+          "original": "node2",
+          "type": "Node *",
+          "name": "node"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "list",
+          "type": "int32_t",
+          "name": "list_address"
+        },
+        {
+          "index": 1,
+          "original": "node",
+          "type": "int32_t *",
+          "name": "node_ptr"
+        }
+      ],
+      "body_digest": "56c9431cad9bfc7f3f7328b5a8dea63757b871052ceb6601b29fe85f816bac55"
+    },
+    "List_Count": {
+      "address": "004AF9B0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "list2",
+          "type": "List *",
+          "name": "list"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "list",
+          "type": "int32_t *",
+          "name": "list_ptr"
+        },
+        {
+          "index": 1,
+          "original": "first",
+          "type": "uint32_t",
+          "name": "first_node"
+        },
+        {
+          "index": 2,
+          "original": "node",
+          "type": "int32_t",
+          "name": "node_address"
+        },
+        {
+          "index": 3,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "node_count"
+        }
+      ],
+      "body_digest": "d882ea2dcea501ac1d06c59837e49d792a409afbc1e7879b7efbac3da21a7507"
+    },
+    "List_GetNth": {
+      "address": "004CF300",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "list2",
+          "type": "List *",
+          "name": "list"
+        },
+        {
+          "index": 1,
+          "original": "intValue",
+          "type": "int",
+          "name": "index"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "list",
+          "type": "uint32_t *",
+          "name": "list_ptr"
+        },
+        {
+          "index": 1,
+          "original": "num",
+          "type": "int32_t",
+          "name": "target_index"
+        },
+        {
+          "index": 2,
+          "original": "uintPtr1",
+          "type": "uint32_t *",
+          "name": "previous_node"
+        },
+        {
+          "index": 3,
+          "original": "uintPtr2",
+          "type": "uint32_t *",
+          "name": "current_node"
+        },
+        {
+          "index": 4,
+          "original": "intValue3",
+          "type": "int32_t",
+          "name": "current_index"
+        }
+      ],
+      "body_digest": "244af35c27fe9b5344ee40c33a36e0cd646ba5a27e50353b0a4e8954d7938ad6"
+    },
+    "List_InsertBefore": {
+      "address": "004AF990",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "pos",
+          "type": "Node *",
+          "name": "before_node"
+        },
+        {
+          "index": 1,
+          "original": "node2",
+          "type": "Node *",
+          "name": "node"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "position",
+          "type": "int32_t",
+          "name": "before_address"
+        },
+        {
+          "index": 1,
+          "original": "node",
+          "type": "int32_t *",
+          "name": "node_ptr"
+        }
+      ],
+      "body_digest": "447e2fbbe94f7bd5377342925e0199eed0461257422a9b94f8a8ff542a66a958"
+    },
+    "List_RemHead": {
+      "address": "004AF930",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "list2",
+          "type": "List *",
+          "name": "list"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "list",
+          "type": "int32_t *",
+          "name": "list_ptr"
+        },
+        {
+          "index": 1,
+          "original": "ptrVal1",
+          "type": "int32_t *",
+          "name": "first_node"
+        },
+        {
+          "index": 2,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "next_node"
+        }
+      ],
+      "body_digest": "3a1031cf675be8041798b4af52eba40b36dc81f95477bb4f866bdfdbe0e72268"
+    },
+    "List_Remove": {
+      "address": "004AF960",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "node2",
+          "type": "Node *",
+          "name": "node"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "node",
+          "type": "int32_t *",
+          "name": "node_ptr"
+        }
+      ],
+      "body_digest": "4d0509e6e63467afc6c0338aa63e9aff0f8410c968a9a4321005a355988862a0"
+    }
+  }
+}

@@ -3,7 +3,7 @@
  *
  * Name      : List_Remove
  * Module    : list
- * Signature : void List_Remove(Node * node2)
+ * Signature : void List_Remove(Node * node)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "list.h"
 
-void List_Remove(Node * node2)
+void List_Remove(Node * node)
 {
-  rt_native_method_enter(0x004AF960u, "List_Remove", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(node2)));
-  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(node2));
-  *((int32_t *)igi_ptr((uintptr_t)(node[1]))) = *node;
-  *((int32_t *)igi_ptr((uintptr_t)((*node + 4)))) = node[1];
-  node[1] = 0;
-  *node = 0;
+  rt_native_method_enter(0x004AF960u, "List_Remove", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(node)));
+  int32_t * node_ptr = (int32_t *)igi_ptr((uintptr_t)(node));
+  *((int32_t *)igi_ptr((uintptr_t)(node_ptr[1]))) = *node_ptr;
+  *((int32_t *)igi_ptr((uintptr_t)((*node_ptr + 4)))) = node_ptr[1];
+  node_ptr[1] = 0;
+  *node_ptr = 0;
   return;
 
 }

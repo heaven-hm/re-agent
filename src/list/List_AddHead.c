@@ -3,7 +3,7 @@
  *
  * Name      : List_AddHead
  * Module    : list
- * Signature : void List_AddHead(List * list2, Node * node2)
+ * Signature : void List_AddHead(List * list, Node * node)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "list.h"
 
-void List_AddHead(List * list2, Node * node2)
+void List_AddHead(List * list, Node * node)
 {
-  int32_t * list = (int32_t *)igi_ptr((uintptr_t)(list2));
-  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(node2));
-  int32_t intValue1;
+  int32_t * list_ptr = (int32_t *)igi_ptr((uintptr_t)(list));
+  int32_t * node_ptr = (int32_t *)igi_ptr((uintptr_t)(node));
+  int32_t first_node;
 
-  intValue1 = *list;
-  node[1] = (int32_t)list;
-  *node = intValue1;
-  *((int32_t **)igi_ptr((uintptr_t)((*list + 4)))) = node;
-  *list = (int32_t)node;
+  first_node = *list_ptr;
+  node_ptr[1] = (int32_t)list_ptr;
+  *node_ptr = first_node;
+  *((int32_t **)igi_ptr((uintptr_t)((*list_ptr + 4)))) = node_ptr;
+  *list_ptr = (int32_t)node_ptr;
   return;
 
 }
