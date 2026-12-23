@@ -1,0 +1,699 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004F9160": {
+   "addr": "0x004F9160",
+   "blocks": [
+    {
+     "addr": "0x004F9160",
+     "bytes": 12,
+     "last": "je",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F917C"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F916C"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F916C",
+     "bytes": 16,
+     "last": "mov",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x004F917C"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F917C",
+     "bytes": 2,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "e2e3139675a1be2acaa4e931ba8d874d73bc13b4960e41db4e53f320dcd5c829",
+   "calls": [
+    "0x004F916D"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 11,
+   "size": 30,
+   "symbol": "Graph_Delete"
+  },
+  "0x004F9200": {
+   "addr": "0x004F9200",
+   "blocks": [
+    {
+     "addr": "0x004F9200",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "196bdf30e4e8b0824bbd42422e63afc560c16755d694bef20f005bac74374103",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Graph_GetParamTable"
+  },
+  "0x004F9210": {
+   "addr": "0x004F9210",
+   "blocks": [
+    {
+     "addr": "0x004F9210",
+     "bytes": 7,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "6a05c393d66c3bd9d656b61b2f99dfdaefafc3c851466f18c7027b4aa1d2f176",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 2,
+   "size": 7,
+   "symbol": "Graph_GetType"
+  },
+  "0x004F9220": {
+   "addr": "0x004F9220",
+   "blocks": [
+    {
+     "addr": "0x004F9220",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "29c71e71153bec00ae79e164598631be5bebbd308420b2791eb6643684cfebae",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Graph_GetLoadEvent"
+  },
+  "0x004F9230": {
+   "addr": "0x004F9230",
+   "blocks": [
+    {
+     "addr": "0x004F9230",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "d5e263f30a979980589cbfcdf974dda5e9f85458873dede7b962775c0d7c783a",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Graph_GetSaveEvent"
+  },
+  "0x004F9240": {
+   "addr": "0x004F9240",
+   "blocks": [
+    {
+     "addr": "0x004F9240",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "5502fcbaa8d1fb6a193971ffcd695779f8e424f71721848a169f8e59360841a3",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Graph_GetNodeLoadEvent"
+  },
+  "0x004F9250": {
+   "addr": "0x004F9250",
+   "blocks": [
+    {
+     "addr": "0x004F9250",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "c6c6109a4bd3575fc41190bb5cc69c78dc8b4578516d1e050bd2b9dfd60e76cf",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Graph_GetUnusedEvent0"
+  },
+  "0x004F9260": {
+   "addr": "0x004F9260",
+   "blocks": [
+    {
+     "addr": "0x004F9260",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "3f25ecc6de56e8fc81e7f80889e1fe056c74c1512656cf48fcec01346eab3a53",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Graph_GetNodeAddEvent"
+  },
+  "0x004F9270": {
+   "addr": "0x004F9270",
+   "blocks": [
+    {
+     "addr": "0x004F9270",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "fc8b4dddfe5973e4eb37f1aafacf3c030672ef24e7efc27fc8fc1d26dd3699c0",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Graph_GetUnusedEvent1"
+  },
+  "0x004F9280": {
+   "addr": "0x004F9280",
+   "blocks": [
+    {
+     "addr": "0x004F9280",
+     "bytes": 6,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "eb6bed4a950827f0222a7044113b6914ff22a6418e07fee9b4a624838c08c8d9",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 2,
+   "size": 6,
+   "symbol": "Graph_GetAllocEvent"
+  },
+  "0x004F94D0": {
+   "addr": "0x004F94D0",
+   "blocks": [
+    {
+     "addr": "0x004F94D0",
+     "bytes": 15,
+     "last": "mov",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x004F94DF"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F94DF",
+     "bytes": 5,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F94FE"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F94E4"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F94E4",
+     "bytes": 11,
+     "last": "jl",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F94DF"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F94EF"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F94EF",
+     "bytes": 13,
+     "last": "add",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x004F94FC"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F94FC",
+     "bytes": 2,
+     "last": "jmp",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x004F94FC"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F94FE",
+     "bytes": 8,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "cc4135b7624a8334de69e2f6df12c3a99ad336cadbdc756ce403b4dc604a2774",
+   "calls": [
+    "0x004F94F4"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 16,
+   "size": 54,
+   "symbol": "Graph_GetNodeSize"
+  },
+  "0x004F96E0": {
+   "addr": "0x004F96E0",
+   "blocks": [
+    {
+     "addr": "0x004F96E0",
+     "bytes": 12,
+     "last": "je",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F9710"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F96EC"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F96EC",
+     "bytes": 17,
+     "last": "jle",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F9710"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F96FD"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F96FD",
+     "bytes": 3,
+     "last": "xor",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x004F9700"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F9700",
+     "bytes": 15,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F9700"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F970F"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F970F",
+     "bytes": 1,
+     "last": "pop",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x004F9710"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F9710",
+     "bytes": 2,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "body_sha256": "e3a488d1ddebf4909bea8248acaadf7bfeee09b4281474a8571db0cc95b0ad4b",
+   "calls": [
+    "0x004F96ED"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 21,
+   "size": 50,
+   "symbol": "Graph_ClearNodes"
+  },
+  "0x004F9720": {
+   "addr": "0x004F9720",
+   "blocks": [
+    {
+     "addr": "0x004F9720",
+     "bytes": 13,
+     "last": "je",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F9760"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F972D"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F972D",
+     "bytes": 11,
+     "last": "jge",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F9760"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F9738"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F9738",
+     "bytes": 4,
+     "last": "jl",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F9760"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F973C"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F973C",
+     "bytes": 5,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x004F9760"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x004F9741"
+      }
+     ]
+    },
+    {
+     "addr": "0x004F9741",
+     "bytes": 31,
+     "last": "ret",
+     "n_instr": 15,
+     "succ": []
+    },
+    {
+     "addr": "0x004F9760",
+     "bytes": 5,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "3417dfbf130a67f2e495c7b115fd042c6eaf6448224e4e2e17e9481c76abfd55",
+   "calls": [
+    "0x004F9742"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 33,
+   "size": 69,
+   "symbol": "Graph_GetNode"
+  },
+  "0x004F9B80": {
+   "addr": "0x004F9B80",
+   "blocks": [
+    {
+     "addr": "0x004F9B80",
+     "bytes": 137,
+     "last": "ret",
+     "n_instr": 49,
+     "succ": []
+    }
+   ],
+   "body_sha256": "35b38e38394d21d069b0aac6e5e5d594ec573caab0cc72ba765ba5c0e6115dd5",
+   "calls": [
+    "0x004F9B84",
+    "0x004F9B8D",
+    "0x004F9B94",
+    "0x004F9BC7",
+    "0x004F9BD5",
+    "0x004F9BDE",
+    "0x004F9BEC",
+    "0x004F9BF5"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 49,
+   "size": 137,
+   "symbol": "Graph_AddLink"
+  },
+  "0x004FAE40": {
+   "addr": "0x004FAE40",
+   "blocks": [
+    {
+     "addr": "0x004FAE40",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "440417af8062bd3900212db560b245db8ef03aad569acf65d26edcb637848d20",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "Graph_GetParams"
+  },
+  "0x004FAF50": {
+   "addr": "0x004FAF50",
+   "blocks": [
+    {
+     "addr": "0x004FAF50",
+     "bytes": 44,
+     "last": "ret",
+     "n_instr": 14,
+     "succ": []
+    }
+   ],
+   "body_sha256": "543dbf2bbaf6267cb6fb04c9c144fad2218265442c487236f2acc224803dda5d",
+   "calls": [
+    "0x004FAF72"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 14,
+   "size": 44,
+   "symbol": "Graph_ReadNodeID"
+  },
+  "0x004FAF80": {
+   "addr": "0x004FAF80",
+   "blocks": [
+    {
+     "addr": "0x004FAF80",
+     "bytes": 21,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "989af06f0ac99a21509133c4411a2730d9447cdf81d9b1cae76762f8d29b69f8",
+   "calls": [
+    "0x004FAF8C"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 7,
+   "size": 21,
+   "symbol": "Graph_ReadNodePosition"
+  },
+  "0x004FAFA0": {
+   "addr": "0x004FAFA0",
+   "blocks": [
+    {
+     "addr": "0x004FAFA0",
+     "bytes": 21,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4fa676e840b6bee606a774cec45601d41e139bc7e7a84ff1e3de5ec2147703dc",
+   "calls": [
+    "0x004FAFAC"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 7,
+   "size": 21,
+   "symbol": "Graph_ReadNodeGamma"
+  },
+  "0x004FAFC0": {
+   "addr": "0x004FAFC0",
+   "blocks": [
+    {
+     "addr": "0x004FAFC0",
+     "bytes": 21,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "3591bb34ccea59a43b2dc015cf49557eda3fb1ecb0d14b6279dd41b288a3ffad",
+   "calls": [
+    "0x004FAFCC"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 7,
+   "size": 21,
+   "symbol": "Graph_ReadNodeRadius"
+  },
+  "0x004FB080": {
+   "addr": "0x004FB080",
+   "blocks": [
+    {
+     "addr": "0x004FB080",
+     "bytes": 41,
+     "last": "ret",
+     "n_instr": 11,
+     "succ": []
+    }
+   ],
+   "body_sha256": "5c3825109b485bddeff25595df643653712097b972382ec53e212fd756205717",
+   "calls": [
+    "0x004FB0A0"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 11,
+   "size": 41,
+   "symbol": "Graph_ReadLinkID1"
+  },
+  "0x004FB0B0": {
+   "addr": "0x004FB0B0",
+   "blocks": [
+    {
+     "addr": "0x004FB0B0",
+     "bytes": 21,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "body_sha256": "0cf013088a1ee228681d446f2f28413c7c13707dccdb42b32355ec720021d707",
+   "calls": [
+    "0x004FB0BC"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 7,
+   "size": 21,
+   "symbol": "Graph_ReadLinkID2"
+  },
+  "0x004FB0D0": {
+   "addr": "0x004FB0D0",
+   "blocks": [
+    {
+     "addr": "0x004FB0D0",
+     "bytes": 55,
+     "last": "ret",
+     "n_instr": 19,
+     "succ": []
+    }
+   ],
+   "body_sha256": "1b51e260255cea0f768d5acdb0285d43099bf54ec52c8413f9649f8c5f9d291f",
+   "calls": [
+    "0x004FB0DD",
+    "0x004FB0FA"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "graph",
+   "n_instr": 19,
+   "size": 55,
+   "symbol": "Graph_ReadLinkType"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "graph",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

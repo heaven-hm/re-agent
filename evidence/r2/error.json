@@ -1,0 +1,131 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004AF860": {
+   "addr": "0x004AF860",
+   "blocks": [
+    {
+     "addr": "0x004AF860",
+     "bytes": 10,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "4be594d2fc94b866067d304d319729f9deaeca3e86c941cca405aa3832d26e73",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "error",
+   "n_instr": 3,
+   "size": 10,
+   "symbol": "Error_SetHandler"
+  },
+  "0x004AF870": {
+   "addr": "0x004AF870",
+   "blocks": [
+    {
+     "addr": "0x004AF870",
+     "bytes": 10,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "3c10f580df29ce98182c20f330b6bd66141791d90012b95714c5047923877e25",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "error",
+   "n_instr": 3,
+   "size": 10,
+   "symbol": "Error_SetUnusedHandler"
+  },
+  "0x004AF890": {
+   "addr": "0x004AF890",
+   "blocks": [
+    {
+     "addr": "0x004AF890",
+     "bytes": 10,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "7b3222322b2251e9e5a5ea8bcede5a59d9449cdfc739efd4a79bffc9f9c6f3b3",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "error",
+   "n_instr": 3,
+   "size": 10,
+   "symbol": "Error_SetMessageBoxHandler"
+  },
+  "0x004AF8A0": {
+   "addr": "0x004AF8A0",
+   "blocks": [
+    {
+     "addr": "0x004AF8A0",
+     "bytes": 10,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "66f8fbe626e4024ed08a5e903d35eec68de111e98dc4cc02d213a21e1833dd5a",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "error",
+   "n_instr": 3,
+   "size": 10,
+   "symbol": "Error_SetExitHandler"
+  },
+  "0x004AF8B0": {
+   "addr": "0x004AF8B0",
+   "blocks": [
+    {
+     "addr": "0x004AF8B0",
+     "bytes": 10,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "body_sha256": "538c39ae04a3e62d597e95913a85741f9b96aea647be64a602cdd27a6786544f",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "error",
+   "n_instr": 3,
+   "size": 10,
+   "symbol": "Error_SetUnusedFlag"
+  },
+  "0x004AF8C0": {
+   "addr": "0x004AF8C0",
+   "blocks": [
+    {
+     "addr": "0x004AF8C0",
+     "bytes": 46,
+     "last": "ret",
+     "n_instr": 14,
+     "succ": []
+    }
+   ],
+   "body_sha256": "48a98b455490a11e79b0cef53565092400282ddb61b2f3f11323d4185011135b",
+   "calls": [
+    "0x004AF8C2",
+    "0x004AF8C9",
+    "0x004AF8D0",
+    "0x004AF8D7",
+    "0x004AF8DE",
+    "0x004AF8E5"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "error",
+   "n_instr": 14,
+   "size": 46,
+   "symbol": "Error_ResetHandlers"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "error",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

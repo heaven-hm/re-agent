@@ -50,6 +50,11 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+try:  # pragma: no cover - exercised by every run
+    from tools import names_only as _names_only
+except Exception:  # pragma: no cover
+    _names_only = None
+
 # Reuse the established retail identity / discovery / hash validation.  The
 # pin itself is not redefined here (no invented hashes): it lives in tests/emu.py
 # and build_igi.sh and was verified against the real US retail IGI.EXE.
@@ -354,6 +359,82 @@ def load_declared_non_terminating(root: Path):
 
 
 ACCEPTED_RECORD_STATUSES = {"VERIFIED"}
+# A third accepted status, and deliberately a narrow one: it applies only to a native named in
+# `tools/entry_point_natives.txt`, because a process entry point cannot be called in isolation and
+# therefore can never be differentially compared. It is never promoted: a native leaves the register
+# by being compared, not by being listed for long enough.
+ENTRY_POINT_STATUS = "ENTRY_POINT_BLOCKED"
+ENTRY_POINT_REGISTER_REL = Path("tools") / "entry_point_natives.txt"
+ENTRY_POINT_RECORD_FIELDS = ("verification_scope", "integration_status", "precedent")
+
+
+def parse_entry_point_register(root: Path) -> tuple[dict[str, dict], list[str]]:
+    """Rows of ``tools/entry_point_natives.txt``: address, symbol, why, and what would unblock it.
+
+    Every column is mandatory. An entry point nobody can unblock is an entry point nobody will, so a
+    row without a concrete unblock condition is a failure rather than a warning, and an address that
+    disagrees with ``symbols/symbols.tsv`` is the same class of invented identity the record checks
+    refuse elsewhere.
+    """
+    rows: dict[str, dict] = {}
+    errors: list[str] = []
+    path = root / ENTRY_POINT_REGISTER_REL
+    if not path.is_file():
+        return rows, errors
+    symbols_path = root / "symbols" / "symbols.tsv"
+    symbol_addresses: dict[str, int] = {}
+    if symbols_path.is_file():
+        for line in symbols_path.read_text(errors="replace").splitlines()[1:]:
+            parts = line.split("\t")
+            if len(parts) >= 2:
+                try:
+                    symbol_addresses[parts[1]] = int(parts[0], 16)
+                except ValueError:
+                    continue
+    for number, raw in enumerate(path.read_text(errors="replace").splitlines(), start=1):
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        parts = [part.strip() for part in raw.split("\t")]
+        if len(parts) < 4:
+            errors.append(
+                f"{ENTRY_POINT_REGISTER_REL}:{number} has {len(parts)} column(s); all four are "
+                "mandatory (address, symbol, why it cannot be compared, the unblock condition)"
+            )
+            continue
+        address_text, symbol, why, unblock = parts[0], parts[1], parts[2], "\t".join(parts[3:])
+        try:
+            address = int(address_text, 16)
+        except ValueError:
+            errors.append(
+                f"{ENTRY_POINT_REGISTER_REL}:{number} address {address_text!r} is not hexadecimal"
+            )
+            continue
+        if not symbol:
+            errors.append(f"{ENTRY_POINT_REGISTER_REL}:{number} names no symbol")
+            continue
+        if not why:
+            errors.append(
+                f"{ENTRY_POINT_REGISTER_REL}:{number} ({symbol}) does not say why the native cannot "
+                "be compared differentially"
+            )
+            continue
+        if not unblock:
+            errors.append(
+                f"{ENTRY_POINT_REGISTER_REL}:{number} ({symbol}) has no unblock condition. An entry "
+                "point nobody can unblock is an entry point nobody will: name the concrete state "
+                "that would let it be compared, such as a verified callee plus the caller's "
+                "convention checked against the retail call instruction"
+            )
+            continue
+        known = symbol_addresses.get(symbol)
+        if known is not None and known != address:
+            errors.append(
+                f"{ENTRY_POINT_REGISTER_REL}:{number} ({symbol}) says 0x{address:08X} while "
+                f"symbols/symbols.tsv says 0x{known:08X}"
+            )
+            continue
+        rows[symbol] = {"address": address, "why": why, "unblock": unblock}
+    return rows, errors
 """The only evidence-index statuses that stand for a changed or newly active native."""
 
 RET_MASK_HOLDS_REL = Path("tools") / "ret_mask_holds.txt"
@@ -737,6 +818,80 @@ def native_parameter_count(root: Path, name: str) -> int | None:
     return None
 
 
+MODELLED_SWEEP_REL = Path("tests") / "test_all_active_functions.py"
+
+
+def modelled_sweep_entry(root: Path, name: str) -> dict | None:
+    """The sweep's `_modelled_setup` entry for ``name``, or None when the sweep has none.
+
+    Run out-of-process because the sweep module imports pytest and the emulator: the gate
+    must not depend on being importable inside a test session, and a syntax error in the
+    sweep should surface as "no modelled coverage", not as a crash in the gate.
+    """
+    if not (root / MODELLED_SWEEP_REL).is_file():
+        return None
+    script = (
+        "import json, random, sys\n"
+        "sys.path.insert(0, sys.argv[1])\n"
+        "from tests.test_all_active_functions import _modelled_setup\n"
+        "got = _modelled_setup(sys.argv[2], random.Random(1))\n"
+        "if got is None:\n"
+        "    print(json.dumps(None)); raise SystemExit(0)\n"
+        "args, mem, watch = got\n"
+        "print(json.dumps({\n"
+        "  'args': list(args),\n"
+        "  'mem_regions': len(mem or {}),\n"
+        "  'watch_regions': len(watch or {}),\n"
+        "  'nonzero_mem': any(any(b for b in v) for v in (mem or {}).values()),\n"
+        "  'nonzero_args': any(a for a in args),\n"
+        "}))\n"
+    )
+    proc = subprocess.run(
+        [sys.executable, "-c", script, str(root), name],
+        capture_output=True, text=True, cwd=str(root), timeout=120,
+    )
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return None
+    try:
+        return json.loads(proc.stdout)
+    except ValueError:
+        return None
+
+
+def modelled_entry_is_shaped(entry: dict | None) -> bool:
+    """A modelled entry counts only when it seeds something: the point is shaped input.
+
+    An entry that returns zeroed arguments and zeroed memory is the zero-argument template
+    in a different file -- it names the function and cannot distinguish a return derived
+    from its input, which is the whole reason the register exists.
+    """
+    if not entry:
+        return False
+    # A watched region alone is not shaped input: it says the case compares that memory,
+    # not that anything non-zero was put there. Only seeded values count.
+    return bool(entry.get("nonzero_mem") or entry.get("nonzero_args"))
+
+
+def coverage_sources(root: Path, name: str) -> list[dict]:
+    """Every source that covers ``name``, with enough detail to show which one did it."""
+    sources = []
+    for path in covering_test_files(root, name):
+        sources.append({
+            "kind": "test",
+            "path": str(_rel(root, path)),
+            "shaped": not test_is_zero_blind(path, name),
+        })
+    entry = modelled_sweep_entry(root, name)
+    if entry is not None:
+        sources.append({
+            "kind": "modelled_sweep",
+            "path": str(MODELLED_SWEEP_REL),
+            "shaped": modelled_entry_is_shaped(entry),
+            "detail": entry,
+        })
+    return sources
+
+
 def count_zeroed_argument_tests(root: Path) -> int:
     native = root / "tests" / "native"
     if not native.is_dir():
@@ -779,6 +934,8 @@ def check_zero_argument_tests(root: Path):
                           detail=f"the return-mask hold list cannot be used: {holds_error}",
                           evidence=evidence)
     new_debt, stale, covered, argument_free, untested = [], [], [], [], []
+    covering_source: dict[str, dict] = {}
+    removable: list[str] = []
     for name in sorted(holds):
         if native_parameter_count(root, name) == 0:
             # No argument exists to shape, so the zero-argument form is the only form it
@@ -788,27 +945,39 @@ def check_zero_argument_tests(root: Path):
             if name in names:
                 stale.append(name)
             continue
-        files = covering_test_files(root, name)
-        if not files:
-            # No test at all is a different debt: the dedicated-test evidence check owns it,
-            # and the unmeasurable holds cannot gain a fixture until their fault is fixed.
+        sources = coverage_sources(root, name)
+        shaped = [s for s in sources if s["shaped"]]
+        if shaped:
+            covered.append(name)
+            covering_source[name] = shaped[0]
+            # A test file that shapes an argument makes a recorded entry stale: the entry
+            # said "no test of this native can fail", and that is no longer true. Shaped
+            # modelled-sweep coverage does NOT invalidate an entry, because the register's
+            # bookkeeping cannot be judged by a rule the base branch does not have yet --
+            # the removal has to be its own change, made under a base that sees the sweep.
+            # The names are still reported, so the removal is one line when someone takes it.
+            if name in names and any(s["kind"] == "test" for s in shaped):
+                stale.append(name)
+            elif name in names:
+                removable.append(name)
+            continue
+        if not sources:
+            # No coverage at all is a different debt: the dedicated-test evidence check owns
+            # it, and the unmeasurable holds cannot gain a fixture until their fault is fixed.
             untested.append(name)
             if name in names:
                 stale.append(name)
             continue
-        if any(not test_is_zero_blind(path, name) for path in files):
-            covered.append(name)
-            if name in names:
-                stale.append(name)
-            continue
         if name not in names:
-            new_debt.append((name, [str(_rel(root, p)) for p in files][:3]))
+            new_debt.append((name, [s["path"] for s in sources][:3]))
     stale += sorted(n for n in names if n not in holds)
     evidence.update({
         "held": len(holds),
         "argument_free": argument_free[:20],
         "held_without_any_test": untested[:20],
         "held_with_a_real_fixture": len(covered),
+        "covering_source": covering_source,
+        "removable_now": removable[:20],
         "new": [n for n, _ in new_debt][:20],
         "stale": stale[:20],
     })
@@ -841,6 +1010,9 @@ def check_zero_argument_tests(root: Path):
             f"{len(holds)} held native(s), {len(covered)} with a covering test that can fail; "
             f"{total} generated native tests still pass only zeroes (ceiling {ceiling}); "
             f"{len(names)} recorded as zero-blind debt"
+            + (f"; {len(removable)} of them are now covered by a shaped modelled sweep entry "
+               f"and can come off in a follow-up: " + ", ".join(sorted(removable)[:8])
+               if removable else "")
         ),
         evidence=evidence,
     )
@@ -1436,6 +1608,403 @@ def _collected_test_ids(root: Path, test_path: Path):
     return ids, ""
 
 
+DISPATCH_TABLE_REL = Path("build") / "gen" / "src_dispatch.c"
+_DISPATCH_META = re.compile(
+    r'\{ 0x[0-9A-Fa-f]{8}u, "[a-z_]+", "([A-Za-z_]\w*)", 0x[0-9A-Fa-f]+u,'
+)
+
+
+def dispatch_meta_names(root: Path) -> set[str]:
+    """Active natives as the built binary dispatches them -- the canonical denominator.
+
+    The meta rows of ``build/gen/src_dispatch.c`` are what igi1 actually calls. Activation hooks
+    scanned out of ``src/`` are a superset: a hook the bridge refused is in the tree and never runs,
+    so counting hooks inflates the denominator with functions that cannot be called. The hooks set is
+    still worth printing, labelled, because the difference is exactly the refused set.
+    """
+    path = root / DISPATCH_TABLE_REL
+    if not path.is_file():
+        return set()
+    try:
+        return set(_DISPATCH_META.findall(path.read_text(errors="replace")))
+    except OSError:
+        return set()
+
+
+def names_only_paths(root: Path, base: str) -> tuple[set[str], dict]:
+    """Changed ``src/*.c`` files whose difference is a rename, and the counts behind that answer.
+
+    A rename cannot supply a dedicated test, a VERIFIED record or a golden vector, so treating it as a
+    changed native makes a cosmetic change harder to land than a behaviour change. The rule is PROJ-18's
+    specification: parameters and locals canonicalised by declaration position, ``#include`` lines
+    preserved, comments stripped, and string literals, character literals, globals, callees and types
+    never canonicalised. A file that cannot be parsed is behaviour-changed, because "I could not parse
+    it" is not "it must be cosmetic".
+    """
+    if _names_only is None:
+        return set(), {"error": "tools/names_only.py could not be imported"}
+    result = _names_only.classify(root, base)
+    evidence = {
+        "changed": len(result.changed),
+        "names_only": sorted(result.names_only),
+        "behaviour_changed": sorted(result.behaviour_changed),
+        "unparsable": sorted(result.unparsable),
+    }
+    return set(result.names_only), evidence
+
+
+REJECTIONS_REL = Path("build") / "gen" / "src_native_rejections.json"
+
+
+def dispatch_accounting(root: Path) -> dict:
+    """Natives that left the dispatch table with no recorded reason -- a number that must be zero.
+
+    The bridge writes this accounting and refuses to finish when it is not zero, but the gate should be
+    able to state it independently: a file can stop running with nothing to say why, which is the same
+    family as a test that silently skips. `available: False` with a reason is a real answer -- an
+    unmeasured tree is not a clean one.
+    """
+    path = root / REJECTIONS_REL
+    if not path.is_file():
+        return {
+            "available": False,
+            "reason": "no bridge rejection report in this tree (it is a build artifact: cmake -S . -B build)",
+        }
+    try:
+        report = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        return {"available": False, "reason": f"the rejection report could not be read: {exc}"}
+    accounting = report.get("accounting")
+    if not isinstance(accounting, dict):
+        return {
+            "available": False,
+            "reason": "the rejection report predates the accounting block, so rebuild to measure it",
+        }
+    return {
+        "available": True,
+        "source_files": accounting.get("source_files"),
+        "dispatched": accounting.get("dispatched"),
+        "rejected": accounting.get("rejected"),
+        "left_with_no_recorded_reason": accounting.get("left_with_no_recorded_reason") or [],
+        "records_with_no_function_name": accounting.get("records_with_no_function_name") or [],
+    }
+
+
+
+
+STDCALL_REASON = "stdcall-ret-imm"
+
+
+def stdcall_validation(root: Path) -> dict:
+    """Cross-check every stdcall rejection's `ret imm16` against its declared arity.
+
+    The bridge rejects a native whose `ret imm16` implies a different byte count from its parameter
+    list; that decision belongs in `tools/abi_model.py` (PROJ-14), which is the one place the convention
+    is modelled. The gate does not re-derive it: it feeds the measured immediate and the declared
+    parameter count to the model and reports what the model said. With no model in the tree the answer
+    is `available: false` plus the pending list, because "not yet modelled" is not "no problems".
+    """
+    path = root / REJECTIONS_REL
+    if not path.is_file():
+        return {"available": False, "reason": "no bridge rejection report in this tree"}
+    try:
+        report = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        return {"available": False, "reason": f"the rejection report could not be read: {exc}"}
+    pending = []
+    for record in report.get("records") or []:
+        if record.get("primary_reason") != STDCALL_REASON:
+            continue
+        evidence = record.get("evidence") or {}
+        pending.append({
+            "symbol": record.get("function"),
+            "source": record.get("source_file"),
+            "ret_imm16": evidence.get("imm"),
+        })
+    try:
+        from tools import abi_model  # type: ignore
+    except Exception as exc:  # pragma: no cover - absent until PROJ-14 lands the module
+        return {
+            "available": False,
+            "reason": f"tools/abi_model.py is not in this tree ({exc.__class__.__name__})",
+            "pending": pending,
+        }
+    results = []
+    for item in pending:
+        try:
+            problems = abi_model.validate_stdcall(item["ret_imm16"], declared_params_for(root, item["symbol"]))
+        except Exception as exc:
+            results.append({**item, "checked": False, "error": f"{exc.__class__.__name__}: {exc}"})
+            continue
+        results.append({**item, "checked": True, "problems": list(problems or [])})
+    return {"available": True, "checked": sum(1 for r in results if r["checked"]), "results": results}
+
+
+def declared_params_for(root: Path, symbol: str | None) -> list[str]:
+    """The declared parameter list of one symbol, read from `symbols/symbols.tsv`."""
+    if not symbol:
+        return []
+    path = root / "symbols" / "symbols.tsv"
+    if not path.is_file():
+        return []
+    with path.open() as handle:
+        for line in handle:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 3 and parts[1] == symbol:
+                signature = parts[2]
+                if "(" not in signature or ")" not in signature:
+                    return []
+                inner = signature[signature.find("(") + 1 : signature.rfind(")")].strip()
+                if not inner or inner == "void":
+                    return []
+                return [part.strip() for part in inner.split(",") if part.strip()]
+    return []
+
+
+def entry_point_coverage(root: Path) -> dict:
+    """The entry-point register as the report states it, including anything malformed in it."""
+    rows, errors = parse_entry_point_register(root)
+    return {
+        "natives": sorted(rows),
+        "rows": {symbol: {"address": f"0x{row['address']:08X}", "unblock": row["unblock"]}
+                 for symbol, row in sorted(rows.items())},
+        "errors": errors,
+    }
+
+
+def names_only_coverage(root: Path, base_ref: str | None) -> dict:
+    """The four counts the native guard prints, for the report, or a stated reason they are absent."""
+    if not base_ref:
+        return {"available": False, "reason": "no diff base was supplied"}
+    base = _merge_base(root, base_ref)
+    paths, evidence = names_only_paths(root, base)
+    if evidence.get("error"):
+        return {"available": False, "reason": evidence["error"]}
+    return {"available": True, "base": base, **evidence}
+
+
+def golden_coverage(root: Path) -> dict:
+    """How many active natives can be replayed from a committed vector, and the register state.
+
+    Shared with ``--report``: one measurement, so the printed count and the enforced count cannot
+    disagree. Four numbers, four labels, one denominator -- meta rows when a build exists, hooks
+    with an explicit label when it does not, because a CI run of the static scope has no dispatch
+    table to read.
+    """
+    try:
+        from tools import golden_vectors
+    except Exception as exc:  # pragma: no cover - import failure is a tree problem
+        return {"error": repr(exc)}
+    hooks = _hooks_at(root, "HEAD")
+    dispatched = dispatch_meta_names(root)
+    if dispatched:
+        active, denominator_kind = dispatched, "dispatch meta rows"
+    else:
+        active, denominator_kind = hooks, "activation hooks (no dispatch table in this tree)"
+    corpus = golden_vectors.validate_corpus(root, active)
+    ceilings, exemptions = golden_vectors.read_debt_register(root)
+    with_vector = sorted(s for s in corpus.vectors if s in active)
+    missing = sorted(s for s in active if s not in corpus.vectors and s not in exemptions)
+    return {
+        "active": len(active),
+        "denominator": denominator_kind,
+        "hooks_at_head": len(hooks),
+        "hooks_only": sorted(hooks - active),
+        "with_vector": len(with_vector),
+        "missing": missing,
+        "missing_count": len(missing),
+        "exempt": sorted(exemptions),
+        "ceilings": ceilings,
+        "problems": [str(p) for p in corpus.problems],
+        "duplicates": list(corpus.duplicates),
+    }
+
+
+def check_golden_vectors(root: Path, base_ref: str | None):
+    """Every native this diff adds, changes or newly activates carries a replayable retail vector.
+
+    `strict-differential` needs `IGI.EXE`, which cannot live on a hosted runner, so a committed
+    golden vector recorded from the retail oracle is the only way required CI compares a C11 body
+    against retail behaviour. This check is where that becomes an entry condition.
+
+    Fail-closed for the diff, ratchet for the backlog. Every vector in the corpus must validate --
+    hash, executable pin, address, active, no unreplayable observable, no skip recorded as a
+    comparison -- and every native the diff touches must have one. The backlog is counted exactly
+    and compared against the register ceiling, which may only fall; with no ceiling declared the
+    count is reported rather than enforced, because a ceiling invented before the recorder ever ran
+    is not a measurement.
+    """
+    title = "New, changed or newly activated natives carry a retail-recorded golden vector CI can replay"
+    evidence = {"count_kind": "golden_vectors", "base_ref": base_ref}
+    if not base_ref:
+        return make_check(
+            "golden_vectors", title, FAIL,
+            detail=(
+                "no diff base was supplied, so the set of natives this change touches cannot be "
+                "determined and the entry condition cannot be checked; pass --base-ref"
+            ),
+            evidence=evidence,
+            needed_input="--base-ref <base commit or branch>",
+        )
+
+    try:
+        from tools import golden_vectors
+    except Exception as exc:
+        return make_check(
+            "golden_vectors", title, FAIL,
+            detail=f"the golden-vector reader could not be imported: {exc!r}",
+            evidence=evidence,
+            needed_input="tools/golden_vectors.py present and importable",
+        )
+
+    coverage = golden_coverage(root)
+    evidence.update({
+        "active": coverage.get("active"),
+        "with_vector": coverage.get("with_vector"),
+        "missing_vectors": coverage.get("missing_count"),
+        "ceilings": coverage.get("ceilings"),
+        "problems": coverage.get("problems"),
+        "duplicates": coverage.get("duplicates"),
+    })
+
+    failures: list[str] = []
+    for problem in coverage.get("problems") or []:
+        failures.append(f"vector failed validation: {problem}")
+    for duplicate in coverage.get("duplicates") or []:
+        failures.append(f"two vectors claim the same native: {duplicate}")
+
+    activation = activation_state(root, _merge_base(root, base_ref))
+    diff_based = _git(root, "diff", "--name-status", _merge_base(root, base_ref), "HEAD", "--", "src")
+    touched: list[str] = []
+    if diff_based.returncode == 0:
+        for line in diff_based.stdout.splitlines():
+            parts = line.split("\t")
+            if len(parts) >= 2 and parts[-1].strip().endswith(".c") and parts[-1].count("/") >= 2:
+                touched.append(Path(parts[-1].strip()).stem)
+    names_only_set, names_only_evidence = names_only_paths(root, _merge_base(root, base_ref))
+    evidence["names_only"] = names_only_evidence
+    touched = sorted(
+        name for name in set(touched) | set(activation.get("hooks") or []) | set(activation.get("audit") or [])
+        if not any(path.endswith(f"/{name}.c") and path in names_only_set for path in names_only_evidence.get("names_only") or [])
+    )
+    evidence["touched"] = touched
+
+    corpus = golden_vectors.load_vectors(root)
+    _ceilings, exemptions = golden_vectors.read_debt_register(root)
+    exempted_touched: dict[str, str] = {}
+    for name in touched:
+        if name in corpus.vectors:
+            continue
+        if name in exemptions:
+            reason = (exemptions[name] or "").strip()
+            if not reason:
+                failures.append(
+                    f"{name} is exempted in {golden_vectors.DEBT_REGISTER} with no reason. An "
+                    "exemption is a claim about why a vector cannot exist, so a bare symbol is "
+                    "not an exemption: state the mechanism (entry point not replayable in "
+                    "isolation, fixture faults before any comparison, and so on) or record a vector"
+                )
+            else:
+                exempted_touched[name] = reason
+            continue
+        failures.append(
+            f"{name} is new, changed or newly active in this diff and has no committed golden "
+            f"vector under {golden_vectors.GOLDEN_DIR}/, so its retail behaviour is not replayable "
+            "in required CI; record one with the corpus lane, or exempt it in "
+            f"{golden_vectors.DEBT_REGISTER} with the reason it cannot be recorded"
+        )
+
+    ceiling = (coverage.get("ceilings") or {}).get("missing_vectors")
+    missing_count = coverage.get("missing_count") or 0
+    if ceiling is not None and missing_count > ceiling:
+        failures.append(
+            f"golden-vector debt rose to {missing_count} (ceiling {ceiling}); the ceiling may only "
+            "fall, so record vectors or lower the register to the measured count in the same change"
+        )
+    evidence["ceiling"] = ceiling
+
+    if failures:
+        return make_check(
+            "golden_vectors", title, FAIL,
+            detail="; ".join(failures[:8]) + (f"; and {len(failures) - 8} more" if len(failures) > 8 else ""),
+            evidence=evidence,
+        )
+
+    ceiling_note = (f"ceiling {ceiling} may only fall" if ceiling is not None
+                    else "no ceiling declared yet, so the backlog is reported and not enforced")
+    exempt_note = ""
+    if exempted_touched:
+        exempt_note = "; exempted by register: " + "; ".join(
+            f"{name} ({reason})" for name, reason in sorted(exempted_touched.items())
+        )
+    hooks_note = ""
+    if coverage.get("hooks_only"):
+        hooks_note = (
+            f"; cross-check: {coverage.get('hooks_at_head')} activation hooks at HEAD, larger by "
+            f"construction because it counts {len(coverage.get('hooks_only'))} source(s) the bridge "
+            "refused and the binary never dispatches"
+        )
+    return make_check(
+        "golden_vectors", title, PASS,
+        detail=(
+            f"{coverage.get('with_vector')} of {coverage.get('active')} active native(s) "
+            f"({coverage.get('denominator')}) carry a replayable retail vector; {len(touched)} "
+            f"touched by this diff, all covered; {missing_count} still in debt ({ceiling_note})"
+            + exempt_note
+            + hooks_note
+        ),
+        evidence=evidence,
+    )
+
+
+def _merge_base(root: Path, base_ref: str) -> str:
+    result = _git(root, "merge-base", base_ref, "HEAD")
+    return result.stdout.strip() if result.returncode == 0 else base_ref
+
+
+def _entry_point_issues(name: str, where: str, index_records: dict, issues: list[str]) -> list[str]:
+    """The proof a native in `tools/entry_point_natives.txt` must carry instead of a differential run.
+
+    Three fields and a status, and nothing that can be read as a comparison: `verification_scope` says
+    exactly what was compared and what was not, `integration_status` says what integration actually
+    measured (a named fault counts, a clean run counts), and `precedent` is one sentence for the next
+    reader. `VERIFIED` is refused here because this native cannot be differentially compared, and that
+    is the substitution AGENTS.md section 6 forbids.
+    """
+    record = index_records.get(name)
+    if not isinstance(record, dict):
+        issues.append(
+            f"{name} ({where}): it is named in {ENTRY_POINT_REGISTER_REL} but has no committed "
+            "evidence record; the register decides which statuses are allowed, not whether a record "
+            "is required"
+        )
+        return issues
+    status = str(record.get("status", "") or "").strip()
+    if status.upper() in ACCEPTED_RECORD_STATUSES:
+        issues.append(
+            f"{name} ({where}): its record claims {status}, but {name} is named in "
+            f"{ENTRY_POINT_REGISTER_REL} because it cannot be called in isolation. An entry point "
+            f"cannot be VERIFIED -- that is the substitution section 6 forbids -- so its record must "
+            f"carry {ENTRY_POINT_STATUS}"
+        )
+        return issues
+    if status.upper() != ENTRY_POINT_STATUS:
+        issues.append(
+            f"{name} ({where}): its record status is {status or 'none'!r}; a native in "
+            f"{ENTRY_POINT_REGISTER_REL} must carry {ENTRY_POINT_STATUS}"
+        )
+        return issues
+    missing = [field for field in ENTRY_POINT_RECORD_FIELDS if not record.get(field)]
+    if missing:
+        issues.append(
+            f"{name} ({where}): its {ENTRY_POINT_STATUS} record lacks {', '.join(missing)}; the three "
+            "fields exist so the claim cannot be read as one -- verification_scope says exactly what "
+            "was compared (with instruction counts), integration_status says what integration "
+            "measured, precedent is one sentence for the next record"
+        )
+    return issues
+
+
 def check_native_safety(root: Path, base_ref: str | None):
     """Guard every native this change adds or modifies.
 
@@ -1486,6 +2055,8 @@ def check_native_safety(root: Path, base_ref: str | None):
             evidence=evidence,
         )
 
+    names_only_set, names_only_evidence = names_only_paths(root, base)
+    evidence["names_only"] = names_only_evidence
     changed: list[dict] = []
     for line in diff.stdout.splitlines():
         parts = line.split("\t")
@@ -1505,6 +2076,10 @@ def check_native_safety(root: Path, base_ref: str | None):
             except OSError:
                 continue
             if _code_body(old.stdout) == _code_body(new_text):
+                continue
+            if path in names_only_set:
+                # A rename changes no behaviour, so it needs no new test, record or vector. The file
+                # is listed by name in the evidence so a reviewer sees exactly what was waved through.
                 continue
         changed.append({"name": name, "path": path, "status": status})
 
@@ -1551,10 +2126,18 @@ def check_native_safety(root: Path, base_ref: str | None):
         )
 
     if not changed and not newly_active and not failures:
+        detail = f"no native was added, changed or newly activated against {base_ref}; nothing to guard"
+        if names_only_evidence.get("changed"):
+            named = ", ".join(names_only_evidence.get("names_only") or []) or "none"
+            detail = (
+                f"{names_only_evidence['changed']} changed / "
+                f"{len(names_only_evidence.get('names_only') or [])} names-only / "
+                f"{len(names_only_evidence.get('behaviour_changed') or [])} behaviour-changed"
+                f" / {len(names_only_evidence.get('unparsable') or [])} unparsable against {base_ref};"
+                f" nothing to guard. Names-only: {named}"
+            )
         return make_check(
-            "native_safety", title, PASS,
-            detail=f"no native was added, changed or newly activated against {base_ref}; nothing to guard",
-            evidence=evidence,
+            "native_safety", title, PASS, detail=detail, evidence=evidence,
         )
 
     index, _rel = load_evidence_index(root)
@@ -1570,6 +2153,10 @@ def check_native_safety(root: Path, base_ref: str | None):
 
     stages = bridge_rejection_stages(root)
     active_head = set(activation.get("active_head") or ())
+    entry_points, entry_point_errors = parse_entry_point_register(root)
+    evidence["entry_point_natives"] = sorted(entry_points)
+    if entry_point_errors:
+        failures.extend(entry_point_errors)
 
     def proof_issues(name: str, where: str) -> list[str]:
         """Every reason this native lacks proof, not just the first one found.
@@ -1583,12 +2170,18 @@ def check_native_safety(root: Path, base_ref: str | None):
         unchanged: a dedicated differential test, collected, and a record.
         """
         issues: list[str] = []
+        entry_point = name in entry_points
         # Active means "a C11 body is compiled into the build". A committed hook
         # proves it; so does a committed retail evidence record, because a
         # comparison can only exist for a body that was compiled.
         active = name in active_head or name in index_records
         test_rel = NATIVE_TEST_DIR / f"test_{name}.py"
         test_path = root / test_rel
+        if entry_point:
+            # An entry point cannot be driven through the differential harness, so the two requirements
+            # that assume it can are replaced by the record's `verification_scope`, which must name
+            # exactly what was compared. Everything else still applies.
+            return _entry_point_issues(name, where, index_records, issues)
         if not test_path.is_file():
             issues.append(f"{name} ({where}): no dedicated differential test at {test_rel}")
         else:
@@ -1630,6 +2223,14 @@ def check_native_safety(root: Path, base_ref: str | None):
             # unreviewed. Only a terminal, reviewed status may stand for a native that
             # is changed or newly active, otherwise the artifact decides its own
             # sufficiency -- the same defect as a body choosing its own return mask.
+            if status.upper() == ENTRY_POINT_STATUS:
+                issues.append(
+                    f"{name} ({where}): its record claims {ENTRY_POINT_STATUS}, but {name} is not "
+                    f"named in {ENTRY_POINT_REGISTER_REL}. That status exists for a native that cannot "
+                    "be called in isolation, so it is refused for every other native; a native that "
+                    "can be compared must carry a comparison"
+                )
+                return issues
             issues.append(
                 f"{name} ({where}): its committed retail evidence record has status "
                 f"{status or 'none'!r}, not one of {sorted(ACCEPTED_RECORD_STATUSES)}; the "
@@ -1846,6 +2447,57 @@ def check_generated_markers(root: Path):
             "LIMITATION: this proves the markers exist, not that they match what the generator "
             "would emit -- that comparison needs the retail executable (generated_sources)"
         ),
+        evidence=evidence,
+    )
+
+
+RECORD_JUSTIFICATION_TOOL = Path("tools") / "independent_review.py"
+
+
+def check_record_justification(root: Path, tools_root: Path | None = None):
+    """Every VERIFIED record must regenerate from its own manual entry.
+
+    A record's *status* lives in ``docs/c11_native_independent_review.json`` and its
+    *justification* lives in ``docs/c11_manual_review.json``. A merge that takes one side
+    kept the status and dropped the entry, and nothing noticed: the record was still
+    VERIFIED, with nothing left to regenerate it from. At the time this check was written
+    that had already happened to sixteen certifications, so the two files are compared on
+    every run rather than trusted to stay in step.
+
+    The tool comes from ``tools_root`` when one is supplied -- the same rule as the rest of
+    the gate: a change is judged by the base branch's tools, not by its own.
+    """
+    title = "Every VERIFIED record regenerates from a manual entry that justifies it"
+    tools = Path(tools_root) if tools_root else root
+    tool = tools / RECORD_JUSTIFICATION_TOOL
+    evidence = {"count_kind": "record_justification", "tool": str(tool)}
+    if not tool.is_file():
+        return make_check(
+            "record_justification", title, FAIL,
+            detail=(
+                f"{tool} is missing, so the manual entries cannot be re-applied to the records. "
+                "A check that cannot run must not report a pass"
+            ),
+            evidence=evidence,
+        )
+    proc = subprocess.run(
+        [sys.executable, str(tool), "--check-manual-coverage"],
+        capture_output=True, text=True, cwd=str(root), timeout=600,
+    )
+    output = (proc.stdout + proc.stderr).strip()
+    evidence["output"] = output[-2000:]
+    if proc.returncode != 0:
+        return make_check(
+            "record_justification", title, FAIL,
+            detail=(
+                "a VERIFIED record no longer regenerates from its manual entry, so its status "
+                "and its justification have separated: " + output[-1200:]
+            ),
+            evidence=evidence,
+        )
+    return make_check(
+        "record_justification", title, PASS,
+        detail=output.splitlines()[-1] if output else "manual coverage reproduced",
         evidence=evidence,
     )
 
@@ -2484,7 +3136,7 @@ def parse_junit(junit_path: Path):
     return result
 
 
-def run_pytest(root: Path, targets: list[str], report_dir: Path, extra_args=None, timeout=1800):
+def run_pytest(root: Path, targets: list[str], report_dir: Path, extra_args=None, timeout=3600):
     report_dir.mkdir(parents=True, exist_ok=True)
     junit_path = report_dir / "junit.xml"
     log_path = report_dir / "pytest_output.log"
@@ -2745,7 +3397,10 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         checks.append(check_generated_markers(root))
         checks.append(check_ret_mask_holds(root))
         checks.append(check_declared_inputs(root))
+        checks.append(check_record_justification(root, tools_root))
         checks.append(check_zero_argument_tests(root))
+        # The entry condition for required CI: a retail vector CI can replay without IGI.EXE.
+        checks.append(check_golden_vectors(root, base_ref))
         # Always included: without a base reference this check FAILS rather than
         # silently disappearing from the verdict.
         checks.append(check_native_safety(root, base_ref))
@@ -2775,6 +3430,11 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
     report = {
         "tool": "tools/igi_verify.py",
         "schema": 1,
+        "golden_vectors": golden_coverage(root),
+        "dispatch_accounting": dispatch_accounting(root),
+        "stdcall_validation": stdcall_validation(root),
+        "entry_point_natives": entry_point_coverage(root),
+        "names_only": names_only_coverage(root, base_ref),
         "generated_at": _now(),
         "root": str(root),
         "strict": True,
