@@ -134,15 +134,62 @@ def read_declared_non_terminating(root: Path) -> set[str]:
     except json.JSONDecodeError:
         return set()
     names: set[str] = set()
-    entries = data.get("cases") or data.get("entries") or data
+    # `tests/data/nonterminating_generic_sweep.json` keys its list as `records`; earlier spellings are
+    # kept as fallbacks, and a mapping of name -> entry is accepted as the last shape. Guessing wrong
+    # here returns an empty set, which silently disables the replay guard -- the guard exists because a
+    # check that does not run looks exactly like a check that passes.
+    entries = None
+    for key in ("records", "cases", "entries", "functions"):
+        candidate = data.get(key)
+        if isinstance(candidate, (list, dict)) and candidate:
+            entries = candidate
+            break
+    if entries is None:
+        entries = data if isinstance(data, dict) and _looks_like_entry_map(data) else []
     if isinstance(entries, dict):
-        entries = entries.values()
+        entries = list(entries.values())
     for entry in entries or []:
         if isinstance(entry, dict):
             name = entry.get("name") or entry.get("function") or entry.get("symbol")
             if name:
                 names.add(name)
     return names
+
+
+def _looks_like_entry_map(data: dict) -> bool:
+    """True when the document is itself a mapping of symbol -> entry rather than a wrapper."""
+    values = [value for value in data.values() if isinstance(value, dict)]
+    return bool(values) and len(values) == len(data)
+
+
+def declared_non_terminating_error(root: Path) -> str | None:
+    """Why the registry could not be read, or None when it read cleanly.
+
+    A registry that lists entries and yields no names is an error rather than an empty set: the empty
+    set switches the replay guard off, and a guard that does not run looks exactly like one that passed.
+    """
+    path = root / NON_TERMINATING_REGISTRY
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text())
+    except json.JSONDecodeError as exc:
+        return f"{NON_TERMINATING_REGISTRY} could not be parsed: {exc}"
+    if not isinstance(data, dict):
+        return f"{NON_TERMINATING_REGISTRY} is not an object"
+    listed = 0
+    for key in ("records", "cases", "entries", "functions"):
+        candidate = data.get(key)
+        if isinstance(candidate, (list, dict)) and candidate:
+            listed = len(candidate)
+            break
+    names = read_declared_non_terminating(root)
+    if listed and not names:
+        return (
+            f"{NON_TERMINATING_REGISTRY} lists {listed} entr(ies) but none of them name a function, so "
+            "the replay guard for declared natives would not run"
+        )
+    return None
 
 
 def read_symbol_addresses(root: Path) -> dict[str, int]:
@@ -263,6 +310,9 @@ def validate_corpus(root: Path, active: set[str] | None = None) -> Corpus:
     corpus = load_vectors(root)
     symbols = read_symbol_addresses(root)
     declared = read_declared_non_terminating(root)
+    declared_error = declared_non_terminating_error(root)
+    if declared_error:
+        corpus.problems.append(Problem("declared-non-terminating", "", "registry", declared_error))
     for vector in corpus.vectors.values():
         corpus.problems.extend(validate_vector(vector, symbols, active, declared))
     return corpus
