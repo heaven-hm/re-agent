@@ -39,6 +39,7 @@ static HWND appMain_dxWindow;
 
 uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
 {
+  rt_native_method_enter(0x0048F530u, "AppMain_WinMain", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(param1)), (uint64_t)(uint32_t)(param2), (uint64_t)(uint32_t)(param3));
   DWORD DVar1;
   int32_t intValue2;
   int32_t fullscreen;
@@ -105,18 +106,18 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
     globalData_005c8df0 = 0x005C8DF4u;
     _globalData_005c8df8 = 0x005C8DF0u;
     _globalData_005c8df4 = 0;
-    AppMain_ParseCmdLineArgs(string_Window_00541eb8,(void **)igi_ptr((uintptr_t)0x0048F350u));
-    AppMain_ParseCmdLineArgs(string_WinInput_00541eac,(void **)igi_ptr((uintptr_t)0x0048F920u));
-    AppMain_ParseCmdLineArgs(string_Germany_00541d60,(void **)igi_ptr((uintptr_t)0x0048F930u));
+    AppMain_ParseCmdLineArgs(((void *)igi_ptr((uintptr_t)(string_Window_00541eb8))),(void **)igi_ptr((uintptr_t)0x0048F350u));
+    AppMain_ParseCmdLineArgs(((void *)igi_ptr((uintptr_t)(string_WinInput_00541eac))),(void **)igi_ptr((uintptr_t)0x0048F920u));
+    AppMain_ParseCmdLineArgs(((void *)igi_ptr((uintptr_t)(string_Germany_00541d60))),(void **)igi_ptr((uintptr_t)0x0048F930u));
     AppMain_ParseCmdLineArgs((char *)igi_ptr((uintptr_t)0x005382C8u),(void **)igi_ptr((uintptr_t)0x0048F950u));
-    DirectX_GetVersion((DWORD *)(&appMain_dxVersion), (DWORD *)(&appMain_dxWindow));
+    DirectX_GetVersion(((DWORD *)igi_ptr((uintptr_t)((&appMain_dxVersion)))), ((DWORD *)igi_ptr((uintptr_t)((&appMain_dxWindow)))));
     localVar_464 = appMain_dxVersion;
     lpParam = 0;
     if (localVar_464 < 0x700) {
-      Game_DataSymbolLoad(directx_msg,string_This_application_requires_Direct_00541e68,7);
+      Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(directx_msg))),string_This_application_requires_Direct_00541e68,7);
       MessageBoxA((HWND)0x0,directx_msg,string_Error_00541e60,0x10);
-      lpParam = (void *)(uintptr_t)1;
-      Crt_ProcessExit();
+      lpParam = ((void *)igi_ptr((uintptr_t)(1)));
+      Crt_ProcessExit(1);  /* 0x0048F71D push 1; the callee reads [esp+0xc] */
     }
     hMenu = 0;
     windowHandle = 0;
@@ -138,7 +139,7 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
       AppContext_SethWnd(windowHandle);
       FPU_SetTruncate();
       globalData_005c8de8 = Game_Start();
-      AppMain_ParseCmdLineArgs(string_HardcoreGerman_00541e38,(void **)igi_ptr((uintptr_t)0x0048F960u));
+      AppMain_ParseCmdLineArgs(((void *)igi_ptr((uintptr_t)(string_HardcoreGerman_00541e38))),(void **)igi_ptr((uintptr_t)0x0048F960u));
       if (globalData_005c8de8 == '\0') {
         goto teardown;
       }
@@ -162,14 +163,14 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
         if (globalData_005c8de8 == '\0') {
           DestroyWindow(windowHandle);
         }
-        while (PeekMessageA((void *)(&appMain_msg),(HWND)0x0,0,0,0) != 0) {
-          if (GetMessageA((void *)(&appMain_msg),(HWND)0x0,0,0) == 0) {
+        while (PeekMessageA(((void *)igi_ptr((uintptr_t)((&appMain_msg)))),(HWND)0x0,0,0,0) != 0) {
+          if (GetMessageA(((void *)igi_ptr((uintptr_t)((&appMain_msg)))),(HWND)0x0,0,0) == 0) {
             localVar_460 = (uint32_t)appMain_msg.wParam;
             globalData_005c8de8 = 0;
             goto teardown;
           }
-          TranslateMessage((void *)(&appMain_msg));
-          DispatchMessageA((void *)(&appMain_msg));
+          TranslateMessage(((void *)igi_ptr((uintptr_t)((&appMain_msg)))));
+          DispatchMessageA(((void *)igi_ptr((uintptr_t)((&appMain_msg)))));
         }
       } while (globalData_005c8de8 != '\0');
 teardown:
