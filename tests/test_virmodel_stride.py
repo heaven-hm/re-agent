@@ -32,7 +32,10 @@ def test_virmodel_add_entry_offset_is_0x48_bytes() -> None:
         "VirModel_Add would add 18 bytes per model instead of 0x48; "
         "globalData_00a443a0 is a byte macro now"
     )
+    # Keyed on the expression, not on the local that receives it: the receiving name is
+    # decompiler residue (`entryOffset`, since renamed `record_offset`) and renaming it is not a
+    # change to this guard's subject, which is the multiplier.
     assert re.search(
-        r"entryOffset\s*=\s*globalData_00a4edec\s*\*\s*0x48\s*;", source), (
+        r"[A-Za-z_]\w*\s*=\s*globalData_00a4edec\s*\*\s*0x48\s*;", source), (
         "VirModel_Add must compute the byte offset as count * 0x48"
     )
