@@ -2502,14 +2502,25 @@ def check_active_native_tests(root: Path, base_ref: str | None):
     if not (root / ACTIVE_TEST_DEBT_REL).is_file():
         failures.append(f"there is no {ACTIVE_TEST_DEBT_REL}, so no active native may be untested")
     else:
+        # The ceiling and the rows it governs are the same number or the register contradicts
+        # itself. Checked against the rows *as read*, before anything is compared to the tree:
+        # a ceiling below its own row count says "at most N" beside N+1 exemptions, and a
+        # ceiling above it is slack. Both are the register lying about its own contents, which
+        # is worse than a stale row because a reader has no way to see it without counting.
         if ceiling is None:
             failures.append(f"{ACTIVE_TEST_DEBT_REL} declares no ceiling; the count cannot ratchet without one")
-        elif ceiling > len(residual):
+        elif ceiling != len(rows):
+            failures.append(
+                f"{ACTIVE_TEST_DEBT_REL} declares ceiling_active_untested {ceiling} beside "
+                f"{len(rows)} debt row(s): the ceiling governs the rows, so the two are the same "
+                "number, and the measured count decides both"
+            )
+        if ceiling is not None and ceiling > len(residual):
             failures.append(
                 f"the ceiling says {ceiling} but only {len(residual)} active native(s) still have no "
                 f"dedicated test; a ceiling with slack is an invented number, so lower it to {len(residual)}"
             )
-        elif ceiling < len(residual):
+        elif ceiling is not None and ceiling < len(residual):
             failures.append(
                 f"{len(residual)} active native(s) have no dedicated test but the ceiling says {ceiling}; "
                 "the register may not grow, so the fix is a test for each newly active native, not a "
