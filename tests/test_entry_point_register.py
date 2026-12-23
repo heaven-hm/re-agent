@@ -250,3 +250,81 @@ def test_names_only_coverage_reports_the_four_counts(tmp_path):
     assert result["available"] is True
     assert result["changed"] == 1
     assert result["behaviour_changed"] == [f"src/core/{ENTRY_POINT}.c"]
+
+
+def _review_module():
+    return _load(ROOT / "tools" / "independent_review.py", "independent_review_entry_points")
+
+
+def _manual(entry: dict) -> dict:
+    return {"reviewer": "test", "reviewed_at": "2026-12-23", "functions": {ENTRY_POINT: entry}}
+
+
+def _scope_entry(**overrides) -> dict:
+    entry = {
+        "status": "ENTRY_POINT_BLOCKED",
+        "accepted": True,
+        "test_node": f"tests/native/test_{ENTRY_POINT}.py",
+        "verification_scope": "the isolated x87 pair, 46 cases; three regions, 65 of 263 instructions",
+        "integration_status": "dispatches, runs, faults at a named offset in a named callee",
+        "precedent": "an entry point is BLOCKED, never VERIFIED",
+    }
+    entry.update(overrides)
+    return entry
+
+
+def _repo_with_register(tmp_path: Path) -> Path:
+    root = tmp_path / "repo"
+    (root / "tools").mkdir(parents=True)
+    (root / "src" / "core").mkdir(parents=True)
+    (root / "src" / "core" / f"{ENTRY_POINT}.c").write_text("void f(void) {}\n")
+    (root / "tools" / "entry_point_natives.txt").write_text(
+        f"0x{ENTRY_POINT_ADDR:08X}\t{ENTRY_POINT}\tprocess entry point\t"
+        "the blocking callee verified and active, then the boot re-run\n"
+    )
+    return root
+
+
+def test_the_register_entry_emits_the_record_a_regeneration_would_write(tmp_path):
+    """The producer that keeps the record from being erased by the next review run."""
+    module = _review_module()
+    root = _repo_with_register(tmp_path)
+    functions: list[dict] = []
+    applied = module.apply_entry_points(functions, _manual(_scope_entry()), root, "test", "deadbeef")
+
+    assert applied == 1
+    record = functions[0]
+    assert record["symbol"] == ENTRY_POINT
+    assert record["status"] == "ENTRY_POINT_BLOCKED"
+    assert record["source"] == f"src/core/{ENTRY_POINT}.c"
+    assert record["address"] == f"0x{ENTRY_POINT_ADDR:08X}"
+    for field in module.ENTRY_POINT_RECORD_FIELDS:
+        assert record[field], field
+
+
+def test_an_active_entry_point_is_restamped_rather_than_duplicated(tmp_path):
+    """No differential exists for an active entry point, so its record must not keep a compared status."""
+    module = _review_module()
+    root = _repo_with_register(tmp_path)
+    functions = [{"symbol": ENTRY_POINT, "status": "INSUFFICIENT_EVIDENCE", "test_nodes": ["x"],
+                  "manual_review": None}]
+    applied = module.apply_entry_points(functions, _manual(_scope_entry()), root, "test", "deadbeef")
+
+    assert applied == 1 and len(functions) == 1
+    assert functions[0]["status"] == "ENTRY_POINT_BLOCKED"
+    assert functions[0]["test_nodes"] == ["x"]
+
+
+@pytest.mark.parametrize("entry", [
+    _scope_entry(precedent=""),
+    _scope_entry(accepted=False),
+    _scope_entry(status="VERIFIED"),
+])
+def test_an_incomplete_or_promoting_entry_emits_nothing(tmp_path, entry):
+    """The tool must not invent a record, and must never emit one that claims a comparison."""
+    module = _review_module()
+    root = _repo_with_register(tmp_path)
+    functions: list[dict] = []
+
+    assert module.apply_entry_points(functions, _manual(entry), root, "test", "deadbeef") == 0
+    assert functions == []

@@ -55,6 +55,10 @@ STATUS_ORDER = [
     "NOT_REVIEWED",
 ]
 SIG_RE = re.compile(r"^\s\*\sSignature\s*:\s*(.+)$", re.M)
+ENTRY_POINT_STATUS = "ENTRY_POINT_BLOCKED"
+ENTRY_POINT_REGISTER_REL = Path("tools") / "entry_point_natives.txt"
+ENTRY_POINT_RECORD_FIELDS = ("verification_scope", "integration_status", "precedent")
+ENTRY_POINT_STATUSES = (ENTRY_POINT_STATUS,)
 
 
 def parse_args() -> argparse.Namespace:
@@ -438,6 +442,108 @@ def apply_manual(record: dict, manual: dict, reviewer: str, review_commit: str) 
             record["reasons"].extend(why)
 
 
+def entry_point_register(root: Path) -> dict[str, dict]:
+    """Rows of ``tools/entry_point_natives.txt``: symbol -> address, why, and what would unblock it."""
+    rows: dict[str, dict] = {}
+    try:
+        lines = (root / ENTRY_POINT_REGISTER_REL).read_text(errors="replace").splitlines()
+    except OSError:
+        return rows
+    for line in lines:
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        parts = [part.strip() for part in line.split("\t")]
+        if len(parts) < 4 or not parts[1]:
+            continue
+        rows[parts[1]] = {"address": parts[0], "why": parts[2], "unblock": parts[3]}
+    return rows
+
+
+def entry_point_source(root: Path, symbol: str) -> tuple[str, str]:
+    """The recovered body and its module for a registered entry point, or empty strings."""
+    for path in sorted(root.glob(f"src/*/{symbol}.c")):
+        return f"src/{path.parent.name}/{symbol}.c", path.parent.name
+    return "", ""
+
+
+def build_entry_point_record(symbol: str, row: dict, entry: dict, root: Path,
+                             reviewer: str, review_commit: str) -> dict:
+    """One register row's record: a status and three fields, and nothing that reads as a comparison.
+
+    An entry point cannot be called in isolation, so no differential of its body against the retail
+    x86 can exist.  This record carries what was compared instead (``verification_scope``), what the
+    integration run measured (``integration_status``) and one sentence for the next reader
+    (``precedent``), and it is never promoted: a native leaves the register by being compared.
+    """
+    source, module = entry_point_source(root, symbol)
+    test_node = entry.get("test_node", "")
+    return {
+        "symbol": symbol,
+        "address": row["address"],
+        "module": module,
+        "source": source,
+        "signature": "",
+        "return_type": "",
+        "retail_sha256": RETAIL_SHA256,
+        "test_nodes": [test_node] if test_node else [],
+        "ledger": None,
+        "status": ENTRY_POINT_STATUS,
+        "verification_scope": entry.get("verification_scope", ""),
+        "integration_status": entry.get("integration_status", ""),
+        "precedent": entry.get("precedent", ""),
+        "manual_review": {
+            "reviewer": entry.get("reviewer", reviewer),
+            "review_commit": review_commit,
+            "reviewed_at": entry.get("reviewed_at", ""),
+            "test_node": test_node,
+            "source_inspected": bool(entry.get("source_inspected")),
+            "retail_disassembly_inspected": bool(entry.get("retail_disassembly_inspected")),
+            "oracle_provenance": entry.get("oracle_provenance", ""),
+            "fixture_provenance": entry.get("fixture_provenance", ""),
+            "observables": entry.get("observables", []),
+            "side_effects": entry.get("side_effects", ""),
+            "test_result": entry.get("test_result", ""),
+            "limitations": entry.get("limitations", []),
+            "notes": entry.get("notes", ""),
+            "accepted": True,
+        },
+    }
+
+
+def apply_entry_points(functions: list[dict], manual: dict, root: Path, reviewer: str,
+                       review_commit: str) -> int:
+    """Give every registered entry point a record carrying ``ENTRY_POINT_BLOCKED``.
+
+    The register decides which statuses are allowed and the manual entry is the reviewed claim, so a
+    row whose entry does not ask for ``ENTRY_POINT_BLOCKED`` is left alone and the gate reports the
+    missing record rather than this tool inventing one.  A registered native that the coverage
+    report already carries is *re-stamped* rather than duplicated: it is active, so it has a record,
+    and that record must not claim a status it cannot support.
+    """
+    applied = 0
+    by_symbol = {rec["symbol"]: rec for rec in functions}
+    for symbol, row in sorted(entry_point_register(root).items()):
+        entry = manual_entry(manual, symbol)
+        if not entry or str(entry.get("status", "")).strip() != ENTRY_POINT_STATUS:
+            continue
+        if any(not entry.get(field) for field in ENTRY_POINT_RECORD_FIELDS):
+            continue
+        if entry.get("accepted") is not True:
+            continue
+        record = build_entry_point_record(symbol, row, entry, root, reviewer, review_commit)
+        existing = by_symbol.get(symbol)
+        if existing is None:
+            functions.append(record)
+        else:
+            existing.update({key: record[key] for key in
+                             ("status", "verification_scope", "integration_status", "precedent")})
+            existing["manual_review"] = record["manual_review"]
+            if not existing.get("test_nodes"):
+                existing["test_nodes"] = record["test_nodes"]
+        applied += 1
+    return applied
+
+
 def summarize(records: list[dict]) -> dict:
     return {st: sum(1 for r in records if r["status"] == st) for st in STATUS_ORDER}
 
@@ -529,13 +635,15 @@ def build_markdown(data: dict) -> str:
         f"| NOT_REVIEWED | {h['NOT_REVIEWED']} |",
         f"| REVIEW_FAILED | {h['REVIEW_FAILED']} |",
         "",
-        f"Oracle bucket ({len(data['functions'])} retail-evidenced functions):",
+        f"Oracle bucket ({data['scope']['oracle_verified']} retail-evidenced functions):",
         "",
         "| Status | Count |",
         "|---|---:|",
     ]
     for st in STATUS_ORDER:
         lines.append(f"| {st} | {s.get(st, 0)} |")
+    for st in ENTRY_POINT_STATUSES:
+        lines.append(f"| {st} (register, never promoted) | {s.get(st, 0)} |")
     lines += [
         "",
         "## Automated findings across the reviewed set",
@@ -715,8 +823,15 @@ def main() -> int:
             entry["status"] = m.get("status", entry["status"])
             entry["reason"] = m.get("notes", entry["reason"])
 
+    oracle_candidates = len(functions)
+    entry_points = apply_entry_points(functions, manual, root, args.reviewer,
+                                      args.review_base_commit)
+    summary = summarize(functions)
+    if entry_points:
+        summary[ENTRY_POINT_STATUS] = entry_points
+
     findings = {
-        "review candidates (retail oracle evidence)": len(functions),
+        "review candidates (retail oracle evidence)": oracle_candidates,
         "x87 return value not compared": sum(
             1 for r in functions if not r["observable_comparison"]["x87_return_value"]),
         "64-bit return: EDX not compared": sum(
@@ -750,11 +865,11 @@ def main() -> int:
         "retail_sha256": RETAIL_SHA256,
         "scope": {
             "inventory": coverage["summary"]["total_inventory"],
-            "oracle_verified": len(functions),
+            "oracle_verified": oracle_candidates,
             "fault": len(faults),
             "harness": len(harness),
         },
-        "summary": summarize(functions),
+        "summary": summary,
         "summary_faults": summarize_other(faults),
         "summary_harness": summarize_other(harness),
         "headline": build_headline(functions, faults, harness),
