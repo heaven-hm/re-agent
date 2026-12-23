@@ -289,3 +289,62 @@ def test_a_declared_native_is_now_guarded_with_the_real_key(tmp_path: Path) -> N
     _write(root, _vector())
     proofs = _proofs(root)
     assert any("replay.compared" in proof for proof in proofs), proofs
+
+
+def _register_rows(root: Path, rows: str) -> None:
+    (root / gv.DEBT_REGISTER).parent.mkdir(parents=True, exist_ok=True)
+    (root / gv.DEBT_REGISTER).write_text("# register\n" + rows)
+
+
+def test_a_three_column_row_is_missing_debt(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _register_rows(root, f"{SYMBOL}\t0x{ADDRESS:08X}\tno fixture seeds state yet\n")
+    _ceilings, entries, problems = gv.read_debt_entries(root)
+    assert entries[SYMBOL]["class"] == "missing"
+    assert problems == []
+
+
+def test_a_skip_derived_row_carries_its_cause(tmp_path: Path) -> None:
+    """A skipped fixture is a different fact from a missing one, and it has to say why."""
+    root = _root(tmp_path)
+    _register_rows(
+        root,
+        f"{SYMBOL}\t0x{ADDRESS:08X}\tskipped\tfixture skipped at the retail phase\t"
+        "the oracle refuses the input: unmodelled memory at 0x00B00400\n",
+    )
+    _ceilings, entries, problems = gv.read_debt_entries(root)
+    assert problems == []
+    assert entries[SYMBOL]["class"] == "skipped"
+    assert "unmodelled memory" in entries[SYMBOL]["cause"]
+
+
+def test_a_skip_without_a_cause_is_a_register_problem(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _register_rows(root, f"{SYMBOL}\t0x{ADDRESS:08X}\tskipped\tfixture skipped\t\n")
+    _ceilings, entries, problems = gv.read_debt_entries(root)
+    assert SYMBOL not in entries
+    assert any("without a measured cause" in str(problem) for problem in problems), problems
+
+
+def test_an_unknown_class_is_a_register_problem(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _register_rows(root, f"{SYMBOL}\t0x{ADDRESS:08X}\tdeferred\tnot now\n")
+    _ceilings, entries, problems = gv.read_debt_entries(root)
+    assert SYMBOL not in entries
+    assert any("names class" in str(problem) for problem in problems), problems
+
+
+def test_coverage_counts_recorded_missing_skipped_and_unreasoned_separately(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _write(root, _vector())
+    _register_rows(
+        root,
+        "Missing_One\t0x00100000\tno fixture yet\n"
+        "Skipped_One\t0x00200000\tskipped\tthe retail phase skips this seed\tthe oracle refuses input 2\n",
+    )
+    counts = gv.coverage(root, {SYMBOL, "Missing_One", "Skipped_One", "Unlisted_One"})
+    assert counts["with_vector"] == 1
+    assert counts["debt_missing"] == 1
+    assert counts["debt_skipped"] == 1
+    assert counts["debt_skipped_symbols"] == ["Skipped_One"]
+    assert counts["debt_unreasoned"] == 1
