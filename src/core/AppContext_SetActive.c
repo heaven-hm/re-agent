@@ -44,7 +44,9 @@ void AppContext_SetActive(int active_flag)
   uint32_t callback_address = igi_guest_addr(((const void *)igi_ptr((uintptr_t)(globalData_005c8c18))));
   if (callback_address != 0u) {
     uint32_t context = globalData_005c8c1c;
-    uint32_t arguments[2] = { active, context };
+    /* retail pushes eax -- the raw argument -- while the stored value is the
+     * sign-extended one, so the two must not be the same local here. */
+    uint32_t arguments[2] = { (uint32_t)active_flag, context };
     (void)igi_call_guest(callback_address, 2u, arguments);
   }
   return;
