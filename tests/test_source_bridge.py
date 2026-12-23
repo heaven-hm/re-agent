@@ -106,6 +106,72 @@ class TestSourceBodySafetyRules(unittest.TestCase):
         ev = self.check(body, "guest-store-width")
         self.assertTrue(ev.get("expression"))
 
+    def test_a_comment_naming_a_function_is_not_taking_its_address(self) -> None:
+        """A body that documents a call was rejected as a function-pointer taker.
+
+        The token scan read the raw body, so `call TaskEvent_Free` in a comment made the
+        native leave the active set silently. Comments and strings are not code.
+        """
+        body = (
+            "{\n"
+            "  /* retail is `call QTaskList_Remove`; this body does the same */\n"
+            '  const char *note = "QTaskList_Remove is documented here";\n'
+            "  (void)note;\n"
+            "  return 0;\n}"
+        )
+        self.assertIsNone(bridge.takes_function_pointer(body, {"QTaskList_Remove"}))
+
+    def test_a_bare_function_name_in_code_is_still_rejected(self) -> None:
+        body = "{\n  result[0] = QTaskList_Remove;\n  return 0;\n}"
+        self.assertEqual(bridge.takes_function_pointer(body, {"QTaskList_Remove"}), "QTaskList_Remove")
+
+    def test_a_direct_call_is_not_taking_an_address(self) -> None:
+        body = "{\n  QTaskList_Remove(list);\n  return 0;\n}"
+        self.assertIsNone(bridge.takes_function_pointer(body, {"QTaskList_Remove"}))
+
+    def test_read_through_pointer_to_pointer_cast_is_rejected(self) -> None:
+        """The read-side twin: an 8-byte host-pointer read out of a 4-byte guest slot.
+
+        `multi-level-ptr` cannot catch this because `_POINTER_CAST` strips the `**` cast
+        before it looks for a nested dereference, which is why the rule is its own.
+        """
+        body = "{\n  uint32_t v;\n  v = *(uint32_t **)igi_ptr((uintptr_t)(task + 0x18));\n  return v;\n}"
+        ev = self.check(body, "guest-read-width")
+        self.assertIn("igi_ptr", ev.get("expression", ""))
+
+    def test_read_through_redundant_paren_pointer_to_pointer_cast_is_rejected(self) -> None:
+        """The form the decompiler emits: `*( (T **)igi_ptr(x) )`."""
+        body = "{\n  int32_t node;\n  node = *((int32_t **)igi_ptr((uintptr_t)task));\n  return node;\n}"
+        self.check(body, "guest-read-width")
+
+    def test_read_through_pointer_to_pointer_cast_of_guest_addr_is_rejected(self) -> None:
+        body = "{\n  uint32_t v;\n  v = *(uint32_t **)guest_addr((uintptr_t)task);\n  return v;\n}"
+        self.check(body, "guest-read-width")
+
+    def test_four_byte_guest_read_through_pointer_cast_is_allowed(self) -> None:
+        body = "{\n  uint32_t v;\n  v = *(uint32_t *)igi_ptr((uintptr_t)(task + 0x18));\n  return v;\n}"
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
+    def test_guest_arithmetic_then_translate_is_allowed(self) -> None:
+        body = (
+            "{\n  uint32_t *p;\n  uint32_t v;\n"
+            "  p = (uint32_t *)igi_ptr((uintptr_t)(task + 4 * 3));\n  v = *p;\n  return v;\n}"
+        )
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
+    def test_vtable_call_through_guest_slot_is_not_this_rule(self) -> None:
+        """A pointer-to-pointer cast over an expression that merely mentions a guest slot.
+
+        `(**(CodePointer **)((*(uint32_t *)igi_ptr(g)) + 0x18))()` reads a host function
+        pointer out of a guest slot on purpose, so the rule is scoped to a cast applied
+        directly to `igi_ptr(...)`. Asserted on the detector, because a whole body of this
+        shape is rejected by other rules (multi-level-ptr, uses-CodePointer) first.
+        """
+        body = "v = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)task)) + 0x18))();"
+        self.assertIsNone(bridge.body_reads_through_pointer_to_pointer(body))
+
     def test_four_byte_store_through_pointer_cast_is_allowed(self) -> None:
         body = "{\n  *((int32_t *)igi_ptr((uintptr_t)(task + 4))) = (int32_t)task;\n  return 0;\n}"
         ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})

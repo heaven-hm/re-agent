@@ -18,6 +18,5 @@
 uint32_t Direct3D_RemoveRestoreCallback(uint32_t param1)
 {
   rt_native_method_enter(0x00495260u, "Direct3D_RemoveRestoreCallback", 1u, (uint64_t)(uint32_t)(param1));
-  Direct3D_RemoveCallback(param1,&globalData_005ca120);
-  return 0;
+  return Direct3D_RemoveCallback(param1,&globalData_005ca120);
 }
