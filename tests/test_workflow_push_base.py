@@ -18,7 +18,10 @@ import subprocess
 from pathlib import Path
 
 import pytest
-import yaml
+
+# A missing parser must skip this module rather than fail collection: a collection error takes the whole
+# portable subset down with it, which is how one absent dependency hid every other test in the suite.
+yaml = pytest.importorskip("yaml")
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOW = ROOT / ".github" / "workflows" / "strict-verify.yml"

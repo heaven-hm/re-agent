@@ -23,6 +23,9 @@ from __future__ import annotations
 import pytest
 
 from tests.emu import find_retail_exe, verify_retail_sha256
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 try:
     from tests.unicorn_oracle import IMPORT_STUBS, ImportStub, UnicornOracle

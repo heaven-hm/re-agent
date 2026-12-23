@@ -15,6 +15,9 @@ cannot terminate a differential run.
 from __future__ import annotations
 
 import pytest
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 BITMAP = 0x00A758C8
 
