@@ -1,0 +1,293 @@
+{
+ "cc": "i686-w64-mingw32-gcc",
+ "cc_flags": [
+  "-std=c11",
+  "-O2",
+  "-fwrapv",
+  "-fno-strict-aliasing",
+  "-fsigned-char",
+  "-Wall",
+  "-Wno-int-conversion",
+  "-Wno-incompatible-pointer-types",
+  "-Wno-incompatible-function-pointer-types",
+  "-Wno-unused-variable",
+  "-Wno-unused-but-set-variable",
+  "-Wno-parentheses-equality",
+  "-Wno-return-type",
+  "-Wno-deprecated-non-prototype"
+ ],
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00504C40": {
+   "addr": "0x00504C40",
+   "below_threshold": false,
+   "body_sha256": "bc6634a50923a8e6cb2a63ec73e38a494633eb91994110f00154fb9daf1d288f",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      0,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "editrigidobjattachedtobone",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.5083,
+   "source": "src/editrigidobjattachedtobone/EditRigidObjAttachedToBone_GetParams.c",
+   "status": "scored",
+   "symbol": "EditRigidObjAttachedToBone_GetParams",
+   "threshold": 0.7
+  },
+  "0x00504D90": {
+   "addr": "0x00504D90",
+   "below_threshold": false,
+   "body_sha256": "f6bca521beb83cc1cd78aa4d65e4f3cdaffb60f16b73bbd89d5774bc048d2fb7",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "editrigidobjattachedtobone",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/editrigidobjattachedtobone/EditRigidObjAttachedToBone_Close.c",
+   "status": "scored",
+   "symbol": "EditRigidObjAttachedToBone_Close",
+   "threshold": 0.7
+  },
+  "0x00504DB0": {
+   "addr": "0x00504DB0",
+   "below_threshold": false,
+   "body_sha256": "9dbf40d73d6ff2df1800f930dd00cc82d5ff20bc4823823175e27c59a13f6298",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "editrigidobjattachedtobone",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/editrigidobjattachedtobone/EditRigidObjAttachedToBone_GetType.c",
+   "status": "scored",
+   "symbol": "EditRigidObjAttachedToBone_GetType",
+   "threshold": 0.7
+  }
+ },
+ "generated_by": "tools/cfg_differential.py",
+ "module": "editrigidobjattachedtobone",
+ "schema": 1,
+ "threshold": 0.7,
+ "tool": "radare2",
+ "weights": {
+  "back_edges": 0.1,
+  "blocks": 0.25,
+  "cond": 0.2,
+  "out_degree": 0.15,
+  "ret": 0.15,
+  "uncond": 0.15
+ }
+}

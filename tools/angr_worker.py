@@ -15,9 +15,11 @@ What it answers, and what it refuses to claim:
                  recorded). This is a structural fact about the retail image.
   no_predecessor the call graph has no edge into the function from anywhere --
                  reported as such, not as "dead code".
-  paths          symbolic exploration from the function entry with four
-                 symbolic 32-bit arguments, for at most ``steps`` steps and
-                 ``seconds`` wall clock. ``deadended`` counts paths that reached
+  paths          exploration from the function entry for at most ``steps`` steps
+                 and ``seconds`` wall clock, with the signature's pointer
+                 arguments pointing at a mapped zeroed scratch page and its
+                 integer arguments set to small concrete values (arguments the
+                 signature does not describe stay symbolic). ``deadended`` counts paths that reached
                  a return; ``active`` counts paths still live when the budget
                  ran out; ``errored`` counts paths that hit an unseeded or
                  unconstrained access.
@@ -48,14 +50,23 @@ def main() -> int:
 
     t0 = time.time()
     project = angr.Project(exe, auto_load_libs=False, main_opts={"base_addr": 0x400000})
-    cfg = project.analyses.CFGFast(normalize=True, data_references=True)
+    # A synthetic return address must be mapped, or every path that reaches a `ret`
+    # is recorded as a memory error instead of a completed path (this was the shape
+    # of the first batch's 52 "errored" results, and it was a harness defect, not a
+    # property of the binary).
+    return_addr = 0xDEADBEE0
+    scratch_addr = 0x0F000000
+    try:
+        project.loader.memory.add_backer(scratch_addr, b"\x00" * 0x4000)
+    except Exception:  # pragma: no cover - informative only
+        pass
+    project.hook(return_addr,
+                 angr.SIM_PROCEDURES["stubs"]["ReturnUnconstrained"](return_addr=return_addr))
+    cfg = project.analyses.CFGFast(normalize=True, data_references=False,
+                                   resolve_indirect_jumps=False)
     cfg_seconds = round(time.time() - t0, 2)
     entry = project.entry
     callgraph = cfg.kb.callgraph
-    strings = {}
-    for label, addr in ((t["symbol"], int(t["addr"])) for t in targets):
-        strings.setdefault(addr, label)
-
     results = []
     for target in targets:
         addr = int(target["addr"])
@@ -87,7 +98,7 @@ def main() -> int:
                 except Exception as exc:  # pragma: no cover - diagnostic only
                     record["reachability_error"] = str(exc)
             record.update({
-                "predecessors": [int(p) for p in preds[:16]],
+                "predecessors": [int(predecessor) for predecessor in preds[:16]],
                 "predecessor_count": len(preds),
                 "in_callgraph": addr in callgraph,
                 "reachable_from_entry": reachable,
@@ -106,8 +117,19 @@ def main() -> int:
             continue
 
         try:
-            args = [claripy.BVS(f"arg{i}", 32) for i in range(4)]
-            state = project.factory.call_state(addr, *args, ret_addr=claripy.BVV(0xDEADBEEF, 32))
+            argc = int(target.get("argc", 0) or 0)
+            ptr_args = set(target.get("arg_is_ptr") or [])
+            args = []
+            for index in range(max(argc, 4)):
+                if index in ptr_args:
+                    args.append(claripy.BVV(scratch_addr + 0x100 + 0x40 * index, 32))
+                elif index < argc:
+                    args.append(claripy.BVV(0x11 + index, 32))
+                else:
+                    args.append(claripy.BVS(f"arg{index}", 32))
+            record["argc"] = argc
+            record["arg_is_ptr"] = sorted(ptr_args)
+            state = project.factory.call_state(addr, *args, ret_addr=claripy.BVV(return_addr, 32))
             simgr = project.factory.simgr(state, save_unconstrained=False, threads=1)
             spent_start = time.time()
             steps_taken = 0
@@ -119,9 +141,9 @@ def main() -> int:
             spent = round(time.time() - spent_start, 2)
             dead = list(simgr.deadended)
             eax_values = []
-            for st in dead[:4]:
+            for finished_state in dead[:4]:
                 try:
-                    eax = st.regs.eax
+                    eax = finished_state.regs.eax
                     eax_values.append(int(eax) if eax.concrete else "symbolic")
                 except Exception:
                     eax_values.append("unavailable")

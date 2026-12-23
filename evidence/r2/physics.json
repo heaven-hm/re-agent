@@ -83,7 +83,7 @@
     {
      "addr": "0x004CE390",
      "bytes": 18,
-     "last": "xor esi, esi",
+     "last": "xor",
      "n_instr": 8,
      "succ": [
       {
@@ -95,7 +95,7 @@
     {
      "addr": "0x004CE3A2",
      "bytes": 28,
-     "last": "jl 0x4ce3a2",
+     "last": "jl",
      "n_instr": 13,
      "succ": [
       {
@@ -178,7 +178,7 @@
     {
      "addr": "0x004EDFE0",
      "bytes": 24,
-     "last": "jne 0x4ee016",
+     "last": "jne",
      "n_instr": 9,
      "succ": [
       {
@@ -194,7 +194,7 @@
     {
      "addr": "0x004EDFF8",
      "bytes": 15,
-     "last": "je 0x4ee019",
+     "last": "je",
      "n_instr": 6,
      "succ": [
       {
@@ -210,7 +210,7 @@
     {
      "addr": "0x004EE007",
      "bytes": 15,
-     "last": "add esp, 8",
+     "last": "add",
      "n_instr": 5,
      "succ": [
       {
@@ -229,7 +229,7 @@
     {
      "addr": "0x004EE019",
      "bytes": 14,
-     "last": "add esp, 8",
+     "last": "add",
      "n_instr": 4,
      "succ": [
       {
@@ -241,11 +241,11 @@
     {
      "addr": "0x004EE027",
      "bytes": 2,
-     "last": "jmp 0x4ee027",
+     "last": "jmp",
      "n_instr": 1,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "uncond",
        "to": "0x004EE027"
       }
      ]
@@ -366,7 +366,7 @@
     {
      "addr": "0x004FB290",
      "bytes": 13,
-     "last": "add esp, 4",
+     "last": "add",
      "n_instr": 3,
      "succ": [
       {
@@ -378,11 +378,11 @@
     {
      "addr": "0x004FB29D",
      "bytes": 2,
-     "last": "jmp 0x4fb29d",
+     "last": "jmp",
      "n_instr": 1,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "uncond",
        "to": "0x004FB29D"
       }
      ]
@@ -404,7 +404,7 @@
     {
      "addr": "0x004FB2A0",
      "bytes": 13,
-     "last": "add esp, 4",
+     "last": "add",
      "n_instr": 3,
      "succ": [
       {
@@ -416,11 +416,11 @@
     {
      "addr": "0x004FB2AD",
      "bytes": 2,
-     "last": "jmp 0x4fb2ad",
+     "last": "jmp",
      "n_instr": 1,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "uncond",
        "to": "0x004FB2AD"
       }
      ]
@@ -442,7 +442,7 @@
     {
      "addr": "0x004FB2B0",
      "bytes": 13,
-     "last": "add esp, 4",
+     "last": "add",
      "n_instr": 3,
      "succ": [
       {
@@ -454,11 +454,11 @@
     {
      "addr": "0x004FB2BD",
      "bytes": 2,
-     "last": "jmp 0x4fb2bd",
+     "last": "jmp",
      "n_instr": 1,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "uncond",
        "to": "0x004FB2BD"
       }
      ]
@@ -577,7 +577,7 @@
     {
      "addr": "0x00504250",
      "bytes": 15,
-     "last": "je 0x504273",
+     "last": "je",
      "n_instr": 5,
      "succ": [
       {
@@ -593,7 +593,7 @@
     {
      "addr": "0x0050425F",
      "bytes": 12,
-     "last": "je 0x504273",
+     "last": "je",
      "n_instr": 5,
      "succ": [
       {

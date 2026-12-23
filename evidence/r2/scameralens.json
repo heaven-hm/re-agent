@@ -7,7 +7,7 @@
     {
      "addr": "0x004423C0",
      "bytes": 21,
-     "last": "je 0x4423de",
+     "last": "je",
      "n_instr": 6,
      "succ": [
       {
@@ -23,7 +23,7 @@
     {
      "addr": "0x004423D5",
      "bytes": 5,
-     "last": "je 0x4423de",
+     "last": "je",
      "n_instr": 2,
      "succ": [
       {

@@ -1,0 +1,178 @@
+{
+ "cc": "i686-w64-mingw32-gcc",
+ "cc_flags": [
+  "-std=c11",
+  "-O2",
+  "-fwrapv",
+  "-fno-strict-aliasing",
+  "-fsigned-char",
+  "-Wall",
+  "-Wno-int-conversion",
+  "-Wno-incompatible-pointer-types",
+  "-Wno-incompatible-function-pointer-types",
+  "-Wno-unused-variable",
+  "-Wno-unused-but-set-variable",
+  "-Wno-parentheses-equality",
+  "-Wno-return-type",
+  "-Wno-deprecated-non-prototype"
+ ],
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00415450": {
+   "addr": "0x00415450",
+   "below_threshold": true,
+   "body_sha256": "390acc594c60f2e339e9b00c0e5a8dbc8c7f0a6e145f65f5cbc6d88d57c05e94",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000048"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000037"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000037",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000057"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003E",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000048",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0000003E"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000057"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000057",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000064"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000064",
+     "last": "nop",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 1,
+     "blocks": 6,
+     "calls": 2,
+     "cond": 3,
+     "out_degree": [
+      2,
+      1,
+      3
+     ],
+     "ret": 2,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 3,
+     "blocks": 14,
+     "calls": 3,
+     "cond": 6,
+     "out_degree": [
+      2,
+      6,
+      6
+     ],
+     "ret": 2,
+     "uncond": 3
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 2,
+     "cond": 2,
+     "out_degree": [
+      1,
+      2,
+      2
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "introscreen",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.8333,
+    "cond": 0.6667,
+    "out_degree": 0.7667,
+    "ret": 0.5,
+    "uncond": 0.0
+   },
+   "score": 0.5317,
+   "score_raw": 0.3724,
+   "source": "src/introscreen/IntroScreen_Delete.c",
+   "status": "scored",
+   "symbol": "IntroScreen_Delete",
+   "threshold": 0.7
+  }
+ },
+ "generated_by": "tools/cfg_differential.py",
+ "module": "introscreen",
+ "schema": 1,
+ "threshold": 0.7,
+ "tool": "radare2",
+ "weights": {
+  "back_edges": 0.1,
+  "blocks": 0.25,
+  "cond": 0.2,
+  "out_degree": 0.15,
+  "ret": 0.15,
+  "uncond": 0.15
+ }
+}

@@ -69,6 +69,11 @@ RETAIL_SHA256 = "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a0
 SCHEMA = 1
 SOURCES = ("unicorn", "r2", "kuna", "cfgdiff", "angr")
 CONDITION_SOURCES = SOURCES
+# Sources whose debt ceiling this register owns. `unicorn` is excluded on purpose:
+# the golden-vector corpus has one register (`tools/golden_vector_debt.txt`, written
+# by the vector lane) and two ceilings for one number is the drift this is meant to
+# remove. The bundle still reports the unicorn column as a read-through.
+REGISTER_SOURCES = ("r2", "kuna", "cfgdiff", "angr")
 OK_STATES = frozenset({"present"})
 ABSENT_STATES = frozenset({"absent", "stale", "unverifiable"})
 
@@ -88,11 +93,11 @@ ADDR_RE = re.compile(r"decompiled function ([0-9A-Fa-f]{8})")
 # the active set
 # --------------------------------------------------------------------------- #
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def read_symbols() -> dict[str, dict]:
@@ -149,9 +154,9 @@ def load_active(path: Path) -> list[dict]:
         module, name = parts[1], Path(parts[2]).stem
         addr = None
         if src.is_file():
-            m = ADDR_RE.search(src.read_text(errors="replace"))
-            if m:
-                addr = int(m.group(1), 16)
+            address_match = ADDR_RE.search(src.read_text(errors="replace"))
+            if address_match:
+                addr = int(address_match.group(1), 16)
         sym = symbols.get(name, {})
         if addr is None and sym.get("address"):
             addr = int(sym["address"], 16)
@@ -358,10 +363,20 @@ def kuna_source(native: dict, rows: dict[int, dict]) -> dict:
 # --------------------------------------------------------------------------- #
 # bundle
 # --------------------------------------------------------------------------- #
-def build_bundle(natives: list[dict]) -> dict:
+def active_set_identity(active_path: Path, count: int) -> dict:
+    """Pin the denominator: a ceiling is only comparable to the set it was measured on."""
+    try:
+        rel = str(active_path.resolve().relative_to(ROOT))
+    except ValueError:
+        rel = str(active_path)
+    return {"path": rel, "sha256": sha256_file(active_path), "count": count}
+
+
+def build_bundle(natives: list[dict], active_path: Path | None = None) -> dict:
     rows = kuna_rows()
     out: dict[str, dict] = {}
-    counts = {s: {k: 0 for k in ("present", "absent", "stale", "unverifiable")} for s in SOURCES}
+    counts = {source: {state: 0 for state in ("present", "absent", "stale", "unverifiable")}
+              for source in SOURCES}
     for native in natives:
         sources = {
             "unicorn": golden_vector(native),
@@ -384,26 +399,28 @@ def build_bundle(natives: list[dict]) -> dict:
         "generated_by": "tools/evidence_bundle.py",
         "exe_sha256": RETAIL_SHA256,
         "sources": list(SOURCES),
+        "register_sources": list(REGISTER_SOURCES),
         "active_count": len(natives),
         "counts": counts,
+        "active_set": active_set_identity(active_path, len(natives)) if active_path else None,
         "natives": out,
     }
 
 
 def missing_for(record: dict, required: tuple[str, ...]) -> list[tuple[str, dict]]:
-    return [(s, record["sources"][s]) for s in required
-            if record["sources"][s]["state"] not in OK_STATES]
+    return [(source, record["sources"][source]) for source in required
+            if record["sources"][source]["state"] not in OK_STATES]
 
 
 def module_table(bundle: dict) -> list[dict]:
     per: dict[str, dict] = {}
     for name, rec in bundle["natives"].items():
         row = per.setdefault(rec["module"], {"module": rec["module"], "natives": 0,
-                                             **{s: 0 for s in SOURCES}})
+                                             **{source: 0 for source in SOURCES}})
         row["natives"] += 1
-        for s in SOURCES:
-            if rec["sources"][s]["state"] in OK_STATES:
-                row[s] += 1
+        for source in SOURCES:
+            if rec["sources"][source]["state"] in OK_STATES:
+                row[source] += 1
     return sorted(per.values(), key=lambda r: r["module"])
 
 
@@ -411,14 +428,16 @@ def print_table(bundle: dict, required: tuple[str, ...]) -> None:
     total = bundle["active_count"]
     print(f"active natives: {total}   exe sha256: {bundle['exe_sha256']}")
     print()
-    header = f"{'source':<12}" + "".join(f"{s:>10}" for s in ("present", "absent", "stale", "unverif"))
+    header = f"{'source':<12}" + "".join(f"{state:>10}"
+                                         for state in ("present", "absent", "stale", "unverif"))
     print(header)
     print("-" * len(header))
-    for s in SOURCES:
-        c = bundle["counts"][s]
-        pct = (100.0 * c["present"] / total) if total else 0.0
-        print(f"{s:<12}{c['present']:>10}{c['absent']:>10}{c['stale']:>10}{c['unverifiable']:>10}"
-              f"   {pct:5.1f}% present")
+    for source in SOURCES:
+        state_counts = bundle["counts"][source]
+        share = (100.0 * state_counts["present"] / total) if total else 0.0
+        print(f"{source:<12}{state_counts['present']:>10}{state_counts['absent']:>10}"
+              f"{state_counts['stale']:>10}{state_counts['unverifiable']:>10}"
+              f"   {share:5.1f}% present")
     print()
     cols = ("module", "natives") + required
     widths = {c: max(len(c), 7) for c in cols}
@@ -439,17 +458,21 @@ def debt_lines(bundle: dict) -> list[str]:
         "# blanket waiver and no all-five exemption -- each source ratchets on its own, because a",
         "# single all-five count is 0 today and cannot fall.",
         "#",
-        "# `.` marks a source whose artifacts carry body_sha256 and so can notice a body edit;",
-        "# the unicorn vector and the Kuna row cannot, so their staleness is caught by address",
-        "# and executable pin only.",
+        "# One source is deliberately absent: `unicorn` (the golden-vector corpus) has a single",
+        "# register of its own, `tools/golden_vector_debt.txt`, written by the vector lane. Two",
+        "# ceilings for one number is the drift this file exists to prevent; the bundle still",
+        "# reports the unicorn column as a read-through.",
         "#",
-        "# Format: `ceiling_<source><TAB><count>`, then nothing else. Hand edits are a review",
-        "# finding.",
+        "# r2/cfgdiff/angr artifacts carry body_sha256 and can go stale on a body edit; the Kuna",
+        "# row cannot, so its staleness is caught by address and executable pin only.",
+        "#",
+        "# Format: `ceiling_<source><TAB><count>`, then `active_natives<TAB><count>`. Hand edits",
+        "# are a review finding.",
     ]
-    for s in SOURCES:
-        c = bundle["counts"][s]
-        missing = c["absent"] + c["stale"] + c["unverifiable"]
-        lines.append(f"ceiling_{s}\t{missing}")
+    for source in REGISTER_SOURCES:
+        state_counts = bundle["counts"][source]
+        missing = state_counts["absent"] + state_counts["stale"] + state_counts["unverifiable"]
+        lines.append(f"ceiling_{source}\t{missing}")
     lines.append(f"active_natives\t{bundle['active_count']}")
     return lines
 
@@ -498,7 +521,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--active-list", default=None)
     ap.add_argument("--module", default=None, help="restrict the report to one module")
     ap.add_argument("--json", dest="json_out", default=None, help="write the machine-readable bundle here")
-    ap.add_argument("--check", nargs="*", metavar="NAME", default=None,
+    ap.add_argument("names", nargs="*", metavar="NAME",
+                    help="native names for --check")
+    ap.add_argument("--check", action="store_true",
                     help="exit non-zero unless every named native has the required sources")
     ap.add_argument("--require", default=",".join(CONDITION_SOURCES),
                     help="comma-separated sources a checked native must carry (default: all five)")
@@ -509,8 +534,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--report", default=None, help="write the generated evidence-bundle page here")
     args = ap.parse_args(argv)
 
-    required = tuple(s.strip() for s in args.require.split(",") if s.strip())
-    unknown = [s for s in required if s not in SOURCES]
+    required = tuple(source.strip() for source in args.require.split(",") if source.strip())
+    unknown = [source for source in required if source not in SOURCES]
     if unknown:
         print(f"unknown evidence source(s): {', '.join(unknown)}; known: {', '.join(SOURCES)}",
               file=sys.stderr)
@@ -538,8 +563,8 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
     wanted = None
-    if args.check is not None and args.check:
-        wanted = set(args.check)
+    if args.check and args.names:
+        wanted = set(args.names)
         known = {n["name"] for n in natives}
         unknown = sorted(wanted - known)
         if unknown and not args.module:
@@ -549,7 +574,7 @@ def main(argv: list[str] | None = None) -> int:
         if absent:
             print(f"not active natives: {', '.join(absent)}", file=sys.stderr)
             # keep going: build_bundle over the whole set so the message names the reason
-    bundle = build_bundle(natives)
+    bundle = build_bundle(natives, active_path)
 
     if args.json_out:
         path = Path(args.json_out)
@@ -573,11 +598,11 @@ def main(argv: list[str] | None = None) -> int:
         path.write_text(kuna_gap_markdown(bundle))
         print(f"wrote {path}")
 
-    if args.check is not None:
-        if not args.check:
+    if args.check:
+        if not args.names:
             print("--check needs at least one native name", file=sys.stderr)
             return 2
-        return check(bundle, args.check, required)
+        return check(bundle, args.names, required)
 
     print_table(bundle, required)
     return 0
@@ -670,10 +695,10 @@ def render_report(bundle: dict, debt: dict[str, int] | None = None) -> str:
         "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for key in SOURCES:
-        c = bundle["counts"][key]
-        share = (100.0 * c["present"] / total) if total else 0.0
-        lines.append(f"| `{key}` | {c['present']} | {c['absent']} | {c['stale']} | "
-                     f"{c['unverifiable']} | {share:.1f}% |")
+        state_counts = bundle["counts"][key]
+        share = (100.0 * state_counts["present"] / total) if total else 0.0
+        lines.append(f"| `{key}` | {state_counts['present']} | {state_counts['absent']} | "
+                     f"{state_counts['stale']} | {state_counts['unverifiable']} | {share:.1f}% |")
     lines.append(f"| **active natives** | **{total}** | | | | |")
     lines += [
         "",
@@ -688,8 +713,15 @@ def render_report(bundle: dict, debt: dict[str, int] | None = None) -> str:
         "| --- | ---: |",
     ]
     register = debt or read_debt()
-    for key in SOURCES:
+    for key in REGISTER_SOURCES:
         lines.append(f"| `ceiling_{key}` | {register.get(f'ceiling_{key}', 0)} |")
+    lines += [
+        "| `ceiling_unicorn` | see `tools/golden_vector_debt.txt` |",
+        "",
+        "`unicorn` has no ceiling here on purpose: the golden-vector corpus keeps its own register",
+        "(`tools/golden_vector_debt.txt`), and two counts ratcheting one number is exactly the drift",
+        "this page is meant to remove. The column above is a read-through of that corpus.",
+    ]
     lines += [
         "",
         "## State vocabulary",
@@ -713,7 +745,22 @@ def render_report(bundle: dict, debt: dict[str, int] | None = None) -> str:
     for row in module_table(bundle):
         cells = [row["module"], str(row["natives"])] + [str(row[k]) for k in SOURCES]
         lines.append("| " + " | ".join(cells) + " |")
+    angr_counts = bundle["counts"]["angr"]
+    angr_gap = angr_counts["absent"] + angr_counts["unverifiable"]
     lines += [
+        "",
+        "## Known limitations, measured",
+        "",
+        f"- `angr` corroborates {angr_counts['present']} of {total} active natives right now "
+        f"({angr_gap} gaps). The runs that produced nothing are recorded as `undecided` with the "
+        "step and time budget they spent, or `errored` with the engine's message; they are not "
+        "counted as passes. The gap is the register's number, not an exemption.",
+        f"- `kuna` has {bundle['counts']['kuna']['unverifiable']} gaps that are not failures of our "
+        "code: the export merged our address into a larger function it analysed as one unit. "
+        "`docs/KUNA_GAP.md` splits merged, failed and missing per module.",
+        "- `unicorn` reads 0 here because the golden-vector corpus is a separate lane's artifact "
+        "and no vectors are committed yet. The per-session differential ledger is not a substitute: "
+        "it is overwritten by every test run and cannot be re-read by a gate.",
         "",
         "## Using it",
         "",
@@ -739,9 +786,9 @@ def kuna_gap_markdown(bundle: dict) -> str:
     total = bundle["active_count"]
     have = bundle["counts"]["kuna"]["present"]
     detail = module_kuna_detail(bundle)
-    merged = sum(d["merged"] for d in detail.values())
-    failed = sum(d["failed"] for d in detail.values())
-    none = sum(d["none"] for d in detail.values())
+    merged = sum(entry["merged"] for entry in detail.values())
+    failed = sum(entry["failed"] for entry in detail.values())
+    none = sum(entry["none"] for entry in detail.values())
     lines = [
         "# Kuna gap table",
         "",
@@ -759,9 +806,9 @@ def kuna_gap_markdown(bundle: dict) -> str:
     ]
     per = module_kuna_detail(bundle)
     for row in rows:
-        d = per.get(row["module"], {"merged": 0, "failed": 0, "none": 0})
-        lines.append(f"| {row['module']} | {row['natives']} | {row['kuna']} | {d['merged']} | "
-                     f"{d['failed']} | {d['none']} |")
+        detail_row = per.get(row["module"], {"merged": 0, "failed": 0, "none": 0})
+        lines.append(f"| {row['module']} | {row['natives']} | {row['kuna']} | {detail_row['merged']} | "
+                     f"{detail_row['failed']} | {detail_row['none']} |")
     lines.append(f"| **total** | **{total}** | **{have}** | **{merged}** | **{failed}** | **{none}** |")
     return "\n".join(lines) + "\n"
 

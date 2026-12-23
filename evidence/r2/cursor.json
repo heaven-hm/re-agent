@@ -26,7 +26,7 @@
     {
      "addr": "0x00424CA0",
      "bytes": 10,
-     "last": "jne 0x424ccc",
+     "last": "jne",
      "n_instr": 2,
      "succ": [
       {
@@ -42,7 +42,7 @@
     {
      "addr": "0x00424CAA",
      "bytes": 9,
-     "last": "jne 0x424ccc",
+     "last": "jne",
      "n_instr": 3,
      "succ": [
       {
@@ -58,11 +58,11 @@
     {
      "addr": "0x00424CB3",
      "bytes": 25,
-     "last": "mov dword [0x57bc5c], edx",
+     "last": "mov",
      "n_instr": 6,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x00424CCC"
       }
      ]

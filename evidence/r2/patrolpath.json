@@ -26,7 +26,7 @@
     {
      "addr": "0x00453650",
      "bytes": 11,
-     "last": "je 0x453665",
+     "last": "je",
      "n_instr": 4,
      "succ": [
       {
@@ -42,7 +42,7 @@
     {
      "addr": "0x0045365B",
      "bytes": 10,
-     "last": "pop ecx",
+     "last": "pop",
      "n_instr": 4,
      "succ": [
       {
@@ -94,7 +94,7 @@
     {
      "addr": "0x00453680",
      "bytes": 31,
-     "last": "je 0x4536d9",
+     "last": "je",
      "n_instr": 12,
      "succ": [
       {
@@ -110,7 +110,7 @@
     {
      "addr": "0x0045369F",
      "bytes": 7,
-     "last": "je 0x4536c1",
+     "last": "je",
      "n_instr": 3,
      "succ": [
       {
@@ -126,7 +126,7 @@
     {
      "addr": "0x004536A6",
      "bytes": 27,
-     "last": "pop edi",
+     "last": "pop",
      "n_instr": 8,
      "succ": [
       {
@@ -138,7 +138,7 @@
     {
      "addr": "0x004536C1",
      "bytes": 24,
-     "last": "mov byte [esi + 0x30], 1",
+     "last": "mov",
      "n_instr": 7,
      "succ": [
       {

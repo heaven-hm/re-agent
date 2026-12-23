@@ -71,7 +71,7 @@
     {
      "addr": "0x0050A450",
      "bytes": 37,
-     "last": "jge 0x50a47f",
+     "last": "jge",
      "n_instr": 14,
      "succ": [
       {
@@ -87,7 +87,7 @@
     {
      "addr": "0x0050A475",
      "bytes": 10,
-     "last": "mov dword [edi + 0x9c], 1",
+     "last": "mov",
      "n_instr": 1,
      "succ": [
       {
@@ -120,7 +120,7 @@
     {
      "addr": "0x0050A490",
      "bytes": 37,
-     "last": "jge 0x50a4bf",
+     "last": "jge",
      "n_instr": 14,
      "succ": [
       {
@@ -136,7 +136,7 @@
     {
      "addr": "0x0050A4B5",
      "bytes": 10,
-     "last": "mov dword [edi + 0x9c], 1",
+     "last": "mov",
      "n_instr": 1,
      "succ": [
       {
@@ -253,7 +253,7 @@
     {
      "addr": "0x0050A5C0",
      "bytes": 9,
-     "last": "je 0x50a5ca",
+     "last": "je",
      "n_instr": 3,
      "succ": [
       {
@@ -269,7 +269,7 @@
     {
      "addr": "0x0050A5C9",
      "bytes": 1,
-     "last": "dec eax",
+     "last": "dec",
      "n_instr": 1,
      "succ": [
       {

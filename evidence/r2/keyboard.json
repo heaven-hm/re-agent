@@ -7,7 +7,7 @@
     {
      "addr": "0x00490190",
      "bytes": 12,
-     "last": "ja 0x4901e8",
+     "last": "ja",
      "n_instr": 4,
      "succ": [
       {
@@ -23,7 +23,7 @@
     {
      "addr": "0x0049019C",
      "bytes": 15,
-     "last": "jmp dword [ecx*4 + 0x4901f4]",
+     "last": "jmp",
      "n_instr": 3,
      "succ": []
     },

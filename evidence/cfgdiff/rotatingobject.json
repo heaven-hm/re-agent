@@ -1,0 +1,317 @@
+{
+ "cc": "i686-w64-mingw32-gcc",
+ "cc_flags": [
+  "-std=c11",
+  "-O2",
+  "-fwrapv",
+  "-fno-strict-aliasing",
+  "-fsigned-char",
+  "-Wall",
+  "-Wno-int-conversion",
+  "-Wno-incompatible-pointer-types",
+  "-Wno-incompatible-function-pointer-types",
+  "-Wno-unused-variable",
+  "-Wno-unused-but-set-variable",
+  "-Wno-parentheses-equality",
+  "-Wno-return-type",
+  "-Wno-deprecated-non-prototype"
+ ],
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00439750": {
+   "addr": "0x00439750",
+   "below_threshold": false,
+   "body_sha256": "1e5270f6d85fb35f0a4ca4a8e8635ab6140141d905a08c19e2daba7e41fef276",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000040"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000039"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000039",
+     "last": "mov",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      1,
+      1,
+      1
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 10,
+     "calls": 1,
+     "cond": 5,
+     "out_degree": [
+      2,
+      3,
+      5
+     ],
+     "ret": 2,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 0,
+     "cond": 2,
+     "out_degree": [
+      1,
+      1,
+      1
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "rotatingobject",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 0.5,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.9,
+   "score_raw": 0.355,
+   "source": "src/rotatingobject/RotatingObject_Stop.c",
+   "status": "scored",
+   "symbol": "RotatingObject_Stop",
+   "threshold": 0.7
+  },
+  "0x00439770": {
+   "addr": "0x00439770",
+   "below_threshold": false,
+   "body_sha256": "cc553c44427a578f3179dee86a59bd6fc20408fd17faf2bdf5b6f5e253557efa",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 8,
+     "calls": 1,
+     "cond": 4,
+     "out_degree": [
+      2,
+      2,
+      4
+     ],
+     "ret": 2,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "rotatingobject",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.1437,
+   "source": "src/rotatingobject/RotatingObject_GetSoundInfo.c",
+   "status": "scored",
+   "symbol": "RotatingObject_GetSoundInfo",
+   "threshold": 0.7
+  },
+  "0x00439790": {
+   "addr": "0x00439790",
+   "below_threshold": false,
+   "body_sha256": "9dbf6a5a0995a4b96508712b8e30a9bb9d51e9a7835c8f39cfdaa3431529a467",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      0,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "rotatingobject",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.5083,
+   "source": "src/rotatingobject/RotatingObject_GetParams.c",
+   "status": "scored",
+   "symbol": "RotatingObject_GetParams",
+   "threshold": 0.7
+  }
+ },
+ "generated_by": "tools/cfg_differential.py",
+ "module": "rotatingobject",
+ "schema": 1,
+ "threshold": 0.7,
+ "tool": "radare2",
+ "weights": {
+  "back_edges": 0.1,
+  "blocks": 0.25,
+  "cond": 0.2,
+  "out_degree": 0.15,
+  "ret": 0.15,
+  "uncond": 0.15
+ }
+}

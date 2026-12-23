@@ -1,0 +1,922 @@
+{
+ "cc": "i686-w64-mingw32-gcc",
+ "cc_flags": [
+  "-std=c11",
+  "-O2",
+  "-fwrapv",
+  "-fno-strict-aliasing",
+  "-fsigned-char",
+  "-Wall",
+  "-Wno-int-conversion",
+  "-Wno-incompatible-pointer-types",
+  "-Wno-incompatible-function-pointer-types",
+  "-Wno-unused-variable",
+  "-Wno-unused-but-set-variable",
+  "-Wno-parentheses-equality",
+  "-Wno-return-type",
+  "-Wno-deprecated-non-prototype"
+ ],
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004F4910": {
+   "addr": "0x004F4910",
+   "below_threshold": true,
+   "body_sha256": "f3c46799c912c2e308d662c491a2d7773cd8157170726934170bead0b3e69766",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 5,
+     "calls": 1,
+     "cond": 3,
+     "out_degree": [
+      2,
+      0,
+      3
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 0,
+     "cond": 2,
+     "out_degree": [
+      2,
+      1,
+      2
+     ],
+     "ret": 2,
+     "uncond": 0
+    }
+   },
+   "module": "cutscene",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.2,
+    "cond": 0.0,
+    "out_degree": 0.4,
+    "ret": 0.5,
+    "uncond": 1.0
+   },
+   "score": 0.435,
+   "score_raw": 0.8033,
+   "source": "src/cutscene/CutScene_GetKey.c",
+   "status": "scored",
+   "symbol": "CutScene_GetKey",
+   "threshold": 0.7
+  },
+  "0x004F4EE0": {
+   "addr": "0x004F4EE0",
+   "below_threshold": false,
+   "body_sha256": "7abadbce453e98cb0d183f21ba6feed031c95ee9d6b9514ce686d8406bdd1395",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "mov",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 6,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 8,
+     "calls": 22,
+     "cond": 3,
+     "out_degree": [
+      3,
+      2,
+      3
+     ],
+     "ret": 3,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 5,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "cutscene",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.1375,
+   "source": "src/cutscene/CutScene_CreateHandler.c",
+   "status": "scored",
+   "symbol": "CutScene_CreateHandler",
+   "threshold": 0.7
+  },
+  "0x004F51C0": {
+   "addr": "0x004F51C0",
+   "below_threshold": false,
+   "body_sha256": "1eb730df82cf1a71c7ed534b06d8791fde154fef691d91b46e95e9e694bdc2d8",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      0,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "cutscene",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.5083,
+   "source": "src/cutscene/CutScene_GetParamTableHandler.c",
+   "status": "scored",
+   "symbol": "CutScene_GetParamTableHandler",
+   "threshold": 0.7
+  },
+  "0x004F64F0": {
+   "addr": "0x004F64F0",
+   "below_threshold": false,
+   "body_sha256": "2a42ece9d98a323fc4829b98a66920650162ad5ceb89503a31f544b1629a766c",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      3,
+      0,
+      2
+     ],
+     "ret": 3,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "cutscene",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.44,
+   "source": "src/cutscene/CutScene_InputInfoHandler.c",
+   "status": "scored",
+   "symbol": "CutScene_InputInfoHandler",
+   "threshold": 0.7
+  },
+  "0x004F6500": {
+   "addr": "0x004F6500",
+   "below_threshold": true,
+   "body_sha256": "af7e2923cfbc8e48c5264f0328de2ad6c6e97a3a0d0d44f98de9a26f38ea685c",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000005B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005B",
+     "last": "nop",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 11,
+     "calls": 1,
+     "cond": 4,
+     "out_degree": [
+      3,
+      4,
+      4
+     ],
+     "ret": 3,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "cutscene",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "score": 0.65,
+   "score_raw": 0.2136,
+   "source": "src/cutscene/CutScene_ControlHandler.c",
+   "status": "scored",
+   "symbol": "CutScene_ControlHandler",
+   "threshold": 0.7
+  },
+  "0x004F6520": {
+   "addr": "0x004F6520",
+   "below_threshold": true,
+   "body_sha256": "f69044d0aefc2e2a6cfa592e3aac767b103419e0870ad322019e965f010e75e7",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000060"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003A",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0000007C"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000044"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000044",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000098"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004E",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000B4"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000058"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000058",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000060",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000044"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000007C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000007C",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0000004E"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000098"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000098",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000058"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000B4"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000B4",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 3,
+     "blocks": 9,
+     "calls": 5,
+     "cond": 7,
+     "out_degree": [
+      2,
+      0,
+      7
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 3,
+     "blocks": 18,
+     "calls": 5,
+     "cond": 10,
+     "out_degree": [
+      6,
+      2,
+      10
+     ],
+     "ret": 6,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 9,
+     "calls": 4,
+     "cond": 4,
+     "out_degree": [
+      1,
+      4,
+      4
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "cutscene",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 1.0,
+    "cond": 0.5714,
+    "out_degree": 0.5556,
+    "ret": 0.5,
+    "uncond": 1.0
+   },
+   "score": 0.6726,
+   "score_raw": 0.33,
+   "source": "src/cutscene/CutScene_Cleanup.c",
+   "status": "scored",
+   "symbol": "CutScene_Cleanup",
+   "threshold": 0.7
+  },
+  "0x004F65B0": {
+   "addr": "0x004F65B0",
+   "below_threshold": false,
+   "body_sha256": "0ddbfed46371839c3e22536b6e05fdbdbc71c6ea09d96ab71ba2125a60b90513",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "cutscene",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/cutscene/CutScene_SetCamera.c",
+   "status": "scored",
+   "symbol": "CutScene_SetCamera",
+   "threshold": 0.7
+  },
+  "0x004F65C0": {
+   "addr": "0x004F65C0",
+   "below_threshold": false,
+   "body_sha256": "4124c137ae3378f0cf5b4965a3a3241e6c7289010b7ce24a7bc8efcbda08959b",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "cutscene",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/cutscene/CutScene_SetFilterParent.c",
+   "status": "scored",
+   "symbol": "CutScene_SetFilterParent",
+   "threshold": 0.7
+  },
+  "0x004F65D0": {
+   "addr": "0x004F65D0",
+   "below_threshold": false,
+   "body_sha256": "b86e41e0a4de28ae720b967a4962e040cee21fa42233220a355e51fea12dd222",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "cutscene",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/cutscene/CutScene_SetTicksPerSecond.c",
+   "status": "scored",
+   "symbol": "CutScene_SetTicksPerSecond",
+   "threshold": 0.7
+  }
+ },
+ "generated_by": "tools/cfg_differential.py",
+ "module": "cutscene",
+ "schema": 1,
+ "threshold": 0.7,
+ "tool": "radare2",
+ "weights": {
+  "back_edges": 0.1,
+  "blocks": 0.25,
+  "cond": 0.2,
+  "out_degree": 0.15,
+  "ret": 0.15,
+  "uncond": 0.15
+ }
+}

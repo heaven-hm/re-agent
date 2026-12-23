@@ -45,7 +45,7 @@
     {
      "addr": "0x00488780",
      "bytes": 25,
-     "last": "je 0x4887da",
+     "last": "je",
      "n_instr": 10,
      "succ": [
       {
@@ -61,7 +61,7 @@
     {
      "addr": "0x00488799",
      "bytes": 18,
-     "last": "je 0x4887da",
+     "last": "je",
      "n_instr": 6,
      "succ": [
       {
@@ -77,7 +77,7 @@
     {
      "addr": "0x004887AB",
      "bytes": 21,
-     "last": "je 0x4887da",
+     "last": "je",
      "n_instr": 8,
      "succ": [
       {
@@ -93,7 +93,7 @@
     {
      "addr": "0x004887C0",
      "bytes": 26,
-     "last": "add esp, 0x10",
+     "last": "add",
      "n_instr": 8,
      "succ": [
       {

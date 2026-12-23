@@ -7,7 +7,7 @@
     {
      "addr": "0x00490530",
      "bytes": 7,
-     "last": "jne 0x49058c",
+     "last": "jne",
      "n_instr": 2,
      "succ": [
       {
@@ -23,7 +23,7 @@
     {
      "addr": "0x00490537",
      "bytes": 9,
-     "last": "je 0x490545",
+     "last": "je",
      "n_instr": 3,
      "succ": [
       {
@@ -39,7 +39,7 @@
     {
      "addr": "0x00490540",
      "bytes": 5,
-     "last": "je 0x49055e",
+     "last": "je",
      "n_instr": 2,
      "succ": [
       {
@@ -55,7 +55,7 @@
     {
      "addr": "0x00490545",
      "bytes": 9,
-     "last": "jne 0x490567",
+     "last": "jne",
      "n_instr": 3,
      "succ": [
       {
@@ -78,7 +78,7 @@
     {
      "addr": "0x0049055E",
      "bytes": 9,
-     "last": "je 0x49058c",
+     "last": "je",
      "n_instr": 3,
      "succ": [
       {
@@ -94,7 +94,7 @@
     {
      "addr": "0x00490567",
      "bytes": 37,
-     "last": "mov dword [0x5c8e50], ecx",
+     "last": "mov",
      "n_instr": 7,
      "succ": [
       {
@@ -128,7 +128,7 @@
     {
      "addr": "0x00491220",
      "bytes": 9,
-     "last": "jne 0x491235",
+     "last": "jne",
      "n_instr": 3,
      "succ": [
       {
@@ -144,7 +144,7 @@
     {
      "addr": "0x00491229",
      "bytes": 9,
-     "last": "jne 0x491235",
+     "last": "jne",
      "n_instr": 3,
      "succ": [
       {
@@ -186,7 +186,7 @@
     {
      "addr": "0x00491240",
      "bytes": 10,
-     "last": "jl 0x49127a",
+     "last": "jl",
      "n_instr": 5,
      "succ": [
       {
@@ -202,7 +202,7 @@
     {
      "addr": "0x0049124A",
      "bytes": 5,
-     "last": "jge 0x49127a",
+     "last": "jge",
      "n_instr": 2,
      "succ": [
       {
@@ -218,7 +218,7 @@
     {
      "addr": "0x0049124F",
      "bytes": 8,
-     "last": "je 0x49127a",
+     "last": "je",
      "n_instr": 3,
      "succ": [
       {
@@ -234,7 +234,7 @@
     {
      "addr": "0x00491257",
      "bytes": 8,
-     "last": "je 0x49127a",
+     "last": "je",
      "n_instr": 3,
      "succ": [
       {
@@ -250,7 +250,7 @@
     {
      "addr": "0x0049125F",
      "bytes": 11,
-     "last": "jne 0x49127a",
+     "last": "jne",
      "n_instr": 3,
      "succ": [
       {
@@ -266,7 +266,7 @@
     {
      "addr": "0x0049126A",
      "bytes": 16,
-     "last": "mov dword [esi + edi*4 + 0x1b8], eax",
+     "last": "mov",
      "n_instr": 4,
      "succ": [
       {

@@ -59,22 +59,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from tools.cfg_basics import (  # noqa: E402
+    THRESHOLD,
+    WEIGHTS,
+    build_graph,
+    cfg_metrics,
+    score_cfgs,
+)
 from tools.evidence_bundle import (  # noqa: E402
     EVIDENCE,
     RETAIL_SHA256,
     load_active,
     resolve_active_list,
 )
-
-THRESHOLD = 0.70
-WEIGHTS = {
-    "blocks": 0.25,
-    "cond": 0.20,
-    "uncond": 0.15,
-    "ret": 0.15,
-    "out_degree": 0.15,
-    "back_edges": 0.10,
-}
 CC = "i686-w64-mingw32-gcc"
 CFLAGS = [
     "-std=c11", "-O2", "-fwrapv", "-fno-strict-aliasing", "-fsigned-char",
@@ -99,72 +96,6 @@ BRANCH_MNEMONICS = ("jmp", "ljmp", "jmpf")
 # --------------------------------------------------------------------------- #
 # graph construction
 # --------------------------------------------------------------------------- #
-def build_blocks_from_r2(blocks: list[dict], disasm: list[dict]) -> list[dict]:
-    """Successor edges from r2's jump/fail plus the terminator mnemonic."""
-    by_addr = {}
-    for ins in disasm:
-        raw = ins.get("offset", ins.get("addr"))
-        if raw is not None:
-            by_addr[int(raw)] = ins
-    out: list[dict] = []
-    for b in blocks:
-        start = int(b.get("addr"))
-        instrs = b.get("instrs") or []
-        last = by_addr.get(instrs[-1]) if instrs else None
-        mnem = ((last or {}).get("opcode") or (last or {}).get("mnemonic") or "").split(" ")[0].lower()
-        succ: list[dict] = []
-        jump, fail = b.get("jump"), b.get("fail")
-        valid = lambda v: isinstance(v, int) and 0 < v < 1 << 63  # noqa: E731
-        if not mnem.startswith("ret"):
-            if valid(jump) and valid(fail) and jump != fail:
-                succ = [{"to": jump, "kind": "cond"}, {"to": fail, "kind": "fallthrough"}]
-            elif valid(jump):
-                succ = [{"to": jump, "kind": "uncond" if mnem in BRANCH_MNEMONICS else "cond"}]
-            elif valid(fail):
-                succ = [{"to": fail, "kind": "fallthrough"}]
-        out.append({"addr": start, "last": mnem, "succ": succ,
-                    "n_instr": b.get("ninstr")})
-    return out
-
-
-def cfg_metrics(blocks: list[dict], n_calls: int) -> dict:
-    n_blocks = len(blocks)
-    cond = sum(1 for b in blocks if any(s["kind"] == "cond" for s in b["succ"]))
-    uncond = sum(1 for b in blocks if len(b["succ"]) == 1 and b["succ"][0]["kind"] == "uncond")
-    ret = sum(1 for b in blocks if b["last"].startswith("ret") or not b["succ"])
-    degrees = [0, 0, 0]
-    for b in blocks:
-        d = min(len(b["succ"]), 2)
-        degrees[d] += 1
-    back = sum(1 for b in blocks for s in b["succ"] if s["to"] <= b["addr"])
-    return {
-        "blocks": n_blocks,
-        "cond": cond,
-        "uncond": uncond,
-        "ret": ret,
-        "out_degree": degrees,
-        "back_edges": back,
-        "calls": n_calls,
-    }
-
-
-def _ratio(a: int, b: int) -> float:
-    hi = max(a, b)
-    return 1.0 if hi == 0 else min(a, b) / hi
-
-
-def _distribution(p: list[int], q: list[int]) -> float:
-    sp, sq = sum(p) or 1, sum(q) or 1
-    return max(0.0, 1.0 - 0.5 * sum(abs(x / sp - y / sq) for x, y in zip(p, q)))
-
-
-def score_cfgs(retail: dict, c11: dict) -> tuple[float, dict]:
-    parts = {k: _ratio(retail[k], c11[k]) for k in ("blocks", "cond", "uncond", "ret", "back_edges")}
-    parts["out_degree"] = _distribution(retail["out_degree"], c11["out_degree"])
-    total = sum(WEIGHTS[k] * parts[k] for k in WEIGHTS)
-    return round(total, 4), {k: round(v, 4) for k, v in parts.items()}
-
-
 # --------------------------------------------------------------------------- #
 # toolchain
 # --------------------------------------------------------------------------- #
@@ -213,10 +144,10 @@ def r2_cfg(r2: str, obj: Path, symbol: str) -> tuple[list[dict], int, str]:
     blocks: list[dict] = []
     for i, line in enumerate(lines):
         if line.strip() == "===blocks===":
-            for nxt in lines[i + 1:]:
-                if nxt.strip().startswith("["):
+            for following_line in lines[i + 1:]:
+                if following_line.strip().startswith("["):
                     try:
-                        blocks = json.loads(nxt)
+                        blocks = json.loads(following_line)
                     except json.JSONDecodeError:
                         blocks = []
                     break
@@ -224,7 +155,7 @@ def r2_cfg(r2: str, obj: Path, symbol: str) -> tuple[list[dict], int, str]:
     if not blocks:
         return [], 0, "r2 found no blocks for the compiled symbol"
     disasm: list[dict] = []
-    extent = max((int(b["addr"]) + int(b.get("size") or 1) for b in blocks), default=0)
+    extent = max((int(block["addr"]) + int(block.get("size") or 1) for block in blocks), default=0)
     cmd = [r2, "-2", "-q", "-e", "scr.color=0",
            "-c", f"s 0; pDj {max(extent, 1)}", str(obj)]
     proc = subprocess.run(cmd, capture_output=True, text=True)
@@ -238,7 +169,7 @@ def r2_cfg(r2: str, obj: Path, symbol: str) -> tuple[list[dict], int, str]:
     calls = sum(1 for ins in disasm
                 if (ins.get("type") or "").startswith("call")
                 and HOOK_CALL not in (ins.get("opcode") or ""))
-    return build_blocks_from_r2(blocks, disasm), calls, ""
+    return build_graph(blocks, disasm), calls, ""
 
 
 def retail_cfg(module: str, addr_hex: str) -> tuple[dict | None, str]:
@@ -254,9 +185,11 @@ def retail_cfg(module: str, addr_hex: str) -> tuple[dict | None, str]:
         return None, f"no retail CFG record for {addr_hex} in {path.relative_to(ROOT)}"
     if doc.get("exe_sha256") != RETAIL_SHA256:
         return None, "retail r2 artifact is pinned to another executable"
-    blocks = [{"addr": int(b["addr"], 16), "last": (b.get("last") or "").lower(),
-               "succ": [{"to": int(s["to"], 16), "kind": s["kind"]} for s in b.get("succ", [])],
-               "n_instr": b.get("n_instr")} for b in rec.get("blocks", [])]
+    blocks = [{"addr": int(block["addr"], 16),
+               "last": (block.get("last") or "").lower(),
+               "succ": [{"to": int(edge["to"], 16), "kind": edge["kind"]}
+                        for edge in block.get("succ", [])],
+               "n_instr": block.get("n_instr")} for block in rec.get("blocks", [])]
     return {"blocks": blocks, "calls": len(rec.get("calls") or [])}, ""
 
 
@@ -273,26 +206,38 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--r2", default="r2")
     ap.add_argument("--cc", default=CC)
     ap.add_argument("--report", default=None, help="write a markdown report here")
+    ap.add_argument("--from-artifacts", action="store_true",
+                    help="render --report from the committed artifacts instead of recompiling")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args(argv)
+
+    if args.from_artifacts:
+        if not args.report:
+            raise SystemExit("--from-artifacts renders --report; pass --report PATH")
+        written_summary, written_below, written_scores = collect_from_artifacts()
+        Path(args.report).write_text(
+            render_report(written_summary, written_below, written_scores, [CC] + CFLAGS))
+        print(f"wrote {args.report} from {args.out}")
+        print(json.dumps(written_summary))
+        return 0
 
     natives = load_active(resolve_active_list(args.active_list))
     if args.names:
         wanted = set(args.names)
-        natives = [n for n in natives if n["name"] in wanted]
-        missing = wanted - {n["name"] for n in natives}
+        natives = [native for native in natives if native["name"] in wanted]
+        missing = wanted - {native["name"] for native in natives}
         if missing:
             raise SystemExit(f"not active natives: {', '.join(sorted(missing))}")
     if args.module:
-        natives = [n for n in natives if n["module"] == args.module]
+        natives = [native for native in natives if native["module"] == args.module]
     if not natives:
         raise SystemExit("no natives selected")
 
     out_dir = Path(args.out)
     includes = [ROOT / "src"]
     by_module: dict[str, list[dict]] = {}
-    for n in natives:
-        by_module.setdefault(n["module"], []).append(n)
+    for native in natives:
+        by_module.setdefault(native["module"], []).append(native)
 
     compiled_flags = [args.cc] + CFLAGS
     summary = {"scored": 0, "below": 0, "compile_failed": 0, "no_retail": 0, "no_cfg": 0}
@@ -303,53 +248,54 @@ def main(argv: list[str] | None = None) -> int:
         tmpdir = Path(tmp)
         for module, rows in sorted(by_module.items()):
             funcs: dict[str, dict] = {}
-            for n in rows:
+            for native in rows:
                 rec: dict = {
-                    "symbol": n["name"], "module": module, "addr": n["addr_hex"],
-                    "source": n["source"], "body_sha256": n["body_sha256"],
+                    "symbol": native["name"], "module": module, "addr": native["addr_hex"],
+                    "source": native["source"], "body_sha256": native["body_sha256"],
                     "exe_sha256": RETAIL_SHA256, "threshold": THRESHOLD,
                     "cc": args.cc, "cc_flags": CFLAGS,
                 }
-                retail, why = retail_cfg(module, n["addr_hex"])
+                retail, why = retail_cfg(module, native["addr_hex"])
                 if retail is None:
                     rec.update({"status": "no_retail_cfg", "detail": why})
                     summary["no_retail"] += 1
-                    funcs[n["addr_hex"]] = rec
+                    funcs[native["addr_hex"]] = rec
                     continue
-                obj = tmpdir / f"{module}_{n['name']}.o"
-                ok, err = compile_body(ROOT / n["source"], obj, args.cc, includes)
+                obj = tmpdir / f"{module}_{native['name']}.o"
+                ok, err = compile_body(ROOT / native["source"], obj, args.cc, includes)
                 if not ok:
                     rec.update({"status": "compile_failed", "detail": err})
                     summary["compile_failed"] += 1
-                    funcs[n["addr_hex"]] = rec
+                    funcs[native["addr_hex"]] = rec
                     if args.verbose:
-                        print(f"COMPILE_FAILED {n['name']}: {err}")
+                        print(f"COMPILE_FAILED {native['name']}: {err}")
                     continue
-                raw_blocks, raw_calls, err = r2_cfg(args.r2, obj, n["name"])
+                raw_blocks, raw_calls, err = r2_cfg(args.r2, obj, native["name"])
                 if not raw_blocks:
                     rec.update({"status": "no_c11_cfg", "detail": err})
                     summary["no_cfg"] += 1
-                    funcs[n["addr_hex"]] = rec
+                    funcs[native["addr_hex"]] = rec
                     if args.verbose:
-                        print(f"NO_C11_CFG {n['name']}: {err}")
+                        print(f"NO_C11_CFG {native['name']}: {err}")
                     continue
-                norm_src = normalize_source(ROOT / n["source"], tmpdir / f"{module}_{n['name']}_cfg.c")
-                norm_obj = tmpdir / f"{module}_{n['name']}_cfg.o"
+                norm_src = normalize_source(ROOT / native["source"],
+                                            tmpdir / f"{module}_{native['name']}_cfg.c")
+                norm_obj = tmpdir / f"{module}_{native['name']}_cfg.o"
                 ok, err = compile_body(norm_src, norm_obj, args.cc, includes)
                 if not ok:
                     rec.update({"status": "compile_failed", "detail": f"normalized: {err}"})
                     summary["compile_failed"] += 1
-                    funcs[n["addr_hex"]] = rec
+                    funcs[native["addr_hex"]] = rec
                     if args.verbose:
-                        print(f"COMPILE_FAILED(normalized) {n['name']}: {err}")
+                        print(f"COMPILE_FAILED(normalized) {native['name']}: {err}")
                     continue
-                blocks, calls, err = r2_cfg(args.r2, norm_obj, n["name"])
+                blocks, calls, err = r2_cfg(args.r2, norm_obj, native["name"])
                 if not blocks:
                     rec.update({"status": "no_c11_cfg", "detail": f"normalized: {err}"})
                     summary["no_cfg"] += 1
-                    funcs[n["addr_hex"]] = rec
+                    funcs[native["addr_hex"]] = rec
                     if args.verbose:
-                        print(f"NO_C11_CFG(normalized) {n['name']}: {err}")
+                        print(f"NO_C11_CFG(normalized) {native['name']}: {err}")
                     continue
                 retail_metrics = cfg_metrics(retail["blocks"], retail["calls"])
                 c11_metrics = cfg_metrics(blocks, calls)
@@ -364,23 +310,25 @@ def main(argv: list[str] | None = None) -> int:
                     "score_raw": score_raw,
                     "metrics": {"retail": retail_metrics, "c11": c11_metrics, "c11_raw": raw_metrics},
                     "c11_blocks": [
-                        {"addr": f"0x{b['addr']:08X}", "last": b["last"],
-                         "succ": [{"to": f"0x{s['to']:08X}", "kind": s["kind"]} for s in b["succ"]]}
-                        for b in blocks
+                        {"addr": f"0x{node['addr']:08X}", "last": node["last"],
+                         "succ": [{"to": f"0x{edge['to']:08X}", "kind": edge["kind"]}
+                                  for edge in node["succ"]]}
+                        for node in blocks
                     ],
                 })
                 summary["scored"] += 1
                 scores.append(score)
                 if score < THRESHOLD:
                     summary["below"] += 1
-                    below.append({"symbol": n["name"], "addr": n["addr_hex"], "module": module,
+                    below.append({"symbol": native["name"], "addr": native["addr_hex"],
+                                  "module": module,
                                   "score": score, "parts": parts,
                                   "retail": retail_metrics, "c11": c11_metrics})
                 if args.verbose:
-                    print(f"{score:.3f} (raw {score_raw:.3f}) {n['name']} {n['addr_hex']} "
-                          f"retail={retail_metrics['blocks']}b c11={c11_metrics['blocks']}b "
-                          f"raw={raw_metrics['blocks']}b parts={parts}")
-                funcs[n["addr_hex"]] = rec
+                    print(f"{score:.3f} (raw {score_raw:.3f}) {native['name']} "
+                          f"{native['addr_hex']} retail={retail_metrics['blocks']}b "
+                          f"c11={c11_metrics['blocks']}b raw={raw_metrics['blocks']}b parts={parts}")
+                funcs[native["addr_hex"]] = rec
 
             doc = {
                 "schema": 1,
@@ -404,6 +352,41 @@ def main(argv: list[str] | None = None) -> int:
         Path(args.report).write_text(render_report(summary, below, scores, compiled_flags))
         print(f"wrote {args.report}")
     return 0
+
+
+def collect_from_artifacts(out_dir: Path | None = None) -> tuple[dict, list[dict], list[float]]:
+    """Summarise the committed per-module artifacts without recompiling anything."""
+    directory = Path(out_dir) if out_dir else EVIDENCE / "cfgdiff"
+    summary = {"scored": 0, "below": 0, "compile_failed": 0, "no_retail": 0, "no_cfg": 0}
+    below: list[dict] = []
+    scores: list[float] = []
+    for path in sorted(directory.glob("*.json")):
+        try:
+            document = json.loads(path.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        for record in (document.get("functions") or {}).values():
+            status = record.get("status")
+            if status == "scored":
+                summary["scored"] += 1
+                scores.append(record["score"])
+                if record.get("below_threshold"):
+                    summary["below"] += 1
+                    metrics = record.get("metrics") or {}
+                    below.append({
+                        "symbol": record.get("symbol"), "addr": record.get("addr"),
+                        "module": record.get("module"), "score": record["score"],
+                        "parts": record.get("parts"),
+                        "retail": metrics.get("retail") or {},
+                        "c11": metrics.get("c11") or {},
+                    })
+            elif status == "compile_failed":
+                summary["compile_failed"] += 1
+            elif status == "no_retail_cfg":
+                summary["no_retail"] += 1
+            elif status == "no_c11_cfg":
+                summary["no_cfg"] += 1
+    return summary, below, scores
 
 
 def render_report(summary: dict, below: list[dict], scores: list[float], cmdline: list[str]) -> str:
@@ -432,6 +415,17 @@ def render_report(summary: dict, below: list[dict], scores: list[float], cmdline
         "",
         "Instruction counts and instruction selection are recorded but never scored: the",
         "retail binary was built by a different compiler.",
+        "",
+        "Two properties of the comparison are worth knowing before reading a low score:",
+        "",
+        "- The scored C11 graph is the *normalised* one (guest translation reduced to identity,",
+        "  which is what the 32-bit guest ran). The build's own graph is recorded as",
+        "  `metrics.c11_raw` and scored as `score_raw`; on a 64-bit host its translation guards",
+        "  add branch diamonds that are scaffolding, not logic.",
+        "- A body that inlines a helper the retail compiler had as one instruction scores lower",
+        "  for that reason alone: `igi_x87_equal` expands to several blocks where retail has one",
+        "  `fcomp`. For those natives the score is a lower bound, and the finding is the",
+        "  reviewer's to judge, not an automatic fail.",
         "",
         "## Result",
         "",

@@ -7,7 +7,7 @@
     {
      "addr": "0x004F9DF0",
      "bytes": 26,
-     "last": "je 0x4f9e17",
+     "last": "je",
      "n_instr": 9,
      "succ": [
       {
@@ -23,7 +23,7 @@
     {
      "addr": "0x004F9E0A",
      "bytes": 5,
-     "last": "je 0x4f9e58",
+     "last": "je",
      "n_instr": 2,
      "succ": [
       {
@@ -39,7 +39,7 @@
     {
      "addr": "0x004F9E0F",
      "bytes": 8,
-     "last": "jne 0x4f9e0a",
+     "last": "jne",
      "n_instr": 4,
      "succ": [
       {
@@ -55,7 +55,7 @@
     {
      "addr": "0x004F9E17",
      "bytes": 11,
-     "last": "je 0x4f9e56",
+     "last": "je",
      "n_instr": 3,
      "succ": [
       {
@@ -71,11 +71,11 @@
     {
      "addr": "0x004F9E22",
      "bytes": 52,
-     "last": "add esp, 0xc",
+     "last": "add",
      "n_instr": 14,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x004F9E56"
       }
      ]
@@ -114,7 +114,7 @@
     {
      "addr": "0x004F9E70",
      "bytes": 18,
-     "last": "je 0x4f9eaa",
+     "last": "je",
      "n_instr": 7,
      "succ": [
       {
@@ -130,7 +130,7 @@
     {
      "addr": "0x004F9E82",
      "bytes": 6,
-     "last": "jl 0x4f9e90",
+     "last": "jl",
      "n_instr": 3,
      "succ": [
       {
@@ -146,7 +146,7 @@
     {
      "addr": "0x004F9E88",
      "bytes": 5,
-     "last": "jg 0x4f9e90",
+     "last": "jg",
      "n_instr": 2,
      "succ": [
       {
@@ -162,11 +162,11 @@
     {
      "addr": "0x004F9E8D",
      "bytes": 3,
-     "last": "add cl, 0xe0",
+     "last": "add",
      "n_instr": 1,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x004F9E90"
       }
      ]
@@ -174,7 +174,7 @@
     {
      "addr": "0x004F9E90",
      "bytes": 26,
-     "last": "jne 0x4f9e82",
+     "last": "jne",
      "n_instr": 8,
      "succ": [
       {

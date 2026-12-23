@@ -1,0 +1,618 @@
+{
+ "cc": "i686-w64-mingw32-gcc",
+ "cc_flags": [
+  "-std=c11",
+  "-O2",
+  "-fwrapv",
+  "-fno-strict-aliasing",
+  "-fsigned-char",
+  "-Wall",
+  "-Wno-int-conversion",
+  "-Wno-incompatible-pointer-types",
+  "-Wno-incompatible-function-pointer-types",
+  "-Wno-unused-variable",
+  "-Wno-unused-but-set-variable",
+  "-Wno-parentheses-equality",
+  "-Wno-return-type",
+  "-Wno-deprecated-non-prototype"
+ ],
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x00453630": {
+   "addr": "0x00453630",
+   "below_threshold": false,
+   "body_sha256": "7be4461de55531eca617fe39f949a308264121c211145d94e7cdcb7c52cc8750",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 12,
+     "calls": 1,
+     "cond": 5,
+     "out_degree": [
+      4,
+      3,
+      5
+     ],
+     "ret": 4,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "patrolpath",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.1083,
+   "source": "src/patrolpath/PatrolPath_Create.c",
+   "status": "scored",
+   "symbol": "PatrolPath_Create",
+   "threshold": 0.7
+  },
+  "0x00453650": {
+   "addr": "0x00453650",
+   "below_threshold": false,
+   "body_sha256": "8c5f5fc76d77474aa49ab71210d8aed2f48fb3437f5d8b38e3ed59e855816410",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000040"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000036"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000036",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000040",
+     "last": "jmp",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      0,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 12,
+     "calls": 1,
+     "cond": 5,
+     "out_degree": [
+      2,
+      5,
+      5
+     ],
+     "ret": 2,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      1,
+      1,
+      1
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "patrolpath",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 0.5,
+    "out_degree": 0.6667,
+    "ret": 0.5,
+    "uncond": 1.0
+   },
+   "score": 0.775,
+   "score_raw": 0.4425,
+   "source": "src/patrolpath/PatrolPath_Delete.c",
+   "status": "scored",
+   "symbol": "PatrolPath_Delete",
+   "threshold": 0.7
+  },
+  "0x00453670": {
+   "addr": "0x00453670",
+   "below_threshold": false,
+   "body_sha256": "81a4fd4c73f4bed3793f03e36a742da1bed4836933cf5459704669f3dbdb4aeb",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      0,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "patrolpath",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.5083,
+   "source": "src/patrolpath/PatrolPath_GetParams.c",
+   "status": "scored",
+   "symbol": "PatrolPath_GetParams",
+   "threshold": 0.7
+  },
+  "0x00453680": {
+   "addr": "0x00453680",
+   "below_threshold": true,
+   "body_sha256": "ae46290ac808fd19a85839eb37dc6ab400f7820ea8a278402fe5b1a1f8ed8faf",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0000006B"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004B",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000078"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000054"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000054",
+     "last": "mov",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006B",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000078",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000054"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 1,
+     "blocks": 5,
+     "calls": 5,
+     "cond": 2,
+     "out_degree": [
+      1,
+      2,
+      2
+     ],
+     "ret": 1,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 3,
+     "blocks": 22,
+     "calls": 9,
+     "cond": 11,
+     "out_degree": [
+      4,
+      7,
+      11
+     ],
+     "ret": 4,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 4,
+     "cond": 4,
+     "out_degree": [
+      1,
+      2,
+      2
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "patrolpath",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 1.0,
+    "cond": 0.5,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "score": 0.65,
+   "score_raw": 0.302,
+   "source": "src/patrolpath/PatrolPath_Changed.c",
+   "status": "scored",
+   "symbol": "PatrolPath_Changed",
+   "threshold": 0.7
+  },
+  "0x00453710": {
+   "addr": "0x00453710",
+   "below_threshold": false,
+   "body_sha256": "fed821a46cdb2f883ae77aa3c6cd91807a3cf607c06908e8a677e03e809f4cf4",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "patrolpath",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 1.0,
+   "source": "src/patrolpath/PatrolPath_Close.c",
+   "status": "scored",
+   "symbol": "PatrolPath_Close",
+   "threshold": 0.7
+  },
+  "0x00453870": {
+   "addr": "0x00453870",
+   "below_threshold": false,
+   "body_sha256": "21e780e15a44dd1e65a08828633729437ed6b069f69ef0bd8273494ff76cafed",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 5,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      1,
+      2,
+      2
+     ],
+     "ret": 1,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "patrolpath",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 1.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 1.0,
+   "score_raw": 0.23,
+   "source": "src/patrolpath/PatrolPath_FromNode.c",
+   "status": "scored",
+   "symbol": "PatrolPath_FromNode",
+   "threshold": 0.7
+  }
+ },
+ "generated_by": "tools/cfg_differential.py",
+ "module": "patrolpath",
+ "schema": 1,
+ "threshold": 0.7,
+ "tool": "radare2",
+ "weights": {
+  "back_edges": 0.1,
+  "blocks": 0.25,
+  "cond": 0.2,
+  "out_degree": 0.15,
+  "ret": 0.15,
+  "uncond": 0.15
+ }
+}

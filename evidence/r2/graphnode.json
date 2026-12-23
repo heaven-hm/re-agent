@@ -7,11 +7,11 @@
     {
      "addr": "0x004F9C10",
      "bytes": 12,
-     "last": "lea ecx, [edx + 0x13c]",
+     "last": "lea",
      "n_instr": 3,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x004F9C1C"
       }
      ]
@@ -19,7 +19,7 @@
     {
      "addr": "0x004F9C1C",
      "bytes": 5,
-     "last": "je 0x4f9c38",
+     "last": "je",
      "n_instr": 2,
      "succ": [
       {
@@ -35,7 +35,7 @@
     {
      "addr": "0x004F9C21",
      "bytes": 9,
-     "last": "jl 0x4f9c1c",
+     "last": "jl",
      "n_instr": 4,
      "succ": [
       {
@@ -79,11 +79,11 @@
     {
      "addr": "0x004F9CA0",
      "bytes": 17,
-     "last": "lea ecx, [esi + 0x13c]",
+     "last": "lea",
      "n_instr": 5,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x004F9CB1"
       }
      ]
@@ -91,7 +91,7 @@
     {
      "addr": "0x004F9CB1",
      "bytes": 4,
-     "last": "je 0x4f9cc0",
+     "last": "je",
      "n_instr": 2,
      "succ": [
       {
@@ -107,7 +107,7 @@
     {
      "addr": "0x004F9CB5",
      "bytes": 9,
-     "last": "jl 0x4f9cb1",
+     "last": "jl",
      "n_instr": 4,
      "succ": [
       {
@@ -208,7 +208,7 @@
     {
      "addr": "0x005188D0",
      "bytes": 11,
-     "last": "je 0x5188fc",
+     "last": "je",
      "n_instr": 4,
      "succ": [
       {
@@ -224,11 +224,11 @@
     {
      "addr": "0x005188DB",
      "bytes": 10,
-     "last": "mov edi, 3",
+     "last": "mov",
      "n_instr": 4,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x005188E5"
       }
      ]
@@ -236,7 +236,7 @@
     {
      "addr": "0x005188E5",
      "bytes": 6,
-     "last": "je 0x5188f4",
+     "last": "je",
      "n_instr": 3,
      "succ": [
       {
@@ -252,11 +252,11 @@
     {
      "addr": "0x005188EB",
      "bytes": 9,
-     "last": "add esp, 4",
+     "last": "add",
      "n_instr": 3,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x005188F4"
       }
      ]
@@ -264,7 +264,7 @@
     {
      "addr": "0x005188F4",
      "bytes": 6,
-     "last": "jne 0x5188e5",
+     "last": "jne",
      "n_instr": 3,
      "succ": [
       {
@@ -280,11 +280,11 @@
     {
      "addr": "0x005188FA",
      "bytes": 2,
-     "last": "pop esi",
+     "last": "pop",
      "n_instr": 2,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x005188FC"
       }
      ]

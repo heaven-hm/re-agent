@@ -7,7 +7,7 @@
     {
      "addr": "0x004F4910",
      "bytes": 8,
-     "last": "jge 0x4f491a",
+     "last": "jge",
      "n_instr": 3,
      "succ": [
       {
@@ -23,11 +23,11 @@
     {
      "addr": "0x004F4918",
      "bytes": 2,
-     "last": "xor eax, eax",
+     "last": "xor",
      "n_instr": 1,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x004F491A"
       }
      ]
@@ -35,7 +35,7 @@
     {
      "addr": "0x004F491A",
      "bytes": 8,
-     "last": "jl 0x4f492b",
+     "last": "jl",
      "n_instr": 3,
      "succ": [
       {
@@ -161,7 +161,7 @@
     {
      "addr": "0x004F6520",
      "bytes": 18,
-     "last": "je 0x4f6541",
+     "last": "je",
      "n_instr": 7,
      "succ": [
       {
@@ -177,11 +177,11 @@
     {
      "addr": "0x004F6532",
      "bytes": 15,
-     "last": "mov dword [esi + 0x260], edi",
+     "last": "mov",
      "n_instr": 4,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x004F6541"
       }
      ]
@@ -189,7 +189,7 @@
     {
      "addr": "0x004F6541",
      "bytes": 10,
-     "last": "je 0x4f655a",
+     "last": "je",
      "n_instr": 3,
      "succ": [
       {
@@ -205,11 +205,11 @@
     {
      "addr": "0x004F654B",
      "bytes": 15,
-     "last": "mov dword [esi + 0x25c], edi",
+     "last": "mov",
      "n_instr": 4,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x004F655A"
       }
      ]
@@ -217,7 +217,7 @@
     {
      "addr": "0x004F655A",
      "bytes": 10,
-     "last": "je 0x4f6573",
+     "last": "je",
      "n_instr": 3,
      "succ": [
       {
@@ -233,11 +233,11 @@
     {
      "addr": "0x004F6564",
      "bytes": 15,
-     "last": "mov dword [esi + 0x264], edi",
+     "last": "mov",
      "n_instr": 4,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x004F6573"
       }
      ]
@@ -245,7 +245,7 @@
     {
      "addr": "0x004F6573",
      "bytes": 10,
-     "last": "je 0x4f658c",
+     "last": "je",
      "n_instr": 3,
      "succ": [
       {
@@ -261,11 +261,11 @@
     {
      "addr": "0x004F657D",
      "bytes": 15,
-     "last": "mov dword [esi + 0x268], edi",
+     "last": "mov",
      "n_instr": 4,
      "succ": [
       {
-       "kind": "cond",
+       "kind": "fallthrough",
        "to": "0x004F658C"
       }
      ]
