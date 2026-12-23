@@ -162,6 +162,17 @@ def _tracked(kind: str):
     return wrap
 
 
+class SessionLost(RuntimeError):
+    """The `igi1` difftest child died while a command was in flight.
+
+    One native calling into a function that exits the process used to raise a plain `RuntimeError` through
+    `_readline`, which the sweep could not distinguish from a defect in the case it was running: every
+    following case then failed on a dead pipe and 2,076 `BrokenPipeError`s read as a mass regression.
+    The session is a shared instrument, so its death is its own event -- reported once, against the native
+    that was running, and recoverable.
+    """
+
+
 class Emu:
     """Persistent differential test session against `igi1` + `IGI.EXE`."""
 
@@ -187,17 +198,12 @@ class Emu:
             # Hermetic defaults: never pick up a developer's game-folder or cwd igi.ini.
             env["IGI_CONFIG"] = str(REPO_ROOT / "tests" / "fixtures" / "empty.ini")
 
-        self._proc = subprocess.Popen(
-            [str(self.igi1_bin), *(args or [])],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            bufsize=1,
-            env=env,
-        )
+        # The recipe is kept, not just used: a restart that rebuilt the environment from the current
+        # process would silently pick up whatever the test environment looks like by then, which is the
+        # one thing a respawn must not do.
+        self._spawn_command = [str(self.igi1_bin), *(args or [])]
+        self._spawn_env = env
+        self._spawn()
         banner = self._readline()
         if not banner.startswith("READY "):
             stderr = self._proc.stderr.read() if self._proc.stderr else ""
@@ -243,13 +249,69 @@ class Emu:
         if not line:
             rc = self._proc.poll()
             stderr = self._proc.stderr.read() if self._proc.stderr else ""
-            raise RuntimeError(f"igi1 difftest process exited unexpectedly (rc={rc}):\n{stderr}")
+            raise SessionLost(f"igi1 difftest process exited unexpectedly (rc={rc}):\n{stderr}")
         return line.rstrip("\r\n")
+
+    def _spawn(self) -> None:
+        self._proc = subprocess.Popen(
+            self._spawn_command,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            bufsize=1,
+            env=self._spawn_env,
+        )
+
+    def restart(self) -> None:
+        """Replace the child with a fresh one started from the same recipe.
+
+        `Harness.check` calls this after a `SessionLost` so the next case runs against a live instrument.
+        The active-function table is re-read rather than reused: the new process may have been built from
+        a different tree than the process it replaces, and a stale table would compare against a symbol
+        list that is no longer the one being dispatched.
+        """
+        self._terminate_child()
+        self._spawn()
+        banner = self._readline()
+        if not banner.startswith("READY "):
+            stderr = self._proc.stderr.read() if self._proc.stderr else ""
+            raise RuntimeError(f"igi1 difftest server failed to restart: {banner!r}\n{stderr}")
+        self._stderr_lines = []
+        self._stderr_thread = threading.Thread(target=self._drain_stderr, daemon=True)
+        self._stderr_thread.start()
+        self._funcs_by_name = {}
+        self._funcs_by_addr = {}
+        for fn in self.list_active():
+            self._funcs_by_name[fn.name] = fn
+            self._funcs_by_addr[fn.addr] = fn
+
+    def _terminate_child(self) -> None:
+        for stream in (getattr(self._proc, "stdin", None),
+                       getattr(self._proc, "stdout", None),
+                       getattr(self._proc, "stderr", None)):
+            try:
+                if stream is not None:
+                    stream.close()
+            except Exception:
+                pass
+        if self._proc.poll() is None:
+            self._proc.terminate()
+            try:
+                self._proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self._proc.kill()
+                self._proc.wait(timeout=5)
 
     def _cmd(self, cmd: str) -> str:
         assert self._proc.stdin is not None
-        self._proc.stdin.write(cmd + "\n")
-        self._proc.stdin.flush()
+        try:
+            self._proc.stdin.write(cmd + "\n")
+            self._proc.stdin.flush()
+        except (BrokenPipeError, OSError) as exc:
+            raise SessionLost(f"igi1 difftest pipe closed while sending {cmd!r}: {exc}") from exc
         return self._readline()
 
     def close(self) -> None:
