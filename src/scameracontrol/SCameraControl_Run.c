@@ -3,7 +3,7 @@
  *
  * Name      : SCameraControl_Run
  * Module    : scameracontrol
- * Signature : void SCameraControl_Run(SCameraControl * sCameraControl)
+ * Signature : void SCameraControl_Run(SCameraControl * camera_control)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "scameracontrol.h"
 
-void SCameraControl_Run(SCameraControl * sCameraControl)
+void SCameraControl_Run(SCameraControl * camera_control)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(sCameraControl));
-  char expr;
-  uint32_t type;
-  long double floatValue3;
-  uint8_t stackUint_8;
+  int32_t camera_address = (int32_t)igi_guest_addr((const void *)(camera_control));
+  char has_expression;
+  uint32_t terminal_type;
+  long double expression_value;
+  uint8_t rounded_value;
 
-  type = Terminal_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(count);
-  if (*(char *)(count + 400) == '\0') {
-    expr = VarString_HasExpr((VarString *)(uintptr_t)(count + 0x2a4));
-    if (expr != '\0') {
-      floatValue3 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(count + 0x2a4), (Task *)(uintptr_t)(count));
-      stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue3);
-      *(uint8_t *)(count + 0x2a0) = stackUint_8;
+  terminal_type = Terminal_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (terminal_type & 0xffff) * 4))(camera_address);
+  if (*(char *)(camera_address + 400) == '\0') {
+    has_expression = VarString_HasExpr((VarString *)(uintptr_t)(camera_address + 0x2a4));
+    if (has_expression != '\0') {
+      expression_value = (long double)VarString_EvalReal((VarString *)(uintptr_t)(camera_address + 0x2a4), (Task *)(uintptr_t)(camera_address));
+      rounded_value = (uint8_t)(int64_t)ROUND(expression_value);
+      *(uint8_t *)(camera_address + 0x2a0) = rounded_value;
       return;
     }
   }
   else {
-    *(uint8_t *)(count + 0x2a0) = 0;
+    *(uint8_t *)(camera_address + 0x2a0) = 0;
   }
   return;
 

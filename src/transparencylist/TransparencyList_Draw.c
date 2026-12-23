@@ -18,36 +18,36 @@
 void TransparencyList_Draw(TransListNode * transListNode)
 {
   int32_t * num = (int32_t *)igi_ptr((uintptr_t)(transListNode));
-  int32_t intValue1;
-  uint32_t uintValue2;
-  int32_t intValue3;
-  int32_t intValue4;
-  int32_t localVar_4;
+  int32_t sprite_stride;
+  uint32_t texture_handle;
+  int32_t sprite_count;
+  int32_t record_address;
+  int32_t entry_count;
 
-  localVar_4 = *(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)((intptr_t)num + 0xc) + 0x6c));
-  intValue4 = *(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)((intptr_t)num + 0xc) + 0x78));
-  crt_qsort(intValue4,localVar_4,8,TransparencyList_Compare);
-  if (localVar_4 < 1) {
+  entry_count = *(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)((intptr_t)num + 0xc) + 0x6c));
+  record_address = *(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)((intptr_t)num + 0xc) + 0x78));
+  crt_qsort(record_address,entry_count,8,TransparencyList_Compare);
+  if (entry_count < 1) {
     _globalData_00a84620 = 0;
     return;
   }
-  num = (int32_t *)(intValue4 + 4);
+  num = (int32_t *)(record_address + 4);
   do {
-    intValue4 = *num;
-    intValue3 = *(int32_t *)(intValue4 + 4);
-    intValue1 = *(int32_t *)(intValue4 + 0x18);
-    uintValue2 = *(uint32_t *)(intValue4 + 0x1c);
-    intValue4 = intValue4 + 0x20;
-    if (0 < intValue3) {
+    record_address = *num;
+    sprite_count = *(int32_t *)(record_address + 4);
+    sprite_stride = *(int32_t *)(record_address + 0x18);
+    texture_handle = *(uint32_t *)(record_address + 0x1c);
+    record_address = record_address + 0x20;
+    if (0 < sprite_count) {
       do {
-        (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 100))(globalData_005ca114,4,uintValue2,intValue4,3,0);
-        intValue4 = intValue4 + intValue1 * 3;
-        intValue3 = intValue3 + -1;
-      } while (intValue3 != 0);
+        (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 100))(globalData_005ca114,4,texture_handle,record_address,3,0);
+        record_address = record_address + sprite_stride * 3;
+        sprite_count = sprite_count + -1;
+      } while (sprite_count != 0);
     }
     num = num + 2;
-    localVar_4 = localVar_4 + -1;
-  } while (localVar_4 != 0);
+    entry_count = entry_count + -1;
+  } while (entry_count != 0);
   _globalData_00a84620 = 0;
   return;
 
