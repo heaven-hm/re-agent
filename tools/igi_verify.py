@@ -1527,6 +1527,143 @@ def _collected_test_ids(root: Path, test_path: Path):
     return ids, ""
 
 
+def golden_coverage(root: Path) -> dict:
+    """How many active natives can be replayed from a committed vector, and the register state.
+
+    Shared with ``--report``: one measurement, so the printed count and the enforced count cannot
+    disagree.
+    """
+    try:
+        from tools import golden_vectors
+    except Exception as exc:  # pragma: no cover - import failure is a tree problem
+        return {"error": repr(exc)}
+    active = _hooks_at(root, "HEAD")
+    corpus = golden_vectors.validate_corpus(root, active)
+    ceilings, exemptions = golden_vectors.read_debt_register(root)
+    with_vector = sorted(s for s in corpus.vectors if s in active)
+    missing = sorted(s for s in active if s not in corpus.vectors and s not in exemptions)
+    return {
+        "active": len(active),
+        "with_vector": len(with_vector),
+        "missing": missing,
+        "missing_count": len(missing),
+        "exempt": sorted(exemptions),
+        "ceilings": ceilings,
+        "problems": [str(p) for p in corpus.problems],
+        "duplicates": list(corpus.duplicates),
+    }
+
+
+def check_golden_vectors(root: Path, base_ref: str | None):
+    """Every native this diff adds, changes or newly activates carries a replayable retail vector.
+
+    `strict-differential` needs `IGI.EXE`, which cannot live on a hosted runner, so a committed
+    golden vector recorded from the retail oracle is the only way required CI compares a C11 body
+    against retail behaviour. This check is where that becomes an entry condition.
+
+    Fail-closed for the diff, ratchet for the backlog. Every vector in the corpus must validate --
+    hash, executable pin, address, active, no unreplayable observable, no skip recorded as a
+    comparison -- and every native the diff touches must have one. The backlog is counted exactly
+    and compared against the register ceiling, which may only fall; with no ceiling declared the
+    count is reported rather than enforced, because a ceiling invented before the recorder ever ran
+    is not a measurement.
+    """
+    title = "New, changed or newly activated natives carry a retail-recorded golden vector CI can replay"
+    evidence = {"count_kind": "golden_vectors", "base_ref": base_ref}
+    if not base_ref:
+        return make_check(
+            "golden_vectors", title, FAIL,
+            detail=(
+                "no diff base was supplied, so the set of natives this change touches cannot be "
+                "determined and the entry condition cannot be checked; pass --base-ref"
+            ),
+            evidence=evidence,
+            needed_input="--base-ref <base commit or branch>",
+        )
+
+    try:
+        from tools import golden_vectors
+    except Exception as exc:
+        return make_check(
+            "golden_vectors", title, FAIL,
+            detail=f"the golden-vector reader could not be imported: {exc!r}",
+            evidence=evidence,
+            needed_input="tools/golden_vectors.py present and importable",
+        )
+
+    coverage = golden_coverage(root)
+    evidence.update({
+        "active": coverage.get("active"),
+        "with_vector": coverage.get("with_vector"),
+        "missing_vectors": coverage.get("missing_count"),
+        "ceilings": coverage.get("ceilings"),
+        "problems": coverage.get("problems"),
+        "duplicates": coverage.get("duplicates"),
+    })
+
+    failures: list[str] = []
+    for problem in coverage.get("problems") or []:
+        failures.append(f"vector failed validation: {problem}")
+    for duplicate in coverage.get("duplicates") or []:
+        failures.append(f"two vectors claim the same native: {duplicate}")
+
+    activation = activation_state(root, _merge_base(root, base_ref))
+    diff_based = _git(root, "diff", "--name-status", _merge_base(root, base_ref), "HEAD", "--", "src")
+    touched: list[str] = []
+    if diff_based.returncode == 0:
+        for line in diff_based.stdout.splitlines():
+            parts = line.split("\t")
+            if len(parts) >= 2 and parts[-1].strip().endswith(".c") and parts[-1].count("/") >= 2:
+                touched.append(Path(parts[-1].strip()).stem)
+    touched = sorted(set(touched) | set(activation.get("hooks") or []) | set(activation.get("audit") or []))
+    evidence["touched"] = touched
+
+    corpus = golden_vectors.load_vectors(root)
+    _ceilings, exemptions = golden_vectors.read_debt_register(root)
+    for name in touched:
+        if name in corpus.vectors or name in exemptions:
+            continue
+        failures.append(
+            f"{name} is new, changed or newly active in this diff and has no committed golden "
+            f"vector under {golden_vectors.GOLDEN_DIR}/, so its retail behaviour is not replayable "
+            "in required CI; record one with the corpus lane, or exempt it in "
+            f"{golden_vectors.DEBT_REGISTER} with the reason it cannot be recorded"
+        )
+
+    ceiling = (coverage.get("ceilings") or {}).get("missing_vectors")
+    missing_count = coverage.get("missing_count") or 0
+    if ceiling is not None and missing_count > ceiling:
+        failures.append(
+            f"golden-vector debt rose to {missing_count} (ceiling {ceiling}); the ceiling may only "
+            "fall, so record vectors or lower the register to the measured count in the same change"
+        )
+    evidence["ceiling"] = ceiling
+
+    if failures:
+        return make_check(
+            "golden_vectors", title, FAIL,
+            detail="; ".join(failures[:8]) + (f"; and {len(failures) - 8} more" if len(failures) > 8 else ""),
+            evidence=evidence,
+        )
+
+    ceiling_note = (f"ceiling {ceiling} may only fall" if ceiling is not None
+                    else "no ceiling declared yet, so the backlog is reported and not enforced")
+    return make_check(
+        "golden_vectors", title, PASS,
+        detail=(
+            f"{coverage.get('with_vector')} of {coverage.get('active')} active native(s) carry a "
+            f"replayable retail vector; {len(touched)} touched by this diff, all covered; "
+            f"{missing_count} still in debt ({ceiling_note})"
+        ),
+        evidence=evidence,
+    )
+
+
+def _merge_base(root: Path, base_ref: str) -> str:
+    result = _git(root, "merge-base", base_ref, "HEAD")
+    return result.stdout.strip() if result.returncode == 0 else base_ref
+
+
 def check_native_safety(root: Path, base_ref: str | None):
     """Guard every native this change adds or modifies.
 
@@ -2889,6 +3026,8 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         checks.append(check_declared_inputs(root))
         checks.append(check_record_justification(root, tools_root))
         checks.append(check_zero_argument_tests(root))
+        # The entry condition for required CI: a retail vector CI can replay without IGI.EXE.
+        checks.append(check_golden_vectors(root, base_ref))
         # Always included: without a base reference this check FAILS rather than
         # silently disappearing from the verdict.
         checks.append(check_native_safety(root, base_ref))
@@ -2918,6 +3057,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
     report = {
         "tool": "tools/igi_verify.py",
         "schema": 1,
+        "golden_vectors": golden_coverage(root),
         "generated_at": _now(),
         "root": str(root),
         "strict": True,
