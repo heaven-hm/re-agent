@@ -1,0 +1,77 @@
+{
+  "module": "keyboard",
+  "functions": {
+    "Keyboard_Open": {
+      "address": "0048FFF0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "result"
+        },
+        {
+          "index": 2,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "dik_state"
+        },
+        {
+          "index": 7,
+          "original": "localVar_10",
+          "type": "uint32_t",
+          "name": "guid_data1"
+        },
+        {
+          "index": 8,
+          "original": "localVar_c",
+          "type": "uint32_t",
+          "name": "guid_data2"
+        },
+        {
+          "index": 9,
+          "original": "localVar_8",
+          "type": "uint32_t",
+          "name": "guid_data3"
+        },
+        {
+          "index": 10,
+          "original": "localVar_4",
+          "type": "uint32_t",
+          "name": "guid_data4"
+        }
+      ],
+      "body_digest": "be98aa720a7175ddfcea7cdbbf8a4fa67074155307716c39cb16f7d327cd4c8e"
+    },
+    "Keyboard_Update": {
+      "address": "00490230",
+      "locals": [
+        {
+          "index": 1,
+          "original": "uintPtr2",
+          "type": "uint32_t *",
+          "name": "source_cursor"
+        },
+        {
+          "index": 2,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "destination_cursor"
+        }
+      ],
+      "body_digest": "ecd8871043141072eb9628e987ca12d11c3e2df995a9f0dd9b3c6c5f12921081"
+    },
+    "Keyboard_WinProcCB": {
+      "address": "00490120",
+      "locals": [
+        {
+          "index": 0,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "scan_code"
+        }
+      ],
+      "body_digest": "ed6384ddec9e48cb6a63d0af9c869e895e28803554bbff74d697cf2e6eb8f5b0"
+    }
+  }
+}

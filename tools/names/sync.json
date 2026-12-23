@@ -1,0 +1,83 @@
+{
+  "module": "sync",
+  "functions": {
+    "Sync_Draw": {
+      "address": "00508E40",
+      "locals": [
+        {
+          "index": 0,
+          "original": "text",
+          "type": "int32_t *",
+          "name": "queue"
+        },
+        {
+          "index": 1,
+          "original": "uintPtr1",
+          "type": "uint32_t *",
+          "name": "flip_flag"
+        },
+        {
+          "index": 2,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "rect_top"
+        },
+        {
+          "index": 3,
+          "original": "intValue3",
+          "type": "int32_t",
+          "name": "rect_left"
+        },
+        {
+          "index": 4,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "surface_stride"
+        },
+        {
+          "index": 5,
+          "original": "intValue5",
+          "type": "int32_t",
+          "name": "surface_origin"
+        },
+        {
+          "index": 6,
+          "original": "intValue6",
+          "type": "int32_t",
+          "name": "sync_address"
+        },
+        {
+          "index": 7,
+          "original": "intValue7",
+          "type": "int32_t",
+          "name": "clear_count"
+        },
+        {
+          "index": 8,
+          "original": "intValue8",
+          "type": "int32_t",
+          "name": "entry_index"
+        },
+        {
+          "index": 9,
+          "original": "ptrVal9",
+          "type": "int32_t *",
+          "name": "entry_cursor"
+        },
+        {
+          "index": 10,
+          "original": "ptrVal10",
+          "type": "int32_t *",
+          "name": "primitive_words"
+        },
+        {
+          "index": 16,
+          "original": "stackInt_8",
+          "type": "int32_t",
+          "name": "surface_offset"
+        }
+      ],
+      "body_digest": "b5e64f17969256ee15d02dead8e3e956a2b27a7782bea03034df01a979ca2ae0"
+    }
+  }
+}

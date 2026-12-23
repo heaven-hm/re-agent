@@ -17,55 +17,55 @@
 
 void EditorMagicObj_Create(EditorMagicObj * editorMagicObj, EditorMagicInit * editorMagicInit)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(editorMagicObj));
+  int32_t magic_obj_address = (int32_t)igi_guest_addr((const void *)(editorMagicObj));
   uint32_t * input = (uint32_t *)igi_ptr((uintptr_t)(editorMagicInit));
-  float floatValue1;
-  uint32_t find;
-  int32_t intValue3;
-  uint32_t * uintPtr4;
-  uint32_t * uintPtr5;
-  long double radius;
+  float max_extent;
+  uint32_t object_handle;
+  int32_t word_count;
+  uint32_t * source_word;
+  uint32_t * target_word;
+  long double model_radius;
 
-  find = VirModel_Find((const char *)(uintptr_t)(*input));
-  RigidDynCubeObj_Init(input[1],object,find);
-  if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
-    floatValue1 = *(float *)(object + 0xa0);
+  object_handle = VirModel_Find((const char *)(uintptr_t)(*input));
+  RigidDynCubeObj_Init(input[1],magic_obj_address,object_handle);
+  if (*(float *)(magic_obj_address + 0x9c) <= *(float *)(magic_obj_address + 0xa0)) {
+    max_extent = *(float *)(magic_obj_address + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(object + 0x9c);
+    max_extent = *(float *)(magic_obj_address + 0x9c);
   }
-  if (*(float *)(object + 0x98) <= floatValue1) {
-    if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
-      floatValue1 = *(float *)(object + 0xa0);
+  if (*(float *)(magic_obj_address + 0x98) <= max_extent) {
+    if (*(float *)(magic_obj_address + 0x9c) <= *(float *)(magic_obj_address + 0xa0)) {
+      max_extent = *(float *)(magic_obj_address + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(object + 0x9c);
+      max_extent = *(float *)(magic_obj_address + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(object + 0x98);
+    max_extent = *(float *)(magic_obj_address + 0x98);
   }
-  radius = (long double)VirModel_GetRadius
-                             (*(uint32_t *)(object + 0x6c),*(uint32_t *)(object + 0xd4));
-  DynCube_Add(input[1],object,input + 2,(float)(radius * (long double)floatValue1));
-  uintPtr4 = input + 0xe;
-  uintPtr5 = (uint32_t *)(object + 0x70);
-  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
-    *uintPtr5 = *uintPtr4;
-    uintPtr4 = uintPtr4 + 1;
-    uintPtr5 = uintPtr5 + 1;
+  model_radius = (long double)VirModel_GetRadius
+                             (*(uint32_t *)(magic_obj_address + 0x6c),*(uint32_t *)(magic_obj_address + 0xd4));
+  DynCube_Add(input[1],magic_obj_address,input + 2,(float)(model_radius * (long double)max_extent));
+  source_word = input + 0xe;
+  target_word = (uint32_t *)(magic_obj_address + 0x70);
+  for (word_count = 10; word_count != 0; word_count = word_count + -1) {
+    *target_word = *source_word;
+    source_word = source_word + 1;
+    target_word = target_word + 1;
   }
-  uintPtr4 = input + 0x18;
-  uintPtr5 = (uint32_t *)(object + 0x108);
-  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
-    *uintPtr5 = *uintPtr4;
-    uintPtr4 = uintPtr4 + 1;
-    uintPtr5 = uintPtr5 + 1;
+  source_word = input + 0x18;
+  target_word = (uint32_t *)(magic_obj_address + 0x108);
+  for (word_count = 10; word_count != 0; word_count = word_count + -1) {
+    *target_word = *source_word;
+    source_word = source_word + 1;
+    target_word = target_word + 1;
   }
-  *(uint32_t *)(object + 0x138) = input[0x23];
-  find = input[0x22];
-  *(uint32_t *)(object + 0x130) = find;
-  RigidDynCubeObj_CreateMagicObjs(object,object,find);
+  *(uint32_t *)(magic_obj_address + 0x138) = input[0x23];
+  object_handle = input[0x22];
+  *(uint32_t *)(magic_obj_address + 0x130) = object_handle;
+  RigidDynCubeObj_CreateMagicObjs(magic_obj_address,magic_obj_address,object_handle);
   return;
 
 }

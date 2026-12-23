@@ -1,0 +1,95 @@
+{
+  "module": "editormagicobj",
+  "functions": {
+    "EditorMagicObj_Create": {
+      "address": "0051B850",
+      "locals": [
+        {
+          "index": 0,
+          "original": "object",
+          "type": "int32_t",
+          "name": "magic_obj_address"
+        },
+        {
+          "index": 2,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "max_extent"
+        },
+        {
+          "index": 3,
+          "original": "find",
+          "type": "uint32_t",
+          "name": "object_handle"
+        },
+        {
+          "index": 4,
+          "original": "intValue3",
+          "type": "int32_t",
+          "name": "word_count"
+        },
+        {
+          "index": 5,
+          "original": "uintPtr4",
+          "type": "uint32_t *",
+          "name": "source_word"
+        },
+        {
+          "index": 6,
+          "original": "uintPtr5",
+          "type": "uint32_t *",
+          "name": "target_word"
+        },
+        {
+          "index": 7,
+          "original": "radius",
+          "type": "long double",
+          "name": "model_radius"
+        }
+      ],
+      "body_digest": "8a067eae8351f67c86ad2d950c5c5e4874d90513dcf1f52f0e20b480647d11d0"
+    },
+    "EditorMagicObj_Move": {
+      "address": "0051B540",
+      "locals": [
+        {
+          "index": 2,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "transform_z"
+        },
+        {
+          "index": 3,
+          "original": "floatValue2",
+          "type": "float",
+          "name": "transform_x"
+        },
+        {
+          "index": 4,
+          "original": "type",
+          "type": "uint32_t",
+          "name": "magic_obj_type"
+        },
+        {
+          "index": 5,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "element_count"
+        }
+      ],
+      "body_digest": "a6f0f49aab153a0eac255e358c7f84795f0668c08920741da96236bd9895f646"
+    },
+    "EditorMagicObj_Parse": {
+      "address": "0051BA60",
+      "locals": [
+        {
+          "index": 2,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "arg_index"
+        }
+      ],
+      "body_digest": "98d491803b16b441c609e6ae3af055c80d7821321ada1517cd1338c585075d6c"
+    }
+  }
+}

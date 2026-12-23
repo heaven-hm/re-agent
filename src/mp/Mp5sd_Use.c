@@ -18,60 +18,60 @@
 void Mp5sd_Use(ZoomGun * zoomGun, WeaponUseMsg * msg)
 {
   int32_t group = (int32_t)igi_guest_addr((const void *)(zoomGun));
-  double message = (double)igi_guest_addr((const void *)(msg));
-  float floatValue1;
-  float floatValue2;
-  int32_t intValue3;
-  int32_t intValue4;
-  float * floatPtr5;
-  bool byteValue6;
+  double msg_address = (double)igi_guest_addr((const void *)(msg));
+  float current_fov_tangent;
+  float default_fov_tangent;
+  int32_t weapon_state;
+  int32_t camera_view;
+  float * zoom_min_fov;
+  bool is_zooming;
   uint32_t event0;
   uint32_t type;
-  long double floatValue9;
+  long double angle_tangent;
 
-  intValue3 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)message + 0x2c));
-  intValue4 = *(int32_t *)(intValue3 + 0x4ec);
-  floatPtr5 = *(float **)(uintptr_t)(int64_t)((*(int32_t *)(group + 0x128) + 0x6e4));
+  weapon_state = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)msg_address + 0x2c));
+  camera_view = *(int32_t *)(weapon_state + 0x4ec);
+  zoom_min_fov = *(float **)(uintptr_t)(int64_t)((*(int32_t *)(group + 0x128) + 0x6e4));
   event0 = Human_GetEvent0();
   type = Gun_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (type & 0xffff)])(group,message);
-  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)message + 0x14)) == 0) {
-    floatValue9 = (long double)fptan((long double)0.7853981852531433);
-    *(float *)(uintptr_t)(int64_t)((intValue4 + 0x1e4)) = (float)floatValue9;
-    floatValue9 = (long double)fptan((long double)0.5235987901687622);
-    *(float *)(uintptr_t)(int64_t)((intValue4 + 0x1e8)) = (float)floatValue9;
+  (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (type & 0xffff)])(group,msg_address);
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)msg_address + 0x14)) == 0) {
+    angle_tangent = (long double)fptan((long double)0.7853981852531433);
+    *(float *)(uintptr_t)(int64_t)((camera_view + 0x1e4)) = (float)angle_tangent;
+    angle_tangent = (long double)fptan((long double)0.5235987901687622);
+    *(float *)(uintptr_t)(int64_t)((camera_view + 0x1e8)) = (float)angle_tangent;
     *(uint32_t *)(group + 0x1b0) = 0;
     return;
   }
-  floatValue1 = *(float *)(uintptr_t)(int64_t)((intValue4 + 0x1e4));
-  message = *(float *)(uintptr_t)(int64_t)((intValue4 + 0x1e8));
-  byteValue6 = *(float *)(intValue3 + 0x1cc) != 0.0;
+  current_fov_tangent = *(float *)(uintptr_t)(int64_t)((camera_view + 0x1e4));
+  msg_address = *(float *)(uintptr_t)(int64_t)((camera_view + 0x1e8));
+  is_zooming = *(float *)(weapon_state + 0x1cc) != 0.0;
   if (*(int32_t *)(group + 0x1b0) == 0) {
-    if ((byteValue6) && (*(float *)(intValue3 + 300) == 0.0)) {
+    if ((is_zooming) && (*(float *)(weapon_state + 300) == 0.0)) {
       *(uint32_t *)(group + 0x1b0) = 1;
     }
-    floatValue9 = (long double)fptan((long double)0.7853981852531433);
-    floatValue2 = (float)floatValue9;
-    if (floatValue1 < floatValue2) {
-      floatValue1 = floatValue1 * 1.25;
-      message = message * 1.25;
+    angle_tangent = (long double)fptan((long double)0.7853981852531433);
+    default_fov_tangent = (float)angle_tangent;
+    if (current_fov_tangent < default_fov_tangent) {
+      current_fov_tangent = current_fov_tangent * 1.25;
+      msg_address = msg_address * 1.25;
     }
-    if (floatValue1 <= floatValue2) goto label_00473c2d;
-    floatValue9 = (long double)fptan((long double)0.5235987901687622);
-    floatValue1 = floatValue2;
+    if (current_fov_tangent <= default_fov_tangent) goto label_00473c2d;
+    angle_tangent = (long double)fptan((long double)0.5235987901687622);
+    current_fov_tangent = default_fov_tangent;
   }
   else {
-    if ((byteValue6) && (*(float *)(intValue3 + 300) == 0.0)) {
+    if ((is_zooming) && (*(float *)(weapon_state + 300) == 0.0)) {
       *(uint32_t *)(group + 0x1b0) = 0;
     }
-    if (floatValue1 <= *floatPtr5) goto label_00473c2d;
-    floatValue9 = (long double)message * (long double)0.8;
-    floatValue1 = floatValue1 * 0.8;
+    if (current_fov_tangent <= *zoom_min_fov) goto label_00473c2d;
+    angle_tangent = (long double)msg_address * (long double)0.8;
+    current_fov_tangent = current_fov_tangent * 0.8;
   }
-  message = (float)floatValue9;
+  msg_address = (float)angle_tangent;
 label_00473c2d:
-  *(float *)(uintptr_t)(int64_t)((intValue4 + 0x1e4)) = floatValue1;
-  *(float *)(uintptr_t)(int64_t)((intValue4 + 0x1e8)) = message;
+  *(float *)(uintptr_t)(int64_t)((camera_view + 0x1e4)) = current_fov_tangent;
+  *(float *)(uintptr_t)(int64_t)((camera_view + 0x1e8)) = msg_address;
   return;
 
 }

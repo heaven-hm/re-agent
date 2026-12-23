@@ -1,0 +1,149 @@
+{
+  "module": "editrigidobjattachedtobone",
+  "functions": {
+    "EditRigidObjAttachedToBone_Changed": {
+      "address": "00504BB0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "object",
+          "type": "int32_t",
+          "name": "edit_object_address"
+        },
+        {
+          "index": 1,
+          "original": "charPtr1",
+          "type": "char *",
+          "name": "model_name"
+        },
+        {
+          "index": 2,
+          "original": "charValue2",
+          "type": "char",
+          "name": "name_char"
+        },
+        {
+          "index": 3,
+          "original": "find",
+          "type": "int32_t",
+          "name": "model_handle"
+        },
+        {
+          "index": 4,
+          "original": "uintValue4",
+          "type": "uint32_t",
+          "name": "name_length"
+        },
+        {
+          "index": 5,
+          "original": "uintValue5",
+          "type": "uint32_t",
+          "name": "dword_count"
+        },
+        {
+          "index": 6,
+          "original": "charPtr6",
+          "type": "char *",
+          "name": "name_source"
+        },
+        {
+          "index": 7,
+          "original": "charPtr7",
+          "type": "char *",
+          "name": "name_cursor"
+        },
+        {
+          "index": 8,
+          "original": "acStack_10",
+          "type": "char",
+          "name": "loaded_name"
+        }
+      ],
+      "body_digest": "3ef6efdc6b89671a2f529c3228354568a55e6ebde6ae11c9dabafcf605c67044"
+    },
+    "EditRigidObjAttachedToBone_Create": {
+      "address": "00504AD0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "radius",
+          "type": "long double",
+          "name": "model_radius"
+        },
+        {
+          "index": 1,
+          "original": "localVar_18",
+          "type": "uint32_t",
+          "name": "position_x_low"
+        },
+        {
+          "index": 2,
+          "original": "localVar_14",
+          "type": "uint32_t",
+          "name": "position_x_high"
+        },
+        {
+          "index": 3,
+          "original": "localVar_10",
+          "type": "uint32_t",
+          "name": "position_y_low"
+        },
+        {
+          "index": 4,
+          "original": "localVar_c",
+          "type": "uint32_t",
+          "name": "position_y_high"
+        },
+        {
+          "index": 5,
+          "original": "localVar_8",
+          "type": "uint32_t",
+          "name": "position_z_low"
+        },
+        {
+          "index": 6,
+          "original": "localVar_4",
+          "type": "uint32_t",
+          "name": "position_z_high"
+        }
+      ],
+      "body_digest": "ddd25b3fcfe451eee796a2c05c464ed75df17460a30d14c375ab3e5a181cf1c0"
+    },
+    "EditRigidObjAttachedToBone_Open": {
+      "address": "00504C50",
+      "locals": [
+        {
+          "index": 4,
+          "original": "localVar_138",
+          "type": "uint8_t",
+          "name": "param_name_buffer"
+        },
+        {
+          "index": 5,
+          "original": "localVar_48",
+          "type": "uint8_t",
+          "name": "default_position"
+        },
+        {
+          "index": 6,
+          "original": "localVar_3c",
+          "type": "uint8_t",
+          "name": "default_rotation"
+        },
+        {
+          "index": 7,
+          "original": "localVar_14",
+          "type": "uint8_t",
+          "name": "default_int"
+        },
+        {
+          "index": 8,
+          "original": "localVar_10",
+          "type": "uint8_t",
+          "name": "default_string"
+        }
+      ],
+      "body_digest": "c38d1c4aa673ef5ba82b943966974f8fa98f68adb10b751e6073cfbb20ee5e7f"
+    }
+  }
+}
