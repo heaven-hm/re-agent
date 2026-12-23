@@ -14,6 +14,7 @@ import pytest
 
 from tests import declared_non_terminating
 from tests.emu import Emu
+from tests.entry_points import skip_reason as entry_point_skip_reason
 from tests.generic_sweep import blocked_pairs, recorded_blocked_pairs, seed_arguments
 # Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
 # than the portable one CI can always run.
