@@ -706,24 +706,32 @@ def parse_src_signature(path: Path):
     txt = path.read_text()
     inc = txt.find("#include ")
     if inc < 0:
-        return None
+        return None, "no #include line, so the declaration region cannot be located"
     code_lines = txt[inc:].splitlines()
     while code_lines and (not code_lines[0].strip() or code_lines[0].lstrip().startswith("#")):
         code_lines.pop(0)
     code = "\n".join(code_lines).strip()
     brace = code.find("\n{")
     if brace < 0:
-        return None
+        return None, "no declaration followed by a body brace"
     head = code[:brace].strip()
     # IGI-RE signature adapters place a local raw-implementation prototype
     # before the public typed definition.  Take the last top-level declaration
     # before the body so the wrapper is parsed as the function signature.
     decl_end = head.rfind(";")
     def_line = head[decl_end + 1:].strip() if decl_end >= 0 else head
+    # A calling-convention marker is a property of the retail function, declared once in
+    # `symbols/symbols.tsv`, so a generated body that repeats it must not make the file unparsed.
+    # Tolerating and discarding the token here keeps the convention in one place and keeps the
+    # declaration regex from meeting a keyword it does not describe.
+    def_line = re.sub(r"^(?:__stdcall|__cdecl|WINAPI|APIENTRY|CALLBACK)\s+", "", def_line)
     body = code[brace + 1 :]
     m = re.match(r"^(?P<ret>.+?)\s+(?P<name>[A-Za-z_]\w*)\s*\((?P<params>.*)\)$", def_line)
     if not m:
-        return None
+        # The declaration is everything after the last ';' before the body, so prose above the
+        # signature (a comment, an extern) lands in it and the file silently drops out of the
+        # dispatch table. Say which declaration was read rather than leaving the file unnamed.
+        return None, f"declaration line {def_line[:120]!r} is not a C function signature"
     ret_type = m.group("ret").strip()
     name = m.group("name")
     pstr = m.group("params").strip()
@@ -733,7 +741,7 @@ def parse_src_signature(path: Path):
             item = item.strip()
             nm = re.search(r"([A-Za-z_]\w*)\s*$", item)
             if not nm:
-                return None
+                return None, f"parameter {item!r} declares no name"
             params.append((item[: nm.start()].strip(), nm.group(1)))
     return txt, inc, def_line, ret_type, name, params, body
 
@@ -910,14 +918,32 @@ def main() -> int:
     parsed_by_path = {}
     addr_re = re.compile(r"decompiled function ([0-9A-F]{8})")
 
+    parse_failures: dict[Path, str] = {}
+
+    def best_effort_name(path: Path) -> str:
+        """The name a file claims for itself, even when it cannot be parsed.
+
+        A rejected record that names no function is invisible to every report keyed by function, which
+        is how a file can leave the dispatch table silently. The header comment names the function, and
+        the file stem is the fallback, so the record always names something a reader can search for.
+        """
+        header = path.read_text(errors="replace")[:2000]
+        match = re.search(r"^\s*Name\s*:\s*([A-Za-z_]\w*)", header, re.M)
+        return match.group(1) if match else path.stem
+
     for p in all_src_files:
         txt = p.read_text()
         am = addr_re.search(txt)
         if not am:
+            parse_failures[p] = "no 'decompiled function <address>' marker in the file header"
             continue
         addr = int(am.group(1), 16)
         parsed = parse_src_signature(p)
+        if isinstance(parsed, tuple) and parsed and parsed[0] is None:
+            parse_failures[p] = str(parsed[1])
+            continue
         if not parsed:
+            parse_failures[p] = "the signature could not be read"
             continue
         _, _, def_line, ret_type, name, params, body = parsed
         # Generated entry hooks are not part of the recovered body.  Strip an
@@ -1055,7 +1081,12 @@ def main() -> int:
     for p in all_src_files:
         info = parsed_by_path.get(p)
         if not info:
-            reject(p, "parse", "unparsed-source", {"detail": "no decompiled address or C signature"})
+            detail = parse_failures.get(p, "no decompiled address or C signature")
+            name = best_effort_name(p)
+            reject(p, "parse", "unparsed-source", {"detail": detail, "name": name})
+            # Name the record: without a `function`, a rejected file is invisible to every report
+            # keyed by function, and the native leaves the dispatch table saying nothing.
+            records[p]["function"] = name
             continue
         addr, ret_type, name, params, body, txt = info
         rec = get_record(p)
@@ -1372,6 +1403,45 @@ def main() -> int:
     (gen_dir / "src_native_rejections.json").write_text(
         json.dumps(json_safe(rejection_report), indent=2) + "\n"
     )
+
+    # Accounting, so a file cannot leave the dispatch table silently. Every source file is either
+    # dispatched (a hook is generated for it) or rejected with a named record; a file in neither set
+    # has stopped running with nothing to say why, which is how two bridge cycles were lost.
+    rejected_paths = {rec["source_file"] for rec in rejection_records}
+    named_records = [rec for rec in rejection_records if rec.get("function")]
+    dispatched_paths = {path.relative_to(root).as_posix() for path in active_files}
+    unaccounted = sorted(
+        path.relative_to(root).as_posix()
+        for path in all_src_files
+        if path.relative_to(root).as_posix() not in rejected_paths
+        and path.relative_to(root).as_posix() not in dispatched_paths
+    )
+    unnamed = sorted(rec["source_file"] for rec in rejection_records if not rec.get("function"))
+    rejection_report["accounting"] = {
+        "source_files": len(all_src_files),
+        "dispatched": len(dispatched_paths),
+        "rejected": len(rejected_paths),
+        "left_with_no_recorded_reason": unaccounted,
+        "records_with_no_function_name": unnamed,
+    }
+    (gen_dir / "src_native_rejections.json").write_text(
+        json.dumps(json_safe(rejection_report), indent=2) + "\n"
+    )
+    if unaccounted or unnamed:
+        message = []
+        if unaccounted:
+            message.append(
+                f"{len(unaccounted)} source file(s) are neither dispatched nor rejected: "
+                + ", ".join(unaccounted[:10])
+            )
+        if unnamed:
+            message.append(
+                f"{len(unnamed)} rejection record(s) name no function: " + ", ".join(unnamed[:10])
+            )
+        raise SystemExit(
+            "gen_src_bridge: " + "; ".join(message) + ". A native that leaves the dispatch table must "
+            "leave a record naming it and the reason."
+        )
 
     coverage = {
         "total_source_files": len(all_src_files),
