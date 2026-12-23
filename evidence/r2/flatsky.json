@@ -1,0 +1,73 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x0051EA10": {
+   "addr": "0x0051EA10",
+   "blocks": [
+    {
+     "addr": "0x0051EA10",
+     "bytes": 225,
+     "last": "ret",
+     "n_instr": 56,
+     "succ": []
+    }
+   ],
+   "body_sha256": "bdaba17a0f83409fe0cdbfaccf187e0d94b83c73570c19a10e0b55d704e0a9e8",
+   "calls": [
+    "0x0051EA4B",
+    "0x0051EA6B"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "flatsky",
+   "n_instr": 56,
+   "size": 225,
+   "symbol": "FlatSky_Create"
+  },
+  "0x0051EB00": {
+   "addr": "0x0051EB00",
+   "blocks": [
+    {
+     "addr": "0x0051EB00",
+     "bytes": 34,
+     "last": "ret",
+     "n_instr": 13,
+     "succ": []
+    }
+   ],
+   "body_sha256": "57e2b609a2dcf016f8f546f01b69b28020847ee1c495fba26c0f827228fc1923",
+   "calls": [
+    "0x0051EB0C",
+    "0x0051EB18"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "flatsky",
+   "n_instr": 13,
+   "size": 34,
+   "symbol": "FlatSky_Delete"
+  },
+  "0x0051EB30": {
+   "addr": "0x0051EB30",
+   "blocks": [
+    {
+     "addr": "0x0051EB30",
+     "bytes": 13,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "body_sha256": "0418f1f26ae22be427b182722f786014080eb5ce9c99e84180d6089090146b9e",
+   "calls": [],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "flatsky",
+   "n_instr": 4,
+   "size": 13,
+   "symbol": "FlatSky_GetParams"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "flatsky",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

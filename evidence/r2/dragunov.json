@@ -1,0 +1,31 @@
+{
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "functions": {
+  "0x004733E0": {
+   "addr": "0x004733E0",
+   "blocks": [
+    {
+     "addr": "0x004733E0",
+     "bytes": 14,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "body_sha256": "24b5b7682adfd277427838c032fe3839dd2fec0f907950a7d49faf6903749ba3",
+   "calls": [
+    "0x004733E7"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "module": "dragunov",
+   "n_instr": 5,
+   "size": 14,
+   "symbol": "Dragunov_Close"
+  }
+ },
+ "generated_by": "tools/gen_r2_evidence.py",
+ "module": "dragunov",
+ "schema": 1,
+ "tool": "radare2",
+ "tool_version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+}

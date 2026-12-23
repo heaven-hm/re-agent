@@ -1,0 +1,10137 @@
+{
+ "below": [
+  {
+   "addr": "0x0046DC40",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 11,
+    "calls": 6,
+    "cond": 2,
+    "out_degree": [
+     0,
+     9,
+     2
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "body-richer",
+   "module": "addammo",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6129,
+    "cond": 1.0,
+    "out_degree": 0.4318,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 5,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.418,
+   "symbol": "AddAmmo_Run"
+  },
+  {
+   "addr": "0x0046DCB0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     0,
+     5,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "addammo",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5579,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4395,
+   "symbol": "AddAmmo_Changed"
+  },
+  {
+   "addr": "0x00451080",
+   "c11": {
+    "back_edges": 8,
+    "blocks": 26,
+    "calls": 7,
+    "cond": 14,
+    "out_degree": [
+     3,
+     9,
+     14
+    ],
+    "ret": 3,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "ai",
+   "parts": {
+    "back_edges": 0.6309,
+    "blocks": 0.7022,
+    "cond": 0.7737,
+    "out_degree": 0.7967,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 3,
+    "blocks": 14,
+    "calls": 6,
+    "cond": 9,
+    "out_degree": [
+     3,
+     2,
+     9
+    ],
+    "ret": 3,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6629,
+   "symbol": "AITarget_Add"
+  },
+  {
+   "addr": "0x00488200",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "ai",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "GuardGenerator_Changed"
+  },
+  {
+   "addr": "0x005092E0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 10,
+    "calls": 6,
+    "cond": 2,
+    "out_degree": [
+     0,
+     8,
+     2
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "ai",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6958,
+    "cond": 1.0,
+    "out_degree": 0.6,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 5,
+    "cond": 2,
+    "out_degree": [
+     1,
+     2,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4639,
+   "symbol": "AIGraph_AllocRoutes"
+  },
+  {
+   "addr": "0x005093B0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "ai",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "AIGraph_OnAlloc"
+  },
+  {
+   "addr": "0x0044C2C0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 5,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     0,
+     3,
+     2
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "shape-differs",
+   "module": "ambientarea",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.6667,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5482,
+   "symbol": "AmbientArea_Create"
+  },
+  {
+   "addr": "0x004D2C30",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 10,
+    "calls": 7,
+    "cond": 1,
+    "out_degree": [
+     1,
+     8,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "anim",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5781,
+    "cond": 1.0,
+    "out_degree": 0.5333,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 3,
+    "calls": 6,
+    "cond": 1,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6745,
+   "symbol": "BoneObj_Init"
+  },
+  {
+   "addr": "0x004D5080",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "anim",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "BoneObj_AnimFreeCB"
+  },
+  {
+   "addr": "0x004D63F0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "anim",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "BoneObj_FadeFreeCB"
+  },
+  {
+   "addr": "0x004D96F0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "anim",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4934,
+   "symbol": "BoneDynCubeObj_Deinit"
+  },
+  {
+   "addr": "0x004F3A00",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 6,
+    "calls": 3,
+    "cond": 2,
+    "out_degree": [
+     1,
+     3,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "anim",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.5253,
+    "cond": 0.0,
+    "out_degree": 0.1667,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4563,
+   "symbol": "AnimTask_Create"
+  },
+  {
+   "addr": "0x004F3EF0",
+   "c11": {
+    "back_edges": 8,
+    "blocks": 19,
+    "calls": 6,
+    "cond": 10,
+    "out_degree": [
+     1,
+     8,
+     10
+    ],
+    "ret": 1,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "anim",
+   "parts": {
+    "back_edges": 0.5579,
+    "blocks": 0.6667,
+    "cond": 0.7541,
+    "out_degree": 0.6901,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 2,
+    "blocks": 9,
+    "calls": 2,
+    "cond": 6,
+    "out_degree": [
+     2,
+     1,
+     6
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5928,
+   "symbol": "AnimTask_Seek"
+  },
+  {
+   "addr": "0x0051B4F0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 10,
+    "calls": 3,
+    "cond": 2,
+    "out_degree": [
+     1,
+     7,
+     2
+    ],
+    "ret": 1,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "anim",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6958,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 4,
+    "cond": 2,
+    "out_degree": [
+     2,
+     1,
+     2
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.665,
+   "symbol": "AnimSound_Fire"
+  },
+  {
+   "addr": "0x0052A180",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     0,
+     3,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "anim",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8838,
+    "cond": 0.7737,
+    "out_degree": 0.65,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     1,
+     2,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5732,
+   "symbol": "AnimCam_Run"
+  },
+  {
+   "addr": "0x004BAFD0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 8,
+    "calls": 5,
+    "cond": 1,
+    "out_degree": [
+     1,
+     6,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "asm",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6309,
+    "cond": 1.0,
+    "out_degree": 0.5833,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 4,
+    "cond": 1,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5952,
+   "symbol": "Asm_AddLabelRef"
+  },
+  {
+   "addr": "0x004713C0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 8,
+    "calls": 6,
+    "cond": 0,
+    "out_degree": [
+     0,
+     8,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "camera",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.4796,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 6,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4199,
+   "symbol": "BinocularOverlay_Delete"
+  },
+  {
+   "addr": "0x004E8090",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 8,
+    "calls": 5,
+    "cond": 1,
+    "out_degree": [
+     0,
+     7,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "body-richer",
+   "module": "camera",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6309,
+    "cond": 1.0,
+    "out_degree": 0.4583,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 4,
+    "cond": 1,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4265,
+   "symbol": "Viewport_Delete"
+  },
+  {
+   "addr": "0x00520E80",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     1,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "shape-differs",
+   "module": "camera",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5856,
+    "cond": 0.0,
+    "out_degree": 0.5714,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 7,
+    "calls": 0,
+    "cond": 3,
+    "out_degree": [
+     1,
+     3,
+     3
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6321,
+   "symbol": "LensflareItem_Changed"
+  },
+  {
+   "addr": "0x00520F50",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 11,
+    "calls": 3,
+    "cond": 4,
+    "out_degree": [
+     3,
+     4,
+     4
+    ],
+    "ret": 3,
+    "uncond": 1
+   },
+   "class": "shape-differs",
+   "module": "camera",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.8281,
+    "cond": 0.8838,
+    "out_degree": 0.7386,
+    "ret": 0.8281,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 8,
+    "calls": 3,
+    "cond": 5,
+    "out_degree": [
+     2,
+     1,
+     5
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6188,
+   "symbol": "Lensflare_Changed"
+  },
+  {
+   "addr": "0x004B7470",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 5,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     2,
+     2,
+     1
+    ],
+    "ret": 2,
+    "uncond": 1
+   },
+   "class": "shape-differs",
+   "module": "chunk",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.8838,
+    "cond": 0.7737,
+    "out_degree": 0.6,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 0,
+    "cond": 2,
+    "out_degree": [
+     2,
+     0,
+     2
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6157,
+   "symbol": "Chunk_Next"
+  },
+  {
+   "addr": "0x00405850",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 11,
+    "calls": 8,
+    "cond": 1,
+    "out_degree": [
+     0,
+     10,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "body-richer",
+   "module": "config",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.5579,
+    "cond": 1.0,
+    "out_degree": 0.0909,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 10,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.3531,
+   "symbol": "Config_Read"
+  },
+  {
+   "addr": "0x00406340",
+   "c11": {
+    "back_edges": 3,
+    "blocks": 16,
+    "calls": 5,
+    "cond": 6,
+    "out_degree": [
+     3,
+     7,
+     6
+    ],
+    "ret": 3,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "core",
+   "parts": {
+    "back_edges": 0.6667,
+    "blocks": 0.6478,
+    "cond": 0.8047,
+    "out_degree": 0.8036,
+    "ret": 0.6667,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 7,
+    "calls": 4,
+    "cond": 4,
+    "out_degree": [
+     1,
+     2,
+     4
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": true,
+    "x87-compare": true
+   },
+   "score": 0.6101,
+   "symbol": "Profile_AdvanceMission"
+  },
+  {
+   "addr": "0x004082B0",
+   "c11": {
+    "back_edges": 4,
+    "blocks": 15,
+    "calls": 6,
+    "cond": 6,
+    "out_degree": [
+     1,
+     8,
+     6
+    ],
+    "ret": 1,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "core",
+   "parts": {
+    "back_edges": 0.6021,
+    "blocks": 0.7468,
+    "cond": 0.8047,
+    "out_degree": 0.9111,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 9,
+    "calls": 5,
+    "cond": 4,
+    "out_degree": [
+     1,
+     4,
+     4
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": true,
+    "x87-compare": true
+   },
+   "score": 0.6945,
+   "symbol": "GameMaterial_Close"
+  },
+  {
+   "addr": "0x00414FD0",
+   "c11": {
+    "back_edges": 5,
+    "blocks": 11,
+    "calls": 3,
+    "cond": 5,
+    "out_degree": [
+     2,
+     4,
+     5
+    ],
+    "ret": 2,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "core",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.8281,
+    "cond": 0.8999,
+    "out_degree": 0.6364,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 8,
+    "calls": 2,
+    "cond": 6,
+    "out_degree": [
+     2,
+     0,
+     6
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": true,
+    "x87-compare": true
+   },
+   "score": 0.6325,
+   "symbol": "Game_CheatKeyDown"
+  },
+  {
+   "addr": "0x00415020",
+   "c11": {
+    "back_edges": 6,
+    "blocks": 12,
+    "calls": 3,
+    "cond": 6,
+    "out_degree": [
+     2,
+     4,
+     6
+    ],
+    "ret": 2,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "core",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.8409,
+    "cond": 0.9121,
+    "out_degree": 0.6667,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 9,
+    "calls": 2,
+    "cond": 7,
+    "out_degree": [
+     2,
+     0,
+     7
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": true,
+    "x87-compare": true
+   },
+   "score": 0.6426,
+   "symbol": "Game_CheatKeyPressed"
+  },
+  {
+   "addr": "0x00415B10",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "core",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": true,
+    "x87-compare": true
+   },
+   "score": 0.4505,
+   "symbol": "Game_ParseLevelArg"
+  },
+  {
+   "addr": "0x0048F020",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 9,
+    "calls": 5,
+    "cond": 2,
+    "out_degree": [
+     1,
+     6,
+     2
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "core",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.5833,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 3,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": true,
+    "x87-compare": true
+   },
+   "score": 0.6042,
+   "symbol": "AppContext_Open"
+  },
+  {
+   "addr": "0x004B3320",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 10,
+    "calls": 1,
+    "cond": 5,
+    "out_degree": [
+     3,
+     2,
+     5
+    ],
+    "ret": 3,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "core",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6958,
+    "cond": 0.7737,
+    "out_degree": 0.8,
+    "ret": 0.8281,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 0,
+    "cond": 3,
+    "out_degree": [
+     2,
+     0,
+     3
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": true,
+    "x87-compare": true
+   },
+   "score": 0.5729,
+   "symbol": "Vec3d_IsZero"
+  },
+  {
+   "addr": "0x004B3360",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 11,
+    "calls": 1,
+    "cond": 5,
+    "out_degree": [
+     3,
+     3,
+     5
+    ],
+    "ret": 3,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "core",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 0.7737,
+    "out_degree": 0.7273,
+    "ret": 0.8281,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 0,
+    "cond": 3,
+    "out_degree": [
+     2,
+     0,
+     3
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": true,
+    "x87-compare": true
+   },
+   "score": 0.6547,
+   "symbol": "Vec3d_Equal"
+  },
+  {
+   "addr": "0x004F0E10",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 4,
+    "cond": 0,
+    "out_degree": [
+     0,
+     6,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "core",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5253,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": true,
+    "x87-compare": true
+   },
+   "score": 0.4313,
+   "symbol": "LevelLoad"
+  },
+  {
+   "addr": "0x004F1240",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 6,
+    "calls": 3,
+    "cond": 1,
+    "out_degree": [
+     1,
+     4,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "core",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7124,
+    "cond": 0.7737,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     1,
+     0,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": true,
+    "x87-compare": true
+   },
+   "score": 0.6328,
+   "symbol": "Level_CountTaskIds"
+  },
+  {
+   "addr": "0x004F4910",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     1,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "shape-differs",
+   "module": "cutscene",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 0.0,
+    "out_degree": 0.6,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 0,
+    "cond": 2,
+    "out_degree": [
+     2,
+     1,
+     2
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6227,
+   "symbol": "CutScene_GetKey"
+  },
+  {
+   "addr": "0x004F6500",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "cutscene",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "CutScene_ControlHandler"
+  },
+  {
+   "addr": "0x0048FA80",
+   "c11": {
+    "back_edges": 22,
+    "blocks": 56,
+    "calls": 1,
+    "cond": 29,
+    "out_degree": [
+     3,
+     24,
+     29
+    ],
+    "ret": 3,
+    "uncond": 23
+   },
+   "class": "shape-differs",
+   "module": "d3d",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.9643,
+    "cond": 1.0,
+    "out_degree": 0.5451,
+    "ret": 0.4037,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 59,
+    "calls": 0,
+    "cond": 29,
+    "out_degree": [
+     30,
+     0,
+     29
+    ],
+    "ret": 30,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5834,
+   "symbol": "DInput_GetErrorString"
+  },
+  {
+   "addr": "0x0052C580",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "discardterrain",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "DiscardTerrain_WorldRemove"
+  },
+  {
+   "addr": "0x004918F0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 7,
+    "calls": 3,
+    "cond": 1,
+    "out_degree": [
+     0,
+     6,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "body-richer",
+   "module": "display",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.4762,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 1,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5381,
+   "symbol": "Display_ErrorHandler"
+  },
+  {
+   "addr": "0x00491D70",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "display",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Display_DrawPrimitive"
+  },
+  {
+   "addr": "0x004F2B50",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 7,
+    "calls": 4,
+    "cond": 1,
+    "out_degree": [
+     1,
+     5,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "editrigidobj",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.619,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 3,
+    "cond": 1,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6095,
+   "symbol": "EditRigidObj_Delete"
+  },
+  {
+   "addr": "0x004E92B0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "fadeout",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4934,
+   "symbol": "FadeOut_FreeScene"
+  },
+  {
+   "addr": "0x00436950",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "RainEffect_Create"
+  },
+  {
+   "addr": "0x00437B90",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Smoke_Create"
+  },
+  {
+   "addr": "0x004A25E0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "BandFilter_Delete"
+  },
+  {
+   "addr": "0x004A28F0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     1,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8281,
+    "cond": 0.0,
+    "out_degree": 0.5,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 0,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6481,
+   "symbol": "BandFilter_NextCamera"
+  },
+  {
+   "addr": "0x004DA160",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "HazeLayer_Delete"
+  },
+  {
+   "addr": "0x004F72E0",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 9,
+    "calls": 4,
+    "cond": 3,
+    "out_degree": [
+     1,
+     5,
+     3
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "fx",
+   "parts": {
+    "back_edges": 0.7737,
+    "blocks": 0.7307,
+    "cond": 0.8281,
+    "out_degree": 0.6444,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 5,
+    "calls": 4,
+    "cond": 2,
+    "out_degree": [
+     2,
+     1,
+     2
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6384,
+   "symbol": "RainObj_DeleteHandler"
+  },
+  {
+   "addr": "0x004F8040",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 12,
+    "calls": 6,
+    "cond": 2,
+    "out_degree": [
+     1,
+     9,
+     2
+    ],
+    "ret": 1,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "fx",
+   "parts": {
+    "back_edges": 0.7737,
+    "blocks": 0.7406,
+    "cond": 0.8281,
+    "out_degree": 0.6786,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 7,
+    "calls": 4,
+    "cond": 3,
+    "out_degree": [
+     1,
+     3,
+     3
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6799,
+   "symbol": "RainObj_AllocDrops"
+  },
+  {
+   "addr": "0x00521040",
+   "c11": {
+    "back_edges": 4,
+    "blocks": 14,
+    "calls": 5,
+    "cond": 7,
+    "out_degree": [
+     1,
+     6,
+     7
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "fx",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.7737,
+    "cond": 0.7468,
+    "out_degree": 0.9444,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 9,
+    "calls": 4,
+    "cond": 4,
+    "out_degree": [
+     1,
+     4,
+     4
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6345,
+   "symbol": "Lightmap_FreeBuffers"
+  },
+  {
+   "addr": "0x00523900",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     0,
+     5,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5579,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4395,
+   "symbol": "LightmapTex_Free"
+  },
+  {
+   "addr": "0x0052D2B0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "fx",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "SkyDome_SetColors"
+  },
+  {
+   "addr": "0x0043EAA0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "genericphysicsobj",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "GenericPhysicsObj_Create"
+  },
+  {
+   "addr": "0x0044A1A0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "glassshatter",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "GlassShatter_Delete"
+  },
+  {
+   "addr": "0x005188C0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "graphnode",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "GraphNode_Run"
+  },
+  {
+   "addr": "0x004F9DF0",
+   "c11": {
+    "back_edges": 3,
+    "blocks": 13,
+    "calls": 5,
+    "cond": 5,
+    "out_degree": [
+     2,
+     6,
+     5
+    ],
+    "ret": 2,
+    "uncond": 1
+   },
+   "class": "shape-differs",
+   "module": "graphstream",
+   "parts": {
+    "back_edges": 0.6667,
+    "blocks": 0.7124,
+    "cond": 0.8838,
+    "out_degree": 0.6813,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 7,
+    "calls": 4,
+    "cond": 4,
+    "out_degree": [
+     2,
+     1,
+     4
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6737,
+   "symbol": "GraphStream_AddHandler"
+  },
+  {
+   "addr": "0x004A29A0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "handicamfilter",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "HandiCamFilter_Delete"
+  },
+  {
+   "addr": "0x00406B70",
+   "c11": {
+    "back_edges": 9,
+    "blocks": 27,
+    "calls": 1,
+    "cond": 19,
+    "out_degree": [
+     2,
+     6,
+     19
+    ],
+    "ret": 2,
+    "uncond": 5
+   },
+   "class": "retail-primitive",
+   "module": "human",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.4459,
+    "cond": 0.3758,
+    "out_degree": 0.5463,
+    "ret": 0.7737,
+    "uncond": 0.5579
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 0,
+    "cond": 1,
+    "out_degree": [
+     1,
+     2,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4683,
+   "symbol": "HumanAIConfigItem_Create"
+  },
+  {
+   "addr": "0x00406D10",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     0,
+     5,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "human",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5579,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4395,
+   "symbol": "HumanAIConfigItem_Update"
+  },
+  {
+   "addr": "0x0040CCC0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 15,
+    "calls": 12,
+    "cond": 1,
+    "out_degree": [
+     1,
+     13,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "human",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5,
+    "cond": 1.0,
+    "out_degree": 0.4667,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 12,
+    "cond": 1,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.645,
+   "symbol": "HumanPlayer_Use34Update"
+  },
+  {
+   "addr": "0x00413730",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "human",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "HumanPlayer_MapMarkerHandler"
+  },
+  {
+   "addr": "0x004508E0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 57,
+    "calls": 56,
+    "cond": 0,
+    "out_degree": [
+     1,
+     56,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "human",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.2916,
+    "cond": 1.0,
+    "out_degree": 0.0175,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 55,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6755,
+   "symbol": "HumanAI_UnregisterFunctions"
+  },
+  {
+   "addr": "0x00451050",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "human",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "HumanAI_FreeParam"
+  },
+  {
+   "addr": "0x0045DCB0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "human",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "HumanPlayerInput_CreateHandler"
+  },
+  {
+   "addr": "0x00463550",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "human",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Human_ClearPlatform"
+  },
+  {
+   "addr": "0x00463640",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 8,
+    "calls": 3,
+    "cond": 2,
+    "out_degree": [
+     2,
+     4,
+     2
+    ],
+    "ret": 2,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "human",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.85,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     1,
+     2,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.637,
+   "symbol": "Human_SetGround"
+  },
+  {
+   "addr": "0x004828D0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 13,
+    "calls": 4,
+    "cond": 3,
+    "out_degree": [
+     2,
+     8,
+     3
+    ],
+    "ret": 2,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "human",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.7124,
+    "cond": 1.0,
+    "out_degree": 0.5275,
+    "ret": 0.8281,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 7,
+    "calls": 5,
+    "cond": 3,
+    "out_degree": [
+     3,
+     1,
+     3
+    ],
+    "ret": 3,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5814,
+   "symbol": "HumanCamera_ControlListInput"
+  },
+  {
+   "addr": "0x0048EFE0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     2,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "human",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 0.0,
+    "out_degree": 0.3333,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6661,
+   "symbol": "HumanAI_InPose"
+  },
+  {
+   "addr": "0x00415450",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 8,
+    "calls": 2,
+    "cond": 3,
+    "out_degree": [
+     1,
+     4,
+     3
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "shape-differs",
+   "module": "introscreen",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.7737,
+    "cond": 0.8281,
+    "out_degree": 0.9,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     1,
+     2,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6441,
+   "symbol": "IntroScreen_Delete"
+  },
+  {
+   "addr": "0x00490190",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     1,
+     2,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "shape-differs",
+   "module": "keyboard",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6374,
+    "cond": 1.0,
+    "out_degree": 0.35,
+    "ret": 0.4628,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 10,
+    "calls": 0,
+    "cond": 1,
+    "out_degree": [
+     9,
+     0,
+     1
+    ],
+    "ret": 9,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4813,
+   "symbol": "Keyboard_VKToDIK"
+  },
+  {
+   "addr": "0x0048A730",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 7,
+    "calls": 2,
+    "cond": 3,
+    "out_degree": [
+     1,
+     3,
+     3
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "body-simpler",
+   "module": "keys",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.5896,
+    "cond": 0.6667,
+    "out_degree": 0.4929,
+    "ret": 0.416,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 20,
+    "calls": 12,
+    "cond": 7,
+    "out_degree": [
+     13,
+     1,
+     6
+    ],
+    "ret": 13,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4171,
+   "symbol": "Keys_WndProc"
+  },
+  {
+   "addr": "0x004406D0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     0,
+     5,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "ladder",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5579,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4395,
+   "symbol": "Ladder_DrawIcon"
+  },
+  {
+   "addr": "0x004B0D10",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "mem",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "Mem_Free"
+  },
+  {
+   "addr": "0x00418520",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 9,
+    "calls": 5,
+    "cond": 1,
+    "out_degree": [
+     0,
+     8,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 0.7737,
+    "out_degree": 0.4444,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 4,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4719,
+   "symbol": "MenuManager_PlayMusic"
+  },
+  {
+   "addr": "0x004187F0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 5,
+    "calls": 2,
+    "cond": 1,
+    "out_degree": [
+     0,
+     4,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.5333,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4282,
+   "symbol": "MenuManager_CollectItems"
+  },
+  {
+   "addr": "0x00418D70",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "MenuManager_Free"
+  },
+  {
+   "addr": "0x00419210",
+   "c11": {
+    "back_edges": 3,
+    "blocks": 17,
+    "calls": 9,
+    "cond": 5,
+    "out_degree": [
+     1,
+     11,
+     5
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6309,
+    "cond": 0.8999,
+    "out_degree": 0.6387,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 7,
+    "calls": 8,
+    "cond": 6,
+    "out_degree": [
+     1,
+     2,
+     4
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5835,
+   "symbol": "MenuLoader_Changed"
+  },
+  {
+   "addr": "0x0041AD20",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 7,
+    "calls": 4,
+    "cond": 1,
+    "out_degree": [
+     0,
+     6,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6667,
+    "cond": 0.7737,
+    "out_degree": 0.4762,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 3,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.3928,
+   "symbol": "TextBox_Delete"
+  },
+  {
+   "addr": "0x0041B500",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "PictureBox_Delete"
+  },
+  {
+   "addr": "0x004205F0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 8,
+    "calls": 5,
+    "cond": 1,
+    "out_degree": [
+     0,
+     7,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6309,
+    "cond": 0.7737,
+    "out_degree": 0.4583,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 4,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.3812,
+   "symbol": "MenuTextConditional_Delete"
+  },
+  {
+   "addr": "0x00420F00",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 6,
+    "calls": 3,
+    "cond": 1,
+    "out_degree": [
+     0,
+     5,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.7124,
+    "cond": 0.7737,
+    "out_degree": 0.5,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4078,
+   "symbol": "MenuText_Delete"
+  },
+  {
+   "addr": "0x004241C0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     1,
+     3,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.4,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6695,
+   "symbol": "MenuWindow_Create"
+  },
+  {
+   "addr": "0x00466F60",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     1,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8281,
+    "cond": 0.0,
+    "out_degree": 0.5,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 0,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6481,
+   "symbol": "ComputerLimit_Get"
+  },
+  {
+   "addr": "0x00467590",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     1,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8281,
+    "cond": 0.0,
+    "out_degree": 0.5,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 0,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6481,
+   "symbol": "ComputerObjective_Get"
+  },
+  {
+   "addr": "0x00468B00",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 10,
+    "calls": 2,
+    "cond": 3,
+    "out_degree": [
+     1,
+     6,
+     3
+    ],
+    "ret": 1,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7541,
+    "cond": 0.8614,
+    "out_degree": 0.5667,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 3,
+    "cond": 4,
+    "out_degree": [
+     2,
+     1,
+     3
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6619,
+   "symbol": "ComputerLog_OnTab"
+  },
+  {
+   "addr": "0x00468B30",
+   "c11": {
+    "back_edges": 4,
+    "blocks": 14,
+    "calls": 2,
+    "cond": 8,
+    "out_degree": [
+     2,
+     4,
+     8
+    ],
+    "ret": 2,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.8614,
+    "cond": 0.9294,
+    "out_degree": 0.8052,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 11,
+    "calls": 1,
+    "cond": 9,
+    "out_degree": [
+     2,
+     1,
+     8
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.672,
+   "symbol": "ComputerLog_OnScroll"
+  },
+  {
+   "addr": "0x00469030",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 10,
+    "calls": 2,
+    "cond": 3,
+    "out_degree": [
+     1,
+     6,
+     3
+    ],
+    "ret": 1,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7541,
+    "cond": 0.8614,
+    "out_degree": 0.5667,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 3,
+    "cond": 4,
+    "out_degree": [
+     2,
+     1,
+     3
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6619,
+   "symbol": "ComputerObjectives_OnTab"
+  },
+  {
+   "addr": "0x00469660",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 12,
+    "calls": 3,
+    "cond": 3,
+    "out_degree": [
+     1,
+     8,
+     3
+    ],
+    "ret": 1,
+    "uncond": 5
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.7406,
+    "cond": 0.7737,
+    "out_degree": 0.619,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 7,
+    "calls": 3,
+    "cond": 5,
+    "out_degree": [
+     2,
+     2,
+     3
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5488,
+   "symbol": "ComputerMap_OnStatus"
+  },
+  {
+   "addr": "0x00469D70",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 10,
+    "calls": 2,
+    "cond": 3,
+    "out_degree": [
+     1,
+     6,
+     3
+    ],
+    "ret": 1,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7541,
+    "cond": 0.8614,
+    "out_degree": 0.5667,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 3,
+    "cond": 4,
+    "out_degree": [
+     2,
+     1,
+     3
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6619,
+   "symbol": "ComputerMap_OnTab"
+  },
+  {
+   "addr": "0x0046B880",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4934,
+   "symbol": "ComputerTextItem_Delete"
+  },
+  {
+   "addr": "0x00485B20",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 5,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     0,
+     3,
+     2
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.6667,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 3,
+    "calls": 0,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5934,
+   "symbol": "StatusMessageScreen_Create"
+  },
+  {
+   "addr": "0x00485FB0",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 9,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     1,
+     6,
+     2
+    ],
+    "ret": 1,
+    "uncond": 4
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.7307,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 0.6667,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 3,
+    "cond": 2,
+    "out_degree": [
+     3,
+     0,
+     2
+    ],
+    "ret": 3,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5327,
+   "symbol": "StatusMessageScreen_GetFont"
+  },
+  {
+   "addr": "0x00486010",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "StatusMessageScreen_Delete"
+  },
+  {
+   "addr": "0x004B6E30",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     0,
+     5,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5579,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4395,
+   "symbol": "Text_Delete"
+  },
+  {
+   "addr": "0x004B6E60",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Text_Draw"
+  },
+  {
+   "addr": "0x004B6F30",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "Text_Free"
+  },
+  {
+   "addr": "0x004E7660",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 7,
+    "calls": 3,
+    "cond": 1,
+    "out_degree": [
+     0,
+     6,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 0.7737,
+    "out_degree": 0.4762,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4928,
+   "symbol": "TextWin_Free"
+  },
+  {
+   "addr": "0x00504DC0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "menu",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "MenuItemTask_AddToList"
+  },
+  {
+   "addr": "0x0048FED0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     1,
+     2,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6374,
+    "cond": 0.7737,
+    "out_degree": 0.45,
+    "ret": 0.4796,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 10,
+    "calls": 0,
+    "cond": 2,
+    "out_degree": [
+     8,
+     1,
+     1
+    ],
+    "ret": 8,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.4535,
+   "symbol": "Mouse_WinProcCB"
+  },
+  {
+   "addr": "0x00492BE0",
+   "c11": {
+    "back_edges": 19,
+    "blocks": 40,
+    "calls": 1,
+    "cond": 27,
+    "out_degree": [
+     3,
+     10,
+     27
+    ],
+    "ret": 3,
+    "uncond": 9
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.4866,
+    "cond": 0.8281,
+    "out_degree": 0.1886,
+    "ret": 0.2742,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 176,
+    "calls": 0,
+    "cond": 20,
+    "out_degree": [
+     156,
+     0,
+     20
+    ],
+    "ret": 156,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.3567,
+   "symbol": "DDraw_GetErrorString"
+  },
+  {
+   "addr": "0x004978E0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Primitive_Unregister"
+  },
+  {
+   "addr": "0x00499FF0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     1,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8281,
+    "cond": 0.0,
+    "out_degree": 0.5,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 0,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.6481,
+   "symbol": "Float_Log2"
+  },
+  {
+   "addr": "0x004B12F0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 14,
+    "calls": 7,
+    "cond": 3,
+    "out_degree": [
+     3,
+     8,
+     3
+    ],
+    "ret": 3,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.688,
+    "cond": 0.7737,
+    "out_degree": 0.7143,
+    "ret": 0.8281,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 7,
+    "calls": 2,
+    "cond": 5,
+    "out_degree": [
+     2,
+     2,
+     3
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.6581,
+   "symbol": "Alias_Set"
+  },
+  {
+   "addr": "0x004B13A0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 8,
+    "calls": 2,
+    "cond": 4,
+    "out_degree": [
+     2,
+     2,
+     4
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 0.7737,
+    "blocks": 0.7583,
+    "cond": 0.6374,
+    "out_degree": 0.9038,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 2,
+    "blocks": 13,
+    "calls": 0,
+    "cond": 10,
+    "out_degree": [
+     2,
+     4,
+     7
+    ],
+    "ret": 2,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.68,
+   "symbol": "Alias_Remove"
+  },
+  {
+   "addr": "0x004B1FF0",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 19,
+    "calls": 8,
+    "cond": 7,
+    "out_degree": [
+     3,
+     9,
+     7
+    ],
+    "ret": 3,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 0.7737,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.6374,
+    "ret": 0.8281,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 9,
+    "calls": 6,
+    "cond": 7,
+    "out_degree": [
+     2,
+     1,
+     6
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.6639,
+   "symbol": "TexRes_Count"
+  },
+  {
+   "addr": "0x004B7D50",
+   "c11": {
+    "back_edges": 4,
+    "blocks": 13,
+    "calls": 4,
+    "cond": 5,
+    "out_degree": [
+     0,
+     8,
+     5
+    ],
+    "ret": 0,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 0.6021,
+    "blocks": 0.7583,
+    "cond": 0.8999,
+    "out_degree": 0.6346,
+    "ret": 0.0,
+    "uncond": 0.6667
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 8,
+    "calls": 4,
+    "cond": 6,
+    "out_degree": [
+     1,
+     2,
+     5
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.625,
+   "symbol": "Palette_Load"
+  },
+  {
+   "addr": "0x004E09C0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.4934,
+   "symbol": "Shadow_Delete"
+  },
+  {
+   "addr": "0x004E9360",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "FadeOutStart_Draw"
+  },
+  {
+   "addr": "0x004E93A0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "FadeOutStart_Delete"
+  },
+  {
+   "addr": "0x004E93B0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     2,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 0.0,
+    "out_degree": 0.5714,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 7,
+    "calls": 1,
+    "cond": 6,
+    "out_degree": [
+     1,
+     3,
+     3
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.6524,
+   "symbol": "FadeOutEnd_Draw"
+  },
+  {
+   "addr": "0x004F9C50",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 8,
+    "calls": 6,
+    "cond": 0,
+    "out_degree": [
+     0,
+     8,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.4796,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 6,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.4199,
+   "symbol": "GraphLink_Free"
+  },
+  {
+   "addr": "0x005177F0",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 12,
+    "calls": 6,
+    "cond": 3,
+    "out_degree": [
+     0,
+     9,
+     3
+    ],
+    "ret": 0,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 0.7737,
+    "blocks": 0.642,
+    "cond": 0.8614,
+    "out_degree": 0.45,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 5,
+    "calls": 4,
+    "cond": 4,
+    "out_degree": [
+     1,
+     1,
+     3
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.4776,
+   "symbol": "TexSet_Free"
+  },
+  {
+   "addr": "0x0052B1C0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.4934,
+   "symbol": "EditHazeLayer_Delete"
+  },
+  {
+   "addr": "0x00531250",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 2,
+    "cond": 1,
+    "out_degree": [
+     0,
+     5,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7124,
+    "cond": 0.7737,
+    "out_degree": 0.5,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": true,
+    "x87-compare": false
+   },
+   "score": 0.5078,
+   "symbol": "PointLightObj_Delete"
+  },
+  {
+   "addr": "0x004CF790",
+   "c11": {
+    "back_edges": 3,
+    "blocks": 16,
+    "calls": 8,
+    "cond": 4,
+    "out_degree": [
+     2,
+     10,
+     4
+    ],
+    "ret": 2,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "modelfile",
+   "parts": {
+    "back_edges": 0.6667,
+    "blocks": 0.6478,
+    "cond": 0.8838,
+    "out_degree": 0.6607,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 7,
+    "calls": 5,
+    "cond": 5,
+    "out_degree": [
+     2,
+     2,
+     3
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6545,
+   "symbol": "ModelFile_LoadTextures"
+  },
+  {
+   "addr": "0x004CF9D0",
+   "c11": {
+    "back_edges": 11,
+    "blocks": 50,
+    "calls": 21,
+    "cond": 19,
+    "out_degree": [
+     0,
+     31,
+     19
+    ],
+    "ret": 0,
+    "uncond": 10
+   },
+   "class": "retail-primitive",
+   "module": "modelfile",
+   "parts": {
+    "back_edges": 0.72,
+    "blocks": 0.6855,
+    "cond": 0.8409,
+    "out_degree": 0.6877,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 6,
+    "blocks": 26,
+    "calls": 15,
+    "cond": 25,
+    "out_degree": [
+     1,
+     8,
+     17
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5147,
+   "symbol": "ModelFile_Free"
+  },
+  {
+   "addr": "0x00490530",
+   "c11": {
+    "back_edges": 4,
+    "blocks": 12,
+    "calls": 3,
+    "cond": 5,
+    "out_degree": [
+     2,
+     5,
+     5
+    ],
+    "ret": 2,
+    "uncond": 2
+   },
+   "class": "shape-differs",
+   "module": "movie",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.7904,
+    "cond": 0.8999,
+    "out_degree": 0.7083,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 8,
+    "calls": 2,
+    "cond": 6,
+    "out_degree": [
+     2,
+     1,
+     5
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6338,
+   "symbol": "Movie_WinProcCB"
+  },
+  {
+   "addr": "0x00452C10",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 7,
+    "calls": 3,
+    "cond": 1,
+    "out_degree": [
+     1,
+     5,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "nodegrid",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 0.7737,
+    "out_degree": 0.619,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 3,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6643,
+   "symbol": "NodeGrid_Release"
+  },
+  {
+   "addr": "0x0043AB50",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "object",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "MineField_Create"
+  },
+  {
+   "addr": "0x0043AD20",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "object",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4934,
+   "symbol": "MineField_Delete"
+  },
+  {
+   "addr": "0x00448510",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "object",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "GenericTBA_DrawIcon"
+  },
+  {
+   "addr": "0x004C67E0",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 8,
+    "calls": 1,
+    "cond": 4,
+    "out_degree": [
+     2,
+     2,
+     4
+    ],
+    "ret": 2,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "object",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.9217,
+    "cond": 1.0,
+    "out_degree": 0.8214,
+    "ret": 0.8281,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 7,
+    "calls": 0,
+    "cond": 4,
+    "out_degree": [
+     3,
+     1,
+     3
+    ],
+    "ret": 3,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6779,
+   "symbol": "DynCube_CellSize"
+  },
+  {
+   "addr": "0x004D11C0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 7,
+    "calls": 4,
+    "cond": 1,
+    "out_degree": [
+     1,
+     5,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "object",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 0.7737,
+    "out_degree": 0.619,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 3,
+    "calls": 3,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6643,
+   "symbol": "QCube_Reset"
+  },
+  {
+   "addr": "0x004D1220",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 7,
+    "calls": 4,
+    "cond": 1,
+    "out_degree": [
+     1,
+     5,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "object",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 0.7737,
+    "out_degree": 0.619,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 3,
+    "calls": 3,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6643,
+   "symbol": "QCube_Clear"
+  },
+  {
+   "addr": "0x004DDFF0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 10,
+    "calls": 4,
+    "cond": 3,
+    "out_degree": [
+     1,
+     6,
+     3
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "object",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6958,
+    "cond": 0.8614,
+    "out_degree": 0.8,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 4,
+    "cond": 4,
+    "out_degree": [
+     1,
+     2,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6162,
+   "symbol": "SectorObject_Delete"
+  },
+  {
+   "addr": "0x00453680",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 10,
+    "calls": 5,
+    "cond": 2,
+    "out_degree": [
+     2,
+     6,
+     2
+    ],
+    "ret": 2,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "patrolpath",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6958,
+    "cond": 0.7307,
+    "out_degree": 0.8,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 4,
+    "cond": 4,
+    "out_degree": [
+     1,
+     2,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5561,
+   "symbol": "PatrolPath_Changed"
+  },
+  {
+   "addr": "0x00453490",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     0,
+     4,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "shape-differs",
+   "module": "patrolpathcommand",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8838,
+    "cond": 0.6667,
+    "out_degree": 0.45,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 1,
+    "cond": 3,
+    "out_degree": [
+     1,
+     1,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5218,
+   "symbol": "PatrolPathCommand_Changed"
+  },
+  {
+   "addr": "0x004CFBB0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "physics",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "CollMesh_Free"
+  },
+  {
+   "addr": "0x004FB290",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "body-richer",
+   "module": "physics",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7307,
+    "cond": 0.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 0.7737
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6987,
+   "symbol": "PhysicsObj_CreateHandler"
+  },
+  {
+   "addr": "0x004FB2A0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "body-richer",
+   "module": "physics",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7307,
+    "cond": 0.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 0.7737
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6987,
+   "symbol": "PhysicsObj_DeleteHandler"
+  },
+  {
+   "addr": "0x004FB2B0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "body-richer",
+   "module": "physics",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7307,
+    "cond": 0.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 0.7737
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6987,
+   "symbol": "PhysicsObj_RunHandler"
+  },
+  {
+   "addr": "0x004FB980",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "physics",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "PhysicsObj_Free"
+  },
+  {
+   "addr": "0x004018E0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "qtask",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "TaskEvent_Free2"
+  },
+  {
+   "addr": "0x00401CC0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 7,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     2,
+     3,
+     2
+    ],
+    "ret": 2,
+    "uncond": 1
+   },
+   "class": "shape-differs",
+   "module": "qtask",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8281,
+    "cond": 0.7307,
+    "out_degree": 0.6857,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 5,
+    "calls": 1,
+    "cond": 4,
+    "out_degree": [
+     1,
+     1,
+     3
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6721,
+   "symbol": "Task_FindAncestor"
+  },
+  {
+   "addr": "0x004BC950",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "body-richer",
+   "module": "qtask",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7307,
+    "cond": 0.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 0.7737
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6987,
+   "symbol": "Qvm_OpNotImplemented"
+  },
+  {
+   "addr": "0x004BD380",
+   "c11": {
+    "back_edges": 4,
+    "blocks": 11,
+    "calls": 4,
+    "cond": 5,
+    "out_degree": [
+     0,
+     6,
+     5
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "body-richer",
+   "module": "qtask",
+   "parts": {
+    "back_edges": 0.6021,
+    "blocks": 0.6667,
+    "cond": 0.8838,
+    "out_degree": 0.6545,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 5,
+    "calls": 3,
+    "cond": 4,
+    "out_degree": [
+     1,
+     1,
+     3
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5018,
+   "symbol": "Qvm_Free"
+  },
+  {
+   "addr": "0x004C1830",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "qtask",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "QTaskList_Free"
+  },
+  {
+   "addr": "0x004F0C90",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "qtask",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "TaskNote_Free"
+  },
+  {
+   "addr": "0x004F1180",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     2,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "shape-differs",
+   "module": "qtask",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 0.0,
+    "out_degree": 0.3333,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6661,
+   "symbol": "TaskNote_GetText"
+  },
+  {
+   "addr": "0x0043F6E0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Wire_DrawIcon"
+  },
+  {
+   "addr": "0x00497970",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4934,
+   "symbol": "TransContext_DrawPrim"
+  },
+  {
+   "addr": "0x0049A350",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 8,
+    "calls": 2,
+    "cond": 3,
+    "out_degree": [
+     1,
+     4,
+     3
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.7737,
+    "cond": 0.8614,
+    "out_degree": 0.9,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 2,
+    "cond": 4,
+    "out_degree": [
+     1,
+     2,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6507,
+   "symbol": "PolyList_Delete"
+  },
+  {
+   "addr": "0x0049B430",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 8,
+    "calls": 3,
+    "cond": 2,
+    "out_degree": [
+     2,
+     4,
+     2
+    ],
+    "ret": 2,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.7737,
+    "cond": 0.7307,
+    "out_degree": 0.85,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 2,
+    "cond": 4,
+    "out_degree": [
+     1,
+     2,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5831,
+   "symbol": "MeshBatch_Add"
+  },
+  {
+   "addr": "0x004B0FD0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "RenderMode_Push"
+  },
+  {
+   "addr": "0x004B66A0",
+   "c11": {
+    "back_edges": 3,
+    "blocks": 15,
+    "calls": 8,
+    "cond": 4,
+    "out_degree": [
+     1,
+     10,
+     4
+    ],
+    "ret": 1,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 0.6667,
+    "blocks": 0.7872,
+    "cond": 0.6667,
+    "out_degree": 0.7333,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 10,
+    "calls": 5,
+    "cond": 9,
+    "out_degree": [
+     1,
+     4,
+     5
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6568,
+   "symbol": "Sprite_Free"
+  },
+  {
+   "addr": "0x004B6D60",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     1,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8281,
+    "cond": 0.0,
+    "out_degree": 0.5,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 0,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6481,
+   "symbol": "Sprite_SetFixed"
+  },
+  {
+   "addr": "0x004B7000",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 7,
+    "calls": 4,
+    "cond": 1,
+    "out_degree": [
+     1,
+     5,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.2857,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 3,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5256,
+   "symbol": "Sprite_New"
+  },
+  {
+   "addr": "0x004B7030",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "Sprite_Delete"
+  },
+  {
+   "addr": "0x004B76D0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "Grid_Free"
+  },
+  {
+   "addr": "0x004D0D10",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 1,
+    "cond": 3,
+    "out_degree": [
+     2,
+     1,
+     3
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5253,
+    "cond": 0.0,
+    "out_degree": 0.3333,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 0,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5474,
+   "symbol": "ModelLod_GetAttachCount"
+  },
+  {
+   "addr": "0x004EDC00",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 9,
+    "calls": 5,
+    "cond": 1,
+    "out_degree": [
+     2,
+     6,
+     1
+    ],
+    "ret": 2,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 0.7737,
+    "out_degree": 0.6667,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 5,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6213,
+   "symbol": "ModelLODSettingsContainer_Create"
+  },
+  {
+   "addr": "0x004EE540",
+   "c11": {
+    "back_edges": 9,
+    "blocks": 16,
+    "calls": 1,
+    "cond": 11,
+    "out_degree": [
+     1,
+     4,
+     11
+    ],
+    "ret": 1,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.9257,
+    "cond": 0.7737,
+    "out_degree": 0.9653,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 18,
+    "calls": 0,
+    "cond": 17,
+    "out_degree": [
+     1,
+     4,
+     13
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.681,
+   "symbol": "ScreenGrab_Run"
+  },
+  {
+   "addr": "0x0050EDA0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     0,
+     5,
+     1
+    ],
+    "ret": 0,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "render",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7124,
+    "cond": 1.0,
+    "out_degree": 0.1667,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5031,
+   "symbol": "OffscreenBufferSprite_Draw"
+  },
+  {
+   "addr": "0x004B0690",
+   "c11": {
+    "back_edges": 4,
+    "blocks": 10,
+    "calls": 1,
+    "cond": 5,
+    "out_degree": [
+     2,
+     3,
+     5
+    ],
+    "ret": 2,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.8736,
+    "cond": 0.8999,
+    "out_degree": 0.825,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 8,
+    "calls": 0,
+    "cond": 6,
+    "out_degree": [
+     2,
+     1,
+     5
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6721,
+   "symbol": "Regex_Push"
+  },
+  {
+   "addr": "0x004B80A0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Script_RemoveSymbol"
+  },
+  {
+   "addr": "0x004B83D0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 8,
+    "calls": 4,
+    "cond": 1,
+    "out_degree": [
+     0,
+     7,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6309,
+    "cond": 1.0,
+    "out_degree": 0.125,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 4,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4765,
+   "symbol": "Script_Free"
+  },
+  {
+   "addr": "0x004B8920",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Script_UnregisterSymbol"
+  },
+  {
+   "addr": "0x004B8980",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 7,
+    "calls": 2,
+    "cond": 1,
+    "out_degree": [
+     0,
+     6,
+     1
+    ],
+    "ret": 0,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7468,
+    "cond": 0.7737,
+    "out_degree": 0.6429,
+    "ret": 0.0,
+    "uncond": 0.6667
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     1,
+     2,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6379,
+   "symbol": "Script_PushWarningLevel"
+  },
+  {
+   "addr": "0x004B8A20",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     0,
+     5,
+     1
+    ],
+    "ret": 0,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7124,
+    "cond": 1.0,
+    "out_degree": 0.1667,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5031,
+   "symbol": "Script_GetArgInt"
+  },
+  {
+   "addr": "0x004B8A80",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     0,
+     5,
+     1
+    ],
+    "ret": 0,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7124,
+    "cond": 1.0,
+    "out_degree": 0.1667,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5031,
+   "symbol": "Script_GetArgString"
+  },
+  {
+   "addr": "0x004BA340",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     1,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7307,
+    "cond": 0.0,
+    "out_degree": 0.5,
+    "ret": 0.6667,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 0,
+    "cond": 1,
+    "out_degree": [
+     3,
+     0,
+     1
+    ],
+    "ret": 3,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6077,
+   "symbol": "Expr_IsUnary"
+  },
+  {
+   "addr": "0x004BA380",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     1,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7307,
+    "cond": 0.0,
+    "out_degree": 0.5,
+    "ret": 0.6667,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 0,
+    "cond": 1,
+    "out_degree": [
+     3,
+     0,
+     1
+    ],
+    "ret": 3,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6077,
+   "symbol": "Expr_IsLeftAssoc"
+  },
+  {
+   "addr": "0x004BA3D0",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 6,
+    "calls": 2,
+    "cond": 1,
+    "out_degree": [
+     0,
+     5,
+     1
+    ],
+    "ret": 0,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.7737,
+    "blocks": 0.5691,
+    "cond": 0.7737,
+    "out_degree": 0.1579,
+    "ret": 0.0,
+    "uncond": 0.6667
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 19,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     16,
+     2,
+     1
+    ],
+    "ret": 16,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4981,
+   "symbol": "Expr_Precedence"
+  },
+  {
+   "addr": "0x004BADA0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "Script_FreeRefBlock"
+  },
+  {
+   "addr": "0x004C03C0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     0,
+     5,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5579,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4395,
+   "symbol": "SymbolTable_Destroy"
+  },
+  {
+   "addr": "0x004EF990",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6021,
+    "cond": 0.0,
+    "out_degree": 0.25,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 0,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.488,
+   "symbol": "ParamGraphEnvelope_Copy"
+  },
+  {
+   "addr": "0x004EF9B0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6021,
+    "cond": 0.0,
+    "out_degree": 0.25,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 0,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.488,
+   "symbol": "ParamGraphEnvelope_Paste"
+  },
+  {
+   "addr": "0x004EFC90",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6021,
+    "cond": 0.0,
+    "out_degree": 0.25,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 0,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.488,
+   "symbol": "ParamReal32x9_Copy"
+  },
+  {
+   "addr": "0x004EFCB0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6021,
+    "cond": 0.0,
+    "out_degree": 0.25,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 0,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.488,
+   "symbol": "ParamReal32x9_Paste"
+  },
+  {
+   "addr": "0x004EFEE0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6021,
+    "cond": 0.0,
+    "out_degree": 0.25,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 0,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.488,
+   "symbol": "ParamQuat32_Copy"
+  },
+  {
+   "addr": "0x004EFF00",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6021,
+    "cond": 0.0,
+    "out_degree": 0.25,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 0,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.488,
+   "symbol": "ParamQuat32_Paste"
+  },
+  {
+   "addr": "0x004F0060",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6021,
+    "cond": 0.0,
+    "out_degree": 0.25,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 0,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.488,
+   "symbol": "ParamReal64x3_Copy"
+  },
+  {
+   "addr": "0x004F0080",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6021,
+    "cond": 0.0,
+    "out_degree": 0.25,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 0,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.488,
+   "symbol": "ParamReal64x3_Paste"
+  },
+  {
+   "addr": "0x004F0270",
+   "c11": {
+    "back_edges": 4,
+    "blocks": 15,
+    "calls": 1,
+    "cond": 10,
+    "out_degree": [
+     2,
+     3,
+     10
+    ],
+    "ret": 2,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.5,
+    "cond": 0.4485,
+    "out_degree": 0.4667,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 0,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4347,
+   "symbol": "ParamVarString_Copy"
+  },
+  {
+   "addr": "0x004F02B0",
+   "c11": {
+    "back_edges": 9,
+    "blocks": 28,
+    "calls": 4,
+    "cond": 15,
+    "out_degree": [
+     2,
+     11,
+     15
+    ],
+    "ret": 2,
+    "uncond": 7
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.4681,
+    "cond": 0.5438,
+    "out_degree": 0.8643,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 2,
+    "cond": 4,
+    "out_degree": [
+     1,
+     2,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4715,
+   "symbol": "ParamVarString_Paste"
+  },
+  {
+   "addr": "0x004F0320",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 8,
+    "calls": 1,
+    "cond": 3,
+    "out_degree": [
+     3,
+     2,
+     3
+    ],
+    "ret": 3,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6309,
+    "cond": 0.6667,
+    "out_degree": 0.7083,
+    "ret": 0.8281,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 0,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5215,
+   "symbol": "ParamVarString_Size"
+  },
+  {
+   "addr": "0x004F0380",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 6,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     2,
+     2,
+     2
+    ],
+    "ret": 2,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.5253,
+    "cond": 0.0,
+    "out_degree": 0.3333,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 0,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.2974,
+   "symbol": "ParamString_Size"
+  },
+  {
+   "addr": "0x004F03D0",
+   "c11": {
+    "back_edges": 4,
+    "blocks": 13,
+    "calls": 1,
+    "cond": 9,
+    "out_degree": [
+     1,
+     3,
+     9
+    ],
+    "ret": 1,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.416,
+    "cond": 0.0,
+    "out_degree": 0.0769,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 0,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.2655,
+   "symbol": "ParamString_Paste"
+  },
+  {
+   "addr": "0x004F1DB0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     0,
+     5,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "script",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5579,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4395,
+   "symbol": "ParamEnum_AddConstants"
+  },
+  {
+   "addr": "0x00425200",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 17,
+    "calls": 10,
+    "cond": 3,
+    "out_degree": [
+     3,
+     11,
+     3
+    ],
+    "ret": 3,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "sound",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6309,
+    "cond": 0.8614,
+    "out_degree": 0.4958,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 7,
+    "calls": 9,
+    "cond": 4,
+    "out_degree": [
+     3,
+     1,
+     3
+    ],
+    "ret": 3,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5544,
+   "symbol": "ConditionalSound_Play"
+  },
+  {
+   "addr": "0x004374D0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "EnvironmentSound_Changed"
+  },
+  {
+   "addr": "0x00495A90",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 9,
+    "calls": 6,
+    "cond": 1,
+    "out_degree": [
+     2,
+     6,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 4,
+    "cond": 2,
+    "out_degree": [
+     1,
+     2,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6625,
+   "symbol": "Sound_Shutdown"
+  },
+  {
+   "addr": "0x00496640",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "SoundList_Remove"
+  },
+  {
+   "addr": "0x00496D80",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 2,
+    "cond": 1,
+    "out_degree": [
+     1,
+     4,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7124,
+    "cond": 0.7737,
+    "out_degree": 0.6667,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6828,
+   "symbol": "Voice_ReadPcm"
+  },
+  {
+   "addr": "0x004E6030",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Sound_SetRate"
+  },
+  {
+   "addr": "0x004E6D60",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 6,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     1,
+     3,
+     2
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "sound",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.8999,
+    "cond": 0.7307,
+    "out_degree": 0.9,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 1,
+    "cond": 4,
+    "out_degree": [
+     1,
+     2,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6561,
+   "symbol": "SoundHandle_Play"
+  },
+  {
+   "addr": "0x004E8AA0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     2,
+     2,
+     2
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "sound",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.72,
+    "cond": 0.5352,
+    "out_degree": 0.7576,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 11,
+    "calls": 0,
+    "cond": 9,
+    "out_degree": [
+     1,
+     4,
+     6
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5167,
+   "symbol": "SoundDefSound_Find"
+  },
+  {
+   "addr": "0x004E9D30",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     2,
+     2,
+     2
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "sound",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.72,
+    "cond": 0.5352,
+    "out_degree": 0.7576,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 11,
+    "calls": 0,
+    "cond": 9,
+    "out_degree": [
+     1,
+     4,
+     6
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5167,
+   "symbol": "SoundDefTriggerOnce_Find"
+  },
+  {
+   "addr": "0x004EA880",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     0,
+     5,
+     1
+    ],
+    "ret": 0,
+    "uncond": 3
+   },
+   "class": "retail-primitive",
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7124,
+    "cond": 1.0,
+    "out_degree": 0.1667,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 2,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5031,
+   "symbol": "SoundDefGraph_Run"
+  },
+  {
+   "addr": "0x004EAB30",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 6,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     2,
+     2,
+     2
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "sound",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.72,
+    "cond": 0.5352,
+    "out_degree": 0.7576,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 11,
+    "calls": 0,
+    "cond": 9,
+    "out_degree": [
+     1,
+     4,
+     6
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5167,
+   "symbol": "SoundDefGraph_Find"
+  },
+  {
+   "addr": "0x004EABB0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     1,
+     2,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "sound",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6021,
+    "cond": 0.0,
+    "out_degree": 0.25,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 0,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.338,
+   "symbol": "SoundDef_SetPos"
+  },
+  {
+   "addr": "0x004EAC20",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     1,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "retail-primitive",
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.8281,
+    "cond": 0.0,
+    "out_degree": 0.5,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 0,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6481,
+   "symbol": "SoundDef_SetGlobal"
+  },
+  {
+   "addr": "0x00488780",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 13,
+    "calls": 7,
+    "cond": 3,
+    "out_degree": [
+     1,
+     9,
+     3
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "sublevel",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6207,
+    "cond": 0.8614,
+    "out_degree": 0.5077,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 7,
+    "cond": 4,
+    "out_degree": [
+     1,
+     1,
+     3
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.5536,
+   "symbol": "SubLevel_Load"
+  },
+  {
+   "addr": "0x00443DA0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "terminal",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Terminal_DrawIcon"
+  },
+  {
+   "addr": "0x004258C0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     1,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "shape-differs",
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7307,
+    "cond": 0.0,
+    "out_degree": 0.5,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 0,
+    "cond": 2,
+    "out_degree": [
+     2,
+     0,
+     2
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6237,
+   "symbol": "CarAI_IsMoveCmd"
+  },
+  {
+   "addr": "0x004258E0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     1,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "class": "shape-differs",
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7307,
+    "cond": 0.0,
+    "out_degree": 0.5,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 0,
+    "cond": 2,
+    "out_degree": [
+     2,
+     0,
+     2
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6237,
+   "symbol": "CarAI_IsStopCmd"
+  },
+  {
+   "addr": "0x00428270",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Missile_Init"
+  },
+  {
+   "addr": "0x0042B280",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Train_LoadState"
+  },
+  {
+   "addr": "0x004333F0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "Plane_Create"
+  },
+  {
+   "addr": "0x004F4160",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "body-richer",
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7307,
+    "cond": 0.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 0.7737
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6987,
+   "symbol": "Vehicle_CreateHandler"
+  },
+  {
+   "addr": "0x004F4170",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "body-richer",
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7307,
+    "cond": 0.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 0.7737
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6987,
+   "symbol": "Vehicle_DeleteHandler"
+  },
+  {
+   "addr": "0x004F4180",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "body-richer",
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7307,
+    "cond": 0.0,
+    "out_degree": 1.0,
+    "ret": 1.0,
+    "uncond": 0.7737
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 2,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     0,
+     2,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6987,
+   "symbol": "Vehicle_RunHandler"
+  },
+  {
+   "addr": "0x004F4640",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 4,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     0,
+     4,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 2,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4505,
+   "symbol": "Vehicle_Free"
+  },
+  {
+   "addr": "0x004CEC10",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 7,
+    "calls": 2,
+    "cond": 2,
+    "out_degree": [
+     1,
+     4,
+     2
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "virmodel",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.8281,
+    "cond": 0.8281,
+    "out_degree": 0.6286,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 2,
+    "cond": 3,
+    "out_degree": [
+     2,
+     1,
+     2
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.583,
+   "symbol": "VirModel_Find"
+  },
+  {
+   "addr": "0x00407BA0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "weapon",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "WeaponConfig_Create"
+  },
+  {
+   "addr": "0x00413BD0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 10,
+    "calls": 3,
+    "cond": 3,
+    "out_degree": [
+     3,
+     4,
+     3
+    ],
+    "ret": 3,
+    "uncond": 1
+   },
+   "class": "shape-differs",
+   "module": "weapon",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7541,
+    "cond": 0.7737,
+    "out_degree": 0.8,
+    "ret": 0.6667,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 6,
+    "calls": 2,
+    "cond": 5,
+    "out_degree": [
+     1,
+     2,
+     3
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6633,
+   "symbol": "WeaponType_Find"
+  },
+  {
+   "addr": "0x0046DEE0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "weapon",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Gunx2_Destroy"
+  },
+  {
+   "addr": "0x0046E7A0",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 9,
+    "calls": 6,
+    "cond": 1,
+    "out_degree": [
+     0,
+     8,
+     1
+    ],
+    "ret": 0,
+    "uncond": 2
+   },
+   "class": "body-richer",
+   "module": "weapon",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.6021,
+    "cond": 0.7737,
+    "out_degree": 0.4444,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 5,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.3719,
+   "symbol": "GunHolder_Destroy"
+  },
+  {
+   "addr": "0x00479C10",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "body-richer",
+   "module": "weapon",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Gun_RemoveFromWorldHandler"
+  },
+  {
+   "addr": "0x0047B170",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     1,
+     3,
+     1
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "shape-differs",
+   "module": "weapon",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.4,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 1,
+    "out_degree": [
+     2,
+     0,
+     1
+    ],
+    "ret": 2,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6695,
+   "symbol": "GunShot_Release"
+  },
+  {
+   "addr": "0x0047CD40",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 10,
+    "calls": 3,
+    "cond": 3,
+    "out_degree": [
+     3,
+     4,
+     3
+    ],
+    "ret": 3,
+    "uncond": 1
+   },
+   "class": "shape-differs",
+   "module": "weapon",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7541,
+    "cond": 0.7737,
+    "out_degree": 0.8,
+    "ret": 0.6667,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 6,
+    "calls": 2,
+    "cond": 5,
+    "out_degree": [
+     1,
+     2,
+     3
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6633,
+   "symbol": "AmmoType_Find"
+  },
+  {
+   "addr": "0x0047CD70",
+   "c11": {
+    "back_edges": 1,
+    "blocks": 10,
+    "calls": 3,
+    "cond": 3,
+    "out_degree": [
+     3,
+     4,
+     3
+    ],
+    "ret": 3,
+    "uncond": 1
+   },
+   "class": "shape-differs",
+   "module": "weapon",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7541,
+    "cond": 0.7737,
+    "out_degree": 0.8,
+    "ret": 0.6667,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 6,
+    "calls": 2,
+    "cond": 5,
+    "out_degree": [
+     1,
+     2,
+     3
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": false,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6633,
+   "symbol": "AmmoType_FindByCaliber"
+  },
+  {
+   "addr": "0x0043A5E0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "world",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "AlarmLight_Hit"
+  },
+  {
+   "addr": "0x00440230",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "world",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Fence_DrawIcon"
+  },
+  {
+   "addr": "0x004449A0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "world",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Cabinet_DrawIcon"
+  },
+  {
+   "addr": "0x00445820",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "world",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "Switch_DrawIcon"
+  },
+  {
+   "addr": "0x00446CE0",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "world",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 0.0,
+    "out_degree": 0.3333,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     1,
+     1,
+     1
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4,
+   "symbol": "Door_DrawIcon"
+  },
+  {
+   "addr": "0x00474F10",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     0,
+     3,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "world",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 1,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4667,
+   "symbol": "StationaryGun_Event6"
+  },
+  {
+   "addr": "0x004DE740",
+   "c11": {
+    "back_edges": 0,
+    "blocks": 5,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     0,
+     5,
+     0
+    ],
+    "ret": 0,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "world",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5579,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 1,
+    "calls": 3,
+    "cond": 0,
+    "out_degree": [
+     1,
+     0,
+     0
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.4395,
+   "symbol": "Sector_Delete"
+  },
+  {
+   "addr": "0x004F86E0",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 12,
+    "calls": 3,
+    "cond": 6,
+    "out_degree": [
+     1,
+     5,
+     6
+    ],
+    "ret": 1,
+    "uncond": 2
+   },
+   "class": "retail-primitive",
+   "module": "world",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.8409,
+    "cond": 0.8465,
+    "out_degree": 0.9167,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 9,
+    "calls": 2,
+    "cond": 8,
+    "out_degree": [
+     1,
+     3,
+     5
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.667,
+   "symbol": "TerrainLightMap_Delete"
+  },
+  {
+   "addr": "0x00504A90",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 8,
+    "calls": 3,
+    "cond": 3,
+    "out_degree": [
+     1,
+     4,
+     3
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "world",
+   "parts": {
+    "back_edges": 0.7737,
+    "blocks": 0.6309,
+    "cond": 0.8281,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 1,
+    "blocks": 3,
+    "calls": 1,
+    "cond": 2,
+    "out_degree": [
+     1,
+     0,
+     2
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6257,
+   "symbol": "AreaActivate_RemoveCriteria"
+  },
+  {
+   "addr": "0x00507340",
+   "c11": {
+    "back_edges": 2,
+    "blocks": 13,
+    "calls": 5,
+    "cond": 6,
+    "out_degree": [
+     1,
+     6,
+     6
+    ],
+    "ret": 1,
+    "uncond": 1
+   },
+   "class": "retail-primitive",
+   "module": "world",
+   "parts": {
+    "back_edges": 0.0,
+    "blocks": 0.8047,
+    "cond": 0.8465,
+    "out_degree": 0.8718,
+    "ret": 1.0,
+    "uncond": 0.0
+   },
+   "retail": {
+    "back_edges": 0,
+    "blocks": 9,
+    "calls": 2,
+    "cond": 8,
+    "out_degree": [
+     1,
+     3,
+     5
+    ],
+    "ret": 1,
+    "uncond": 0
+   },
+   "retail_idioms": {
+    "rep-string": true,
+    "x87-arithmetic": false,
+    "x87-compare": false
+   },
+   "score": 0.6512,
+   "symbol": "HeightMap_Delete"
+  }
+ ],
+ "classes": {
+  "body-richer": 43,
+  "body-simpler": 1,
+  "retail-primitive": 157,
+  "shape-differs": 19
+ },
+ "summary": {
+  "below": 220,
+  "compile_failed": 0,
+  "no_cfg": 0,
+  "no_retail": 0,
+  "scored": 1708
+ }
+}
