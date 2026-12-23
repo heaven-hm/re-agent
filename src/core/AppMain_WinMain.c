@@ -30,6 +30,8 @@
  */
 #include "core.h"
 
+#include <stdio.h>
+
 /* Buffer for the DirectX capability-missing message (the recovered
  * body's 1024-byte stack array; file scope so the src bridge safety
  * gate accepts the function). */
@@ -123,10 +125,17 @@ uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)
     localVar_464 = appMain_dxVersion;
     lpParam = 0;
     if (localVar_464 < 0x700) {
-      Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(directx_msg))),string_This_application_requires_Direct_00541e68,7);
+      /* 0x0048F702 calls 0x004A53B3, which is the CRT's formatted output builtin
+       * (`_output` over a dest buffer), and 0x004A53B3 is reserved/crt-or-reserved:
+       * it can never be an active native, so the host's own formatter is the boundary
+       * here. The format string is a guest address, so it is translated first. */
+      sprintf((char *)igi_ptr((uintptr_t)(directx_msg)),
+              (const char *)igi_ptr((uintptr_t)(string_This_application_requires_Direct_00541e68)), 7);
       MessageBoxA((HWND)0x0,directx_msg,(const char *)igi_ptr((uintptr_t)(string_Error_00541e60)),0x10);
       lpParam = ((void *)igi_ptr((uintptr_t)(1)));
-      Crt_ProcessExit(1);  /* 0x0048F71D push 1; the callee reads [esp+0xc] */
+      /* 0x0048F71D push 1; call 0x004A5AD5, also reserved/crt-or-reserved. The host
+       * boundary is the runtime's own exit path, the same one the retail chain reaches. */
+      ExitProcess(1);
     }
     hMenu = 0;
     windowHandle = 0;
