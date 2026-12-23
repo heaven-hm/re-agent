@@ -50,6 +50,11 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+try:  # pragma: no cover - exercised by every run
+    from tools import names_only as _names_only
+except Exception:  # pragma: no cover
+    _names_only = None
+
 # Reuse the established retail identity / discovery / hash validation.  The
 # pin itself is not redefined here (no invented hashes): it lives in tests/emu.py
 # and build_igi.sh and was verified against the real US retail IGI.EXE.
@@ -1626,6 +1631,28 @@ def dispatch_meta_names(root: Path) -> set[str]:
         return set()
 
 
+def names_only_paths(root: Path, base: str) -> tuple[set[str], dict]:
+    """Changed ``src/*.c`` files whose difference is a rename, and the counts behind that answer.
+
+    A rename cannot supply a dedicated test, a VERIFIED record or a golden vector, so treating it as a
+    changed native makes a cosmetic change harder to land than a behaviour change. The rule is PROJ-18's
+    specification: parameters and locals canonicalised by declaration position, ``#include`` lines
+    preserved, comments stripped, and string literals, character literals, globals, callees and types
+    never canonicalised. A file that cannot be parsed is behaviour-changed, because "I could not parse
+    it" is not "it must be cosmetic".
+    """
+    if _names_only is None:
+        return set(), {"error": "tools/names_only.py could not be imported"}
+    result = _names_only.classify(root, base)
+    evidence = {
+        "changed": len(result.changed),
+        "names_only": sorted(result.names_only),
+        "behaviour_changed": sorted(result.behaviour_changed),
+        "unparsable": sorted(result.unparsable),
+    }
+    return set(result.names_only), evidence
+
+
 def golden_coverage(root: Path) -> dict:
     """How many active natives can be replayed from a committed vector, and the register state.
 
@@ -1724,7 +1751,12 @@ def check_golden_vectors(root: Path, base_ref: str | None):
             parts = line.split("\t")
             if len(parts) >= 2 and parts[-1].strip().endswith(".c") and parts[-1].count("/") >= 2:
                 touched.append(Path(parts[-1].strip()).stem)
-    touched = sorted(set(touched) | set(activation.get("hooks") or []) | set(activation.get("audit") or []))
+    names_only_set, names_only_evidence = names_only_paths(root, _merge_base(root, base_ref))
+    evidence["names_only"] = names_only_evidence
+    touched = sorted(
+        name for name in set(touched) | set(activation.get("hooks") or []) | set(activation.get("audit") or [])
+        if not any(path.endswith(f"/{name}.c") and path in names_only_set for path in names_only_evidence.get("names_only") or [])
+    )
     evidence["touched"] = touched
 
     corpus = golden_vectors.load_vectors(root)
@@ -1893,6 +1925,8 @@ def check_native_safety(root: Path, base_ref: str | None):
             evidence=evidence,
         )
 
+    names_only_set, names_only_evidence = names_only_paths(root, base)
+    evidence["names_only"] = names_only_evidence
     changed: list[dict] = []
     for line in diff.stdout.splitlines():
         parts = line.split("\t")
@@ -1912,6 +1946,10 @@ def check_native_safety(root: Path, base_ref: str | None):
             except OSError:
                 continue
             if _code_body(old.stdout) == _code_body(new_text):
+                continue
+            if path in names_only_set:
+                # A rename changes no behaviour, so it needs no new test, record or vector. The file
+                # is listed by name in the evidence so a reviewer sees exactly what was waved through.
                 continue
         changed.append({"name": name, "path": path, "status": status})
 
@@ -1958,10 +1996,18 @@ def check_native_safety(root: Path, base_ref: str | None):
         )
 
     if not changed and not newly_active and not failures:
+        detail = f"no native was added, changed or newly activated against {base_ref}; nothing to guard"
+        if names_only_evidence.get("changed"):
+            named = ", ".join(names_only_evidence.get("names_only") or []) or "none"
+            detail = (
+                f"{names_only_evidence['changed']} changed / "
+                f"{len(names_only_evidence.get('names_only') or [])} names-only / "
+                f"{len(names_only_evidence.get('behaviour_changed') or [])} behaviour-changed"
+                f" / {len(names_only_evidence.get('unparsable') or [])} unparsable against {base_ref};"
+                f" nothing to guard. Names-only: {named}"
+            )
         return make_check(
-            "native_safety", title, PASS,
-            detail=f"no native was added, changed or newly activated against {base_ref}; nothing to guard",
-            evidence=evidence,
+            "native_safety", title, PASS, detail=detail, evidence=evidence,
         )
 
     index, _rel = load_evidence_index(root)
