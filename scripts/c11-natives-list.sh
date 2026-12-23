@@ -7,13 +7,17 @@ set -Eeuo pipefail
 # Output:
 #   scripts/c11-natives-report.md
 #
-# Inclusion:
+# Three different counts are reported and always labelled:
+#   - registered active natives (a property of the build),
+#   - executed this session and source-mapped (a property of the session),
+#   - registered but never entered this session (the session's unwalked paths).
+#
+# Inclusion in the per-function table:
 #   1. Address exists in active_src_files.txt.
 #   2. Runtime says hook_registered == true.
 #   3. Runtime says hook_entered > 0.
 #
 # No catalogue-only functions.
-# No unexecuted registered hooks.
 # No fabricated source paths or function names.
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -39,13 +43,19 @@ Usage:
   $(basename "$0") --report --game [GAME_DIRECTORY] --level LEVEL
 
 Options:
-  --report          Generate the Markdown report.
+  --report          Generate the Markdown report. Without --game this
+                    re-renders the runtime report already on disk.
   --game            Launch IGI in hybrid mode and collect runtime counters.
   --level LEVEL     Record the requested level (default: level14).
   -h, --help        Show help.
 
 Output:
   $OUTPUT
+
+Counts reported:
+  registered active natives      property of the build
+  executed this session          property of the session, subset of registered
+  registered but never entered   registered natives this session did not walk
 EOF
 }
 
@@ -153,6 +163,14 @@ fi
 [[ -s "$RUNTIME_REPORT" ]] ||
     die "Runtime report missing. Run with --report --game first."
 
+# The report either measures a game run made in this invocation or
+# re-renders the report already on disk. It must say which.
+if (( RUN_GAME )); then
+    REPORT_SOURCE="game"
+else
+    REPORT_SOURCE="rerender"
+fi
+
 # ----------------------------------------------------------------------
 # Build the report from actual runtime data and active source files.
 # ----------------------------------------------------------------------
@@ -162,9 +180,13 @@ python3 - \
     "$ACTIVE_FILES" \
     "$RUNTIME_REPORT" \
     "$OUTPUT" \
-    "$LEVEL" <<'PY'
+    "$LEVEL" \
+    "$REPORT_SOURCE" <<'PY'
 
+import collections
+import datetime
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -174,6 +196,7 @@ active_list = Path(sys.argv[2])
 runtime_path = Path(sys.argv[3])
 output_path = Path(sys.argv[4])
 level = sys.argv[5]
+measured_now = sys.argv[6] == "game"
 
 
 def fail(message):
@@ -261,28 +284,26 @@ if not isinstance(totals, dict):
 
 
 # ------------------------------------------------------------------
-# 3. Select only actually entered C11 functions.
+# 3. The registered set, and which of it this session executed.
 # ------------------------------------------------------------------
 
-rows_by_address = {}
-unmapped = []
+def hook_entries(function):
+    try:
+        return max(0, int(function.get("hook_entered", 0) or 0))
+    except (ValueError, TypeError):
+        return 0
+
+
+# Registered is a property of the build: every active hook in the
+# runtime inventory, whether or not this session walked it.
+registered = {}
 
 for function in runtime_functions:
 
     if not isinstance(function, dict):
         continue
 
-    # Must be a registered C11 hook.
     if function.get("hook_registered") is not True:
-        continue
-
-    try:
-        entered = int(function.get("hook_entered", 0))
-    except (ValueError, TypeError):
-        continue
-
-    # Registered is not the same as executed.
-    if entered <= 0:
         continue
 
     raw_address = str(function.get("address", "")).strip()
@@ -294,6 +315,33 @@ for function in runtime_functions:
         continue
 
     address = "0x" + raw_address.removeprefix("0x").upper()
+
+    registered[address] = function
+
+
+# Executed is a property of the session.
+executed = {
+    address
+    for address, function in registered.items()
+    if hook_entries(function) > 0
+}
+
+never_entered = sorted(
+    (address for address in registered if address not in executed),
+    key=lambda address: int(address, 16)
+)
+
+
+# ------------------------------------------------------------------
+# 4. Select only executed C11 functions with a source mapping.
+# ------------------------------------------------------------------
+
+rows_by_address = {}
+unmapped = []
+
+for address in sorted(executed, key=lambda item: int(item, 16)):
+
+    function = registered[address]
 
     # Require a real matching active source file.
     source = source_by_address.get(address)
@@ -315,7 +363,7 @@ for function in runtime_functions:
         "address": address,
         "source": source,
         "hook": hook,
-        "entered": entered,
+        "entered": hook_entries(function),
     }
 
 
@@ -325,9 +373,80 @@ rows = sorted(
     key=lambda item: int(item["address"], 16)
 )
 
+# Executed natives that no source file maps are counted, not hidden.
+unmapped_addresses = sorted(set(unmapped))
+
 
 # ------------------------------------------------------------------
-# 4. Generate Markdown.
+# 5. Per-module breakdown of the registered-but-never-entered set.
+# ------------------------------------------------------------------
+
+def module_of(function):
+    return str(function.get("module", "")).strip() or "(no module)"
+
+
+registered_by_module = collections.Counter(
+    module_of(function) for function in registered.values()
+)
+
+executed_by_module = collections.Counter(
+    module_of(registered[address]) for address in executed
+)
+
+never_entered_by_module = collections.Counter(
+    module_of(registered[address]) for address in never_entered
+)
+
+module_rows = sorted(
+    never_entered_by_module.items(),
+    key=lambda item: (-item[1], item[0])
+)
+
+# The runtime's own totals must agree with the array they summarise;
+# a disagreement is reported rather than silently dropped.
+totals_disagreement = []
+
+for key, derived in (
+    ("active_functions_registered", len(registered)),
+    ("active_functions_executed", len(executed)),
+):
+    reported = totals.get(key)
+
+    if isinstance(reported, int) and reported != derived:
+        totals_disagreement.append(
+            f"`totals.{key}` reports {reported}, "
+            f"`active_functions` yields {derived}"
+        )
+
+try:
+    collected_at = datetime.datetime.fromtimestamp(
+        os.stat(runtime_path).st_mtime,
+        datetime.timezone.utc
+    ).strftime("%Y-%m-%d %H:%M UTC")
+except OSError:
+    collected_at = "unknown"
+
+if measured_now:
+    source_line = (
+        "Measured by the game run in this invocation, which wrote the "
+        "runtime report above."
+    )
+else:
+    source_line = (
+        f"Re-rendered from the runtime report already on disk; no game "
+        f"run happened in this invocation. These numbers are the "
+        f"previous session's measurement, collected {collected_at}."
+    )
+
+subset_sentence = (
+    "Executed is a subset of registered: the difference is the code "
+    "paths this session did not walk (menu, cutscene, vehicle, other "
+    "levels), not natives that are missing or broken."
+)
+
+
+# ------------------------------------------------------------------
+# 6. Generate Markdown.
 # ------------------------------------------------------------------
 
 lines = [
@@ -339,12 +458,72 @@ lines = [
     f"- Requested level metadata: `{level}`",
     f"- Runtime report: `{runtime_path}`",
     "",
+    source_line,
+    "",
+    "## Session execution coverage against the registered set",
+    "",
+    "| Measure | Count |",
+    "|---|---|",
+    f"| Registered active natives (this build) | {len(registered)} |",
+    f"| Executed this session, source-mapped | {len(rows)} |",
+    f"| Registered but never entered this session | "
+    f"{len(never_entered)} |",
+]
+
+if unmapped_addresses:
+    lines.append(
+        f"| Executed this session, no source mapping (excluded) | "
+        f"{len(unmapped_addresses)} |"
+    )
+
+lines.extend([
+    "",
+    subset_sentence,
+    "",
+    "### Runtime counters",
+    "",
+    f"- Hook entries: {totals.get('hook_entered', 0)}",
+    f"- Successful native returns: {totals.get('returned_ok', 0)}",
+    f"- Guest fallbacks: {totals.get('guest_fallback_invoked', 0)}",
+    f"- Native failures: {totals.get('native_failed', 0)}",
+    f"- Differential mismatches: {totals.get('differential_mismatch', 0)}",
+    "",
+])
+
+if totals_disagreement:
+    lines.extend([
+        "#### Totals vs. per-function disagreement",
+        "",
+    ])
+
+    for item in totals_disagreement:
+        lines.append(f"- {item}")
+
+    lines.append("")
+
+lines.extend([
+    "### Registered but never entered, by module",
+    "",
+    "| Module | Never entered | Registered | Executed |",
+    "|---|---|---|---|",
+])
+
+for module, never in module_rows:
+    lines.append(
+        f"| `{module}` "
+        f"| {never} "
+        f"| {registered_by_module[module]} "
+        f"| {executed_by_module.get(module, 0)} |"
+    )
+
+lines.extend([
+    "",
     "Only registered C11 functions with actual runtime hook entry "
-    "are included.",
+    "are included in the table below.",
     "",
     "| Name | Address | Source | Hook |",
     "|---|---|---|---|",
-]
+])
 
 for row in rows:
 
@@ -367,23 +546,17 @@ lines.extend([
     "",
     "---",
     "",
-    "## Total C11 verified natives executed",
+    "## Total C11 natives executed this session and source-mapped",
     "",
     f"**{len(rows)}**",
     "",
     "This is the unique function count after filtering for "
     "`hook_registered = true`, `hook_entered > 0`, and a matching "
-    "active C11 source file.",
+    "active C11 source file: the \"executed this session, "
+    "source-mapped\" row above. It is not the "
+    f"{len(registered)} registered active natives of this build.",
     "",
-    "### Runtime counters",
-    "",
-    f"- Active functions executed (runtime): "
-    f"{totals.get('active_functions_executed', 0)}",
-    f"- Hook entries: {totals.get('hook_entered', 0)}",
-    f"- Successful native returns: {totals.get('returned_ok', 0)}",
-    f"- Guest fallbacks: {totals.get('guest_fallback_invoked', 0)}",
-    f"- Native failures: {totals.get('native_failed', 0)}",
-    f"- Differential mismatches: {totals.get('differential_mismatch', 0)}",
+    subset_sentence,
     "",
 ])
 
@@ -411,7 +584,28 @@ output_path.write_text(
 print()
 print("C11 native report generated.")
 print(f"Output: {output_path}")
-print(f"Executed C11 functions with source mapping: {len(rows)}")
+print(f"Runtime report: {runtime_path}")
+
+if measured_now:
+    print("Source: fresh measurement from the game run in this invocation")
+else:
+    print("Source: re-rendered from the runtime report already on disk")
+    print("        (no game run in this invocation)")
+    print(f"        collected: {collected_at}")
+
+print()
+print(f"Registered active natives:             {len(registered)}")
+print(f"Executed this session (source-mapped): {len(rows)}")
+print(f"Registered but never entered:          {len(never_entered)}")
+
+if unmapped_addresses:
+    print(
+        f"Executed but excluded (no source mapping): "
+        f"{len(unmapped_addresses)}"
+    )
+
+print()
+print(subset_sentence)
 print(f"Unmapped executed addresses: {len(set(unmapped))}")
 print()
 
