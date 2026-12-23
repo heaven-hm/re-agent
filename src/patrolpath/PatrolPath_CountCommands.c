@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPath_CountCommands
  * Module    : patrolpath
- * Signature : int PatrolPath_CountCommands(PatrolPath * patrolPath)
+ * Signature : int PatrolPath_CountCommands(PatrolPath * patrol_path)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "patrolpath.h"
 
-int PatrolPath_CountCommands(PatrolPath * patrolPath)
+int PatrolPath_CountCommands(PatrolPath * patrol_path)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(patrolPath));
-  int32_t intValue1;
-  int32_t * ptrVal2;
+  int32_t path_address = (int32_t)igi_guest_addr((const void *)(patrol_path));
+  int32_t command_count;
+  int32_t * command_node;
 
-  ptrVal2 = (int32_t *)(-(uint32_t)(**(int32_t **)(param + 8) != 0) & (uint32_t)*(int32_t **)(param + 8));
-  intValue1 = 0;
+  command_node = (int32_t *)(-(uint32_t)(**(int32_t **)(path_address + 8) != 0) & (uint32_t)*(int32_t **)(path_address + 8));
+  command_count = 0;
   while( true ) {
-    if (ptrVal2 == (int32_t *)0x0) {
-      return (int)(intValue1);
+    if (command_node == (int32_t *)0x0) {
+      return (int)(command_count);
     }
-    ptrVal2 = (int32_t *)*ptrVal2;
-    intValue1 = intValue1 + 1;
-    if (ptrVal2 == (int32_t *)0x0) break;
-    if (*ptrVal2 == 0) {
-      return (int)(intValue1);
+    command_node = (int32_t *)*command_node;
+    command_count = command_count + 1;
+    if (command_node == (int32_t *)0x0) break;
+    if (*command_node == 0) {
+      return (int)(command_count);
     }
   }
-  return (int)(intValue1);
+  return (int)(command_count);
 
 }
