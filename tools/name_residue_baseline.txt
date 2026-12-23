@@ -16,7 +16,7 @@ cutscene	800
 d3d	2626
 datetime	0
 deathzone	125
-device	123
+device	0
 discardterrain	146
 discardterrainarea	354
 display	485
