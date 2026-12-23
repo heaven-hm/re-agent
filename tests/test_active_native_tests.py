@@ -84,6 +84,10 @@ def test_ceiling_matches_the_measured_count():
         f"the register says {ceiling} untested active natives but {len(residual)} are measured; "
         "a ceiling is a measurement, so it moves with the tree"
     )
+    assert ceiling == len(rows), (
+        f"the register declares a ceiling of {ceiling} beside {len(rows)} debt row(s); the ceiling "
+        "governs the rows, so the two are the same number"
+    )
     assert set(residual) == set(rows), (
         f"unregistered: {sorted(set(residual) - set(rows))[:10]}; "
         f"stale rows: {sorted(set(rows) - set(residual))[:10]}"
