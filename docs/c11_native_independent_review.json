@@ -15,7 +15,8 @@
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1406,
   "BLOCKED": 0,
-  "NOT_REVIEWED": 0
+  "NOT_REVIEWED": 0,
+  "ENTRY_POINT_BLOCKED": 1
  },
  "summary_faults": {
   "BLOCKED": 186
@@ -185767,6 +185768,50 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "AppMain_WinMain",
+   "address": "0x0048F530",
+   "module": "core",
+   "source": "src/core/AppMain_WinMain.c",
+   "signature": "",
+   "return_type": "",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AppMain_WinMain.py (4 cases) + tests/test_x87_pair_appmain_winmain.py (46 cases)"
+   ],
+   "ledger": null,
+   "status": "ENTRY_POINT_BLOCKED",
+   "verification_scope": "PART (a), measured: the isolated x87 pair, 46 cases, retail bytes executed in Unicorn under control words 0x0E7F (truncation, the mode in force) and 0x027F (nearest), compared against an independent model of both modes. PART (b), reviewed at instruction level: the FPU self-check (9 instructions, expects -1 not -2), the message loop at 0x0048F841 (39 instructions: PeekMessageA(PM_NOREMOVE), GetMessageA whose zero return carries msg.wParam out, TranslateMessage, DispatchMessageA, exit to teardown on the quit flag) and the teardown at 0x0048F8A7 (17 instructions ending in ret 0x10 at 0x0048F8DE). COVERED SHARE: 65 of 263 instructions = 24.7%. NOT COVERED: the 185-instruction setup path (70.3%), and the 6-instruction self-check failure path at 0x0048F8E1.",
+   "integration_status": "PART (c), measured and negative in the honest direction. At head 5aff88298 with the row landed, mode=native dispatches AppMain_WinMain to the C11 body, the body runs, registers the window class, and advances to AppContext_SetActive @ 0x0048F140, where it is REFUSED at safety/uses-CodePointer: the entry does not boot under strict native. Retail at 0x0048F140 is 8b 44 24 04 mov eax,[esp+4]; 0f be c8 movsx ecx,al; 89 0d fc 8b 5c 00 mov [0x005C8BFC],ecx; 8b 0d 18 8c 5c 00 mov ecx,[0x005C8C18]; 85 c9 test ecx,ecx; 74 0d je 0x0048F164; 8b 15 1c 8c 5c 00 mov edx,[0x005C8C1C]; 52 push edx; 50 push eax; ff d1 call ecx; 83 c4 08 add esp,8; c3 ret - a guarded indirect call through the global at 0x005C8C18 with its context at 0x005C8C1C, so the refusal is retail's own shape and not a decompiler artefact; and because the guard at 0x0048F155 is not taken at boot (that global is still null), the native is refused for a construct this path does not execute at all. The next increment is therefore an adapter that models the guest code pointer, not a body edit. An earlier head, e35d093be, refused the function outright at abi/uses-x87 (0x0048F7F5 fld, bytes d9442410), so the row landed between those two heads.",
+   "precedent": "For a function that cannot be called in isolation, transcription plus isolated instruction evidence is BLOCKED, never VERIFIED; the end-to-end observation is integration status, and a failed boot with a named fault is a valid record of progress and an invalid claim of verification. UNBLOCK CONDITION: Game_DataSymbolLoad verified and active, then the caller's argument convention checked against the retail instruction at the call site - after which the setup path can be compared region by region and the boot re-run.",
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "f35913c15",
+    "reviewed_at": "",
+    "test_node": "tests/native/test_AppMain_WinMain.py (4 cases) + tests/test_x87_pair_appmain_winmain.py (46 cases)",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Capstone over the US retail image (SHA-256 dea34892...) reads 263 instructions from 0x0048F530 to the ret 0x10 at 0x0048F8DE. A full census finds exactly two x87 opcodes in the function: 0048f7f5 d9 44 24 10 fld dword [esp+0x10] and 0048f7f9 df 7c 24 50 fistp qword [esp+0x50]. The control word is set eight instructions earlier at 0x0048F7A5 by call 0x00498460, which is 9b wait; d9 3d c4 5b 6e 00 fnstcw [0x006E5BC4]; 66 81 0d c4 5b 6e 00 00 0c or word [0x006E5BC4],0xC00; d9 2d fldcw [0x006E5BC4]; ret. 0xC00 is exactly the two RC bits, so from a default 0x027F the control word in force at the pair is 0x0E7F, i.e. truncation, and the pair therefore computes -1 for the -1.75 stored at 0x0048F7E5 as 0xbfe00000. The expected value at 0x0048F7ED is 0xffffffff, and 0x0048F805 cmp / 0x0048F807 jne sends a mismatch to Error_Show at 0x004AF7B0 and then jmp $. The old body's hardcoded -2 is the round-to-nearest answer to a check retail performs under truncation.",
+    "fixture_provenance": "Two harnesses, neither of which mocks the implementation under test. (1) tests/test_x87_pair_appmain_winmain.py reads the pair's bytes out of the retail image through pefile, asserts they equal d9442410df7c2450, and executes exactly those bytes in Unicorn with a chosen control word: 22 values (0.0, -0.0, +/-1, +/-12345, +/-0.5, +/-1.5, -1.75, -2.5, 3.5, the four values straddling .5 by 2e-7, +/-(1e-40) float32 subnormals, 9.223372e18 out of int64 range, +/-1e18) under both 0x0E7F truncation and 0x027F round-to-nearest, each compared against an independent model (math.trunc; round-half-to-even) and the out-of-range case checked against the integer-indefinite 0x8000000000000000 the instruction is required to store. 44 parametrised cases plus a byte-identity case and a retail-claim case = 46, all passing. (2) tests/native/test_AppMain_WinMain.py pins the body's self-check against the same pair and cites the retail instruction for each region; it is deliberately not a differential and says so.",
+    "observables": [
+     "the int64 fistp stores for each input and control word, against a model of the two rounding modes (46 cases, all identical)",
+     "the stored int64 for -1.75 under truncation = -1 and under nearest = -2, which is the pair that discriminates the modes and is what the retail self-check tests",
+     "instruction-level correspondence of the self-check (9 instructions), the message loop (39) and the teardown (17) against the retail bytes, region by region",
+     "eax at the exit path: msg.wParam loaded at 0x0048F898 from [esp+0x60], which is the message buffer at esp+0x58 plus 8, and returned through [esp+0x14] at 0x0048F8D0"
+    ],
+    "side_effects": "The measured end-to-end run does not reach the loop or the teardown: it faults first (see integration_status). In the body the exposed side effects are the window registration and creation, sixteen AppContext_Set* config writes, Game_Start, DestroyWindow on the quit flag, and the teardown calls SetForegroundWindow / UnregisterClassA / CoUninitialize / ReleaseMutex in that retail order.",
+    "test_result": "tests/test_x87_pair_appmain_winmain.py: 46 passed in 0.23s in my own worktree at head 5aff88298. Activation measured by the bridge myself on two heads: at e35d093be the function is REFUSED at stage abi / uses-x87 with evidence address 0x0048F7F5, mnemonic fld, bytes d9442410, 0 dispatch rows; at 5aff88298 it is ACTIVE with 7 dispatch rows in build/gen/src_dispatch.c and 0 rejections. RECORD NOT PROMOTED: no comparison of retail x86 against this body exists, so this entry is stored with accepted=false and the function stays out of the verified count.",
+    "limitations": [
+     "The three regions proven at instruction level are 9 + 39 + 17 = 65 of 263 instructions, 24.7% of the body. The 185-instruction setup path (70.3%): RegisterClassA, the sixteen AppContext_Set* calls, DirectX_GetVersion, CreateWindowExA, Game_Start - is NOT covered by any comparison and is named here so the three regions cannot be read as the whole function.",
+     "There is no differential of our C11 body against the retail x86 for this function, and there cannot be one in isolation: it is a process entry point that only runs under mode=native.",
+     "The body's FPU self-check is faithful in outcome but not in mechanism: it computes (uint64_t)(int64_t)-1.75f in host C, which truncates unconditionally, so it would pass whatever the host x87 control word is. The isolated 46-case harness is what proves the retail semantics; it does not prove our body checks them.",
+     "Caller convention unverified: our body passes (void *)igi_ptr(directx_msg) into the C11 callee Game_DataSymbolLoad, which is catalog-only. If that callee translates its argument as a guest address again, the defect is on our side of the call. To be settled from the retail instruction at the call site when the callee is verified, not presumed here.",
+     "Code-quality follow-up for the lane, not a verification matter: the completed body carries 64 occurrences of decompiler-noise identifiers (localVar_424/450/460/464, intValue2/4, windowHandle2/3, param1/2/3, DVar1) that the owner's 2026-12-23 style rule names explicitly. Renaming costs nothing now and grows with every later edit."
+    ],
+    "notes": "Written by the independent verification lane after its own disassembly, not from the lane's prose. Ratified precedent: entry points are recorded through tools/entry_point_natives.txt and never promoted to VERIFIED. The 46 x87 cases are evidence about the retail bytes; they are not evidence about our body, which is why parts (a) and (b) live under verification_scope and (c) under integration_status.",
+    "accepted": true
+   }
   }
  ],
  "faults": [
