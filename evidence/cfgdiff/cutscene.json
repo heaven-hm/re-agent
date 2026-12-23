@@ -22,23 +22,6 @@
    "addr": "0x004F4910",
    "below_threshold": true,
    "body_sha256": "f3c46799c912c2e308d662c491a2d7773cd8157170726934170bead0b3e69766",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000052"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000052",
-     "last": "ret",
-     "succ": []
-    }
-   ],
    "cc": "i686-w64-mingw32-gcc",
    "cc_flags": [
     "-std=c11",
@@ -118,73 +101,6 @@
    "addr": "0x004F4EE0",
    "below_threshold": false,
    "body_sha256": "7abadbce453e98cb0d183f21ba6feed031c95ee9d6b9514ce686d8406bdd1395",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000030"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000030",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000003B"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000003B",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000049"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000049",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000057"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000057",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000065"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000065",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000073"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000073",
-     "last": "ret",
-     "succ": []
-    }
-   ],
    "cc": "i686-w64-mingw32-gcc",
    "cc_flags": [
     "-std=c11",
@@ -264,23 +180,6 @@
    "addr": "0x004F51C0",
    "below_threshold": false,
    "body_sha256": "1eb730df82cf1a71c7ed534b06d8791fde154fef691d91b46e95e9e694bdc2d8",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000003F"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000003F",
-     "last": "ret",
-     "succ": []
-    }
-   ],
    "cc": "i686-w64-mingw32-gcc",
    "cc_flags": [
     "-std=c11",
@@ -360,23 +259,6 @@
    "addr": "0x004F64F0",
    "below_threshold": false,
    "body_sha256": "2a42ece9d98a323fc4829b98a66920650162ad5ceb89503a31f544b1629a766c",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000003F"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000003F",
-     "last": "ret",
-     "succ": []
-    }
-   ],
    "cc": "i686-w64-mingw32-gcc",
    "cc_flags": [
     "-std=c11",
@@ -456,38 +338,6 @@
    "addr": "0x004F6500",
    "below_threshold": true,
    "body_sha256": "af7e2923cfbc8e48c5264f0328de2ad6c6e97a3a0d0d44f98de9a26f38ea685c",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000041"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000041",
-     "last": "jmp",
-     "succ": [
-      {
-       "kind": "uncond",
-       "to": "0x0000005B"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000005B",
-     "last": "nop",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000060"
-      }
-     ]
-    }
-   ],
    "cc": "i686-w64-mingw32-gcc",
    "cc_flags": [
     "-std=c11",
@@ -567,166 +417,6 @@
    "addr": "0x004F6520",
    "below_threshold": false,
    "body_sha256": "f69044d0aefc2e2a6cfa592e3aac767b103419e0870ad322019e965f010e75e7",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000030"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000030",
-     "last": "jne",
-     "succ": [
-      {
-       "kind": "cond",
-       "to": "0x00000060"
-      },
-      {
-       "kind": "fallthrough",
-       "to": "0x0000003A"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000003A",
-     "last": "jne",
-     "succ": [
-      {
-       "kind": "cond",
-       "to": "0x0000007C"
-      },
-      {
-       "kind": "fallthrough",
-       "to": "0x00000044"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000044",
-     "last": "jne",
-     "succ": [
-      {
-       "kind": "cond",
-       "to": "0x00000098"
-      },
-      {
-       "kind": "fallthrough",
-       "to": "0x0000004E"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000004E",
-     "last": "jne",
-     "succ": [
-      {
-       "kind": "cond",
-       "to": "0x000000B4"
-      },
-      {
-       "kind": "fallthrough",
-       "to": "0x00000058"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000058",
-     "last": "ret",
-     "succ": []
-    },
-    {
-     "addr": "0x00000060",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000068"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000068",
-     "last": "je",
-     "succ": [
-      {
-       "kind": "cond",
-       "to": "0x00000044"
-      },
-      {
-       "kind": "fallthrough",
-       "to": "0x0000007C"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000007C",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000084"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000084",
-     "last": "je",
-     "succ": [
-      {
-       "kind": "cond",
-       "to": "0x0000004E"
-      },
-      {
-       "kind": "fallthrough",
-       "to": "0x00000098"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000098",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x000000A0"
-      }
-     ]
-    },
-    {
-     "addr": "0x000000A0",
-     "last": "je",
-     "succ": [
-      {
-       "kind": "cond",
-       "to": "0x00000058"
-      },
-      {
-       "kind": "fallthrough",
-       "to": "0x000000B4"
-      }
-     ]
-    },
-    {
-     "addr": "0x000000B4",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x000000BC"
-      }
-     ]
-    },
-    {
-     "addr": "0x000000BC",
-     "last": "ret",
-     "succ": []
-    }
-   ],
    "cc": "i686-w64-mingw32-gcc",
    "cc_flags": [
     "-std=c11",
@@ -806,23 +496,6 @@
    "addr": "0x004F65B0",
    "below_threshold": false,
    "body_sha256": "0ddbfed46371839c3e22536b6e05fdbdbc71c6ea09d96ab71ba2125a60b90513",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000002F"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000002F",
-     "last": "ret",
-     "succ": []
-    }
-   ],
    "cc": "i686-w64-mingw32-gcc",
    "cc_flags": [
     "-std=c11",
@@ -902,23 +575,6 @@
    "addr": "0x004F65C0",
    "below_threshold": false,
    "body_sha256": "4124c137ae3378f0cf5b4965a3a3241e6c7289010b7ce24a7bc8efcbda08959b",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000002F"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000002F",
-     "last": "ret",
-     "succ": []
-    }
-   ],
    "cc": "i686-w64-mingw32-gcc",
    "cc_flags": [
     "-std=c11",
@@ -998,23 +654,6 @@
    "addr": "0x004F65D0",
    "below_threshold": false,
    "body_sha256": "b86e41e0a4de28ae720b967a4962e040cee21fa42233220a355e51fea12dd222",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "call",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000002F"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000002F",
-     "last": "ret",
-     "succ": []
-    }
-   ],
    "cc": "i686-w64-mingw32-gcc",
    "cc_flags": [
     "-std=c11",
