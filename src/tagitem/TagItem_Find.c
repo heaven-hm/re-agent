@@ -17,49 +17,49 @@
 
 TagItem * TagItem_Find(Task * task, const char * text)
 {
-  int32_t parent = (int32_t)igi_guest_addr((const void *)(task));
-  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(text));
-  uint8_t byteValue1;
-  int32_t * ptrVal2;
-  char charValue3;
-  uint8_t * bytePtr4;
-  int32_t intValue5;
-  uint8_t * bytePtr6;
-  bool byteValue7;
+  int32_t tag_object = (int32_t)igi_guest_addr((const void *)(task));
+  uint8_t * wanted_name = (uint8_t *)igi_ptr((uintptr_t)(text));
+  uint8_t name_byte;
+  int32_t * child;
+  char is_tag_item;
+  uint8_t * child_name;
+  int32_t compare_result;
+  uint8_t * name_cursor;
+  bool byte_less;
 
-  ptrVal2 = *((int32_t **)igi_ptr((uintptr_t)((parent + 8))));
-  if (*ptrVal2 != 0) {
-    while (ptrVal2 != (int32_t *)0x0) {
-      charValue3 = TaskType_IsA((uint16_t)((int16_t)ptrVal2[7]), (uint16_t)(globalData_00a7a4fc));
-      if (charValue3 != '\0') {
-        bytePtr4 = ((uint8_t *)igi_ptr((uintptr_t)((ptrVal2 + 8))));
-        bytePtr6 = name;
+  child = *((int32_t **)igi_ptr((uintptr_t)((tag_object + 8))));
+  if (*child != 0) {
+    while (child != (int32_t *)0x0) {
+      is_tag_item = TaskType_IsA((uint16_t)((int16_t)child[7]), (uint16_t)(globalData_00a7a4fc));
+      if (is_tag_item != '\0') {
+        child_name = ((uint8_t *)igi_ptr((uintptr_t)((child + 8))));
+        name_cursor = wanted_name;
         do {
-          byteValue1 = *bytePtr4;
-          byteValue7 = byteValue1 < *bytePtr6;
-          if (byteValue1 != *bytePtr6) {
+          name_byte = *child_name;
+          byte_less = name_byte < *name_cursor;
+          if (name_byte != *name_cursor) {
 label_004fe790:
-            intValue5 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
+            compare_result = (1 - (uint32_t)byte_less) - (uint32_t)(byte_less != 0);
             goto label_004fe795;
           }
-          if (byteValue1 == 0) break;
-          byteValue1 = bytePtr4[1];
-          byteValue7 = byteValue1 < bytePtr6[1];
-          if (byteValue1 != bytePtr6[1]) goto label_004fe790;
-          bytePtr4 = bytePtr4 + 2;
-          bytePtr6 = bytePtr6 + 2;
-        } while (byteValue1 != 0);
-        intValue5 = 0;
+          if (name_byte == 0) break;
+          name_byte = child_name[1];
+          byte_less = name_byte < name_cursor[1];
+          if (name_byte != name_cursor[1]) goto label_004fe790;
+          child_name = child_name + 2;
+          name_cursor = name_cursor + 2;
+        } while (name_byte != 0);
+        compare_result = 0;
 label_004fe795:
-        if (intValue5 == 0) {
-          return (TagItem *)(ptrVal2);
+        if (compare_result == 0) {
+          return (TagItem *)(child);
         }
       }
-      ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(*ptrVal2)));
-      if (ptrVal2 == (int32_t *)0x0) {
+      child = ((int32_t *)igi_ptr((uintptr_t)(*child)));
+      if (child == (int32_t *)0x0) {
         return (TagItem *)((int32_t *)0x0);
       }
-      if (*ptrVal2 == 0) {
+      if (*child == 0) {
         return (TagItem *)((int32_t *)0x0);
       }
     }

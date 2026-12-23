@@ -20,7 +20,7 @@ device	123
 discardterrain	146
 discardterrainarea	354
 display	485
-dragunov	117
+dragunov	0
 draw	628
 editcamera	194
 editormagicobj	0
@@ -47,7 +47,7 @@ handicamfilter	195
 hatch	155
 hitzone	0
 human	13525
-iff	94
+iff	0
 importthunk	0
 inputport	128
 introscreen	0
@@ -69,7 +69,7 @@ modelviewbox	0
 movie	645
 mp	0
 nodegrid	246
-noiseqtask	98
+noiseqtask	0
 object	5152
 offscreen	0
 origo	0
@@ -94,7 +94,7 @@ sortrender	167
 sound	3380
 sublevel	0
 sync	0
-tagitem	113
+tagitem	0
 terminal	0
 transparencylist	0
 unknown	5343
