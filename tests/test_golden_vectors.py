@@ -216,3 +216,76 @@ def test_undeclared_native_does_not_need_the_replay_flag(tmp_path: Path) -> None
     root = _root(tmp_path)
     _write(root, _vector())
     assert _proofs(root) == []
+
+
+REAL_KEYS = ["schema", "retail_sha256", "fixture", "observed", "status", "not_a_claim",
+             "manifests", "records", "vocabulary"]
+
+
+def _registry(root: Path, records: list[dict], extra: dict | None = None) -> None:
+    """The real document's shape: wrapper keys plus a `records` list, not `cases`/`entries`."""
+    path = root / gv.NON_TERMINATING_REGISTRY
+    path.parent.mkdir(parents=True, exist_ok=True)
+    document = {
+        "schema": 1,
+        "retail_sha256": gv.RETAIL_SHA256,
+        "fixture": "generic sweep",
+        "observed": "…",
+        "status": "declared",
+        "not_a_claim": "…",
+        "manifests": {"a": 1, "b": 2},
+        "records": records,
+        "vocabulary": "declared-non-terminating",
+    }
+    document.update(extra or {})
+    path.write_text(json.dumps(document))
+
+
+def test_the_real_registry_key_is_read(tmp_path: Path) -> None:
+    """`records` is the key the committed registry uses; reading only `cases`/`entries` found nothing."""
+    root = _root(tmp_path)
+    _registry(root, [{"function": SYMBOL, "module": "sound", "address": ADDRESS, "seeds": [0]}])
+    assert gv.read_declared_non_terminating(root) == {SYMBOL}
+    assert gv.declared_non_terminating_error(root) is None
+
+
+@pytest.mark.parametrize("key", ["cases", "entries", "functions"])
+def test_the_older_spellings_still_work(tmp_path: Path, key: str) -> None:
+    root = _root(tmp_path)
+    path = root / gv.NON_TERMINATING_REGISTRY
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({key: [{"name": SYMBOL}]}))
+    assert gv.read_declared_non_terminating(root) == {SYMBOL}
+
+
+def test_entries_without_names_are_an_error_not_an_empty_set(tmp_path: Path) -> None:
+    """An empty set disables the replay guard, so a non-empty file that yields no names must fail."""
+    root = _root(tmp_path)
+    _registry(root, [{"module": "sound", "address": ADDRESS}, {"module": "list"}])
+    assert gv.read_declared_non_terminating(root) == set()
+    error = gv.declared_non_terminating_error(root)
+    assert error and "none of them name a function" in error
+
+
+def test_an_empty_registry_is_not_an_error(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _registry(root, [])
+    assert gv.read_declared_non_terminating(root) == set()
+    assert gv.declared_non_terminating_error(root) is None
+
+
+def test_a_registry_error_fails_the_corpus(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    _registry(root, [{"module": "sound"}])
+    _write(root, _vector())
+    proofs = _proofs(root)
+    assert any("registry" in proof and "replay guard" in proof for proof in proofs), proofs
+
+
+def test_a_declared_native_is_now_guarded_with_the_real_key(tmp_path: Path) -> None:
+    """End to end: with the real key, a declared native's vector needs `replay.compared`."""
+    root = _root(tmp_path)
+    _registry(root, [{"function": SYMBOL, "module": "sound", "address": ADDRESS, "seeds": [0]}])
+    _write(root, _vector())
+    proofs = _proofs(root)
+    assert any("replay.compared" in proof for proof in proofs), proofs
