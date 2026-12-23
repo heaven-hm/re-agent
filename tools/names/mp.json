@@ -1,0 +1,71 @@
+{
+  "module": "mp",
+  "functions": {
+    "Mp5sd_Config": {
+      "address": "00473C80",
+      "locals": [
+        {
+          "index": 4,
+          "original": "floatValue3",
+          "type": "long double",
+          "name": "zoom_half_angle_tangent"
+        }
+      ],
+      "body_digest": "04cf6ed6ad0967969382a2be70564ab61d555ae73bf29517c18dd9753e348f4e"
+    },
+    "Mp5sd_Use": {
+      "address": "00473AF0",
+      "locals": [
+        {
+          "index": 1,
+          "original": "message",
+          "type": "double",
+          "name": "msg_address"
+        },
+        {
+          "index": 2,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "current_fov_tangent"
+        },
+        {
+          "index": 3,
+          "original": "floatValue2",
+          "type": "float",
+          "name": "default_fov_tangent"
+        },
+        {
+          "index": 4,
+          "original": "intValue3",
+          "type": "int32_t",
+          "name": "weapon_state"
+        },
+        {
+          "index": 5,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "camera_view"
+        },
+        {
+          "index": 6,
+          "original": "floatPtr5",
+          "type": "float *",
+          "name": "zoom_min_fov"
+        },
+        {
+          "index": 7,
+          "original": "byteValue6",
+          "type": "bool",
+          "name": "is_zooming"
+        },
+        {
+          "index": 10,
+          "original": "floatValue9",
+          "type": "long double",
+          "name": "angle_tangent"
+        }
+      ],
+      "body_digest": "653cc4f44920c16adaf1331058672ab638c66457b898341f61a237c468223bc2"
+    }
+  }
+}

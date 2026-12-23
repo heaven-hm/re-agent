@@ -1,0 +1,77 @@
+{
+  "module": "offscreen",
+  "functions": {
+    "Offscreen_Clear": {
+      "address": "00498260",
+      "locals": [
+        {
+          "index": 0,
+          "original": "uintValue1",
+          "type": "uint32_t",
+          "name": "dword_count"
+        },
+        {
+          "index": 1,
+          "original": "index",
+          "type": "int32_t",
+          "name": "residual_bytes"
+        },
+        {
+          "index": 2,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "write_cursor"
+        }
+      ],
+      "body_digest": "4be1e7f4c73e729749d24987734ff8174f2486201fd27b3650c739288652485c"
+    },
+    "Offscreen_Blit": {
+      "address": "00498290",
+      "locals": [
+        {
+          "index": 1,
+          "original": "uintValue1",
+          "type": "uint32_t",
+          "name": "row_width"
+        },
+        {
+          "index": 2,
+          "original": "uintValue2",
+          "type": "uint32_t",
+          "name": "width_remaining"
+        },
+        {
+          "index": 4,
+          "original": "uintPtr4",
+          "type": "uint32_t *",
+          "name": "destination"
+        },
+        {
+          "index": 5,
+          "original": "uintPtr5",
+          "type": "uint32_t *",
+          "name": "source"
+        },
+        {
+          "index": 6,
+          "original": "uintPtr6",
+          "type": "uint32_t *",
+          "name": "source_cursor"
+        },
+        {
+          "index": 7,
+          "original": "uintPtr7",
+          "type": "uint32_t *",
+          "name": "destination_cursor"
+        },
+        {
+          "index": 8,
+          "original": "stackInt_8",
+          "type": "int32_t",
+          "name": "rows_remaining"
+        }
+      ],
+      "body_digest": "1d82c8578738739a3e187a88fb4f5a2a2cd265a5be6a36b097b6401f89dd3c87"
+    }
+  }
+}
