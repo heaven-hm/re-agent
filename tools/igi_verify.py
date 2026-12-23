@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import importlib
 import json
 import os
 import re
@@ -1722,8 +1723,11 @@ def stdcall_validation(root: Path) -> dict:
             "ret_imm16": evidence.get("imm"),
         })
     try:
-        from tools import abi_model  # type: ignore
-    except Exception as exc:  # pragma: no cover - absent until PROJ-14 lands the module
+        # importlib rather than `from tools import abi_model`: the module must be looked
+        # up through sys.modules so a test that installs a stand-in model is actually
+        # asked, instead of the package attribute silently answering with the real one.
+        abi_model = importlib.import_module("tools.abi_model")
+    except Exception as exc:
         return {
             "available": False,
             "reason": f"tools/abi_model.py is not in this tree ({exc.__class__.__name__})",
