@@ -1,0 +1,103 @@
+{
+  "module": "scameracontrol",
+  "functions": {
+    "SCameraControl_Open": {
+      "address": "00440C20",
+      "locals": [
+        {
+          "index": 0,
+          "original": "type",
+          "type": "uint32_t",
+          "name": "call_result"
+        },
+        {
+          "index": 1,
+          "original": "extraOutVar",
+          "type": "uint16_t",
+          "name": "handler_high_a"
+        },
+        {
+          "index": 2,
+          "original": "extraOutVar00",
+          "type": "uint16_t",
+          "name": "handler_high_b"
+        },
+        {
+          "index": 3,
+          "original": "extraOutVar01",
+          "type": "uint16_t",
+          "name": "handler_high_c"
+        },
+        {
+          "index": 4,
+          "original": "extraOutVar02",
+          "type": "uint16_t",
+          "name": "handler_high_d"
+        },
+        {
+          "index": 5,
+          "original": "extraOutVar03",
+          "type": "uint16_t",
+          "name": "handler_high_e"
+        },
+        {
+          "index": 6,
+          "original": "localVar_2f8",
+          "type": "uint8_t",
+          "name": "param_name"
+        },
+        {
+          "index": 7,
+          "original": "localVar_54",
+          "type": "uint8_t",
+          "name": "param_value_text"
+        }
+      ],
+      "body_digest": "32c10393c9e303ac4fb2164c1d70a28efa577570373c5fca629383ddbe982e4e"
+    },
+    "SCameraControl_Run": {
+      "address": "00440D70",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "sCameraControl",
+          "type": "SCameraControl *",
+          "name": "camera_control"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "count",
+          "type": "int32_t",
+          "name": "camera_address"
+        },
+        {
+          "index": 1,
+          "original": "expr",
+          "type": "char",
+          "name": "has_expression"
+        },
+        {
+          "index": 2,
+          "original": "type",
+          "type": "uint32_t",
+          "name": "terminal_type"
+        },
+        {
+          "index": 3,
+          "original": "floatValue3",
+          "type": "long double",
+          "name": "expression_value"
+        },
+        {
+          "index": 4,
+          "original": "stackUint_8",
+          "type": "uint8_t",
+          "name": "rounded_value"
+        }
+      ],
+      "body_digest": "c803fbf3dbf6e9ca2fe84f703595d2dc7ef5e94e723619c1ad58f1d3c5c85a2c"
+    }
+  }
+}
