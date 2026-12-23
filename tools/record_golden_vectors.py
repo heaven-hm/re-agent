@@ -69,6 +69,36 @@ def _git_tree(root: Path) -> str:
     return f"HEAD@{out.stdout.strip()}" if out.returncode == 0 else "unknown"
 
 
+STACK_AND_REGISTER = ("esp_delta", "ebx", "esi", "edi", "ebp")
+
+
+def stack_and_register_observables(result) -> dict:
+    """The stack delta and the four callee-saved registers, measured or explicitly not.
+
+    One field, whole: the harness reports `esp_delta` and `ebx`/`esi`/`edi`/`ebp` together, so a measured
+    value beside an absent one would read as a completed register comparison and is not one. These fields used
+    to be written as literals -- `None` and `True` -- which put a fabricated pass inside the evidence file:
+    `callee_saved_intact: true` claimed a comparison that never happened.
+    """
+    measured = {name: getattr(result, name, None) for name in STACK_AND_REGISTER}
+    if any(value is None for value in measured.values()):
+        return {name: gv.UNCOMPARED for name in STACK_AND_REGISTER}
+    return measured
+
+
+def uncompared_reasons(result) -> dict[str, str]:
+    """Reasons for the stack/register class, or nothing when the harness measured it.
+
+    A comparison that spanned a harness restart is `uncompared` with that reason: entry and exit values from
+    two different children are not a delta, and stitching them would be inventing one.
+    """
+    if getattr(result, "esp_delta", None) is not None:
+        return {}
+    reason = getattr(result, "uncompared_reason", None) or (
+        "the harness did not report the stack delta and callee-saved registers for this call")
+    return {name: str(reason) for name in STACK_AND_REGISTER}
+
+
 def _case_id(index: int, test_id: str) -> str:
     leaf = test_id.rsplit("::", 1)[-1].split(" (")[0].strip() or "case"
     return f"{leaf}-{index}"
@@ -101,21 +131,11 @@ def record_check(harness, name, args, mem, watch, res, index: int) -> Path | Non
         "expected": {
             "status": "IDENTICAL",
             "eax": int(res.oracle_eax if getattr(res, "oracle_eax", None) is not None else res.eax),
-            # Not measured by anything on the host side yet, so not asserted. These two fields used to be
-            # written as literals -- `None` and `True` -- which put a fabricated pass inside the evidence
-            # file: `callee_saved_intact: true` claimed a register comparison that never happened.
-            "esp_delta": gv.UNCOMPARED,
-            "callee_saved_intact": gv.UNCOMPARED,
+            **stack_and_register_observables(res),
             "x87": ({"fcw": res.fcw} if getattr(res, "fcw", None) is not None else None),
             "mem": [{"addr": a, "bytes": d.hex()} for a, d in sorted(post.items())],
         },
-        "uncompared": {
-            "esp_delta": "igi1's DIFF result and the Unicorn oracle report neither the stack pointer before "
-                         "and after the call nor the callee-saved registers; comparing this needs the "
-                         "harness to expose them",
-            "callee_saved_intact": "the same missing register report: no host-side reader observes "
-                                   "ebx/esi/edi/ebp across the call",
-        },
+        "uncompared": uncompared_reasons(res),
     }
 
     path = out_dir / gv.GOLDEN_DIR / fn.module / f"{fn.name}.json"
