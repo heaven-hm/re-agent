@@ -89,6 +89,38 @@ def window_pages(regions: dict[int, bytes], *, page_size: int = PAGE,
 
 
 
+class NativeNotActive(AssertionError):
+    """The native under test is not in the built dispatch table.
+
+    Raised instead of a bare ``KeyError`` so a mutation run can tell the two
+    meanings of "red" apart without string matching: ``NativeNotActive`` means
+    the bridge refused the mutant body, so the native left
+    ``build/gen/src_dispatch.c`` and nothing was compared; a differential
+    assertion means the mutant *was* compared against retail and disagreed.
+
+    Check ``build/gen/src_native_rejections.json`` for the refusal reason; a
+    mutant that trips a bridge rule is not a mutation result.
+    """
+
+
+# Markers a differential comparison leaves in its failure text: the return-value
+# comparison, a memory comparison, the fingerprint set, or the watchdog. A
+# failure carrying none of them did not compare anything.
+COMPARISON_MARKERS = ("eax src=", "x86=", "memory @", "differs", "WATCHDOG_TRIPPED",
+                      "callee_saved_clobbered", "ftop(", "fcw(")
+
+
+def classify_failure(failure_text: str) -> str:
+    """``COMPARED`` when a failure carries a differential comparison, else ``NO_COMPARISON``.
+
+    Mutation runs are usually invoked with ``-x`` off so one mutant's failure
+    cannot mask another case; classify the collected failure lines with this and
+    record the verdict beside the ``active``/``rejected`` counts, never on its
+    own. ``RED`` from a ``NO_COMPARISON`` failure is red for the wrong reason.
+    """
+    return "COMPARED" if any(marker in failure_text for marker in COMPARISON_MARKERS) else "NO_COMPARISON"
+
+
 class WatchdogTripped(RuntimeError):
     """A differential call exceeded the wall-clock budget.
 
@@ -263,7 +295,13 @@ class Harness:
             args = setup(self)
         if args is None:
             args = ()
-        fn = emu._funcs_by_name[name] if isinstance(name, str) else emu._funcs_by_addr[name]
+        try:
+            fn = emu._funcs_by_name[name] if isinstance(name, str) else emu._funcs_by_addr[name]
+        except KeyError as exc:
+            raise NativeNotActive(
+                f"{name} is not in the active dispatch table; the bridge refused the body "
+                f"(see build/gen/src_native_rejections.json), so nothing was compared"
+            ) from exc
         mask = resolve_ret_mask(fn.name, fn.ret_mask, ret_mask)
         fakes = fakes or {}
         emu.unfake()
@@ -316,8 +354,12 @@ class Harness:
             src_after_pages=src_after_pages, oracle_after_pages=oracle_pages,
         )
         assert not effects, "memory effects differ outside the buffers:\\n " + "\\n ".join(effects[:5])
-        # Expose the retail x86 oracle's ABI-masked return so tests can assert it.
-        return dataclasses.replace(res, oracle_eax=ref.eax)
+        # Expose the retail x86 oracle's ABI-masked return so tests can assert it,
+        # and the pre-call bytes of every compared region so the golden recorder
+        # can pin the inputs of a fixture that seeds through `setup`.
+        return dataclasses.replace(res, oracle_eax=ref.eax,
+                                   compared_args=tuple(int(a) for a in args),
+                                   compared_regions=dict(regions))
 
 
 _shared: Harness | None = None
