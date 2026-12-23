@@ -18,58 +18,58 @@
 void Offscreen_Blit(BlitPrim * blitPrim)
 {
   int32_t param = (int32_t)igi_guest_addr((const void *)(blitPrim));
-  uint32_t uintValue1;
-  uint32_t uintValue2;
+  uint32_t row_width;
+  uint32_t width_remaining;
   int32_t index;
-  uint32_t * uintPtr4;
-  uint32_t * uintPtr5;
-  uint32_t * uintPtr6;
-  uint32_t * uintPtr7;
-  int32_t stackInt_8;
+  uint32_t * destination;
+  uint32_t * source;
+  uint32_t * source_cursor;
+  uint32_t * destination_cursor;
+  int32_t rows_remaining;
 
-  uintValue2 = *(uint32_t *)(param + 0x18);
-  if ((int32_t)uintValue2 < 0) {
-    uintValue1 = 0;
+  width_remaining = *(uint32_t *)(param + 0x18);
+  if ((int32_t)width_remaining < 0) {
+    row_width = 0;
   }
   else {
-    uintValue1 = globalData_00bcaaa0 - *(int32_t *)(param + 0x10);
-    if ((int32_t)uintValue2 <= (int32_t)uintValue1) {
-      uintValue1 = uintValue2;
+    row_width = globalData_00bcaaa0 - *(int32_t *)(param + 0x10);
+    if ((int32_t)width_remaining <= (int32_t)row_width) {
+      row_width = width_remaining;
     }
   }
   index = *(int32_t *)(param + 0x1c);
   if (index < 0) {
-    stackInt_8 = 0;
+    rows_remaining = 0;
   }
   else {
-    stackInt_8 = globalData_00bcaaa4 - *(int32_t *)(param + 0x14);
-    if (index <= stackInt_8) {
-      stackInt_8 = index;
+    rows_remaining = globalData_00bcaaa4 - *(int32_t *)(param + 0x14);
+    if (index <= rows_remaining) {
+      rows_remaining = index;
     }
   }
-  uintPtr5 = *(uint32_t **)(param + 0x20);
-  uintPtr4 = (uint32_t *)
+  source = *(uint32_t **)(param + 0x20);
+  destination = (uint32_t *)
            (globalData_00bcaaa8 + (*(int32_t *)(param + 0x14) * globalData_00bcaaa0 + *(int32_t *)(param + 0x10)) * 4)
   ;
-  if (0 < stackInt_8) {
+  if (0 < rows_remaining) {
     do {
-      uintPtr6 = uintPtr5;
-      uintPtr7 = uintPtr4;
-      for (uintValue2 = uintValue1 & 0x3fffffff; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
-        *uintPtr7 = *uintPtr6;
-        uintPtr6 = uintPtr6 + 1;
-        uintPtr7 = uintPtr7 + 1;
+      source_cursor = source;
+      destination_cursor = destination;
+      for (width_remaining = row_width & 0x3fffffff; width_remaining != 0; width_remaining = width_remaining - 1) {
+        *destination_cursor = *source_cursor;
+        source_cursor = source_cursor + 1;
+        destination_cursor = destination_cursor + 1;
       }
       for (index = 0; index != 0; index = index + -1) {
-        *(uint8_t *)uintPtr7 = *(uint8_t *)uintPtr6;
-        uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
-        uintPtr7 = (uint32_t *)((int32_t)uintPtr7 + 1);
+        *(uint8_t *)destination_cursor = *(uint8_t *)source_cursor;
+        source_cursor = (uint32_t *)((int32_t)source_cursor + 1);
+        destination_cursor = (uint32_t *)((int32_t)destination_cursor + 1);
       }
-      uintPtr4 = uintPtr4 + globalData_00bcaaa0;
-      uintPtr5 = uintPtr5 + ((int32_t)(*(int32_t *)(param + 0xc) + (*(int32_t *)(param + 0xc) >> 0x1f & 3U)) >>
+      destination = destination + globalData_00bcaaa0;
+      source = source + ((int32_t)(*(int32_t *)(param + 0xc) + (*(int32_t *)(param + 0xc) >> 0x1f & 3U)) >>
                         2);
-      stackInt_8 = stackInt_8 + -1;
-    } while (stackInt_8 != 0);
+      rows_remaining = rows_remaining + -1;
+    } while (rows_remaining != 0);
   }
   return;
 

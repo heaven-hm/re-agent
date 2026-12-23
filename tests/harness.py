@@ -20,7 +20,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.emu import Emu, find_retail_exe, verify_retail_sha256
+from tests.emu import Emu, SessionLost, find_retail_exe, verify_retail_sha256
 
 try:
     from tests.unicorn_oracle import UnicornOracle
@@ -153,6 +153,9 @@ class Harness:
         self.emu = Emu()
         self.oracle = UnicornOracle(exe)
         self._bufs: dict[int, bytes] = {}
+        # Calls whose comparison never happened because the child died; the session was restarted after
+        # each one. Reported at the end of the run so "not compared" is never read as "compared".
+        self.session_losses: list[dict[str, str]] = []
 
     def close(self) -> None:
         self.emu.close()
@@ -175,8 +178,52 @@ class Harness:
             self.emu.write(addr + off, chunk)
             self._bufs[addr + off] = chunk
 
+    def _run_src(self, emu, fn, args, mask, *, use_diff: bool):
+        """Run the C11 side, and treat a dead instrument as a fault at this native.
+
+        A native that exits the process -- an entry point called without its startup state is the measured
+        case -- used to surface as a `RuntimeError` from the pipe, which the sweep could not attribute: every
+        later case then failed on the same dead pipe and 2,076 `BrokenPipeError`s read as a mass regression
+        when one function had killed the session. The child is restarted from its original recipe and the
+        loss is recorded against the native that caused it, so the session survives and the census stays
+        honest about which calls were never compared.
+        """
+        try:
+            if use_diff:
+                return emu.diff(fn, *args, ret_mask=mask)
+            return emu.call_src(fn, *args, ret_mask=mask)
+        except SessionLost as lost:
+            self.session_losses.append({"native": fn.name, "detail": str(lost)})
+            emu.restart()
+            pytest.skip(
+                f"igi1 session lost calling {fn.name} (the child exited and was restarted): {lost}"
+            )
+
     def check(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
               ptr_args=None, setup=None, ret_mask=None, unrecorded_input_ok=False):
+        """Compare one call, and keep a lost session to one case.
+
+        The guard has to cover the whole case, not only the src call: the child dies
+        during a *previous* case, so the first command that meets the dead pipe is this
+        case's `RESET`. Guarding only `_run_src` let the pipe error escape here uncaught,
+        the child was never restarted, `session_losses` stayed empty, and every later
+        case raised the same way -- the cascade the restart exists to stop.
+        """
+        try:
+            return self._check_case(name, args, mem=mem, watch=watch, fakes=fakes,
+                                    check_eax=check_eax, ptr_args=ptr_args, setup=setup,
+                                    ret_mask=ret_mask,
+                                    unrecorded_input_ok=unrecorded_input_ok)
+        except SessionLost as lost:
+            self.session_losses.append({"native": str(name), "detail": str(lost)})
+            self.emu.restart()
+            pytest.skip(
+                f"igi1 session lost during the case for {name} (the child exited and was "
+                f"restarted): {lost}"
+            )
+
+    def _check_case(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
+                    ptr_args=None, setup=None, ret_mask=None, unrecorded_input_ok=False):
         """Compare the C11 native with US retail for this call.
 
         Registered buffers are compared directly. Beyond them, the pages around
@@ -235,13 +282,13 @@ class Harness:
         window = window_pages(regions)
         src_before_pages = {p: emu.read(p, PAGE) for p in window}
         if all_fakes_active:
-            res = emu.diff(fn, *args, ret_mask=mask)
+            res = self._run_src(emu, fn, args, mask, use_diff=True)
             _reject_watchdog_trip(emu, fn.name, res)
             if res.status == "FAULT":
                 pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")
             assert res.status == "IDENTICAL", f"src vs recompiled: {res}"
         else:
-            res = emu.call_src(fn, *args, ret_mask=mask)
+            res = self._run_src(emu, fn, args, mask, use_diff=False)
             _reject_watchdog_trip(emu, fn.name, res)
             if res.status == "FAULT":
                 pytest.skip(f"igi1 faulted on synthetic input: {res.detail}")

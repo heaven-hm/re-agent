@@ -17,18 +17,18 @@
 
 uint32_t Keyboard_WinProcCB(uint32_t hwnd, uint32_t message, uint32_t wparam, uint32_t lparam)
 {
-  int32_t intValue1;
+  int32_t scan_code;
 
   switch(message) {
   case 0x100:
   case 0x104:
-    intValue1 = Keyboard_VKToDIK((WPARAM)(wparam), (LPARAM)(lparam));
-    *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00c28e80 + intValue1)) = 0x80;
+    scan_code = Keyboard_VKToDIK((WPARAM)(wparam), (LPARAM)(lparam));
+    *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00c28e80 + scan_code)) = 0x80;
     return 1;
   case 0x101:
   case 0x105:
-    intValue1 = Keyboard_VKToDIK((WPARAM)(wparam), (LPARAM)(lparam));
-    *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00c28e80 + intValue1)) = 0;
+    scan_code = Keyboard_VKToDIK((WPARAM)(wparam), (LPARAM)(lparam));
+    *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00c28e80 + scan_code)) = 0;
   }
   return 1;
 }

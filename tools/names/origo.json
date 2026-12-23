@@ -1,0 +1,149 @@
+{
+  "module": "origo",
+  "functions": {
+    "Origo_Changed": {
+      "address": "00520A10",
+      "locals": [
+        {
+          "index": 0,
+          "original": "object",
+          "type": "int32_t",
+          "name": "origo_address"
+        },
+        {
+          "index": 1,
+          "original": "uintPtr1",
+          "type": "uint32_t *",
+          "name": "bound_min"
+        },
+        {
+          "index": 2,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "scratch_int"
+        },
+        {
+          "index": 3,
+          "original": "uintValue3",
+          "type": "uint32_t",
+          "name": "dyn_cube_handle"
+        },
+        {
+          "index": 4,
+          "original": "uintValue4",
+          "type": "uint32_t",
+          "name": "bound_min_x"
+        },
+        {
+          "index": 5,
+          "original": "intValue5",
+          "type": "int32_t",
+          "name": "position_word_count"
+        },
+        {
+          "index": 6,
+          "original": "doublePtr6",
+          "type": "double *",
+          "name": "position_source"
+        },
+        {
+          "index": 7,
+          "original": "doublePtr7",
+          "type": "double *",
+          "name": "position_target"
+        },
+        {
+          "index": 8,
+          "original": "stackUint_20",
+          "type": "uint32_t",
+          "name": "rounded_coord"
+        },
+        {
+          "index": 9,
+          "original": "stackDouble_18",
+          "type": "double",
+          "name": "position_x"
+        },
+        {
+          "index": 10,
+          "original": "stackDouble_10",
+          "type": "double",
+          "name": "position_y"
+        },
+        {
+          "index": 11,
+          "original": "stackDouble_8",
+          "type": "double",
+          "name": "position_z"
+        }
+      ],
+      "body_digest": "737bd956d2d07d2ee3fec189d64389b447c665a89813288e0db4d769c9191af7"
+    },
+    "Origo_GetBounds": {
+      "address": "00520910",
+      "locals": [
+        {
+          "index": 0,
+          "original": "object",
+          "type": "int32_t",
+          "name": "origo_address"
+        },
+        {
+          "index": 1,
+          "original": "valueB",
+          "type": "uint32_t *",
+          "name": "bound_words"
+        },
+        {
+          "index": 2,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "max_extent"
+        },
+        {
+          "index": 3,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "word_count"
+        },
+        {
+          "index": 4,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "origo_cursor"
+        },
+        {
+          "index": 5,
+          "original": "uintPtr4",
+          "type": "uint32_t *",
+          "name": "bound_cursor"
+        },
+        {
+          "index": 6,
+          "original": "radius",
+          "type": "long double",
+          "name": "model_radius"
+        }
+      ],
+      "body_digest": "7ed8e02dcd3738576ee95fda61d3ad2b20682f7ea18d228554579684c2f38b64"
+    },
+    "Origo_Init": {
+      "address": "005207A0",
+      "locals": [
+        {
+          "index": 12,
+          "original": "localVar_130",
+          "type": "uint8_t",
+          "name": "param_name_buffer"
+        },
+        {
+          "index": 13,
+          "original": "localVar_38",
+          "type": "uint8_t",
+          "name": "param_default_value"
+        }
+      ],
+      "body_digest": "94b28da84fd8992aa4c9a0ec6bb8347847a61019a990a9a7ab8cf80a82841eab"
+    }
+  }
+}

@@ -18,8 +18,8 @@
 void Keyboard_Update(void)
 {
   int32_t winInput;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
+  uint32_t * source_cursor;
+  uint32_t * destination_cursor;
 
   if (globalData_005c8e30 == 0) {
     winInput = (**(CodePointer **)(uintptr_t)(int64_t)(((*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e24)) + 0x1c)))(globalData_005c8e24);
@@ -28,22 +28,22 @@ void Keyboard_Update(void)
     }
     globalData_005c8e30 = 1;
   }
-  uintPtr2 = &globalData_00c28c62;
-  uintPtr3 = &globalData_00c28d62;
+  source_cursor = &globalData_00c28c62;
+  destination_cursor = &globalData_00c28d62;
   for (winInput = 0x40; winInput != 0; winInput = winInput + -1) {
-    *uintPtr3 = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    uintPtr3 = uintPtr3 + 1;
+    *destination_cursor = *source_cursor;
+    source_cursor = source_cursor + 1;
+    destination_cursor = destination_cursor + 1;
   }
   if (globalData_00c28c60 == '\0') {
     winInput = AppContext_GetWinInput();
     if (winInput != 0) {
-      uintPtr2 = &globalData_00c28e80;
-      uintPtr3 = &globalData_00c28c62;
+      source_cursor = &globalData_00c28e80;
+      destination_cursor = &globalData_00c28c62;
       for (winInput = 0x40; winInput != 0; winInput = winInput + -1) {
-        *uintPtr3 = *uintPtr2;
-        uintPtr2 = uintPtr2 + 1;
-        uintPtr3 = uintPtr3 + 1;
+        *destination_cursor = *source_cursor;
+        source_cursor = source_cursor + 1;
+        destination_cursor = destination_cursor + 1;
       }
       return;
     }
@@ -58,10 +58,10 @@ void Keyboard_Update(void)
       return;
     }
   }
-  uintPtr2 = &globalData_00c28c62;
+  source_cursor = &globalData_00c28c62;
   for (winInput = 0x40; winInput != 0; winInput = winInput + -1) {
-    *uintPtr2 = 0;
-    uintPtr2 = uintPtr2 + 1;
+    *source_cursor = 0;
+    source_cursor = source_cursor + 1;
   }
   return;
 

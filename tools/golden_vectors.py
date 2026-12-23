@@ -33,13 +33,19 @@ NON_TERMINATING_REGISTRY = "tests/data/nonterminating_generic_sweep.json"
 
 REPLAYED_OBSERVABLES = frozenset({"status", "eax", "mem", "x87"})
 
-# Observables AGENTS.md section 5.1 requires that nothing on the host side reports yet: neither `igi1`'s
-# DIFF result nor the Unicorn oracle exposes a stack pointer or the callee-saved registers. They are
-# therefore allowed in a vector only in the explicit `uncompared` state with a reason recorded per case --
-# never as a number or a boolean, because a concrete value here would be a comparison nobody made. Two
-# vectors carrying `callee_saved_intact: true` were written by a recorder that assumed the answer; the
-# reader accepted them until this rule, which is the fabricated pass the whole file exists to prevent.
-UNCOMPARED_OBSERVABLES = frozenset({"esp_delta", "callee_saved_intact"})
+# Observables AGENTS.md section 5.1 requires, on the frozen contract the harness reports them with:
+#
+#   esp_delta   signed bytes, esp_after - esp_before at the call boundary (4*nargs when the callee pops)
+#   ebx/esi/edi/ebp  booleans, true when the register is unchanged across the call
+#
+# A case either measures the whole class or marks the whole class `uncompared` with a reason -- never a mix,
+# because `ebx` measured next to `esi` uncompared reads as a completed register comparison and is not one.
+# `callee_saved_intact` is the older aggregate spelling and is still accepted (it cannot be checked alone, so
+# it must agree with the four named booleans when they are present).
+STACK_OBSERVABLES = frozenset({"esp_delta"})
+REGISTER_OBSERVABLES = frozenset({"ebx", "esi", "edi", "ebp"})
+AGGREGATE_OBSERVABLES = frozenset({"callee_saved_intact"})
+UNCOMPARED_OBSERVABLES = STACK_OBSERVABLES | REGISTER_OBSERVABLES | AGGREGATE_OBSERVABLES
 UNCOMPARED = "uncompared"
 
 # Kept under its old name so an out-of-tree reader does not silently stop refusing these fields.
@@ -298,13 +304,7 @@ def validate_vector(
                 continue
             if name in UNCOMPARED_OBSERVABLES:
                 if expected[name] != UNCOMPARED:
-                    fail(
-                        "unreplayable",
-                        f"{name} carries the value {expected[name]!r}, but nothing on the host side reports "
-                        f"it; record {UNCOMPARED!r} and a reason in the case's `uncompared` map, because a "
-                        "value here is a comparison nobody made",
-                        case_id,
-                    )
+                    problems.extend(_measured_observable_problems(symbol, case_id, name, expected[name]))
                     continue
                 reason = str(uncompared_reasons.get(name) or "").strip()
                 if not reason:
@@ -316,6 +316,7 @@ def validate_vector(
                     )
                 continue
             fail("observable", f"unknown observable {name!r} in expected", case_id)
+        problems.extend(_measured_class_problems(symbol, case_id, expected))
         for name in ("eflags",):
             if expected.get(name) is not None:
                 fail("observable", f"{name} is not an observable of the differential runtime", case_id)
@@ -439,6 +440,88 @@ def read_debt_entries(root: Path) -> tuple[dict[str, int], dict[str, dict], list
     return ceilings, entries, problems
 
 
+def _measured_observable_problems(symbol: str, case_id: str, name: str, value) -> list[Problem]:
+    """A concrete value in this class is a measurement only if it is shaped like one.
+
+    `esp_delta` is signed bytes and always a multiple of four (the call boundary moves esp by whole words, so
+    4*nargs when the callee pops and 0 when the caller cleans up); the register booleans are booleans. A
+    number in a register field or a non-aligned stack delta is not a stricter measurement than `uncompared`,
+    it is a different kind of mistake, and it is caught here rather than in a test that trusts the reader.
+    """
+    if name in STACK_OBSERVABLES:
+        if not isinstance(value, int) or isinstance(value, bool):
+            return [Problem(symbol, case_id, "observable",
+                            f"esp_delta must be a signed byte count, found {value!r}")]
+        if value % 4:
+            return [Problem(symbol, case_id, "observable",
+                            f"esp_delta={value} is not a multiple of 4; a call boundary moves esp by whole "
+                            "words, so a value like this describes something other than the stack delta")]
+        return []
+    if name in REGISTER_OBSERVABLES:
+        if not isinstance(value, bool):
+            return [Problem(symbol, case_id, "observable",
+                            f"{name} must be a boolean (unchanged across the call), found {value!r}")]
+        return []
+    if name in AGGREGATE_OBSERVABLES:
+        if not isinstance(value, bool):
+            return [Problem(symbol, case_id, "observable",
+                            f"callee_saved_intact must be a boolean, found {value!r}")]
+        return []
+    return []
+
+
+def _measured_class_problems(symbol: str, case_id: str, expected: dict) -> list[Problem]:
+    """A measured stack/register comparison is the whole five-key contract or it is `uncompared`.
+
+    The harness reports `esp_delta`, `ebx`, `esi`, `edi` and `ebp` together, so a case that carries some of
+    them measured and the rest absent (or `uncompared`) is not a partial measurement -- it is a claim about a
+    comparison that was not made. `callee_saved_intact` is the older aggregate spelling: on its own it cannot
+    be checked, so it can never be the measured form, and when the named booleans are present it must agree
+    with them.
+    """
+    problems: list[Problem] = []
+    measured_registers = [name for name in sorted(REGISTER_OBSERVABLES)
+                          if name in expected and expected[name] != UNCOMPARED]
+    measured_stack = [name for name in sorted(STACK_OBSERVABLES)
+                      if name in expected and expected[name] != UNCOMPARED]
+    aggregate = expected.get("callee_saved_intact")
+    measured_aggregate = "callee_saved_intact" in expected and aggregate != UNCOMPARED
+
+    if not (measured_registers or measured_stack or measured_aggregate):
+        return problems
+
+    missing = sorted((STACK_OBSERVABLES | REGISTER_OBSERVABLES) - set(expected))
+    if missing:
+        problems.append(Problem(
+            symbol, case_id, "observable",
+            f"the stack/register comparison is recorded as measured but does not carry "
+            f"{', '.join(missing)}; the harness reports esp_delta and ebx/esi/edi/ebp together, so a partial "
+            "set is neither measured nor an honest `uncompared`"))
+    uncompared_in_class = sorted(
+        name for name in (STACK_OBSERVABLES | REGISTER_OBSERVABLES)
+        if name in expected and expected[name] == UNCOMPARED)
+    if uncompared_in_class and (measured_registers or measured_stack or measured_aggregate):
+        problems.append(Problem(
+            symbol, case_id, "uncompared",
+            f"{', '.join(uncompared_in_class)} is `uncompared` while the rest of the same comparison is "
+            "measured; a partial set is neither measured nor an honest `uncompared`"))
+
+    if measured_aggregate and not (measured_registers and measured_stack):
+        problems.append(Problem(
+            symbol, case_id, "observable",
+            "callee_saved_intact is recorded as a measurement without the named registers; the aggregate "
+            "cannot be checked on its own, so it is not the measured form -- record esp_delta with "
+            "ebx/esi/edi/ebp, or mark the class `uncompared` with a reason"))
+    if measured_aggregate and measured_registers:
+        named = [expected[name] for name in sorted(REGISTER_OBSERVABLES) if name in expected]
+        if all(isinstance(value, bool) for value in named) and bool(aggregate) != all(named):
+            problems.append(Problem(
+                symbol, case_id, "observable",
+                f"callee_saved_intact={aggregate} disagrees with the named registers ({all(named)}); the "
+                "aggregate cannot be more right than the values it summarises"))
+    return problems
+
+
 def uncompared_totals(corpus: Corpus) -> dict[str, object]:
     """How many recorded cases carry an observable nothing on the host side compares.
 
@@ -451,7 +534,8 @@ def uncompared_totals(corpus: Corpus) -> dict[str, object]:
     for vector in corpus.vectors.values():
         for case in vector.cases:
             recorded = case.get("expected") or {}
-            names = sorted(name for name in recorded if name in UNCOMPARED_OBSERVABLES)
+            names = sorted(name for name in recorded
+                           if name in UNCOMPARED_OBSERVABLES and recorded[name] == UNCOMPARED)
             if not names:
                 continue
             cases += 1

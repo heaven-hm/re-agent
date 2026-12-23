@@ -1,0 +1,111 @@
+{
+  "module": "screen",
+  "functions": {
+    "Screen_Draw": {
+      "address": "004E7400",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "task2",
+          "type": "Task *",
+          "name": "task"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "task",
+          "type": "int32_t",
+          "name": "task_address"
+        },
+        {
+          "index": 1,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "drawn_object"
+        },
+        {
+          "index": 2,
+          "original": "uintValue2",
+          "type": "uint32_t",
+          "name": "live_object"
+        },
+        {
+          "index": 5,
+          "original": "ptrVal5",
+          "type": "int32_t *",
+          "name": "object_entry"
+        },
+        {
+          "index": 6,
+          "original": "uintPtr6",
+          "type": "uint32_t *",
+          "name": "pending_mode"
+        },
+        {
+          "index": 7,
+          "original": "uintPtr7",
+          "type": "uint32_t *",
+          "name": "next_task"
+        },
+        {
+          "index": 8,
+          "original": "uintPtr8",
+          "type": "uint32_t *",
+          "name": "active_mode"
+        }
+      ],
+      "body_digest": "10fa4bd7d08a739161b9fb726a52949677710ac782afcd9a4ed1e035c7ae4117"
+    },
+    "Screen_Init": {
+      "address": "004E7370",
+      "locals": [
+        {
+          "index": 3,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "mode_word_count"
+        },
+        {
+          "index": 4,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "active_mode_cursor"
+        }
+      ],
+      "body_digest": "9fba19901b804c10282817291529afd5185e92e54191cffaa640cfbf5fb66808"
+    },
+    "Screen_RequestMode": {
+      "address": "004E7540",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "mode",
+          "type": "uint32_t *",
+          "name": "requested_mode"
+        },
+        {
+          "index": 1,
+          "original": "flag",
+          "type": "uint32_t",
+          "name": "mode_flags"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "mode_word_count"
+        },
+        {
+          "index": 1,
+          "original": "uintPtr2",
+          "type": "uint32_t *",
+          "name": "pending_mode_cursor"
+        }
+      ],
+      "body_digest": "645c5b3b6fa4119b3754cba45557ab9a5cd2b2116229afad3ebd2a626d273883"
+    }
+  }
+}

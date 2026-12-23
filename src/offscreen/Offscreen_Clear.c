@@ -17,18 +17,18 @@
 
 void Offscreen_Clear(void)
 {
-  uint32_t uintValue1;
-  int32_t index;
-  uint32_t * uintPtr3;
+  uint32_t dword_count;
+  int32_t residual_bytes;
+  uint32_t * write_cursor;
 
-  uintPtr3 = globalData_00bcaaa8;
-  for (uintValue1 = globalData_00bcaaa4 * globalData_00bcaaa0 & 0x3fffffff; uintValue1 != 0; uintValue1 = uintValue1 - 1) {
-    *uintPtr3 = 0;
-    uintPtr3 = uintPtr3 + 1;
+  write_cursor = globalData_00bcaaa8;
+  for (dword_count = globalData_00bcaaa4 * globalData_00bcaaa0 & 0x3fffffff; dword_count != 0; dword_count = dword_count - 1) {
+    *write_cursor = 0;
+    write_cursor = write_cursor + 1;
   }
-  for (index = 0; index != 0; index = index + -1) {
-    *((uint8_t *)igi_ptr((uintptr_t)(uintPtr3))) = 0;
-    uintPtr3 = (uint32_t *)((int32_t)uintPtr3 + 1);
+  for (residual_bytes = 0; residual_bytes != 0; residual_bytes = residual_bytes + -1) {
+    *((uint8_t *)igi_ptr((uintptr_t)(write_cursor))) = 0;
+    write_cursor = (uint32_t *)((int32_t)write_cursor + 1);
   }
   return;
 
