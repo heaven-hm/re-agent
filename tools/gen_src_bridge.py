@@ -557,6 +557,58 @@ STORE_TARGET_POINTER_TO_POINTER = re.compile(
 PLAIN_ASSIGNMENT = re.compile(r"(?<![=!<>+\-*/%&|^])=(?![=])")
 
 
+_READ_THROUGH_POINTER_TO_POINTER = re.compile(
+    r"\*\s*(?:\(\s*)*"
+    r"\(\s*(?:(?:const|volatile|unsigned|signed|struct|union|enum)\s+)*"
+    r"[A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*\s*\*+\s*\*\s*\)"
+    r"\s*(?:igi_ptr|guest_addr)\s*\("
+)
+
+
+def body_reads_through_pointer_to_pointer(body: str) -> str | None:
+    """Return the expression when the body reads a guest slot through a `T **` cast.
+
+    This is the read-side mirror of ``guest-store-width``. ``*(uint32_t **)igi_ptr(p)``
+    takes the guest address in slot ``p`` and dereferences it as a *host* pointer: on a
+    64-bit host it reads eight bytes where the guest slot is four, and it treats a guest
+    value as a host address. It compiles, it usually returns something plausible, and the
+    differential cannot see it -- both sides perform the same widened read, so the body
+    stays wrong while the test stays green.
+
+    Scope is deliberately narrow: the cast must be applied *directly* to ``igi_ptr(...)``
+    or ``guest_addr(...)``. The broader form -- a pointer-to-pointer cast over an
+    expression that merely mentions a guest slot -- also matches the retail vtable idiom
+    ``(**(CodePointer **)((*(uint32_t *)igi_ptr(g)) + 0x18))()``, where reading a host
+    function pointer out of a guest slot is this project's deliberate modelling choice and
+    not the mistake. A redundant parenthesis between the dereference and the cast is
+    tolerated, because that is the form the decompiler emits.
+    """
+    match = _READ_THROUGH_POINTER_TO_POINTER.search(body)
+    return match.group(0)[:160] if match else None
+
+
+def takes_function_pointer(body: str, known_names: set[str]) -> str | None:
+    """Return a function name the body mentions bare, i.e. as a value rather than a call.
+
+    Comments and string literals are stripped first: a body that *documents* a call used to
+    be read as taking that function's address, and the native silently left the active set
+    (a comment mentioning `TaskEvent_Free` was rejected at
+    dependency-pruning/takes-func-ptr). A name followed by `(` is a direct call and passes;
+    a bare name in code is a function pointer and is rejected.
+    """
+    code = re.sub(
+        r"/\*.*?\*/|//[^\n]*|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'",
+        " ", body, flags=re.S,
+    )
+    for match in re.finditer(r"\b([A-Za-z_]\w*)\b", code):
+        token = match.group(1)
+        if token not in known_names:
+            continue
+        if not code[match.end():].lstrip().startswith("("):
+            return token
+    return None
+
+
 def body_stores_through_pointer_cast(body: str) -> str | None:
     """Return the statement when the body *stores* through a pointer-to-pointer cast.
 
@@ -762,6 +814,16 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
         )
     if body_has_multi_level_deref(body):
         return fail("multi-level-ptr", "nested pointer dereference")
+    # After multi-level-ptr on purpose: a `**` body is already rejected more broadly, and
+    # this rule exists for the single-dereference read that `_POINTER_CAST` stripping hides
+    # from that check -- `*(uint32_t **)igi_ptr(p)` is not a `**` expression once the cast
+    # is removed, which is exactly why it used to pass.
+    read_through_pointer_cast = body_reads_through_pointer_to_pointer(body)
+    if read_through_pointer_cast:
+        return fail(
+            "guest-read-width", read_through_pointer_cast,
+            expression=read_through_pointer_cast,
+        )
     # The explicit guest-pointer adapter uses uintptr_t safely; ignore those
     # casts (including multi-line formatting) when checking for raw host-width
     # types elsewhere in the body.
@@ -1123,14 +1185,7 @@ def main() -> int:
             continue
 
     def body_takes_func_ptr(body: str) -> str | None:
-        for tm in tok_re.finditer(body):
-            tok = tm.group(1)
-            if tok in parsed_by_name or tok in sym_by_name:
-                # Must be followed by '(' to be a direct call, not a function pointer value
-                rest = body[tm.end() :].lstrip()
-                if not rest.startswith("("):
-                    return tok
-        return None
+        return takes_function_pointer(body, set(parsed_by_name) | set(sym_by_name))
 
     # Filter out active functions that take function pointers first
     kept_fp_files = []
