@@ -17,25 +17,25 @@
 
 void PatrolPathCommand_Open(void)
 {
-  uint32_t rootType;
-  uint16_t extraOutVar;
-  uint8_t localVar_28 [32];
-  uint8_t localVar_8 [4];
-  uint8_t localVar_4 [4];
+  uint32_t call_result;
+  uint16_t handler_high_a;
+  uint8_t param_name [32];
+  uint8_t param_value_int_a [4];
+  uint8_t param_value_int_b [4];
 
-  rootType = Task_GetRootType(0,0);
-  rootType = TaskType_New(string_PatrolPathCommand_0053e288,0x28,rootType);
-  globalData_0053dfcc = (uint16_t)rootType;
-  TaskType_SetHandler(rootType,0,PatrolPathCommand_Create);
-  rootType = Param_GetTableEvent(PatrolPathCommand_GetParams);
-  TaskType_SetHandler(globalData_0053dfcc,rootType);
-  rootType = Param_GetChangedEvent(PatrolPathCommand_Changed);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053dfcc) & 0xFFFFULL))),rootType);
+  call_result = Task_GetRootType(0,0);
+  call_result = TaskType_New(string_PatrolPathCommand_0053e288,0x28,call_result);
+  globalData_0053dfcc = (uint16_t)call_result;
+  TaskType_SetHandler(call_result,0,PatrolPathCommand_Create);
+  call_result = Param_GetTableEvent(PatrolPathCommand_GetParams);
+  TaskType_SetHandler(globalData_0053dfcc,call_result);
+  call_result = Param_GetChangedEvent(PatrolPathCommand_Changed);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(handler_high_a) << 16) | ((uint64_t)(globalData_0053dfcc) & 0xFFFFULL))),call_result);
   globalData_005bda68 = ParamTable_New((int)(2));
-  rootType = Param_Int32(7,0);
-  ParamTable_Add(globalData_005bda68,localVar_28,localVar_8,rootType);
-  rootType = Param_Int32(7,0);
-  ParamTable_Add(globalData_005bda68,localVar_28,localVar_4,rootType);
+  call_result = Param_Int32(7,0);
+  ParamTable_Add(globalData_005bda68,param_name,param_value_int_a,call_result);
+  call_result = Param_Int32(7,0);
+  ParamTable_Add(globalData_005bda68,param_name,param_value_int_b,call_result);
   return;
 
 }
