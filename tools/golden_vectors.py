@@ -415,6 +415,11 @@ def read_debt_entries(root: Path) -> tuple[dict[str, int], dict[str, dict], list
                                     f"{DEBT_REGISTER}:{number} does not name a native"))
             continue
         symbol = parts[0]
+        if symbol.startswith("test:"):
+            # `test:<id>` rows are skipped cases keyed by test id, read by
+            # `igi_verify.read_test_id_skip_rows`. Parsing one here as a symbol row would read the
+            # class out of the reason column and report a correct skip row as a register problem.
+            continue
         if len(parts) == 2 or (len(parts) == 3 and parts[2] and parts[2] not in DEBT_CLASSES):
             entries[symbol] = {"address": parts[1], "class": "missing",
                                "reason": parts[2] if len(parts) > 2 else "", "cause": ""}
