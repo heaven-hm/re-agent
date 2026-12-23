@@ -185961,6 +185961,201 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "AppContext_SetCountry",
+   "address": "0x0048F300",
+   "module": "core",
+   "source": "src/core/AppContext_SetCountry.c",
+   "signature": "void AppContext_SetCountry(const char * text)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/test_direct_diff_setcountry.py::test_AppContext_SetCountry_matches_retail"
+   ],
+   "test_files": [
+    "tests/test_direct_diff_setcountry.py"
+   ],
+   "disassembly": "0x0048F300: push esi; push edi; mov edi,[esp+0xc]; or ecx,-1; xor eax,eax; repne scasb al; not ecx; sub edi,ecx; mov eax,ecx; mov esi,edi; mov edi,0x005C8C20; shr ecx,2; rep movsd; mov ecx,eax; and ecx,3; rep movsb; pop edi; pop esi; ret -- an inline strlen followed by a dword copy and a byte-remainder copy of strlen+1 bytes into the fixed buffer at 0x005C8C20, with no bounds check, leaving strlen+1 in eax",
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "eflags": false
+   },
+   "fakes": "none: retail calls nothing out, so the compiled body and the retail bytes are compared over the same guest memory with nothing substituted on either side",
+   "defect_fixed": null,
+   "mutations": [
+    {
+     "body": "the byte-remainder loop copies `len & 1` bytes instead of `len & 3`",
+     "observed": "4 of 8 cases fail with a real buffer divergence, e.g. long: c11 = 64 bytes of 0x41 with no terminator, retail = 33 bytes of 0x41 then 0x00",
+     "result": "test fails on 4 cases; the other 4 are equivalent, because (len+1) & 3 == (len+1) & 1 for those lengths -- a property of the mutant, not a test gap",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": null,
+   "status": "VERIFIED",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0048F300: AppContext_SetCountry"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/AppContext_SetCountry.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node in 1 file (1 existing): tests/test_direct_diff_setcountry.py::test_AppContext_SetCountry_matches_retail"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "8 cases drive the compiled C11 body through igi_direct_diff; the byte-tail mutant reddens 4 of them, so the body is what the comparison sees"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "the Unicorn oracle ran the retail bytes at 0x0048F300 over the same image for all 8 cases (oracle_ok: 8)"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": []
+  },
+  {
+   "symbol": "AppContext_SetActive",
+   "address": "0x0048F140",
+   "module": "core",
+   "source": "src/core/AppContext_SetActive.c",
+   "signature": "void AppContext_SetActive(int active_flag)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AppContext_SetActive.py::test_AppContext_SetActive",
+    "tests/native/test_AppContext_SetActive_notification.py::test_the_registered_notification_is_called"
+   ],
+   "test_files": [
+    "tests/native/test_AppContext_SetActive.py",
+    "tests/native/test_AppContext_SetActive_notification.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AppContext_SetActive.py::test_AppContext_SetActive": "handwritten",
+    "tests/native/test_AppContext_SetActive_notification.py::test_the_registered_notification_is_called": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AppContext_SetActive.py",
+     "tests/native/test_AppContext_SetActive_notification.py"
+    ],
+    "watch": [
+     "tests/native/test_AppContext_SetActive.py",
+     "tests/native/test_AppContext_SetActive_notification.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AppContext_SetActive.py",
+     "tests/native/test_AppContext_SetActive_notification.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AppContext_SetActive.py",
+     "tests/native/test_AppContext_SetActive_notification.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 13,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 13,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 13
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0048F140: AppContext_SetActive"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/AppContext_SetActive.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 2 files (2 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 13"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 13"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "9a34bf348",
+    "reviewed_at": "2026-12-23",
+    "test_node": "tests/native/test_AppContext_SetActive.py::test_AppContext_SetActive and tests/native/test_AppContext_SetActive_notification.py::test_the_registered_notification_is_called",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048F140: 8B 44 24 04 mov eax,[esp+4]; 0F BE C8 movsx ecx,al; 89 0D FC 8B 5C 00 mov [0x005C8BFC],ecx; 8B 0D 18 8C 5C 00 mov ecx,[0x005C8C18]; 85 C9 test ecx,ecx; 74 0D je 0x0048F164; 8B 15 1C 8C 5C 00 mov edx,[0x005C8C1C]; 52 50 push edx; push eax; FF D1 call ecx; 83 C4 08 add esp,8; C3 ret. Two asymmetries are the whole function: the flag is stored SIGN-EXTENDED from its low byte and stored before the notification is considered, while the notification receives eax, the RAW argument -- not the extended value. The notification is a guarded indirect call through the guest code pointer at 0x005C8C18 with its context at 0x005C8C1C, and the guard at 0x0048F155 is not taken on the boot path because that pointer is null there.",
+    "fixture_provenance": "Two dedicated fixtures, split so each path fails alone. (1) test_AppContext_SetActive.py seeds the flag global 0x005C8BFC with 0xA5A5A5A5 and a null notification pointer, then calls with 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF -- values whose low byte is negative, whose low byte differs from the slot, or whose value a 32-bit-width store would reproduce -- and compares the stored flag against retail. (2) test_AppContext_SetActive_notification.py registers a REAL active native, AppContext_SetActiveCallback @ 0x0048F180, whose body stores its two parameters into 0x005C8C18 and 0x005C8C1C, so the callee itself records what it received; five values including 0x80, 0xFF and 0xFFFFFFFF make the extended byte differ from the raw slot, and the fixture asserts the recorded callback argument equals the RAW value and the recorded context equals 0x11223344. Nothing is faked on the C11 side: the harness runs strict native on both phases.",
+    "observables": [
+     "the 32-bit flag word at 0x005C8BFC after the call, versus retail, over 8 values that separate a sign-extended byte store from a 32-bit store",
+     "the argument the notification actually received, read out of the callee's own record at 0x005C8C18/0x005C8C1C, versus the raw slot retail pushes, over 5 values",
+     "the watched windows 0x005C8BFC, 0x005C8C18 and 0x005C8C1C byte for byte, and eax (void signature, so the ABI mask is 0)"
+    ],
+    "side_effects": "Stores the sign-extended flag at 0x005C8BFC on both paths, and calls the registered notification through the guest code pointer when it is non-null. No other memory and no other callee.",
+    "test_result": "At e137b7291 on a from-scratch build (BUILD_EXIT=0, 6 dispatch rows for AppContext_SetActive, 0 rejections): 10 passed across the two fixtures plus the SetCountry direct diff. The session ledger records oracle_verified with diff_identical=13 and oracle_ok=13. Two mutants, each reconfigured before rebuild and each confirmed still active (6 dispatch rows): (a) pass the sign-extended value to the notification instead of the raw argument -- the notification fixture FAILS while the store fixture PASSES, which is the discriminating pair; (b) store the raw slot instead of the sign-extended byte -- both fixtures FAIL, since the store fixture asserts the extended store and the notification fixture also watches that word. Together the two mutants isolate the call path (a) and the store path (b).",
+    "limitations": [
+     "The GUEST branch is proven by the decision test and by strict-mode refusing it, NOT by an end-to-end hybrid execution: the harness runs strict native on both phases, so a resolution that would run the guest must abort by construction rather than be observed running.",
+     "On the boot path the notification pointer is null, so the call is never taken in the failing boot run; the taken path is proven only by the second fixture, which registers a real native.",
+     "eax is not compared: the recovered signature is void, so the ABI return mask is 0 and retail's eax (the raw argument) is out of scope by signature rather than by measurement."
+    ],
+    "notes": "The wrong-argument defect this pair exists to catch was invisible to either fixture alone: a store-watching fixture and a full boot run both pass when the notification is handed the sign-extended byte, because the store is correct and the boot never calls. It became observable only when the callee recorded its own inputs, which is the rule the crew wrote after this measurement.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "faults": [
