@@ -184,3 +184,31 @@ def test_no_diff_base_fails_rather_than_passing(tmp_path, gate):
     check = gate.check_golden_vectors(root, None)
     assert check["status"] == gate.FAIL
     assert "no diff base" in check["detail"]
+
+
+def test_dispatch_meta_rows_are_the_denominator_when_a_build_exists(tmp_path, gate):
+    """The canonical denominator is what the binary dispatches, not what the tree declares."""
+    root = _repo(tmp_path)
+    dispatch = root / "build" / "gen" / "src_dispatch.c"
+    dispatch.parent.mkdir(parents=True)
+    dispatch.write_text(
+        "static const RtNativeHeader g_hooks[] = {\n"
+        f'  {{ 0x{TOUCHED_ADDR:08X}u, "sound", "{TOUCHED}", 0xFFFFFFFFu, 0u, 0x0u }},\n'
+        "};\n"
+    )
+    names = gate.dispatch_meta_names(root)
+    assert names == {TOUCHED}, names
+
+    coverage = gate.golden_coverage(root)
+    assert coverage["denominator"] == "dispatch meta rows"
+    assert coverage["active"] == 1
+    assert coverage["hooks_at_head"] == 2
+    assert OTHER in coverage["hooks_only"]
+
+
+def test_without_a_build_the_hooks_count_is_used_and_labelled(tmp_path, gate):
+    root = _repo(tmp_path)
+    coverage = gate.golden_coverage(root)
+    assert coverage["denominator"].startswith("activation hooks")
+    assert coverage["hooks_at_head"] == 2
+    assert coverage["hooks_only"] == []
