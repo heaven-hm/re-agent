@@ -92,6 +92,39 @@ inside guest memory has the guest address in its low 32 bits:
   recovered stack-frame layout and does not allow pointers to escape after the
   call.
 
+### Load-bearing invariant: `igi_ptr` decides by value, not by provenance
+
+`igi_ptr(uintptr_t v)` (`src/igi.h`) branches on the *number*, not on where the
+pointer came from:
+
+```c
+if (v < 0x100000000ULL) return (void *)(g_mem + (uint32_t)v);  /* guest address */
+return (void *)v;                                              /* already a host pointer */
+```
+
+Two invariants follow, and both are load-bearing rather than stylistic:
+
+1. **Every host pointer that is passed through `igi_ptr` must be >= 4 GiB.**
+   Guest memory lives at the 4 GiB-aligned `g_mem` base, so a pointer inside it
+   always has a value >= 0x100000000 and passes through unchanged.  That is the
+   only reason a body may round-trip a host pointer through the adapter — e.g.
+   the `Display` wrappers, which store a host pointer to a guest buffer and read
+   it back through `igi_ptr`.
+2. **No guest address can be >= 4 GiB**, because guest addresses are 32-bit.
+
+Failure mode when either is violated: a host buffer whose address lands below
+4 GiB (a 32-bit host build, a low `mmap` hint, a static buffer in a low segment)
+is decoded as a *guest* address, translated to `g_mem + value`, and silently
+addresses different memory — a wrong read or a wrong store with no fault to
+show for it.  `igi_addr`/`igi_guest_addr` have the mirror-image assumption: they
+truncate, which is correct only for pointers that really are inside `g_mem`.
+
+Practical rules: keep the guest space at its 4 GiB-aligned base
+(`runtime/src/cpu.c`); never hand a host allocation that may sit below 4 GiB to
+code that passes it through `igi_ptr`; when reviewing a body that round-trips a
+host pointer, confirm the buffer it round-trips is guest memory rather than a
+host-side allocation.
+
 `src_body_is_safe()` keeps these rules:
 
 - pointer locals must be assigned through an explicit adapter (`igi_ptr(`),
