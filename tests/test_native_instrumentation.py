@@ -98,7 +98,12 @@ def test_instrumentation_is_disabled_by_default(tmp_path: Path, monkeypatch) -> 
     # the assertion is about the default, not about who invoked pytest.
     monkeypatch.delenv("IGI_RUNTIME_REPORT", raising=False)
     monkeypatch.delenv("IGI_NATIVE_STATS", raising=False)
-    with Emu() as e:
+    # Belt and braces: deleting the variables depends on this test being the one that sees a clean
+    # environment, and a leak from a module earlier in the session would restore the very condition the
+    # assertions are about. Explicit empty values make the default the thing under test rather than
+    # something inherited from whoever invoked pytest -- a suite with one expected red is a suite where
+    # the second red goes unnoticed.
+    with Emu(extra_env={"IGI_RUNTIME_REPORT": "", "IGI_NATIVE_STATS": ""}) as e:
         fn = e.by_name(NAME)
         task = e.alloc(256)
         res = e.diff(fn, task)

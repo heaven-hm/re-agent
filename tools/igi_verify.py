@@ -1802,7 +1802,8 @@ def golden_coverage(root: Path) -> dict:
     else:
         active, denominator_kind = hooks, "activation hooks (no dispatch table in this tree)"
     corpus = golden_vectors.validate_corpus(root, active)
-    ceilings, exemptions = golden_vectors.read_debt_register(root)
+    ceilings, debt_entries, register_problems = golden_vectors.read_debt_entries(root)
+    exemptions = {symbol: entry["reason"] for symbol, entry in debt_entries.items()}
     with_vector = sorted(s for s in corpus.vectors if s in active)
     missing = sorted(s for s in active if s not in corpus.vectors and s not in exemptions)
     return {
@@ -1815,7 +1816,9 @@ def golden_coverage(root: Path) -> dict:
         "missing_count": len(missing),
         "exempt": sorted(exemptions),
         "ceilings": ceilings,
-        "problems": [str(p) for p in corpus.problems],
+        "problems": [str(p) for p in corpus.problems] + [str(p) for p in register_problems],
+        "debt_missing": sum(1 for entry in debt_entries.values() if entry["class"] == "missing"),
+        "debt_skipped": sum(1 for entry in debt_entries.values() if entry["class"] == "skipped"),
         "duplicates": list(corpus.duplicates),
     }
 
@@ -1890,13 +1893,19 @@ def check_golden_vectors(root: Path, base_ref: str | None):
     evidence["touched"] = touched
 
     corpus = golden_vectors.load_vectors(root)
-    _ceilings, exemptions = golden_vectors.read_debt_register(root)
+    _ceilings, debt_entries, register_problems = golden_vectors.read_debt_entries(root)
+    for problem in register_problems:
+        failures.append(f"the debt register could not be read as written: {problem}")
+    exemptions = {symbol: entry["reason"] for symbol, entry in debt_entries.items()}
     exempted_touched: dict[str, str] = {}
     for name in touched:
         if name in corpus.vectors:
             continue
         if name in exemptions:
-            reason = (exemptions[name] or "").strip()
+            entry = debt_entries[name]
+            reason = (entry["reason"] or "").strip()
+            if entry["class"] == "skipped":
+                reason = f"skipped: {reason} (cause: {entry['cause']})"
             if not reason:
                 failures.append(
                     f"{name} is exempted in {golden_vectors.DEBT_REGISTER} with no reason. An "
