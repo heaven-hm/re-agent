@@ -185961,6 +185961,73 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "AppContext_SetCountry",
+   "address": "0x0048F300",
+   "module": "core",
+   "source": "src/core/AppContext_SetCountry.c",
+   "signature": "void AppContext_SetCountry(const char * text)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/test_direct_diff_setcountry.py::test_AppContext_SetCountry_matches_retail"
+   ],
+   "test_files": [
+    "tests/test_direct_diff_setcountry.py"
+   ],
+   "disassembly": "0x0048F300: push esi; push edi; mov edi,[esp+0xc]; or ecx,-1; xor eax,eax; repne scasb al; not ecx; sub edi,ecx; mov eax,ecx; mov esi,edi; mov edi,0x005C8C20; shr ecx,2; rep movsd; mov ecx,eax; and ecx,3; rep movsb; pop edi; pop esi; ret -- an inline strlen followed by a dword copy and a byte-remainder copy of strlen+1 bytes into the fixed buffer at 0x005C8C20, with no bounds check, leaving strlen+1 in eax",
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "eflags": false
+   },
+   "fakes": "none: retail calls nothing out, so the compiled body and the retail bytes are compared over the same guest memory with nothing substituted on either side",
+   "defect_fixed": null,
+   "mutations": [
+    {
+     "body": "the byte-remainder loop copies `len & 1` bytes instead of `len & 3`",
+     "observed": "4 of 8 cases fail with a real buffer divergence, e.g. long: c11 = 64 bytes of 0x41 with no terminator, retail = 33 bytes of 0x41 then 0x00",
+     "result": "test fails on 4 cases; the other 4 are equivalent, because (len+1) & 3 == (len+1) & 1 for those lengths -- a property of the mutant, not a test gap",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": null,
+   "status": "VERIFIED",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0048F300: AppContext_SetCountry"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/AppContext_SetCountry.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node in 1 file (1 existing): tests/test_direct_diff_setcountry.py::test_AppContext_SetCountry_matches_retail"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "8 cases drive the compiled C11 body through igi_direct_diff; the byte-tail mutant reddens 4 of them, so the body is what the comparison sees"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "the Unicorn oracle ran the retail bytes at 0x0048F300 over the same image for all 8 cases (oracle_ok: 8)"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": []
   }
  ],
  "faults": [
