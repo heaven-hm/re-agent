@@ -830,31 +830,32 @@ def main() -> int:
     if entry_points:
         summary[ENTRY_POINT_STATUS] = entry_points
 
+    reviewed = [r for r in functions if r.get("observable_comparison")]
     findings = {
         "review candidates (retail oracle evidence)": oracle_candidates,
         "x87 return value not compared": sum(
-            1 for r in functions if not r["observable_comparison"]["x87_return_value"]),
+            1 for r in reviewed if not r["observable_comparison"]["x87_return_value"]),
         "64-bit return: EDX not compared": sum(
-            1 for r in functions if not r["observable_comparison"]["edx_high_return"]),
+            1 for r in reviewed if not r["observable_comparison"]["edx_high_return"]),
         "test uses check_eax=False": sum(
-            1 for r in functions if "check_eax_false" in r["fixture_markers"]),
+            1 for r in reviewed if "check_eax_false" in r["fixture_markers"]),
         "function faked in its own test": sum(
-            1 for r in functions if not all(
+            1 for r in reviewed if not all(
                 c["ok"] for c in (r.get("automated_checks") or []) if c["check"] == "not_faked_in_own_test")),
         "no C11 execution recorded": sum(
-            1 for r in functions if not all(
+            1 for r in reviewed if not all(
                 c["ok"] for c in (r.get("automated_checks") or []) if c["check"] == "c11_executed")),
         "no retail oracle execution": sum(
-            1 for r in functions if not all(
+            1 for r in reviewed if not all(
                 c["ok"] for c in (r.get("automated_checks") or []) if c["check"] == "retail_oracle_executed")),
         "identity/provenance failures": sum(
-            1 for r in functions if any(
+            1 for r in reviewed if any(
                 not c["ok"] for c in (r.get("automated_checks") or [])
                 if c["check"] in ("symbol_address", "source_provenance"))),
         "with fixture markers (setup/mem/watch)": sum(
-            1 for r in functions if any(k in r["fixture_markers"] for k in ("setup", "mem", "watch"))),
+            1 for r in reviewed if any(k in r["fixture_markers"] for k in ("setup", "mem", "watch"))),
         "handwritten test only (no generated sweep)": sum(
-            1 for r in functions if all(k == "handwritten" for k in r["test_kinds"].values())),
+            1 for r in reviewed if all(k == "handwritten" for k in r["test_kinds"].values())),
     }
 
     data = {
@@ -872,7 +873,7 @@ def main() -> int:
         "summary": summary,
         "summary_faults": summarize_other(faults),
         "summary_harness": summarize_other(harness),
-        "headline": build_headline(functions, faults, harness),
+        "headline": build_headline(reviewed, faults, harness),
         "findings": findings,
         "fault_categories": dict(Counter(f["category"] for f in faults)),
         "harness_categories": dict(Counter(f["category"] for f in harness)),
