@@ -1653,6 +1653,43 @@ def names_only_paths(root: Path, base: str) -> tuple[set[str], dict]:
     return set(result.names_only), evidence
 
 
+REJECTIONS_REL = Path("build") / "gen" / "src_native_rejections.json"
+
+
+def dispatch_accounting(root: Path) -> dict:
+    """Natives that left the dispatch table with no recorded reason -- a number that must be zero.
+
+    The bridge writes this accounting and refuses to finish when it is not zero, but the gate should be
+    able to state it independently: a file can stop running with nothing to say why, which is the same
+    family as a test that silently skips. `available: False` with a reason is a real answer -- an
+    unmeasured tree is not a clean one.
+    """
+    path = root / REJECTIONS_REL
+    if not path.is_file():
+        return {
+            "available": False,
+            "reason": "no bridge rejection report in this tree (it is a build artifact: cmake -S . -B build)",
+        }
+    try:
+        report = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        return {"available": False, "reason": f"the rejection report could not be read: {exc}"}
+    accounting = report.get("accounting")
+    if not isinstance(accounting, dict):
+        return {
+            "available": False,
+            "reason": "the rejection report predates the accounting block, so rebuild to measure it",
+        }
+    return {
+        "available": True,
+        "source_files": accounting.get("source_files"),
+        "dispatched": accounting.get("dispatched"),
+        "rejected": accounting.get("rejected"),
+        "left_with_no_recorded_reason": accounting.get("left_with_no_recorded_reason") or [],
+        "records_with_no_function_name": accounting.get("records_with_no_function_name") or [],
+    }
+
+
 def golden_coverage(root: Path) -> dict:
     """How many active natives can be replayed from a committed vector, and the register state.
 
@@ -3301,6 +3338,7 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         "tool": "tools/igi_verify.py",
         "schema": 1,
         "golden_vectors": golden_coverage(root),
+        "dispatch_accounting": dispatch_accounting(root),
         "generated_at": _now(),
         "root": str(root),
         "strict": True,
