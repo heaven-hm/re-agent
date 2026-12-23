@@ -25,8 +25,61 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "mov",
-     "succ": []
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000127"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000135"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000127",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000127"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000135"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000135",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000152"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000152",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000160"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -49,30 +102,30 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 0,
-     "blocks": 1,
+     "back_edges": 1,
+     "blocks": 5,
      "calls": 1,
-     "cond": 0,
+     "cond": 2,
      "out_degree": [
-      1,
       0,
-      0
+      3,
+      2
      ],
-     "ret": 1,
-     "uncond": 0
+     "ret": 0,
+     "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 19,
+     "back_edges": 5,
+     "blocks": 73,
      "calls": 1,
-     "cond": 9,
+     "cond": 39,
      "out_degree": [
+      30,
       4,
-      6,
-      9
+      39
      ],
-     "ret": 4,
-     "uncond": 0
+     "ret": 30,
+     "uncond": 3
     },
     "retail": {
      "back_edges": 1,
@@ -90,15 +143,15 @@
    },
    "module": "ambientarea",
    "parts": {
-    "back_edges": 0.0,
-    "blocks": 0.3333,
-    "cond": 0.0,
-    "out_degree": 0.3333,
-    "ret": 1.0,
-    "uncond": 1.0
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.6667,
+    "ret": 0.0,
+    "uncond": 0.0
    },
-   "score": 0.4333,
-   "score_raw": 0.4781,
+   "score": 0.5482,
+   "score_raw": 0.3582,
    "source": "src/ambientarea/AmbientArea_Create.c",
    "status": "scored",
    "symbol": "AmbientArea_Create",
@@ -111,6 +164,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -136,12 +199,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -149,12 +212,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -177,14 +240,14 @@
    "module": "ambientarea",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/ambientarea/AmbientArea_GetParams.c",
    "status": "scored",
    "symbol": "AmbientArea_GetParams",

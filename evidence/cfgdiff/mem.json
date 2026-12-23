@@ -25,6 +25,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000052"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000052",
      "last": "ret",
      "succ": []
     }
@@ -50,12 +70,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -63,12 +83,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -91,14 +111,14 @@
    "module": "mem",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/mem/Mem_Init.c",
    "status": "scored",
    "symbol": "Mem_Init",
@@ -111,6 +131,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000036"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000036",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004C",
      "last": "jmp",
      "succ": [
       {
@@ -122,6 +162,107 @@
     {
      "addr": "0x00000059",
      "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000060"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      0,
+      4,
+      0
+     ],
+     "ret": 0,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 10,
+     "calls": 4,
+     "cond": 3,
+     "out_degree": [
+      1,
+      6,
+      3
+     ],
+     "ret": 1,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "mem",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "score": 0.4505,
+   "score_raw": 0.3771,
+   "source": "src/mem/Mem_Free.c",
+   "status": "scored",
+   "symbol": "Mem_Free",
+   "threshold": 0.7
+  },
+  "0x004B0D40": {
+   "addr": "0x004B0D40",
+   "below_threshold": false,
+   "body_sha256": "9728ae8fe1981e926d37c9dbbe0c28d1e7f5e2760e6c583ae90ce96e75b6c88c",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -147,97 +288,11 @@
     "c11": {
      "back_edges": 0,
      "blocks": 2,
-     "calls": 2,
-     "cond": 0,
-     "out_degree": [
-      1,
-      1,
-      0
-     ],
-     "ret": 1,
-     "uncond": 1
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 7,
-     "calls": 3,
-     "cond": 3,
-     "out_degree": [
-      1,
-      3,
-      3
-     ],
-     "ret": 1,
-     "uncond": 2
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 2,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "mem",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 0.5,
-    "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
-    "uncond": 0.0
-   },
-   "score": 0.65,
-   "score_raw": 0.3071,
-   "source": "src/mem/Mem_Free.c",
-   "status": "scored",
-   "symbol": "Mem_Free",
-   "threshold": 0.7
-  },
-  "0x004B0D40": {
-   "addr": "0x004B0D40",
-   "below_threshold": false,
-   "body_sha256": "9728ae8fe1981e926d37c9dbbe0c28d1e7f5e2760e6c583ae90ce96e75b6c88c",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -245,12 +300,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -273,14 +328,14 @@
    "module": "mem",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/mem/Mem_SetDefaultMode.c",
    "status": "scored",
    "symbol": "Mem_SetDefaultMode",
@@ -293,6 +348,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -318,12 +383,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -331,12 +396,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -359,14 +424,14 @@
    "module": "mem",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/mem/Mem_ClearMode.c",
    "status": "scored",
    "symbol": "Mem_ClearMode",
@@ -379,6 +444,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -404,12 +479,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -417,12 +492,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -445,14 +520,14 @@
    "module": "mem",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/mem/Mem_PopMode.c",
    "status": "scored",
    "symbol": "Mem_PopMode",
@@ -465,6 +540,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -490,12 +575,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -503,12 +588,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -531,14 +616,14 @@
    "module": "mem",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/mem/Mem_GetMode.c",
    "status": "scored",
    "symbol": "Mem_GetMode",

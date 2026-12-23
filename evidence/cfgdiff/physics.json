@@ -25,6 +25,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -50,12 +60,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -63,15 +73,15 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
-      1,
+      2,
       2,
       2
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 1
     },
     "retail": {
@@ -91,14 +101,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.23,
+   "score": 0.8684,
+   "score_raw": 0.2974,
    "source": "src/physics/MoveItem_GetPos.c",
    "status": "scored",
    "symbol": "MoveItem_GetPos",
@@ -111,6 +121,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -136,12 +156,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -149,12 +169,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -177,14 +197,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/physics/Coll_ResetMods.c",
    "status": "scored",
    "symbol": "Coll_ResetMods",
@@ -197,6 +217,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -222,12 +252,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -235,12 +265,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -263,14 +293,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/physics/Coll_SaveMods.c",
    "status": "scored",
    "symbol": "Coll_SaveMods",
@@ -283,6 +313,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -308,12 +348,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -321,12 +361,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -349,14 +389,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/physics/Coll_RestoreMods.c",
    "status": "scored",
    "symbol": "Coll_RestoreMods",
@@ -369,16 +409,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000080"
+       "to": "0x00000075"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000075",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000A7"
       }
      ]
     },
     {
      "addr": "0x00000080",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000A7"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000A7",
      "last": "jne",
      "succ": [
       {
@@ -418,12 +478,12 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 3,
-     "calls": 2,
+     "blocks": 5,
+     "calls": 3,
      "cond": 1,
      "out_degree": [
       1,
-      1,
+      3,
       1
      ],
      "ret": 1,
@@ -431,12 +491,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 3,
-     "calls": 2,
+     "blocks": 5,
+     "calls": 3,
      "cond": 1,
      "out_degree": [
       1,
-      1,
+      3,
       1
      ],
      "ret": 1,
@@ -459,14 +519,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.7333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.9,
-   "score_raw": 0.9,
+   "score": 0.8582,
+   "score_raw": 0.8582,
    "source": "src/physics/Coll_SendEventAll.c",
    "status": "scored",
    "symbol": "Coll_SendEventAll",
@@ -474,13 +534,48 @@
   },
   "0x004CFBB0": {
    "addr": "0x004CFBB0",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "bb8346c2f081f9085967d61b4a1dd5dcd364d6c71a79a4d6ec72831de1d22a21",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003B",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000043"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000043",
      "last": "jmp",
-     "succ": []
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000050"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -504,28 +599,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
-      1,
       0,
+      4,
       0
      ],
-     "ret": 1,
-     "uncond": 0
+     "ret": 0,
+     "uncond": 1
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 13,
+     "blocks": 18,
      "calls": 7,
-     "cond": 4,
+     "cond": 5,
      "out_degree": [
-      1,
-      8,
-      4
+      2,
+      11,
+      5
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 4
     },
     "retail": {
@@ -545,14 +640,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
    },
-   "score": 1.0,
-   "score_raw": 0.1808,
+   "score": 0.4505,
+   "score_raw": 0.228,
    "source": "src/physics/CollMesh_Free.c",
    "status": "scored",
    "symbol": "CollMesh_Free",
@@ -565,6 +660,46 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000047"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000047",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005B",
      "last": "ret",
      "succ": []
     }
@@ -590,12 +725,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 5,
      "calls": 4,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      4,
       0
      ],
      "ret": 1,
@@ -603,12 +738,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 5,
      "calls": 4,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      4,
       0
      ],
      "ret": 1,
@@ -631,14 +766,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.5579,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.2,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.7695,
+   "score_raw": 0.7695,
    "source": "src/physics/PhysicsObjType_Close.c",
    "status": "scored",
    "symbol": "PhysicsObjType_Close",
@@ -651,6 +786,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000046"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000046",
      "last": "je",
      "succ": [
       {
@@ -670,6 +825,16 @@
     },
     {
      "addr": "0x00000050",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000058"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000058",
      "last": "je",
      "succ": [
       {
@@ -684,6 +849,16 @@
     },
     {
      "addr": "0x0000005C",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000068"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000068",
      "last": "jmp",
      "succ": [
       {
@@ -694,10 +869,20 @@
     },
     {
      "addr": "0x00000079",
-     "last": "nop",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x0000008F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000008F",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
        "to": "0x00000090"
       }
      ]
@@ -734,29 +919,29 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 6,
+     "blocks": 11,
      "calls": 5,
      "cond": 2,
      "out_degree": [
       1,
-      3,
+      8,
       2
      ],
      "ret": 1,
-     "uncond": 2
+     "uncond": 3
     },
     "c11_raw": {
      "back_edges": 3,
-     "blocks": 11,
-     "calls": 6,
+     "blocks": 17,
+     "calls": 8,
      "cond": 4,
      "out_degree": [
       1,
-      6,
+      12,
       4
      ],
      "ret": 1,
-     "uncond": 3
+     "uncond": 4
     },
     "retail": {
      "back_edges": 1,
@@ -775,14 +960,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
+    "blocks": 0.72,
+    "cond": 0.7307,
+    "out_degree": 0.7727,
     "ret": 1.0,
-    "uncond": 0.5
+    "uncond": 0.6667
    },
-   "score": 0.825,
-   "score_raw": 0.7083,
+   "score": 0.7921,
+   "score_raw": 0.7748,
    "source": "src/physics/PhysicsObjType_ParseConfigFile.c",
    "status": "scored",
    "symbol": "PhysicsObjType_ParseConfigFile",
@@ -795,6 +980,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -820,12 +1015,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -833,12 +1028,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -861,14 +1056,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/physics/PhysicsObjType_GetParseEvent.c",
    "status": "scored",
    "symbol": "PhysicsObjType_GetParseEvent",
@@ -881,6 +1076,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -906,12 +1111,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -919,12 +1124,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -947,14 +1152,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/physics/PhysicsObjType_GetSizeEvent.c",
    "status": "scored",
    "symbol": "PhysicsObjType_GetSizeEvent",
@@ -967,6 +1172,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -992,12 +1207,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1005,12 +1220,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1033,14 +1248,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/physics/PhysicsObjType_GetFreeEvent.c",
    "status": "scored",
    "symbol": "PhysicsObjType_GetFreeEvent",
@@ -1053,6 +1268,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -1078,12 +1303,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1091,12 +1316,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1119,14 +1344,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/physics/PhysicsObjType_GetCount.c",
    "status": "scored",
    "symbol": "PhysicsObjType_GetCount",
@@ -1139,6 +1364,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -1164,12 +1399,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1177,12 +1412,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -1205,14 +1440,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/physics/PhysicsObjType_Get.c",
    "status": "scored",
    "symbol": "PhysicsObjType_Get",
@@ -1220,15 +1455,35 @@
   },
   "0x004FB290": {
    "addr": "0x004FB290",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "4921b4baf18bbbb7de7ca463a67affb17afd5f99ebc853f36676c2e3d593ebcb",
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000031"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000031",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
        "to": "0x00000040"
       }
      ]
@@ -1265,29 +1520,29 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       0,
-      2,
+      4,
       0
      ],
      "ret": 0,
-     "uncond": 1
+     "uncond": 2
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       0,
-      2,
+      4,
       0
      ],
      "ret": 0,
-     "uncond": 1
+     "uncond": 2
     },
     "retail": {
      "back_edges": 1,
@@ -1306,14 +1561,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7307,
     "cond": 0.0,
     "out_degree": 1.0,
     "ret": 1.0,
-    "uncond": 1.0
+    "uncond": 0.7737
    },
-   "score": 0.8,
-   "score_raw": 0.8,
+   "score": 0.6987,
+   "score_raw": 0.6987,
    "source": "src/physics/PhysicsObj_CreateHandler.c",
    "status": "scored",
    "symbol": "PhysicsObj_CreateHandler",
@@ -1321,15 +1576,35 @@
   },
   "0x004FB2A0": {
    "addr": "0x004FB2A0",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "03eadf963c30a2b86346473e2425db76212f54b451eea4d5ef91675421f069b9",
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000031"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000031",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
        "to": "0x00000040"
       }
      ]
@@ -1366,29 +1641,29 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       0,
-      2,
+      4,
       0
      ],
      "ret": 0,
-     "uncond": 1
+     "uncond": 2
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       0,
-      2,
+      4,
       0
      ],
      "ret": 0,
-     "uncond": 1
+     "uncond": 2
     },
     "retail": {
      "back_edges": 1,
@@ -1407,14 +1682,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7307,
     "cond": 0.0,
     "out_degree": 1.0,
     "ret": 1.0,
-    "uncond": 1.0
+    "uncond": 0.7737
    },
-   "score": 0.8,
-   "score_raw": 0.8,
+   "score": 0.6987,
+   "score_raw": 0.6987,
    "source": "src/physics/PhysicsObj_DeleteHandler.c",
    "status": "scored",
    "symbol": "PhysicsObj_DeleteHandler",
@@ -1422,15 +1697,35 @@
   },
   "0x004FB2B0": {
    "addr": "0x004FB2B0",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "315298ecda23ae2e4da7d95adfea9f669e58f749dd0e7febe4677008a1eb674e",
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000031"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000031",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
        "to": "0x00000040"
       }
      ]
@@ -1467,29 +1762,29 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       0,
-      2,
+      4,
       0
      ],
      "ret": 0,
-     "uncond": 1
+     "uncond": 2
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       0,
-      2,
+      4,
       0
      ],
      "ret": 0,
-     "uncond": 1
+     "uncond": 2
     },
     "retail": {
      "back_edges": 1,
@@ -1508,14 +1803,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7307,
     "cond": 0.0,
     "out_degree": 1.0,
     "ret": 1.0,
-    "uncond": 1.0
+    "uncond": 0.7737
    },
-   "score": 0.8,
-   "score_raw": 0.8,
+   "score": 0.6987,
+   "score_raw": 0.6987,
    "source": "src/physics/PhysicsObj_RunHandler.c",
    "status": "scored",
    "symbol": "PhysicsObj_RunHandler",
@@ -1528,103 +1823,17 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "physics",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 1.0,
-   "source": "src/physics/PhysicsObj_GetType.c",
-   "status": "scored",
-   "symbol": "PhysicsObj_GetType",
-   "threshold": 0.7
-  },
-  "0x004FB980": {
-   "addr": "0x004FB980",
-   "below_threshold": true,
-   "body_sha256": "0c5ea32c46e9b3d11b87b51bef6a47c5194898ea85cd971752c69097a8954608",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "jmp",
+     "last": "call",
      "succ": [
       {
-       "kind": "uncond",
-       "to": "0x0000004D"
+       "kind": "fallthrough",
+       "to": "0x0000001F"
       }
      ]
     },
     {
-     "addr": "0x0000004D",
-     "last": "nop",
+     "addr": "0x0000001F",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -1658,20 +1867,131 @@
       0
      ],
      "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "physics",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/physics/PhysicsObj_GetType.c",
+   "status": "scored",
+   "symbol": "PhysicsObj_GetType",
+   "threshold": 0.7
+  },
+  "0x004FB980": {
+   "addr": "0x004FB980",
+   "below_threshold": true,
+   "body_sha256": "0c5ea32c46e9b3d11b87b51bef6a47c5194898ea85cd971752c69097a8954608",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000036"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000036",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000004D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004D",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      0,
+      3,
+      0
+     ],
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 10,
+     "back_edges": 2,
+     "blocks": 11,
      "calls": 1,
      "cond": 3,
      "out_degree": [
       1,
-      6,
+      7,
       3
      ],
      "ret": 1,
-     "uncond": 3
+     "uncond": 6
     },
     "retail": {
      "back_edges": 0,
@@ -1690,14 +2010,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.19,
+   "score": 0.4667,
+   "score_raw": 0.2727,
    "source": "src/physics/PhysicsObj_Free.c",
    "status": "scored",
    "symbol": "PhysicsObj_Free",
@@ -1710,6 +2030,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -1735,12 +2065,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1748,12 +2078,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1776,14 +2106,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/physics/PhysicsObj_GetEvent0.c",
    "status": "scored",
    "symbol": "PhysicsObj_GetEvent0",
@@ -1796,6 +2126,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -1821,12 +2161,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1834,12 +2174,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1862,14 +2202,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/physics/PhysicsObj_GetMotionEvent.c",
    "status": "scored",
    "symbol": "PhysicsObj_GetMotionEvent",
@@ -1882,6 +2222,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -1907,12 +2257,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1920,12 +2270,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1948,14 +2298,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/physics/PhysicsObj_GetHitEvent.c",
    "status": "scored",
    "symbol": "PhysicsObj_GetHitEvent",
@@ -1968,6 +2318,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "je",
      "succ": [
       {
@@ -1982,13 +2342,8 @@
     },
     {
      "addr": "0x0000004A",
-     "last": "setne",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000053"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000053",
@@ -2017,28 +2372,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 4,
-     "blocks": 14,
+     "blocks": 15,
      "calls": 1,
-     "cond": 7,
+     "cond": 8,
      "out_degree": [
-      3,
       4,
-      7
+      3,
+      8
      ],
-     "ret": 3,
+     "ret": 4,
      "uncond": 2
     },
     "retail": {
@@ -2058,14 +2413,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 1.0,
+    "cond": 0.7737,
+    "out_degree": 0.75,
+    "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.7125,
-   "score_raw": 0.3357,
+   "score": 0.9172,
+   "score_raw": 0.4721,
    "source": "src/physics/PhysicsMagicObj_Slot12.c",
    "status": "scored",
    "symbol": "PhysicsMagicObj_Slot12",
@@ -2078,6 +2433,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -2103,12 +2478,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2116,12 +2491,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2144,14 +2519,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/physics/PhysicsMagicObj_Close.c",
    "status": "scored",
    "symbol": "PhysicsMagicObj_Close",
@@ -2164,6 +2539,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -2189,12 +2574,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2202,12 +2587,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2230,14 +2615,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/physics/PhysicsMagicObj_GetType.c",
    "status": "scored",
    "symbol": "PhysicsMagicObj_GetType",
@@ -2250,6 +2635,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -2275,12 +2670,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2288,12 +2683,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -2316,14 +2711,14 @@
    "module": "physics",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/physics/MoveRigidObj_GetParams.c",
    "status": "scored",
    "symbol": "MoveRigidObj_GetParams",

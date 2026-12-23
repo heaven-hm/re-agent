@@ -25,6 +25,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -50,12 +60,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -63,12 +73,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 6,
+     "blocks": 7,
      "calls": 1,
      "cond": 3,
      "out_degree": [
       3,
-      0,
+      1,
       3
      ],
      "ret": 3,
@@ -91,14 +101,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.4167,
+   "score": 0.8684,
+   "score_raw": 0.5393,
    "source": "src/ai/AIEvent_GetCurrent.c",
    "status": "scored",
    "symbol": "AIEvent_GetCurrent",
@@ -106,11 +116,21 @@
   },
   "0x00451080": {
    "addr": "0x00451080",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "78ba95afa63e7fc9996c5b582a5a6ed1f31bdb0a384b60a1ae3da50558204de1",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000043"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000043",
      "last": "jne",
      "succ": [
       {
@@ -149,11 +169,15 @@
     },
     {
      "addr": "0x0000006C",
-     "last": "mov",
+     "last": "je",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x00000060"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x0000006E"
+       "to": "0x00000074"
       }
      ]
     },
@@ -201,6 +225,26 @@
     },
     {
      "addr": "0x0000007F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000008B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000008B",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000095"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000095",
      "last": "jne",
      "succ": [
       {
@@ -215,16 +259,63 @@
     },
     {
      "addr": "0x0000009E",
-     "last": "lea",
-     "succ": []
-    },
-    {
-     "addr": "0x000000F8",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000100"
+       "to": "0x000000CE"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000CE",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000E0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000F0"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000E0",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000E0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000F0"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000F0",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000118"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000F8",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000128"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000108"
       }
      ]
     },
@@ -258,16 +349,45 @@
     },
     {
      "addr": "0x00000116",
-     "last": "xor",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000118",
+     "last": "ret",
      "succ": []
     },
     {
      "addr": "0x00000128",
-     "last": "nop",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x00000130"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000130",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000167"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000167",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
        "to": "0x00000170"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000180"
       }
      ]
     },
@@ -287,6 +407,16 @@
     },
     {
      "addr": "0x00000180",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000019D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000019D",
      "last": "ret",
      "succ": []
     }
@@ -311,30 +441,30 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 6,
-     "blocks": 16,
+     "back_edges": 8,
+     "blocks": 26,
      "calls": 7,
-     "cond": 9,
+     "cond": 14,
      "out_degree": [
       3,
-      4,
-      9
+      9,
+      14
      ],
      "ret": 3,
-     "uncond": 1
+     "uncond": 2
     },
     "c11_raw": {
-     "back_edges": 5,
-     "blocks": 17,
+     "back_edges": 7,
+     "blocks": 33,
      "calls": 7,
-     "cond": 12,
+     "cond": 18,
      "out_degree": [
-      2,
-      3,
-      12
+      5,
+      10,
+      18
      ],
-     "ret": 2,
-     "uncond": 2
+     "ret": 5,
+     "uncond": 3
     },
     "retail": {
      "back_edges": 3,
@@ -352,15 +482,15 @@
    },
    "module": "ai",
    "parts": {
-    "back_edges": 0.5,
-    "blocks": 0.875,
-    "cond": 1.0,
-    "out_degree": 0.8929,
+    "back_edges": 0.6309,
+    "blocks": 0.7022,
+    "cond": 0.7737,
+    "out_degree": 0.7967,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.7527,
-   "score_raw": 0.6514,
+   "score": 0.6629,
+   "score_raw": 0.6026,
    "source": "src/ai/AITarget_Add.c",
    "status": "scored",
    "symbol": "AITarget_Add",
@@ -373,6 +503,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000050",
      "last": "jle",
      "succ": [
       {
@@ -425,13 +565,8 @@
     },
     {
      "addr": "0x0000007D",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000088"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000088",
@@ -460,28 +595,28 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 6,
+     "blocks": 7,
      "calls": 1,
      "cond": 3,
      "out_degree": [
-      1,
+      2,
       2,
       3
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 8,
+     "blocks": 9,
      "calls": 1,
      "cond": 4,
      "out_degree": [
-      2,
+      3,
       2,
       4
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 1
     },
     "retail": {
@@ -501,14 +636,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.8571,
+    "blocks": 1.0,
     "cond": 1.0,
-    "out_degree": 0.881,
-    "ret": 0.5,
+    "out_degree": 1.0,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.7214,
-   "score_raw": 0.758,
+   "score": 0.85,
+   "score_raw": 0.7523,
    "source": "src/ai/AITarget_SetState.c",
    "status": "scored",
    "symbol": "AITarget_SetState",
@@ -521,6 +656,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "jle",
      "succ": [
       {
@@ -603,12 +748,12 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 6,
+     "blocks": 7,
      "calls": 1,
      "cond": 3,
      "out_degree": [
       2,
-      1,
+      2,
       3
      ],
      "ret": 2,
@@ -616,12 +761,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 8,
+     "blocks": 9,
      "calls": 1,
      "cond": 4,
      "out_degree": [
       3,
-      1,
+      2,
       4
      ],
      "ret": 3,
@@ -644,14 +789,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.9121,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.881,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.85,
-   "score_raw": 0.6813,
+   "score": 0.8102,
+   "score_raw": 0.737,
    "source": "src/ai/AITarget_GetState.c",
    "status": "scored",
    "symbol": "AITarget_GetState",
@@ -664,6 +809,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "jle",
      "succ": [
       {
@@ -678,11 +833,15 @@
     },
     {
      "addr": "0x0000004B",
-     "last": "lea",
+     "last": "jne",
      "succ": [
       {
-       "kind": "fallthrough",
+       "kind": "cond",
        "to": "0x00000060"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000070"
       }
      ]
     },
@@ -732,26 +891,26 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
-     "cond": 2,
+     "cond": 3,
      "out_degree": [
       2,
       1,
-      2
+      3
      ],
      "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 7,
+     "blocks": 8,
      "calls": 1,
-     "cond": 3,
+     "cond": 4,
      "out_degree": [
       3,
       1,
-      3
+      4
      ],
      "ret": 3,
      "uncond": 0
@@ -773,14 +932,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.7143,
-    "cond": 0.6667,
-    "out_degree": 0.7429,
-    "ret": 0.5,
+    "blocks": 0.9121,
+    "cond": 1.0,
+    "out_degree": 0.7381,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.7483,
-   "score_raw": 0.8571,
+   "score": 0.9048,
+   "score_raw": 0.8572,
    "source": "src/ai/AITarget_CountState.c",
    "status": "scored",
    "symbol": "AITarget_CountState",
@@ -793,6 +952,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -818,12 +987,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -831,12 +1000,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -859,14 +1028,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/ai/AI_HasTarget.c",
    "status": "scored",
    "symbol": "AI_HasTarget",
@@ -879,6 +1048,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -904,12 +1083,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -917,12 +1096,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -945,14 +1124,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/ai/AIType_GetName.c",
    "status": "scored",
    "symbol": "AIType_GetName",
@@ -965,6 +1144,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000043"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000043",
      "last": "ret",
      "succ": []
     }
@@ -990,12 +1189,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -1003,12 +1202,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 7,
      "calls": 2,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      3,
       2
      ],
      "ret": 2,
@@ -1031,14 +1230,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.185,
+   "score": 0.8167,
+   "score_raw": 0.2839,
    "source": "src/ai/AIClaim_Release.c",
    "status": "scored",
    "symbol": "AIClaim_Release",
@@ -1051,6 +1250,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -1076,12 +1285,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1089,12 +1298,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -1117,14 +1326,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/ai/AIStationaryGun_GetDefSize.c",
    "status": "scored",
    "symbol": "AIStationaryGun_GetDefSize",
@@ -1137,6 +1346,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "je",
      "succ": [
       {
@@ -1223,12 +1442,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 6,
+     "blocks": 7,
      "calls": 1,
      "cond": 4,
      "out_degree": [
       2,
-      0,
+      1,
       4
      ],
      "ret": 2,
@@ -1236,12 +1455,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 8,
+     "blocks": 9,
      "calls": 1,
      "cond": 5,
      "out_degree": [
       3,
-      0,
+      1,
       5
      ],
      "ret": 3,
@@ -1264,14 +1483,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.8571,
-    "cond": 0.8,
-    "out_degree": 0.9524,
+    "blocks": 1.0,
+    "cond": 0.8838,
+    "out_degree": 0.8571,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.9171,
-   "score_raw": 0.9054,
+   "score": 0.9553,
+   "score_raw": 0.9158,
    "source": "src/ai/AIStationaryGun_CanSee.c",
    "status": "scored",
    "symbol": "AIStationaryGun_CanSee",
@@ -1284,6 +1503,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -1309,12 +1548,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -1322,12 +1561,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -1350,14 +1589,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/ai/AIStationaryGun_Close.c",
    "status": "scored",
    "symbol": "AIStationaryGun_Close",
@@ -1370,6 +1609,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -1395,12 +1644,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1408,12 +1657,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1436,14 +1685,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/ai/AIStationaryGun_GetType.c",
    "status": "scored",
    "symbol": "AIStationaryGun_GetType",
@@ -1456,6 +1705,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003B",
      "last": "ret",
      "succ": []
     }
@@ -1481,12 +1750,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -1494,12 +1763,12 @@
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 6,
-     "calls": 2,
+     "blocks": 8,
+     "calls": 3,
      "cond": 2,
      "out_degree": [
       1,
-      3,
+      5,
       2
      ],
      "ret": 1,
@@ -1522,14 +1791,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.2167,
+   "score": 0.8167,
+   "score_raw": 0.2887,
    "source": "src/ai/GuardGenerator_Create.c",
    "status": "scored",
    "symbol": "GuardGenerator_Create",
@@ -1537,11 +1806,21 @@
   },
   "0x00488140": {
    "addr": "0x00488140",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "479f4547208c3d06685888aff011e3b071ff04d6719bc7c5123bd7ebd68a855b",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jne",
      "succ": [
       {
@@ -1572,7 +1851,12 @@
     {
      "addr": "0x0000004D",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -1596,25 +1880,25 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 5,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      2,
       1,
+      3,
       1
      ],
-     "ret": 2,
+     "ret": 1,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      2,
       2
      ],
      "ret": 2,
@@ -1637,14 +1921,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 0.8333,
-    "ret": 0.5,
+    "out_degree": 0.7333,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.6875,
-   "score_raw": 0.555,
+   "score": 0.7534,
+   "score_raw": 0.6989,
    "source": "src/ai/GuardGenerator_FreeTree.c",
    "status": "scored",
    "symbol": "GuardGenerator_FreeTree",
@@ -1657,6 +1941,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -1682,12 +1976,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1695,12 +1989,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -1723,14 +2017,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/ai/GuardGenerator_GetParams.c",
    "status": "scored",
    "symbol": "GuardGenerator_GetParams",
@@ -1743,6 +2037,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "jmp",
      "succ": [
       {
@@ -1754,7 +2068,12 @@
     {
      "addr": "0x0000004C",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -1778,28 +2097,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
-      1,
-      1,
+      0,
+      4,
       0
      ],
-     "ret": 1,
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 8,
-     "calls": 4,
+     "blocks": 11,
+     "calls": 5,
      "cond": 2,
      "out_degree": [
-      1,
-      5,
+      0,
+      9,
       2
      ],
-     "ret": 1,
+     "ret": 0,
      "uncond": 3
     },
     "retail": {
@@ -1819,14 +2138,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.2,
+   "score": 0.4505,
+   "score_raw": 0.1091,
    "source": "src/ai/GuardGenerator_Changed.c",
    "status": "scored",
    "symbol": "GuardGenerator_Changed",
@@ -1839,6 +2158,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000042"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000042",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000056"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000056",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006E",
      "last": "je",
      "succ": [
       {
@@ -1888,12 +2237,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 6,
      "calls": 4,
      "cond": 1,
      "out_degree": [
       1,
-      1,
+      4,
       1
      ],
      "ret": 1,
@@ -1901,15 +2250,15 @@
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 10,
+     "blocks": 17,
      "calls": 6,
-     "cond": 6,
+     "cond": 7,
      "out_degree": [
-      2,
-      2,
-      6
+      3,
+      7,
+      7
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 1
     },
     "retail": {
@@ -1929,14 +2278,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7124,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.6667,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.2933,
+   "score": 0.8781,
+   "score_raw": 0.4464,
    "source": "src/ai/GuardTemplate_New.c",
    "status": "scored",
    "symbol": "GuardTemplate_New",
@@ -1949,6 +2298,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000046"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000046",
      "last": "ret",
      "succ": []
     }
@@ -1974,12 +2353,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -1987,12 +2366,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -2015,14 +2394,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.788,
+   "score_raw": 0.788,
    "source": "src/ai/GuardGenerator_Close.c",
    "status": "scored",
    "symbol": "GuardGenerator_Close",
@@ -2035,6 +2414,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -2060,12 +2449,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2073,12 +2462,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2101,14 +2490,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/ai/GuardGenerator_GetType.c",
    "status": "scored",
    "symbol": "GuardGenerator_GetType",
@@ -2121,6 +2510,56 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000047"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000047",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005B",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006E",
      "last": "ret",
      "succ": []
     }
@@ -2146,12 +2585,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 6,
      "calls": 5,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      5,
       0
      ],
      "ret": 1,
@@ -2159,12 +2598,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 6,
      "calls": 5,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      5,
       0
      ],
      "ret": 1,
@@ -2187,14 +2626,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.5253,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.1667,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.7563,
+   "score_raw": 0.7563,
    "source": "src/ai/AIDetection_Shutdown.c",
    "status": "scored",
    "symbol": "AIDetection_Shutdown",
@@ -2207,6 +2646,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -2232,12 +2681,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2245,12 +2694,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2273,14 +2722,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/ai/AIDetection_GetEvent0.c",
    "status": "scored",
    "symbol": "AIDetection_GetEvent0",
@@ -2293,6 +2742,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -2318,12 +2777,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2331,12 +2790,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2359,14 +2818,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/ai/AIDetection_GetEvent1.c",
    "status": "scored",
    "symbol": "AIDetection_GetEvent1",
@@ -2379,6 +2838,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -2404,12 +2873,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2417,12 +2886,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2445,14 +2914,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/ai/AIDetection_GetEvent2.c",
    "status": "scored",
    "symbol": "AIDetection_GetEvent2",
@@ -2465,6 +2934,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004A",
      "last": "ret",
      "succ": []
     }
@@ -2490,12 +2979,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2503,12 +2992,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2531,14 +3020,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/ai/AIDetection_Add.c",
    "status": "scored",
    "symbol": "AIDetection_Add",
@@ -2551,6 +3040,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004A",
      "last": "ret",
      "succ": []
     }
@@ -2576,12 +3085,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2589,12 +3098,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2617,14 +3126,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/ai/AIDetection_Remove.c",
    "status": "scored",
    "symbol": "AIDetection_Remove",
@@ -2637,6 +3146,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000050",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000070"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000070",
      "last": "je",
      "succ": [
       {
@@ -2651,13 +3180,8 @@
     },
     {
      "addr": "0x00000074",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000081"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000081",
@@ -2686,29 +3210,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
-      1,
-      1,
+      2,
+      2,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
-     "back_edges": 2,
-     "blocks": 8,
-     "calls": 2,
-     "cond": 3,
+     "back_edges": 3,
+     "blocks": 13,
+     "calls": 4,
+     "cond": 4,
      "out_degree": [
       2,
-      3,
-      3
+      7,
+      4
      ],
      "ret": 2,
-     "uncond": 2
+     "uncond": 3
     },
     "retail": {
      "back_edges": 0,
@@ -2727,14 +3251,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "out_degree": 0.6,
+    "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.875,
-   "score_raw": 0.3979,
+   "score": 0.8834,
+   "score_raw": 0.471,
    "source": "src/ai/AIActivate_Check.c",
    "status": "scored",
    "symbol": "AIActivate_Check",
@@ -2742,11 +3266,21 @@
   },
   "0x0048E870": {
    "addr": "0x0048E870",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "bc0076f8183c3e48f333da7054dfa41a7a5f3a25aa64e7905d7769034a106774",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jne",
      "succ": [
       {
@@ -2780,6 +3314,16 @@
     },
     {
      "addr": "0x00000050",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000058"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000058",
      "last": "je",
      "succ": [
       {
@@ -2794,6 +3338,16 @@
     },
     {
      "addr": "0x0000006C",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000074"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000074",
      "last": "ret",
      "succ": []
     }
@@ -2819,12 +3373,12 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 8,
      "calls": 3,
      "cond": 3,
      "out_degree": [
       2,
-      0,
+      3,
       3
      ],
      "ret": 2,
@@ -2832,12 +3386,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 7,
+     "blocks": 10,
      "calls": 3,
      "cond": 4,
      "out_degree": [
       3,
-      0,
+      3,
       4
      ],
      "ret": 3,
@@ -2860,14 +3414,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 1.0,
-    "cond": 0.6667,
-    "out_degree": 0.6,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.8281,
+    "out_degree": 0.95,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.6983,
-   "score_raw": 0.5686,
+   "score": 0.7676,
+   "score_raw": 0.7051,
    "source": "src/ai/AIActivate_End.c",
    "status": "scored",
    "symbol": "AIActivate_End",
@@ -2880,6 +3434,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000051"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000051",
      "last": "ret",
      "succ": []
     }
@@ -2905,12 +3469,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2918,12 +3482,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -2946,14 +3510,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/ai/CellMask_Set.c",
    "status": "scored",
    "symbol": "CellMask_Set",
@@ -2966,6 +3530,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000051"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000051",
      "last": "ret",
      "succ": []
     }
@@ -2991,12 +3565,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3004,12 +3578,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -3032,14 +3606,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/ai/CellMask_Test.c",
    "status": "scored",
    "symbol": "CellMask_Test",
@@ -3052,6 +3626,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -3077,12 +3661,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3090,12 +3674,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3118,14 +3702,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/ai/CellMask_GetDrawEvent.c",
    "status": "scored",
    "symbol": "CellMask_GetDrawEvent",
@@ -3138,6 +3722,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002B",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003A",
      "last": "ret",
      "succ": []
     }
@@ -3163,12 +3777,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -3176,12 +3790,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -3204,14 +3818,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.788,
+   "score_raw": 0.788,
    "source": "src/ai/CellMask_Shutdown.c",
    "status": "scored",
    "symbol": "CellMask_Shutdown",
@@ -3224,6 +3838,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -3249,12 +3873,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3262,12 +3886,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3290,14 +3914,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/ai/CellMask_Enable.c",
    "status": "scored",
    "symbol": "CellMask_Enable",
@@ -3310,6 +3934,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -3335,12 +3969,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3348,12 +3982,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3376,14 +4010,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/ai/CellMask_Disable.c",
    "status": "scored",
    "symbol": "CellMask_Disable",
@@ -3396,6 +4030,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003C",
      "last": "jne",
      "succ": [
       {
@@ -3428,6 +4082,16 @@
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x00000064"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000064",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
        "to": "0x00000072"
       }
      ]
@@ -3444,16 +4108,26 @@
     },
     {
      "addr": "0x0000007B",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000080"
+       "to": "0x00000088"
       }
      ]
     },
     {
      "addr": "0x00000080",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000088"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000088",
      "last": "jmp",
      "succ": [
       {
@@ -3484,12 +4158,12 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 6,
-     "calls": 5,
+     "blocks": 10,
+     "calls": 6,
      "cond": 2,
      "out_degree": [
       0,
-      4,
+      8,
       2
      ],
      "ret": 0,
@@ -3497,12 +4171,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 8,
-     "calls": 6,
+     "blocks": 13,
+     "calls": 7,
      "cond": 3,
      "out_degree": [
       1,
-      4,
+      9,
       3
      ],
      "ret": 1,
@@ -3525,14 +4199,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 0.8333,
+    "blocks": 0.6958,
     "cond": 1.0,
-    "out_degree": 0.7333,
+    "out_degree": 0.6,
     "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.5183,
-   "score_raw": 0.5746,
+   "score": 0.4639,
+   "score_raw": 0.5769,
    "source": "src/ai/AIGraph_AllocRoutes.c",
    "status": "scored",
    "symbol": "AIGraph_AllocRoutes",
@@ -3545,6 +4219,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000037"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000037",
      "last": "jle",
      "succ": [
       {
@@ -3559,26 +4243,36 @@
     },
     {
      "addr": "0x0000003E",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000050"
+       "to": "0x00000073"
       }
      ]
     },
     {
      "addr": "0x00000050",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000060"
+       "to": "0x00000073"
       }
      ]
     },
     {
      "addr": "0x00000060",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000073"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000073",
      "last": "jne",
      "succ": [
       {
@@ -3607,13 +4301,8 @@
     },
     {
      "addr": "0x0000008B",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000093"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000093",
@@ -3642,28 +4331,28 @@
    "metrics": {
     "c11": {
      "back_edges": 2,
-     "blocks": 7,
-     "calls": 2,
+     "blocks": 9,
+     "calls": 4,
      "cond": 3,
      "out_degree": [
-      1,
-      3,
+      2,
+      4,
       3
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 13,
-     "calls": 2,
+     "blocks": 15,
+     "calls": 4,
      "cond": 5,
      "out_degree": [
-      3,
-      5,
+      4,
+      6,
       5
      ],
-     "ret": 3,
+     "ret": 4,
      "uncond": 2
     },
     "retail": {
@@ -3683,14 +4372,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.75,
-    "out_degree": 0.8571,
-    "ret": 1.0,
+    "blocks": 0.8614,
+    "cond": 0.8614,
+    "out_degree": 0.7619,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.9286,
-   "score_raw": 0.5666,
+   "score": 0.868,
+   "score_raw": 0.648,
    "source": "src/ai/AIGraph_ClearRoutes.c",
    "status": "scored",
    "symbol": "AIGraph_ClearRoutes",
@@ -3703,6 +4392,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000050",
      "last": "ret",
      "succ": []
     }
@@ -3728,12 +4427,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3741,12 +4440,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -3769,14 +4468,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/ai/AIGraph_GetRoute.c",
    "status": "scored",
    "symbol": "AIGraph_GetRoute",
@@ -3789,6 +4488,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jmp",
      "succ": [
       {
@@ -3800,7 +4509,12 @@
     {
      "addr": "0x0000003D",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -3824,28 +4538,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 2,
+     "blocks": 3,
      "calls": 1,
      "cond": 0,
      "out_degree": [
-      1,
-      1,
+      0,
+      3,
       0
      ],
-     "ret": 1,
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 2,
+     "blocks": 3,
      "calls": 1,
      "cond": 0,
      "out_degree": [
-      1,
-      1,
+      0,
+      3,
       0
      ],
-     "ret": 1,
+     "ret": 0,
      "uncond": 1
     },
     "retail": {
@@ -3865,14 +4579,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.65,
+   "score": 0.4667,
+   "score_raw": 0.4667,
    "source": "src/ai/AIGraph_OnAlloc.c",
    "status": "scored",
    "symbol": "AIGraph_OnAlloc",
@@ -3885,6 +4599,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -3910,12 +4634,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3923,12 +4647,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -3951,14 +4675,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/ai/AIGraph_GetParamTable.c",
    "status": "scored",
    "symbol": "AIGraph_GetParamTable",
@@ -3971,6 +4695,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000050",
      "last": "je",
      "succ": [
       {
@@ -3985,6 +4719,16 @@
     },
     {
      "addr": "0x0000005A",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000072"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000072",
      "last": "ret",
      "succ": []
     },
@@ -4015,12 +4759,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -4028,15 +4772,15 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 7,
+     "blocks": 9,
      "calls": 2,
      "cond": 3,
      "out_degree": [
-      3,
-      1,
+      4,
+      2,
       3
      ],
-     "ret": 3,
+     "ret": 4,
      "uncond": 0
     },
     "retail": {
@@ -4056,14 +4800,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.6,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.6381,
+   "score": 0.8834,
+   "score_raw": 0.7601,
    "source": "src/ai/AIGraph_GetStep.c",
    "status": "scored",
    "symbol": "AIGraph_GetStep",
@@ -4076,6 +4820,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -4101,12 +4855,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4114,12 +4868,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4142,14 +4896,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/ai/AIGraph_GetDoorCriteria.c",
    "status": "scored",
    "symbol": "AIGraph_GetDoorCriteria",
@@ -4162,6 +4916,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -4187,12 +4951,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4200,12 +4964,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4228,14 +4992,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/ai/AIGraph_GetViewCriteria.c",
    "status": "scored",
    "symbol": "AIGraph_GetViewCriteria",
@@ -4248,6 +5012,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -4273,12 +5047,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4286,12 +5060,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4314,14 +5088,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/ai/AIGraph_GetStairCriteria.c",
    "status": "scored",
    "symbol": "AIGraph_GetStairCriteria",
@@ -4334,6 +5108,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -4359,12 +5143,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4372,12 +5156,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4400,14 +5184,14 @@
    "module": "ai",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/ai/AIGraph_GetType.c",
    "status": "scored",
    "symbol": "AIGraph_GetType",

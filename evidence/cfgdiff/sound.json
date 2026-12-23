@@ -20,11 +20,31 @@
  "functions": {
   "0x00425200": {
    "addr": "0x00425200",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "84d1f93566008935c7a193670b1442f140f555a4bf795a8d7b0959ef18e94e88",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000038"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000038",
      "last": "jne",
      "succ": [
       {
@@ -39,6 +59,16 @@
     },
     {
      "addr": "0x00000044",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000050",
      "last": "jne",
      "succ": [
       {
@@ -58,6 +88,16 @@
     },
     {
      "addr": "0x00000060",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006C",
      "last": "jne",
      "succ": [
       {
@@ -72,16 +112,76 @@
     },
     {
      "addr": "0x00000083",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000095"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000095",
      "last": "ret",
      "succ": []
     },
     {
      "addr": "0x000000B0",
-     "last": "mov",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000BC"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000BC",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000D8"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000D8",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000100"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000100",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000010C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000010C",
+     "last": "ret",
      "succ": []
     },
     {
      "addr": "0x00000120",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000130"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000130",
      "last": "jmp",
      "succ": [
       {
@@ -112,12 +212,12 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 7,
+     "blocks": 17,
      "calls": 10,
      "cond": 3,
      "out_degree": [
       3,
-      1,
+      11,
       3
      ],
      "ret": 3,
@@ -125,15 +225,15 @@
     },
     "c11_raw": {
      "back_edges": 8,
-     "blocks": 47,
-     "calls": 23,
-     "cond": 24,
+     "blocks": 71,
+     "calls": 25,
+     "cond": 27,
      "out_degree": [
-      8,
       15,
-      24
+      29,
+      27
      ],
-     "ret": 8,
+     "ret": 15,
      "uncond": 4
     },
     "retail": {
@@ -153,14 +253,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 1.0,
-    "cond": 0.75,
-    "out_degree": 1.0,
+    "blocks": 0.6309,
+    "cond": 0.8614,
+    "out_degree": 0.4958,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.7,
-   "score_raw": 0.2381,
+   "score": 0.5544,
+   "score_raw": 0.3711,
    "source": "src/sound/ConditionalSound_Play.c",
    "status": "scored",
    "symbol": "ConditionalSound_Play",
@@ -173,447 +273,17 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "sound",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.5083,
-   "source": "src/sound/ConditionalSound_GetParams.c",
-   "status": "scored",
-   "symbol": "ConditionalSound_GetParams",
-   "threshold": 0.7
-  },
-  "0x004253A0": {
-   "addr": "0x004253A0",
-   "below_threshold": false,
-   "body_sha256": "e8b9f873dc3a81dea9a234185a2c8c1f948d054f7baa2334bea40b558f028ae5",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 2,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 2,
-     "cond": 1,
-     "out_degree": [
-      1,
-      1,
-      1
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "sound",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.5333,
-   "source": "src/sound/ConditionalSound_Changed.c",
-   "status": "scored",
-   "symbol": "ConditionalSound_Changed",
-   "threshold": 0.7
-  },
-  "0x00425560": {
-   "addr": "0x00425560",
-   "below_threshold": false,
-   "body_sha256": "a0f862a8f1035ecc7dd89bd8576296dfddce507ff9d56e4d5cf3c3cb24c4479b",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 2,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 3,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "sound",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.5083,
-   "source": "src/sound/ConditionalSound_Reset.c",
-   "status": "scored",
-   "symbol": "ConditionalSound_Reset",
-   "threshold": 0.7
-  },
-  "0x00425580": {
-   "addr": "0x00425580",
-   "below_threshold": false,
-   "body_sha256": "57d8c8c4376277b70eac4b9f90566e9f472b210e05615af4f082cc9414bea944",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 3,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 3,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 2,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "sound",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 1.0,
-   "source": "src/sound/ConditionalSound_Close.c",
-   "status": "scored",
-   "symbol": "ConditionalSound_Close",
-   "threshold": 0.7
-  },
-  "0x004374C0": {
-   "addr": "0x004374C0",
-   "below_threshold": false,
-   "body_sha256": "61d0016da03b8e05de40632be4d45ff30f20157731e4939480a11d37596e851e",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "sound",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.5083,
-   "source": "src/sound/EnvironmentSound_GetParams.c",
-   "status": "scored",
-   "symbol": "EnvironmentSound_GetParams",
-   "threshold": 0.7
-  },
-  "0x004374D0": {
-   "addr": "0x004374D0",
-   "below_threshold": true,
-   "body_sha256": "03214e6275a660c882aa5ea499a4deb59bdb46ad62e00bc74fdc2d067a5c9a5c",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "jmp",
+     "last": "call",
      "succ": [
       {
-       "kind": "uncond",
-       "to": "0x0000003D"
+       "kind": "fallthrough",
+       "to": "0x0000003F"
       }
      ]
     },
     {
-     "addr": "0x0000003D",
-     "last": "nop",
+     "addr": "0x0000003F",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -647,7 +317,7 @@
       0
      ],
      "ret": 1,
-     "uncond": 1
+     "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
@@ -655,17 +325,17 @@
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
       2,
+      1,
       1
      ],
-     "ret": 1,
-     "uncond": 1
+     "ret": 2,
+     "uncond": 0
     },
     "retail": {
      "back_edges": 0,
      "blocks": 1,
-     "calls": 1,
+     "calls": 0,
      "cond": 0,
      "out_degree": [
       1,
@@ -679,112 +349,46 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.7737,
     "cond": 1.0,
     "out_degree": 0.5,
     "ret": 1.0,
-    "uncond": 0.0
-   },
-   "score": 0.65,
-   "score_raw": 0.35,
-   "source": "src/sound/EnvironmentSound_Changed.c",
-   "status": "scored",
-   "symbol": "EnvironmentSound_Changed",
-   "threshold": 0.7
-  },
-  "0x00437500": {
-   "addr": "0x00437500",
-   "below_threshold": false,
-   "body_sha256": "0d53d5ea5439ab967330e1871447b6c488b3a60fb9862bb77e7541a80c9c1ec4",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "sound",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
-   "source": "src/sound/EnvironmentSound_SetListener.c",
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/sound/ConditionalSound_GetParams.c",
    "status": "scored",
-   "symbol": "EnvironmentSound_SetListener",
+   "symbol": "ConditionalSound_GetParams",
    "threshold": 0.7
   },
-  "0x004874A0": {
-   "addr": "0x004874A0",
+  "0x004253A0": {
+   "addr": "0x004253A0",
    "below_threshold": false,
-   "body_sha256": "11866b01d8ea1bd178c257b47d5bedc45f0a3c0acb1392e0f998f267cb9c5632",
+   "body_sha256": "e8b9f873dc3a81dea9a234185a2c8c1f948d054f7baa2334bea40b558f028ae5",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -810,34 +414,34 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
-     "calls": 4,
+     "blocks": 3,
+     "calls": 2,
      "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 3,
-     "blocks": 7,
-     "calls": 7,
-     "cond": 4,
      "out_degree": [
       1,
       2,
-      4
+      0
      ],
      "ret": 1,
-     "uncond": 2
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 3,
+     "cond": 1,
+     "out_degree": [
+      1,
+      3,
+      1
+     ],
+     "ret": 1,
+     "uncond": 0
     },
     "retail": {
      "back_edges": 0,
      "blocks": 1,
-     "calls": 3,
+     "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
@@ -851,26 +455,46 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.2071,
-   "source": "src/sound/ConditionalContainer_Create.c",
+   "score": 0.8167,
+   "score_raw": 0.5695,
+   "source": "src/sound/ConditionalSound_Changed.c",
    "status": "scored",
-   "symbol": "ConditionalContainer_Create",
+   "symbol": "ConditionalSound_Changed",
    "threshold": 0.7
   },
-  "0x00487790": {
-   "addr": "0x00487790",
+  "0x00425560": {
+   "addr": "0x00425560",
    "below_threshold": false,
-   "body_sha256": "ba02f5e7e14001de6eaced60ab2eb2e09986798c42acf36274b76423754a2386",
+   "body_sha256": "a0f862a8f1035ecc7dd89bd8576296dfddce507ff9d56e4d5cf3c3cb24c4479b",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000038"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000038",
      "last": "ret",
      "succ": []
     }
@@ -896,12 +520,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
+     "blocks": 3,
+     "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -909,12 +533,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
+     "blocks": 6,
+     "calls": 3,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      3,
       1
      ],
      "ret": 2,
@@ -923,7 +547,7 @@
     "retail": {
      "back_edges": 0,
      "blocks": 1,
-     "calls": 0,
+     "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
@@ -937,26 +561,56 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
-   "source": "src/sound/ConditionalContainer_GetParams.c",
+   "score": 0.8167,
+   "score_raw": 0.5474,
+   "source": "src/sound/ConditionalSound_Reset.c",
    "status": "scored",
-   "symbol": "ConditionalContainer_GetParams",
+   "symbol": "ConditionalSound_Reset",
    "threshold": 0.7
   },
-  "0x004877A0": {
-   "addr": "0x004877A0",
+  "0x00425580": {
+   "addr": "0x00425580",
    "below_threshold": false,
-   "body_sha256": "0ccbde399cc06742aa3ea184b3f1e7c1096913e51c68c9632d298138a9147ab9",
+   "body_sha256": "57d8c8c4376277b70eac4b9f90566e9f472b210e05615af4f082cc9414bea944",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000046"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000046",
      "last": "ret",
      "succ": []
     }
@@ -982,98 +636,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
-     "calls": 4,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 3,
-     "blocks": 8,
-     "calls": 9,
-     "cond": 4,
-     "out_degree": [
-      2,
-      2,
-      4
-     ],
-     "ret": 2,
-     "uncond": 2
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "sound",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.1437,
-   "source": "src/sound/ConditionalContainer_Changed.c",
-   "status": "scored",
-   "symbol": "ConditionalContainer_Changed",
-   "threshold": 0.7
-  },
-  "0x00487BC0": {
-   "addr": "0x00487BC0",
-   "below_threshold": false,
-   "body_sha256": "39e6eb49b4f15f4fa45647d2edd85d8a716ec9edde56333255324608c9305062",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 3,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -1081,12 +649,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -1109,14 +677,781 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.788,
+   "score_raw": 0.788,
+   "source": "src/sound/ConditionalSound_Close.c",
+   "status": "scored",
+   "symbol": "ConditionalSound_Close",
+   "threshold": 0.7
+  },
+  "0x004374C0": {
+   "addr": "0x004374C0",
+   "below_threshold": false,
+   "body_sha256": "61d0016da03b8e05de40632be4d45ff30f20157731e4939480a11d37596e851e",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/sound/EnvironmentSound_GetParams.c",
+   "status": "scored",
+   "symbol": "EnvironmentSound_GetParams",
+   "threshold": 0.7
+  },
+  "0x004374D0": {
+   "addr": "0x004374D0",
+   "below_threshold": true,
+   "body_sha256": "03214e6275a660c882aa5ea499a4deb59bdb46ad62e00bc74fdc2d067a5c9a5c",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000003D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003D",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      0,
+      3,
+      0
+     ],
+     "ret": 0,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      0,
+      4,
+      1
+     ],
+     "ret": 0,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "score": 0.4667,
+   "score_raw": 0.2395,
+   "source": "src/sound/EnvironmentSound_Changed.c",
+   "status": "scored",
+   "symbol": "EnvironmentSound_Changed",
+   "threshold": 0.7
+  },
+  "0x00437500": {
+   "addr": "0x00437500",
+   "below_threshold": false,
+   "body_sha256": "0d53d5ea5439ab967330e1871447b6c488b3a60fb9862bb77e7541a80c9c1ec4",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/sound/EnvironmentSound_SetListener.c",
+   "status": "scored",
+   "symbol": "EnvironmentSound_SetListener",
+   "threshold": 0.7
+  },
+  "0x004874A0": {
+   "addr": "0x004874A0",
+   "below_threshold": false,
+   "body_sha256": "11866b01d8ea1bd178c257b47d5bedc45f0a3c0acb1392e0f998f267cb9c5632",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003B",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000046"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000046",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000054"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000054",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 4,
+     "cond": 0,
+     "out_degree": [
+      1,
+      4,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 4,
+     "blocks": 19,
+     "calls": 11,
+     "cond": 4,
+     "out_degree": [
+      1,
+      14,
+      4
+     ],
+     "ret": 1,
+     "uncond": 3
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5579,
+    "cond": 1.0,
+    "out_degree": 0.2,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.7695,
+   "score_raw": 0.2518,
+   "source": "src/sound/ConditionalContainer_Create.c",
+   "status": "scored",
+   "symbol": "ConditionalContainer_Create",
+   "threshold": 0.7
+  },
+  "0x00487790": {
+   "addr": "0x00487790",
+   "below_threshold": false,
+   "body_sha256": "ba02f5e7e14001de6eaced60ab2eb2e09986798c42acf36274b76423754a2386",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/sound/ConditionalContainer_GetParams.c",
+   "status": "scored",
+   "symbol": "ConditionalContainer_GetParams",
+   "threshold": 0.7
+  },
+  "0x004877A0": {
+   "addr": "0x004877A0",
+   "below_threshold": false,
+   "body_sha256": "0ccbde399cc06742aa3ea184b3f1e7c1096913e51c68c9632d298138a9147ab9",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004E",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000060"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000060",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 4,
+     "cond": 0,
+     "out_degree": [
+      1,
+      4,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 4,
+     "blocks": 19,
+     "calls": 11,
+     "cond": 4,
+     "out_degree": [
+      1,
+      14,
+      4
+     ],
+     "ret": 1,
+     "uncond": 3
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5579,
+    "cond": 1.0,
+    "out_degree": 0.2,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.7695,
+   "score_raw": 0.2518,
+   "source": "src/sound/ConditionalContainer_Changed.c",
+   "status": "scored",
+   "symbol": "ConditionalContainer_Changed",
+   "threshold": 0.7
+  },
+  "0x00487BC0": {
+   "addr": "0x00487BC0",
+   "below_threshold": false,
+   "body_sha256": "39e6eb49b4f15f4fa45647d2edd85d8a716ec9edde56333255324608c9305062",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000046"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000046",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      3,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      3,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6021,
+    "cond": 1.0,
+    "out_degree": 0.25,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.788,
+   "score_raw": 0.788,
    "source": "src/sound/ConditionalContainer_Close.c",
    "status": "scored",
    "symbol": "ConditionalContainer_Close",
@@ -1129,11 +1464,25 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
        "to": "0x00000040"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000057"
       }
      ]
     },
@@ -1178,26 +1527,26 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
-     "cond": 1,
+     "cond": 2,
      "out_degree": [
       1,
       1,
-      1
+      2
      ],
      "ret": 1,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 7,
+     "blocks": 8,
      "calls": 1,
-     "cond": 3,
+     "cond": 5,
      "out_degree": [
       1,
-      3,
-      3
+      2,
+      5
      ],
      "ret": 1,
      "uncond": 1
@@ -1219,14 +1568,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
+    "blocks": 0.8614,
+    "cond": 1.0,
+    "out_degree": 0.8333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.9,
-   "score_raw": 0.5619,
+   "score": 0.9403,
+   "score_raw": 0.6247,
    "source": "src/sound/Sound_InitLists.c",
    "status": "scored",
    "symbol": "Sound_InitLists",
@@ -1239,6 +1588,46 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000024"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000024",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000029"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000029",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002E",
      "last": "jne",
      "succ": [
       {
@@ -1258,6 +1647,26 @@
     },
     {
      "addr": "0x00000040",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000045"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000045",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000070"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000070",
      "last": "ret",
      "succ": []
     }
@@ -1283,12 +1692,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 9,
      "calls": 6,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      6,
       1
      ],
      "ret": 2,
@@ -1296,12 +1705,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 9,
      "calls": 6,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      6,
       1
      ],
      "ret": 2,
@@ -1324,14 +1733,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.5,
-    "ret": 0.5,
+    "blocks": 0.6667,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 0.0
    },
-   "score": 0.5375,
-   "score_raw": 0.5375,
+   "score": 0.6625,
+   "score_raw": 0.6625,
    "source": "src/sound/Sound_Shutdown.c",
    "status": "scored",
    "symbol": "Sound_Shutdown",
@@ -1344,275 +1753,17 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "sound",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 1.0,
-   "source": "src/sound/Sound_IsReady.c",
-   "status": "scored",
-   "symbol": "Sound_IsReady",
-   "threshold": 0.7
-  },
-  "0x00495CC0": {
-   "addr": "0x00495CC0",
-   "below_threshold": false,
-   "body_sha256": "43cbe1424424a988124e008447bb4bac8e381007be95a796ad8b9397e44c0ad0",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "sound",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 1.0,
-   "source": "src/sound/Sound_SetUpdateRate.c",
-   "status": "scored",
-   "symbol": "Sound_SetUpdateRate",
-   "threshold": 0.7
-  },
-  "0x00496250": {
-   "addr": "0x00496250",
-   "below_threshold": false,
-   "body_sha256": "da0d700f48a13a806013056b96d450dabc9168b3fc5dd5e7c6c36075ed97a2ba",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 2,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 7,
-     "calls": 4,
-     "cond": 3,
-     "out_degree": [
-      4,
-      0,
-      3
-     ],
-     "ret": 4,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "sound",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.4089,
-   "source": "src/sound/SoundList_Add.c",
-   "status": "scored",
-   "symbol": "SoundList_Add",
-   "threshold": 0.7
-  },
-  "0x00496640": {
-   "addr": "0x00496640",
-   "below_threshold": true,
-   "body_sha256": "be922576473d940925c5e3a16156c9ea3e07a901796b9d3ff7b4f93a5ced7a7b",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "jmp",
+     "last": "call",
      "succ": [
       {
-       "kind": "uncond",
-       "to": "0x0000004D"
+       "kind": "fallthrough",
+       "to": "0x0000001F"
       }
      ]
     },
     {
-     "addr": "0x0000004D",
-     "last": "nop",
+     "addr": "0x0000001F",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -1646,19 +1797,221 @@
       0
      ],
      "ret": 1,
-     "uncond": 1
+     "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 2,
      "calls": 1,
-     "cond": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/sound/Sound_IsReady.c",
+   "status": "scored",
+   "symbol": "Sound_IsReady",
+   "threshold": 0.7
+  },
+  "0x00495CC0": {
+   "addr": "0x00495CC0",
+   "below_threshold": false,
+   "body_sha256": "43cbe1424424a988124e008447bb4bac8e381007be95a796ad8b9397e44c0ad0",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/sound/Sound_SetUpdateRate.c",
+   "status": "scored",
+   "symbol": "Sound_SetUpdateRate",
+   "threshold": 0.7
+  },
+  "0x00496250": {
+   "addr": "0x00496250",
+   "below_threshold": false,
+   "body_sha256": "da0d700f48a13a806013056b96d450dabc9168b3fc5dd5e7c6c36075ed97a2ba",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000061"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000061",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000077"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000077",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
      "out_degree": [
       1,
       2,
-      1
+      0
      ],
      "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 14,
+     "calls": 4,
+     "cond": 4,
+     "out_degree": [
+      5,
+      5,
+      4
+     ],
+     "ret": 5,
      "uncond": 1
     },
     "retail": {
@@ -1678,14 +2031,125 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 0.5,
+    "out_degree": 0.3333,
     "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.2392,
+   "source": "src/sound/SoundList_Add.c",
+   "status": "scored",
+   "symbol": "SoundList_Add",
+   "threshold": 0.7
+  },
+  "0x00496640": {
+   "addr": "0x00496640",
+   "below_threshold": true,
+   "body_sha256": "be922576473d940925c5e3a16156c9ea3e07a901796b9d3ff7b4f93a5ced7a7b",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000004D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004D",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      0,
+      3,
+      0
+     ],
+     "ret": 0,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      0,
+      4,
+      1
+     ],
+     "ret": 0,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.35,
+   "score": 0.4667,
+   "score_raw": 0.2395,
    "source": "src/sound/SoundList_Remove.c",
    "status": "scored",
    "symbol": "SoundList_Remove",
@@ -1698,6 +2162,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "je",
      "succ": [
       {
@@ -1712,11 +2186,15 @@
     },
     {
      "addr": "0x00000047",
-     "last": "mov",
+     "last": "je",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x00000058"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x0000004D"
+       "to": "0x00000054"
       }
      ]
     },
@@ -1736,11 +2214,15 @@
     },
     {
      "addr": "0x00000054",
-     "last": "mov",
+     "last": "je",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x00000068"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x00000058"
+       "to": "0x0000005C"
       }
      ]
     },
@@ -1790,26 +2272,26 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 7,
+     "blocks": 8,
      "calls": 1,
-     "cond": 3,
+     "cond": 5,
      "out_degree": [
       2,
-      2,
-      3
+      1,
+      5
      ],
      "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 10,
+     "blocks": 11,
      "calls": 1,
-     "cond": 5,
+     "cond": 7,
      "out_degree": [
       3,
-      2,
-      5
+      1,
+      7
      ],
      "ret": 3,
      "uncond": 0
@@ -1831,14 +2313,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.8571,
-    "ret": 0.5,
+    "blocks": 0.9217,
+    "cond": 0.8999,
+    "out_degree": 0.6964,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.8036,
-   "score_raw": 0.7574,
+   "score": 0.8809,
+   "score_raw": 0.8252,
    "source": "src/sound/Voice_Unlink.c",
    "status": "scored",
    "symbol": "Voice_Unlink",
@@ -1851,6 +2333,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000063"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000063",
      "last": "jg",
      "succ": [
       {
@@ -1870,6 +2362,16 @@
     },
     {
      "addr": "0x00000070",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000086"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000086",
      "last": "jmp",
      "succ": [
       {
@@ -1881,7 +2383,12 @@
     {
      "addr": "0x00000099",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000A0"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -1905,29 +2412,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 6,
      "calls": 2,
      "cond": 1,
      "out_degree": [
-      2,
       1,
+      4,
       1
      ],
-     "ret": 2,
+     "ret": 1,
      "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 6,
-     "calls": 2,
-     "cond": 4,
+     "back_edges": 6,
+     "blocks": 22,
+     "calls": 3,
+     "cond": 13,
      "out_degree": [
       2,
-      0,
-      4
+      7,
+      13
      ],
      "ret": 2,
-     "uncond": 0
+     "uncond": 4
     },
     "retail": {
      "back_edges": 0,
@@ -1946,14 +2453,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.8333,
-    "ret": 0.5,
+    "blocks": 0.7124,
+    "cond": 0.7737,
+    "out_degree": 0.6667,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.5875,
-   "score_raw": 0.55,
+   "score": 0.6828,
+   "score_raw": 0.4327,
    "source": "src/sound/Voice_ReadPcm.c",
    "status": "scored",
    "symbol": "Voice_ReadPcm",
@@ -1961,11 +2468,21 @@
   },
   "0x00497410": {
    "addr": "0x00497410",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "7f661a33f1bbe0e6b31fbb5ed6c23b03eafa6e5ef61d0225b2d0436388cf8404",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000037"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000037",
      "last": "je",
      "succ": [
       {
@@ -2004,11 +2521,15 @@
     },
     {
      "addr": "0x00000088",
-     "last": "mov",
+     "last": "jne",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x00000080"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x0000008D"
+       "to": "0x000000A8"
       }
      ]
     },
@@ -2057,27 +2578,27 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 1,
-     "blocks": 7,
+     "back_edges": 2,
+     "blocks": 8,
      "calls": 1,
-     "cond": 3,
+     "cond": 4,
      "out_degree": [
       2,
       2,
-      3
+      4
      ],
      "ret": 2,
      "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 9,
+     "back_edges": 2,
+     "blocks": 10,
      "calls": 1,
-     "cond": 4,
+     "cond": 5,
      "out_degree": [
       3,
       2,
-      4
+      5
      ],
      "ret": 3,
      "uncond": 1
@@ -2098,15 +2619,15 @@
    },
    "module": "sound",
    "parts": {
-    "back_edges": 1.0,
-    "blocks": 0.8571,
-    "cond": 0.6,
-    "out_degree": 0.7619,
-    "ret": 0.5,
+    "back_edges": 0.7737,
+    "blocks": 0.8465,
+    "cond": 0.8838,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 0.0
    },
-   "score": 0.6236,
-   "score_raw": 0.5933,
+   "score": 0.7068,
+   "score_raw": 0.6909,
    "source": "src/sound/Sound_HashName.c",
    "status": "scored",
    "symbol": "Sound_HashName",
@@ -2119,6 +2640,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -2144,12 +2675,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2157,12 +2688,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -2185,14 +2716,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/sound/SoundParams_InitBasic.c",
    "status": "scored",
    "symbol": "SoundParams_InitBasic",
@@ -2205,6 +2736,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -2230,12 +2771,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2243,12 +2784,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2271,14 +2812,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/sound/Sound_GetVoiceCount.c",
    "status": "scored",
    "symbol": "Sound_GetVoiceCount",
@@ -2291,6 +2832,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004A",
      "last": "ret",
      "succ": []
     }
@@ -2316,12 +2877,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2329,12 +2890,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2357,14 +2918,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/sound/SoundSysDef_Delete.c",
    "status": "scored",
    "symbol": "SoundSysDef_Delete",
@@ -2377,6 +2938,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jmp",
      "succ": [
       {
@@ -2388,7 +2959,12 @@
     {
      "addr": "0x00000048",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -2412,28 +2988,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 2,
+     "blocks": 3,
      "calls": 1,
      "cond": 0,
      "out_degree": [
-      1,
-      1,
+      0,
+      3,
       0
      ],
-     "ret": 1,
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 2,
+     "blocks": 3,
      "calls": 1,
      "cond": 0,
      "out_degree": [
-      1,
-      1,
+      0,
+      3,
       0
      ],
-     "ret": 1,
+     "ret": 0,
      "uncond": 1
     },
     "retail": {
@@ -2453,14 +3029,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.65,
+   "score": 0.4667,
+   "score_raw": 0.4667,
    "source": "src/sound/Sound_SetRate.c",
    "status": "scored",
    "symbol": "Sound_SetRate",
@@ -2473,6 +3049,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -2498,12 +3084,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2511,12 +3097,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2539,14 +3125,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/sound/Sound_GetRate.c",
    "status": "scored",
    "symbol": "Sound_GetRate",
@@ -2559,6 +3145,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "je",
      "succ": [
       {
@@ -2573,13 +3169,8 @@
     },
     {
      "addr": "0x00000052",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000054"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000054",
@@ -2608,28 +3199,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
-      2,
+      3,
       1,
       2
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 0
     },
     "retail": {
@@ -2649,14 +3240,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.8614,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.9,
-   "score_raw": 0.805,
+   "score": 0.8611,
+   "score_raw": 0.8531,
    "source": "src/sound/SoundInst_Push.c",
    "status": "scored",
    "symbol": "SoundInst_Push",
@@ -2669,6 +3260,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "je",
      "succ": [
       {
@@ -2683,11 +3284,15 @@
     },
     {
      "addr": "0x00000048",
-     "last": "mov",
+     "last": "je",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x00000058"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x0000004C"
+       "to": "0x00000052"
       }
      ]
     },
@@ -2707,11 +3312,15 @@
     },
     {
      "addr": "0x00000052",
-     "last": "mov",
+     "last": "je",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x00000068"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x00000058"
+       "to": "0x0000005C"
       }
      ]
     },
@@ -2761,26 +3370,26 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 7,
+     "blocks": 8,
      "calls": 1,
-     "cond": 3,
+     "cond": 5,
      "out_degree": [
       2,
-      2,
-      3
+      1,
+      5
      ],
      "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 10,
+     "blocks": 11,
      "calls": 1,
-     "cond": 5,
+     "cond": 7,
      "out_degree": [
       3,
-      2,
-      5
+      1,
+      7
      ],
      "ret": 3,
      "uncond": 0
@@ -2802,14 +3411,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.8571,
-    "ret": 0.5,
+    "blocks": 0.9217,
+    "cond": 0.8999,
+    "out_degree": 0.6964,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.8036,
-   "score_raw": 0.7574,
+   "score": 0.8809,
+   "score_raw": 0.8252,
    "source": "src/sound/SoundInst_Unlink.c",
    "status": "scored",
    "symbol": "SoundInst_Unlink",
@@ -2822,6 +3431,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000053"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000053",
      "last": "ret",
      "succ": []
     }
@@ -2847,12 +3476,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2860,12 +3489,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2888,14 +3517,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/sound/SoundSys_NewController.c",
    "status": "scored",
    "symbol": "SoundSys_NewController",
@@ -2908,6 +3537,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000063"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000063",
      "last": "ret",
      "succ": []
     }
@@ -2933,12 +3582,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2946,12 +3595,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2974,14 +3623,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/sound/SoundSys_NewDef.c",
    "status": "scored",
    "symbol": "SoundSys_NewDef",
@@ -2994,6 +3643,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "je",
      "succ": [
       {
@@ -3013,6 +3672,16 @@
     },
     {
      "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000044"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000044",
      "last": "ret",
      "succ": []
     }
@@ -3038,12 +3707,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3051,12 +3720,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3079,14 +3748,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.775,
+   "score": 0.8442,
+   "score_raw": 0.8442,
    "source": "src/sound/Sound_GetListEvent.c",
    "status": "scored",
    "symbol": "Sound_GetListEvent",
@@ -3099,6 +3768,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "je",
      "succ": [
       {
@@ -3118,6 +3797,16 @@
     },
     {
      "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000044"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000044",
      "last": "ret",
      "succ": []
     }
@@ -3143,12 +3832,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3156,12 +3845,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3184,14 +3873,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.775,
+   "score": 0.8442,
+   "score_raw": 0.8442,
    "source": "src/sound/Sound_GetInfoEvent.c",
    "status": "scored",
    "symbol": "Sound_GetInfoEvent",
@@ -3204,6 +3893,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "je",
      "succ": [
       {
@@ -3223,6 +3922,16 @@
     },
     {
      "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000044"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000044",
      "last": "ret",
      "succ": []
     }
@@ -3248,12 +3957,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3261,12 +3970,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3289,14 +3998,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.775,
+   "score": 0.8442,
+   "score_raw": 0.8442,
    "source": "src/sound/Sound_GetFindEvent.c",
    "status": "scored",
    "symbol": "Sound_GetFindEvent",
@@ -3309,6 +4018,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "je",
      "succ": [
       {
@@ -3328,6 +4047,16 @@
     },
     {
      "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000044"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000044",
      "last": "ret",
      "succ": []
     }
@@ -3353,12 +4082,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3366,12 +4095,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3394,14 +4123,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.775,
+   "score": 0.8442,
+   "score_raw": 0.8442,
    "source": "src/sound/Sound_GetNameEvent.c",
    "status": "scored",
    "symbol": "Sound_GetNameEvent",
@@ -3414,6 +4143,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "je",
      "succ": [
       {
@@ -3433,6 +4172,16 @@
     },
     {
      "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000044"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000044",
      "last": "ret",
      "succ": []
     }
@@ -3458,12 +4207,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3471,12 +4220,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3499,14 +4248,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.775,
+   "score": 0.8442,
+   "score_raw": 0.8442,
    "source": "src/sound/Sound_GetSetPosEvent.c",
    "status": "scored",
    "symbol": "Sound_GetSetPosEvent",
@@ -3519,6 +4268,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "je",
      "succ": [
       {
@@ -3538,6 +4297,16 @@
     },
     {
      "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000044"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000044",
      "last": "ret",
      "succ": []
     }
@@ -3563,12 +4332,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3576,12 +4345,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3604,14 +4373,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.775,
+   "score": 0.8442,
+   "score_raw": 0.8442,
    "source": "src/sound/Sound_GetSetVolumeEvent.c",
    "status": "scored",
    "symbol": "Sound_GetSetVolumeEvent",
@@ -3624,6 +4393,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "je",
      "succ": [
       {
@@ -3643,6 +4422,16 @@
     },
     {
      "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000044"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000044",
      "last": "ret",
      "succ": []
     }
@@ -3668,12 +4457,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3681,12 +4470,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3709,14 +4498,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.775,
+   "score": 0.8442,
+   "score_raw": 0.8442,
    "source": "src/sound/Sound_GetSetPitchEvent.c",
    "status": "scored",
    "symbol": "Sound_GetSetPitchEvent",
@@ -3729,6 +4518,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "je",
      "succ": [
       {
@@ -3748,6 +4547,16 @@
     },
     {
      "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000044"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000044",
      "last": "ret",
      "succ": []
     }
@@ -3773,12 +4582,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3786,12 +4595,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3814,14 +4623,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.775,
+   "score": 0.8442,
+   "score_raw": 0.8442,
    "source": "src/sound/Sound_GetSetGlobalEvent.c",
    "status": "scored",
    "symbol": "Sound_GetSetGlobalEvent",
@@ -3834,6 +4643,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "je",
      "succ": [
       {
@@ -3853,6 +4672,16 @@
     },
     {
      "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000044"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000044",
      "last": "ret",
      "succ": []
     }
@@ -3878,12 +4707,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3891,12 +4720,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3919,14 +4748,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.775,
+   "score": 0.8442,
+   "score_raw": 0.8442,
    "source": "src/sound/Sound_GetRangeEvent.c",
    "status": "scored",
    "symbol": "Sound_GetRangeEvent",
@@ -3939,6 +4768,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "je",
      "succ": [
       {
@@ -3958,6 +4797,16 @@
     },
     {
      "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000044"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000044",
      "last": "ret",
      "succ": []
     }
@@ -3983,12 +4832,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -3996,12 +4845,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -4024,14 +4873,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.775,
+   "score": 0.8442,
+   "score_raw": 0.8442,
    "source": "src/sound/Sound_GetDurationEvent.c",
    "status": "scored",
    "symbol": "Sound_GetDurationEvent",
@@ -4044,6 +4893,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "je",
      "succ": [
       {
@@ -4063,6 +4922,16 @@
     },
     {
      "addr": "0x00000040",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000050",
      "last": "ret",
      "succ": []
     }
@@ -4088,12 +4957,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -4101,12 +4970,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -4129,14 +4998,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.775,
+   "score": 0.8442,
+   "score_raw": 0.8442,
    "source": "src/sound/Sound_GetStopEvent.c",
    "status": "scored",
    "symbol": "Sound_GetStopEvent",
@@ -4149,6 +5018,46 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000031"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000031",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003D",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000054"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000054",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005B",
      "last": "je",
      "succ": [
       {
@@ -4212,12 +5121,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 8,
      "calls": 5,
      "cond": 2,
      "out_degree": [
       1,
-      1,
+      5,
       2
      ],
      "ret": 1,
@@ -4225,12 +5134,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 10,
      "calls": 6,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      6,
       2
      ],
      "ret": 2,
@@ -4253,14 +5162,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7022,
     "cond": 1.0,
-    "out_degree": 0.75,
-    "ret": 0.5,
+    "out_degree": 0.375,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.8875,
-   "score_raw": 0.92,
+   "score": 0.7979,
+   "score_raw": 0.8194,
    "source": "src/sound/SoundParams_New.c",
    "status": "scored",
    "symbol": "SoundParams_New",
@@ -4273,6 +5182,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004A",
      "last": "ret",
      "succ": []
     }
@@ -4298,12 +5227,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -4311,12 +5240,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -4339,14 +5268,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/sound/Sound_AddTask.c",
    "status": "scored",
    "symbol": "Sound_AddTask",
@@ -4359,6 +5288,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004A",
      "last": "ret",
      "succ": []
     }
@@ -4384,12 +5333,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -4397,12 +5346,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -4425,14 +5374,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/sound/Sound_RemoveTask.c",
    "status": "scored",
    "symbol": "Sound_RemoveTask",
@@ -4445,6 +5394,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jne",
      "succ": [
       {
@@ -4518,12 +5477,12 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 2,
      "cond": 2,
      "out_degree": [
       1,
-      2,
+      3,
       2
      ],
      "ret": 1,
@@ -4531,12 +5490,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 2,
      "cond": 2,
      "out_degree": [
       1,
-      2,
+      3,
       2
      ],
      "ret": 1,
@@ -4559,14 +5518,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
+    "blocks": 0.8999,
+    "cond": 0.7307,
+    "out_degree": 0.9,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.65,
+   "score": 0.6561,
+   "score_raw": 0.6561,
    "source": "src/sound/SoundHandle_Play.c",
    "status": "scored",
    "symbol": "SoundHandle_Play",
@@ -4574,11 +5533,21 @@
   },
   "0x004E6FA0": {
    "addr": "0x004E6FA0",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "d3ef969ae6d60fc3ae7625bbb4b49d46598f504cccad1eb072405937315348a7",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "je",
      "succ": [
       {
@@ -4669,23 +5638,13 @@
     },
     {
      "addr": "0x0000007D",
-     "last": "lea",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000080"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000080",
-     "last": "xor",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000082"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000082",
@@ -4714,28 +5673,28 @@
    "metrics": {
     "c11": {
      "back_edges": 2,
-     "blocks": 10,
+     "blocks": 11,
      "calls": 1,
      "cond": 5,
      "out_degree": [
-      1,
-      4,
+      3,
+      3,
       5
      ],
-     "ret": 1,
+     "ret": 3,
      "uncond": 2
     },
     "c11_raw": {
-     "back_edges": 2,
-     "blocks": 19,
+     "back_edges": 3,
+     "blocks": 20,
      "calls": 1,
-     "cond": 12,
+     "cond": 13,
      "out_degree": [
-      2,
-      5,
-      12
+      4,
+      3,
+      13
      ],
-     "ret": 2,
+     "ret": 4,
      "uncond": 2
     },
     "retail": {
@@ -4754,15 +5713,15 @@
    },
    "module": "sound",
    "parts": {
-    "back_edges": 0.5,
-    "blocks": 0.9,
-    "cond": 0.8333,
-    "out_degree": 0.7111,
-    "ret": 0.3333,
+    "back_edges": 0.7737,
+    "blocks": 0.8838,
+    "cond": 0.8999,
+    "out_degree": 0.8384,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.5983,
-   "score_raw": 0.4842,
+   "score": 0.7541,
+   "score_raw": 0.622,
    "source": "src/sound/SoundHandle_IsPlaying.c",
    "status": "scored",
    "symbol": "SoundHandle_IsPlaying",
@@ -4775,6 +5734,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -4800,12 +5769,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4813,12 +5782,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4841,14 +5810,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/sound/Sound_GetTasks.c",
    "status": "scored",
    "symbol": "Sound_GetTasks",
@@ -4861,6 +5830,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -4886,12 +5865,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4899,12 +5878,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4927,14 +5906,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/sound/Sound_SetUnusedOff.c",
    "status": "scored",
    "symbol": "Sound_SetUnusedOff",
@@ -4942,11 +5921,21 @@
   },
   "0x004E88E0": {
    "addr": "0x004E88E0",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "b2ca5da3bc093b28f19f8313ccb3439e32b6f2384e56708427a14e498f04e7f8",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "je",
      "succ": [
       {
@@ -4977,7 +5966,12 @@
     {
      "addr": "0x0000004D",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -5001,25 +5995,25 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 5,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      2,
       1,
+      3,
       1
      ],
-     "ret": 2,
+     "ret": 1,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      2,
       2
      ],
      "ret": 2,
@@ -5042,14 +6036,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.8333,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.7333,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.5875,
-   "score_raw": 0.655,
+   "score": 0.7082,
+   "score_raw": 0.7442,
    "source": "src/sound/SoundDefSound_Delete.c",
    "status": "scored",
    "symbol": "SoundDefSound_Delete",
@@ -5062,6 +6056,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -5087,12 +6091,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5100,12 +6104,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -5128,14 +6132,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/sound/SoundDefSound_Stop.c",
    "status": "scored",
    "symbol": "SoundDefSound_Stop",
@@ -5148,6 +6152,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "jne",
      "succ": [
       {
@@ -5162,6 +6176,16 @@
     },
     {
      "addr": "0x00000047",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005E",
      "last": "jne",
      "succ": [
       {
@@ -5176,13 +6200,8 @@
     },
     {
      "addr": "0x00000062",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000069"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000069",
@@ -5211,28 +6230,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 6,
      "calls": 2,
      "cond": 2,
      "out_degree": [
-      1,
-      1,
+      2,
+      2,
       2
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 6,
+     "blocks": 8,
      "calls": 2,
      "cond": 3,
      "out_degree": [
+      3,
       2,
-      1,
       3
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 0
     },
     "retail": {
@@ -5252,14 +6271,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 0.3636,
-    "cond": 0.2222,
-    "out_degree": 0.8409,
-    "ret": 1.0,
+    "blocks": 0.72,
+    "cond": 0.5352,
+    "out_degree": 0.7576,
+    "ret": 0.7737,
     "uncond": 0.0
    },
-   "score": 0.4115,
-   "score_raw": 0.3917,
+   "score": 0.5167,
+   "score_raw": 0.5348,
    "source": "src/sound/SoundDefSound_Find.c",
    "status": "scored",
    "symbol": "SoundDefSound_Find",
@@ -5272,6 +6291,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "je",
      "succ": [
       {
@@ -5286,13 +6315,8 @@
     },
     {
      "addr": "0x00000049",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000055"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000055",
@@ -5321,28 +6345,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "retail": {
@@ -5362,14 +6386,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.8614,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.9,
-   "score_raw": 0.9,
+   "score": 0.8611,
+   "score_raw": 0.8611,
    "source": "src/sound/SoundDefSound_GetName.c",
    "status": "scored",
    "symbol": "SoundDefSound_GetName",
@@ -5382,6 +6406,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -5407,12 +6441,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5420,12 +6454,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -5448,14 +6482,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/sound/SoundDefSound_SetPitch.c",
    "status": "scored",
    "symbol": "SoundDefSound_SetPitch",
@@ -5468,6 +6502,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -5493,12 +6547,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -5506,12 +6560,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -5534,14 +6588,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/sound/SoundDefSound_Shutdown.c",
    "status": "scored",
    "symbol": "SoundDefSound_Shutdown",
@@ -5554,6 +6608,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -5579,12 +6643,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5592,12 +6656,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5620,14 +6684,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/sound/SoundDefSound_GetType.c",
    "status": "scored",
    "symbol": "SoundDefSound_GetType",
@@ -5635,11 +6699,21 @@
   },
   "0x004E9B60": {
    "addr": "0x004E9B60",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "fe1231d242a4bceab0386e871d92a8d55adf050db2bf0540a67040d52f57a038",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "je",
      "succ": [
       {
@@ -5670,7 +6744,12 @@
     {
      "addr": "0x0000004D",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -5694,25 +6773,25 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 5,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      2,
       1,
+      3,
       1
      ],
-     "ret": 2,
+     "ret": 1,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      2,
       2
      ],
      "ret": 2,
@@ -5735,14 +6814,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.8333,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.7333,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.5875,
-   "score_raw": 0.655,
+   "score": 0.7082,
+   "score_raw": 0.7442,
    "source": "src/sound/SoundDefTriggerOnce_Delete.c",
    "status": "scored",
    "symbol": "SoundDefTriggerOnce_Delete",
@@ -5755,6 +6834,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "jne",
      "succ": [
       {
@@ -5769,6 +6858,16 @@
     },
     {
      "addr": "0x00000047",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005E",
      "last": "jne",
      "succ": [
       {
@@ -5783,13 +6882,8 @@
     },
     {
      "addr": "0x00000062",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000069"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000069",
@@ -5818,28 +6912,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 6,
      "calls": 2,
      "cond": 2,
      "out_degree": [
-      1,
-      1,
+      2,
+      2,
       2
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 6,
+     "blocks": 8,
      "calls": 2,
      "cond": 3,
      "out_degree": [
+      3,
       2,
-      1,
       3
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 0
     },
     "retail": {
@@ -5859,14 +6953,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 0.3636,
-    "cond": 0.2222,
-    "out_degree": 0.8409,
-    "ret": 1.0,
+    "blocks": 0.72,
+    "cond": 0.5352,
+    "out_degree": 0.7576,
+    "ret": 0.7737,
     "uncond": 0.0
    },
-   "score": 0.4115,
-   "score_raw": 0.3917,
+   "score": 0.5167,
+   "score_raw": 0.5348,
    "source": "src/sound/SoundDefTriggerOnce_Find.c",
    "status": "scored",
    "symbol": "SoundDefTriggerOnce_Find",
@@ -5879,6 +6973,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "je",
      "succ": [
       {
@@ -5893,13 +6997,8 @@
     },
     {
      "addr": "0x00000049",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000055"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000055",
@@ -5928,28 +7027,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "retail": {
@@ -5969,14 +7068,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.8614,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.9,
-   "score_raw": 0.9,
+   "score": 0.8611,
+   "score_raw": 0.8611,
    "source": "src/sound/SoundDefTriggerOnce_GetName.c",
    "status": "scored",
    "symbol": "SoundDefTriggerOnce_GetName",
@@ -5989,6 +7088,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -6014,12 +7123,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6027,12 +7136,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -6055,14 +7164,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/sound/SoundDefTriggerOnce_SetPitch.c",
    "status": "scored",
    "symbol": "SoundDefTriggerOnce_SetPitch",
@@ -6075,6 +7184,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -6100,12 +7219,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6113,12 +7232,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -6141,14 +7260,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/sound/SoundDefTriggerOnce_Stop.c",
    "status": "scored",
    "symbol": "SoundDefTriggerOnce_Stop",
@@ -6161,6 +7280,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -6186,12 +7325,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -6199,12 +7338,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -6227,14 +7366,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/sound/SoundDefTriggerOnce_Shutdown.c",
    "status": "scored",
    "symbol": "SoundDefTriggerOnce_Shutdown",
@@ -6247,6 +7386,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -6272,12 +7421,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6285,12 +7434,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6313,14 +7462,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/sound/SoundDefTriggerOnce_GetType.c",
    "status": "scored",
    "symbol": "SoundDefTriggerOnce_GetType",
@@ -6333,6 +7482,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "je",
      "succ": [
       {
@@ -6357,11 +7516,11 @@
     },
     {
      "addr": "0x0000004A",
-     "last": "lea",
+     "last": "jmp",
      "succ": [
       {
-       "kind": "fallthrough",
-       "to": "0x00000050"
+       "kind": "uncond",
+       "to": "0x0000005D"
       }
      ]
     },
@@ -6378,7 +7537,142 @@
     {
      "addr": "0x0000005D",
      "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000060"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 6,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      0,
+      5,
+      1
+     ],
+     "ret": 0,
+     "uncond": 3
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 11,
+     "calls": 1,
+     "cond": 5,
+     "out_degree": [
+      2,
+      4,
+      5
+     ],
+     "ret": 2,
+     "uncond": 3
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 1,
+     "out_degree": [
+      2,
+      0,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    }
+   },
+   "module": "sound",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7124,
+    "cond": 1.0,
+    "out_degree": 0.1667,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "score": 0.5031,
+   "score_raw": 0.4783,
+   "source": "src/sound/SoundDefGraph_Run.c",
+   "status": "scored",
+   "symbol": "SoundDefGraph_Run",
+   "threshold": 0.7
+  },
+  "0x004EA8A0": {
+   "addr": "0x004EA8A0",
+   "below_threshold": false,
+   "body_sha256": "80d9de64862c3cf5856f3470882b9203e1b823440c43c81acccd3c2995310ba2",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000040"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000039"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000039",
+     "last": "ret",
      "succ": []
+    },
+    {
+     "addr": "0x00000040",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000004D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004D",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -6411,131 +7705,16 @@
       1
      ],
      "ret": 1,
-     "uncond": 2
-    },
-    "c11_raw": {
-     "back_edges": 1,
-     "blocks": 10,
-     "calls": 1,
-     "cond": 4,
-     "out_degree": [
-      1,
-      5,
-      4
-     ],
-     "ret": 1,
-     "uncond": 2
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 2,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    }
-   },
-   "module": "sound",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 0.6,
-    "cond": 1.0,
-    "out_degree": 0.4,
-    "ret": 0.5,
-    "uncond": 0.0
-   },
-   "score": 0.585,
-   "score_raw": 0.265,
-   "source": "src/sound/SoundDefGraph_Run.c",
-   "status": "scored",
-   "symbol": "SoundDefGraph_Run",
-   "threshold": 0.7
-  },
-  "0x004EA8A0": {
-   "addr": "0x004EA8A0",
-   "below_threshold": true,
-   "body_sha256": "80d9de64862c3cf5856f3470882b9203e1b823440c43c81acccd3c2995310ba2",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "je",
-     "succ": [
-      {
-       "kind": "cond",
-       "to": "0x00000040"
-      },
-      {
-       "kind": "fallthrough",
-       "to": "0x00000039"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000039",
-     "last": "ret",
-     "succ": []
-    },
-    {
-     "addr": "0x00000040",
-     "last": "jmp",
-     "succ": [
-      {
-       "kind": "uncond",
-       "to": "0x0000004D"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000004D",
-     "last": "nop",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 4,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      2,
-      1,
-      1
-     ],
-     "ret": 2,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      2,
       2
      ],
      "ret": 2,
@@ -6558,14 +7737,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.8333,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.7333,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.5875,
-   "score_raw": 0.655,
+   "score": 0.7082,
+   "score_raw": 0.7442,
    "source": "src/sound/SoundDefGraph_Delete.c",
    "status": "scored",
    "symbol": "SoundDefGraph_Delete",
@@ -6578,6 +7757,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -6603,12 +7792,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6616,12 +7805,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -6644,14 +7833,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/sound/SoundDefGraph_Stop.c",
    "status": "scored",
    "symbol": "SoundDefGraph_Stop",
@@ -6664,6 +7853,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "jne",
      "succ": [
       {
@@ -6678,6 +7877,16 @@
     },
     {
      "addr": "0x00000047",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005E",
      "last": "jne",
      "succ": [
       {
@@ -6692,13 +7901,8 @@
     },
     {
      "addr": "0x00000062",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000069"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000069",
@@ -6727,28 +7931,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 6,
      "calls": 2,
      "cond": 2,
      "out_degree": [
-      1,
-      1,
+      2,
+      2,
       2
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 6,
+     "blocks": 8,
      "calls": 2,
      "cond": 3,
      "out_degree": [
+      3,
       2,
-      1,
       3
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 0
     },
     "retail": {
@@ -6768,14 +7972,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 0.3636,
-    "cond": 0.2222,
-    "out_degree": 0.8409,
-    "ret": 1.0,
+    "blocks": 0.72,
+    "cond": 0.5352,
+    "out_degree": 0.7576,
+    "ret": 0.7737,
     "uncond": 0.0
    },
-   "score": 0.4115,
-   "score_raw": 0.3917,
+   "score": 0.5167,
+   "score_raw": 0.5348,
    "source": "src/sound/SoundDefGraph_Find.c",
    "status": "scored",
    "symbol": "SoundDefGraph_Find",
@@ -6788,6 +7992,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "je",
      "succ": [
       {
@@ -6802,13 +8016,8 @@
     },
     {
      "addr": "0x00000049",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000055"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000055",
@@ -6837,28 +8046,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "retail": {
@@ -6878,14 +8087,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.8614,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.9,
-   "score_raw": 0.9,
+   "score": 0.8611,
+   "score_raw": 0.8611,
    "source": "src/sound/SoundDefGraph_GetName.c",
    "status": "scored",
    "symbol": "SoundDefGraph_GetName",
@@ -6898,6 +8107,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "jmp",
      "succ": [
       {
@@ -6947,12 +8166,12 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       1,
-      1,
+      2,
       1
      ],
      "ret": 1,
@@ -6960,13 +8179,13 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 7,
+     "blocks": 8,
      "calls": 1,
-     "cond": 3,
+     "cond": 5,
      "out_degree": [
       2,
-      2,
-      3
+      1,
+      5
      ],
      "ret": 2,
      "uncond": 0
@@ -6988,14 +8207,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 0.3333,
+    "blocks": 0.6021,
     "cond": 0.0,
-    "out_degree": 0.3333,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.2833,
-   "score_raw": 0.3036,
+   "score": 0.338,
+   "score_raw": 0.4235,
    "source": "src/sound/SoundDef_SetPos.c",
    "status": "scored",
    "symbol": "SoundDef_SetPos",
@@ -7008,6 +8227,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -7033,12 +8262,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7046,12 +8275,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -7074,14 +8303,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/sound/SoundDefGraph_SetPitch.c",
    "status": "scored",
    "symbol": "SoundDefGraph_SetPitch",
@@ -7094,6 +8323,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "ret",
      "succ": []
     }
@@ -7119,12 +8358,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7132,12 +8371,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       3,
-      0,
+      1,
       2
      ],
      "ret": 3,
@@ -7160,14 +8399,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.3333,
+    "blocks": 0.8281,
     "cond": 0.0,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "out_degree": 0.5,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.5083,
-   "score_raw": 0.74,
+   "score": 0.6481,
+   "score_raw": 0.8321,
    "source": "src/sound/SoundDef_SetGlobal.c",
    "status": "scored",
    "symbol": "SoundDef_SetGlobal",
@@ -7180,6 +8419,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -7205,12 +8464,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -7218,12 +8477,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -7246,14 +8505,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/sound/SoundDefGraph_Shutdown.c",
    "status": "scored",
    "symbol": "SoundDefGraph_Shutdown",
@@ -7266,6 +8525,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -7291,12 +8560,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7304,12 +8573,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7332,14 +8601,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/sound/SoundDefGraph_GetType.c",
    "status": "scored",
    "symbol": "SoundDefGraph_GetType",
@@ -7352,6 +8621,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "je",
      "succ": [
       {
@@ -7366,6 +8645,16 @@
     },
     {
      "addr": "0x0000006F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000008A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000008A",
      "last": "ret",
      "succ": []
     },
@@ -7396,12 +8685,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -7409,13 +8698,13 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 7,
      "calls": 2,
-     "cond": 2,
+     "cond": 3,
      "out_degree": [
       2,
-      1,
-      2
+      2,
+      3
      ],
      "ret": 2,
      "uncond": 0
@@ -7437,14 +8726,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.6,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.76,
+   "score": 0.8834,
+   "score_raw": 0.7929,
    "source": "src/sound/SoundDefGroup_Create.c",
    "status": "scored",
    "symbol": "SoundDefGroup_Create",
@@ -7457,6 +8746,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -7482,12 +8781,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7495,12 +8794,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -7523,14 +8822,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/sound/SoundDefGroup_Stop.c",
    "status": "scored",
    "symbol": "SoundDefGroup_Stop",
@@ -7543,6 +8842,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "je",
      "succ": [
       {
@@ -7557,13 +8866,8 @@
     },
     {
      "addr": "0x00000046",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000004F"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x0000004F",
@@ -7592,28 +8896,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "retail": {
@@ -7633,14 +8937,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.8614,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.9,
-   "score_raw": 0.9,
+   "score": 0.8611,
+   "score_raw": 0.8611,
    "source": "src/sound/SoundDefGroup_GetName.c",
    "status": "scored",
    "symbol": "SoundDefGroup_GetName",
@@ -7653,6 +8957,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "ret",
      "succ": []
     }
@@ -7678,12 +8992,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7691,15 +9005,15 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "retail": {
@@ -7719,14 +9033,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5333,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/sound/SoundDefGroup_SetPos.c",
    "status": "scored",
    "symbol": "SoundDefGroup_SetPos",
@@ -7739,6 +9053,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -7764,12 +9098,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -7777,12 +9111,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -7805,14 +9139,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/sound/SoundDefGroup_Shutdown.c",
    "status": "scored",
    "symbol": "SoundDefGroup_Shutdown",
@@ -7825,6 +9159,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -7850,12 +9194,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7863,12 +9207,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7891,14 +9235,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/sound/SoundDefGroup_GetType.c",
    "status": "scored",
    "symbol": "SoundDefGroup_GetType",
@@ -7911,6 +9255,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -7936,12 +9290,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7949,12 +9303,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7977,14 +9331,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/sound/SoundSysMicrophone_GetPlayEvent.c",
    "status": "scored",
    "symbol": "SoundSysMicrophone_GetPlayEvent",
@@ -7997,6 +9351,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -8022,12 +9386,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -8035,12 +9399,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -8063,14 +9427,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/sound/SoundManager_Create.c",
    "status": "scored",
    "symbol": "SoundManager_Create",
@@ -8083,6 +9447,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -8108,12 +9482,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -8121,12 +9495,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -8149,14 +9523,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/sound/SoundManager_GetParams.c",
    "status": "scored",
    "symbol": "SoundManager_GetParams",
@@ -8169,6 +9543,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000046"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000046",
      "last": "ret",
      "succ": []
     }
@@ -8194,12 +9598,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -8207,12 +9611,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -8235,14 +9639,14 @@
    "module": "sound",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.788,
+   "score_raw": 0.788,
    "source": "src/sound/SoundManager_Close.c",
    "status": "scored",
    "symbol": "SoundManager_Close",

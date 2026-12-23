@@ -25,6 +25,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005F",
      "last": "ret",
      "succ": []
     }
@@ -50,12 +70,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -63,15 +83,15 @@
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 13,
-     "calls": 2,
+     "blocks": 16,
+     "calls": 4,
      "cond": 6,
      "out_degree": [
-      4,
-      3,
+      5,
+      5,
       6
      ],
-     "ret": 4,
+     "ret": 5,
      "uncond": 1
     },
     "retail": {
@@ -91,14 +111,14 @@
    "module": "fadeout",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.1029,
+   "score": 0.8167,
+   "score_raw": 0.2288,
    "source": "src/fadeout/FadeOut_InitTask.c",
    "status": "scored",
    "symbol": "FadeOut_InitTask",
@@ -106,13 +126,28 @@
   },
   "0x004E92B0": {
    "addr": "0x004E92B0",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "8b3cc3caebc10d1c2d35430a97b01b1fa4b574f283944c09566ba3ad36413bf5",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "jmp",
-     "succ": []
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000040"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -136,29 +171,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
-      1,
       0,
+      2,
       0
      ],
-     "ret": 1,
-     "uncond": 0
+     "ret": 0,
+     "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 6,
+     "back_edges": 2,
+     "blocks": 7,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       0,
-      4,
+      5,
       2
      ],
      "ret": 0,
-     "uncond": 2
+     "uncond": 4
     },
     "retail": {
      "back_edges": 0,
@@ -177,14 +212,14 @@
    "module": "fadeout",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
    },
-   "score": 1.0,
-   "score_raw": 0.0417,
+   "score": 0.4934,
+   "score_raw": 0.125,
    "source": "src/fadeout/FadeOut_FreeScene.c",
    "status": "scored",
    "symbol": "FadeOut_FreeScene",

@@ -25,6 +25,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "je",
      "succ": [
       {
@@ -39,13 +49,8 @@
     },
     {
      "addr": "0x00000039",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000040"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000040",
@@ -74,28 +79,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 10,
+     "blocks": 11,
      "calls": 1,
      "cond": 5,
      "out_degree": [
+      4,
       2,
-      3,
       5
      ],
-     "ret": 2,
+     "ret": 4,
      "uncond": 1
     },
     "retail": {
@@ -115,14 +120,14 @@
    "module": "rotatingobject",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.8614,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.9,
-   "score_raw": 0.355,
+   "score": 0.8611,
+   "score_raw": 0.4904,
    "source": "src/rotatingobject/RotatingObject_Stop.c",
    "status": "scored",
    "symbol": "RotatingObject_Stop",
@@ -135,6 +140,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "ret",
      "succ": []
     }
@@ -160,12 +175,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -173,15 +188,15 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 8,
+     "blocks": 9,
      "calls": 1,
      "cond": 4,
      "out_degree": [
-      2,
+      3,
       2,
       4
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 1
     },
     "retail": {
@@ -201,14 +216,14 @@
    "module": "rotatingobject",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.1437,
+   "score": 0.8684,
+   "score_raw": 0.2657,
    "source": "src/rotatingobject/RotatingObject_GetSoundInfo.c",
    "status": "scored",
    "symbol": "RotatingObject_GetSoundInfo",
@@ -221,6 +236,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -246,12 +271,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -259,12 +284,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -287,14 +312,14 @@
    "module": "rotatingobject",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/rotatingobject/RotatingObject_GetParams.c",
    "status": "scored",
    "symbol": "RotatingObject_GetParams",

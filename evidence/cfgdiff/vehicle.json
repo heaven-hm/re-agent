@@ -25,6 +25,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -50,12 +60,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -63,12 +73,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -91,14 +101,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.25,
+    "blocks": 0.7307,
     "cond": 0.0,
     "out_degree": 0.5,
-    "ret": 0.5,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.4625,
-   "score_raw": 0.4625,
+   "score": 0.6237,
+   "score_raw": 0.6237,
    "source": "src/vehicle/CarAI_IsMoveCmd.c",
    "status": "scored",
    "symbol": "CarAI_IsMoveCmd",
@@ -111,6 +121,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -136,12 +156,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -149,12 +169,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -177,14 +197,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.25,
+    "blocks": 0.7307,
     "cond": 0.0,
     "out_degree": 0.5,
-    "ret": 0.5,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.4625,
-   "score_raw": 0.4625,
+   "score": 0.6237,
+   "score_raw": 0.6237,
    "source": "src/vehicle/CarAI_IsStopCmd.c",
    "status": "scored",
    "symbol": "CarAI_IsStopCmd",
@@ -197,6 +217,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -222,12 +252,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -235,12 +265,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      2,
       2
      ],
      "ret": 2,
@@ -263,14 +293,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.185,
+   "score": 0.8684,
+   "score_raw": 0.2974,
    "source": "src/vehicle/CarAI_GetCarPos.c",
    "status": "scored",
    "symbol": "CarAI_GetCarPos",
@@ -283,6 +313,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -308,12 +348,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -321,15 +361,15 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 38,
+     "blocks": 40,
      "calls": 1,
-     "cond": 19,
+     "cond": 20,
      "out_degree": [
-      5,
-      14,
-      19
+      19,
+      1,
+      20
      ],
-     "ret": 5,
+     "ret": 19,
      "uncond": 0
     },
     "retail": {
@@ -349,14 +389,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.2063,
+   "score": 0.8684,
+   "score_raw": 0.3563,
    "source": "src/vehicle/CarAI_Create.c",
    "status": "scored",
    "symbol": "CarAI_Create",
@@ -369,6 +409,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -394,12 +444,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -407,12 +457,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -435,14 +485,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/vehicle/CarAI_GetParams.c",
    "status": "scored",
    "symbol": "CarAI_GetParams",
@@ -455,6 +505,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -480,12 +550,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -493,12 +563,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 7,
      "calls": 2,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      3,
       2
      ],
      "ret": 2,
@@ -521,14 +591,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.185,
+   "score": 0.8167,
+   "score_raw": 0.2839,
    "source": "src/vehicle/VehiclePart_Delete.c",
    "status": "scored",
    "symbol": "VehiclePart_Delete",
@@ -541,6 +611,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "je",
      "succ": [
       {
@@ -599,12 +679,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 5,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       2,
-      0,
+      1,
       2
      ],
      "ret": 2,
@@ -612,13 +692,13 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 6,
+     "blocks": 7,
      "calls": 1,
-     "cond": 3,
+     "cond": 4,
      "out_degree": [
       2,
       1,
-      3
+      4
      ],
      "ret": 2,
      "uncond": 0
@@ -640,14 +720,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.8,
-    "cond": 0.6667,
-    "out_degree": 0.9,
+    "blocks": 1.0,
+    "cond": 0.8281,
+    "out_degree": 0.8,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.8683,
-   "score_raw": 0.9333,
+   "score": 0.9356,
+   "score_raw": 0.9079,
    "source": "src/vehicle/VehiclePart_CollFilter.c",
    "status": "scored",
    "symbol": "VehiclePart_CollFilter",
@@ -660,6 +740,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -685,12 +785,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -698,12 +798,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -726,14 +826,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/vehicle/CarDoor_Close.c",
    "status": "scored",
    "symbol": "CarDoor_Close",
@@ -746,6 +846,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -771,12 +881,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -784,12 +894,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -812,14 +922,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/CarDoor_GetType.c",
    "status": "scored",
    "symbol": "CarDoor_GetType",
@@ -832,6 +942,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -857,12 +987,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -870,12 +1000,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -898,14 +1028,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/vehicle/HeliWheel_Close.c",
    "status": "scored",
    "symbol": "HeliWheel_Close",
@@ -918,6 +1048,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -943,12 +1083,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -956,12 +1096,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -984,14 +1124,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/HeliWheel_GetType.c",
    "status": "scored",
    "symbol": "HeliWheel_GetType",
@@ -1004,6 +1144,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -1029,12 +1189,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -1042,12 +1202,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -1070,14 +1230,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/vehicle/HeliDoor_Close.c",
    "status": "scored",
    "symbol": "HeliDoor_Close",
@@ -1090,6 +1250,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -1115,12 +1285,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1128,12 +1298,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1156,14 +1326,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/HeliDoor_GetType.c",
    "status": "scored",
    "symbol": "HeliDoor_GetType",
@@ -1176,6 +1346,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "je",
      "succ": [
       {
@@ -1248,12 +1428,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 3,
      "out_degree": [
       2,
-      0,
+      1,
       3
      ],
      "ret": 2,
@@ -1261,13 +1441,13 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 7,
+     "blocks": 8,
      "calls": 1,
-     "cond": 4,
+     "cond": 5,
      "out_degree": [
       2,
       1,
-      4
+      5
      ],
      "ret": 2,
      "uncond": 0
@@ -1289,14 +1469,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.8333,
-    "cond": 0.75,
-    "out_degree": 0.9333,
+    "blocks": 1.0,
+    "cond": 0.8614,
+    "out_degree": 0.8333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.8983,
-   "score_raw": 0.9429,
+   "score": 0.9473,
+   "score_raw": 0.9196,
    "source": "src/vehicle/Missile_CollFilter.c",
    "status": "scored",
    "symbol": "Missile_CollFilter",
@@ -1309,6 +1489,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jmp",
      "succ": [
       {
@@ -1320,6 +1510,232 @@
     {
      "addr": "0x0000003D",
      "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      0,
+      3,
+      0
+     ],
+     "ret": 0,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      0,
+      4,
+      1
+     ],
+     "ret": 0,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "score": 0.4667,
+   "score_raw": 0.2395,
+   "source": "src/vehicle/Missile_Init.c",
+   "status": "scored",
+   "symbol": "Missile_Init",
+   "threshold": 0.7
+  },
+  "0x00428610": {
+   "addr": "0x00428610",
+   "below_threshold": false,
+   "body_sha256": "1e4617a69d4a6e9607ef65221e26014fec49e32e1aa6dff5348e70b66de77a25",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000040"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003A",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000040",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 2,
+     "cond": 1,
+     "out_degree": [
+      2,
+      2,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 14,
+     "calls": 4,
+     "cond": 6,
+     "out_degree": [
+      3,
+      5,
+      6
+     ],
+     "ret": 3,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      1,
+      1,
+      1
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "score": 0.8442,
+   "score_raw": 0.4843,
+   "source": "src/vehicle/Missile_UpdateSound.c",
+   "status": "scored",
+   "symbol": "Missile_UpdateSound",
+   "threshold": 0.7
+  },
+  "0x00428910": {
+   "addr": "0x00428910",
+   "below_threshold": false,
+   "body_sha256": "cf86d5a202c22b0554b0049f9c2dae336078c8605a74aa068b194e539b521b77",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -1353,210 +1769,19 @@
       0
      ],
      "ret": 1,
-     "uncond": 1
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 4,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      1,
-      2,
-      1
-     ],
-     "ret": 1,
-     "uncond": 1
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 0.5,
-    "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
-    "uncond": 0.0
-   },
-   "score": 0.65,
-   "score_raw": 0.35,
-   "source": "src/vehicle/Missile_Init.c",
-   "status": "scored",
-   "symbol": "Missile_Init",
-   "threshold": 0.7
-  },
-  "0x00428610": {
-   "addr": "0x00428610",
-   "below_threshold": false,
-   "body_sha256": "1e4617a69d4a6e9607ef65221e26014fec49e32e1aa6dff5348e70b66de77a25",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "jne",
-     "succ": [
-      {
-       "kind": "cond",
-       "to": "0x00000040"
-      },
-      {
-       "kind": "fallthrough",
-       "to": "0x0000003A"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000003A",
-     "last": "ret",
-     "succ": []
-    },
-    {
-     "addr": "0x00000040",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 2,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 2,
-     "blocks": 12,
-     "calls": 3,
-     "cond": 6,
-     "out_degree": [
-      3,
-      3,
-      6
-     ],
-     "ret": 3,
-     "uncond": 1
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 2,
-     "out_degree": [
-      1,
-      1,
-      1
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
-    "uncond": 1.0
-   },
-   "score": 0.775,
-   "score_raw": 0.3042,
-   "source": "src/vehicle/Missile_UpdateSound.c",
-   "status": "scored",
-   "symbol": "Missile_UpdateSound",
-   "threshold": 0.7
-  },
-  "0x00428910": {
-   "addr": "0x00428910",
-   "below_threshold": false,
-   "body_sha256": "cf86d5a202c22b0554b0049f9c2dae336078c8605a74aa068b194e539b521b77",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 7,
+     "blocks": 8,
      "calls": 1,
      "cond": 3,
      "out_degree": [
-      3,
+      4,
       1,
       3
      ],
-     "ret": 3,
+     "ret": 4,
      "uncond": 0
     },
     "retail": {
@@ -1576,14 +1801,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.4,
+   "score": 0.8684,
+   "score_raw": 0.5352,
    "source": "src/vehicle/Missile_SteerNone.c",
    "status": "scored",
    "symbol": "Missile_SteerNone",
@@ -1596,6 +1821,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -1621,12 +1856,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1634,12 +1869,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -1662,14 +1897,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/vehicle/Missile_GetSize.c",
    "status": "scored",
    "symbol": "Missile_GetSize",
@@ -1682,6 +1917,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -1707,12 +1952,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1720,12 +1965,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -1748,14 +1993,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/vehicle/Missile_GetParams.c",
    "status": "scored",
    "symbol": "Missile_GetParams",
@@ -1768,280 +2013,23 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 2,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 2,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.5083,
-   "source": "src/vehicle/Missile_ReadModelArg.c",
-   "status": "scored",
-   "symbol": "Missile_ReadModelArg",
-   "threshold": 0.7
-  },
-  "0x00429910": {
-   "addr": "0x00429910",
-   "below_threshold": false,
-   "body_sha256": "3b704e00e8a4025ff1e9e88b15d5db6797227de7fd6a35d7d1a4b56f2217b49c",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.5083,
-   "source": "src/vehicle/Missile_GetModelSize.c",
-   "status": "scored",
-   "symbol": "Missile_GetModelSize",
-   "threshold": 0.7
-  },
-  "0x00429A20": {
-   "addr": "0x00429A20",
-   "below_threshold": false,
-   "body_sha256": "173a7de03e973d457075ed92c95129f7723c3ba03ee9265e47ce3d3e9f93e7d6",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 1.0,
-   "source": "src/vehicle/Missile_GetType.c",
-   "status": "scored",
-   "symbol": "Missile_GetType",
-   "threshold": 0.7
-  },
-  "0x00429D80": {
-   "addr": "0x00429D80",
-   "below_threshold": false,
-   "body_sha256": "e6939bd7dab0542684f029e0b6689fb1ba542e8cdc28ec2a40c9b0a387f292c8",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "jne",
+     "last": "call",
      "succ": [
       {
-       "kind": "cond",
-       "to": "0x00000060"
-      },
-      {
        "kind": "fallthrough",
-       "to": "0x00000057"
+       "to": "0x00000040"
       }
      ]
     },
     {
-     "addr": "0x00000057",
-     "last": "ret",
-     "succ": []
+     "addr": "0x00000040",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000060"
+      }
+     ]
     },
     {
      "addr": "0x00000060",
@@ -2071,97 +2059,11 @@
     "c11": {
      "back_edges": 0,
      "blocks": 3,
-     "calls": 3,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 8,
-     "calls": 3,
-     "cond": 6,
-     "out_degree": [
-      2,
-      0,
-      6
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 3,
      "calls": 2,
-     "cond": 2,
-     "out_degree": [
-      1,
-      1,
-      1
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
-    "uncond": 1.0
-   },
-   "score": 0.775,
-   "score_raw": 0.5729,
-   "source": "src/vehicle/Missile_StartSound.c",
-   "status": "scored",
-   "symbol": "Missile_StartSound",
-   "threshold": 0.7
-  },
-  "0x0042B030": {
-   "addr": "0x0042B030",
-   "below_threshold": false,
-   "body_sha256": "976149e7bd21da25021bc148f36db0d7ad4d5b72dd0151ebc28bd51bf9c3d7c8",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2169,12 +2071,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
+     "blocks": 5,
+     "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -2183,7 +2085,7 @@
     "retail": {
      "back_edges": 0,
      "blocks": 1,
-     "calls": 0,
+     "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
@@ -2197,123 +2099,37 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
-   "source": "src/vehicle/Train_GetParams.c",
+   "score": 0.8167,
+   "score_raw": 0.5655,
+   "source": "src/vehicle/Missile_ReadModelArg.c",
    "status": "scored",
-   "symbol": "Train_GetParams",
+   "symbol": "Missile_ReadModelArg",
    "threshold": 0.7
   },
-  "0x0042B220": {
-   "addr": "0x0042B220",
+  "0x00429910": {
+   "addr": "0x00429910",
    "below_threshold": false,
-   "body_sha256": "672b62466b0592d993ffc55b7734489ea2256ff1334e50a4e3cc25c0dfe3ae3f",
+   "body_sha256": "3b704e00e8a4025ff1e9e88b15d5db6797227de7fd6a35d7d1a4b56f2217b49c",
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 1,
-     "blocks": 8,
-     "calls": 1,
-     "cond": 4,
-     "out_degree": [
-      2,
-      2,
-      4
-     ],
-     "ret": 2,
-     "uncond": 1
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.1437,
-   "source": "src/vehicle/Train_GetSoundSource.c",
-   "status": "scored",
-   "symbol": "Train_GetSoundSource",
-   "threshold": 0.7
-  },
-  "0x0042B280": {
-   "addr": "0x0042B280",
-   "below_threshold": true,
-   "body_sha256": "09b9260d1b7878763288fc8905a9096405567fe6b210de918105796024578380",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "jmp",
+     "last": "call",
      "succ": [
       {
-       "kind": "uncond",
-       "to": "0x0000007C"
+       "kind": "fallthrough",
+       "to": "0x0000003F"
       }
      ]
     },
     {
-     "addr": "0x0000007C",
-     "last": "nop",
+     "addr": "0x0000003F",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -2347,19 +2163,553 @@
       0
      ],
      "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/vehicle/Missile_GetModelSize.c",
+   "status": "scored",
+   "symbol": "Missile_GetModelSize",
+   "threshold": 0.7
+  },
+  "0x00429A20": {
+   "addr": "0x00429A20",
+   "below_threshold": false,
+   "body_sha256": "173a7de03e973d457075ed92c95129f7723c3ba03ee9265e47ce3d3e9f93e7d6",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/vehicle/Missile_GetType.c",
+   "status": "scored",
+   "symbol": "Missile_GetType",
+   "threshold": 0.7
+  },
+  "0x00429D80": {
+   "addr": "0x00429D80",
+   "below_threshold": false,
+   "body_sha256": "e6939bd7dab0542684f029e0b6689fb1ba542e8cdc28ec2a40c9b0a387f292c8",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004D",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000060"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000057"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000057",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000060",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 6,
+     "calls": 3,
+     "cond": 1,
+     "out_degree": [
+      2,
+      3,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 3,
+     "blocks": 17,
+     "calls": 4,
+     "cond": 8,
+     "out_degree": [
+      3,
+      6,
+      8
+     ],
+     "ret": 3,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 2,
+     "out_degree": [
+      1,
+      1,
+      1
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7124,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
+    "uncond": 1.0
+   },
+   "score": 0.8239,
+   "score_raw": 0.458,
+   "source": "src/vehicle/Missile_StartSound.c",
+   "status": "scored",
+   "symbol": "Missile_StartSound",
+   "threshold": 0.7
+  },
+  "0x0042B030": {
+   "addr": "0x0042B030",
+   "below_threshold": false,
+   "body_sha256": "976149e7bd21da25021bc148f36db0d7ad4d5b72dd0151ebc28bd51bf9c3d7c8",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/vehicle/Train_GetParams.c",
+   "status": "scored",
+   "symbol": "Train_GetParams",
+   "threshold": 0.7
+  },
+  "0x0042B220": {
+   "addr": "0x0042B220",
+   "below_threshold": false,
+   "body_sha256": "672b62466b0592d993ffc55b7734489ea2256ff1334e50a4e3cc25c0dfe3ae3f",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 9,
+     "calls": 1,
+     "cond": 4,
+     "out_degree": [
+      3,
+      2,
+      4
+     ],
+     "ret": 3,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.2657,
+   "source": "src/vehicle/Train_GetSoundSource.c",
+   "status": "scored",
+   "symbol": "Train_GetSoundSource",
+   "threshold": 0.7
+  },
+  "0x0042B280": {
+   "addr": "0x0042B280",
+   "below_threshold": true,
+   "body_sha256": "09b9260d1b7878763288fc8905a9096405567fe6b210de918105796024578380",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000007C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000007C",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000080"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      0,
+      3,
+      0
+     ],
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 17,
+     "blocks": 18,
      "calls": 1,
-     "cond": 8,
+     "cond": 10,
      "out_degree": [
-      4,
       5,
-      8
+      3,
+      10
      ],
-     "ret": 4,
+     "ret": 5,
      "uncond": 2
     },
     "retail": {
@@ -2379,14 +2729,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.0875,
+   "score": 0.4667,
+   "score_raw": 0.2206,
    "source": "src/vehicle/Train_LoadState.c",
    "status": "scored",
    "symbol": "Train_LoadState",
@@ -2399,6 +2749,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "ja",
      "succ": [
       {
@@ -2413,13 +2773,8 @@
     },
     {
      "addr": "0x00000049",
-     "last": "lea",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000059"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000059",
@@ -2448,25 +2803,25 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      1,
-      1,
-      1
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
       1
      ],
      "ret": 2,
@@ -2489,14 +2844,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 1.0,
+    "cond": 0.7737,
+    "out_degree": 0.75,
+    "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.7125,
-   "score_raw": 0.8125,
+   "score": 0.9172,
+   "score_raw": 0.9172,
    "source": "src/vehicle/Train_InputChannelHandler.c",
    "status": "scored",
    "symbol": "Train_InputChannelHandler",
@@ -2509,6 +2864,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000046"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000046",
      "last": "ret",
      "succ": []
     }
@@ -2534,12 +2919,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -2547,12 +2932,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -2575,14 +2960,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.788,
+   "score_raw": 0.788,
    "source": "src/vehicle/Train_Close.c",
    "status": "scored",
    "symbol": "Train_Close",
@@ -2595,6 +2980,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -2620,12 +3015,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2633,12 +3028,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2661,14 +3056,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/Train_GetType.c",
    "status": "scored",
    "symbol": "Train_GetType",
@@ -2681,6 +3076,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -2706,12 +3111,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2719,12 +3124,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -2747,14 +3152,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/vehicle/Rotor_GetDefSize.c",
    "status": "scored",
    "symbol": "Rotor_GetDefSize",
@@ -2767,6 +3172,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "jne",
      "succ": [
       {
@@ -2786,6 +3201,16 @@
     },
     {
      "addr": "0x00000058",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000060"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000060",
      "last": "ret",
      "succ": []
     }
@@ -2811,12 +3236,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -2824,15 +3249,15 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 8,
+     "blocks": 10,
      "calls": 2,
      "cond": 4,
      "out_degree": [
-      3,
-      1,
+      4,
+      2,
       4
      ],
-     "ret": 3,
+     "ret": 4,
      "uncond": 0
     },
     "retail": {
@@ -2852,14 +3277,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.6125,
+   "score": 0.8442,
+   "score_raw": 0.761,
    "source": "src/vehicle/Rotor_FreeDef.c",
    "status": "scored",
    "symbol": "Rotor_FreeDef",
@@ -2872,6 +3297,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000046"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000046",
      "last": "ret",
      "succ": []
     }
@@ -2897,12 +3352,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -2910,12 +3365,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -2938,14 +3393,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.788,
+   "score_raw": 0.788,
    "source": "src/vehicle/Rotor_Close.c",
    "status": "scored",
    "symbol": "Rotor_Close",
@@ -2958,6 +3413,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -2983,12 +3448,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2996,12 +3461,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -3024,14 +3489,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/vehicle/Car_GetDefSize.c",
    "status": "scored",
    "symbol": "Car_GetDefSize",
@@ -3044,6 +3509,46 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000038"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003D",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000049"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000049",
      "last": "ret",
      "succ": []
     }
@@ -3069,12 +3574,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 5,
      "calls": 4,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      4,
       0
      ],
      "ret": 1,
@@ -3082,13 +3587,13 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 6,
-     "calls": 6,
-     "cond": 2,
+     "blocks": 12,
+     "calls": 7,
+     "cond": 3,
      "out_degree": [
       1,
-      3,
-      2
+      8,
+      3
      ],
      "ret": 1,
      "uncond": 1
@@ -3110,14 +3615,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.5579,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.2,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.2167,
+   "score": 0.7695,
+   "score_raw": 0.2689,
    "source": "src/vehicle/Car_Create.c",
    "status": "scored",
    "symbol": "Car_Create",
@@ -3130,6 +3635,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -3155,12 +3670,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3168,12 +3683,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -3196,14 +3711,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/vehicle/Car_GetParamTable.c",
    "status": "scored",
    "symbol": "Car_GetParamTable",
@@ -3216,6 +3731,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "ret",
      "succ": []
     }
@@ -3241,12 +3766,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3254,15 +3779,15 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 8,
+     "blocks": 9,
      "calls": 1,
      "cond": 4,
      "out_degree": [
-      2,
+      3,
       2,
       4
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 1
     },
     "retail": {
@@ -3282,14 +3807,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.1437,
+   "score": 0.8684,
+   "score_raw": 0.2657,
    "source": "src/vehicle/Car_GetSoundParams.c",
    "status": "scored",
    "symbol": "Car_GetSoundParams",
@@ -3302,6 +3827,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "ja",
      "succ": [
       {
@@ -3316,13 +3851,8 @@
     },
     {
      "addr": "0x00000049",
-     "last": "lea",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000059"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000059",
@@ -3351,25 +3881,25 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      1,
-      1,
-      1
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
       1
      ],
      "ret": 2,
@@ -3392,14 +3922,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 1.0,
+    "cond": 0.7737,
+    "out_degree": 0.75,
+    "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.7125,
-   "score_raw": 0.8125,
+   "score": 0.9172,
+   "score_raw": 0.9172,
    "source": "src/vehicle/Car_GetControlInfo.c",
    "status": "scored",
    "symbol": "Car_GetControlInfo",
@@ -3412,6 +3942,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -3437,12 +3977,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3450,12 +3990,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       3,
-      0,
+      1,
       2
      ],
      "ret": 3,
@@ -3478,14 +4018,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.44,
+   "score": 0.8684,
+   "score_raw": 0.5563,
    "source": "src/vehicle/Car_Explode.c",
    "status": "scored",
    "symbol": "Car_Explode",
@@ -3498,6 +4038,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "je",
      "succ": [
       {
@@ -3512,13 +4062,8 @@
     },
     {
      "addr": "0x00000048",
-     "last": "setne",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000004E"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x0000004E",
@@ -3547,28 +4092,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "retail": {
@@ -3588,14 +4133,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 1.0,
+    "cond": 0.7737,
+    "out_degree": 0.75,
+    "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.7125,
-   "score_raw": 0.7125,
+   "score": 0.9172,
+   "score_raw": 0.9172,
    "source": "src/vehicle/Car_CollFilter.c",
    "status": "scored",
    "symbol": "Car_CollFilter",
@@ -3608,6 +4153,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -3633,12 +4188,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3646,12 +4201,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -3674,14 +4229,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/vehicle/Car_GetLight.c",
    "status": "scored",
    "symbol": "Car_GetLight",
@@ -3694,6 +4249,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -3719,12 +4284,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3732,12 +4297,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3760,14 +4325,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/Car_GetType.c",
    "status": "scored",
    "symbol": "Car_GetType",
@@ -3780,6 +4345,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -3805,12 +4380,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3818,12 +4393,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -3846,14 +4421,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/vehicle/Wheel_GetDefSize.c",
    "status": "scored",
    "symbol": "Wheel_GetDefSize",
@@ -3866,6 +4441,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000031"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000031",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003C",
      "last": "jne",
      "succ": [
       {
@@ -3880,7 +4475,854 @@
     },
     {
      "addr": "0x00000042",
-     "last": "mov",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000067"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000058",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000067"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000067",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 6,
+     "calls": 4,
+     "cond": 1,
+     "out_degree": [
+      1,
+      4,
+      1
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 20,
+     "calls": 3,
+     "cond": 8,
+     "out_degree": [
+      7,
+      5,
+      8
+     ],
+     "ret": 7,
+     "uncond": 2
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 2,
+     "out_degree": [
+      1,
+      1,
+      1
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7124,
+    "cond": 0.7737,
+    "out_degree": 0.6667,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8328,
+   "score_raw": 0.4379,
+   "source": "src/vehicle/Wheel_Delete.c",
+   "status": "scored",
+   "symbol": "Wheel_Delete",
+   "threshold": 0.7
+  },
+  "0x00430940": {
+   "addr": "0x00430940",
+   "below_threshold": false,
+   "body_sha256": "ee7f0fee661cf9d8738992eeff64e124d2448af320889b4d6760f4287699333e",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.8167,
+   "source": "src/vehicle/Wheel_Close.c",
+   "status": "scored",
+   "symbol": "Wheel_Close",
+   "threshold": 0.7
+  },
+  "0x00430950": {
+   "addr": "0x00430950",
+   "below_threshold": false,
+   "body_sha256": "e7851a462e2628d8286178671aef157ee7e63e1904856ed15160294b600282c7",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/vehicle/Wheel_GetType.c",
+   "status": "scored",
+   "symbol": "Wheel_GetType",
+   "threshold": 0.7
+  },
+  "0x00431540": {
+   "addr": "0x00431540",
+   "below_threshold": false,
+   "body_sha256": "bce69ddb2e86e3865c82ab96db7e573c1a53b69553e2d390dfa3891fd00b4721",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000038"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003D",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000049"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000049",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 5,
+     "calls": 4,
+     "cond": 0,
+     "out_degree": [
+      1,
+      4,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 12,
+     "calls": 7,
+     "cond": 3,
+     "out_degree": [
+      1,
+      8,
+      3
+     ],
+     "ret": 1,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 3,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.5579,
+    "cond": 1.0,
+    "out_degree": 0.2,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.7695,
+   "score_raw": 0.2689,
+   "source": "src/vehicle/Heli_Create.c",
+   "status": "scored",
+   "symbol": "Heli_Create",
+   "threshold": 0.7
+  },
+  "0x00431B60": {
+   "addr": "0x00431B60",
+   "below_threshold": false,
+   "body_sha256": "70d577659b21672d38ec341c9722e80510a1af198be27715285a9e4c06a1a372",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/vehicle/Heli_GetParamTable.c",
+   "status": "scored",
+   "symbol": "Heli_GetParamTable",
+   "threshold": 0.7
+  },
+  "0x00432BB0": {
+   "addr": "0x00432BB0",
+   "below_threshold": false,
+   "body_sha256": "016809a39fb5a5be9e9ed3bd80a0bc68c2d749ab522931dfcf59a61a874be910",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 9,
+     "calls": 1,
+     "cond": 4,
+     "out_degree": [
+      3,
+      2,
+      4
+     ],
+     "ret": 3,
+     "uncond": 1
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.2657,
+   "source": "src/vehicle/Heli_GetSoundParams.c",
+   "status": "scored",
+   "symbol": "Heli_GetSoundParams",
+   "threshold": 0.7
+  },
+  "0x00432BD0": {
+   "addr": "0x00432BD0",
+   "below_threshold": false,
+   "body_sha256": "d36acf8bd300e6a56af2794d0ee59a4293084e273f03dc3f1319cb76b28f6ab7",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/vehicle/Heli_GetStateSize.c",
+   "status": "scored",
+   "symbol": "Heli_GetStateSize",
+   "threshold": 0.7
+  },
+  "0x00432BE0": {
+   "addr": "0x00432BE0",
+   "below_threshold": false,
+   "body_sha256": "5777eaf71b804470a3604d023e95579914bcece9c2f91ce8c28cbc95e6e013e5",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
+     "last": "ja",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000059"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000049"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000049",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000059",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 0,
+     "cond": 2,
+     "out_degree": [
+      2,
+      0,
+      2
+     ],
+     "ret": 2,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 1.0,
+    "cond": 0.7737,
+    "out_degree": 0.75,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.9172,
+   "score_raw": 0.9172,
+   "source": "src/vehicle/Heli_GetControlInfo.c",
+   "status": "scored",
+   "symbol": "Heli_GetControlInfo",
+   "threshold": 0.7
+  },
+  "0x00432F60": {
+   "addr": "0x00432F60",
+   "below_threshold": false,
+   "body_sha256": "6f63a890ca31b0675a824cca1ca1e1c86c5ea12534281047828b37a9d48bc935",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
@@ -3916,527 +5358,11 @@
     "c11": {
      "back_edges": 0,
      "blocks": 3,
-     "calls": 3,
-     "cond": 1,
-     "out_degree": [
-      1,
-      1,
-      1
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 2,
-     "blocks": 16,
-     "calls": 3,
-     "cond": 8,
-     "out_degree": [
-      3,
-      5,
-      8
-     ],
-     "ret": 3,
-     "uncond": 2
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 2,
-     "cond": 2,
-     "out_degree": [
-      1,
-      1,
-      1
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 0.9,
-   "score_raw": 0.2719,
-   "source": "src/vehicle/Wheel_Delete.c",
-   "status": "scored",
-   "symbol": "Wheel_Delete",
-   "threshold": 0.7
-  },
-  "0x00430940": {
-   "addr": "0x00430940",
-   "below_threshold": false,
-   "body_sha256": "ee7f0fee661cf9d8738992eeff64e124d2448af320889b4d6760f4287699333e",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 2,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 1.0,
-   "source": "src/vehicle/Wheel_Close.c",
-   "status": "scored",
-   "symbol": "Wheel_Close",
-   "threshold": 0.7
-  },
-  "0x00430950": {
-   "addr": "0x00430950",
-   "below_threshold": false,
-   "body_sha256": "e7851a462e2628d8286178671aef157ee7e63e1904856ed15160294b600282c7",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 1.0,
-   "source": "src/vehicle/Wheel_GetType.c",
-   "status": "scored",
-   "symbol": "Wheel_GetType",
-   "threshold": 0.7
-  },
-  "0x00431540": {
-   "addr": "0x00431540",
-   "below_threshold": false,
-   "body_sha256": "bce69ddb2e86e3865c82ab96db7e573c1a53b69553e2d390dfa3891fd00b4721",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 4,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 1,
-     "blocks": 6,
-     "calls": 6,
-     "cond": 2,
-     "out_degree": [
-      1,
-      3,
-      2
-     ],
-     "ret": 1,
-     "uncond": 1
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 3,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.2167,
-   "source": "src/vehicle/Heli_Create.c",
-   "status": "scored",
-   "symbol": "Heli_Create",
-   "threshold": 0.7
-  },
-  "0x00431B60": {
-   "addr": "0x00431B60",
-   "below_threshold": false,
-   "body_sha256": "70d577659b21672d38ec341c9722e80510a1af198be27715285a9e4c06a1a372",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
       2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.5083,
-   "source": "src/vehicle/Heli_GetParamTable.c",
-   "status": "scored",
-   "symbol": "Heli_GetParamTable",
-   "threshold": 0.7
-  },
-  "0x00432BB0": {
-   "addr": "0x00432BB0",
-   "below_threshold": false,
-   "body_sha256": "016809a39fb5a5be9e9ed3bd80a0bc68c2d749ab522931dfcf59a61a874be910",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 1,
-     "blocks": 8,
-     "calls": 1,
-     "cond": 4,
-     "out_degree": [
-      2,
-      2,
-      4
-     ],
-     "ret": 2,
-     "uncond": 1
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.1437,
-   "source": "src/vehicle/Heli_GetSoundParams.c",
-   "status": "scored",
-   "symbol": "Heli_GetSoundParams",
-   "threshold": 0.7
-  },
-  "0x00432BD0": {
-   "addr": "0x00432BD0",
-   "below_threshold": false,
-   "body_sha256": "d36acf8bd300e6a56af2794d0ee59a4293084e273f03dc3f1319cb76b28f6ab7",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
       0
      ],
      "ret": 1,
@@ -4444,208 +5370,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.5083,
-   "source": "src/vehicle/Heli_GetStateSize.c",
-   "status": "scored",
-   "symbol": "Heli_GetStateSize",
-   "threshold": 0.7
-  },
-  "0x00432BE0": {
-   "addr": "0x00432BE0",
-   "below_threshold": false,
-   "body_sha256": "5777eaf71b804470a3604d023e95579914bcece9c2f91ce8c28cbc95e6e013e5",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ja",
-     "succ": [
-      {
-       "kind": "cond",
-       "to": "0x00000059"
-      },
-      {
-       "kind": "fallthrough",
-       "to": "0x00000049"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000049",
-     "last": "lea",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000059"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000059",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      1,
-      1,
-      1
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 4,
-     "calls": 0,
-     "cond": 2,
-     "out_degree": [
-      2,
-      0,
-      2
-     ],
-     "ret": 2,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
-    "uncond": 1.0
-   },
-   "score": 0.7125,
-   "score_raw": 0.8125,
-   "source": "src/vehicle/Heli_GetControlInfo.c",
-   "status": "scored",
-   "symbol": "Heli_GetControlInfo",
-   "threshold": 0.7
-  },
-  "0x00432F60": {
-   "addr": "0x00432F60",
-   "below_threshold": false,
-   "body_sha256": "6f63a890ca31b0675a824cca1ca1e1c86c5ea12534281047828b37a9d48bc935",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 2,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -4668,14 +5398,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8167,
+   "score_raw": 0.5655,
    "source": "src/vehicle/Heli_ParseArgs.c",
    "status": "scored",
    "symbol": "Heli_ParseArgs",
@@ -4688,322 +5418,17 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.5083,
-   "source": "src/vehicle/Heli_GetConfigSize.c",
-   "status": "scored",
-   "symbol": "Heli_GetConfigSize",
-   "threshold": 0.7
-  },
-  "0x00433000": {
-   "addr": "0x00433000",
-   "below_threshold": false,
-   "body_sha256": "1155606419478d9656296e820b8a15d879a8fcb1757c007623ec2aec1e64b3d5",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      2,
-      0,
-      1
-     ],
-     "ret": 2,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.5083,
-   "source": "src/vehicle/Heli_GetSoundInfo.c",
-   "status": "scored",
-   "symbol": "Heli_GetSoundInfo",
-   "threshold": 0.7
-  },
-  "0x00433030": {
-   "addr": "0x00433030",
-   "below_threshold": true,
-   "body_sha256": "c110553da4f9094dc8222e0e1b01be4d16297a6a5cd269a23deb9f12ce2cecfd",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "jle",
-     "succ": [
-      {
-       "kind": "cond",
-       "to": "0x000000B5"
-      },
-      {
-       "kind": "fallthrough",
-       "to": "0x0000008A"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000008A",
-     "last": "lea",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000090"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000090",
-     "last": "jg",
-     "succ": [
-      {
-       "kind": "cond",
-       "to": "0x00000090"
-      },
-      {
-       "kind": "fallthrough",
-       "to": "0x000000B5"
-      }
-     ]
-    },
-    {
-     "addr": "0x000000B5",
-     "last": "jle",
-     "succ": [
-      {
-       "kind": "cond",
-       "to": "0x00000105"
-      },
-      {
-       "kind": "fallthrough",
-       "to": "0x000000DC"
-      }
-     ]
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 1,
-     "blocks": 4,
-     "calls": 5,
-     "cond": 3,
-     "out_degree": [
-      0,
-      1,
-      3
-     ],
-     "ret": 0,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 6,
-     "blocks": 20,
-     "calls": 11,
-     "cond": 8,
-     "out_degree": [
-      2,
-      10,
-      8
-     ],
-     "ret": 2,
-     "uncond": 6
-    },
-    "retail": {
-     "back_edges": 2,
-     "blocks": 7,
-     "calls": 5,
-     "cond": 6,
-     "out_degree": [
-      1,
-      2,
-      4
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "vehicle",
-   "parts": {
-    "back_edges": 0.5,
-    "blocks": 0.5714,
-    "cond": 0.5,
-    "out_degree": 0.8214,
-    "ret": 0.0,
-    "uncond": 1.0
-   },
-   "score": 0.5661,
-   "score_raw": 0.4637,
-   "source": "src/vehicle/Heli_ParseConfig.c",
-   "status": "scored",
-   "symbol": "Heli_ParseConfig",
-   "threshold": 0.7
-  },
-  "0x004333F0": {
-   "addr": "0x004333F0",
-   "below_threshold": true,
-   "body_sha256": "470c7b2b49b7ff24c43a300baeb0239a2d6c8ab2fcc4eaad9006396280892668",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "jmp",
-     "succ": [
-      {
-       "kind": "uncond",
-       "to": "0x0000004B"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000004B",
-     "last": "nop",
      "succ": []
     }
    ],
@@ -5029,7 +5454,7 @@
     "c11": {
      "back_edges": 0,
      "blocks": 2,
-     "calls": 2,
+     "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
@@ -5037,20 +5462,459 @@
       0
      ],
      "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/vehicle/Heli_GetConfigSize.c",
+   "status": "scored",
+   "symbol": "Heli_GetConfigSize",
+   "threshold": 0.7
+  },
+  "0x00433000": {
+   "addr": "0x00433000",
+   "below_threshold": false,
+   "body_sha256": "1155606419478d9656296e820b8a15d879a8fcb1757c007623ec2aec1e64b3d5",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.5916,
+   "source": "src/vehicle/Heli_GetSoundInfo.c",
+   "status": "scored",
+   "symbol": "Heli_GetSoundInfo",
+   "threshold": 0.7
+  },
+  "0x00433030": {
+   "addr": "0x00433030",
+   "below_threshold": false,
+   "body_sha256": "c110553da4f9094dc8222e0e1b01be4d16297a6a5cd269a23deb9f12ce2cecfd",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000053"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000053",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000063"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000063",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000076"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000076",
+     "last": "jle",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000B5"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000008A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000008A",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000A6"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000090",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000A6"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000A6",
+     "last": "jg",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000090"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000B5"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000B5",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000C8"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000C8",
+     "last": "jle",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000105"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000DC"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000DC",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000F6"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000E0",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000F6"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000F6",
+     "last": "jg",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000E0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000105"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000105",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 2,
+     "blocks": 13,
+     "calls": 8,
+     "cond": 4,
+     "out_degree": [
+      1,
+      8,
+      4
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 8,
+     "blocks": 43,
+     "calls": 18,
+     "cond": 15,
+     "out_degree": [
+      4,
+      24,
+      15
+     ],
+     "ret": 4,
+     "uncond": 6
+    },
+    "retail": {
+     "back_edges": 2,
+     "blocks": 7,
+     "calls": 5,
+     "cond": 6,
+     "out_degree": [
+      1,
+      2,
+      4
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "vehicle",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7124,
+    "cond": 0.8047,
+    "out_degree": 0.6703,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8396,
+   "score_raw": 0.4926,
+   "source": "src/vehicle/Heli_ParseConfig.c",
+   "status": "scored",
+   "symbol": "Heli_ParseConfig",
+   "threshold": 0.7
+  },
+  "0x004333F0": {
+   "addr": "0x004333F0",
+   "below_threshold": true,
+   "body_sha256": "470c7b2b49b7ff24c43a300baeb0239a2d6c8ab2fcc4eaad9006396280892668",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003E",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000004B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004B",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      0,
+      4,
+      0
+     ],
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 6,
-     "calls": 3,
+     "blocks": 9,
+     "calls": 4,
      "cond": 2,
      "out_degree": [
       0,
-      4,
+      7,
       2
      ],
      "ret": 0,
-     "uncond": 2
+     "uncond": 3
     },
     "retail": {
      "back_edges": 0,
@@ -5069,14 +5933,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.0417,
+   "score": 0.4505,
+   "score_raw": 0.1157,
    "source": "src/vehicle/Plane_Create.c",
    "status": "scored",
    "symbol": "Plane_Create",
@@ -5084,11 +5948,21 @@
   },
   "0x00433530": {
    "addr": "0x00433530",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "3c2b2526887180ee94114c766015a54fcde6b51a5a72d790074b7084b3040ea6",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jne",
      "succ": [
       {
@@ -5119,7 +5993,12 @@
     {
      "addr": "0x0000007D",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000080"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -5143,29 +6022,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 5,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      2,
       1,
+      3,
       1
      ],
-     "ret": 2,
+     "ret": 1,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 20,
+     "blocks": 28,
      "calls": 1,
-     "cond": 9,
+     "cond": 13,
      "out_degree": [
-      4,
-      7,
-      9
+      12,
+      3,
+      13
      ],
-     "ret": 4,
-     "uncond": 1
+     "ret": 12,
+     "uncond": 2
     },
     "retail": {
      "back_edges": 0,
@@ -5184,14 +6063,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.8333,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.7333,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.5875,
-   "score_raw": 0.2494,
+   "score": 0.7082,
+   "score_raw": 0.3776,
    "source": "src/vehicle/Plane_ResetControls.c",
    "status": "scored",
    "symbol": "Plane_ResetControls",
@@ -5204,6 +6083,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -5229,12 +6118,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5242,12 +6131,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -5270,14 +6159,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/vehicle/Plane_GetParams.c",
    "status": "scored",
    "symbol": "Plane_GetParams",
@@ -5290,6 +6179,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "ret",
      "succ": []
     }
@@ -5315,12 +6214,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5328,15 +6227,15 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 8,
+     "blocks": 9,
      "calls": 1,
      "cond": 4,
      "out_degree": [
-      2,
+      3,
       2,
       4
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 1
     },
     "retail": {
@@ -5356,14 +6255,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.1437,
+   "score": 0.8684,
+   "score_raw": 0.2657,
    "source": "src/vehicle/Plane_GetSoundInfo.c",
    "status": "scored",
    "symbol": "Plane_GetSoundInfo",
@@ -5376,6 +6275,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "ja",
      "succ": [
       {
@@ -5390,13 +6299,8 @@
     },
     {
      "addr": "0x00000049",
-     "last": "lea",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000059"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000059",
@@ -5425,25 +6329,25 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      1,
-      1,
-      1
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
+      1
+     ],
+     "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 4,
+     "calls": 1,
+     "cond": 1,
+     "out_degree": [
+      2,
+      1,
       1
      ],
      "ret": 2,
@@ -5466,14 +6370,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 1.0,
+    "cond": 0.7737,
+    "out_degree": 0.75,
+    "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.7125,
-   "score_raw": 0.8125,
+   "score": 0.9172,
+   "score_raw": 0.9172,
    "source": "src/vehicle/Plane_GetInputInfo.c",
    "status": "scored",
    "symbol": "Plane_GetInputInfo",
@@ -5486,6 +6390,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -5511,12 +6425,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5524,12 +6438,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5552,14 +6466,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/Vehicle_GetControlEvent.c",
    "status": "scored",
    "symbol": "Vehicle_GetControlEvent",
@@ -5572,6 +6486,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -5597,12 +6521,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5610,12 +6534,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5638,14 +6562,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/Vehicle_GetInputInfoEvent.c",
    "status": "scored",
    "symbol": "Vehicle_GetInputInfoEvent",
@@ -5658,6 +6582,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -5683,12 +6617,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5696,12 +6630,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5724,14 +6658,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/Vehicle_GetStateSizeEvent.c",
    "status": "scored",
    "symbol": "Vehicle_GetStateSizeEvent",
@@ -5744,6 +6678,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -5769,12 +6713,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5782,12 +6726,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5810,14 +6754,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/Vehicle_GetSaveEvent.c",
    "status": "scored",
    "symbol": "Vehicle_GetSaveEvent",
@@ -5830,6 +6774,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -5855,12 +6809,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5868,12 +6822,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5896,14 +6850,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/Vehicle_GetLoadEvent.c",
    "status": "scored",
    "symbol": "Vehicle_GetLoadEvent",
@@ -5916,6 +6870,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -5941,12 +6905,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5954,12 +6918,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5982,14 +6946,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/Vehicle_GetKeysEvent.c",
    "status": "scored",
    "symbol": "Vehicle_GetKeysEvent",
@@ -5997,15 +6961,35 @@
   },
   "0x004F4160": {
    "addr": "0x004F4160",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "95d7a8f42b9c758debbd0b0dc719f09a7aac446c49b291ace16fad85a1311052",
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000031"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000031",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
        "to": "0x00000040"
       }
      ]
@@ -6042,29 +7026,29 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       0,
-      2,
+      4,
       0
      ],
      "ret": 0,
-     "uncond": 1
+     "uncond": 2
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       0,
-      2,
+      4,
       0
      ],
      "ret": 0,
-     "uncond": 1
+     "uncond": 2
     },
     "retail": {
      "back_edges": 1,
@@ -6083,14 +7067,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7307,
     "cond": 0.0,
     "out_degree": 1.0,
     "ret": 1.0,
-    "uncond": 1.0
+    "uncond": 0.7737
    },
-   "score": 0.8,
-   "score_raw": 0.8,
+   "score": 0.6987,
+   "score_raw": 0.6987,
    "source": "src/vehicle/Vehicle_CreateHandler.c",
    "status": "scored",
    "symbol": "Vehicle_CreateHandler",
@@ -6098,15 +7082,35 @@
   },
   "0x004F4170": {
    "addr": "0x004F4170",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "1330b616e6ec8c5db144f284c13f821f5322778415479586ff9f7233866ed5d9",
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000031"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000031",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
        "to": "0x00000040"
       }
      ]
@@ -6143,29 +7147,29 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       0,
-      2,
+      4,
       0
      ],
      "ret": 0,
-     "uncond": 1
+     "uncond": 2
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       0,
-      2,
+      4,
       0
      ],
      "ret": 0,
-     "uncond": 1
+     "uncond": 2
     },
     "retail": {
      "back_edges": 1,
@@ -6184,14 +7188,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7307,
     "cond": 0.0,
     "out_degree": 1.0,
     "ret": 1.0,
-    "uncond": 1.0
+    "uncond": 0.7737
    },
-   "score": 0.8,
-   "score_raw": 0.8,
+   "score": 0.6987,
+   "score_raw": 0.6987,
    "source": "src/vehicle/Vehicle_DeleteHandler.c",
    "status": "scored",
    "symbol": "Vehicle_DeleteHandler",
@@ -6199,15 +7203,35 @@
   },
   "0x004F4180": {
    "addr": "0x004F4180",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "ade4f2e36390bf59604f9d7e75ffe729b4ace76604a502e79ac5dd1a23d71d03",
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000031"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000031",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
        "to": "0x00000040"
       }
      ]
@@ -6244,29 +7268,29 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       0,
-      2,
+      4,
       0
      ],
      "ret": 0,
-     "uncond": 1
+     "uncond": 2
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       0,
-      2,
+      4,
       0
      ],
      "ret": 0,
-     "uncond": 1
+     "uncond": 2
     },
     "retail": {
      "back_edges": 1,
@@ -6285,14 +7309,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7307,
     "cond": 0.0,
     "out_degree": 1.0,
     "ret": 1.0,
-    "uncond": 1.0
+    "uncond": 0.7737
    },
-   "score": 0.8,
-   "score_raw": 0.8,
+   "score": 0.6987,
+   "score_raw": 0.6987,
    "source": "src/vehicle/Vehicle_RunHandler.c",
    "status": "scored",
    "symbol": "Vehicle_RunHandler",
@@ -6305,6 +7329,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "ret",
      "succ": []
     }
@@ -6330,12 +7364,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6343,12 +7377,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6371,14 +7405,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/Vehicle_CollFilter.c",
    "status": "scored",
    "symbol": "Vehicle_CollFilter",
@@ -6391,6 +7425,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000058"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000058",
      "last": "ret",
      "succ": []
     }
@@ -6416,12 +7470,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -6429,12 +7483,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -6457,14 +7511,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8167,
+   "score_raw": 0.5655,
    "source": "src/vehicle/Vehicle_ParseArgs.c",
    "status": "scored",
    "symbol": "Vehicle_ParseArgs",
@@ -6477,6 +7531,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -6502,12 +7566,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6515,12 +7579,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -6543,14 +7607,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/vehicle/Vehicle_GetConfigSize.c",
    "status": "scored",
    "symbol": "Vehicle_GetConfigSize",
@@ -6563,6 +7627,56 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000046"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000046",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005A",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006E",
      "last": "ret",
      "succ": []
     }
@@ -6588,12 +7702,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 6,
      "calls": 5,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      5,
       0
      ],
      "ret": 1,
@@ -6601,12 +7715,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 6,
      "calls": 5,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      5,
       0
      ],
      "ret": 1,
@@ -6629,14 +7743,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.5253,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.1667,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.7563,
+   "score_raw": 0.7563,
    "source": "src/vehicle/Vehicle_Close.c",
    "status": "scored",
    "symbol": "Vehicle_Close",
@@ -6649,6 +7763,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -6674,12 +7798,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6687,12 +7811,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6715,14 +7839,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/Vehicle_GetType.c",
    "status": "scored",
    "symbol": "Vehicle_GetType",
@@ -6735,6 +7859,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000038"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000038",
      "last": "jmp",
      "succ": [
       {
@@ -6746,7 +7890,12 @@
     {
      "addr": "0x00000045",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -6770,28 +7919,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 2,
+     "blocks": 4,
      "calls": 2,
      "cond": 0,
      "out_degree": [
-      1,
-      1,
+      0,
+      4,
       0
      ],
-     "ret": 1,
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
-     "calls": 3,
+     "blocks": 8,
+     "calls": 4,
      "cond": 1,
      "out_degree": [
-      1,
-      3,
+      0,
+      7,
       1
      ],
-     "ret": 1,
+     "ret": 0,
      "uncond": 2
     },
     "retail": {
@@ -6811,14 +7960,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.33,
+   "score": 0.4505,
+   "score_raw": 0.2199,
    "source": "src/vehicle/Vehicle_Free.c",
    "status": "scored",
    "symbol": "Vehicle_Free",
@@ -6831,6 +7980,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000038"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000038",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "ret",
      "succ": []
     }
@@ -6856,12 +8035,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -6869,15 +8048,15 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 12,
+     "blocks": 28,
      "calls": 5,
-     "cond": 6,
+     "cond": 12,
      "out_degree": [
+      11,
       5,
-      1,
-      6
+      12
      ],
-     "ret": 5,
+     "ret": 11,
      "uncond": 0
     },
     "retail": {
@@ -6897,14 +8076,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.2633,
+   "score": 0.788,
+   "score_raw": 0.3597,
    "source": "src/vehicle/Vehicle_Init.c",
    "status": "scored",
    "symbol": "Vehicle_Init",
@@ -6917,6 +8096,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000056"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000056",
      "last": "ret",
      "succ": []
     }
@@ -6942,12 +8151,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -6955,12 +8164,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 9,
      "calls": 4,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      5,
       2
      ],
      "ret": 2,
@@ -6983,14 +8192,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.185,
+   "score": 0.788,
+   "score_raw": 0.2651,
    "source": "src/vehicle/Vehicle_NewParts.c",
    "status": "scored",
    "symbol": "Vehicle_NewParts",
@@ -7003,6 +8212,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jne",
      "succ": [
       {
@@ -7022,6 +8241,16 @@
     },
     {
      "addr": "0x00000040",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000048"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000048",
      "last": "ret",
      "succ": []
     }
@@ -7047,12 +8276,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -7060,15 +8289,15 @@
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 10,
+     "blocks": 13,
      "calls": 3,
      "cond": 4,
      "out_degree": [
-      2,
       4,
+      5,
       4
      ],
-     "ret": 2,
+     "ret": 4,
      "uncond": 2
     },
     "retail": {
@@ -7088,14 +8317,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.38,
+   "score": 0.8442,
+   "score_raw": 0.5101,
    "source": "src/vehicle/Vehicle_DeleteParts.c",
    "status": "scored",
    "symbol": "Vehicle_DeleteParts",
@@ -7108,6 +8337,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -7133,12 +8372,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7146,12 +8385,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7174,14 +8413,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/Vehicle_GetExplodeEvent.c",
    "status": "scored",
    "symbol": "Vehicle_GetExplodeEvent",
@@ -7194,6 +8433,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -7219,12 +8468,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7232,12 +8481,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7260,14 +8509,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/Vehicle_GetClearHitEvent.c",
    "status": "scored",
    "symbol": "Vehicle_GetClearHitEvent",
@@ -7280,6 +8529,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -7305,12 +8564,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7318,12 +8577,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7346,14 +8605,14 @@
    "module": "vehicle",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/vehicle/Vehicle_SetTaskList.c",
    "status": "scored",
    "symbol": "Vehicle_SetTaskList",

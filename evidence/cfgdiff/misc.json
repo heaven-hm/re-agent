@@ -25,6 +25,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -50,12 +60,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -63,12 +73,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -91,14 +101,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/misc/Mission_GetFirst.c",
    "status": "scored",
    "symbol": "Mission_GetFirst",
@@ -111,6 +121,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -136,12 +166,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -149,12 +179,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -177,14 +207,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/CockpitShield_Close.c",
    "status": "scored",
    "symbol": "CockpitShield_Close",
@@ -197,6 +227,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -222,12 +272,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -235,12 +285,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -263,14 +313,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/Rudder_Close.c",
    "status": "scored",
    "symbol": "Rudder_Close",
@@ -283,6 +333,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -308,12 +378,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -321,12 +391,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -349,14 +419,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/GenericPhysicsMagicObj_Close.c",
    "status": "scored",
    "symbol": "GenericPhysicsMagicObj_Close",
@@ -369,6 +439,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -394,12 +474,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -407,12 +487,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      2,
       2
      ],
      "ret": 2,
@@ -435,14 +515,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.185,
+   "score": 0.8684,
+   "score_raw": 0.2974,
    "source": "src/misc/PatrolRoute_Current.c",
    "status": "scored",
    "symbol": "PatrolRoute_Current",
@@ -455,6 +535,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000031"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000031",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000039"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000039",
      "last": "je",
      "succ": [
       {
@@ -469,6 +569,16 @@
     },
     {
      "addr": "0x0000003D",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000047"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000047",
      "last": "je",
      "succ": [
       {
@@ -497,13 +607,8 @@
     },
     {
      "addr": "0x00000057",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000059"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000059",
@@ -531,6 +636,16 @@
     },
     {
      "addr": "0x0000007D",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000092"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000092",
      "last": "je",
      "succ": [
       {
@@ -559,6 +674,16 @@
     },
     {
      "addr": "0x0000009A",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000A6"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000A6",
      "last": "jle",
      "succ": [
       {
@@ -587,11 +712,11 @@
     },
     {
      "addr": "0x000000B8",
-     "last": "lea",
+     "last": "jmp",
      "succ": [
       {
-       "kind": "fallthrough",
-       "to": "0x000000C0"
+       "kind": "uncond",
+       "to": "0x00000059"
       }
      ]
     },
@@ -631,8 +756,33 @@
     },
     {
      "addr": "0x000000DB",
-     "last": "mov",
-     "succ": []
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000ED"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000ED",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x000000F0"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000F0",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x000000F0"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -655,30 +805,30 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 6,
-     "blocks": 16,
-     "calls": 5,
+     "back_edges": 8,
+     "blocks": 23,
+     "calls": 6,
      "cond": 9,
      "out_degree": [
       3,
-      4,
+      11,
       9
      ],
      "ret": 3,
-     "uncond": 2
+     "uncond": 5
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 9,
+     "back_edges": 7,
+     "blocks": 31,
      "calls": 6,
-     "cond": 6,
+     "cond": 14,
      "out_degree": [
-      3,
-      0,
-      6
+      8,
+      9,
+      14
      ],
-     "ret": 3,
-     "uncond": 0
+     "ret": 8,
+     "uncond": 3
     },
     "retail": {
      "back_edges": 3,
@@ -696,15 +846,15 @@
    },
    "module": "misc",
    "parts": {
-    "back_edges": 0.5,
-    "blocks": 0.9375,
-    "cond": 0.75,
-    "out_degree": 0.9167,
-    "ret": 0.6667,
-    "uncond": 0.5
+    "back_edges": 0.6309,
+    "blocks": 0.7737,
+    "cond": 0.8409,
+    "out_degree": 0.8551,
+    "ret": 0.8281,
+    "uncond": 0.5579
    },
-   "score": 0.7469,
-   "score_raw": 0.4833,
+   "score": 0.7609,
+   "score_raw": 0.7296,
    "source": "src/misc/PatrolRoute_Advance.c",
    "status": "scored",
    "symbol": "PatrolRoute_Advance",
@@ -717,6 +867,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -742,12 +912,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -755,12 +925,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -783,14 +953,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/Medipack_Close.c",
    "status": "scored",
    "symbol": "Medipack_Close",
@@ -803,6 +973,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -828,12 +1018,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -841,12 +1031,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -869,14 +1059,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/Spas12_Close.c",
    "status": "scored",
    "symbol": "Spas12_Close",
@@ -889,6 +1079,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -914,12 +1114,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -927,12 +1127,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -955,14 +1155,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/misc/Mission_Close.c",
    "status": "scored",
    "symbol": "Mission_Close",
@@ -975,6 +1175,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000031"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000031",
      "last": "jg",
      "succ": [
       {
@@ -1057,12 +1267,12 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 6,
+     "blocks": 7,
      "calls": 1,
      "cond": 3,
      "out_degree": [
       2,
-      1,
+      2,
       3
      ],
      "ret": 2,
@@ -1070,12 +1280,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 6,
+     "blocks": 7,
      "calls": 1,
      "cond": 3,
      "out_degree": [
       2,
-      1,
+      2,
       3
      ],
      "ret": 2,
@@ -1098,14 +1308,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.75,
-    "out_degree": 1.0,
+    "blocks": 0.9121,
+    "cond": 0.8614,
+    "out_degree": 0.881,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.8,
-   "score_raw": 0.8,
+   "score": 0.7824,
+   "score_raw": 0.7824,
    "source": "src/misc/Mission_Find.c",
    "status": "scored",
    "symbol": "Mission_Find",
@@ -1118,6 +1328,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004F",
      "last": "ja",
      "succ": [
       {
@@ -1133,7 +1353,12 @@
     {
      "addr": "0x0000005D",
      "last": "jmp",
-     "succ": []
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000000"
+      }
+     ]
     },
     {
      "addr": "0x00000077",
@@ -1161,30 +1386,30 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 0,
-     "blocks": 3,
+     "back_edges": 1,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
+      1,
       2,
-      0,
       1
      ],
-     "ret": 2,
-     "uncond": 0
+     "ret": 1,
+     "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
+     "back_edges": 1,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
+      1,
       2,
-      0,
       1
      ],
-     "ret": 2,
-     "uncond": 0
+     "ret": 1,
+     "uncond": 1
     },
     "retail": {
      "back_edges": 0,
@@ -1202,15 +1427,15 @@
    },
    "module": "misc",
    "parts": {
-    "back_edges": 1.0,
-    "blocks": 0.3,
-    "cond": 0.5,
-    "out_degree": 0.7667,
-    "ret": 0.25,
-    "uncond": 1.0
+    "back_edges": 0.0,
+    "blocks": 0.6374,
+    "cond": 0.7737,
+    "out_degree": 0.45,
+    "ret": 0.4796,
+    "uncond": 0.0
    },
-   "score": 0.5775,
-   "score_raw": 0.5775,
+   "score": 0.4535,
+   "score_raw": 0.4535,
    "source": "src/misc/Mouse_WinProcCB.c",
    "status": "scored",
    "symbol": "Mouse_WinProcCB",
@@ -1223,6 +1448,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jge",
      "succ": [
       {
@@ -1419,7 +1654,17 @@
     },
     {
      "addr": "0x000000F6",
-     "last": "nop",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000100",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000106",
+     "last": "ret",
      "succ": []
     },
     {
@@ -1439,7 +1684,12 @@
     {
      "addr": "0x0000011E",
      "last": "jmp",
-     "succ": []
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000000"
+      }
+     ]
     },
     {
      "addr": "0x00000128",
@@ -1458,7 +1708,12 @@
     {
      "addr": "0x00000136",
      "last": "jmp",
-     "succ": []
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000000"
+      }
+     ]
     },
     {
      "addr": "0x00000140",
@@ -1477,7 +1732,12 @@
     {
      "addr": "0x0000014E",
      "last": "jmp",
-     "succ": []
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000000"
+      }
+     ]
     },
     {
      "addr": "0x00000158",
@@ -1524,35 +1784,10 @@
     {
      "addr": "0x00000177",
      "last": "jmp",
-     "succ": []
-    },
-    {
-     "addr": "0x000001FF",
-     "last": "jmp",
      "succ": [
       {
        "kind": "uncond",
-       "to": "0x00000106"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000020A",
-     "last": "jmp",
-     "succ": [
-      {
-       "kind": "uncond",
-       "to": "0x00000106"
-      }
-     ]
-    },
-    {
-     "addr": "0x00000215",
-     "last": "jmp",
-     "succ": [
-      {
-       "kind": "uncond",
-       "to": "0x00000106"
+       "to": "0x00000000"
       }
      ]
     },
@@ -1725,30 +1960,30 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 18,
+     "back_edges": 19,
      "blocks": 40,
      "calls": 1,
      "cond": 27,
      "out_degree": [
-      5,
-      8,
+      3,
+      10,
       27
      ],
-     "ret": 5,
-     "uncond": 8
+     "ret": 3,
+     "uncond": 9
     },
     "c11_raw": {
-     "back_edges": 18,
+     "back_edges": 19,
      "blocks": 40,
      "calls": 1,
      "cond": 27,
      "out_degree": [
-      5,
-      8,
+      3,
+      10,
       27
      ],
-     "ret": 5,
-     "uncond": 8
+     "ret": 3,
+     "uncond": 9
     },
     "retail": {
      "back_edges": 0,
@@ -1767,14 +2002,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 0.0,
-    "blocks": 0.2273,
-    "cond": 0.7407,
-    "out_degree": 0.2386,
-    "ret": 0.0321,
+    "blocks": 0.4866,
+    "cond": 0.8281,
+    "out_degree": 0.1886,
+    "ret": 0.2742,
     "uncond": 0.0
    },
-   "score": 0.2456,
-   "score_raw": 0.2456,
+   "score": 0.3567,
+   "score_raw": 0.3567,
    "source": "src/misc/DDraw_GetErrorString.c",
    "status": "scored",
    "symbol": "DDraw_GetErrorString",
@@ -1782,11 +2017,21 @@
   },
   "0x00495B50": {
    "addr": "0x00495B50",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "2f640b794eb5c918188db63a614813485e8c7792037980776ff2b095b2124346",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "jle",
      "succ": [
       {
@@ -1801,7 +2046,284 @@
     },
     {
      "addr": "0x0000002F",
-     "last": "nop",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0000007C"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004A"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0000007C"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004A",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0000006E"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000054"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000054",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000068"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005E",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000A0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000068"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000068",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000E0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006E",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000076"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000076",
+     "last": "jg",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000040"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000008D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000007C",
+     "last": "jg",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000040"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000008D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000008D",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000095",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x000000A0",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000D0"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000D0",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0000006E"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000DC"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000DC",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000010A"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000E0",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000010A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000010A",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000006E"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 4,
+     "blocks": 18,
+     "calls": 5,
+     "cond": 10,
+     "out_degree": [
+      2,
+      6,
+      10
+     ],
+     "ret": 2,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 5,
+     "blocks": 22,
+     "calls": 6,
+     "cond": 11,
+     "out_degree": [
+      2,
+      9,
+      11
+     ],
+     "ret": 2,
+     "uncond": 3
+    },
+    "retail": {
+     "back_edges": 1,
+     "blocks": 13,
+     "calls": 2,
+     "cond": 12,
+     "out_degree": [
+      1,
+      5,
+      7
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "misc",
+   "parts": {
+    "back_edges": 0.6021,
+    "blocks": 0.8195,
+    "cond": 0.8925,
+    "out_degree": 0.9487,
+    "ret": 0.7737,
+    "uncond": 0.0
+   },
+   "score": 0.7019,
+   "score_raw": 0.6892,
+   "source": "src/misc/Mixer_Shutdown.c",
+   "status": "scored",
+   "symbol": "Mixer_Shutdown",
+   "threshold": 0.7
+  },
+  "0x004977F0": {
+   "addr": "0x004977F0",
+   "below_threshold": false,
+   "body_sha256": "c072d50abe0b1d3397b334a084b2c8759b83cdc3daafa25bbc0ef944087280a9",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -1828,96 +2350,10 @@
      "back_edges": 0,
      "blocks": 2,
      "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      1,
-      0,
-      1
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 4,
-     "blocks": 18,
-     "calls": 4,
-     "cond": 9,
-     "out_degree": [
-      1,
-      8,
-      9
-     ],
-     "ret": 1,
-     "uncond": 3
-    },
-    "retail": {
-     "back_edges": 1,
-     "blocks": 13,
-     "calls": 2,
-     "cond": 12,
-     "out_degree": [
-      1,
-      5,
-      7
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "misc",
-   "parts": {
-    "back_edges": 0.0,
-    "blocks": 0.1538,
-    "cond": 0.0833,
-    "out_degree": 0.5769,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 0.4417,
-   "score_raw": 0.6466,
-   "source": "src/misc/Mixer_Shutdown.c",
-   "status": "scored",
-   "symbol": "Mixer_Shutdown",
-   "threshold": 0.7
-  },
-  "0x004977F0": {
-   "addr": "0x004977F0",
-   "below_threshold": false,
-   "body_sha256": "c072d50abe0b1d3397b334a084b2c8759b83cdc3daafa25bbc0ef944087280a9",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1925,12 +2361,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -1953,14 +2389,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/misc/Frame_Reset.c",
    "status": "scored",
    "symbol": "Frame_Reset",
@@ -1973,6 +2409,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "jae",
      "succ": [
       {
@@ -1987,13 +2433,8 @@
     },
     {
      "addr": "0x00000054",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000005A"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x0000005A",
@@ -2022,28 +2463,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "retail": {
@@ -2063,14 +2504,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.8614,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.9,
-   "score_raw": 0.9,
+   "score": 0.8611,
+   "score_raw": 0.8611,
    "source": "src/misc/Frame_Alloc.c",
    "status": "scored",
    "symbol": "Frame_Alloc",
@@ -2083,6 +2524,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jmp",
      "succ": [
       {
@@ -2094,7 +2545,12 @@
     {
      "addr": "0x0000003D",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -2118,28 +2574,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 2,
+     "blocks": 3,
      "calls": 1,
      "cond": 0,
      "out_degree": [
-      1,
-      1,
+      0,
+      3,
       0
      ],
-     "ret": 1,
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 2,
+     "blocks": 3,
      "calls": 1,
      "cond": 0,
      "out_degree": [
-      1,
-      1,
+      0,
+      3,
       0
      ],
-     "ret": 1,
+     "ret": 0,
      "uncond": 1
     },
     "retail": {
@@ -2159,14 +2615,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.65,
+   "score": 0.4667,
+   "score_raw": 0.4667,
    "source": "src/misc/Primitive_Unregister.c",
    "status": "scored",
    "symbol": "Primitive_Unregister",
@@ -2179,6 +2635,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000058"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000058",
      "last": "ret",
      "succ": []
     }
@@ -2204,12 +2680,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2217,12 +2693,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -2245,14 +2721,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8167,
+   "score_raw": 0.5655,
    "source": "src/misc/Primitive_SetHandlerCB.c",
    "status": "scored",
    "symbol": "Primitive_SetHandlerCB",
@@ -2265,6 +2741,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -2290,12 +2776,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2303,12 +2789,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2331,14 +2817,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.3333,
+    "blocks": 0.8281,
     "cond": 0.0,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "out_degree": 0.5,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.5083,
-   "score_raw": 0.5083,
+   "score": 0.6481,
+   "score_raw": 0.6481,
    "source": "src/misc/Float_Log2.c",
    "status": "scored",
    "symbol": "Float_Log2",
@@ -2351,6 +2837,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -2376,12 +2872,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2389,12 +2885,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -2417,14 +2913,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/misc/Warning_SetHandler.c",
    "status": "scored",
    "symbol": "Warning_SetHandler",
@@ -2432,11 +2928,21 @@
   },
   "0x004B08F0": {
    "addr": "0x004B08F0",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "b4feecdd32b1519d9306d97595202dd9e236b03f0293981301cce196f87d8143",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000047"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000047",
      "last": "je",
      "succ": [
       {
@@ -2451,7 +2957,64 @@
     },
     {
      "addr": "0x0000005A",
-     "last": "lea",
+     "last": "ja",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000A0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000007E"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000070",
+     "last": "ja",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000A0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000007E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000007E",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000000"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000A0",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000070"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000B0"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000B0",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x000000BB",
+     "last": "ret",
      "succ": []
     },
     {
@@ -2485,30 +3048,30 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 1,
-     "blocks": 3,
+     "back_edges": 3,
+     "blocks": 9,
      "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      1,
-      1,
-      1
-     ],
-     "ret": 1,
-     "uncond": 1
-    },
-    "c11_raw": {
-     "back_edges": 1,
-     "blocks": 5,
-     "calls": 1,
-     "cond": 2,
+     "cond": 4,
      "out_degree": [
       2,
-      1,
-      2
+      3,
+      4
      ],
      "ret": 2,
-     "uncond": 1
+     "uncond": 2
+    },
+    "c11_raw": {
+     "back_edges": 3,
+     "blocks": 11,
+     "calls": 1,
+     "cond": 5,
+     "out_degree": [
+      3,
+      3,
+      5
+     ],
+     "ret": 3,
+     "uncond": 2
     },
     "retail": {
      "back_edges": 1,
@@ -2526,15 +3089,15 @@
    },
    "module": "misc",
    "parts": {
-    "back_edges": 1.0,
-    "blocks": 0.2143,
-    "cond": 0.1111,
+    "back_edges": 0.6667,
+    "blocks": 0.7737,
+    "cond": 0.6667,
     "out_degree": 0.6905,
-    "ret": 0.5,
-    "uncond": 0.3333
+    "ret": 1.0,
+    "uncond": 0.8281
    },
-   "score": 0.4044,
-   "score_raw": 0.5173,
+   "score": 0.7712,
+   "score_raw": 0.7711,
    "source": "src/misc/Wildcard_ToRegex.c",
    "status": "scored",
    "symbol": "Wildcard_ToRegex",
@@ -2547,6 +3110,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000063"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000063",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000008C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000008C",
      "last": "jle",
      "succ": [
       {
@@ -2575,11 +3158,15 @@
     },
     {
      "addr": "0x000000B6",
-     "last": "lea",
+     "last": "jne",
      "succ": [
       {
-       "kind": "fallthrough",
+       "kind": "cond",
        "to": "0x000000C0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000CD"
       }
      ]
     },
@@ -2624,25 +3211,25 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 7,
      "calls": 2,
-     "cond": 3,
+     "cond": 4,
      "out_degree": [
       1,
-      1,
-      3
+      2,
+      4
      ],
      "ret": 1,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 6,
+     "blocks": 8,
      "calls": 2,
      "cond": 4,
      "out_degree": [
       2,
-      0,
+      2,
       4
      ],
      "ret": 2,
@@ -2665,14 +3252,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.75,
-    "out_degree": 1.0,
+    "blocks": 0.8281,
+    "cond": 1.0,
+    "out_degree": 0.9143,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.95,
-   "score_raw": 0.8533,
+   "score": 0.9442,
+   "score_raw": 0.8945,
    "source": "src/misc/Pool_Init.c",
    "status": "scored",
    "symbol": "Pool_Init",
@@ -2685,6 +3272,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003A",
      "last": "ret",
      "succ": []
     }
@@ -2710,12 +3317,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -2723,12 +3330,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -2751,14 +3358,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8167,
+   "score_raw": 0.5655,
    "source": "src/misc/Pool_Free.c",
    "status": "scored",
    "symbol": "Pool_Free",
@@ -2771,6 +3378,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "jmp",
      "succ": [
       {
@@ -2820,12 +3437,12 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       1,
-      1,
+      2,
       1
      ],
      "ret": 1,
@@ -2833,12 +3450,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       1,
-      1,
+      2,
       1
      ],
      "ret": 1,
@@ -2861,14 +3478,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
+    "blocks": 0.8614,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.75,
-   "score_raw": 0.75,
+   "score": 0.7451,
+   "score_raw": 0.7451,
    "source": "src/misc/Alias_Clear.c",
    "status": "scored",
    "symbol": "Alias_Clear",
@@ -2876,11 +3493,31 @@
   },
   "0x004B12F0": {
    "addr": "0x004B12F0",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "bfce6bf8e0a0fc4fa6e62469b43a1f7e938cc64bbf31f2e34db73456f2748394",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000043"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000043",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004B",
      "last": "jne",
      "succ": [
       {
@@ -2900,6 +3537,16 @@
     },
     {
      "addr": "0x00000060",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000007B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000007B",
      "last": "jmp",
      "succ": [
       {
@@ -2938,6 +3585,51 @@
     },
     {
      "addr": "0x00000098",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000A4"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000A4",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000BB"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000BB",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000C3"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000C3",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000D9"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000D9",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x000000F0",
      "last": "ret",
      "succ": []
     }
@@ -2963,25 +3655,25 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 6,
-     "calls": 7,
-     "cond": 3,
-     "out_degree": [
-      2,
-      1,
-      3
-     ],
-     "ret": 2,
-     "uncond": 1
-    },
-    "c11_raw": {
-     "back_edges": 1,
-     "blocks": 7,
+     "blocks": 14,
      "calls": 7,
      "cond": 3,
      "out_degree": [
       3,
-      1,
+      8,
+      3
+     ],
+     "ret": 3,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 14,
+     "calls": 7,
+     "cond": 3,
+     "out_degree": [
+      3,
+      8,
       3
      ],
      "ret": 3,
@@ -3004,14 +3696,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.8571,
-    "cond": 0.6,
-    "out_degree": 0.881,
-    "ret": 1.0,
+    "blocks": 0.688,
+    "cond": 0.7737,
+    "out_degree": 0.7143,
+    "ret": 0.8281,
     "uncond": 0.0
    },
-   "score": 0.7164,
-   "score_raw": 0.6986,
+   "score": 0.6581,
+   "score_raw": 0.6581,
    "source": "src/misc/Alias_Set.c",
    "status": "scored",
    "symbol": "Alias_Set",
@@ -3024,11 +3716,25 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000040"
+       "to": "0x00000036"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000036",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x0000005A"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004A"
       }
      ]
     },
@@ -3048,6 +3754,16 @@
     },
     {
      "addr": "0x0000004A",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000056"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000056",
      "last": "je",
      "succ": [
       {
@@ -3106,26 +3822,26 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 6,
+     "blocks": 8,
      "calls": 2,
-     "cond": 3,
+     "cond": 4,
      "out_degree": [
       2,
-      1,
-      3
+      2,
+      4
      ],
      "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 6,
+     "blocks": 8,
      "calls": 2,
-     "cond": 3,
+     "cond": 4,
      "out_degree": [
       2,
-      1,
-      3
+      2,
+      4
      ],
      "ret": 2,
      "uncond": 0
@@ -3146,15 +3862,15 @@
    },
    "module": "misc",
    "parts": {
-    "back_edges": 0.5,
-    "blocks": 0.4615,
-    "cond": 0.3,
-    "out_degree": 0.8205,
+    "back_edges": 0.7737,
+    "blocks": 0.7583,
+    "cond": 0.6374,
+    "out_degree": 0.9038,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.4985,
-   "score_raw": 0.4985,
+   "score": 0.68,
+   "score_raw": 0.68,
    "source": "src/misc/Alias_Remove.c",
    "status": "scored",
    "symbol": "Alias_Remove",
@@ -3167,6 +3883,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000052"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000052",
      "last": "jle",
      "succ": [
       {
@@ -3305,12 +4031,12 @@
    "metrics": {
     "c11": {
      "back_edges": 2,
-     "blocks": 10,
+     "blocks": 11,
      "calls": 1,
      "cond": 7,
      "out_degree": [
       2,
-      1,
+      2,
       7
      ],
      "ret": 2,
@@ -3318,12 +4044,12 @@
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 10,
+     "blocks": 11,
      "calls": 1,
      "cond": 7,
      "out_degree": [
       2,
-      1,
+      2,
       7
      ],
      "ret": 2,
@@ -3345,15 +4071,15 @@
    },
    "module": "misc",
    "parts": {
-    "back_edges": 0.5,
-    "blocks": 1.0,
-    "cond": 0.875,
-    "out_degree": 0.9,
+    "back_edges": 0.7737,
+    "blocks": 0.9409,
+    "cond": 0.9217,
+    "out_degree": 0.9636,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.76,
-   "score_raw": 0.76,
+   "score": 0.7915,
+   "score_raw": 0.7915,
    "source": "src/misc/Path_GetDir.c",
    "status": "scored",
    "symbol": "Path_GetDir",
@@ -3361,11 +4087,31 @@
   },
   "0x004B1FF0": {
    "addr": "0x004B1FF0",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "bdde89ba61ff0ca4554eb506223d1acc9c57aea3b9a9f4cc285b59ef7bb103da",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000037"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000037",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "je",
      "succ": [
       {
@@ -3390,6 +4136,16 @@
     },
     {
      "addr": "0x00000058",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000060"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000060",
      "last": "je",
      "succ": [
       {
@@ -3404,6 +4160,16 @@
     },
     {
      "addr": "0x00000066",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006E",
      "last": "jne",
      "succ": [
       {
@@ -3418,6 +4184,16 @@
     },
     {
      "addr": "0x00000075",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000007D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000007D",
      "last": "je",
      "succ": [
       {
@@ -3432,6 +4208,16 @@
     },
     {
      "addr": "0x00000083",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000008B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000008B",
      "last": "jne",
      "succ": [
       {
@@ -3446,6 +4232,16 @@
     },
     {
      "addr": "0x00000092",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000009E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000009E",
      "last": "je",
      "succ": [
       {
@@ -3460,6 +4256,16 @@
     },
     {
      "addr": "0x000000A2",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000AD"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000AD",
      "last": "jne",
      "succ": [
       {
@@ -3479,13 +4285,8 @@
     },
     {
      "addr": "0x000000C8",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x000000CC"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x000000CC",
@@ -3514,28 +4315,28 @@
    "metrics": {
     "c11": {
      "back_edges": 2,
-     "blocks": 11,
+     "blocks": 19,
      "calls": 8,
      "cond": 7,
      "out_degree": [
-      2,
-      2,
+      3,
+      9,
       7
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 4,
-     "blocks": 15,
-     "calls": 7,
+     "blocks": 22,
+     "calls": 8,
      "cond": 7,
      "out_degree": [
-      1,
-      7,
+      3,
+      12,
       7
      ],
-     "ret": 1,
+     "ret": 3,
      "uncond": 4
     },
     "retail": {
@@ -3554,15 +4355,15 @@
    },
    "module": "misc",
    "parts": {
-    "back_edges": 0.5,
-    "blocks": 0.8182,
+    "back_edges": 0.7737,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 0.9293,
-    "ret": 1.0,
+    "out_degree": 0.6374,
+    "ret": 0.8281,
     "uncond": 0.0
    },
-   "score": 0.7439,
-   "score_raw": 0.5467,
+   "score": 0.6639,
+   "score_raw": 0.6254,
    "source": "src/misc/TexRes_Count.c",
    "status": "scored",
    "symbol": "TexRes_Count",
@@ -3575,6 +4376,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -3600,12 +4411,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3613,12 +4424,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -3641,14 +4452,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/Random_Init.c",
    "status": "scored",
    "symbol": "Random_Init",
@@ -3661,6 +4472,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -3686,12 +4507,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -3699,12 +4520,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -3727,14 +4548,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/Random_Next.c",
    "status": "scored",
    "symbol": "Random_Next",
@@ -3747,6 +4568,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004B",
      "last": "ret",
      "succ": []
     }
@@ -3772,12 +4613,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -3785,12 +4626,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -3813,14 +4654,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/Random_Int.c",
    "status": "scored",
    "symbol": "Random_Int",
@@ -3833,6 +4674,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000049"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000049",
      "last": "ret",
      "succ": []
     }
@@ -3858,12 +4719,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -3871,12 +4732,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 6,
      "calls": 3,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      3,
       1
      ],
      "ret": 2,
@@ -3899,14 +4760,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8167,
+   "score_raw": 0.5474,
    "source": "src/misc/Random_Seed.c",
    "status": "scored",
    "symbol": "Random_Seed",
@@ -3919,6 +4780,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "je",
      "succ": [
       {
@@ -3933,16 +4804,26 @@
     },
     {
      "addr": "0x00000048",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000050"
+       "to": "0x0000005E"
       }
      ]
     },
     {
      "addr": "0x00000050",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005E",
      "last": "jne",
      "succ": [
       {
@@ -3982,12 +4863,12 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 4,
-     "calls": 2,
+     "blocks": 6,
+     "calls": 3,
      "cond": 2,
      "out_degree": [
       1,
-      1,
+      3,
       2
      ],
      "ret": 1,
@@ -3995,12 +4876,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 6,
-     "calls": 2,
+     "blocks": 8,
+     "calls": 3,
      "cond": 3,
      "out_degree": [
       2,
-      1,
+      3,
       3
      ],
      "ret": 2,
@@ -4023,14 +4904,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.8,
-    "cond": 0.6667,
-    "out_degree": 0.85,
-    "ret": 0.5,
+    "blocks": 0.8999,
+    "cond": 0.8281,
+    "out_degree": 0.7,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.7858,
-   "score_raw": 0.9433,
+   "score": 0.8617,
+   "score_raw": 0.9172,
    "source": "src/misc/String_ToUpper.c",
    "status": "scored",
    "symbol": "String_ToUpper",
@@ -4043,6 +4924,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000047"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000047",
      "last": "ret",
      "succ": []
     }
@@ -4068,12 +4969,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -4081,12 +4982,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -4109,14 +5010,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8167,
+   "score_raw": 0.5655,
    "source": "src/misc/PtrList_New.c",
    "status": "scored",
    "symbol": "PtrList_New",
@@ -4129,6 +5030,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "ret",
      "succ": []
     }
@@ -4154,12 +5065,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4167,12 +5078,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4195,14 +5106,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/misc/PtrList_Add.c",
    "status": "scored",
    "symbol": "PtrList_Add",
@@ -4215,6 +5126,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -4240,12 +5161,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4253,12 +5174,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -4281,14 +5202,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/PtrList_Clear.c",
    "status": "scored",
    "symbol": "PtrList_Clear",
@@ -4301,6 +5222,46 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000020"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000020",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000034"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000034",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004E",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000068"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000068",
      "last": "ret",
      "succ": []
     }
@@ -4326,12 +5287,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 5,
      "calls": 4,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      4,
       0
      ],
      "ret": 1,
@@ -4339,12 +5300,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 5,
      "calls": 4,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      4,
       0
      ],
      "ret": 1,
@@ -4367,14 +5328,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.5579,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.2,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.7695,
+   "score_raw": 0.7695,
    "source": "src/misc/Palette_Register.c",
    "status": "scored",
    "symbol": "Palette_Register",
@@ -4387,6 +5348,46 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000032"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000032",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000045"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000045",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000058"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000058",
      "last": "ret",
      "succ": []
     }
@@ -4412,12 +5413,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 5,
      "calls": 4,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      4,
       0
      ],
      "ret": 1,
@@ -4425,12 +5426,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 5,
      "calls": 4,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      4,
       0
      ],
      "ret": 1,
@@ -4453,14 +5454,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.5579,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.2,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.7695,
+   "score_raw": 0.7695,
    "source": "src/misc/Palette_Unregister.c",
    "status": "scored",
    "symbol": "Palette_Unregister",
@@ -4473,6 +5474,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004D",
      "last": "ret",
      "succ": []
     }
@@ -4498,12 +5519,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -4511,12 +5532,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -4539,14 +5560,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8167,
+   "score_raw": 0.5655,
    "source": "src/misc/Palette_Free.c",
    "status": "scored",
    "symbol": "Palette_Free",
@@ -4554,11 +5575,31 @@
   },
   "0x004B7D50": {
    "addr": "0x004B7D50",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "a27d95a8c75308ee988b44c3e32132171a87d4d7fc8e118084207c833d87c0f1",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000051"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000051",
      "last": "jne",
      "succ": [
       {
@@ -4587,10 +5628,20 @@
     },
     {
      "addr": "0x0000005C",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x00000072"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000072",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
        "to": "0x00000080"
       }
      ]
@@ -4649,6 +5700,16 @@
     },
     {
      "addr": "0x00000094",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000AA"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000AA",
      "last": "jmp",
      "succ": [
       {
@@ -4660,7 +5721,12 @@
     {
      "addr": "0x000000B8",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000C0"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -4684,29 +5750,29 @@
    "metrics": {
     "c11": {
      "back_edges": 4,
-     "blocks": 9,
+     "blocks": 13,
      "calls": 4,
      "cond": 5,
      "out_degree": [
-      1,
-      3,
+      0,
+      8,
       5
      ],
-     "ret": 1,
-     "uncond": 2
+     "ret": 0,
+     "uncond": 3
     },
     "c11_raw": {
      "back_edges": 4,
-     "blocks": 13,
-     "calls": 4,
-     "cond": 8,
+     "blocks": 18,
+     "calls": 5,
+     "cond": 9,
      "out_degree": [
       1,
-      4,
-      8
+      8,
+      9
      ],
      "ret": 1,
-     "uncond": 1
+     "uncond": 3
     },
     "retail": {
      "back_edges": 1,
@@ -4724,15 +5790,15 @@
    },
    "module": "misc",
    "parts": {
-    "back_edges": 0.25,
-    "blocks": 0.8889,
-    "cond": 0.8333,
-    "out_degree": 0.9167,
-    "ret": 1.0,
-    "uncond": 0.5
+    "back_edges": 0.6021,
+    "blocks": 0.7583,
+    "cond": 0.8999,
+    "out_degree": 0.6346,
+    "ret": 0.0,
+    "uncond": 0.6667
    },
-   "score": 0.7764,
-   "score_raw": 0.7702,
+   "score": 0.625,
+   "score_raw": 0.7526,
    "source": "src/misc/Palette_Load.c",
    "status": "scored",
    "symbol": "Palette_Load",
@@ -4745,6 +5811,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003B",
      "last": "ret",
      "succ": []
     }
@@ -4770,12 +5856,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -4783,12 +5869,12 @@
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 8,
+     "blocks": 10,
      "calls": 3,
      "cond": 4,
      "out_degree": [
       2,
-      2,
+      4,
       4
      ],
      "ret": 2,
@@ -4811,14 +5897,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.1437,
+   "score": 0.8167,
+   "score_raw": 0.2582,
    "source": "src/misc/Reader_Free.c",
    "status": "scored",
    "symbol": "Reader_Free",
@@ -4831,6 +5917,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -4856,12 +5952,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4869,12 +5965,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4897,14 +5993,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/misc/QObj_GetEvent.c",
    "status": "scored",
    "symbol": "QObj_GetEvent",
@@ -4917,6 +6013,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "ret",
      "succ": []
     }
@@ -4942,12 +6048,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -4955,12 +6061,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -4983,14 +6089,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/QObj_SetRenderData.c",
    "status": "scored",
    "symbol": "QObj_SetRenderData",
@@ -5003,6 +6109,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -5028,12 +6144,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -5041,12 +6157,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      2,
       2
      ],
      "ret": 2,
@@ -5069,14 +6185,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.185,
+   "score": 0.8684,
+   "score_raw": 0.2974,
    "source": "src/misc/QObj_GetRenderData.c",
    "status": "scored",
    "symbol": "QObj_GetRenderData",
@@ -5084,13 +6200,28 @@
   },
   "0x004E09C0": {
    "addr": "0x004E09C0",
-   "below_threshold": false,
+   "below_threshold": true,
    "body_sha256": "a4e8504f1f750ec5e7773354fb33cb0efbe4cc7e807c5ed5286dd580f29102f6",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jmp",
-     "succ": []
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000040"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -5114,29 +6245,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
-      1,
       0,
+      2,
       0
      ],
-     "ret": 1,
-     "uncond": 0
+     "ret": 0,
+     "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 6,
+     "back_edges": 2,
+     "blocks": 7,
      "calls": 1,
      "cond": 2,
      "out_degree": [
       1,
-      3,
+      4,
       2
      ],
      "ret": 1,
-     "uncond": 2
+     "uncond": 3
     },
     "retail": {
      "back_edges": 0,
@@ -5155,14 +6286,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
    },
-   "score": 1.0,
-   "score_raw": 0.2167,
+   "score": 0.4934,
+   "score_raw": 0.2964,
    "source": "src/misc/Shadow_Delete.c",
    "status": "scored",
    "symbol": "Shadow_Delete",
@@ -5175,111 +6306,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 2,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 2,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "misc",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 1.0,
-   "source": "src/misc/Shadow_Close.c",
-   "status": "scored",
-   "symbol": "Shadow_Close",
-   "threshold": 0.7
-  },
-  "0x004E8310": {
-   "addr": "0x004E8310",
-   "below_threshold": false,
-   "body_sha256": "0552079823f120607beb7116879b4d89739aa90b5e63a50b7770454ab4703484",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "jne",
+     "last": "call",
      "succ": [
       {
-       "kind": "cond",
-       "to": "0x00000048"
-      },
-      {
        "kind": "fallthrough",
-       "to": "0x0000003E"
+       "to": "0x0000001F"
       }
      ]
     },
     {
-     "addr": "0x0000003E",
-     "last": "ret",
-     "succ": []
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
     },
     {
-     "addr": "0x00000048",
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -5306,11 +6352,176 @@
     "c11": {
      "back_edges": 0,
      "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 2,
+     "cond": 0,
+     "out_degree": [
+      1,
+      2,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.3333,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8167,
+   "score_raw": 0.8167,
+   "source": "src/misc/Shadow_Close.c",
+   "status": "scored",
+   "symbol": "Shadow_Close",
+   "threshold": 0.7
+  },
+  "0x004E8310": {
+   "addr": "0x004E8310",
+   "below_threshold": false,
+   "body_sha256": "0552079823f120607beb7116879b4d89739aa90b5e63a50b7770454ab4703484",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000048"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003E",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000048",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000051"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000051",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000059"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000059",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000060"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000060",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000068"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000068",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000007F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000007F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 9,
      "calls": 6,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      6,
       1
      ],
      "ret": 2,
@@ -5318,15 +6529,15 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 6,
+     "blocks": 13,
      "calls": 6,
-     "cond": 3,
+     "cond": 4,
      "out_degree": [
-      2,
-      1,
-      3
+      3,
+      6,
+      4
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 0
     },
     "retail": {
@@ -5346,14 +6557,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
+    "blocks": 0.6021,
+    "cond": 0.7737,
     "out_degree": 0.6667,
-    "ret": 0.5,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.7083,
+   "score": 0.7713,
+   "score_raw": 0.7582,
    "source": "src/misc/TerraDraw_Draw.c",
    "status": "scored",
    "symbol": "TerraDraw_Draw",
@@ -5366,6 +6577,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -5391,12 +6622,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -5404,12 +6635,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -5432,14 +6663,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/TerraDraw_Shutdown.c",
    "status": "scored",
    "symbol": "TerraDraw_Shutdown",
@@ -5452,6 +6683,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000063"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000063",
      "last": "ret",
      "succ": []
     }
@@ -5477,12 +6728,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -5490,12 +6741,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -5518,14 +6769,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8167,
+   "score_raw": 0.5655,
    "source": "src/misc/TerraDrawTask_New.c",
    "status": "scored",
    "symbol": "TerraDrawTask_New",
@@ -5538,6 +6789,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jmp",
      "succ": [
       {
@@ -5549,7 +6810,12 @@
     {
      "addr": "0x00000085",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000090"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -5573,28 +6839,139 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 2,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      0,
+      3,
+      0
+     ],
+     "ret": 0,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 13,
+     "calls": 1,
+     "cond": 5,
+     "out_degree": [
+      4,
+      4,
+      5
+     ],
+     "ret": 4,
+     "uncond": 3
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      1,
+      0,
       0
      ],
      "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.6667,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "score": 0.4667,
+   "score_raw": 0.2405,
+   "source": "src/misc/FadeOutStart_Draw.c",
+   "status": "scored",
+   "symbol": "FadeOutStart_Draw",
+   "threshold": 0.7
+  },
+  "0x004E93A0": {
+   "addr": "0x004E93A0",
+   "below_threshold": true,
+   "body_sha256": "1d93395a802c94f1a274d16fab2209f97b7a689d4eccf28c33d6ceb0c1280da8",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000003D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003D",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 3,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      0,
+      3,
+      0
+     ],
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 12,
+     "back_edges": 0,
+     "blocks": 5,
      "calls": 1,
-     "cond": 5,
+     "cond": 1,
      "out_degree": [
-      2,
-      5,
-      5
+      0,
+      4,
+      1
      ],
-     "ret": 2,
+     "ret": 0,
      "uncond": 2
     },
     "retail": {
@@ -5614,110 +6991,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.1208,
-   "source": "src/misc/FadeOutStart_Draw.c",
-   "status": "scored",
-   "symbol": "FadeOutStart_Draw",
-   "threshold": 0.7
-  },
-  "0x004E93A0": {
-   "addr": "0x004E93A0",
-   "below_threshold": true,
-   "body_sha256": "1d93395a802c94f1a274d16fab2209f97b7a689d4eccf28c33d6ceb0c1280da8",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "jmp",
-     "succ": [
-      {
-       "kind": "uncond",
-       "to": "0x0000003D"
-      }
-     ]
-    },
-    {
-     "addr": "0x0000003D",
-     "last": "nop",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 2,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      1,
-      0
-     ],
-     "ret": 1,
-     "uncond": 1
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 4,
-     "calls": 1,
-     "cond": 1,
-     "out_degree": [
-      1,
-      2,
-      1
-     ],
-     "ret": 1,
-     "uncond": 1
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "misc",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 0.5,
-    "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
-    "uncond": 0.0
-   },
-   "score": 0.65,
-   "score_raw": 0.35,
+   "score": 0.4667,
+   "score_raw": 0.2395,
    "source": "src/misc/FadeOutStart_Delete.c",
    "status": "scored",
    "symbol": "FadeOutStart_Delete",
@@ -5730,6 +7011,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000062"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000062",
      "last": "ret",
      "succ": []
     }
@@ -5755,12 +7056,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -5768,15 +7069,15 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 7,
+     "blocks": 9,
      "calls": 2,
      "cond": 4,
      "out_degree": [
+      3,
       2,
-      1,
       4
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 0
     },
     "retail": {
@@ -5796,14 +7097,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.1429,
+    "blocks": 0.6667,
     "cond": 0.0,
-    "out_degree": 0.1429,
+    "out_degree": 0.5714,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.4571,
-   "score_raw": 0.8155,
+   "score": 0.6524,
+   "score_raw": 0.8453,
    "source": "src/misc/FadeOutEnd_Draw.c",
    "status": "scored",
    "symbol": "FadeOutEnd_Draw",
@@ -5816,6 +7117,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000053"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000053",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005F",
      "last": "ret",
      "succ": []
     }
@@ -5841,12 +7172,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -5854,12 +7185,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -5882,14 +7213,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.788,
+   "score_raw": 0.788,
    "source": "src/misc/FadeOutStart_New.c",
    "status": "scored",
    "symbol": "FadeOutStart_New",
@@ -5902,6 +7233,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000053"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000053",
      "last": "ret",
      "succ": []
     }
@@ -5927,12 +7278,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -5940,12 +7291,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -5968,14 +7319,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/FadeOutEnd_New.c",
    "status": "scored",
    "symbol": "FadeOutEnd_New",
@@ -5988,6 +7339,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "jne",
      "succ": [
       {
@@ -6002,13 +7363,8 @@
     },
     {
      "addr": "0x0000003E",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000048"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000048",
@@ -6037,28 +7393,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "retail": {
@@ -6078,14 +7434,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.8614,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.9,
-   "score_raw": 0.9,
+   "score": 0.8611,
+   "score_raw": 0.8611,
    "source": "src/misc/Static_Create.c",
    "status": "scored",
    "symbol": "Static_Create",
@@ -6098,6 +7454,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "je",
      "succ": [
       {
@@ -6112,13 +7478,8 @@
     },
     {
      "addr": "0x0000002E",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x00000038"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x00000038",
@@ -6147,28 +7508,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      1,
+      2,
       1,
       1
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "retail": {
@@ -6188,14 +7549,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.8614,
+    "cond": 0.7737,
+    "out_degree": 0.8333,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.9,
-   "score_raw": 0.9,
+   "score": 0.8611,
+   "score_raw": 0.8611,
    "source": "src/misc/Static_Delete.c",
    "status": "scored",
    "symbol": "Static_Delete",
@@ -6208,361 +7569,17 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "misc",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 1.0,
-   "source": "src/misc/Dynamic_Create.c",
-   "status": "scored",
-   "symbol": "Dynamic_Create",
-   "threshold": 0.7
-  },
-  "0x004F06F0": {
-   "addr": "0x004F06F0",
-   "below_threshold": false,
-   "body_sha256": "36411585a5d90258261bd6d5a81b34c266b178e5bc4905639d815fba192f25e3",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "misc",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 1.0,
-   "source": "src/misc/Dynamic_Delete.c",
-   "status": "scored",
-   "symbol": "Dynamic_Delete",
-   "threshold": 0.7
-  },
-  "0x004F0700": {
-   "addr": "0x004F0700",
-   "below_threshold": false,
-   "body_sha256": "da17f8b1ca9fd70fb6543d9097d2a95718d04b7050a3ca658c1fd49319079aa5",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "misc",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 1.0,
-   "source": "src/misc/Idle_Create.c",
-   "status": "scored",
-   "symbol": "Idle_Create",
-   "threshold": 0.7
-  },
-  "0x004F0710": {
-   "addr": "0x004F0710",
-   "below_threshold": false,
-   "body_sha256": "42b62f2c8ee0a5467825998270aa523f90aaa5a70247679119235861fd82e184",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "ret",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "misc",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 1.0,
-   "source": "src/misc/Idle_Delete.c",
-   "status": "scored",
-   "symbol": "Idle_Delete",
-   "threshold": 0.7
-  },
-  "0x004F9C50": {
-   "addr": "0x004F9C50",
-   "below_threshold": true,
-   "body_sha256": "1c18dcb0830152822d14adfb0ad3ad378ee04d801135732bd0b54dce58af9762",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
-     "last": "jmp",
+     "last": "call",
      "succ": [
       {
-       "kind": "uncond",
-       "to": "0x00000088"
+       "kind": "fallthrough",
+       "to": "0x0000002F"
       }
      ]
     },
     {
-     "addr": "0x00000088",
-     "last": "nop",
+     "addr": "0x0000002F",
+     "last": "ret",
      "succ": []
     }
    ],
@@ -6588,7 +7605,7 @@
     "c11": {
      "back_edges": 0,
      "blocks": 2,
-     "calls": 6,
+     "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
@@ -6596,20 +7613,469 @@
       0
      ],
      "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/misc/Dynamic_Create.c",
+   "status": "scored",
+   "symbol": "Dynamic_Create",
+   "threshold": 0.7
+  },
+  "0x004F06F0": {
+   "addr": "0x004F06F0",
+   "below_threshold": false,
+   "body_sha256": "36411585a5d90258261bd6d5a81b34c266b178e5bc4905639d815fba192f25e3",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/misc/Dynamic_Delete.c",
+   "status": "scored",
+   "symbol": "Dynamic_Delete",
+   "threshold": 0.7
+  },
+  "0x004F0700": {
+   "addr": "0x004F0700",
+   "below_threshold": false,
+   "body_sha256": "da17f8b1ca9fd70fb6543d9097d2a95718d04b7050a3ca658c1fd49319079aa5",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/misc/Idle_Create.c",
+   "status": "scored",
+   "symbol": "Idle_Create",
+   "threshold": 0.7
+  },
+  "0x004F0710": {
+   "addr": "0x004F0710",
+   "below_threshold": false,
+   "body_sha256": "42b62f2c8ee0a5467825998270aa523f90aaa5a70247679119235861fd82e184",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.8684,
+   "source": "src/misc/Idle_Delete.c",
+   "status": "scored",
+   "symbol": "Idle_Delete",
+   "threshold": 0.7
+  },
+  "0x004F9C50": {
+   "addr": "0x004F9C50",
+   "below_threshold": true,
+   "body_sha256": "1c18dcb0830152822d14adfb0ad3ad378ee04d801135732bd0b54dce58af9762",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000042"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000042",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004E",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000060"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000060",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006C",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000007B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000007B",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000088"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000088",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000090"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 8,
+     "calls": 6,
+     "cond": 0,
+     "out_degree": [
+      0,
+      8,
+      0
+     ],
+     "ret": 0,
      "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 2,
-     "blocks": 10,
-     "calls": 11,
-     "cond": 6,
+     "back_edges": 4,
+     "blocks": 35,
+     "calls": 15,
+     "cond": 12,
      "out_degree": [
       2,
-      2,
-      6
+      21,
+      12
      ],
      "ret": 2,
-     "uncond": 2
+     "uncond": 6
     },
     "retail": {
      "back_edges": 0,
@@ -6628,14 +8094,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.5,
+    "blocks": 0.4796,
     "cond": 1.0,
-    "out_degree": 0.5,
-    "ret": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.65,
-   "score_raw": 0.13,
+   "score": 0.4199,
+   "score_raw": 0.2057,
    "source": "src/misc/GraphLink_Free.c",
    "status": "scored",
    "symbol": "GraphLink_Free",
@@ -6648,6 +8114,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000035"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000035",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "ret",
      "succ": []
     }
@@ -6673,12 +8169,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -6686,12 +8182,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
-     "calls": 5,
+     "blocks": 10,
+     "calls": 6,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      6,
       2
      ],
      "ret": 2,
@@ -6714,14 +8210,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.435,
+   "score": 0.788,
+   "score_raw": 0.5082,
    "source": "src/misc/TagItemInt32_Create.c",
    "status": "scored",
    "symbol": "TagItemInt32_Create",
@@ -6734,6 +8230,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -6759,12 +8265,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6772,12 +8278,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -6800,14 +8306,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/TagItemInt32_GetParams.c",
    "status": "scored",
    "symbol": "TagItemInt32_GetParams",
@@ -6820,6 +8326,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000035"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000035",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "ret",
      "succ": []
     }
@@ -6845,12 +8381,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -6858,12 +8394,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
-     "calls": 5,
+     "blocks": 10,
+     "calls": 6,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      6,
       2
      ],
      "ret": 2,
@@ -6886,14 +8422,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.435,
+   "score": 0.788,
+   "score_raw": 0.5082,
    "source": "src/misc/TagItemReal32_Create.c",
    "status": "scored",
    "symbol": "TagItemReal32_Create",
@@ -6906,6 +8442,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -6931,12 +8477,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -6944,12 +8490,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -6972,14 +8518,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/TagItemReal32_GetParams.c",
    "status": "scored",
    "symbol": "TagItemReal32_GetParams",
@@ -6992,6 +8538,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000035"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000035",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "ret",
      "succ": []
     }
@@ -7017,12 +8593,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -7030,12 +8606,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
-     "calls": 5,
+     "blocks": 10,
+     "calls": 6,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      6,
       2
      ],
      "ret": 2,
@@ -7058,14 +8634,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.435,
+   "score": 0.788,
+   "score_raw": 0.5082,
    "source": "src/misc/TagItemString16_Create.c",
    "status": "scored",
    "symbol": "TagItemString16_Create",
@@ -7078,6 +8654,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -7103,12 +8689,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7116,12 +8702,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -7144,14 +8730,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/TagItemString16_GetParams.c",
    "status": "scored",
    "symbol": "TagItemString16_GetParams",
@@ -7164,6 +8750,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000035"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000035",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000041"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000041",
      "last": "ret",
      "succ": []
     }
@@ -7189,12 +8805,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -7202,12 +8818,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 5,
-     "calls": 5,
+     "blocks": 10,
+     "calls": 6,
      "cond": 2,
      "out_degree": [
       2,
-      1,
+      6,
       2
      ],
      "ret": 2,
@@ -7230,14 +8846,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.435,
+   "score": 0.788,
+   "score_raw": 0.5082,
    "source": "src/misc/TagItemString256_Create.c",
    "status": "scored",
    "symbol": "TagItemString256_Create",
@@ -7250,6 +8866,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -7275,12 +8901,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7288,12 +8914,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -7316,14 +8942,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/TagItemString256_GetParams.c",
    "status": "scored",
    "symbol": "TagItemString256_GetParams",
@@ -7336,6 +8962,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -7361,12 +9007,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -7374,12 +9020,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -7402,14 +9048,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/EditorRigidObj_Close.c",
    "status": "scored",
    "symbol": "EditorRigidObj_Close",
@@ -7422,6 +9068,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -7447,12 +9103,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7460,12 +9116,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -7488,14 +9144,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/misc/EditorRigidObj_GetType.c",
    "status": "scored",
    "symbol": "EditorRigidObj_GetType",
@@ -7508,6 +9164,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002B",
      "last": "ret",
      "succ": []
     }
@@ -7533,12 +9209,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -7546,12 +9222,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -7574,14 +9250,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/Controller_Init.c",
    "status": "scored",
    "symbol": "Controller_Init",
@@ -7594,6 +9270,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -7619,12 +9315,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -7632,12 +9328,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -7660,14 +9356,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/Controller_Shutdown.c",
    "status": "scored",
    "symbol": "Controller_Shutdown",
@@ -7680,6 +9376,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "je",
      "succ": [
       {
@@ -7694,11 +9400,15 @@
     },
     {
      "addr": "0x00000037",
-     "last": "lea",
+     "last": "ja",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x0000004D"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x00000040"
+       "to": "0x00000048"
       }
      ]
     },
@@ -7718,11 +9428,15 @@
     },
     {
      "addr": "0x00000048",
-     "last": "mov",
+     "last": "jne",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x00000040"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x0000004D"
+       "to": "0x00000058"
       }
      ]
     },
@@ -7766,27 +9480,27 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 1,
-     "blocks": 6,
+     "back_edges": 2,
+     "blocks": 7,
      "calls": 1,
-     "cond": 3,
+     "cond": 5,
      "out_degree": [
       1,
-      2,
-      3
+      1,
+      5
      ],
      "ret": 1,
      "uncond": 0
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 6,
+     "back_edges": 2,
+     "blocks": 7,
      "calls": 1,
-     "cond": 3,
+     "cond": 5,
      "out_degree": [
       1,
-      2,
-      3
+      1,
+      5
      ],
      "ret": 1,
      "uncond": 0
@@ -7807,15 +9521,15 @@
    },
    "module": "misc",
    "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.6,
-    "out_degree": 0.8333,
+    "back_edges": 0.7737,
+    "blocks": 0.9121,
+    "cond": 1.0,
+    "out_degree": 0.9524,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.895,
-   "score_raw": 0.895,
+   "score": 0.9483,
+   "score_raw": 0.9483,
    "source": "src/misc/Str_ToUpper.c",
    "status": "scored",
    "symbol": "Str_ToUpper",
@@ -7828,6 +9542,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000037"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000037",
      "last": "jne",
      "succ": [
       {
@@ -7856,16 +9580,26 @@
     },
     {
      "addr": "0x00000048",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000060"
+       "to": "0x0000006E"
       }
      ]
     },
     {
      "addr": "0x00000060",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006E",
      "last": "jg",
      "succ": [
       {
@@ -7880,11 +9614,11 @@
     },
     {
      "addr": "0x00000073",
-     "last": "mov",
+     "last": "jmp",
      "succ": [
       {
-       "kind": "fallthrough",
-       "to": "0x0000007B"
+       "kind": "uncond",
+       "to": "0x0000008F"
       }
      ]
     },
@@ -7900,16 +9634,36 @@
     },
     {
      "addr": "0x0000008F",
-     "last": "nop",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000090"
+       "to": "0x00000098"
       }
      ]
     },
     {
      "addr": "0x00000090",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000098"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000098",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000A3"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000A3",
      "last": "jmp",
      "succ": [
       {
@@ -7940,29 +9694,29 @@
    "metrics": {
     "c11": {
      "back_edges": 2,
-     "blocks": 8,
-     "calls": 4,
+     "blocks": 12,
+     "calls": 6,
      "cond": 3,
      "out_degree": [
       0,
-      5,
+      9,
       3
      ],
      "ret": 0,
-     "uncond": 2
+     "uncond": 3
     },
     "c11_raw": {
-     "back_edges": 2,
-     "blocks": 8,
-     "calls": 2,
-     "cond": 7,
+     "back_edges": 6,
+     "blocks": 27,
+     "calls": 7,
+     "cond": 12,
      "out_degree": [
-      0,
-      1,
-      7
+      3,
+      12,
+      12
      ],
-     "ret": 0,
-     "uncond": 1
+     "ret": 3,
+     "uncond": 5
     },
     "retail": {
      "back_edges": 1,
@@ -7980,15 +9734,15 @@
    },
    "module": "misc",
    "parts": {
-    "back_edges": 0.5,
-    "blocks": 0.625,
-    "cond": 0.75,
-    "out_degree": 0.575,
+    "back_edges": 0.7737,
+    "blocks": 0.642,
+    "cond": 0.8614,
+    "out_degree": 0.45,
     "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.4425,
-   "score_raw": 0.4293,
+   "score": 0.4776,
+   "score_raw": 0.5027,
    "source": "src/misc/TexSet_Free.c",
    "status": "scored",
    "symbol": "TexSet_Free",
@@ -8001,6 +9755,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "je",
      "succ": [
       {
@@ -8015,11 +9779,15 @@
     },
     {
      "addr": "0x00000044",
-     "last": "lea",
+     "last": "jne",
      "succ": [
       {
-       "kind": "fallthrough",
+       "kind": "cond",
        "to": "0x00000050"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005B"
       }
      ]
     },
@@ -8069,26 +9837,26 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
-     "cond": 2,
+     "cond": 3,
      "out_degree": [
       2,
       1,
-      2
+      3
      ],
      "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 5,
+     "blocks": 6,
      "calls": 1,
-     "cond": 2,
+     "cond": 3,
      "out_degree": [
       2,
       1,
-      2
+      3
      ],
      "ret": 2,
      "uncond": 0
@@ -8110,14 +9878,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.8,
-    "cond": 1.0,
-    "out_degree": 0.8,
+    "blocks": 0.8047,
+    "cond": 0.8281,
+    "out_degree": 0.8333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.92,
-   "score_raw": 0.92,
+   "score": 0.8918,
+   "score_raw": 0.8918,
    "source": "src/misc/ViewSlot_Alloc.c",
    "status": "scored",
    "symbol": "ViewSlot_Alloc",
@@ -8130,6 +9898,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -8155,12 +9933,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -8168,12 +9946,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -8196,14 +9974,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/misc/ViewSlot_SetCurrent.c",
    "status": "scored",
    "symbol": "ViewSlot_SetCurrent",
@@ -8216,6 +9994,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
      "last": "ret",
      "succ": []
     }
@@ -8241,12 +10029,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -8254,12 +10042,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -8282,14 +10070,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/misc/ViewSlot_GetCurrent.c",
    "status": "scored",
    "symbol": "ViewSlot_GetCurrent",
@@ -8302,6 +10090,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -8327,12 +10125,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -8340,12 +10138,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -8368,14 +10166,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8684,
+   "score_raw": 0.8684,
    "source": "src/misc/ViewSlot_Free.c",
    "status": "scored",
    "symbol": "ViewSlot_Free",
@@ -8388,6 +10186,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000031"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000031",
      "last": "jmp",
      "succ": [
       {
@@ -8426,15 +10234,35 @@
     },
     {
      "addr": "0x00000050",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000069"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000069",
      "last": "ret",
      "succ": []
     },
     {
      "addr": "0x00000071",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x00000081"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000081",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
        "to": "0x00000090"
       }
      ]
@@ -8471,29 +10299,29 @@
    "metrics": {
     "c11": {
      "back_edges": 2,
-     "blocks": 6,
+     "blocks": 9,
      "calls": 3,
      "cond": 2,
      "out_degree": [
       1,
-      3,
+      6,
       2
      ],
      "ret": 1,
-     "uncond": 2
+     "uncond": 3
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 6,
+     "blocks": 9,
      "calls": 3,
      "cond": 2,
      "out_degree": [
       1,
-      3,
+      6,
       2
      ],
      "ret": 1,
-     "uncond": 2
+     "uncond": 3
     },
     "retail": {
      "back_edges": 2,
@@ -8512,14 +10340,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
+    "blocks": 0.7954,
+    "cond": 0.7307,
+    "out_degree": 0.8333,
     "ret": 1.0,
-    "uncond": 0.5
+    "uncond": 0.6667
    },
-   "score": 0.825,
-   "score_raw": 0.825,
+   "score": 0.82,
+   "score_raw": 0.82,
    "source": "src/misc/NodeCriteria_Register.c",
    "status": "scored",
    "symbol": "NodeCriteria_Register",
@@ -8532,6 +10360,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003A",
      "last": "jmp",
      "succ": [
       {
@@ -8570,6 +10408,16 @@
     },
     {
      "addr": "0x00000078",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000088"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000088",
      "last": "jle",
      "succ": [
       {
@@ -8609,26 +10457,26 @@
    "metrics": {
     "c11": {
      "back_edges": 2,
-     "blocks": 5,
+     "blocks": 7,
      "calls": 2,
      "cond": 3,
      "out_degree": [
       1,
-      1,
+      3,
       3
      ],
      "ret": 1,
      "uncond": 1
     },
     "c11_raw": {
-     "back_edges": 1,
-     "blocks": 5,
+     "back_edges": 2,
+     "blocks": 7,
      "calls": 2,
-     "cond": 2,
+     "cond": 4,
      "out_degree": [
       1,
       2,
-      2
+      4
      ],
      "ret": 1,
      "uncond": 0
@@ -8649,15 +10497,15 @@
    },
    "module": "misc",
    "parts": {
-    "back_edges": 0.5,
-    "blocks": 1.0,
-    "cond": 0.75,
-    "out_degree": 0.8,
+    "back_edges": 0.7737,
+    "blocks": 0.8281,
+    "cond": 0.8614,
+    "out_degree": 0.9429,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.72,
-   "score_raw": 0.9,
+   "score": 0.7481,
+   "score_raw": 0.9087,
    "source": "src/misc/NodeCriteria_Unregister.c",
    "status": "scored",
    "symbol": "NodeCriteria_Unregister",
@@ -8670,6 +10518,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -8695,12 +10563,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -8708,12 +10576,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -8736,14 +10604,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/GFXCapsViewer_Close.c",
    "status": "scored",
    "symbol": "GFXCapsViewer_Close",
@@ -8756,6 +10624,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -8781,12 +10659,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -8794,12 +10672,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -8822,14 +10700,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/ShadowTask_GetParamTable.c",
    "status": "scored",
    "symbol": "ShadowTask_GetParamTable",
@@ -8842,6 +10720,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -8867,12 +10755,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -8880,12 +10768,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -8908,14 +10796,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/FlatWaterLayer_GetParams.c",
    "status": "scored",
    "symbol": "FlatWaterLayer_GetParams",
@@ -8928,6 +10816,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jne",
      "succ": [
       {
@@ -8947,6 +10845,16 @@
     },
     {
      "addr": "0x00000040",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004B",
      "last": "ret",
      "succ": []
     }
@@ -8972,12 +10880,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 5,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      2,
       1
      ],
      "ret": 2,
@@ -8985,15 +10893,15 @@
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 11,
+     "blocks": 15,
      "calls": 4,
      "cond": 5,
      "out_degree": [
-      3,
-      3,
+      5,
+      5,
       5
      ],
-     "ret": 3,
+     "ret": 5,
      "uncond": 1
     },
     "retail": {
@@ -9013,14 +10921,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.8667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.775,
-   "score_raw": 0.33,
+   "score": 0.8442,
+   "score_raw": 0.492,
    "source": "src/misc/FlatLayer_Delete.c",
    "status": "scored",
    "symbol": "FlatLayer_Delete",
@@ -9033,6 +10941,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -9058,12 +10976,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -9071,12 +10989,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -9099,14 +11017,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/FlatSkyLayer_GetParams.c",
    "status": "scored",
    "symbol": "FlatSkyLayer_GetParams",
@@ -9119,6 +11037,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -9144,29 +11072,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
      "uncond": 0
     },
     "c11_raw": {
-     "back_edges": 0,
-     "blocks": 11,
+     "back_edges": 1,
+     "blocks": 13,
      "calls": 1,
      "cond": 5,
      "out_degree": [
-      5,
-      1,
+      6,
+      2,
       5
      ],
-     "ret": 5,
-     "uncond": 0
+     "ret": 6,
+     "uncond": 1
     },
     "retail": {
      "back_edges": 0,
@@ -9185,14 +11113,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.3709,
+   "score": 0.8684,
+   "score_raw": 0.252,
    "source": "src/misc/MipMapControl_Create.c",
    "status": "scored",
    "symbol": "MipMapControl_Create",
@@ -9205,6 +11133,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -9230,12 +11168,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -9243,12 +11181,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -9271,14 +11209,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/MipMapControl_GetParams.c",
    "status": "scored",
    "symbol": "MipMapControl_GetParams",
@@ -9291,11 +11229,25 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "lea",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
        "to": "0x00000039"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000078"
       }
      ]
     },
@@ -9340,28 +11292,28 @@
    "metrics": {
     "c11": {
      "back_edges": 1,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
-     "cond": 1,
+     "cond": 2,
      "out_degree": [
       1,
       1,
-      1
+      2
      ],
      "ret": 1,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 4,
-     "blocks": 31,
+     "blocks": 32,
      "calls": 1,
-     "cond": 15,
+     "cond": 17,
      "out_degree": [
-      5,
-      11,
-      15
+      12,
+      3,
+      17
      ],
-     "ret": 5,
+     "ret": 12,
      "uncond": 2
     },
     "retail": {
@@ -9381,14 +11333,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
+    "blocks": 0.8614,
+    "cond": 1.0,
+    "out_degree": 0.8333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 0.9,
-   "score_raw": 0.2301,
+   "score": 0.9403,
+   "score_raw": 0.4245,
    "source": "src/misc/GlobalLightKeyframe_Create.c",
    "status": "scored",
    "symbol": "GlobalLightKeyframe_Create",
@@ -9401,6 +11353,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
      "last": "ret",
      "succ": []
     }
@@ -9426,12 +11388,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -9439,12 +11401,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -9467,14 +11429,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/GlobalLightKeyframe_GetParams.c",
    "status": "scored",
    "symbol": "GlobalLightKeyframe_GetParams",
@@ -9487,6 +11449,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002F",
      "last": "ret",
      "succ": []
     }
@@ -9512,12 +11484,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -9525,15 +11497,15 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 7,
+     "blocks": 8,
      "calls": 1,
      "cond": 3,
      "out_degree": [
-      2,
+      3,
       2,
       3
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 1
     },
     "retail": {
@@ -9553,14 +11525,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.1536,
+   "score": 0.8684,
+   "score_raw": 0.2762,
    "source": "src/misc/GlobalLightKeyframe_Delete.c",
    "status": "scored",
    "symbol": "GlobalLightKeyframe_Delete",
@@ -9573,178 +11545,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
-     "last": "mov",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
     },
-    "c11_raw": {
-     "back_edges": 1,
-     "blocks": 53,
-     "calls": 1,
-     "cond": 26,
-     "out_degree": [
-      6,
-      21,
-      26
-     ],
-     "ret": 6,
-     "uncond": 0
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 0,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "misc",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.1967,
-   "source": "src/misc/EditHazinglayer_Create.c",
-   "status": "scored",
-   "symbol": "EditHazinglayer_Create",
-   "threshold": 0.7
-  },
-  "0x0052B1C0": {
-   "addr": "0x0052B1C0",
-   "below_threshold": false,
-   "body_sha256": "2cab8a419ca3f0a55048551821623b54f2acdb8f9898eadaffdd1cf96fa65298",
-   "c11_blocks": [
     {
-     "addr": "0x00000000",
-     "last": "jmp",
-     "succ": []
-    }
-   ],
-   "cc": "i686-w64-mingw32-gcc",
-   "cc_flags": [
-    "-std=c11",
-    "-O2",
-    "-fwrapv",
-    "-fno-strict-aliasing",
-    "-fsigned-char",
-    "-Wall",
-    "-Wno-int-conversion",
-    "-Wno-incompatible-pointer-types",
-    "-Wno-incompatible-function-pointer-types",
-    "-Wno-unused-variable",
-    "-Wno-unused-but-set-variable",
-    "-Wno-parentheses-equality",
-    "-Wno-return-type",
-    "-Wno-deprecated-non-prototype"
-   ],
-   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "metrics": {
-    "c11": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 1,
-     "blocks": 6,
-     "calls": 1,
-     "cond": 2,
-     "out_degree": [
-      1,
-      3,
-      2
-     ],
-     "ret": 1,
-     "uncond": 2
-    },
-    "retail": {
-     "back_edges": 0,
-     "blocks": 1,
-     "calls": 1,
-     "cond": 0,
-     "out_degree": [
-      1,
-      0,
-      0
-     ],
-     "ret": 1,
-     "uncond": 0
-    }
-   },
-   "module": "misc",
-   "parts": {
-    "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 1.0,
-    "out_degree": 1.0,
-    "ret": 1.0,
-    "uncond": 1.0
-   },
-   "score": 1.0,
-   "score_raw": 0.2167,
-   "source": "src/misc/EditHazeLayer_Delete.c",
-   "status": "scored",
-   "symbol": "EditHazeLayer_Delete",
-   "threshold": 0.7
-  },
-  "0x0052B2F0": {
-   "addr": "0x0052B2F0",
-   "below_threshold": false,
-   "body_sha256": "901b9904cc881fd3cf1c877f45859cef235e3d335a6ea540b0511f350922ca85",
-   "c11_blocks": [
-    {
-     "addr": "0x00000000",
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -9770,6 +11580,133 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 1,
+     "blocks": 54,
+     "calls": 1,
+     "cond": 27,
+     "out_degree": [
+      26,
+      1,
+      27
+     ],
+     "ret": 26,
+     "uncond": 0
+    },
+    "retail": {
+     "back_edges": 0,
+     "blocks": 1,
+     "calls": 0,
+     "cond": 0,
+     "out_degree": [
+      1,
+      0,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
+    }
+   },
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.5,
+    "ret": 1.0,
+    "uncond": 1.0
+   },
+   "score": 0.8684,
+   "score_raw": 0.3481,
+   "source": "src/misc/EditHazinglayer_Create.c",
+   "status": "scored",
+   "symbol": "EditHazinglayer_Create",
+   "threshold": 0.7
+  },
+  "0x0052B1C0": {
+   "addr": "0x0052B1C0",
+   "below_threshold": true,
+   "body_sha256": "2cab8a419ca3f0a55048551821623b54f2acdb8f9898eadaffdd1cf96fa65298",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000040"
+      }
+     ]
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      0,
+      2,
+      0
+     ],
+     "ret": 0,
+     "uncond": 1
+    },
+    "c11_raw": {
+     "back_edges": 2,
+     "blocks": 7,
+     "calls": 1,
+     "cond": 2,
+     "out_degree": [
+      1,
+      4,
+      2
+     ],
+     "ret": 1,
+     "uncond": 3
+    },
+    "retail": {
+     "back_edges": 0,
      "blocks": 1,
      "calls": 1,
      "cond": 0,
@@ -9780,15 +11717,85 @@
      ],
      "ret": 1,
      "uncond": 0
+    }
+   },
+   "module": "misc",
+   "parts": {
+    "back_edges": 1.0,
+    "blocks": 0.7737,
+    "cond": 1.0,
+    "out_degree": 0.0,
+    "ret": 0.0,
+    "uncond": 0.0
+   },
+   "score": 0.4934,
+   "score_raw": 0.2964,
+   "source": "src/misc/EditHazeLayer_Delete.c",
+   "status": "scored",
+   "symbol": "EditHazeLayer_Delete",
+   "threshold": 0.7
+  },
+  "0x0052B2F0": {
+   "addr": "0x0052B2F0",
+   "below_threshold": false,
+   "body_sha256": "901b9904cc881fd3cf1c877f45859cef235e3d335a6ea540b0511f350922ca85",
+   "c11_blocks": [
+    {
+     "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003F",
+     "last": "ret",
+     "succ": []
+    }
+   ],
+   "cc": "i686-w64-mingw32-gcc",
+   "cc_flags": [
+    "-std=c11",
+    "-O2",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-fsigned-char",
+    "-Wall",
+    "-Wno-int-conversion",
+    "-Wno-incompatible-pointer-types",
+    "-Wno-incompatible-function-pointer-types",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-parentheses-equality",
+    "-Wno-return-type",
+    "-Wno-deprecated-non-prototype"
+   ],
+   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "metrics": {
+    "c11": {
+     "back_edges": 0,
+     "blocks": 2,
+     "calls": 1,
+     "cond": 0,
+     "out_degree": [
+      1,
+      1,
+      0
+     ],
+     "ret": 1,
+     "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -9811,14 +11818,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/misc/EditHazeLayer_GetParams.c",
    "status": "scored",
    "symbol": "EditHazeLayer_GetParams",
@@ -9831,6 +11838,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -9856,12 +11883,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -9869,12 +11896,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -9897,14 +11924,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/SimBoneDynCubeObj_Shutdown.c",
    "status": "scored",
    "symbol": "SimBoneDynCubeObj_Shutdown",
@@ -9912,11 +11939,21 @@
   },
   "0x0052CAD0": {
    "addr": "0x0052CAD0",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "79fd1aaf6301e6c5f0dc447488b31fcf2b6e9c3e53bef878299cac95be5ddd8e",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "jne",
      "succ": [
       {
@@ -9947,7 +11984,12 @@
     {
      "addr": "0x0000004D",
      "last": "nop",
-     "succ": []
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000050"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -9971,28 +12013,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 5,
      "calls": 1,
      "cond": 1,
      "out_degree": [
-      2,
       1,
+      3,
       1
      ],
-     "ret": 2,
+     "ret": 1,
      "uncond": 1
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 8,
+     "blocks": 9,
      "calls": 1,
      "cond": 3,
      "out_degree": [
-      2,
+      3,
       3,
       3
      ],
-     "ret": 2,
+     "ret": 3,
      "uncond": 2
     },
     "retail": {
@@ -10012,14 +12054,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.75,
-    "cond": 0.5,
-    "out_degree": 0.8333,
-    "ret": 0.5,
+    "blocks": 0.7737,
+    "cond": 0.7737,
+    "out_degree": 0.7333,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.5875,
-   "score_raw": 0.4396,
+   "score": 0.7082,
+   "score_raw": 0.5661,
    "source": "src/misc/PushButton_Draw.c",
    "status": "scored",
    "symbol": "PushButton_Draw",
@@ -10032,6 +12074,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -10057,12 +12119,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -10070,12 +12132,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -10098,14 +12160,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/PushButton_Shutdown.c",
    "status": "scored",
    "symbol": "PushButton_Shutdown",
@@ -10118,6 +12180,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000040"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000040",
      "last": "je",
      "succ": [
       {
@@ -10132,11 +12204,15 @@
     },
     {
      "addr": "0x0000004B",
-     "last": "or",
+     "last": "jne",
      "succ": [
       {
+       "kind": "cond",
+       "to": "0x0000006D"
+      },
+      {
        "kind": "fallthrough",
-       "to": "0x0000004E"
+       "to": "0x00000055"
       }
      ]
     },
@@ -10156,13 +12232,8 @@
     },
     {
      "addr": "0x00000055",
-     "last": "mov",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000006D"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x0000006D",
@@ -10191,28 +12262,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 5,
-     "calls": 1,
-     "cond": 2,
-     "out_degree": [
-      1,
-      2,
-      2
-     ],
-     "ret": 1,
-     "uncond": 0
-    },
-    "c11_raw": {
-     "back_edges": 0,
-     "blocks": 7,
+     "blocks": 6,
      "calls": 1,
      "cond": 3,
      "out_degree": [
       2,
-      2,
+      1,
       3
      ],
      "ret": 2,
+     "uncond": 0
+    },
+    "c11_raw": {
+     "back_edges": 0,
+     "blocks": 8,
+     "calls": 1,
+     "cond": 4,
+     "out_degree": [
+      3,
+      1,
+      4
+     ],
+     "ret": 3,
      "uncond": 0
     },
     "retail": {
@@ -10232,14 +12303,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 1.0,
-    "ret": 1.0,
+    "blocks": 0.8999,
+    "cond": 0.8614,
+    "out_degree": 0.7667,
+    "ret": 0.7737,
     "uncond": 1.0
    },
-   "score": 0.9,
-   "score_raw": 0.7864,
+   "score": 0.8783,
+   "score_raw": 0.8522,
    "source": "src/misc/BitStream_WriteBit.c",
    "status": "scored",
    "symbol": "BitStream_WriteBit",
@@ -10252,6 +12323,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000002B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000002B",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000043"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000043",
      "last": "ret",
      "succ": []
     }
@@ -10277,12 +12378,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -10290,12 +12391,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -10318,14 +12419,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.788,
+   "score_raw": 0.788,
    "source": "src/misc/EngineEvents_Init.c",
    "status": "scored",
    "symbol": "EngineEvents_Init",
@@ -10338,6 +12439,36 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000047"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000047",
      "last": "ret",
      "succ": []
     }
@@ -10363,12 +12494,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -10376,12 +12507,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 4,
      "calls": 3,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      3,
       0
      ],
      "ret": 1,
@@ -10404,14 +12535,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6021,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.25,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.788,
+   "score_raw": 0.788,
    "source": "src/misc/EngineEvents_Shutdown.c",
    "status": "scored",
    "symbol": "EngineEvents_Shutdown",
@@ -10424,6 +12555,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000042"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000042",
      "last": "ret",
      "succ": []
     }
@@ -10449,12 +12600,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -10462,12 +12613,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 6,
+     "blocks": 8,
      "calls": 2,
      "cond": 3,
      "out_degree": [
       2,
-      1,
+      3,
       3
      ],
      "ret": 2,
@@ -10490,14 +12641,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.1667,
+   "score": 0.8167,
+   "score_raw": 0.2735,
    "source": "src/misc/FlashTask_Delete.c",
    "status": "scored",
    "symbol": "FlashTask_Delete",
@@ -10510,6 +12661,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -10535,12 +12706,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -10548,12 +12719,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -10576,14 +12747,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/FlashTask_Shutdown.c",
    "status": "scored",
    "symbol": "FlashTask_Shutdown",
@@ -10596,6 +12767,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
      "last": "ret",
      "succ": []
     }
@@ -10621,12 +12812,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -10634,12 +12825,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 3,
      "calls": 2,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      2,
       0
      ],
      "ret": 1,
@@ -10662,14 +12853,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.6667,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.3333,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.8167,
+   "score_raw": 0.8167,
    "source": "src/misc/FreeCamera_Shutdown.c",
    "status": "scored",
    "symbol": "FreeCamera_Shutdown",
@@ -10682,6 +12873,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004B",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000057"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000057",
      "last": "je",
      "succ": [
       {
@@ -10696,11 +12907,11 @@
     },
     {
      "addr": "0x0000007B",
-     "last": "mov",
+     "last": "jmp",
      "succ": [
       {
-       "kind": "fallthrough",
-       "to": "0x000000C6"
+       "kind": "uncond",
+       "to": "0x000000DE"
       }
      ]
     },
@@ -10711,6 +12922,16 @@
       {
        "kind": "uncond",
        "to": "0x000000DE"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000DE",
+     "last": "nop",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000E0"
       }
      ]
     }
@@ -10736,29 +12957,29 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 6,
      "calls": 2,
      "cond": 1,
      "out_degree": [
       0,
-      2,
+      5,
       1
      ],
      "ret": 0,
-     "uncond": 1
+     "uncond": 2
     },
     "c11_raw": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 3,
-     "cond": 2,
+     "back_edges": 1,
+     "blocks": 20,
+     "calls": 4,
+     "cond": 10,
      "out_degree": [
-      1,
-      0,
-      2
+      3,
+      7,
+      10
      ],
-     "ret": 1,
-     "uncond": 0
+     "ret": 3,
+     "uncond": 3
     },
     "retail": {
      "back_edges": 0,
@@ -10777,14 +12998,14 @@
    "module": "misc",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
-    "cond": 0.5,
-    "out_degree": 0.6667,
+    "blocks": 0.7124,
+    "cond": 0.7737,
+    "out_degree": 0.5,
     "ret": 0.0,
     "uncond": 0.0
    },
-   "score": 0.55,
-   "score_raw": 0.95,
+   "score": 0.5078,
+   "score_raw": 0.4396,
    "source": "src/misc/PointLightObj_Delete.c",
    "status": "scored",
    "symbol": "PointLightObj_Delete",

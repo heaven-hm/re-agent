@@ -27,8 +27,18 @@ def test_score_falls_when_the_graph_disagrees():
     loopy = metrics(blocks=40, cond=20, uncond=18, ret=2, out_degree=[1, 18, 21], back_edges=19)
     score, parts = cd.score_cfgs(straight, loopy)
     assert score < cd.THRESHOLD
-    assert parts["blocks"] < 0.1
+    # Inflated counts are tolerated (log scale), a missing feature is not.
+    assert parts["blocks"] < 0.4
+    assert parts["cond"] == 0.0
     assert parts["back_edges"] == 0.0
+
+
+def test_counts_are_compared_with_a_log_tolerance():
+    # 2-3x inflation between compilers is normal; equal counts still score 1.0.
+    assert cd.score_cfgs(metrics(), metrics())[0] == 1.0
+    twice = cd.score_cfgs(metrics(blocks=4), metrics(blocks=8))[1]["blocks"]
+    assert 0.6 < twice < 0.75
+    assert cd.score_cfgs(metrics(blocks=0, ret=0), metrics(blocks=3, ret=3))[1]["blocks"] == 0.0
 
 
 def test_missing_loop_is_visible_even_when_block_counts_agree():

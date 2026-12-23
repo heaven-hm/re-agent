@@ -13,15 +13,19 @@ disassembler and the comparison uses only metrics that survive a compiler change
 
 | metric | weight | agreement |
 | --- | ---: | --- |
-| blocks | 0.25 | `min/max` of the basic-block count |
-| cond | 0.20 | `min/max` of blocks with a conditional branch |
-| uncond | 0.15 | `min/max` of blocks ending in an unconditional jump |
-| ret | 0.15 | `min/max` of blocks ending in a return |
+| blocks | 0.25 | log-tolerant agreement between the basic-block counts |
+| cond | 0.20 | log-tolerant agreement between the conditional-branch counts |
+| uncond | 0.15 | log-tolerant agreement between the unconditional-jump counts |
+| ret | 0.15 | log-tolerant agreement between the return counts |
 | out_degree | 0.15 | `1 - 0.5*sum|p-q|` over the 0/1/2-successor distribution |
-| back_edges | 0.10 | `min/max` of jumps to an address at or before their block |
+| back_edges | 0.10 | log-tolerant agreement between the loop back-edge counts |
 
-Instruction counts and instruction selection are recorded but never scored: the
-retail binary was built by a different compiler.
+Count agreement is logarithmic: equal is 1.0, twice is 0.67, four times is 0.50. A
+feature present on one side and absent on the other scores 0.0 whatever the other count,
+so a body with no loop can never score as if it had one. Without that tolerance the
+metric reports the compiler, not the body: a 2000-era MSVC build and today's gcc differ
+by a factor of two to three on block counts for the same logic. Instruction counts and
+instruction selection are recorded and never scored.
 
 Two properties of the comparison are worth knowing before reading a low score:
 
@@ -29,6 +33,10 @@ Two properties of the comparison are worth knowing before reading a low score:
   which is what the 32-bit guest ran). The build's own graph is recorded as
   `metrics.c11_raw` and scored as `score_raw`; on a 64-bit host its translation guards
   add branch diamonds that are scaffolding, not logic.
+- The compiled graph is recovered by recursive descent from the entry (`tools/cfg_c11.py`),
+  not by radare2's function analysis: that analysis truncates some compiled bodies, and a
+  linear sweep of the section would count the neighbouring code. The retail graph is
+  radare2's, from the committed artifact.
 - A body that inlines a helper the retail compiler had as one instruction scores lower
   for that reason alone: `igi_x87_equal` expands to several blocks where retail has one
   `fcomp`. For those natives the score is a lower bound, and the finding is the
@@ -37,244 +45,241 @@ Two properties of the comparison are worth knowing before reading a low score:
 ## Result
 
 - scored: **1708**
-- below threshold: **223**
+- below threshold: **220**
 - compile failed: **0**
 - no retail CFG: **0**
 - no C11 CFG from r2: **0**
 
 | statistic | score |
 | --- | ---: |
-| min | 0.135 |
-| p10 | 0.650 |
-| median | 1.000 |
-| p90 | 1.000 |
-| max | 1.000 |
+| min | 0.266 |
+| p10 | 0.648 |
+| median | 0.868 |
+| p90 | 0.868 |
+| max | 0.966 |
 
 ## Below threshold
 
 | native | address | module | score | retail blocks | c11 blocks |
 | --- | --- | --- | ---: | ---: | ---: |
-| QCube_FlushCache | 0x004D2A20 | object | 0.135 | 17 | 1 |
-| ParamString_Size | 0x004F0380 | script | 0.185 | 1 | 5 |
-| ParamString_Paste | 0x004F03D0 | script | 0.230 | 1 | 5 |
-| DDraw_GetErrorString | 0x00492BE0 | misc | 0.246 | 176 | 40 |
-| SoundDef_SetPos | 0x004EABB0 | sound | 0.283 | 1 | 3 |
-| ParamVarString_Copy | 0x004F0270 | script | 0.321 | 3 | 12 |
-| MenuManager_ReadInput | 0x00418580 | menu | 0.331 | 30 | 4 |
-| RainObj_CreateHandler | 0x004F6C00 | fx | 0.335 | 5 | 1 |
-| ParamVarString_Paste | 0x004F02B0 | script | 0.349 | 5 | 13 |
-| ModelFile_LoadTextures | 0x004CF790 | modelfile | 0.358 | 7 | 3 |
-| DynCube_GetTree | 0x004C7290 | object | 0.362 | 24 | 5 |
-| ModelFile_Free | 0x004CF9D0 | modelfile | 0.365 | 26 | 4 |
-| MenuTextConditional_Delete | 0x004205F0 | menu | 0.375 | 3 | 4 |
-| MenuText_Delete | 0x00420F00 | menu | 0.375 | 3 | 4 |
-| TextBox_Delete | 0x0041AD20 | menu | 0.375 | 3 | 4 |
-| GunHolder_Destroy | 0x0046E7A0 | weapon | 0.375 | 3 | 4 |
-| Config_Read | 0x00405850 | config | 0.380 | 3 | 5 |
-| Wildcard_ToRegex | 0x004B08F0 | misc | 0.404 | 14 | 3 |
-| SoundDefGraph_Find | 0x004EAB30 | sound | 0.411 | 11 | 4 |
-| SoundDefSound_Find | 0x004E8AA0 | sound | 0.411 | 11 | 4 |
-| SoundDefTriggerOnce_Find | 0x004E9D30 | sound | 0.411 | 11 | 4 |
-| ParamVarString_Size | 0x004F0320 | script | 0.417 | 3 | 7 |
-| HumanAIConfigItem_Create | 0x00406B70 | human | 0.430 | 4 | 11 |
-| AmbientArea_Create | 0x0044C2C0 | ambientarea | 0.433 | 3 | 1 |
-| AnimTask_Create | 0x004F3A00 | anim | 0.433 | 1 | 3 |
-| ParamGraphEnvelope_Copy | 0x004EF990 | script | 0.433 | 1 | 3 |
-| ParamGraphEnvelope_Paste | 0x004EF9B0 | script | 0.433 | 1 | 3 |
-| ParamQuat32_Copy | 0x004EFEE0 | script | 0.433 | 1 | 3 |
-| ParamQuat32_Paste | 0x004EFF00 | script | 0.433 | 1 | 3 |
-| ParamReal32x9_Copy | 0x004EFC90 | script | 0.433 | 1 | 3 |
-| ParamReal32x9_Paste | 0x004EFCB0 | script | 0.433 | 1 | 3 |
-| ParamReal64x3_Copy | 0x004F0060 | script | 0.433 | 1 | 3 |
-| ParamReal64x3_Paste | 0x004F0080 | script | 0.433 | 1 | 3 |
-| CutScene_GetKey | 0x004F4910 | cutscene | 0.435 | 5 | 1 |
-| ModelLod_GetAttachCount | 0x004D0D10 | render | 0.435 | 1 | 5 |
-| Qvm_Free | 0x004BD380 | qtask | 0.437 | 5 | 9 |
-| Mixer_Shutdown | 0x00495B50 | misc | 0.442 | 13 | 2 |
-| TexSet_Free | 0x005177F0 | misc | 0.443 | 5 | 8 |
-| MenuManager_CollectItems | 0x004187F0 | menu | 0.450 | 3 | 3 |
-| LensflareItem_Changed | 0x00520E80 | camera | 0.457 | 7 | 1 |
-| FadeOutEnd_Draw | 0x004E93B0 | misc | 0.457 | 7 | 1 |
-| ComputerLog_OnScroll | 0x00468B30 | menu | 0.460 | 11 | 8 |
-| CarAI_IsMoveCmd | 0x004258C0 | vehicle | 0.463 | 4 | 1 |
-| CarAI_IsStopCmd | 0x004258E0 | vehicle | 0.463 | 4 | 1 |
-| DInput_GetErrorString | 0x0048FA80 | d3d | 0.469 | 59 | 47 |
-| ComputerMap_OnStatus | 0x00469660 | menu | 0.473 | 7 | 10 |
-| Regex_Push | 0x004B0690 | script | 0.473 | 8 | 2 |
-| Expr_Precedence | 0x004BA3D0 | script | 0.473 | 19 | 4 |
-| Viewport_Delete | 0x004E8090 | camera | 0.475 | 3 | 4 |
-| Expr_IsLeftAssoc | 0x004BA380 | script | 0.475 | 4 | 1 |
-| Expr_IsUnary | 0x004BA340 | script | 0.475 | 4 | 1 |
-| Keys_WndProc | 0x0048A730 | keys | 0.485 | 20 | 9 |
-| StatusMessageScreen_GetFont | 0x00485FB0 | menu | 0.493 | 5 | 7 |
-| Alias_Remove | 0x004B13A0 | misc | 0.498 | 13 | 6 |
-| Chunk_Next | 0x004B7470 | chunk | 0.500 | 4 | 4 |
-| BandFilter_NextCamera | 0x004A28F0 | fx | 0.508 | 3 | 1 |
-| HumanAI_InPose | 0x0048EFE0 | human | 0.508 | 3 | 1 |
-| ComputerLimit_Get | 0x00466F60 | menu | 0.508 | 3 | 1 |
-| ComputerObjective_Get | 0x00467590 | menu | 0.508 | 3 | 1 |
-| Float_Log2 | 0x00499FF0 | misc | 0.508 | 3 | 1 |
-| TaskNote_GetText | 0x004F1180 | qtask | 0.508 | 3 | 1 |
-| Sprite_SetFixed | 0x004B6D60 | render | 0.508 | 3 | 1 |
-| SoundDef_SetGlobal | 0x004EAC20 | sound | 0.508 | 3 | 1 |
-| SkyDome_InitIndices | 0x0052CFA0 | fx | 0.516 | 7 | 4 |
-| Door_DrawIcon | 0x00446CE0 | world | 0.517 | 3 | 2 |
-| AIGraph_AllocRoutes | 0x005092E0 | ai | 0.518 | 5 | 6 |
-| IntroScreen_Delete | 0x00415450 | introscreen | 0.532 | 5 | 6 |
-| HumanPlayer_AnimDone | 0x00489F50 | human | 0.533 | 3 | 1 |
-| LocalDevice_Control | 0x0050A5C0 | localdevice | 0.533 | 3 | 1 |
-| Sound_Shutdown | 0x00495A90 | sound | 0.537 | 4 | 3 |
-| ComputerObjectives_OnSelect | 0x00469060 | menu | 0.539 | 13 | 7 |
-| Vec3d_IsZero | 0x004B3320 | core | 0.539 | 5 | 9 |
-| Qvm_Pop | 0x004BCCC0 | qtask | 0.539 | 24 | 15 |
-| SectorObject_Delete | 0x004DDFF0 | object | 0.548 | 5 | 6 |
-| PolyList_Delete | 0x0049A350 | render | 0.548 | 5 | 6 |
-| PointLightObj_Delete | 0x00531250 | misc | 0.550 | 3 | 3 |
-| Lex_ReadToken | 0x00517260 | script | 0.554 | 74 | 30 |
-| QvmAsm_ParseHex | 0x004C08C0 | qtask | 0.558 | 10 | 7 |
-| DynCube_ListAdd | 0x004C6890 | object | 0.561 | 7 | 3 |
-| SubLevel_Load | 0x00488780 | sublevel | 0.563 | 5 | 6 |
-| Heli_ParseConfig | 0x00433030 | vehicle | 0.566 | 7 | 4 |
-| Mouse_WinProcCB | 0x0048FED0 | misc | 0.578 | 10 | 3 |
-| OffscreenBufferSprite_Draw | 0x0050EDA0 | render | 0.585 | 3 | 5 |
-| Script_Free | 0x004B83D0 | script | 0.585 | 3 | 5 |
-| Script_GetArgInt | 0x004B8A20 | script | 0.585 | 3 | 5 |
-| Script_GetArgString | 0x004B8A80 | script | 0.585 | 3 | 5 |
-| SoundDefGraph_Run | 0x004EA880 | sound | 0.585 | 3 | 5 |
-| ComputerButtonItem_Delete | 0x0046B5A0 | menu | 0.588 | 3 | 4 |
-| MenuExpr_Eval | 0x00419070 | menu | 0.588 | 3 | 4 |
-| PushButton_Draw | 0x0052CAD0 | misc | 0.588 | 3 | 4 |
-| NodeGrid_Release | 0x00452C10 | nodegrid | 0.588 | 3 | 4 |
-| Task_Unlink | 0x004015D0 | qtask | 0.588 | 3 | 4 |
-| SoundDefGraph_Delete | 0x004EA8A0 | sound | 0.588 | 3 | 4 |
-| SoundDefSound_Delete | 0x004E88E0 | sound | 0.588 | 3 | 4 |
-| SoundDefTriggerOnce_Delete | 0x004E9B60 | sound | 0.588 | 3 | 4 |
-| Voice_ReadPcm | 0x00496D80 | sound | 0.588 | 3 | 4 |
-| Plane_ResetControls | 0x00433530 | vehicle | 0.588 | 3 | 4 |
-| AmmoPickup_Run | 0x0046D740 | weapon | 0.588 | 3 | 4 |
-| SymbolTable_Create | 0x004C0360 | script | 0.590 | 5 | 4 |
-| GraphStream_Hash | 0x004F9E70 | graphstream | 0.593 | 6 | 5 |
-| SoundHandle_IsPlaying | 0x004E6FA0 | sound | 0.598 | 9 | 10 |
-| DynCubeTree_GetChildCount | 0x004C58B0 | object | 0.599 | 8 | 4 |
-| HumanCamera_ControlListInput | 0x004828D0 | human | 0.599 | 7 | 9 |
-| CubeModifier_Create | 0x0052B320 | fx | 0.600 | 4 | 3 |
-| AreaActivate_RemoveCriteria | 0x00504A90 | world | 0.600 | 3 | 6 |
-| Game_CheatKeyDown | 0x00414FD0 | core | 0.604 | 8 | 8 |
-| MenuManager_PlayMusic | 0x00418520 | menu | 0.610 | 3 | 5 |
-| TextWin_Free | 0x004E7660 | menu | 0.610 | 3 | 5 |
-| Level_CountTaskIds | 0x004F1240 | core | 0.613 | 3 | 4 |
-| Game_CheatKeyPressed | 0x00415020 | core | 0.613 | 9 | 9 |
-| Profile_AdvanceMission | 0x00406340 | core | 0.614 | 7 | 11 |
-| Vec3d_Equal | 0x004B3360 | core | 0.615 | 5 | 10 |
-| Regex_Pop | 0x004B0720 | script | 0.616 | 14 | 10 |
-| ScreenGrab_Run | 0x004EE540 | render | 0.618 | 18 | 15 |
-| BoneObj_GetEvents | 0x004D3210 | anim | 0.620 | 8 | 9 |
-| Config_AddDisplayMode | 0x00404390 | config | 0.620 | 17 | 7 |
-| Sound_HashName | 0x00497410 | sound | 0.624 | 6 | 7 |
-| Direct3D_RemoveCallback | 0x00495220 | d3d | 0.624 | 8 | 9 |
-| Sprite_New | 0x004B7000 | render | 0.625 | 3 | 3 |
-| ComputerLog_Add | 0x00468DE0 | menu | 0.627 | 5 | 3 |
-| AddAmmo_Run | 0x0046DC40 | addammo | 0.629 | 4 | 6 |
-| Lensflare_Changed | 0x00520F50 | camera | 0.632 | 8 | 8 |
-| TextWin_NewLine | 0x004E7790 | menu | 0.633 | 7 | 6 |
-| TerrainLightMap_Delete | 0x004F86E0 | world | 0.635 | 9 | 8 |
-| DynCube_ListRemove | 0x004C6840 | object | 0.636 | 8 | 6 |
-| Sprite_Free | 0x004B66A0 | render | 0.639 | 10 | 9 |
-| MeshBatch_Add | 0x0049B430 | render | 0.640 | 5 | 2 |
-| AmmoType_Find | 0x0047CD40 | weapon | 0.641 | 6 | 7 |
-| AmmoType_FindByCaliber | 0x0047CD70 | weapon | 0.641 | 6 | 7 |
-| WeaponType_Find | 0x00413BD0 | weapon | 0.641 | 6 | 7 |
-| DynCube_CellSize | 0x004C67E0 | object | 0.644 | 7 | 5 |
-| ComputerHilight_ParseIds | 0x00468690 | menu | 0.648 | 18 | 26 |
-| AddAmmo_Changed | 0x0046DCB0 | addammo | 0.650 | 1 | 2 |
-| AIGraph_OnAlloc | 0x005093B0 | ai | 0.650 | 1 | 2 |
-| GuardGenerator_Changed | 0x00488200 | ai | 0.650 | 1 | 2 |
-| BoneObj_AnimFreeCB | 0x004D5080 | anim | 0.650 | 1 | 2 |
-| BoneObj_FadeFreeCB | 0x004D63F0 | anim | 0.650 | 1 | 2 |
-| BinocularOverlay_Delete | 0x004713C0 | camera | 0.650 | 1 | 2 |
-| Game_ParseLevelArg | 0x00415B10 | core | 0.650 | 1 | 2 |
-| LevelLoad | 0x004F0E10 | core | 0.650 | 1 | 2 |
-| CutScene_ControlHandler | 0x004F6500 | cutscene | 0.650 | 1 | 2 |
-| DiscardTerrain_WorldRemove | 0x0052C580 | discardterrain | 0.650 | 1 | 2 |
-| Display_DrawPrimitive | 0x00491D70 | display | 0.650 | 1 | 2 |
-| BandFilter_Delete | 0x004A25E0 | fx | 0.650 | 1 | 2 |
-| HazeLayer_Delete | 0x004DA160 | fx | 0.650 | 1 | 2 |
-| LightmapTex_Free | 0x00523900 | fx | 0.650 | 1 | 2 |
-| RainEffect_Create | 0x00436950 | fx | 0.650 | 1 | 2 |
-| GenericPhysicsObj_Create | 0x0043EAA0 | genericphysicsobj | 0.650 | 1 | 2 |
-| GlassShatter_Delete | 0x0044A1A0 | glassshatter | 0.650 | 1 | 2 |
-| GraphNode_Run | 0x005188C0 | graphnode | 0.650 | 1 | 2 |
-| HandiCamFilter_Delete | 0x004A29A0 | handicamfilter | 0.650 | 1 | 2 |
-| HumanAIConfigItem_Update | 0x00406D10 | human | 0.650 | 1 | 2 |
-| HumanAI_FreeParam | 0x00451050 | human | 0.650 | 1 | 2 |
-| HumanPlayerInput_CreateHandler | 0x0045DCB0 | human | 0.650 | 1 | 2 |
-| HumanPlayer_MapMarkerHandler | 0x00413730 | human | 0.650 | 1 | 2 |
-| Human_ClearPlatform | 0x00463550 | human | 0.650 | 1 | 2 |
-| Ladder_DrawIcon | 0x004406D0 | ladder | 0.650 | 1 | 2 |
-| Mem_Free | 0x004B0D10 | mem | 0.650 | 1 | 2 |
-| MenuItemTask_AddToList | 0x00504DC0 | menu | 0.650 | 1 | 2 |
-| MenuManager_Free | 0x00418D70 | menu | 0.650 | 1 | 2 |
-| PictureBox_Delete | 0x0041B500 | menu | 0.650 | 1 | 2 |
-| StatusMessageScreen_Delete | 0x00486010 | menu | 0.650 | 1 | 2 |
-| Text_Delete | 0x004B6E30 | menu | 0.650 | 1 | 2 |
-| Text_Draw | 0x004B6E60 | menu | 0.650 | 1 | 2 |
-| Text_Free | 0x004B6F30 | menu | 0.650 | 1 | 2 |
-| FadeOutStart_Delete | 0x004E93A0 | misc | 0.650 | 1 | 2 |
-| FadeOutStart_Draw | 0x004E9360 | misc | 0.650 | 1 | 2 |
-| GraphLink_Free | 0x004F9C50 | misc | 0.650 | 1 | 2 |
-| Primitive_Unregister | 0x004978E0 | misc | 0.650 | 1 | 2 |
-| GenericTBA_DrawIcon | 0x00448510 | object | 0.650 | 1 | 2 |
-| MineField_Create | 0x0043AB50 | object | 0.650 | 1 | 2 |
-| PatrolPath_Changed | 0x00453680 | patrolpath | 0.650 | 5 | 5 |
-| PhysicsObj_Free | 0x004FB980 | physics | 0.650 | 1 | 2 |
-| QTaskList_Free | 0x004C1830 | qtask | 0.650 | 1 | 2 |
-| TaskEvent_Free2 | 0x004018E0 | qtask | 0.650 | 1 | 2 |
-| Grid_Free | 0x004B76D0 | render | 0.650 | 1 | 2 |
-| RenderMode_Push | 0x004B0FD0 | render | 0.650 | 1 | 2 |
-| Sprite_Delete | 0x004B7030 | render | 0.650 | 1 | 2 |
-| Wire_DrawIcon | 0x0043F6E0 | render | 0.650 | 1 | 2 |
-| ParamEnum_AddConstants | 0x004F1DB0 | script | 0.650 | 1 | 2 |
-| Script_FreeRefBlock | 0x004BADA0 | script | 0.650 | 1 | 2 |
-| Script_RemoveSymbol | 0x004B80A0 | script | 0.650 | 1 | 2 |
-| Script_UnregisterSymbol | 0x004B8920 | script | 0.650 | 1 | 2 |
-| SymbolTable_Destroy | 0x004C03C0 | script | 0.650 | 1 | 2 |
-| EnvironmentSound_Changed | 0x004374D0 | sound | 0.650 | 1 | 2 |
-| SoundHandle_Play | 0x004E6D60 | sound | 0.650 | 5 | 5 |
-| SoundList_Remove | 0x00496640 | sound | 0.650 | 1 | 2 |
-| Sound_SetRate | 0x004E6030 | sound | 0.650 | 1 | 2 |
-| Terminal_DrawIcon | 0x00443DA0 | terminal | 0.650 | 1 | 2 |
-| Missile_Init | 0x00428270 | vehicle | 0.650 | 1 | 2 |
-| Plane_Create | 0x004333F0 | vehicle | 0.650 | 1 | 2 |
-| Train_LoadState | 0x0042B280 | vehicle | 0.650 | 1 | 2 |
-| Vehicle_Free | 0x004F4640 | vehicle | 0.650 | 1 | 2 |
-| Gun_RemoveFromWorldHandler | 0x00479C10 | weapon | 0.650 | 1 | 2 |
-| Gunx2_Destroy | 0x0046DEE0 | weapon | 0.650 | 1 | 2 |
-| WeaponConfig_Create | 0x00407BA0 | weapon | 0.650 | 1 | 2 |
-| AlarmLight_Hit | 0x0043A5E0 | world | 0.650 | 1 | 2 |
-| Cabinet_DrawIcon | 0x004449A0 | world | 0.650 | 1 | 2 |
-| Fence_DrawIcon | 0x00440230 | world | 0.650 | 1 | 2 |
-| Sector_Delete | 0x004DE740 | world | 0.650 | 1 | 2 |
-| StationaryGun_Event6 | 0x00474F10 | world | 0.650 | 1 | 2 |
-| Switch_DrawIcon | 0x00445820 | world | 0.650 | 1 | 2 |
-| VarString_ParseId | 0x004F17D0 | varstring | 0.657 | 11 | 9 |
-| StatusMessageScreen_Create | 0x00485B20 | menu | 0.662 | 3 | 4 |
-| TextWin_New | 0x004E7600 | menu | 0.662 | 4 | 3 |
-| ModelLODSettingsContainer_Create | 0x004EDC00 | render | 0.662 | 3 | 4 |
-| MenuWindow_Changed | 0x00424260 | menu | 0.663 | 5 | 6 |
-| TerrainLightMap_Show | 0x004F82B0 | world | 0.667 | 6 | 3 |
-| HeightMap_Delete | 0x00507340 | world | 0.668 | 9 | 10 |
-| CutScene_Cleanup | 0x004F6520 | cutscene | 0.673 | 9 | 9 |
-| Keyboard_VKToDIK | 0x00490190 | keyboard | 0.673 | 10 | 3 |
-| Movie_WinProcCB | 0x00490530 | movie | 0.674 | 8 | 9 |
-| PatrolPathCommand_Changed | 0x00453490 | patrolpathcommand | 0.679 | 4 | 4 |
-| RainObj_AllocDrops | 0x004F8040 | fx | 0.683 | 7 | 6 |
-| VirModel_Find | 0x004CEC10 | virmodel | 0.683 | 5 | 5 |
-| BackgroundFX_DrawShape | 0x00419950 | fx | 0.687 | 9 | 10 |
-| GuardGenerator_FreeTree | 0x00488140 | ai | 0.688 | 3 | 4 |
-| HumanView_JoinWorldHandler | 0x004645B0 | human | 0.688 | 3 | 4 |
-| RainObj_DeleteHandler | 0x004F72E0 | fx | 0.695 | 5 | 5 |
-| Anim_GetInst | 0x004D6460 | anim | 0.697 | 10 | 9 |
-| AIActivate_End | 0x0048E870 | ai | 0.698 | 5 | 5 |
-| DebugText_Delete | 0x004E7A60 | core | 0.698 | 5 | 5 |
-| Human_SetAttached | 0x00463700 | human | 0.698 | 5 | 5 |
+| ParamString_Paste | 0x004F03D0 | script | 0.266 | 1 | 13 |
+| ParamString_Size | 0x004F0380 | script | 0.297 | 1 | 6 |
+| SoundDef_SetPos | 0x004EABB0 | sound | 0.338 | 1 | 4 |
+| Config_Read | 0x00405850 | config | 0.353 | 3 | 11 |
+| DDraw_GetErrorString | 0x00492BE0 | misc | 0.357 | 176 | 40 |
+| GunHolder_Destroy | 0x0046E7A0 | weapon | 0.372 | 3 | 9 |
+| MenuTextConditional_Delete | 0x004205F0 | menu | 0.381 | 3 | 8 |
+| TextBox_Delete | 0x0041AD20 | menu | 0.393 | 3 | 7 |
+| Door_DrawIcon | 0x00446CE0 | world | 0.400 | 3 | 3 |
+| MenuText_Delete | 0x00420F00 | menu | 0.408 | 3 | 6 |
+| Keys_WndProc | 0x0048A730 | keys | 0.417 | 20 | 7 |
+| AddAmmo_Run | 0x0046DC40 | addammo | 0.418 | 4 | 11 |
+| BinocularOverlay_Delete | 0x004713C0 | camera | 0.420 | 1 | 8 |
+| GraphLink_Free | 0x004F9C50 | misc | 0.420 | 1 | 8 |
+| Viewport_Delete | 0x004E8090 | camera | 0.426 | 3 | 8 |
+| MenuManager_CollectItems | 0x004187F0 | menu | 0.428 | 3 | 5 |
+| LevelLoad | 0x004F0E10 | core | 0.431 | 1 | 6 |
+| ParamVarString_Copy | 0x004F0270 | script | 0.435 | 3 | 15 |
+| AddAmmo_Changed | 0x0046DCB0 | addammo | 0.440 | 1 | 5 |
+| LightmapTex_Free | 0x00523900 | fx | 0.440 | 1 | 5 |
+| HumanAIConfigItem_Update | 0x00406D10 | human | 0.440 | 1 | 5 |
+| Ladder_DrawIcon | 0x004406D0 | ladder | 0.440 | 1 | 5 |
+| Text_Delete | 0x004B6E30 | menu | 0.440 | 1 | 5 |
+| ParamEnum_AddConstants | 0x004F1DB0 | script | 0.440 | 1 | 5 |
+| SymbolTable_Destroy | 0x004C03C0 | script | 0.440 | 1 | 5 |
+| Sector_Delete | 0x004DE740 | world | 0.440 | 1 | 5 |
+| GuardGenerator_Changed | 0x00488200 | ai | 0.451 | 1 | 4 |
+| Game_ParseLevelArg | 0x00415B10 | core | 0.451 | 1 | 4 |
+| BandFilter_Delete | 0x004A25E0 | fx | 0.451 | 1 | 4 |
+| HazeLayer_Delete | 0x004DA160 | fx | 0.451 | 1 | 4 |
+| HandiCamFilter_Delete | 0x004A29A0 | handicamfilter | 0.451 | 1 | 4 |
+| Mem_Free | 0x004B0D10 | mem | 0.451 | 1 | 4 |
+| PictureBox_Delete | 0x0041B500 | menu | 0.451 | 1 | 4 |
+| Text_Free | 0x004B6F30 | menu | 0.451 | 1 | 4 |
+| CollMesh_Free | 0x004CFBB0 | physics | 0.451 | 1 | 4 |
+| TaskNote_Free | 0x004F0C90 | qtask | 0.451 | 1 | 4 |
+| Grid_Free | 0x004B76D0 | render | 0.451 | 1 | 4 |
+| Sprite_Delete | 0x004B7030 | render | 0.451 | 1 | 4 |
+| Script_FreeRefBlock | 0x004BADA0 | script | 0.451 | 1 | 4 |
+| Plane_Create | 0x004333F0 | vehicle | 0.451 | 1 | 4 |
+| Vehicle_Free | 0x004F4640 | vehicle | 0.451 | 1 | 4 |
+| Mouse_WinProcCB | 0x0048FED0 | misc | 0.454 | 10 | 4 |
+| AnimTask_Create | 0x004F3A00 | anim | 0.456 | 1 | 6 |
+| AIGraph_AllocRoutes | 0x005092E0 | ai | 0.464 | 5 | 10 |
+| AIGraph_OnAlloc | 0x005093B0 | ai | 0.467 | 1 | 3 |
+| BoneObj_AnimFreeCB | 0x004D5080 | anim | 0.467 | 1 | 3 |
+| BoneObj_FadeFreeCB | 0x004D63F0 | anim | 0.467 | 1 | 3 |
+| CutScene_ControlHandler | 0x004F6500 | cutscene | 0.467 | 1 | 3 |
+| DiscardTerrain_WorldRemove | 0x0052C580 | discardterrain | 0.467 | 1 | 3 |
+| Display_DrawPrimitive | 0x00491D70 | display | 0.467 | 1 | 3 |
+| RainEffect_Create | 0x00436950 | fx | 0.467 | 1 | 3 |
+| SkyDome_SetColors | 0x0052D2B0 | fx | 0.467 | 1 | 3 |
+| Smoke_Create | 0x00437B90 | fx | 0.467 | 1 | 3 |
+| GenericPhysicsObj_Create | 0x0043EAA0 | genericphysicsobj | 0.467 | 1 | 3 |
+| GlassShatter_Delete | 0x0044A1A0 | glassshatter | 0.467 | 1 | 3 |
+| GraphNode_Run | 0x005188C0 | graphnode | 0.467 | 1 | 3 |
+| HumanAI_FreeParam | 0x00451050 | human | 0.467 | 1 | 3 |
+| HumanPlayerInput_CreateHandler | 0x0045DCB0 | human | 0.467 | 1 | 3 |
+| HumanPlayer_MapMarkerHandler | 0x00413730 | human | 0.467 | 1 | 3 |
+| Human_ClearPlatform | 0x00463550 | human | 0.467 | 1 | 3 |
+| MenuItemTask_AddToList | 0x00504DC0 | menu | 0.467 | 1 | 3 |
+| MenuManager_Free | 0x00418D70 | menu | 0.467 | 1 | 3 |
+| StatusMessageScreen_Delete | 0x00486010 | menu | 0.467 | 1 | 3 |
+| Text_Draw | 0x004B6E60 | menu | 0.467 | 1 | 3 |
+| FadeOutStart_Delete | 0x004E93A0 | misc | 0.467 | 1 | 3 |
+| FadeOutStart_Draw | 0x004E9360 | misc | 0.467 | 1 | 3 |
+| Primitive_Unregister | 0x004978E0 | misc | 0.467 | 1 | 3 |
+| GenericTBA_DrawIcon | 0x00448510 | object | 0.467 | 1 | 3 |
+| MineField_Create | 0x0043AB50 | object | 0.467 | 1 | 3 |
+| PhysicsObj_Free | 0x004FB980 | physics | 0.467 | 1 | 3 |
+| QTaskList_Free | 0x004C1830 | qtask | 0.467 | 1 | 3 |
+| TaskEvent_Free2 | 0x004018E0 | qtask | 0.467 | 1 | 3 |
+| RenderMode_Push | 0x004B0FD0 | render | 0.467 | 1 | 3 |
+| Wire_DrawIcon | 0x0043F6E0 | render | 0.467 | 1 | 3 |
+| Script_RemoveSymbol | 0x004B80A0 | script | 0.467 | 1 | 3 |
+| Script_UnregisterSymbol | 0x004B8920 | script | 0.467 | 1 | 3 |
+| EnvironmentSound_Changed | 0x004374D0 | sound | 0.467 | 1 | 3 |
+| SoundList_Remove | 0x00496640 | sound | 0.467 | 1 | 3 |
+| Sound_SetRate | 0x004E6030 | sound | 0.467 | 1 | 3 |
+| Terminal_DrawIcon | 0x00443DA0 | terminal | 0.467 | 1 | 3 |
+| Missile_Init | 0x00428270 | vehicle | 0.467 | 1 | 3 |
+| Train_LoadState | 0x0042B280 | vehicle | 0.467 | 1 | 3 |
+| Gun_RemoveFromWorldHandler | 0x00479C10 | weapon | 0.467 | 1 | 3 |
+| Gunx2_Destroy | 0x0046DEE0 | weapon | 0.467 | 1 | 3 |
+| WeaponConfig_Create | 0x00407BA0 | weapon | 0.467 | 1 | 3 |
+| AlarmLight_Hit | 0x0043A5E0 | world | 0.467 | 1 | 3 |
+| Cabinet_DrawIcon | 0x004449A0 | world | 0.467 | 1 | 3 |
+| Fence_DrawIcon | 0x00440230 | world | 0.467 | 1 | 3 |
+| StationaryGun_Event6 | 0x00474F10 | world | 0.467 | 1 | 3 |
+| Switch_DrawIcon | 0x00445820 | world | 0.467 | 1 | 3 |
+| HumanAIConfigItem_Create | 0x00406B70 | human | 0.468 | 4 | 27 |
+| ParamVarString_Paste | 0x004F02B0 | script | 0.471 | 5 | 28 |
+| MenuManager_PlayMusic | 0x00418520 | menu | 0.472 | 3 | 9 |
+| Script_Free | 0x004B83D0 | script | 0.476 | 3 | 8 |
+| TexSet_Free | 0x005177F0 | misc | 0.478 | 5 | 12 |
+| Keyboard_VKToDIK | 0x00490190 | keyboard | 0.481 | 10 | 4 |
+| ParamGraphEnvelope_Copy | 0x004EF990 | script | 0.488 | 1 | 4 |
+| ParamGraphEnvelope_Paste | 0x004EF9B0 | script | 0.488 | 1 | 4 |
+| ParamQuat32_Copy | 0x004EFEE0 | script | 0.488 | 1 | 4 |
+| ParamQuat32_Paste | 0x004EFF00 | script | 0.488 | 1 | 4 |
+| ParamReal32x9_Copy | 0x004EFC90 | script | 0.488 | 1 | 4 |
+| ParamReal32x9_Paste | 0x004EFCB0 | script | 0.488 | 1 | 4 |
+| ParamReal64x3_Copy | 0x004F0060 | script | 0.488 | 1 | 4 |
+| ParamReal64x3_Paste | 0x004F0080 | script | 0.488 | 1 | 4 |
+| TextWin_Free | 0x004E7660 | menu | 0.493 | 3 | 7 |
+| BoneDynCubeObj_Deinit | 0x004D96F0 | anim | 0.493 | 1 | 2 |
+| FadeOut_FreeScene | 0x004E92B0 | fadeout | 0.493 | 1 | 2 |
+| ComputerTextItem_Delete | 0x0046B880 | menu | 0.493 | 1 | 2 |
+| EditHazeLayer_Delete | 0x0052B1C0 | misc | 0.493 | 1 | 2 |
+| Shadow_Delete | 0x004E09C0 | misc | 0.493 | 1 | 2 |
+| MineField_Delete | 0x0043AD20 | object | 0.493 | 1 | 2 |
+| TransContext_DrawPrim | 0x00497970 | render | 0.493 | 1 | 2 |
+| Expr_Precedence | 0x004BA3D0 | script | 0.498 | 19 | 6 |
+| Qvm_Free | 0x004BD380 | qtask | 0.502 | 5 | 11 |
+| OffscreenBufferSprite_Draw | 0x0050EDA0 | render | 0.503 | 3 | 6 |
+| Script_GetArgInt | 0x004B8A20 | script | 0.503 | 3 | 6 |
+| Script_GetArgString | 0x004B8A80 | script | 0.503 | 3 | 6 |
+| SoundDefGraph_Run | 0x004EA880 | sound | 0.503 | 3 | 6 |
+| PointLightObj_Delete | 0x00531250 | misc | 0.508 | 3 | 6 |
+| ModelFile_Free | 0x004CF9D0 | modelfile | 0.515 | 26 | 50 |
+| SoundDefGraph_Find | 0x004EAB30 | sound | 0.517 | 11 | 6 |
+| SoundDefSound_Find | 0x004E8AA0 | sound | 0.517 | 11 | 6 |
+| SoundDefTriggerOnce_Find | 0x004E9D30 | sound | 0.517 | 11 | 6 |
+| ParamVarString_Size | 0x004F0320 | script | 0.521 | 3 | 8 |
+| PatrolPathCommand_Changed | 0x00453490 | patrolpathcommand | 0.522 | 4 | 5 |
+| Sprite_New | 0x004B7000 | render | 0.526 | 3 | 7 |
+| StatusMessageScreen_GetFont | 0x00485FB0 | menu | 0.533 | 5 | 9 |
+| Display_ErrorHandler | 0x004918F0 | display | 0.538 | 3 | 7 |
+| ModelLod_GetAttachCount | 0x004D0D10 | render | 0.547 | 1 | 6 |
+| AmbientArea_Create | 0x0044C2C0 | ambientarea | 0.548 | 3 | 5 |
+| ComputerMap_OnStatus | 0x00469660 | menu | 0.549 | 7 | 12 |
+| SubLevel_Load | 0x00488780 | sublevel | 0.554 | 5 | 13 |
+| ConditionalSound_Play | 0x00425200 | sound | 0.554 | 7 | 17 |
+| PatrolPath_Changed | 0x00453680 | patrolpath | 0.556 | 5 | 10 |
+| Vec3d_IsZero | 0x004B3320 | core | 0.573 | 5 | 10 |
+| AnimCam_Run | 0x0052A180 | anim | 0.573 | 5 | 4 |
+| HumanCamera_ControlListInput | 0x004828D0 | human | 0.581 | 7 | 13 |
+| VirModel_Find | 0x004CEC10 | virmodel | 0.583 | 5 | 7 |
+| MeshBatch_Add | 0x0049B430 | render | 0.583 | 5 | 8 |
+| DInput_GetErrorString | 0x0048FA80 | d3d | 0.583 | 59 | 56 |
+| MenuLoader_Changed | 0x00419210 | menu | 0.584 | 7 | 17 |
+| AnimTask_Seek | 0x004F3EF0 | anim | 0.593 | 9 | 19 |
+| StatusMessageScreen_Create | 0x00485B20 | menu | 0.593 | 3 | 5 |
+| Asm_AddLabelRef | 0x004BAFD0 | asm | 0.595 | 3 | 8 |
+| AppContext_Open | 0x0048F020 | core | 0.604 | 4 | 9 |
+| Expr_IsLeftAssoc | 0x004BA380 | script | 0.608 | 4 | 2 |
+| Expr_IsUnary | 0x004BA340 | script | 0.608 | 4 | 2 |
+| EditRigidObj_Delete | 0x004F2B50 | editrigidobj | 0.610 | 3 | 7 |
+| Profile_AdvanceMission | 0x00406340 | core | 0.610 | 7 | 16 |
+| Chunk_Next | 0x004B7470 | chunk | 0.616 | 4 | 5 |
+| SectorObject_Delete | 0x004DDFF0 | object | 0.616 | 5 | 10 |
+| Lensflare_Changed | 0x00520F50 | camera | 0.619 | 8 | 11 |
+| ModelLODSettingsContainer_Create | 0x004EDC00 | render | 0.621 | 3 | 9 |
+| CutScene_GetKey | 0x004F4910 | cutscene | 0.623 | 5 | 2 |
+| CarAI_IsMoveCmd | 0x004258C0 | vehicle | 0.624 | 4 | 2 |
+| CarAI_IsStopCmd | 0x004258E0 | vehicle | 0.624 | 4 | 2 |
+| Palette_Load | 0x004B7D50 | misc | 0.625 | 8 | 13 |
+| AreaActivate_RemoveCriteria | 0x00504A90 | world | 0.626 | 3 | 8 |
+| LensflareItem_Changed | 0x00520E80 | camera | 0.632 | 7 | 2 |
+| Game_CheatKeyDown | 0x00414FD0 | core | 0.632 | 8 | 11 |
+| Level_CountTaskIds | 0x004F1240 | core | 0.633 | 3 | 6 |
+| Movie_WinProcCB | 0x00490530 | movie | 0.634 | 8 | 12 |
+| Lightmap_FreeBuffers | 0x00521040 | fx | 0.634 | 9 | 14 |
+| Human_SetGround | 0x00463640 | human | 0.637 | 5 | 8 |
+| Script_PushWarningLevel | 0x004B8980 | script | 0.638 | 4 | 7 |
+| RainObj_DeleteHandler | 0x004F72E0 | fx | 0.638 | 5 | 9 |
+| Game_CheatKeyPressed | 0x00415020 | core | 0.643 | 9 | 12 |
+| IntroScreen_Delete | 0x00415450 | introscreen | 0.644 | 5 | 8 |
+| HumanPlayer_Use34Update | 0x0040CCC0 | human | 0.645 | 3 | 15 |
+| BandFilter_NextCamera | 0x004A28F0 | fx | 0.648 | 3 | 2 |
+| ComputerLimit_Get | 0x00466F60 | menu | 0.648 | 3 | 2 |
+| ComputerObjective_Get | 0x00467590 | menu | 0.648 | 3 | 2 |
+| Float_Log2 | 0x00499FF0 | misc | 0.648 | 3 | 2 |
+| Sprite_SetFixed | 0x004B6D60 | render | 0.648 | 3 | 2 |
+| SoundDef_SetGlobal | 0x004EAC20 | sound | 0.648 | 3 | 2 |
+| PolyList_Delete | 0x0049A350 | render | 0.651 | 5 | 8 |
+| HeightMap_Delete | 0x00507340 | world | 0.651 | 9 | 13 |
+| FadeOutEnd_Draw | 0x004E93B0 | misc | 0.652 | 7 | 3 |
+| ModelFile_LoadTextures | 0x004CF790 | modelfile | 0.654 | 7 | 16 |
+| Vec3d_Equal | 0x004B3360 | core | 0.655 | 5 | 11 |
+| SoundHandle_Play | 0x004E6D60 | sound | 0.656 | 5 | 6 |
+| Sprite_Free | 0x004B66A0 | render | 0.657 | 10 | 15 |
+| Alias_Set | 0x004B12F0 | misc | 0.658 | 7 | 14 |
+| ComputerLog_OnTab | 0x00468B00 | menu | 0.662 | 6 | 10 |
+| ComputerMap_OnTab | 0x00469D70 | menu | 0.662 | 6 | 10 |
+| ComputerObjectives_OnTab | 0x00469030 | menu | 0.662 | 6 | 10 |
+| Sound_Shutdown | 0x00495A90 | sound | 0.662 | 4 | 9 |
+| AITarget_Add | 0x00451080 | ai | 0.663 | 14 | 26 |
+| AmmoType_Find | 0x0047CD40 | weapon | 0.663 | 6 | 10 |
+| AmmoType_FindByCaliber | 0x0047CD70 | weapon | 0.663 | 6 | 10 |
+| WeaponType_Find | 0x00413BD0 | weapon | 0.663 | 6 | 10 |
+| TexRes_Count | 0x004B1FF0 | misc | 0.664 | 9 | 19 |
+| NodeGrid_Release | 0x00452C10 | nodegrid | 0.664 | 3 | 7 |
+| QCube_Clear | 0x004D1220 | object | 0.664 | 3 | 7 |
+| QCube_Reset | 0x004D11C0 | object | 0.664 | 3 | 7 |
+| AnimSound_Fire | 0x0051B4F0 | anim | 0.665 | 5 | 10 |
+| HumanAI_InPose | 0x0048EFE0 | human | 0.666 | 3 | 3 |
+| TaskNote_GetText | 0x004F1180 | qtask | 0.666 | 3 | 3 |
+| TerrainLightMap_Delete | 0x004F86E0 | world | 0.667 | 9 | 12 |
+| MenuWindow_Create | 0x004241C0 | menu | 0.669 | 3 | 5 |
+| GunShot_Release | 0x0047B170 | weapon | 0.669 | 3 | 5 |
+| ComputerLog_OnScroll | 0x00468B30 | menu | 0.672 | 11 | 14 |
+| Task_FindAncestor | 0x00401CC0 | qtask | 0.672 | 5 | 7 |
+| Regex_Push | 0x004B0690 | script | 0.672 | 8 | 10 |
+| GraphStream_AddHandler | 0x004F9DF0 | graphstream | 0.674 | 7 | 13 |
+| BoneObj_Init | 0x004D2C30 | anim | 0.674 | 3 | 10 |
+| HumanAI_UnregisterFunctions | 0x004508E0 | human | 0.675 | 1 | 57 |
+| DynCube_CellSize | 0x004C67E0 | object | 0.678 | 7 | 8 |
+| RainObj_AllocDrops | 0x004F8040 | fx | 0.680 | 7 | 12 |
+| Alias_Remove | 0x004B13A0 | misc | 0.680 | 13 | 8 |
+| ScreenGrab_Run | 0x004EE540 | render | 0.681 | 18 | 16 |
+| Voice_ReadPcm | 0x00496D80 | sound | 0.683 | 3 | 6 |
+| GameMaterial_Close | 0x004082B0 | core | 0.695 | 9 | 15 |
+| PhysicsObj_CreateHandler | 0x004FB290 | physics | 0.699 | 2 | 4 |
+| PhysicsObj_DeleteHandler | 0x004FB2A0 | physics | 0.699 | 2 | 4 |
+| PhysicsObj_RunHandler | 0x004FB2B0 | physics | 0.699 | 2 | 4 |
+| Qvm_OpNotImplemented | 0x004BC950 | qtask | 0.699 | 2 | 4 |
+| Vehicle_CreateHandler | 0x004F4160 | vehicle | 0.699 | 2 | 4 |
+| Vehicle_DeleteHandler | 0x004F4170 | vehicle | 0.699 | 2 | 4 |
+| Vehicle_RunHandler | 0x004F4180 | vehicle | 0.699 | 2 | 4 |
 

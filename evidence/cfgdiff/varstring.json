@@ -25,6 +25,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -50,12 +60,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -63,12 +73,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 3,
+     "blocks": 4,
      "calls": 1,
      "cond": 1,
      "out_degree": [
       2,
-      0,
+      1,
       1
      ],
      "ret": 2,
@@ -91,14 +101,14 @@
    "module": "varstring",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.5083,
+   "score": 0.8684,
+   "score_raw": 0.5916,
    "source": "src/varstring/VarString_Init.c",
    "status": "scored",
    "symbol": "VarString_Init",
@@ -111,6 +121,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "je",
      "succ": [
       {
@@ -139,13 +159,8 @@
     },
     {
      "addr": "0x00000042",
-     "last": "setne",
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": "0x0000004A"
-      }
-     ]
+     "last": "ret",
+     "succ": []
     },
     {
      "addr": "0x0000004A",
@@ -174,28 +189,28 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 4,
+     "blocks": 5,
      "calls": 1,
      "cond": 2,
      "out_degree": [
-      1,
+      2,
       1,
       2
      ],
-     "ret": 1,
+     "ret": 2,
      "uncond": 0
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 9,
+     "blocks": 10,
      "calls": 1,
      "cond": 4,
      "out_degree": [
-      3,
-      2,
+      5,
+      1,
       4
      ],
-     "ret": 3,
+     "ret": 5,
      "uncond": 0
     },
     "retail": {
@@ -215,14 +230,14 @@
    "module": "varstring",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 0.8,
+    "blocks": 1.0,
     "cond": 1.0,
-    "out_degree": 0.65,
-    "ret": 0.3333,
+    "out_degree": 0.8,
+    "ret": 0.8281,
     "uncond": 1.0
    },
-   "score": 0.7975,
-   "score_raw": 0.7489,
+   "score": 0.9442,
+   "score_raw": 0.8211,
    "source": "src/varstring/VarString_HasExpr.c",
    "status": "scored",
    "symbol": "VarString_HasExpr",
@@ -230,11 +245,21 @@
   },
   "0x004F17D0": {
    "addr": "0x004F17D0",
-   "below_threshold": true,
+   "below_threshold": false,
    "body_sha256": "16d7b490608525f8996f395bb4323365b5b1f0b43d0dc5b2962af94926c1603d",
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000032"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000032",
      "last": "jne",
      "succ": [
       {
@@ -355,12 +380,12 @@
    "metrics": {
     "c11": {
      "back_edges": 2,
-     "blocks": 9,
+     "blocks": 10,
      "calls": 1,
      "cond": 5,
      "out_degree": [
       2,
-      2,
+      3,
       5
      ],
      "ret": 2,
@@ -368,12 +393,12 @@
     },
     "c11_raw": {
      "back_edges": 2,
-     "blocks": 9,
+     "blocks": 10,
      "calls": 1,
      "cond": 5,
      "out_degree": [
       2,
-      2,
+      3,
       5
      ],
      "ret": 2,
@@ -395,15 +420,15 @@
    },
    "module": "varstring",
    "parts": {
-    "back_edges": 0.6667,
-    "blocks": 0.8182,
-    "cond": 0.5556,
-    "out_degree": 0.8283,
+    "back_edges": 0.8281,
+    "blocks": 0.9409,
+    "cond": 0.7307,
+    "out_degree": 0.7727,
     "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.6566,
-   "score_raw": 0.6566,
+   "score": 0.7301,
+   "score_raw": 0.7301,
    "source": "src/varstring/VarString_ParseId.c",
    "status": "scored",
    "symbol": "VarString_ParseId",

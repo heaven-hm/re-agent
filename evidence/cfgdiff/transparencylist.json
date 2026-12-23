@@ -25,6 +25,46 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000047"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000047",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000052"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000052",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000064"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000064",
      "last": "ret",
      "succ": []
     }
@@ -50,12 +90,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 5,
      "calls": 4,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      4,
       0
      ],
      "ret": 1,
@@ -63,15 +103,15 @@
     },
     "c11_raw": {
      "back_edges": 4,
-     "blocks": 17,
+     "blocks": 23,
      "calls": 8,
      "cond": 8,
      "out_degree": [
-      3,
-      6,
+      4,
+      11,
       8
      ],
-     "ret": 3,
+     "ret": 4,
      "uncond": 3
     },
     "retail": {
@@ -91,14 +131,14 @@
    "module": "transparencylist",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.5579,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.2,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.0912,
+   "score": 0.7695,
+   "score_raw": 0.2059,
    "source": "src/transparencylist/TransparencyList_Delete.c",
    "status": "scored",
    "symbol": "TransparencyList_Delete",
@@ -111,6 +151,16 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
      "last": "ret",
      "succ": []
     }
@@ -136,12 +186,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 2,
      "calls": 1,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      1,
       0
      ],
      "ret": 1,
@@ -149,12 +199,12 @@
     },
     "c11_raw": {
      "back_edges": 1,
-     "blocks": 9,
+     "blocks": 10,
      "calls": 1,
      "cond": 6,
      "out_degree": [
       2,
-      1,
+      2,
       6
      ],
      "ret": 2,
@@ -177,14 +227,14 @@
    "module": "transparencylist",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.7737,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.5,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.1361,
+   "score": 0.8684,
+   "score_raw": 0.2582,
    "source": "src/transparencylist/TransparencyList_Start.c",
    "status": "scored",
    "symbol": "TransparencyList_Start",
@@ -197,6 +247,56 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000030"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000030",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003C",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000005E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000005E",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000006A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000006A",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000096"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000096",
      "last": "ret",
      "succ": []
     }
@@ -222,12 +322,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 6,
      "calls": 5,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      5,
       0
      ],
      "ret": 1,
@@ -235,15 +335,15 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 7,
+     "blocks": 22,
      "calls": 5,
-     "cond": 4,
+     "cond": 10,
      "out_degree": [
-      3,
-      0,
-      4
+      7,
+      5,
+      10
      ],
-     "ret": 3,
+     "ret": 7,
      "uncond": 0
     },
     "retail": {
@@ -263,14 +363,14 @@
    "module": "transparencylist",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.5253,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.1667,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 0.4,
+   "score": 0.7563,
+   "score_raw": 0.4632,
    "source": "src/transparencylist/TransparencyList_Render.c",
    "status": "scored",
    "symbol": "TransparencyList_Render",
@@ -283,6 +383,46 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000001F"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000001F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000046"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000046",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000059"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000059",
      "last": "ret",
      "succ": []
     }
@@ -308,12 +448,12 @@
    "metrics": {
     "c11": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 5,
      "calls": 4,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      4,
       0
      ],
      "ret": 1,
@@ -321,12 +461,12 @@
     },
     "c11_raw": {
      "back_edges": 0,
-     "blocks": 1,
+     "blocks": 5,
      "calls": 4,
      "cond": 0,
      "out_degree": [
       1,
-      0,
+      4,
       0
      ],
      "ret": 1,
@@ -349,14 +489,14 @@
    "module": "transparencylist",
    "parts": {
     "back_edges": 1.0,
-    "blocks": 1.0,
+    "blocks": 0.5579,
     "cond": 1.0,
-    "out_degree": 1.0,
+    "out_degree": 0.2,
     "ret": 1.0,
     "uncond": 1.0
    },
-   "score": 1.0,
-   "score_raw": 1.0,
+   "score": 0.7695,
+   "score_raw": 0.7695,
    "source": "src/transparencylist/TransparencyList_Shutdown.c",
    "status": "scored",
    "symbol": "TransparencyList_Shutdown",

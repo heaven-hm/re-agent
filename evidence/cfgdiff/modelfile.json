@@ -25,6 +25,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000004E"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000004E",
      "last": "jle",
      "succ": [
       {
@@ -39,11 +59,128 @@
     },
     {
      "addr": "0x0000005F",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000088"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000088",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000A3"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000A3",
      "last": "jmp",
      "succ": [
       {
        "kind": "uncond",
        "to": "0x000000B7"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000B0",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000E3"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000B7",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000E3"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000E3",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000103"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000103",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000138"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000109"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000109",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000114"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000114",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000B0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000120"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000117",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000B0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000120"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000120",
+     "last": "ret",
+     "succ": []
+    },
+    {
+     "addr": "0x00000138",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000117"
       }
      ]
     },
@@ -73,30 +210,30 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 0,
-     "blocks": 3,
-     "calls": 7,
-     "cond": 1,
+     "back_edges": 3,
+     "blocks": 16,
+     "calls": 8,
+     "cond": 4,
      "out_degree": [
-      1,
-      1,
-      1
+      2,
+      10,
+      4
      ],
-     "ret": 1,
-     "uncond": 1
+     "ret": 2,
+     "uncond": 2
     },
     "c11_raw": {
-     "back_edges": 0,
-     "blocks": 7,
-     "calls": 7,
-     "cond": 3,
+     "back_edges": 3,
+     "blocks": 21,
+     "calls": 8,
+     "cond": 8,
      "out_degree": [
-      3,
-      1,
-      3
+      4,
+      9,
+      8
      ],
-     "ret": 3,
-     "uncond": 0
+     "ret": 4,
+     "uncond": 1
     },
     "retail": {
      "back_edges": 1,
@@ -114,15 +251,15 @@
    },
    "module": "modelfile",
    "parts": {
-    "back_edges": 0.0,
-    "blocks": 0.4286,
-    "cond": 0.2,
-    "out_degree": 0.9048,
-    "ret": 0.5,
+    "back_edges": 0.6667,
+    "blocks": 0.6478,
+    "cond": 0.8838,
+    "out_degree": 0.6607,
+    "ret": 1.0,
     "uncond": 0.0
    },
-   "score": 0.3579,
-   "score_raw": 0.7486,
+   "score": 0.6545,
+   "score_raw": 0.6041,
    "source": "src/modelfile/ModelFile_LoadTextures.c",
    "status": "scored",
    "symbol": "ModelFile_LoadTextures",
@@ -135,6 +272,26 @@
    "c11_blocks": [
     {
      "addr": "0x00000000",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000033"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000033",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000003B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000003B",
      "last": "jle",
      "succ": [
       {
@@ -149,16 +306,26 @@
     },
     {
      "addr": "0x00000049",
-     "last": "xor",
+     "last": "call",
      "succ": [
       {
        "kind": "fallthrough",
-       "to": "0x00000050"
+       "to": "0x00000063"
       }
      ]
     },
     {
      "addr": "0x00000050",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000063"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000063",
      "last": "jg",
      "succ": [
       {
@@ -184,6 +351,500 @@
        "to": "0x00000076"
       }
      ]
+    },
+    {
+     "addr": "0x00000076",
+     "last": "jle",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000D0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000083"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000083",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x000000A7"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000A0",
+     "last": "jle",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000D0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000A7"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000A7",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000A0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000B4"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000B4",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000000BF"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000BF",
+     "last": "jg",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000A7"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000C6"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000C6",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000001E8"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000D8"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000D0",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000001E8"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000D8"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000D8",
+     "last": "js",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000107"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x000000E3"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000E3",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x000000F3"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000F0",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000103"
+      }
+     ]
+    },
+    {
+     "addr": "0x000000F3",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000103"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000103",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000000F0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000107"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000107",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000001D0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000112"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000112",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000122"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000011C"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000011C",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000133"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000120",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000012A"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000122",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000012A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000012A",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000120"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000133"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000133",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000142"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000013D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000013D",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000153"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000140",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000014A"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000142",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000014A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000014A",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000140"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x00000153"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000153",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000162"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000015D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000015D",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000017B"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000160",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000016A"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000162",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x0000016A"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000016A",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000174"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000174",
+     "last": "jne",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x00000160"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000017B"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000017B",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000186"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000186",
+     "last": "je",
+     "succ": [
+      {
+       "kind": "cond",
+       "to": "0x000001C0"
+      },
+      {
+       "kind": "fallthrough",
+       "to": "0x0000018D"
+      }
+     ]
+    },
+    {
+     "addr": "0x0000018D",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x00000195"
+      }
+     ]
+    },
+    {
+     "addr": "0x00000195",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x000001A1"
+      }
+     ]
+    },
+    {
+     "addr": "0x000001A1",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000001B0"
+      }
+     ]
+    },
+    {
+     "addr": "0x000001A8",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000001B0"
+      }
+     ]
+    },
+    {
+     "addr": "0x000001B0",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000076"
+      }
+     ]
+    },
+    {
+     "addr": "0x000001C0",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000001CB"
+      }
+     ]
+    },
+    {
+     "addr": "0x000001CB",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x0000018D"
+      }
+     ]
+    },
+    {
+     "addr": "0x000001D0",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000001D8"
+      }
+     ]
+    },
+    {
+     "addr": "0x000001D8",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x00000112"
+      }
+     ]
+    },
+    {
+     "addr": "0x000001E8",
+     "last": "call",
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": "0x000001F0"
+      }
+     ]
+    },
+    {
+     "addr": "0x000001F0",
+     "last": "jmp",
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": "0x000000D8"
+      }
+     ]
     }
    ],
    "cc": "i686-w64-mingw32-gcc",
@@ -206,29 +867,29 @@
    "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "metrics": {
     "c11": {
-     "back_edges": 1,
-     "blocks": 4,
-     "calls": 3,
-     "cond": 3,
+     "back_edges": 11,
+     "blocks": 50,
+     "calls": 21,
+     "cond": 19,
      "out_degree": [
       0,
-      1,
-      3
+      31,
+      19
      ],
      "ret": 0,
-     "uncond": 0
+     "uncond": 10
     },
     "c11_raw": {
-     "back_edges": 28,
-     "blocks": 80,
-     "calls": 21,
-     "cond": 50,
+     "back_edges": 31,
+     "blocks": 101,
+     "calls": 28,
+     "cond": 56,
      "out_degree": [
-      7,
-      23,
-      50
+      9,
+      36,
+      56
      ],
-     "ret": 7,
+     "ret": 9,
      "uncond": 8
     },
     "retail": {
@@ -247,15 +908,15 @@
    },
    "module": "modelfile",
    "parts": {
-    "back_edges": 0.1667,
-    "blocks": 0.1538,
-    "cond": 0.12,
-    "out_degree": 0.9038,
+    "back_edges": 0.72,
+    "blocks": 0.6855,
+    "cond": 0.8409,
+    "out_degree": 0.6877,
     "ret": 0.0,
-    "uncond": 1.0
+    "uncond": 0.0
    },
-   "score": 0.3647,
-   "score_raw": 0.3668,
+   "score": 0.5147,
+   "score_raw": 0.5075,
    "source": "src/modelfile/ModelFile_Free.c",
    "status": "scored",
    "symbol": "ModelFile_Free",
