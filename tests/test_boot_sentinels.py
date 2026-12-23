@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from tests.helpers.boot_sentinels import find_fatal_lines
+import pytest
 
 RESOURCE_DIALOG_LOG = """
 [ 8.912] C11 native: Haze_ResetFrame @ 004DA2F0

@@ -49,6 +49,9 @@ import pytest
 from tests import declared_non_terminating
 from tests.emu import Emu
 from tests.generic_sweep import load_records, seed_arguments
+# Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
+# than the portable one CI can always run.
+pytestmark = pytest.mark.retail
 
 ENABLED = os.environ.get("IGI_HANG_REALITY") == "1"
 FULL = os.environ.get("IGI_HANG_REALITY_FULL") == "1"
