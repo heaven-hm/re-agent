@@ -12,14 +12,23 @@
  * Recovered with Ghidra 12.2 and BinaryNinja from the retail executable. The C below is a
  * reading aid for the original machine code, not the original source.
  * See docs/EVIDENCE.md for how each function was recovered and named.
+ *
+ * The regions below are cited where the C does not make them obvious, all read from
+ * this function's own instructions:
+ *
+ *   FPU self-check   0x0048F7A5 call 0x00498460 (fnstcw / or 0xC00 / fldcw: RC=truncate)
+ *                    0x0048F7E5 mov [esp+0x10], 0xbfe00000   float -1.75
+ *                    0x0048F7ED mov [esp+0x24], 0xffffffff   expected -1
+ *                    0x0048F7F5 fld m32 / 0x0048F7F9 fistp m64
+ *                    0x0048F805 cmp eax, ecx / 0x0048F807 jne 0x0048F8E1
+ *   message loop     0x0048F84E PeekMessageA   0x0048F85F GetMessageA
+ *                    0x0048F86E TranslateMessage 0x0048F875 DispatchMessageA
+ *                    WM_QUIT (GetMessageA == 0) carries msg.wParam into the return value
+ *   teardown         0x0048F8AC SetForegroundWindow  0x0048F8B9 UnregisterClassA
+ *                    0x0048F8BF CoUninitialize        0x0048F8CA ReleaseMutex
+ *                    0x0048F8DE ret 0x10 (callee pops four argument dwords: stdcall)
  */
 #include "core.h"
-
-/* Reached by the message loop only. win32.h does not declare these two, and the
- * 32-bit widths below are the ones the retail body passes at 0x0048F822 (Sleep,
- * 500 ms) and 0x0048F836 (DestroyWindow, the window handle). */
-extern void Sleep(uint32_t dwMilliseconds);
-extern int32_t DestroyWindow(HWND hWnd);
 
 /* Buffer for the DirectX capability-missing message (the recovered
  * body's 1024-byte stack array; file scope so the src bridge safety
