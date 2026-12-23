@@ -404,6 +404,7 @@ def write_debt_register(root: Path, missing: list[str],
         ]
     lines = list(header)
     lines.extend(foreign_rows)
+    written = 0
     for symbol in missing:
         if symbol.startswith("test:"):
             # A test id is a skipped case, not a backlog native: it has no address and no vector,
@@ -421,8 +422,9 @@ def write_debt_register(root: Path, missing: list[str],
         if isinstance(reason, str) and "\t" in reason:
             reason = reason.replace("\t", " ")
         lines.append(f"{symbol}\t0x{address:08X}\tmissing\t{reason}")
+        written += 1
     register.write_text("\n".join(lines) + "\n")
-    return len(foreign_rows), len(missing)
+    return len(foreign_rows), written
 
 
 def _address_of(root: Path, symbol: str) -> int | None:

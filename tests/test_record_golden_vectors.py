@@ -113,8 +113,13 @@ def test_a_register_refresh_keeps_the_rows_it_does_not_own(tmp_path):
     # A refresh is told every active native without a vector, which includes the skipped ones:
     # that is exactly how a `missing` row would be written beside a `skipped` row and, because the
     # reader keys by symbol, quietly replace it.
-    recorder.write_debt_register(tmp_path, missing=skipped_symbols + ["Some_Backlog_Native"],
-                                 recorded_nothing={})
+    preserved, written = recorder.write_debt_register(
+        tmp_path, missing=skipped_symbols + ["Some_Backlog_Native"], recorded_nothing={})
+    # The count it reports must be the count it wrote: a summary that counts the symbols the loop
+    # skipped overstates its own write in the one file the release gate reads.
+    written_rows = [line for line in register.read_text().splitlines()
+                    if "\tmissing\t" in line]
+    assert written == len(written_rows) == 1, (written, len(written_rows))
 
     after_text = register.read_text()
     assert foreign(after_text) == before, "a refresh changed skips it does not own"
@@ -149,7 +154,12 @@ def test_a_refresh_writes_missing_rows_and_retires_paid_ones(tmp_path):
         "test:tests.modules.test_qvm::test_qvm_op_push_immediate[0-2]\tskipped\tthe native is not active\tQvm_OpPush not in active table\n"
     )
 
-    recorder.write_debt_register(tmp_path, missing=["Still_Missing", "Fresh_Native"], recorded_nothing={})
+    preserved, written = recorder.write_debt_register(
+        tmp_path, missing=["Still_Missing", "Fresh_Native"], recorded_nothing={})
+
+    written_rows = [line for line in register.read_text().splitlines() if "\tmissing\t" in line]
+    assert (preserved, written) == (2, 2)
+    assert written == len(written_rows)
 
     text = register.read_text()
     rows = [line.split("\t") for line in text.splitlines() if line and not line.startswith("#")]
