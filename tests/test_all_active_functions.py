@@ -25,6 +25,17 @@ _BONEOBJ = 0x00B00000
 _BONES = 0x00B00100
 _BONE_STRIDE = 0x84
 
+# Globals that hold a pointer (US retail addresses, src/us_guest_types.h), and the guest
+# structures the global-accessor seeds place behind them.
+_US_FLOW_PTR_ADDR = 0x00567C8C
+_US_GAME_PTR_ADDR = 0x0057BABC
+_US_LEVEL_PTR_ADDR = 0x00A758A4
+_US_LEVEL_FLOW_PTR_ADDR = 0x00BC2360
+_FLOW_STRUCT = 0x00B20000
+_GAME_STRUCT = 0x00B21000
+_LEVEL_STRUCT = 0x00B22000
+_LEVEL_FLOW_STRUCT = 0x00B23000
+
 
 def _modelled_setup(name, rng):
     """Per-function modelled fixtures for natives the random sweep cannot drive.
@@ -407,6 +418,48 @@ def _modelled_setup(name, rng):
     if name == "AIEvent_GetCurrent":
         base, event = 0x00C2E400, 0x00C2E500
         mem = {0x005BDA60: _u32(base), base: _u32(event), event: _u32(0x12345678) + bytes(0x4)}
+        return (), mem, {}
+
+    # Global accessors. Each body fetches one global that holds a pointer, then reads or
+    # writes a single field of the structure behind it. The generic input leaves that
+    # global at zero, so `igi_ptr(0)` faults before any comparison happens (measured:
+    # signal_10, the SIGBUS family these cases were triaged into). The seed writes the
+    # global and exactly the field offset the body reads, and nothing else: the offsets
+    # come from the recovered layouts in src/us_guest_types.h, not from a plausible struct.
+    # Every seeded value is non-zero and distinct from the others, so a body that returns a
+    # constant instead of the field cannot pass.
+    if name in ("Flow_GetFps", "Flow_GetRenders", "Flow_GetScreen", "Flow_SetRequest"):
+        # GuestFlow: screen +0x20, request +0x2C, renders +0x38, fps +0x3C
+        flow = _FLOW_STRUCT
+        mem = {
+            _US_FLOW_PTR_ADDR: _u32(flow),
+            flow + 0x20: _u32(0x00B2C000),
+            flow + 0x2C: _u32(0x0000C0DE),
+            flow + 0x38: _u32(0x00001234),
+            flow + 0x3C: _u32(0x0000007A),
+        }
+        if name == "Flow_SetRequest":
+            # writes request at +0x2C; the seeded value above is the difference a body that
+            # skips the store leaves behind.
+            return (0x2B,), mem, {}
+        return (), mem, {}
+    if name in ("Game_GetWorld", "Game_IsPaused"):
+        # GuestGame: world +0x20, paused +0xE0
+        game = _GAME_STRUCT
+        mem = {
+            _US_GAME_PTR_ADDR: _u32(game),
+            game + 0x20: _u32(0x00B24000),
+            game + 0xE0: bytes((1, 0, 0, 0)),
+        }
+        return (), mem, {}
+    if name == "Level_GetTick":
+        # GuestLevel: tick +0x28
+        level = _LEVEL_STRUCT
+        return (), {_US_LEVEL_PTR_ADDR: _u32(level), level + 0x28: _u32(0x0BADF00D)}, {}
+    if name == "LevelFlow_IsComplete":
+        # GuestLevelFlow: isComplete +0x60
+        level_flow = _LEVEL_FLOW_STRUCT
+        mem = {_US_LEVEL_FLOW_PTR_ADDR: _u32(level_flow), level_flow + 0x60: bytes((1, 0, 0, 0))}
         return (), mem, {}
     return None
 
