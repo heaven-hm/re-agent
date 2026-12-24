@@ -8804,6 +8804,27 @@
    "test_node": "tests/native/test_List_RemHead.py::test_List_RemHead_non_empty",
    "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
+  "LocalDevice_Register": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_LocalDevice_Register.py runs the body through h.check with the seeded guest memory it writes (the device table entry) and watches that region; the fixture passes the state the callee needs.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared where retail returns no value.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare handler name LocalDevice_Init was replaced by igi_guest_function(\"LocalDevice_Init\") as the 32-bit guest address retail pushes to Device_Register.",
+   "observables": [
+    "the device table entry after the call versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005098B0; retail pushes the guest address of LocalDevice_Init to Device_Register and returns at 0x0x005098C2 (c3).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "calls Device_Register with the guest address of LocalDevice_Init",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_LocalDevice_Register.py::test_LocalDevice_Register",
+   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c."
+  },
   "LocalDevice_Tell": {
    "accepted": true,
    "fixture_provenance": "the fixture builds a CRT stream whose buffered position is 0x40 with the text and read flags clear and stores it at device+0x98, so Crt_FileTell returns the buffered position on both sides.",
@@ -10069,6 +10090,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ParamEnum_Free.py::test_ParamEnum_Free_unlinks_and_frees_all_but_the_tail and ::test_ParamEnum_Free_head_only_chain_is_left_alone",
    "test_result": "Passes in the held-session differential run after the body rewrite."
+  },
+  "ParamEnum_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_ParamEnum_Init.py runs the body through h.check with the seeded guest memory it writes (the ParamEnum header at the argument pointer) and watches that region; the fixture passes the state the callee needs.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared where retail returns no value.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare handler name ParamEnum_ForEachConstant was replaced by igi_guest_function(\"ParamEnum_ForEachConstant\") as the 32-bit guest address retail pushes to ParamEnum_Setup.",
+   "observables": [
+    "the ParamEnum header at the argument pointer after the call versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1CD0; retail pushes the guest address of ParamEnum_ForEachConstant to ParamEnum_Setup and returns at 0x0x004F1CE2 (c3).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "calls ParamEnum_Setup with the guest address of ParamEnum_ForEachConstant",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_ParamEnum_Init.py::test_ParamEnum_Init",
+   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c."
   },
   "ParamEnum_Setup": {
    "accepted": true,
@@ -11765,6 +11807,29 @@
    "test_node": "tests/native/test_ScrollListBox_Shutdown.py::test_ScrollListBox_Shutdown",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "SectorObject_Create": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_SectorObject_Create.py seeds a 0x200-byte object at 0x00B00000 with a recognisable byte pattern (the bytes (i*7+3)&0xFF); the two heap-pointer words Pool_Init writes at +0x130 are excluded from the compared windows because each side allocates them from its own heap; the retail path's HeapAlloc is stubbed through HEAP_IMPORT_STUBS.",
+   "limitations": [
+    "the two pool heap pointers at +0x130..+0x137 come from each side's allocator and are not compared",
+    "eflags is not compared by the differential harness"
+   ],
+   "notes": "The pool's heap pointers come from each side's own allocator; the deterministic pool header words (used, capacity, stride, element size) are compared.",
+   "observables": [
+    "the object windows (+0x68..+0xa8, +0x138..+0x150, +0x148..+0x190) byte for byte versus retail",
+    "eax is not compared: the recovered signature is void (ret_mask 0)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DDF60: calls RigidDynCubeObj_Init(globalData_00a44344, sectorObj, 0), writes 1.0f at sectorObj+0x70/+0x80/+0x90, zeroes +0x74..+0x94, clears +0x148, fills the sixteen dwords at +0x14c with 0x01010101, sets +0x18c to 1 and calls Pool_Init(sectorObj+0x130, 4, 100, 0).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "the object's rotation block, state words, pool header and the sixteen 0x01010101 words"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SectorObject_Create.py::test_SectorObject_Create_initialises_the_object",
+   "test_result": "passed at 0dd2a6813: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
   "SectorObject_GetType": {
    "accepted": true,
    "fixture_provenance": "Five cases pack the low word as 0xDEAD and sweep the high word 0x0000, 0x0001, 0x7FFF, 0x8000, 0xFFFF.",
@@ -11988,6 +12053,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Siren_Delete.py::test_Siren_Delete",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
+  },
+  "SkyDome_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_SkyDome_Init.py runs the body through h.check with the seeded guest memory it writes (the SkyDome restore callback slot) and watches that region; the fixture passes the state the callee needs.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared where retail returns no value.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare handler name SkyDome_Restore was replaced by igi_guest_function(\"SkyDome_Restore\") as the 32-bit guest address retail pushes to Direct3D_AddRestoreCallback.",
+   "observables": [
+    "the SkyDome restore callback slot after the call versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052D360; retail pushes the guest address of SkyDome_Restore to Direct3D_AddRestoreCallback and returns at 0x0x0052D36B (c3).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "calls Direct3D_AddRestoreCallback with the guest address of SkyDome_Restore",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_SkyDome_Init.py::test_SkyDome_Init",
+   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c."
   },
   "SkyTask_Shutdown": {
    "accepted": true,
@@ -13882,6 +13968,30 @@
    "test_node": "tests/native/test_StatusMessageScreen_GetMessage.py::test_StatusMessageScreen_GetMessage_stride",
    "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
+  "StatusMessageScreen_RemoveLine": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_StatusMessageScreen_RemoveLine.py builds three real Text/Grid objects with tests/fixtures/res_sprite.build_text and links their Mem blocks so the active Text_Free -> Grid_Free -> Mem_Free chain runs for real; it seeds the screen object, the slot pointer, the message block (+0x18 refcount 5, +0x1cc 0xAAAAAAAA, +0x1d0 0xBBBBBBBB), the TaskRef registry count (1) and its map pointer so the balance check takes the equal path, and the current-screen global as 0; the non-active crt_free is faked on both sides.",
+   "limitations": [
+    "eflags is not compared by the differential harness",
+    "only slot index 0 is exercised"
+   ],
+   "notes": "The body reads the slot pointer and message through the guest memory adapter; the TaskRef registry count and map are seeded so TaskRef_Remove takes its equal-count path.",
+   "observables": [
+    "the watched screen, slot and message windows byte for byte versus retail",
+    "eax is not compared: the recovered signature is void (ret_mask 0)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00485D20: calls StatusMessageScreen_GetMessage(text, index) (slot = *(text+0x20+index*0x102c), message = *slot); when the message is non-zero it writes 0 to message+0x1cc when globalData_00bc2360 is zero (otherwise the dword at globalData_00bc2360+0x68), sets the removed byte at message+0x1d6 to 1 and clears message+0x1d0; then calls TaskRef_Remove(slot), clears text+0x20+index*0x102c and the byte at text+0x40, and calls Text_Free on the three text handles at text+0x30..0x38, zeroing each handle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "the three Text objects are freed through Text_Free -> Grid_Free -> Mem_Free, emptying the Mem allocator count",
+    "the slot's TaskRef count is released and the slot and message cleared"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_StatusMessageScreen_RemoveLine.py::test_StatusMessageScreen_RemoveLine_clears_slot_and_frees_texts",
+   "test_result": "passed at 0dd2a6813: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
   "StatusMessage_Activate": {
    "accepted": true,
    "fixture_provenance": "Retail sets the activation byte at object+0x1D5 when it is zero and registers the script symbols through RegisterBool8 at object+0x1d4, RegisterInt at object+0x1c8, RegisterBool8 at object+0x1d6, RegisterInt at object+0x1cc, RegisterInt at object+0x1d0, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.",
@@ -14369,6 +14479,29 @@
    "source_inspected": true,
    "test_node": "tests/native/test_TaskEvent_Set2.py::test_TaskEvent_Set2_writes_the_event_record",
    "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native."
+  },
+  "TaskEvent_WarnLeaks": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_TaskEvent_WarnLeaks.py seeds the whole 6-byte-stride record table (0x0054F932..0x0054FF26) zeroed for the quiet case and with one live record (byte at table+6*7) for the leak case, with the warning handler global at 0x00936274 zeroed on both sides.",
+   "limitations": [
+    "eflags is not compared by the differential harness",
+    "the warning handler pointer is zero, so the call is not observed by a faked callee"
+   ],
+   "notes": "The loop bound is the record table end 0x0054FF26 in steps of 6; the fixture drives both the quiet and the live-record path.",
+   "observables": [
+    "the whole record table byte for byte versus retail in both cases",
+    "eax is not compared: the recovered signature is void (ret_mask 0)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00401270: walks charPtr from 0x0054F932 in steps of 6 while the pointer is below 0x0054FF26, and calls Warning_Show(0x0053618C) for every record whose first byte is non-zero; nothing is written.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "none: the body reads guest memory only, and the warning handler is zeroed so Warning_Show writes nothing"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_TaskEvent_WarnLeaks.py::test_TaskEvent_WarnLeaks_reports_a_live_record",
+   "test_result": "passed at 0dd2a6813: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
   "TaskRef_Add": {
    "accepted": true,
@@ -15749,76 +15882,6 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
-  },
-  "StatusMessageScreen_RemoveLine": {
-   "test_node": "tests/native/test_StatusMessageScreen_RemoveLine.py::test_StatusMessageScreen_RemoveLine_clears_slot_and_frees_texts",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00485D20: calls StatusMessageScreen_GetMessage(text, index) (slot = *(text+0x20+index*0x102c), message = *slot); when the message is non-zero it writes 0 to message+0x1cc when globalData_00bc2360 is zero (otherwise the dword at globalData_00bc2360+0x68), sets the removed byte at message+0x1d6 to 1 and clears message+0x1d0; then calls TaskRef_Remove(slot), clears text+0x20+index*0x102c and the byte at text+0x40, and calls Text_Free on the three text handles at text+0x30..0x38, zeroing each handle.",
-   "fixture_provenance": "tests/native/test_StatusMessageScreen_RemoveLine.py builds three real Text/Grid objects with tests/fixtures/res_sprite.build_text and links their Mem blocks so the active Text_Free -> Grid_Free -> Mem_Free chain runs for real; it seeds the screen object, the slot pointer, the message block (+0x18 refcount 5, +0x1cc 0xAAAAAAAA, +0x1d0 0xBBBBBBBB), the TaskRef registry count (1) and its map pointer so the balance check takes the equal path, and the current-screen global as 0; the non-active crt_free is faked on both sides.",
-   "observables": [
-    "the watched screen, slot and message windows byte for byte versus retail",
-    "eax is not compared: the recovered signature is void (ret_mask 0)"
-   ],
-   "side_effects": [
-    "the three Text objects are freed through Text_Free -> Grid_Free -> Mem_Free, emptying the Mem allocator count",
-    "the slot's TaskRef count is released and the slot and message cleared"
-   ],
-   "test_result": "passed at 0dd2a6813: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "eflags is not compared by the differential harness",
-    "only slot index 0 is exercised"
-   ],
-   "notes": "The body reads the slot pointer and message through the guest memory adapter; the TaskRef registry count and map are seeded so TaskRef_Remove takes its equal-count path.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "SectorObject_Create": {
-   "test_node": "tests/native/test_SectorObject_Create.py::test_SectorObject_Create_initialises_the_object",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DDF60: calls RigidDynCubeObj_Init(globalData_00a44344, sectorObj, 0), writes 1.0f at sectorObj+0x70/+0x80/+0x90, zeroes +0x74..+0x94, clears +0x148, fills the sixteen dwords at +0x14c with 0x01010101, sets +0x18c to 1 and calls Pool_Init(sectorObj+0x130, 4, 100, 0).",
-   "fixture_provenance": "tests/native/test_SectorObject_Create.py seeds a 0x200-byte object at 0x00B00000 with a recognisable byte pattern (the bytes (i*7+3)&0xFF); the two heap-pointer words Pool_Init writes at +0x130 are excluded from the compared windows because each side allocates them from its own heap; the retail path's HeapAlloc is stubbed through HEAP_IMPORT_STUBS.",
-   "observables": [
-    "the object windows (+0x68..+0xa8, +0x138..+0x150, +0x148..+0x190) byte for byte versus retail",
-    "eax is not compared: the recovered signature is void (ret_mask 0)"
-   ],
-   "side_effects": [
-    "the object's rotation block, state words, pool header and the sixteen 0x01010101 words"
-   ],
-   "test_result": "passed at 0dd2a6813: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "the two pool heap pointers at +0x130..+0x137 come from each side's allocator and are not compared",
-    "eflags is not compared by the differential harness"
-   ],
-   "notes": "The pool's heap pointers come from each side's own allocator; the deterministic pool header words (used, capacity, stride, element size) are compared.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "TaskEvent_WarnLeaks": {
-   "test_node": "tests/native/test_TaskEvent_WarnLeaks.py::test_TaskEvent_WarnLeaks_reports_a_live_record",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00401270: walks charPtr from 0x0054F932 in steps of 6 while the pointer is below 0x0054FF26, and calls Warning_Show(0x0053618C) for every record whose first byte is non-zero; nothing is written.",
-   "fixture_provenance": "tests/native/test_TaskEvent_WarnLeaks.py seeds the whole 6-byte-stride record table (0x0054F932..0x0054FF26) zeroed for the quiet case and with one live record (byte at table+6*7) for the leak case, with the warning handler global at 0x00936274 zeroed on both sides.",
-   "observables": [
-    "the whole record table byte for byte versus retail in both cases",
-    "eax is not compared: the recovered signature is void (ret_mask 0)"
-   ],
-   "side_effects": [
-    "none: the body reads guest memory only, and the warning handler is zeroed so Warning_Show writes nothing"
-   ],
-   "test_result": "passed at 0dd2a6813: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "eflags is not compared by the differential harness",
-    "the warning handler pointer is zero, so the call is not observed by a faked callee"
-   ],
-   "notes": "The loop bound is the record table end 0x0054FF26 in steps of 6; the fixture drives both the quiet and the live-record path.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
   }
  },
  "reviewed_at": "2026-12-23",

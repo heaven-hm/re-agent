@@ -662,3 +662,6 @@ File_CompareTime	0x005098F0	cdecl	c3 at 0x00509900 -- `ret` with no immediate, c
 StatusMessageScreen_RemoveLine	0x00485D20	cdecl	c3 at 0x00485DA5 -- bare `ret`, the two arguments are popped by the caller (void StatusMessageScreen_RemoveLine(StatusMessageScreen * statusMessageScreen, int intValue))
 SectorObject_Create	0x004DDF60	cdecl	c3 at 0x004DDFE4 -- bare `ret`, the argument is popped by the caller (void SectorObject_Create(SectorObject * sectorObject))
 TaskEvent_WarnLeaks	0x00401270	cdecl	c3 at 0x00401294 -- bare `ret`, no arguments (void TaskEvent_WarnLeaks(void))
+SkyDome_Init	0x0052D360	cdecl	c3 at 0x0052D36B -- plain `ret`, caller pops
+ParamEnum_Init	0x004F1CD0	cdecl	c3 at 0x004F1CE2 -- plain `ret`, caller pops
+LocalDevice_Register	0x005098B0	cdecl	c3 at 0x005098C2 -- plain `ret`, caller pops

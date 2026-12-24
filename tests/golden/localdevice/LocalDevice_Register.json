@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_LocalDevice_Register_registers_the_local_device-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9713416,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000004c4f43414c3a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2274c9d504eaa4c159314d528ef72d719444817fd2227dcf298d4e1bb49a1d15",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 9713416,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LocalDevice_Register:0",
+    "test_node": "tests/native/test_LocalDevice_Register.py::test_LocalDevice_Register_registers_the_local_device"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "e803a7df0dba9886636d76c7e8cd780aefc370b20eb677d9f2233d7809a9965b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T19:14:01Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "25deb8e61fb0ab3d572f57f7283fe41ef48f5002c33857c51a3be177216cfc5f",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@27416bf03"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5281968,
+  "arg_is_ptr": [],
+  "module": "localdevice",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void LocalDevice_Register(void)",
+  "source": "src/localdevice/LocalDevice_Register.c",
+  "symbol": "LocalDevice_Register"
+ }
+}

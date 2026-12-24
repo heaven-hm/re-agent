@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 729 |
-| - oracle bucket | 729 |
+| VERIFIED (total) | 732 |
+| - oracle bucket | 732 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 729 |
+| VERIFIED | 732 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8824,6 +8824,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: eflags is not compared by the differential harness; the warning handler pointer is zero, so the call is not observed by a faked callee
 - Notes: The loop bound is the record table end 0x0054FF26 in steps of 6; the fixture drives both the quiet and the live-record path.
 
+### `SkyDome_Init` @ `0x0052D360`
+
+- Source: `src/fx/SkyDome_Init.c`
+- Test: `tests/native/test_SkyDome_Init.py::test_SkyDome_Init`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0052D360; retail pushes the guest address of SkyDome_Restore to Direct3D_AddRestoreCallback and returns at 0x0x0052D36B (c3).
+- Fixture provenance: tests/native/test_SkyDome_Init.py runs the body through h.check with the seeded guest memory it writes (the SkyDome restore callback slot) and watches that region; the fixture passes the state the callee needs.
+- Observables compared: the SkyDome restore callback slot after the call versus retail
+- Side effects: c, a, l, l, s,  , D, i, r, e, c, t, 3, D, _, A, d, d, R, e, s, t, o, r, e, C, a, l, l, b, a, c, k,  , w, i, t, h,  , t, h, e,  , g, u, e, s, t,  , a, d, d, r, e, s, s,  , o, f,  , S, k, y, D, o, m, e, _, R, e, s, t, o, r, e
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c.
+- Limitations: The recovered signature is void, so eax is not compared where retail returns no value.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare handler name SkyDome_Restore was replaced by igi_guest_function("SkyDome_Restore") as the 32-bit guest address retail pushes to Direct3D_AddRestoreCallback.
+
+### `ParamEnum_Init` @ `0x004F1CD0`
+
+- Source: `src/script/ParamEnum_Init.c`
+- Test: `tests/native/test_ParamEnum_Init.py::test_ParamEnum_Init`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F1CD0; retail pushes the guest address of ParamEnum_ForEachConstant to ParamEnum_Setup and returns at 0x0x004F1CE2 (c3).
+- Fixture provenance: tests/native/test_ParamEnum_Init.py runs the body through h.check with the seeded guest memory it writes (the ParamEnum header at the argument pointer) and watches that region; the fixture passes the state the callee needs.
+- Observables compared: the ParamEnum header at the argument pointer after the call versus retail
+- Side effects: c, a, l, l, s,  , P, a, r, a, m, E, n, u, m, _, S, e, t, u, p,  , w, i, t, h,  , t, h, e,  , g, u, e, s, t,  , a, d, d, r, e, s, s,  , o, f,  , P, a, r, a, m, E, n, u, m, _, F, o, r, E, a, c, h, C, o, n, s, t, a, n, t
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c.
+- Limitations: The recovered signature is void, so eax is not compared where retail returns no value.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare handler name ParamEnum_ForEachConstant was replaced by igi_guest_function("ParamEnum_ForEachConstant") as the 32-bit guest address retail pushes to ParamEnum_Setup.
+
+### `LocalDevice_Register` @ `0x005098B0`
+
+- Source: `src/localdevice/LocalDevice_Register.c`
+- Test: `tests/native/test_LocalDevice_Register.py::test_LocalDevice_Register`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005098B0; retail pushes the guest address of LocalDevice_Init to Device_Register and returns at 0x0x005098C2 (c3).
+- Fixture provenance: tests/native/test_LocalDevice_Register.py runs the body through h.check with the seeded guest memory it writes (the device table entry) and watches that region; the fixture passes the state the callee needs.
+- Observables compared: the device table entry after the call versus retail
+- Side effects: c, a, l, l, s,  , D, e, v, i, c, e, _, R, e, g, i, s, t, e, r,  , w, i, t, h,  , t, h, e,  , g, u, e, s, t,  , a, d, d, r, e, s, s,  , o, f,  , L, o, c, a, l, D, e, v, i, c, e, _, I, n, i, t
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c.
+- Limitations: The recovered signature is void, so eax is not compared where retail returns no value.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare handler name LocalDevice_Init was replaced by igi_guest_function("LocalDevice_Init") as the 32-bit guest address retail pushes to Device_Register.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8926,7 +8962,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2132 retail-evidenced functions; only the entries
+1. Manually inspect the 2135 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
