@@ -115,6 +115,18 @@
    "rule": "body fix after analyzer tail-jump entry recovery",
    "measured": "activated by this body fix only: 2006 -> 2008 active with no native removed, measured from a configure of this branch at 4c252b83e",
    "test": "tests/native/test_CellMask_Init.py"
+  },
+  "Glow_QueueAll": {
+   "address": "0x00512BA0",
+   "rule": "body fix after analyzer tail-jump entry recovery",
+   "measured": "activated by this body fix only: 2098 -> 2100 active with no native removed, measured from a configure of this branch at f55dc6895",
+   "test": "tests/native/test_Glow_QueueAll.py"
+  },
+  "Script_FreeSymbols": {
+   "address": "0x004BAD40",
+   "rule": "body fix after analyzer tail-jump entry recovery",
+   "measured": "activated by this body fix only: 2098 -> 2100 active with no native removed, measured from a configure of this branch at f55dc6895",
+   "test": "tests/native/test_Script_FreeSymbols.py"
   }
  },
  "rule_changes": [

@@ -383,3 +383,5 @@ ToggleBox_Activate	0x0041E5A0	cdecl	c3 at 0x0041E5F9 -- plain ret, caller cleans
 Wire_Activate	0x0043F700	cdecl	c3 at 0x0043F77E -- plain ret, caller cleans the 1 argument(s)
 Light_Open	0x004DA880	cdecl	c3 at 0x004DA893 -- plain `ret`, caller pops the four Pool_Init arguments
 CellMask_Init	0x004E55C0	cdecl	c3 at 0x004E55E6 -- plain `ret`, caller pops the four Pool_Init arguments
+Glow_QueueAll	0x00512BA0	cdecl	c3 at 0x00512C15 and 0x00512C21 -- plain `ret`, caller pops (void, no arguments)
+Script_FreeSymbols	0x004BAD40	cdecl	c3 at 0x004BAD91 -- plain `ret`, caller pops (void, no arguments)
