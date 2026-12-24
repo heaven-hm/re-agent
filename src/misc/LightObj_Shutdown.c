@@ -17,14 +17,13 @@
 
 void LightObj_Shutdown(void)
 {
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
+  rt_native_method_enter(0x005314F0u, "LightObj_Shutdown", 0u);
 
-  Pool_Free((Pool *)(uintptr_t)(&globalData_00afa800));
-  Pool_Free((Pool *)(uintptr_t)(&globalData_00afa820));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL)))));
+  Pool_Free((Pool*)igi_ptr(0x00AFA800U));
+  Pool_Free((Pool*)igi_ptr(0x00AFA820U));
+  TaskType_Free(globalData_0054f800);
   globalData_0054f800 = 0x181;
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL)))));
+  TaskType_Free(globalData_0054f802);
   globalData_0054f802 = 0x181;
   return;
 
