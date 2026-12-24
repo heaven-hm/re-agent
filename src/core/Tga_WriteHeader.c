@@ -17,7 +17,8 @@
 
 void Tga_WriteHeader(void * dataPtr, TgaHeader * tgaHeader, uint16_t uint16Value, uint16_t uint16Value2)
 {
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(dataPtr));
+  rt_native_method_enter(0x004EE8E0u, "Tga_WriteHeader", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(tgaHeader)), (uint64_t)(uint32_t)(uint16Value), (uint64_t)(uint32_t)(uint16Value2));
+  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint8_t * handle = (uint8_t *)igi_ptr((uintptr_t)(tgaHeader));
   uint32_t width = (uint32_t)(uint16Value);
   uint32_t height = (uint32_t)(uint16Value2);
@@ -36,7 +37,7 @@ void Tga_WriteHeader(void * dataPtr, TgaHeader * tgaHeader, uint16_t uint16Value
   handle[0x10] = 0x18;
   handle[0x11] = 0x20;
   if (filePtr != 0) {
-    File_Write(filePtr,handle,0x12);
+    File_Write(((void *)igi_ptr((uintptr_t)(filePtr))),handle,0x12);
   }
   return;
 

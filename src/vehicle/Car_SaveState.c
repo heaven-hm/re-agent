@@ -17,7 +17,7 @@
 
 void Car_SaveState(Car * car, void ** dataPtr)
 {
-  rt_native_method_enter(0x0042FB10u, "Car_SaveState", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((car))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x0042FB10u, "Car_SaveState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(car)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((car)))));
   int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
   int32_t intValue1;
