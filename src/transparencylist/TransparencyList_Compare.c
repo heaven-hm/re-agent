@@ -17,12 +17,16 @@
 
 int TransparencyList_Compare(const TransEntry * transEntry, const TransEntry * transEntry2)
 {
-  float * valueA = (float *)igi_ptr((uintptr_t)(transEntry));
-  float * valueB = (float *)igi_ptr((uintptr_t)(transEntry2));
-  if (*valueB < *valueA) {
+  rt_native_method_enter(0x005320D0u, "TransparencyList_Compare", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(transEntry)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(transEntry2)));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(transEntry));
+  uint32_t * valueB = (uint32_t *)igi_ptr((uintptr_t)(transEntry2));
+  if (igi_nan_cmp(igi_bits_float(valueA[0])) || igi_nan_cmp(igi_bits_float(valueB[0]))) {
+    return 1;
+  }
+  if (igi_bits_float(valueB[0]) < igi_bits_float(valueA[0])) {
     return (int)(0xffffffff);
   }
-  if (*valueA < *valueB) {
+  if (igi_bits_float(valueA[0]) < igi_bits_float(valueB[0])) {
     return (int)(1);
   }
   return (int)(0);

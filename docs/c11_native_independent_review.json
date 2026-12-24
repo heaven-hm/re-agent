@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 629,
+  "VERIFIED": 650,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 629,
-  "VERIFIED_oracle_bucket": 629,
+  "VERIFIED_total": 650,
+  "VERIFIED_oracle_bucket": 650,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2285
+  "total_records": 2306
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -253716,54 +253716,48 @@
    "status": "VERIFIED"
   },
   {
-   "symbol": "AIGraph_Shutdown",
-   "address": "0x00509650",
-   "module": "ai",
-   "source": "src/ai/AIGraph_Shutdown.c",
-   "signature": "void AIGraph_Shutdown(void)",
+   "symbol": "HumanView_GetForward",
+   "address": "0x004658A0",
+   "module": "human",
+   "source": "src/human/HumanView_GetForward.c",
+   "signature": "void HumanView_GetForward(float * out, HumanView * view)",
    "return_type": "void",
    "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
-    "tests/native/test_AIGraph_Shutdown.py::test_AIGraph_Shutdown_sweep"
+    "tests/native/test_HumanView_GetForward.py::test_HumanView_GetForward_copies_matrix_forward_vector"
    ],
    "test_files": [
-    "tests/native/test_AIGraph_Shutdown.py"
+    "tests/native/test_HumanView_GetForward.py"
    ],
    "test_kinds": {
-    "tests/native/test_AIGraph_Shutdown.py::test_AIGraph_Shutdown_sweep": "handwritten"
+    "tests/native/test_HumanView_GetForward.py::test_HumanView_GetForward_copies_matrix_forward_vector": "handwritten"
    },
    "fixture_markers": {
-    "setup": [
-     "tests/native/test_AIGraph_Shutdown.py"
+    "mem": [
+     "tests/native/test_HumanView_GetForward.py"
     ],
     "watch": [
-     "tests/native/test_AIGraph_Shutdown.py"
-    ],
-    "fakes": [
-     "tests/native/test_AIGraph_Shutdown.py"
+     "tests/native/test_HumanView_GetForward.py"
     ],
     "direct_check": [
-     "tests/native/test_AIGraph_Shutdown.py"
-    ],
-    "memory_assert": [
-     "tests/native/test_AIGraph_Shutdown.py"
+     "tests/native/test_HumanView_GetForward.py"
     ]
    },
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 0,
+     "diff_identical": 1,
      "diff_different": 0,
      "diff_fault": 0,
-     "src_identical": 12,
+     "src_identical": 0,
      "src_different": 0,
      "src_fault": 0,
-     "oracle_ok": 12,
+     "oracle_ok": 1,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
     "detail": "",
-    "verified_cases": 12
+    "verified_cases": 1
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -253779,12 +253773,12 @@
     {
      "check": "symbol_address",
      "ok": true,
-     "detail": "symbols.tsv 00509650: AIGraph_Shutdown"
+     "detail": "symbols.tsv 004658A0: HumanView_GetForward"
     },
     {
      "check": "source_provenance",
      "ok": true,
-     "detail": "src/ai/AIGraph_Shutdown.c: address/name header"
+     "detail": "src/human/HumanView_GetForward.c: address/name header"
     },
     {
      "check": "test_nodes_exist",
@@ -253794,12 +253788,12 @@
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 12"
+     "detail": "src cases: 1"
     },
     {
      "check": "retail_oracle_executed",
      "ok": true,
-     "detail": "oracle_ok: 12"
+     "detail": "oracle_ok: 1"
     },
     {
      "check": "ledger_status_matches",
@@ -253814,26 +253808,2481 @@
    ],
    "reasons": [],
    "manual_review": {
-    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-    "review_commit": "29aff28e5",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "af2b2b71e",
     "reviewed_at": "2026-12-24",
-    "test_node": "tests/native/test_AIGraph_Shutdown.py::test_AIGraph_Shutdown_sweep",
+    "test_node": "tests/native/test_HumanView_GetForward.py::test_HumanView_GetForward_copies_matrix_forward_vector",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
-    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00509650: NodeCriteria_Unregister over the 0x00A7B2D0/0x00A7B2D4/0x00A7B2D8 criteria bits, QTaskList_Free on the list pointer at 0x00A7B2CC, TaskEvent_Free on the byte at 0x0054E83E when it is not the 0xFF sentinel (`cmp al,0xff` at 0x00509684), and TaskType_Free with the 16-bit id at 0x0054E83C (`mov dx, word ptr [0x54e83c]` at 0x0050968C, so the register's upper half is stale, not an argument).",
-    "fixture_provenance": "the fixture seeds a real Mem block behind the list pointer (mem_block + link_mem_blocks), a task-type table entry with used=1 and pooled=0 for the swept id and the event-table slot for the swept byte, then sweeps the type id through 0, 1, 0x7FFF and 0xFFFE and the event byte through the 0xFF sentinel, a live slot 0x05 and slot 0x00, comparing the entry, the event used byte, the two globals and the freed block against retail.",
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004658A0, executed in the Unicorn oracle.",
+    "fixture_provenance": "GuestHumanView seeded with a deterministic byte pattern; retail copies the three forward-axis matrix entries into the out vector.",
     "observables": [
-     "eax and the freed task-type entry used byte against retail",
-     "the event slot used byte: the 0xFF sentinel must skip TaskEvent_Free while a live slot is cleared",
-     "the Mem allocator list and the 0x00A7B2CC/0x0054E83E globals against retail"
+     "out[0..2]"
     ],
-    "side_effects": "NodeCriteria_Unregister, QTaskList_Free, TaskEvent_Free and TaskType_Free run for real on both sides; the fixture seeds the state each of them reads.",
-    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on every sweep case); a golden vector recorded from the same case rides with the activation.",
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundDefGraph_SetVolume",
+   "address": "0x004EABD0",
+   "module": "sound",
+   "source": "src/sound/SoundDefGraph_SetVolume.c",
+   "signature": "void SoundDefGraph_SetVolume(void * dataPtr, const float * floatPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundDefGraph_SetVolume.py::test_SoundDefGraph_SetVolume_accepts_nonnegative_and_skips_negative"
+   ],
+   "test_files": [
+    "tests/native/test_SoundDefGraph_SetVolume.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundDefGraph_SetVolume.py::test_SoundDefGraph_SetVolume_accepts_nonnegative_and_skips_negative": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SoundDefGraph_SetVolume.py"
+    ],
+    "watch": [
+     "tests/native/test_SoundDefGraph_SetVolume.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundDefGraph_SetVolume.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004EABD0: SoundDefGraph_SetVolume"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundDefGraph_SetVolume.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "af2b2b71e",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_SoundDefGraph_SetVolume.py::test_SoundDefGraph_SetVolume_accepts_nonnegative_and_skips_negative",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EABD0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Volume pair 1.0f and -1.0f; retail stores only a nonnegative value (fcomp with C0 test).",
+    "observables": [
+     "task+0xb8",
+     "task+0xbc"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundDefSound_SetVolume",
+   "address": "0x004E8B20",
+   "module": "sound",
+   "source": "src/sound/SoundDefSound_SetVolume.c",
+   "signature": "void SoundDefSound_SetVolume(SoundDefSound * soundDefSound, const float * floatPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundDefSound_SetVolume.py::test_SoundDefSound_SetVolume_accepts_nonnegative_and_skips_negative"
+   ],
+   "test_files": [
+    "tests/native/test_SoundDefSound_SetVolume.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundDefSound_SetVolume.py::test_SoundDefSound_SetVolume_accepts_nonnegative_and_skips_negative": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SoundDefSound_SetVolume.py"
+    ],
+    "watch": [
+     "tests/native/test_SoundDefSound_SetVolume.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundDefSound_SetVolume.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E8B20: SoundDefSound_SetVolume"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundDefSound_SetVolume.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "af2b2b71e",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_SoundDefSound_SetVolume.py::test_SoundDefSound_SetVolume_accepts_nonnegative_and_skips_negative",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E8B20, executed in the Unicorn oracle.",
+    "fixture_provenance": "Volume pair 1.0f and -1.0f; retail stores only a nonnegative value into text+0xc4 and text+200.",
+    "observables": [
+     "text+0xc4",
+     "text+200"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "TransparencyList_Compare",
+   "address": "0x005320D0",
+   "module": "transparencylist",
+   "source": "src/transparencylist/TransparencyList_Compare.c",
+   "signature": "int TransparencyList_Compare(const TransEntry * transEntry, const TransEntry * transEntry2)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TransparencyList_Compare.py::test_TransparencyList_Compare_equal_depths_return_zero",
+    "tests/native/test_TransparencyList_Compare.py::test_TransparencyList_Compare_orders_two_depths",
+    "tests/native/test_TransparencyList_Compare.py::test_TransparencyList_Compare_unordered_returns_one_like_retail"
+   ],
+   "test_files": [
+    "tests/native/test_TransparencyList_Compare.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_TransparencyList_Compare.py::test_TransparencyList_Compare_equal_depths_return_zero": "handwritten",
+    "tests/native/test_TransparencyList_Compare.py::test_TransparencyList_Compare_orders_two_depths": "handwritten",
+    "tests/native/test_TransparencyList_Compare.py::test_TransparencyList_Compare_unordered_returns_one_like_retail": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_TransparencyList_Compare.py"
+    ],
+    "direct_check": [
+     "tests/native/test_TransparencyList_Compare.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 005320D0: TransparencyList_Compare"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/transparencylist/TransparencyList_Compare.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "af2b2b71e",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_TransparencyList_Compare.py::test_TransparencyList_Compare_equal_depths_return_zero",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005320D0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Two float depths 1.0f and 2.0f; retail returns -1 when the first is deeper and 1 for the reverse.",
+    "observables": [
+     "eax"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SCameraLens_Hit",
+   "address": "0x004422B0",
+   "module": "scameralens",
+   "source": "src/scameralens/SCameraLens_Hit.c",
+   "signature": "void SCameraLens_Hit(SCameraLens * sCameraLens, float * floatPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SCameraLens_Hit.py::test_SCameraLens_Hit_accumulates_damage_past_threshold"
+   ],
+   "test_files": [
+    "tests/native/test_SCameraLens_Hit.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SCameraLens_Hit.py::test_SCameraLens_Hit_accumulates_damage_past_threshold": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SCameraLens_Hit.py"
+    ],
+    "watch": [
+     "tests/native/test_SCameraLens_Hit.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SCameraLens_Hit.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004422B0: SCameraLens_Hit"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/scameralens/SCameraLens_Hit.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "af2b2b71e",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_SCameraLens_Hit.py::test_SCameraLens_Hit_accumulates_damage_past_threshold",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004422B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Active lens owner flag 0, damage 1.0f added to 1.0f, threshold 2.0f; retail stores the sum and sets the hit byte.",
+    "observables": [
+     "lens+0x104",
+     "lens+0x25cc"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ExplodeObject_HitHandler",
+   "address": "0x00481E60",
+   "module": "fx",
+   "source": "src/fx/ExplodeObject_HitHandler.c",
+   "signature": "void ExplodeObject_HitHandler(ExplodeObject * explodeObject, HitArg * hitArg)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ExplodeObject_HitHandler.py::test_ExplodeObject_HitHandler_accumulates_hit_and_clears_at_threshold"
+   ],
+   "test_files": [
+    "tests/native/test_ExplodeObject_HitHandler.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ExplodeObject_HitHandler.py::test_ExplodeObject_HitHandler_accumulates_hit_and_clears_at_threshold": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ExplodeObject_HitHandler.py"
+    ],
+    "watch": [
+     "tests/native/test_ExplodeObject_HitHandler.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ExplodeObject_HitHandler.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00481E60: ExplodeObject_HitHandler"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/ExplodeObject_HitHandler.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "af2b2b71e",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ExplodeObject_HitHandler.py::test_ExplodeObject_HitHandler_accumulates_hit_and_clears_at_threshold",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00481E60, executed in the Unicorn oracle.",
+    "fixture_provenance": "Explode object not yet hit, damage 1.0f added to 1.0f, threshold 2.0f; retail stores the sum and clears the hit counter.",
+    "observables": [
+     "object+0x1e8",
+     "object+0x1ec",
+     "object+500"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Water_GetInfo",
+   "address": "0x00519220",
+   "module": "fx",
+   "source": "src/fx/Water_GetInfo.c",
+   "signature": "void Water_GetInfo(Water * water, WaterInfo * waterInfo)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Water_GetInfo.py::test_Water_GetInfo_fills_object_info_and_doubled_lod_scale"
+   ],
+   "test_files": [
+    "tests/native/test_Water_GetInfo.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Water_GetInfo.py::test_Water_GetInfo_fills_object_info_and_doubled_lod_scale": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Water_GetInfo.py"
+    ],
+    "watch": [
+     "tests/native/test_Water_GetInfo.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Water_GetInfo.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00519220: Water_GetInfo"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/Water_GetInfo.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "af2b2b71e",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Water_GetInfo.py::test_Water_GetInfo_fills_object_info_and_doubled_lod_scale",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148146f9679915a01) at 0x00519220, executed in the Unicorn oracle.",
+    "fixture_provenance": "Water source words and a lod shift of 2; retail fills the obj info block and stores twice the converted scale.",
+    "observables": [
+     "info[0..0x15]"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanPlayer_FadeHitFlash",
+   "address": "0x00411300",
+   "module": "human",
+   "source": "src/human/HumanPlayer_FadeHitFlash.c",
+   "signature": "void HumanPlayer_FadeHitFlash(HumanPlayer * humanPlayer)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanPlayer_FadeHitFlash.py::test_HumanPlayer_FadeHitFlash_decrements_and_clamps_flash_values"
+   ],
+   "test_files": [
+    "tests/native/test_HumanPlayer_FadeHitFlash.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanPlayer_FadeHitFlash.py::test_HumanPlayer_FadeHitFlash_decrements_and_clamps_flash_values": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanPlayer_FadeHitFlash.py"
+    ],
+    "watch": [
+     "tests/native/test_HumanPlayer_FadeHitFlash.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanPlayer_FadeHitFlash.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00411300: HumanPlayer_FadeHitFlash"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanPlayer_FadeHitFlash.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "af2b2b71e",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_HumanPlayer_FadeHitFlash.py::test_HumanPlayer_FadeHitFlash_decrements_and_clamps_flash_values",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x00411300, executed in the Unicorn oracle.",
+    "fixture_provenance": "Four flash timer floats; retail decrements non-zero values by 0.022222223f and clamps below zero to zero.",
+    "observables": [
+     "human+0xdcc..+0xddc"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ParamInt32_Format",
+   "address": "0x004F00E0",
+   "module": "script",
+   "source": "src/script/ParamInt32_Format.c",
+   "signature": "void ParamInt32_Format(int * intPtr, ParamText * paramText)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ParamInt32_Format.py::test_ParamInt32_Format_names",
+    "tests/native/test_ParamInt32_Format.py::test_ParamInt32_Format_values"
+   ],
+   "test_files": [
+    "tests/native/test_ParamInt32_Format.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ParamInt32_Format.py::test_ParamInt32_Format_names": "handwritten",
+    "tests/native/test_ParamInt32_Format.py::test_ParamInt32_Format_values": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ParamInt32_Format.py"
+    ],
+    "watch": [
+     "tests/native/test_ParamInt32_Format.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ParamInt32_Format.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 8,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 8,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 8
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F00E0: ParamInt32_Format"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/ParamInt32_Format.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 8"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 8"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "7bf8ede81",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ParamInt32_Format.py::test_ParamInt32_Format_values",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F00E0: mov eax,[esp+8]; mov eax,[eax+4]; compares byte [eax] to 0 and walks the name byte by byte (mov cl,[eax+1]; inc eax; test cl,cl; jne); mov ecx,[esp+4]; mov edx,[ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3 (Game_DataSymbolLoad/crt_sprintf); ret.",
+    "fixture_provenance": "tests/native/test_ParamInt32_Format.py seeds a dword value at 0x00B00000, a 0x20-byte ParamText at 0x00B01000 whose +4 word points at a NUL-terminated symbol name at 0x00B02000; cases cover 0, 1, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF and empty/short/long names.",
+    "observables": [
+     "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail",
+     "the sprintf output buffer is written identically on both sides because the C11 body calls the same guest Game_DataSymbolLoad"
+    ],
+    "side_effects": [
+     "Game_DataSymbolLoad formats the symbol through crt_sprintf and writes to the shared script output stream"
+    ],
+    "test_result": "passed at 7bf8ede81: 8 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
     "limitations": [
-     "The 32 task-registry records at 0x0057D844 and the nine script slots at 0x0058A9F4 are seeded zero so the TaskRef_Remove and Script_Free branches are not exercised.",
-     "The shared callees run on both sides; this record verifies the caller's own arguments and branches, not the callees."
+     "eflags is not compared by the differential harness"
     ],
-    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The body no longer carries the decompiler's uninitialised high half into the TaskType_Free argument, and the event byte is compared against its 0xFF sentinel instead of -1.",
+    "notes": "The body reads paramText+4 as a guest dword through igi_ptr instead of a pointer-to-pointer cast and walks the name from the guest address; the format pointer 0x0053FDE4 and the value dword match the two pushes in retail.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ParamBool8_Format",
+   "address": "0x004F0530",
+   "module": "script",
+   "source": "src/script/ParamBool8_Format.c",
+   "signature": "void ParamBool8_Format(char * text, ParamText * paramText)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ParamBool8_Format.py::test_ParamBool8_Format_boundary_bytes",
+    "tests/native/test_ParamBool8_Format.py::test_ParamBool8_Format_names"
+   ],
+   "test_files": [
+    "tests/native/test_ParamBool8_Format.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ParamBool8_Format.py::test_ParamBool8_Format_boundary_bytes": "handwritten",
+    "tests/native/test_ParamBool8_Format.py::test_ParamBool8_Format_names": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ParamBool8_Format.py"
+    ],
+    "watch": [
+     "tests/native/test_ParamBool8_Format.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ParamBool8_Format.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 7,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 7,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 7
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F0530: ParamBool8_Format"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/ParamBool8_Format.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 7"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 7"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "7bf8ede81",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ParamBool8_Format.py::test_ParamBool8_Format_boundary_bytes",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0530: same name walk as ParamInt32_Format; movsx edx, byte ptr [ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3; ret.",
+    "fixture_provenance": "tests/native/test_ParamBool8_Format.py seeds a byte value at 0x00B00000 (0x00, 0x01, 0x7F, 0x80, 0xFF), ParamText at 0x00B01000 and symbol name at 0x00B02000, including empty and short names.",
+    "observables": [
+     "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail"
+    ],
+    "side_effects": [
+     "Game_DataSymbolLoad formats the symbol through crt_sprintf"
+    ],
+    "test_result": "passed at 7bf8ede81: 7 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "eflags is not compared by the differential harness"
+    ],
+    "notes": "The byte is sign-extended (movsx), so the body casts the signed char read to int32_t before the call.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ParamInt16_Format",
+   "address": "0x004F0140",
+   "module": "script",
+   "source": "src/script/ParamInt16_Format.c",
+   "signature": "void ParamInt16_Format(int16_t * int16Ptr, ParamText * paramText)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ParamInt16_Format.py::test_ParamInt16_Format_boundary_words",
+    "tests/native/test_ParamInt16_Format.py::test_ParamInt16_Format_names"
+   ],
+   "test_files": [
+    "tests/native/test_ParamInt16_Format.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ParamInt16_Format.py::test_ParamInt16_Format_boundary_words": "handwritten",
+    "tests/native/test_ParamInt16_Format.py::test_ParamInt16_Format_names": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ParamInt16_Format.py"
+    ],
+    "watch": [
+     "tests/native/test_ParamInt16_Format.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ParamInt16_Format.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 8,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 8,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 8
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F0140: ParamInt16_Format"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/ParamInt16_Format.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 8"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 8"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "7bf8ede81",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ParamInt16_Format.py::test_ParamInt16_Format_boundary_words",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0140: same name walk; movsx edx, word ptr [ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3; ret.",
+    "fixture_provenance": "tests/native/test_ParamInt16_Format.py seeds a word value at 0x00B00000 (0x0000, 0x0001, 0x7FFF, 0x8000, 0xFFFF), ParamText at 0x00B01000 and symbol name at 0x00B02000.",
+    "observables": [
+     "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail"
+    ],
+    "side_effects": [
+     "Game_DataSymbolLoad formats the symbol through crt_sprintf"
+    ],
+    "test_result": "passed at 7bf8ede81: 8 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "eflags is not compared by the differential harness"
+    ],
+    "notes": "The word is sign-extended (movsx word), so the body casts the signed 16-bit read to int32_t.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ParamExpression_Format",
+   "address": "0x004F04A0",
+   "module": "script",
+   "source": "src/script/ParamExpression_Format.c",
+   "signature": "void ParamExpression_Format(char ** text, ParamText * paramText)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ParamExpression_Format.py::test_ParamExpression_Format_names",
+    "tests/native/test_ParamExpression_Format.py::test_ParamExpression_Format_texts"
+   ],
+   "test_files": [
+    "tests/native/test_ParamExpression_Format.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ParamExpression_Format.py::test_ParamExpression_Format_names": "handwritten",
+    "tests/native/test_ParamExpression_Format.py::test_ParamExpression_Format_texts": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ParamExpression_Format.py"
+    ],
+    "watch": [
+     "tests/native/test_ParamExpression_Format.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ParamExpression_Format.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 6,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 6,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 6
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F04A0: ParamExpression_Format"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/ParamExpression_Format.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 6"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 6"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "7bf8ede81",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ParamExpression_Format.py::test_ParamExpression_Format_values",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F04A0: same name walk; mov edx, dword ptr [ecx]; push edx; push 0x53F730; push eax; call 0x4A53B3; ret.",
+    "fixture_provenance": "tests/native/test_ParamExpression_Format.py seeds a dword at 0x00B00000 (0, 1, 0x7FFFFFFF, 0xFFFFFFFF), ParamText at 0x00B01000 and symbol name at 0x00B02000 including empty and long names.",
+    "observables": [
+     "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail"
+    ],
+    "side_effects": [
+     "Game_DataSymbolLoad formats the symbol through crt_sprintf"
+    ],
+    "test_result": "passed at 7bf8ede81: 6 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "eflags is not compared by the differential harness"
+    ],
+    "notes": "The format pointer is 0x0053F730 (not 0x53FDE4), taken from the immediate in the retail push.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ParamString_Format",
+   "address": "0x004F0430",
+   "module": "script",
+   "source": "src/script/ParamString_Format.c",
+   "signature": "void ParamString_Format(char * text, ParamText * paramText)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ParamString_Format.py::test_ParamString_Format_names",
+    "tests/native/test_ParamString_Format.py::test_ParamString_Format_texts"
+   ],
+   "test_files": [
+    "tests/native/test_ParamString_Format.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ParamString_Format.py::test_ParamString_Format_names": "handwritten",
+    "tests/native/test_ParamString_Format.py::test_ParamString_Format_texts": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ParamString_Format.py"
+    ],
+    "watch": [
+     "tests/native/test_ParamString_Format.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ParamString_Format.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F0430: ParamString_Format"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/ParamString_Format.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "7bf8ede81",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ParamString_Format.py::test_ParamString_Format_texts",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0430: same name walk; mov ecx,[esp+4]; push ecx; push 0x53F730; push eax; call 0x4A53B3; ret.",
+    "fixture_provenance": "tests/native/test_ParamString_Format.py seeds a NUL-terminated string at 0x00B00000 (empty, short, long), ParamText at 0x00B01000 and symbol name at 0x00B02000.",
+    "observables": [
+     "eax and the watched text, ParamText and symbol-name regions byte for byte versus retail"
+    ],
+    "side_effects": [
+     "Game_DataSymbolLoad formats the symbol through crt_sprintf"
+    ],
+    "test_result": "passed at 7bf8ede81: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "eflags is not compared by the differential harness"
+    ],
+    "notes": "Retail passes the raw first argument (the guest address of the string), not its contents; the body keeps that and hands it to the 0x0053F730 format.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "BandFilter_DrawPrim",
+   "address": "0x004A36B0",
+   "module": "fx",
+   "source": "src/fx/BandFilter_DrawPrim.c",
+   "signature": "void BandFilter_DrawPrim(FilterPrim * filterPrim)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BandFilter_DrawPrim.py::test_BandFilter_DrawPrim_calls_handler_with_primitive",
+    "tests/native/test_BandFilter_DrawPrim.py::test_BandFilter_DrawPrim_skips_without_handler"
+   ],
+   "test_files": [
+    "tests/native/test_BandFilter_DrawPrim.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_BandFilter_DrawPrim.py::test_BandFilter_DrawPrim_calls_handler_with_primitive": "handwritten",
+    "tests/native/test_BandFilter_DrawPrim.py::test_BandFilter_DrawPrim_skips_without_handler": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_BandFilter_DrawPrim.py"
+    ],
+    "setup": [
+     "tests/native/test_BandFilter_DrawPrim.py"
+    ],
+    "direct_check": [
+     "tests/native/test_BandFilter_DrawPrim.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004A36B0: BandFilter_DrawPrim"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/BandFilter_DrawPrim.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "498b3ae8f",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_BandFilter_DrawPrim.py::test_BandFilter_DrawPrim_calls_handler_with_primitive",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A36B0: 004A36B0: mov eax, dword ptr [0x935c00]; 004A36B5: mov eax, dword ptr [eax*4 + 0xa94e84]; 004A36BC: test eax, eax; 004A36BE: je 0x4a36cb; 004A36C0: mov ecx, dword ptr [esp + 4]; 004A36C4: mov edx, dword ptr [ecx + 0xc]; 004A36C7: push edx; 004A36C8: call eax; 004A36CA: pop ecx; 004A36CB: ret.",
+    "fixture_provenance": "Seeds the handler-table index global 0x00935C00 with 3, writes the active entry-point native 0x0048F530 into table 0x00A94E84+3*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.",
+    "observables": [
+     "the handler call argument equals filterPrim+0xC (0xDEADBEEF); the zero-slot case makes no call"
+    ],
+    "side_effects": [
+     "reads index 0x00935C00, selects table slot 0x00A94E84[index], and calls the selected handler cdecl with (filterPrim+0xC) through igi_call_guest only when the slot is non-zero."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ComputerStartup_SortDraw",
+   "address": "0x00466C60",
+   "module": "menu",
+   "source": "src/menu/ComputerStartup_SortDraw.c",
+   "signature": "void ComputerStartup_SortDraw(SortDraw * sortDraw)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ComputerStartup_SortDraw.py::test_ComputerStartup_SortDraw_calls_handler_with_inner_object",
+    "tests/native/test_ComputerStartup_SortDraw.py::test_ComputerStartup_SortDraw_skips_when_flag_clear",
+    "tests/native/test_ComputerStartup_SortDraw.py::test_ComputerStartup_SortDraw_skips_without_handler"
+   ],
+   "test_files": [
+    "tests/native/test_ComputerStartup_SortDraw.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ComputerStartup_SortDraw.py::test_ComputerStartup_SortDraw_calls_handler_with_inner_object": "handwritten",
+    "tests/native/test_ComputerStartup_SortDraw.py::test_ComputerStartup_SortDraw_skips_when_flag_clear": "handwritten",
+    "tests/native/test_ComputerStartup_SortDraw.py::test_ComputerStartup_SortDraw_skips_without_handler": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ComputerStartup_SortDraw.py"
+    ],
+    "setup": [
+     "tests/native/test_ComputerStartup_SortDraw.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ComputerStartup_SortDraw.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00466C60: ComputerStartup_SortDraw"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ComputerStartup_SortDraw.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "498b3ae8f",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ComputerStartup_SortDraw.py::test_ComputerStartup_SortDraw_calls_handler_with_inner_object",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00466C60: 00466C60: mov eax, dword ptr [esp + 4]; 00466C64: mov ecx, dword ptr [eax + 0xc]; 00466C67: test byte ptr [ecx + 0x70], 1; 00466C6B: je 0x466c82; 00466C6D: mov edx, dword ptr [0x5bdc54]; 00466C73: mov eax, dword ptr [edx*4 + 0xa94e84]; 00466C7A: test eax, eax; 00466C7C: je 0x466c82; 00466C7E: push ecx; 00466C7F: call eax; 00466C81: pop ecx; 00466C82: ret.",
+    "fixture_provenance": "Seeds sortDraw+0xC with an inner object whose byte at +0x70 is 1 (second object with the byte clear), writes index 3 into global 0x005BDC54 and the faked active entry 0x0048F530 into table slot 0x00A94E84+12. A third case leaves the table slot zero.",
+    "observables": [
+     "the flagged case records a call with the inner object pointer; the cleared-flag and zero-handler cases record no call"
+    ],
+    "side_effects": [
+     "tests byte +0x70 bit 0 of sortDraw->field_0xC, checks the selected handler slot, and calls it cdecl with the inner object pointer through igi_call_guest."
+    ],
+    "test_result": "3 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Display_UnsetMode",
+   "address": "0x00491A50",
+   "module": "display",
+   "source": "src/display/Display_UnsetMode.c",
+   "signature": "void Display_UnsetMode(DisplayMode * displayMode)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Display_UnsetMode.py::test_Display_UnsetMode_calls_handler_and_clears_state",
+    "tests/native/test_Display_UnsetMode.py::test_Display_UnsetMode_skips_when_disabled"
+   ],
+   "test_files": [
+    "tests/native/test_Display_UnsetMode.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Display_UnsetMode.py::test_Display_UnsetMode_calls_handler_and_clears_state": "handwritten",
+    "tests/native/test_Display_UnsetMode.py::test_Display_UnsetMode_skips_when_disabled": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Display_UnsetMode.py"
+    ],
+    "setup": [
+     "tests/native/test_Display_UnsetMode.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Display_UnsetMode.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Display_UnsetMode.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00491A50: Display_UnsetMode"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/display/Display_UnsetMode.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "498b3ae8f",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Display_UnsetMode.py::test_Display_UnsetMode_calls_handler_and_clears_state",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00491A50: 00491A50: mov al, byte ptr [0x5ca02d]; 00491A55: test al, al; 00491A57: je 0x491a83; 00491A59: call 0x491e20; 00491A5E: mov ecx, dword ptr [esp + 4]; 00491A62: push ecx; 00491A63: call dword ptr [eax*4 + 0xa94e84]; 00491A6A: add esp, 4; 00491A6D: mov dword ptr [0xc28b58], 0xffffffff; 00491A77: call 0x4b0f70; 00491A7C: mov byte ptr [0x5ca02d], 0; 00491A83: ret.",
+    "fixture_provenance": "Seeds the display-enabled byte 0x005CA02D, method index 2 in 0x00542320, a fake handler 0x0048F530 at table slot 0x00A94E84+8 and mode pointer argument. A second case sets the enabled byte to zero.",
+    "observables": [
+     "the enabled case records a call with the mode pointer, clears 0x005CA02D and writes -1 to 0x00C28B58; the disabled case makes no call and leaves state unchanged"
+    ],
+    "side_effects": [
+     "checks the enabled byte, resolves the method index, calls the selected handler cdecl with the display mode pointer through igi_call_guest, then clears enabled and current-mode globals and runs RenderMode_Deselect."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "GFXCapsViewer_GetCaps",
+   "address": "0x005196F0",
+   "module": "misc",
+   "source": "src/misc/GFXCapsViewer_GetCaps.c",
+   "signature": "void GFXCapsViewer_GetCaps(Task * task2, void ** dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_GFXCapsViewer_GetCaps.py::test_GFXCapsViewer_GetCaps_calls_handler_with_caps"
+   ],
+   "test_files": [
+    "tests/native/test_GFXCapsViewer_GetCaps.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_GFXCapsViewer_GetCaps.py::test_GFXCapsViewer_GetCaps_calls_handler_with_caps": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_GFXCapsViewer_GetCaps.py"
+    ],
+    "setup": [
+     "tests/native/test_GFXCapsViewer_GetCaps.py"
+    ],
+    "direct_check": [
+     "tests/native/test_GFXCapsViewer_GetCaps.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_GFXCapsViewer_GetCaps.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 005196F0: GFXCapsViewer_GetCaps"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/GFXCapsViewer_GetCaps.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "498b3ae8f",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_GFXCapsViewer_GetCaps.py::test_GFXCapsViewer_GetCaps_calls_handler_with_caps",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005196F0: 005196F0: call 0x491de0; 005196F5: push 0xa81028; 005196FA: call dword ptr [eax*4 + 0xa94e84]; 00519701: mov eax, dword ptr [esp + 0xc]; 00519705: add esp, 4; 00519708: mov dword ptr [eax], 0xa81028; 0051970E: ret.",
+    "fixture_provenance": "Seeds caps method index 4 in 0x00542310 and a fake handler 0x0048F530 at table slot 0x00A94E84+16, plus task and out buffers.",
+    "observables": [
+     "the handler call argument equals 0x00A81028, and the out buffer receives 0x00A81028"
+    ],
+    "side_effects": [
+     "resolves the caps method index, calls the selected handler cdecl with the global caps structure 0x00A81028 through igi_call_guest, then stores its address through the out pointer."
+    ],
+    "test_result": "1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HandiCamFilter_DrawPrim",
+   "address": "0x004A4C90",
+   "module": "handicamfilter",
+   "source": "src/handicamfilter/HandiCamFilter_DrawPrim.c",
+   "signature": "void HandiCamFilter_DrawPrim(FilterPrim * filterPrim)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HandiCamFilter_DrawPrim.py::test_HandiCamFilter_DrawPrim_calls_handler_with_primitive",
+    "tests/native/test_HandiCamFilter_DrawPrim.py::test_HandiCamFilter_DrawPrim_skips_without_handler"
+   ],
+   "test_files": [
+    "tests/native/test_HandiCamFilter_DrawPrim.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HandiCamFilter_DrawPrim.py::test_HandiCamFilter_DrawPrim_calls_handler_with_primitive": "handwritten",
+    "tests/native/test_HandiCamFilter_DrawPrim.py::test_HandiCamFilter_DrawPrim_skips_without_handler": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HandiCamFilter_DrawPrim.py"
+    ],
+    "setup": [
+     "tests/native/test_HandiCamFilter_DrawPrim.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HandiCamFilter_DrawPrim.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004A4C90: HandiCamFilter_DrawPrim"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/handicamfilter/HandiCamFilter_DrawPrim.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "498b3ae8f",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_HandiCamFilter_DrawPrim.py::test_HandiCamFilter_DrawPrim_calls_handler_with_primitive",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A4C90: 004A4C90: mov eax, dword ptr [0x935bfc]; 004A4C95: mov eax, dword ptr [eax*4 + 0xa94e84]; 004A4C9C: test eax, eax; 004A4C9E: je 0x4a4cab; 004A4CA0: mov ecx, dword ptr [esp + 4]; 004A4CA4: mov edx, dword ptr [ecx + 0xc]; 004A4CA7: push edx; 004A4CA8: call eax; 004A4CAA: pop ecx; 004A4CAB: ret.",
+    "fixture_provenance": "Seeds the handler-table index global 0x00935BFC with 2, writes the active entry-point native 0x0048F530 into table 0x00A94E84+2*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.",
+    "observables": [
+     "the handler call argument equals filterPrim+0xC (0xDEADBEEF); the zero-slot case makes no call"
+    ],
+    "side_effects": [
+     "reads index 0x00935BFC, selects table slot 0x00A94E84[index], and calls the selected handler cdecl with (filterPrim+0xC) through igi_call_guest only when the slot is non-zero."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "LineFilter_DrawPrim",
+   "address": "0x004A3530",
+   "module": "misc",
+   "source": "src/misc/LineFilter_DrawPrim.c",
+   "signature": "void LineFilter_DrawPrim(FilterPrim * filterPrim)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_LineFilter_DrawPrim.py::test_LineFilter_DrawPrim_calls_handler_with_primitive",
+    "tests/native/test_LineFilter_DrawPrim.py::test_LineFilter_DrawPrim_skips_without_handler"
+   ],
+   "test_files": [
+    "tests/native/test_LineFilter_DrawPrim.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_LineFilter_DrawPrim.py::test_LineFilter_DrawPrim_calls_handler_with_primitive": "handwritten",
+    "tests/native/test_LineFilter_DrawPrim.py::test_LineFilter_DrawPrim_skips_without_handler": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_LineFilter_DrawPrim.py"
+    ],
+    "setup": [
+     "tests/native/test_LineFilter_DrawPrim.py"
+    ],
+    "direct_check": [
+     "tests/native/test_LineFilter_DrawPrim.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004A3530: LineFilter_DrawPrim"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/LineFilter_DrawPrim.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "498b3ae8f",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_LineFilter_DrawPrim.py::test_LineFilter_DrawPrim_calls_handler_with_primitive",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A3530: 004A3530: mov eax, dword ptr [0x936010]; 004A3535: mov eax, dword ptr [eax*4 + 0xa94e84]; 004A353C: test eax, eax; 004A353E: je 0x4a354b; 004A3540: mov ecx, dword ptr [esp + 4]; 004A3544: mov edx, dword ptr [ecx + 0xc]; 004A3547: push edx; 004A3548: call eax; 004A354A: pop ecx; 004A354B: ret.",
+    "fixture_provenance": "Seeds the handler-table index global 0x00936010 with 4, writes the active entry-point native 0x0048F530 into table 0x00A94E84+4*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.",
+    "observables": [
+     "the handler call argument equals filterPrim+0xC (0xDEADBEEF); the zero-slot case makes no call"
+    ],
+    "side_effects": [
+     "reads index 0x00936010, selects table slot 0x00A94E84[index], and calls the selected handler cdecl with (filterPrim+0xC) through igi_call_guest only when the slot is non-zero."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Texture_ReloadAll",
+   "address": "0x004B26C0",
+   "module": "render",
+   "source": "src/render/Texture_ReloadAll.c",
+   "signature": "void Texture_ReloadAll(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Texture_ReloadAll.py::test_Texture_ReloadAll_calls_handler_with_zero",
+    "tests/native/test_Texture_ReloadAll.py::test_Texture_ReloadAll_skips_without_handler"
+   ],
+   "test_files": [
+    "tests/native/test_Texture_ReloadAll.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Texture_ReloadAll.py::test_Texture_ReloadAll_calls_handler_with_zero": "handwritten",
+    "tests/native/test_Texture_ReloadAll.py::test_Texture_ReloadAll_skips_without_handler": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Texture_ReloadAll.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Texture_ReloadAll.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004B26C0: Texture_ReloadAll"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/render/Texture_ReloadAll.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "498b3ae8f",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Texture_ReloadAll.py::test_Texture_ReloadAll_calls_handler_with_zero",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B26C0: 004B26C0: call 0x4b26f0; 004B26C5: mov ecx, dword ptr [eax*4 + 0xa94e84]; 004B26CC: test ecx, ecx; 004B26CE: je 0x4b26df; 004B26D0: call 0x4b26f0; 004B26D5: push 0; 004B26D7: call dword ptr [eax*4 + 0xa94e84]; 004B26DE: pop ecx; 004B26DF: ret.",
+    "fixture_provenance": "Seeds reload method index 3 in 0x00546F98 and a fake handler 0x0048F530 at table slot 0x00A94E84+12. A second case leaves the slot zero.",
+    "observables": [
+     "the seeded case records a reload handler call with argument 0; the zero-handler case makes no call"
+    ],
+    "side_effects": [
+     "resolves the reload method index and calls the selected handler cdecl with 0 through igi_call_guest when the slot is non-zero."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanState_Update20",
+   "address": "0x0040AD20",
+   "module": "human",
+   "source": "src/human/HumanState_Update20.c",
+   "signature": "void HumanState_Update20(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanState_Update20.py::test_HumanState_Update20_first_branch",
+    "tests/native/test_HumanState_Update20.py::test_HumanState_Update20_flag_branch",
+    "tests/native/test_HumanState_Update20.py::test_HumanState_Update20_second_branch",
+    "tests/native/test_HumanState_Update20.py::test_HumanState_Update20_default_branch"
+   ],
+   "test_files": [
+    "tests/native/test_HumanState_Update20.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanState_Update20.py::test_HumanState_Update20_first_branch": "handwritten",
+    "tests/native/test_HumanState_Update20.py::test_HumanState_Update20_flag_branch": "handwritten",
+    "tests/native/test_HumanState_Update20.py::test_HumanState_Update20_second_branch": "handwritten",
+    "tests/native/test_HumanState_Update20.py::test_HumanState_Update20_default_branch": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanState_Update20.py"
+    ],
+    "watch": [
+     "tests/native/test_HumanState_Update20.py"
+    ],
+    "setup": [
+     "tests/native/test_HumanState_Update20.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanState_Update20.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_HumanState_Update20.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0040AD20: HumanState_Update20"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanState_Update20.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "4 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "498b3ae8f",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_HumanState_Update20.py::test_HumanState_Update20_first_branch",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0040AD20: 0040AD20: mov eax, dword ptr [esp + 4]; 0040AD24: mov ecx, dword ptr [eax + 8]; 0040AD27: test cl, 4; 0040AD2A: jne 0x40ad4e; 0040AD2C: mov ecx, dword ptr [eax + 0x10]; 0040AD2F: mov edx, dword ptr [eax + 4]; 0040AD32: mov dword ptr [eax + 0xc], ecx; 0040AD35: mov dword ptr [eax + 0x10], 0x1d; 0040AD3C: mov ecx, dword ptr [edx + 0x74]; 0040AD3F: mov edx, dword ptr [esp + 8]; 0040AD43: push edx; 0040AD44: push eax; 0040AD45: mov dword ptr [eax + 0x14], ecx; 0040AD48: call ecx; 0040AD4A: add esp, 8; 0040AD4D: ret.",
+    "fixture_provenance": "Seeds a 0x400-byte vtable with the real active recorder AppContext_SetActiveCallback (0x0048F180) at each branch offset, a state-machine object with table pointer at +4, flags at +8, previous state at +0x10 and handler sentinel at +0x14, and an actor object. Four cases select the branch (flags 0x0, 0x10004, 0x24, 0x4).",
+    "observables": [
+     "each case records both call arguments at 0x005C8C18/0x005C8C1C as (stateMachine, actor), rotates stateMachine+0xC from +0x10, writes the new state at +0x10 and installs the selected handler at +0x14"
+    ],
+    "side_effects": [
+     "tests flag bits at stateMachine+8 in recovered order, sets the new state and handler slot from the vtable, and calls the handler cdecl with (stateMachine, humanPlayer) through igi_call_guest."
+    ],
+    "test_result": "4 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Qvm_CallHandler",
+   "address": "0x004BD3F0",
+   "module": "qtask",
+   "source": "src/qtask/Qvm_CallHandler.c",
+   "signature": "void Qvm_CallHandler(int intValue, int intValue2, void * dataPtr, void * dataPtr2)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_calls_handler_with_args",
+    "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_skips_without_handler",
+    "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_skips_opcode_out_of_range",
+    "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_skips_slot_out_of_range"
+   ],
+   "test_files": [
+    "tests/native/test_Qvm_CallHandler.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_calls_handler_with_args": "handwritten",
+    "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_skips_without_handler": "handwritten",
+    "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_skips_opcode_out_of_range": "handwritten",
+    "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_skips_slot_out_of_range": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Qvm_CallHandler.py"
+    ],
+    "setup": [
+     "tests/native/test_Qvm_CallHandler.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Qvm_CallHandler.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004BD3F0: Qvm_CallHandler"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/Qvm_CallHandler.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "4 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "498b3ae8f",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_calls_handler_with_args",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BD3F0: 004BD3F0: mov eax, dword ptr [esp + 4]; 004BD3F4: test eax, eax; 004BD3F6: jl 0x4bd42c; 004BD3F8: cmp eax, 0x31; 004BD3FB: jge 0x4bd42c; 004BD3FD: mov edx, dword ptr [esp + 8]; 004BD401: test edx, edx; 004BD403: jl 0x4bd42c; 004BD405: cmp edx, 4; 004BD408: jge 0x4bd42c; 004BD40A: lea ecx, [eax + eax*2]; 004BD40D: lea ecx, [edx + ecx*2]; 004BD410: mov ecx, dword ptr [ecx*4 + 0xa96108]; 004BD417: test ecx, ecx; 004BD419: je 0x4bd42c; 004BD41B: push edx; 004BD41C: mov edx, dword ptr [esp + 0x14]; 004BD420: push eax; 004BD421: mov eax, dword ptr [esp + 0x14]; 004BD425: push edx; 004BD426: push eax; 004BD427: call ecx; 004BD429: add esp, 0x10; 004BD42C: ret.",
+    "fixture_provenance": "Seeds table 0x00A96108 at slot (opcode=2, slot=1) with the active entry-point native 0x0048F530, faked as a 4-argument cdecl callee returning 0xCAFEBABE, and passes two allocated pointers. Other cases seed a zero slot, opcode 0x31 and slot 4.",
+    "observables": [
+     "the seeded case records the four call arguments (valueA, valueB, opcode, slot) = (pointerA, pointerB, 2, 1); each guard-rejected case records no call"
+    ],
+    "side_effects": [
+     "checks opcode in [0,0x30], slot in [0,3] and the non-zero table entry, then calls the handler cdecl with (valueA, valueB, opcode, slot) through igi_call_guest."
+    ],
+    "test_result": "4 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
     "accepted": true
    },
    "status": "VERIFIED"

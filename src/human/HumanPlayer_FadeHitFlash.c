@@ -17,21 +17,19 @@
 
 void HumanPlayer_FadeHitFlash(HumanPlayer * humanPlayer)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
-  float floatValue1;
-  float * floatPtr2;
+  rt_native_method_enter(0x00411300u, "HumanPlayer_FadeHitFlash", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayer)))));
   int32_t intValue3;
-
-  intValue3 = 4;
-  floatPtr2 = (float *)(human + 0xdcc);
-  do {
-    if ((*floatPtr2 != 0.0) &&
-       (floatValue1 = *floatPtr2, *floatPtr2 = floatValue1 - 0.022222223, floatValue1 - 0.022222223 < 0.0)) {
-      *floatPtr2 = 0.0;
+  for (intValue3 = 0; intValue3 != 4; intValue3 = intValue3 + 1) {
+    uint32_t *entry = ((uint32_t *)igi_ptr((uintptr_t)((human + 0xdcc + intValue3 * 4))));
+    if (igi_bits_float(*entry) != 0.0) {
+      uint32_t updated = igi_float_bits(igi_bits_float(*entry) - igi_bits_float(0x3cb60b61u));
+      *entry = updated;
+      if (igi_bits_float(updated) < 0.0) {
+        *entry = 0;
+      }
     }
-    floatPtr2 = floatPtr2 + 1;
-    intValue3 = intValue3 + -1;
-  } while (intValue3 != 0);
+  }
   return;
 
 }
