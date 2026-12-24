@@ -113,3 +113,5 @@
 0x004EF7F0 ParamQTaskNote_Copy src/script/ParamQTaskNote_Copy.c
 0x004E3F80 SplineObjSegment_Delete src/anim/SplineObjSegment_Delete.c
 0x00530740 Lzss_Decompress src/lzss/Lzss_Decompress.c
+0x00401A70 TaskType_Find src/qtask/TaskType_Find.c
+0x004F1340 VarString_Free src/varstring/VarString_Free.c

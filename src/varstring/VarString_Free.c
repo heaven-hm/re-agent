@@ -17,30 +17,31 @@
 
 void VarString_Free(VarString * varString)
 {
+  rt_native_method_enter(0x004F1340u, "VarString_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(varString)));
   int32_t * vector = (int32_t *)igi_ptr((uintptr_t)(varString));
   int32_t * ptrVal1;
   int32_t intValue2;
 
   intValue2 = 0;
   if (0 < vector[0x13]) {
-    ptrVal1 = vector + 3;
+    ptrVal1 = (int32_t *)igi_ptr((uintptr_t)(vector + 3));
     do {
-      TaskRef_Remove((Task **)(uintptr_t)(*ptrVal1));
+      TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*ptrVal1)))));
       intValue2 = intValue2 + 1;
       ptrVal1 = ptrVal1 + 1;
     } while (intValue2 < vector[0x13]);
   }
   vector[0x13] = 0;
   if (*vector != 0) {
-    Mem_Free((void *)(uintptr_t)(*vector));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((*vector)))));
     *vector = 0;
   }
   if (vector[1] != 0) {
-    Mem_Free((void *)(uintptr_t)(vector[1]));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((vector[1])))));
     vector[1] = 0;
   }
   if (vector[2] != 0) {
-    Expr_Free((Expr *)(uintptr_t)(vector[2]));
+    Expr_Free(((Expr *)igi_ptr((uintptr_t)((vector[2])))));
     vector[2] = 0;
   }
   return;
