@@ -459,6 +459,29 @@
    "test_node": "tests/native/test_AIDetection_AddMaskType.py::test_AIDetection_AddMaskType_uses_the_first_free_slot",
    "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native."
   },
+  "AIDetection_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_AIDetection_Init.py pre-fills the sixteen sentinel words at 0x005C8AC4 with 0xA5, supplies the heap import stubs so the oracle's allocator answers, calls with no arguments and asserts the 0x01810181 sentinels.",
+   "limitations": [
+    "One call is swept with default (zeroed) surrounding state."
+   ],
+   "notes": "",
+   "observables": [
+    "the sixteen sentinel words at 0x005C8AC4 versus retail",
+    "every page the callees touch, compared by the harness's effect check"
+   ],
+   "oracle_provenance": "The handler clears three detection counters, creates the 0xc0-byte detection QTask list at 0x005C8AC0, fills sixteen 0x01810181 sentinels from 0x005C8AC4 and allocates three events. 00489560 push edi; 00489561 push 0xc0; 00489566 mov dword ptr [0x5c8b0c], 0; 00489570 mov dword ptr [0x5c8b10], 0; 0048957a mov dword ptr [0x5c8b14], 0; 00489584 call 0x4c1800; 00489589 mov dword ptr [0x5c8ac0], eax; 0048958e mov ecx, 0x10; 00489593 mov eax, 0x1810181; 00489598 mov edi, 0x5c8ac4; 0048959d rep stosd dword ptr es:[edi], eax; 0048959f push 0; 004895a1 call 0x4017c0; 004895a6 push 0; 004895a8 mov byte ptr [0x54127c], al; 004895ad call 0x4017c0; 004895b2 push 0; 004895b4 mov byte ptr [0x54127d], al; 004895b9 call 0x4017c0",
+   "retail_disassembly_inspected": true,
+   "review_commit": "408c8bbda",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "QTaskList_New and TaskEvent_Alloc run on the same guest memory as retail"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AIDetection_Init.py::test_AIDetection_Init_seeds_the_detection_table",
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+  },
   "AIDetection_Remove": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_AIDetection_Remove.py::test_AIDetection_Remove seeds the 0x005C8AC0 global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",

@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 780 |
-| - oracle bucket | 780 |
+| VERIFIED (total) | 781 |
+| - oracle bucket | 781 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 780 |
+| VERIFIED | 781 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9400,6 +9400,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Synthetic stacks; the qvm interpreter that consumes the pushed value is not exercised.
 - Notes: The decompiled body converted the float numerically; retail keeps it on ST(0) and stores the pattern with fstp.
 
+### `AIDetection_Init` @ `0x00489560`
+
+- Source: `src/ai/AIDetection_Init.c`
+- Test: `tests/native/test_AIDetection_Init.py::test_AIDetection_Init_seeds_the_detection_table`
+- Oracle provenance: The handler clears three detection counters, creates the 0xc0-byte detection QTask list at 0x005C8AC0, fills sixteen 0x01810181 sentinels from 0x005C8AC4 and allocates three events. 00489560 push edi; 00489561 push 0xc0; 00489566 mov dword ptr [0x5c8b0c], 0; 00489570 mov dword ptr [0x5c8b10], 0; 0048957a mov dword ptr [0x5c8b14], 0; 00489584 call 0x4c1800; 00489589 mov dword ptr [0x5c8ac0], eax; 0048958e mov ecx, 0x10; 00489593 mov eax, 0x1810181; 00489598 mov edi, 0x5c8ac4; 0048959d rep stosd dword ptr es:[edi], eax; 0048959f push 0; 004895a1 call 0x4017c0; 004895a6 push 0; 004895a8 mov byte ptr [0x54127c], al; 004895ad call 0x4017c0; 004895b2 push 0; 004895b4 mov byte ptr [0x54127d], al; 004895b9 call 0x4017c0
+- Fixture provenance: tests/native/test_AIDetection_Init.py pre-fills the sixteen sentinel words at 0x005C8AC4 with 0xA5, supplies the heap import stubs so the oracle's allocator answers, calls with no arguments and asserts the 0x01810181 sentinels.
+- Observables compared: the sixteen sentinel words at 0x005C8AC4 versus retail, every page the callees touch, compared by the harness's effect check
+- Side effects: QTaskList_New and TaskEvent_Alloc run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with default (zeroed) surrounding state.
+- Notes: 
+
 ### `Particle2D_GetLight` @ `0x004FD4E0`
 
 - Source: `src/fx/Particle2D_GetLight.c`
@@ -9538,7 +9550,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2183 retail-evidenced functions; only the entries
+1. Manually inspect the 2184 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
