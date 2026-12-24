@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 765 |
-| - oracle bucket | 765 |
+| VERIFIED (total) | 767 |
+| - oracle bucket | 767 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 765 |
+| VERIFIED | 767 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9256,6 +9256,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One call is swept with a single seeded block.
 - Notes: 
 
+### `Door_FindNearest` @ `0x00446470`
+
+- Source: `src/world/Door_FindNearest.c`
+- Test: `tests/native/test_Door_FindNearest.py::test_Door_FindNearest_updates_query_when_inside_radius`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00446470, executed in the Unicorn oracle.
+- Fixture provenance: A query point within the seeded radius of the door.
+- Observables compared: query distance and nearest pointer
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Text_GetRect` @ `0x004B6F90`
+
+- Source: `src/menu/Text_GetRect.c`
+- Test: `tests/native/test_Text_GetRect.py::test_Text_GetRect_returns_rounded_text_rect`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B6F90, executed in the Unicorn oracle.
+- Fixture provenance: A text item with fractional coordinates, a one-frame grid width, and a sprite height.
+- Observables compared: rect x, y, width, height
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9358,7 +9382,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2168 retail-evidenced functions; only the entries
+1. Manually inspect the 2170 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
