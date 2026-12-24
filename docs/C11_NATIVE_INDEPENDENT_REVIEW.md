@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 168 |
-| - oracle bucket | 168 |
+| VERIFIED (total) | 169 |
+| - oracle bucket | 169 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 168 |
+| VERIFIED | 169 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -2092,6 +2092,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The sweep covers a one-hop and a two-hop chain ending at a null link; a cyclic tree is not compared.
 - Notes: Narrow signed word read `movsx eax, word [esp+8]` recorded in tools/narrow_param_verified.txt.
 
+### `StatusScreen_GetActionSprites` @ `0x004871B0`
+
+- Source: `src/menu/StatusScreen_GetActionSprites.c`
+- Test: `tests/native/test_StatusScreen_GetActionSprites.py::test_StatusScreen_GetActionSprites_returns_the_table_address`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004871B0: 004871B0: b84c8a5c00 mov eax, 0x5c8a4c | 004871B5: c3 ret.
+- Fixture provenance: tests/native/test_StatusScreen_GetActionSprites.py seeds the first dword of the table at 0x005C8A4C with 0x11223344, watches the four bytes, and compares eax and the watched table against the oracle; the test asserts eax is the table address and the table is untouched.
+- Observables compared: eax (the table address 0x005C8A4C) against retail, the watched 4-byte table entry after the call, byte for byte against retail
+- Side effects: N, o, n, e, :,  , t, h, e,  , f, u, n, c, t, i, o, n,  , r, e, a, d, s,  , n, o,  , s, t, a, t, e,  , a, n, d,  , w, r, i, t, e, s,  , n, o, t, h, i, n, g, .
+- Test result: One dedicated differential case passes against the retail oracle (h.check IDENTICAL); golden vector recorded for the same case.
+- Limitations: The function is a constant-address return, so the whole body is one instruction plus the ret; there is no branch or second path to sweep.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24): the manual entry names the lane that read the retail bytes and the body, not an AGENTS.md section 11 independent review.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -2194,7 +2206,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1571 retail-evidenced functions; only the entries
+1. Manually inspect the 1572 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

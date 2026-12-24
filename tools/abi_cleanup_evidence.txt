@@ -100,3 +100,4 @@ Task_FindNext	0x00401C40	cdecl	c3 at 0x00401C71 -- `ret` with no immediate, call
 Task_FindPrev	0x00401C80	cdecl	c3 at 0x00401CB7 -- `ret` with no immediate, caller pops the arguments
 TaskType_IsA	0x00401CF0	cdecl	c3 at 0x00401D1D -- `ret` with no immediate, caller pops the arguments
 TextWin_SetVisible	0x004E7830	cdecl	c3 at 0x004E783C -- `ret` with no immediate, caller pops the arguments
+StatusScreen_GetActionSprites	0x004871B0	cdecl	c3 at 0x004871B5 -- `ret` with no immediate, caller pops the arguments

@@ -109,6 +109,7 @@ SOUND_FINDS = [
 # state its table scan needs seeded (a free slot, a matching type, a terminal chain).
 NARROW_PARAM_NAMES = [
     "AITarget_Remove",
+    "StatusScreen_GetActionSprites",
     "Graph_SetNodeSize",
     "TaskEvent_Set",
     "TaskEvent_Set2",
@@ -347,3 +348,8 @@ def test_ai_target_remove_guest_parity(emu: Emu) -> None:
     emu.u32(target + 0x94, 0x22)
     emu.u32(human + 0x14, 7)
     _assert_guest_identical(emu, "AITarget_Remove", [target, human, 1])
+
+
+def test_status_screen_get_action_sprites_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    _assert_guest_identical(emu, "StatusScreen_GetActionSprites", [])
