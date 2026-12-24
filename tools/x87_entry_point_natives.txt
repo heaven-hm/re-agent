@@ -1,0 +1,40 @@
+# Entry-point natives whose x87 use is proven per instruction, but which can never join
+# `tools/x87_verified_functions.txt`.
+#
+# The `abi` stage refuses `uses-x87` outright, because the project's x87 model is
+# per-instruction: it proves the semantics of the forms a body executes, not a complete
+# 80-bit precision or tag/exception model (docs/X87_SUPPORT.md). The differential ledger
+# beside this file is the way past that refusal, and it requires an igi1-versus-oracle
+# comparison of the body -- which a process entry point cannot have, because no caller
+# invokes it and no fixture can reproduce the loader's initial state.
+#
+# So this register states three *different* things, and never one of them alone:
+#
+#   * `x87_forms`      -- exactly which x87 instructions the body executes, by address. The
+#                         bridge compares this against its own decoding and refuses a row
+#                         that omits an instruction or claims one that is not there.
+#   * `uncompared`     -- the x87 columns this row does NOT compare, each with its reason.
+#                         A column marked uncompared without a reason is a blank, not
+#                         evidence, and the register refuses it. All six columns must be
+#                         accounted for.
+#   * `unblock_condition` -- the one thing that removes the row. Nothing leaves this
+#                         register by being listed for long enough.
+#
+# `stack_facts` and `unproven_callees` record the measured analysis the row rests on
+# (tools/recomp/x87_matrix.py, tools/recomp/gen.py:fpu_flow) and are re-derived by
+# tests/test_x87_entry_point_register.py, so a row whose numbers drift fails the suite.
+#
+# The status is at most ENTRY_POINT_BLOCKED. A row here is never VERIFIED: transcription
+# plus per-instruction evidence is not an end-to-end comparison of our body against
+# retail (AGENTS.md section 6), and the register must not become a softer word for it.
+#
+# Columns, tab-separated, all nine mandatory:
+#
+#   <address> <Symbol> <source> <status> <x87_forms> <stack_facts> <unproven_callees>
+#   <uncompared> <unblock_condition>
+#
+# A row is stale the moment the `abi` stage stops deciding that address at `uses-x87`
+# (the body changed, the function is no longer parsed, or an earlier stage now rejects
+# it): the bridge fails the build and names the row rather than leaving a standing
+# allowance for a reason that is no longer true.
+0x0048F530	AppMain_WinMain	src/core/AppMain_WinMain.c	ENTRY_POINT_BLOCKED	fld@0x0048F7F5;fistp@0x0048F7F9	fsumm=0;conflict=false;dynamic=false;depth_before_fld=0;depth_before_fistp=1 -- the two instructions are the FPU rounding self-check: retail narrows to truncation through call 0x00498460, loads float -1.75, and stores it back with the current rounding mode.	20 unproven call sites, none of them x87: 8 indirect (call [reg], no static target) and 12 direct into 8 callees that contain zero x87 instructions of their own (AppContext_SetActive, AppMain_ParseCmdLineArgs, DirectX_GetVersion, Game_DataSymbolLoad, Crt_ProcessExit, Game_Start, Game_Update, Error_Show). fpu_proven is false by propagation through the call graph, not by anything this body or its direct callees execute; the two call 0x00498460 sites are proven, delta 0.	control_word=the control word retail writes while the pair runs (0xC00, truncation) is produced by the recovered 0x00498460 native, but no differential drives this body to compare the word itself; status_word=the status word after fistp is read by nobody in the body and is not observed by any fixture, so it is unmeasured rather than equal; top=the x87 tag/TOP after the pair returns to depth 0 by static analysis, and no runtime report confirms the live value at the entry point's exit; precision=retail's precision control is whatever the loader left in the word, so the body inherits state this measurement never sets; rounding=the rounding mode is inherited too -- the check observes the value -1.75 under the inherited mode, and no fixture compares the mode before and after; exception_flags=the precision and invalid-operation flags the pair may raise are not compared, because the entry point cannot be seeded to a known flag state and then read back.	The row goes when the x87 columns become comparable for this body: a fixture that drives the setup path under a fake USER32 with a guest-visible FPU state, seeds control word, status word and TOP, runs the body from loader-equivalent state and compares all six x87 columns against the retail x86. Until that exists the register keeps this row and the evidence record stays ENTRY_POINT_BLOCKED.

@@ -160,9 +160,13 @@ def test_the_strict_native_status_record_describes_a_refused_frontier() -> None:
         assert record["blocking_stage"] and record["blocking_reason"]
         assert record["blocking_evidence"], "a blocker without its instruction evidence is a claim"
         assert record["cleared_when"], "a blocker with no clearing condition is a permanent excuse"
-        assert int(record["c11_calls_measured"]) == 0, (
-            "NOT ACHIEVED with calls executed: move the record, do not leave the two disagreeing"
-        )
+        # A NOT ACHIEVED record may carry executed C11 calls: the entry point runs and the boot
+        # stops at the next unregistered native. What must not drift is the arithmetic of the
+        # claim, so the count is a measured integer and the refusal the record quotes is about
+        # the frontier it names -- the boot test then proves the count against stderr.
+        assert int(record["c11_calls_measured"]) >= 0
+        assert record["frontier_symbol"] in record["refusal_text"]
+        assert record["frontier_address"].replace("0x", "") in record["refusal_text"]
     # The record must agree with the build's own rejection list, or it is describing a tree
     # that no longer exists.
     rejections = ROOT / "build" / "gen" / "src_native_rejections.json"
@@ -192,10 +196,11 @@ def test_the_strict_native_status_record_describes_a_refused_frontier() -> None:
 def test_native_mode_boot_terminates_with_diagnostic(tmp_path: Path) -> None:
     """A real headless boot stops at the blocker `tools/strict_native_status.txt` names.
 
-    Strict-native boot is **not achieved** in this tree: the entry point is refused by the
-    bridge at `abi`/`uses-x87` and native mode executes zero C11 calls. This test asserts the
-    measurement, not the ambition -- every expectation comes from the record, so the record
-    and the build cannot drift apart without the gate failing.
+    Strict-native boot is **not achieved** in this tree. Since the entry-point x87 register
+    landed, the entry point is no longer refused by the bridge: it runs as C11 and the boot
+    stops at the next unregistered native, which is the frontier the record names. This test
+    asserts the measurement, not the ambition -- every expectation comes from the record, so
+    the record and the build cannot drift apart without the gate failing.
     """
     record = read_strict_native_status()
     exe = find_retail_exe()
