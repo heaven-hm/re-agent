@@ -1211,6 +1211,561 @@ def test_world_helpers(h) -> None:
 
 
 # ---------------------------------------------------------------------------
+# scenario entries for the verified natives that the release gate reported
+# missing from this file (see the `igire-style entry` gate check)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("name,global_address", [
+    ("AIGraph_GetEvent", 0x0054E83E),
+    ("ComputerObject_GetEvent0", 0x0053F582),
+    ("ComputerObject_GetEvent1", 0x0053F583),
+    ("ComputerObject_GetEvent2", 0x0053F584),
+    ("HumanAI_GetDoorSlot", 0x0053C923),
+    ("HumanAI_GetEvent3Slot", 0x0053C924),
+    ("HumanAI_GetEventSlot", 0x0053C922),
+    ("Human_GetEvent0", 0x0053F314),
+    ("Human_GetEvent1", 0x0053F315),
+])
+def test_event_slot_getters(h, name: str, global_address: int) -> None:
+    for slot in (0, 5, 0x7F):
+        result = h.check(name, mem={global_address: bytes([slot])}, watch={global_address: 1})
+        assert result.eax == slot, f"{name}: eax={result.eax:#x}, seeded slot {slot:#x}"
+        assert h.emu.read(global_address, 1) == bytes([slot]), f"{name}: the slot was rewritten"
+    result = h.check(name, mem={global_address: b"\xff"}, watch={global_address: 1})
+    allocated = h.emu.read(global_address, 1)
+    assert allocated != b"\xff", f"{name}: a free slot must allocate through TaskEvent_Alloc"
+    assert result.eax == allocated[0], f"{name}: eax={result.eax:#x}, stored {allocated[0]:#x}"
+
+
+def test_counter_object_get_events_cover_all_three_slots(h) -> None:
+    for name, slot_byte in (("ComputerObject_GetEvent0", 0x0053F582),
+                            ("ComputerObject_GetEvent1", 0x0053F583),
+                            ("ComputerObject_GetEvent2", 0x0053F584)):
+        result = h.check(name, mem={slot_byte: bytes([0x33])}, watch={slot_byte: 1})
+        assert result.eax == 0x33, f"{name} returned {result.eax:#x}"
+
+
+def test_ai_detection_add_mask_type_uses_the_first_free_slot(h) -> None:
+    table, entries, free = 0x005C8AC4, 32, 0x0181
+    for slot in (0, 2, 31):
+        values = [0x0001] * entries
+        values[slot] = free
+        mem = {table: b"".join(struct.pack("<H", v) for v in values)}
+        result = h.check("AIDetection_AddMaskType", [0x0777], mem=mem,
+                         watch={table: entries * 2})
+        assert result.eax == 1 << slot, f"slot {slot}: eax={result.eax:#x}"
+        stored = struct.unpack("<H", h.emu.read(table + slot * 2, 2))[0]
+        assert stored == 0x0777, f"slot {slot} holds {stored:#x}"
+
+
+def test_ai_target_remove_shifts_the_entry_out(h) -> None:
+    target, human = 0x00B00000, 0x00B00400
+
+    def state(count, entries, parallel, human_id):
+        blob = bytearray(0x200)
+        struct.pack_into("<i", blob, 0x128, count)
+        for index, value in enumerate(entries):
+            struct.pack_into("<i", blob, 0x10 + index * 4, value)
+        for index, value in enumerate(parallel):
+            struct.pack_into("<i", blob, 0x90 + index * 4, value)
+        hm = bytearray(0x40)
+        struct.pack_into("<i", hm, 0x14, human_id)
+        return {target: bytes(blob), human: bytes(hm)}
+
+    h.check("AITarget_Remove", [target, human, 1], mem=state(2, [7, 9], [0x11, 0x22], 7),
+            watch={target: 0x200, human: 0x40})
+    assert struct.unpack("<i", h.emu.read(target + 0x128, 4))[0] == 1
+    assert struct.unpack("<i", h.emu.read(target + 0x10, 4))[0] == 9
+    assert struct.unpack("<i", h.emu.read(target + 0x90, 4))[0] == 0x22
+    assert struct.unpack("<i", h.emu.read(target + 300, 4))[0] == 1
+
+    h.check("AITarget_Remove", [target, human, 1], mem=state(2, [7, 9], [0x11, 0x22], 8),
+            watch={target: 0x200, human: 0x40})
+    assert struct.unpack("<i", h.emu.read(target + 0x128, 4))[0] == 2
+
+
+def test_anim_scale_task_create_sets_the_task_fields(h) -> None:
+    def setup(e):
+        obj = e.alloc(0x20200)
+        e.write(obj, bytes(0x200))
+        e.write(obj + 0x200E0, bytes(0x100))
+        e.write(0x00A76C28, struct.pack("<III", 0, 0, 0x00A76C2C))
+        return (obj,)
+
+    res = h.check("AnimScaleTask_Create", setup=setup)
+    assert res.status == "IDENTICAL"
+
+
+def test_binocular_overlay_draw_handler_copies_global_state(h) -> None:
+    obj, glob = 0x00B00000, 0x00BCAAF8
+    res = h.check("BinocularOverlay_DrawHandler", [obj],
+                  mem={obj: bytes(0x100), glob: struct.pack("<10I", *range(1, 11))},
+                  watch={obj: 0x100, glob: 0x28}, fakes={0x00471480: (1, 0, 0)})
+    assert res.status == "IDENTICAL"
+
+
+def test_car_init_wheels_reads_the_model_flags(h) -> None:
+    car, model, data = 0x00B00000, 0x00B10000, 0x00B20000
+    car_blob = bytearray(0x800)
+    struct.pack_into("<I", car_blob, 0x1B4, model)
+    model_blob = bytearray(0x300)
+    struct.pack_into("<I", model_blob, 0x2D4, data)
+    data_blob = bytearray(0x300)
+    struct.pack_into("<i", data_blob, 0x118, 2)
+    for offset, value in ((0x260, 1), (0x11C, 1), (0x11D, 1), (0x130, 1), (0x131, 0)):
+        data_blob[offset] = value
+    res = h.check("Car_InitWheels", [car],
+                  mem={car: bytes(car_blob), model: bytes(model_blob), data: bytes(data_blob)},
+                  watch={car: 0x7A0, data: 0x300})
+    assert res.status == "IDENTICAL"
+
+
+def test_date_time_format_ms_writes_the_milliseconds(h) -> None:
+    marks: dict[str, int] = {}
+
+    def setup(e):
+        date_time = e.alloc(struct.pack("<8I", 2024, 12, 24, 9, 30, 15, 250, 0))
+        text = e.alloc(bytes(0x80))
+        marks["text"] = text
+        return [date_time, text]
+
+    result = h.check("DateTime_FormatMs", setup=setup)
+    assert result.eax > 0, "the formatted text is non-empty, so the returned length is positive"
+    assert b"250" in h.emu.read(marks["text"], 0x20), "the milliseconds field must be in the formatted text"
+
+
+def test_direct3d_render_unload_model_clears_the_model_buffer(h) -> None:
+    arg, mesh, data = 0x00B00000, 0x00B00100, 0x00B00200
+    mem = {arg: struct.pack("<I", mesh), mesh: bytes(0x40), data: bytes(0x80)}
+    mem[mesh + 0x20] = struct.pack("<I", 0)
+    mem[mesh + 0x24] = struct.pack("<I", data)
+    res = h.check("Direct3DRender_UnloadModel", [arg], mem=mem,
+                  watch={arg: 4, mesh: 0x40, data: 0x80})
+    assert res.status == "IDENTICAL"
+
+
+def test_graph_set_node_size_updates_or_fills_the_node_table(h) -> None:
+    # Graph_SetNodeSize has a declared watchdog trip owned by the gate; these
+    # cases are the dedicated fixture's own seeds, whose inputs terminate.
+    table, entry, free = 0x00A77228, 8, 0x0181
+
+    def table_bytes(types, sizes):
+        return b"".join(struct.pack("<hxxi", t, s) for t, s in zip(types, sizes))
+
+    mem = {table: table_bytes([5, free, 7, free], [10, 0, 30, 0])}
+    h.check("Graph_SetNodeSize", [5, 99], mem=mem, watch={table: 4 * entry})
+    assert struct.unpack("<i", h.emu.read(table + 4, 4))[0] == 99
+
+    mem = {table: table_bytes([5, free, 7, free], [10, 0, 30, 0])}
+    h.check("Graph_SetNodeSize", [42, 77], mem=mem, watch={table: 4 * entry})
+    type_word, size = struct.unpack("<hxxi", h.emu.read(table + entry, entry))
+    assert (type_word, size) == (42, 77)
+
+
+def test_grid_load_char_map_loads_a_four_byte_font_map(h) -> None:
+    from tests.fixtures.res_sprite import build_font_sprite
+    grid = h.alloc(bytes(0x200))
+
+    def setup(e):
+        fx = build_font_sprite(e)
+        blob = bytearray(0x120)
+        struct.pack_into("<I", blob, 0x10, 4)
+        struct.pack_into("<I", blob, 0x14, 1)
+        for i in range(4):
+            blob[0x24 + i * 0x10] = 65 + i
+        data = e.alloc(0x120)
+        e.write(data, bytes(blob))
+        return (data, fx["sprite"])
+
+    res = h.check("Grid_LoadCharMap", setup=setup, fakes={0x004B7630: (3, 0, grid)})
+    assert res.status == "IDENTICAL"
+
+
+def test_grid_print_writes_glyphs_and_updates_the_row(h) -> None:
+    def setup(e):
+        grid = e.alloc(0x200)
+        renderer = e.alloc(0x40)
+        glyph = e.alloc(0x200)
+        text = e.alloc(0x10)
+        sprite = e.alloc(0x40)
+        widths = e.alloc(0x10)
+        e.write(glyph, bytes(range(256)))
+        e.write(text, b"AB\0")
+        e.write(grid + 0, struct.pack("<I", 2))
+        e.write(grid + 4, struct.pack("<h", 8))
+        e.write(grid + 8, struct.pack("<I", renderer))
+        e.write(grid + 0xC, struct.pack("<I", widths))
+        e.write(renderer + 8, struct.pack("<I", sprite))
+        e.write(renderer + 0xC, struct.pack("<I", glyph))
+        return (grid, text, 2, 1)
+
+    res = h.check("Grid_Print", setup=setup)
+    assert res.status == "IDENTICAL"
+
+
+def test_hemicube_free_frees_thirteen_allocations(h) -> None:
+    from tests.fixtures.res_sprite import mem_block, link_mem_blocks
+    from tests.unicorn_oracle import HEAP_IMPORT_STUBS
+
+    def setup(e):
+        bases, users = [], []
+        for _ in range(13):
+            base, user = mem_block(e, 0x40)
+            bases.append(base)
+            users.append(user)
+        link_mem_blocks(e, bases)
+        handle = users[0]
+        for offset, user in zip([0x08, 0x1C, 0x30, 0x34, 0x0C, 0x10, 0x14, 0x18, 0x20, 0x24, 0x28, 0x2C],
+                                users[1:]):
+            e.write(handle + offset, struct.pack("<I", user))
+        return (handle,)
+
+    res = h.check("Hemicube_Free", setup=setup, fakes={0x004A6A50: (1, 0, 0)},
+                  import_stubs=HEAP_IMPORT_STUBS)
+    assert res.status == "IDENTICAL"
+
+
+def test_human_reset_damage_zeroes_the_seventeen_zones(h) -> None:
+    obj, zones = 0x00B00000, 0x00B10000
+    blob = bytearray(0x400)
+    struct.pack_into("<I", blob, 0x25C, zones)
+    zone_bytes = b"".join(struct.pack("<8I", 0, 0, 0x100 + i, 0, 0, 0, 0, 0) for i in range(17))
+    res = h.check("Human_ResetDamage", [obj], mem={obj: bytes(blob), zones: zone_bytes},
+                  watch={obj: 0x400, zones: len(zone_bytes)})
+    assert res.status == "IDENTICAL"
+
+
+def test_input_port_run_updates_the_device_state(h) -> None:
+    task = 0x00B00000
+    mem = {task: bytes(0x100), 0x00BC20A0: _dwords(1), 0x00BC20F0: bytes(0xB0),
+           0x00BC2150: bytes(0xB0)}
+    res = h.check("InputPort_Run", [task], mem=mem, watch={0x00A5EF9C: 4},
+                  fakes={0x00490230: (0, 0, 0), 0x0048FC20: (0, 0, 0),
+                         0x00509CF0: (0, 0, 0), 0x00507EC0: (2, 0, 0)})
+    assert res.status == "IDENTICAL"
+
+
+def test_level_clear_clears_every_level_task_slot(h) -> None:
+    res = h.check("Level_Clear", [], mem={0x00A758A4: _dwords(0)},
+                  watch={0x00A71890: 0x4000, 0x00A758A4: 4})
+    assert res.status == "IDENTICAL"
+
+
+def test_level_task_id_clear_and_set(h) -> None:
+    task, data, keys, map_ = 0x00B00000, 0x00B10000, 0x00B10100, 0x00B30000
+    slot = 0x00A71890 + 3 * 4
+    base = {
+        0x00567C3C: _dwords(keys), 0x00567C38: _dwords(data),
+        0x00567C48: _dwords(0x10),
+        task: bytes(0x18) + _dwords(5) + bytes(0x24),
+        data: bytes(0x40), keys: bytes(0x40), map_: bytes(0x40),
+    }
+
+    mem = {**base, 0x00567C40: _dwords(1), 0x00567C4C: _dwords((map_ - slot) & 0xFFFFFFFF),
+           slot: _dwords(task)}
+    res = h.check("Level_ClearTaskId", [3], mem=mem, watch={slot: 4, task + 0x18: 4})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(slot, 4))[0] == 0
+
+    mem = {**base, 0x00567C40: _dwords(0), 0x00567C4C: _dwords((map_ - data) & 0xFFFFFFFF),
+           slot: _dwords(0)}
+    res = h.check("Level_SetTaskId", [3, task], mem=mem,
+                  watch={slot: 4, task + 0x18: 4, data: 0x40, map_: 0x40})
+    assert res.status == "IDENTICAL"
+
+
+def test_lightmaps_free_frees_an_empty_lightmaps_object(h) -> None:
+    from tests.fixtures.res_sprite import mem_block, link_mem_blocks
+    from tests.unicorn_oracle import HEAP_IMPORT_STUBS
+
+    def setup(e):
+        base, user = mem_block(e, 0x80)
+        link_mem_blocks(e, [base])
+        return (user,)
+
+    res = h.check("Lightmaps_Free", setup=setup, fakes={0x004A6A50: (1, 0, 0)},
+                  import_stubs=HEAP_IMPORT_STUBS)
+    assert res.status == "IDENTICAL"
+
+
+def test_node_grid_stamp_adds_and_subtracts_the_stamp_value(h) -> None:
+    grid, stamps = 0x00B00000, 0x0053CA98
+
+    def stamp_bytes(first):
+        data = bytearray(12 * 25)
+        struct.pack_into("<iii", data, 0, *first)
+        return bytes(data)
+
+    def grid_bytes(cell_value=0):
+        data = bytearray(0x200)
+        struct.pack_into("<i", data, 0x14, 4)
+        struct.pack_into("<i", data, 0x18, 4)
+        struct.pack_into("<i", data, 0x20 + (1 + 20) * 4, cell_value)
+        return bytes(data)
+
+    h.check("NodeGrid_Stamp", [grid, 0, 0, 1],
+            mem={grid: grid_bytes(), stamps: stamp_bytes((1, 1, 100))}, watch={grid: 0x200})
+    assert struct.unpack("<i", h.emu.read(grid + 0x20 + 21 * 4, 4))[0] == 100
+
+    h.check("NodeGrid_Stamp", [grid, 0, 0, 0],
+            mem={grid: grid_bytes(150), stamps: stamp_bytes((1, 1, 100))}, watch={grid: 0x200})
+    assert struct.unpack("<i", h.emu.read(grid + 0x20 + 21 * 4, 4))[0] == 50
+
+
+def test_param_event_free_clears_the_indexed_byte(h) -> None:
+    table = 0x00A758C8
+    for index in (0, 5, 0xFF):
+        target = table + (index if index < 0x80 else index - 0x100)
+        h.check("ParamEvent_Free", [index], mem={target: b"\x01"}, watch={table - 0x100: 0x200})
+        assert h.emu.read(target, 1) == b"\x00", f"index {index:#x}: byte not cleared"
+
+
+def test_param_expression_parse_passes_the_expression_text(h) -> None:
+    def setup(e):
+        field = e.alloc(0x10)
+        text = e.alloc(0x10)
+        cursor = e.alloc(0x20)
+        args = e.alloc(0x20)
+        arr = e.alloc(0x10)
+        e.write(field, struct.pack("<I", text))
+        e.write(text, b"hello\0")
+        e.write(cursor, bytes(0x20))
+        e.write(cursor + 4, struct.pack("<I", args))
+        e.write(args, struct.pack("<II", 1, 0))
+        e.write(args + 8, struct.pack("<I", arr))
+        e.write(arr, struct.pack("<I", 0))
+        return (field, cursor)
+
+    res = h.check("ParamExpression_Parse", setup=setup)
+    assert res.status == "IDENTICAL"
+
+
+def test_param_qtask_note_copy_writes_the_note_text(h) -> None:
+    def setup(e):
+        task = e.alloc(0x40)
+        dst = e.alloc(0x10)
+        out = e.alloc(0x40)
+        e.write(dst, struct.pack("<I", out))
+        return (task, dst)
+
+    res = h.check("ParamQTaskNote_Copy", setup=setup, fakes={0x004F11A0: (1, 0, 0)})
+    assert res.status == "IDENTICAL"
+
+
+def test_qvm_op_push_s_pushes_a_short_string(h) -> None:
+    from tests.fixtures.qvm import qvm_with_stack
+
+    def setup(e):
+        qvm, stack, types = qvm_with_stack(e, sp=4, tsp=4, pc=0x10)
+        code = e.alloc(0x60)
+        blob = bytearray(0x60)
+        blob[0x10] = 7
+        blob[0x11:0x15] = b"abc\0"
+        e.write(code, bytes(blob))
+        e.write(qvm, _dwords(code))
+        return (qvm,)
+
+    res = h.check("Qvm_OpPushS", setup=setup)
+    assert res.status == "IDENTICAL"
+
+
+def test_scene_queue_clip_window_queues_the_primitive(h) -> None:
+    def setup(e):
+        prim = e.alloc(0x40)
+        e.write(prim, bytes(range(0x40)))
+        arena = e.alloc(0x1000)
+        e.write(0x006E5B98, _dwords(arena))
+        queue_head = e.alloc(0x40)
+        e.write(0x00BCABE4, _dwords(queue_head))
+        return (prim, 1)
+
+    res = h.check("Scene_QueueClipWindow", setup=setup)
+    assert res.status == "IDENTICAL"
+
+
+def test_sound_stop_all_stops_an_empty_instruction_list(h) -> None:
+    res = h.check("Sound_StopAll", [], mem={0x00A5E5F4: _dwords(0)})
+    assert res.status == "IDENTICAL"
+
+
+def test_spline_object_segment_delete_frees_two_weight_tables(h) -> None:
+    from tests.fixtures.res_sprite import mem_block, link_mem_blocks
+    from tests.unicorn_oracle import HEAP_IMPORT_STUBS
+
+    def setup(e):
+        bases, users = [], []
+        for _ in range(2):
+            base, user = mem_block(e, 0x40)
+            bases.append(base)
+            users.append(user)
+        link_mem_blocks(e, bases)
+        obj = e.alloc(0x600)
+        e.write(obj, bytes(0x600))
+        e.write(obj + 0x5A0, struct.pack("<II", users[0], users[1]))
+        e.write(obj + 0xF0, struct.pack("<I", 0))
+        return (obj,)
+
+    res = h.check("SplineObjSegment_Delete", setup=setup,
+                  fakes={0x004A6A50: (1, 0, 0), 0x004C7560: (2, 0, 0)},
+                  import_stubs=HEAP_IMPORT_STUBS)
+    assert res.status == "IDENTICAL"
+
+
+def test_status_screen_get_action_sprites_returns_the_table(h) -> None:
+    table = 0x005C8A4C
+    result = h.check("StatusScreen_GetActionSprites", mem={table: _dwords(0x11223344)},
+                     watch={table: 4})
+    assert result.eax == table, f"eax must be the table address {table:#x}, got {result.eax:#x}"
+    assert h.emu.read(table, 4) == _dwords(0x11223344), "the table must be left untouched"
+
+
+def test_task_event_alloc2_takes_the_first_free_slot(h) -> None:
+    base, stride, first = 0x0054F930, 6, 0x20
+    result = h.check("TaskEvent_Alloc2", [0x2345], mem={base + stride * first: bytes(stride)},
+                     watch={base + stride * first: stride})
+    assert result.eax == first, f"slot must be {first:#x}, got {result.eax:#x}"
+    type_word, used, flag = struct.unpack("<HBB", h.emu.read(base + stride * first, 4))
+    assert (type_word, used, flag) == (0x2345, 1, 0)
+
+    mem = {base + stride * first: b"\x00\x00\x01" + bytes(stride - 3),
+           base + stride * (first + 1): bytes(stride)}
+    result = h.check("TaskEvent_Alloc2", [0x2345], mem=mem,
+                     watch={base + stride * first: 2 * stride})
+    assert result.eax == first + 1
+
+
+def test_task_event_set_and_set2_write_the_record(h) -> None:
+    base, stride = 0x0054F930, 6
+    for index in (0, 5, 0x1FF):
+        masked = index & 0xFF
+        entry = base + stride * masked
+        h.check("TaskEvent_Set", [0x1234, index], mem={entry: bytes(stride)},
+                watch={base: stride * 0x100})
+        assert struct.unpack("<HBB", h.emu.read(entry, 4)) == (0x1234, 1, 1)
+
+    for index in (0, 3, 0x100):
+        entry = base + stride * index
+        h.check("TaskEvent_Set2", [0x4321, index], mem={entry: b"\xFF" * stride},
+                watch={entry: stride})
+        assert struct.unpack("<HBB", h.emu.read(entry, 4)) == (0x4321, 1, 0)
+
+
+def test_task_type_is_a_follows_the_parent_chain(h) -> None:
+    table, stride, sentinel = 0x00AF5EE8, 0x30, 0x0181
+    result = h.check("TaskType_IsA", [5, 5], mem={})
+    assert result.eax & 0xFF == 1
+
+    mem = {table + stride * 7: struct.pack("<H", 3)}
+    result = h.check("TaskType_IsA", [7, 3], mem=mem)
+    assert result.eax & 0xFF == 1
+
+    mem = {table + stride * 7: struct.pack("<H", 9),
+           table + stride * 9: struct.pack("<H", sentinel)}
+    result = h.check("TaskType_IsA", [7, 3], mem=mem)
+    assert result.eax & 0xFF == 0
+
+
+def test_task_type_new_masks_the_parent_to_sixteen_bits(h) -> None:
+    entry_table, used_offset, entry_stride = 0x00AF5EE0, 0x25, 0x30
+    handler_table, handler_stride, rows = 0x00A96AE0, 0x180, 0xFE
+    builtin_parent, name_index, size, garbage_high = 0x181, 0x1234, 0x40, 0x02670000
+
+    def handler_rows(count):
+        blob = bytearray()
+        for row in range(count):
+            for column in range(handler_stride):
+                blob += struct.pack("<I", 0xA5000000 | (row << 16) | column)
+        return bytes(blob)
+
+    def entry(used):
+        blob = bytearray(entry_stride)
+        blob[used_offset] = used
+        struct.pack_into("<I", blob, 0x2C, 0x20000000)
+        return bytes(blob)
+
+    for used_entries, parent, pool_count in ((0, builtin_parent, 0), (1, builtin_parent, 0),
+                                             (0, 2, 0), (2, builtin_parent, 0), (2, 2, 0),
+                                             (0, garbage_high | builtin_parent, 0),
+                                             (0, garbage_high | 2, 0), (1, 2, 0)):
+        mem = {entry_table: b"".join(entry(1 if i < used_entries else 0) for i in range(8)),
+               handler_table: handler_rows(4)}
+        if (parent & 0xFFFF) != builtin_parent:
+            mem[entry_table + (parent & 0xFFFF) * entry_stride + 0x2C] = struct.pack("<I", 0x20000000)
+        res = h.check("TaskType_New", [name_index, size, parent, pool_count], mem=mem,
+                      watch={entry_table: 8 * entry_stride,
+                             handler_table: 4 * handler_stride * 4})
+        assert (res.eax & 0xFFFF) == used_entries, (
+            f"used={used_entries} parent={parent:#x}: eax={res.eax:#x}")
+
+
+def test_task_type_update_masks_walks_the_used_types(h) -> None:
+    mask_start, used_start, step, end = 0x00AF5F08, 0x00AF5F05, 0x18, 0x00AFA708
+    slot_table, handler_table, handler_stride = 0x0054FF24, 0x00A96AE0, 0x180
+    slots = bytes([0x00, 0x01] + [0xFF] * 14)
+    mem = {used_start: bytes([1]) + bytes(step - 1) + bytes([1]), slot_table: slots}
+    for slot, index in ((0x00, 0), (0x00, 1), (0x01, 1)):
+        mem[handler_table + (slot * handler_stride + index) * 4] = struct.pack("<I", 0xC0DE0000 | slot)
+    res = h.check("TaskType_UpdateMasks", mem=mem, watch={mask_start: end - mask_start})
+    assert res.status == "IDENTICAL"
+
+
+def test_train_save_state_copies_into_the_message_buffers(h) -> None:
+    train, msg, out1, out2 = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B02100
+    blob = bytearray(0x800)
+    for offset, value in ((0x764, 0x11111111), (0x768, 0x22222222),
+                          (0x720, 0x33333333), (0x730, 0x44444444)):
+        struct.pack_into("<I", blob, offset, value)
+    mem = {train: bytes(blob), msg: _dwords(out1, 0, out2),
+           out1: bytes(0x40), out2: bytes(0x40)}
+    res = h.check("Train_SaveState", [train, msg], mem=mem,
+                  watch={train: 0x800, msg: 12, out1: 0x40, out2: 0x40})
+    assert res.status == "IDENTICAL"
+
+
+def test_trans_context_queue_queues_a_packet(h) -> None:
+    def setup(e):
+        ctx = e.alloc(0x100)
+        e.write(ctx, bytes(range(0x100)))
+        arena = e.alloc(0x2000)
+        e.write(0x006E5B98, _dwords(arena))
+        queue = e.alloc(0x40)
+        e.write(0x00BCABE4, _dwords(queue))
+        e.write(0x00BCABE0, _dwords(1))
+        return (ctx,)
+
+    res = h.check("TransContext_Queue", setup=setup)
+    assert res.status == "IDENTICAL"
+
+
+def test_var_string_add_ref_and_check_refs(h) -> None:
+    vec, task, data, keys, map_ = 0x00B00000, 0x00B01000, 0x00B10000, 0x00B10100, 0x00B30000
+    mem = {
+        0x00567C3C: _dwords(keys), 0x00567C38: _dwords(data), 0x00567C40: _dwords(0),
+        0x00567C48: _dwords(0x10), 0x00567C4C: _dwords((map_ - data) & 0xFFFFFFFF),
+        vec: bytes(0x60), task: bytes(0x18) + _dwords(5) + bytes(0x24),
+        data: bytes(0x40), keys: bytes(0x40), map_: bytes(0x40),
+    }
+    res = h.check("VarString_AddRef", [vec, task], mem=mem,
+                  watch={vec: 0x60, task + 0x18: 4, data: 4, map_: 4})
+    assert res.status == "IDENTICAL"
+
+    vec2, data2 = 0x00B00000, 0x00B10000
+    blob = bytearray(0x80)
+    struct.pack_into("<I", blob, 0x4C, 1)
+    struct.pack_into("<I", blob, 0x0C, data2)
+    res = h.check("VarString_CheckRefs", [vec2],
+                  mem={vec2: bytes(blob), data2: _dwords(0x00B01000)},
+                  watch={vec2: 0x80, data2: 4})
+    assert res.status == "IDENTICAL"
+
+
+def test_vir_model_init_all_lods_returns_early_on_an_empty_lod_list(h) -> None:
+    ptr = 0x00B00000
+    res = h.check("VirModel_InitAllLods", [], mem={0x00A4EC60: _dwords(ptr), ptr: _dwords(0)})
+    assert res.status == "IDENTICAL"
+
+
+# ---------------------------------------------------------------------------
 # coverage
 # ---------------------------------------------------------------------------
 

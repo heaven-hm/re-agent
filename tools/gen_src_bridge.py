@@ -27,6 +27,7 @@ from analyze import Analyzer  # noqa: E402
 import tick_rate  # noqa: E402
 import abi_analysis  # noqa: E402
 import abi_model as abi_conventions  # noqa: E402  (the local AbiModel instance is `abi_model`)
+from gen import DIAG_HOOKS  # noqa: E402  (the diagnostic entry hooks, used by the wrappers)
 
 
 # Functions already replaced by recomp/runtime/tick_rate/HLE/PATCHES/NATIVE.
@@ -2351,6 +2352,10 @@ void src_stats_write_report(const char *path)
         lines.append("    }")
         lines.append("    uint32_t saved_esp = c->r[4];")
         lines.append("    c->r[4] = esp;")
+        if addr in DIAG_HOOKS:
+            # The same entry diagnostic the recompiled guest body emits, so the log does
+            # not depend on whether this function runs as C11 or from the guest.
+            lines.append(f"    rt_diag_entry(c, 0x{addr:08X}u, esp);")
         call_args = []
         for i, (pt, _) in enumerate(params):
             arg_expr = f"RD32(esp + {4 + 4 * i}u)"
