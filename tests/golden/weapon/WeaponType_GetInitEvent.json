@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_WeaponType_GetInitEvent-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5476780,
+      "bytes": "aa0033cc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "850e434aac6a53348108c042f0c5f7600f142facc9b6f1da4ac89bbabb664f89",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5476780,
+      "bytes": "aa0033cc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetInitEvent:0",
+    "test_node": "tests/native/test_WeaponType_GetInitEvent.py::test_WeaponType_GetInitEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponType_GetInitEvent-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5476780,
+      "bytes": "aa0133cc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "85269ef3313520c2d3721cfdc7725284fbbfd771c812c51ed2eb6d2a09e5ff25",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5476780,
+      "bytes": "aa0133cc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetInitEvent:1",
+    "test_node": "tests/native/test_WeaponType_GetInitEvent.py::test_WeaponType_GetInitEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponType_GetInitEvent-2",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5476780,
+      "bytes": "aa7f33cc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "998dc26815428885e77f08f5b3d03a0707fad997d4d20baae992b109a4eba24d",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5476780,
+      "bytes": "aa7f33cc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetInitEvent:2",
+    "test_node": "tests/native/test_WeaponType_GetInitEvent.py::test_WeaponType_GetInitEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponType_GetInitEvent-3",
+   "expected": {
+    "eax": 128,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5476780,
+      "bytes": "aa8033cc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "76e596b667b5190b6b99330ba56dec4e1374f51a4ddfa09fdc5763ef89d9c960",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5476780,
+      "bytes": "aa8033cc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetInitEvent:3",
+    "test_node": "tests/native/test_WeaponType_GetInitEvent.py::test_WeaponType_GetInitEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponType_GetInitEvent-4",
+   "expected": {
+    "eax": 255,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5476780,
+      "bytes": "aaff33cc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e82a6a25947779bebc22cd5dd044f57f5002bb3f781a3bee9acb0b955a690492",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5476780,
+      "bytes": "aaff33cc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetInitEvent:4",
+    "test_node": "tests/native/test_WeaponType_GetInitEvent.py::test_WeaponType_GetInitEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3e46c1d080863c9ca18386d388ef66c9f694390122705b0878a80110cdb417b8",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:19:12Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "0543d76082eb572b2748c22e88bdf2d3d45d57da15a09cbbc3932e106ea5cdf5",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@77361f32c"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4274960,
+  "arg_is_ptr": [],
+  "module": "weapon",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/weapon/WeaponType_GetInitEvent.c",
+  "symbol": "WeaponType_GetInitEvent"
+ }
+}

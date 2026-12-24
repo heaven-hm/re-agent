@@ -17,5 +17,6 @@
 
 uint16_t SectorObject_GetType(void)
 {
-  return igi_subpiece16((const void *)&(globalData_00548694), 2);
+  rt_native_method_enter(0x004DEE80u, "SectorObject_GetType", 0u);
+  return *(((uint16_t *)igi_ptr((uintptr_t)((g_mem + 0x00548696u)))));
 }

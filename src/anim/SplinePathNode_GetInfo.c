@@ -17,37 +17,28 @@
 
 void SplinePathNode_GetInfo(SplinePathNode * splinePathNode, ObjInfo * objInfo)
 {
-  int32_t num = (int32_t)igi_guest_addr((const void *)(splinePathNode));
+  rt_native_method_enter(0x005199D0u, "SplinePathNode_GetInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePathNode)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(objInfo)));
+  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePathNode)))));
   uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(objInfo));
   char * charPtr1;
   int32_t intValue2;
-  uint32_t * uintPtr3;
-  uint32_t * uintPtr4;
 
-  uintPtr3 = (uint32_t *)(num + 0x20);
-  uintPtr4 = info;
-  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr4 = *uintPtr3;
-    uintPtr3 = uintPtr3 + 1;
-    uintPtr4 = uintPtr4 + 1;
+  for (intValue2 = 0; intValue2 < 6; intValue2 = intValue2 + 1) {
+    info[intValue2] = *(uint32_t *)igi_ptr((uintptr_t)(num + 0x20 + intValue2 * 4));
   }
   info[6] = 0;
   info[7] = 0;
   info[8] = 0;
-  uintPtr3 = (uint32_t *)(num + 0x38);
-  uintPtr4 = info + 9;
-  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr4 = *uintPtr3;
-    uintPtr3 = uintPtr3 + 1;
-    uintPtr4 = uintPtr4 + 1;
+  for (intValue2 = 0; intValue2 < 10; intValue2 = intValue2 + 1) {
+    info[9 + intValue2] = *(uint32_t *)igi_ptr((uintptr_t)(num + 0x38 + intValue2 * 4));
   }
   info[0x13] = 0x46a00000;
-  charPtr1 = (char *)info[0x14];
+  charPtr1 = ((char *)igi_ptr((uintptr_t)(info[0x14])));
   if (charPtr1 != (char *)0x0) {
-    *(uint32_t *)charPtr1 = igi_subpiece32((const void *)&(string_SplinePathNode_0054ed68), 0);
-    *(uint32_t *)(charPtr1 + 4) = igi_subpiece32((const void *)&(string_SplinePathNode_0054ed68), 4);
-    *(uint32_t *)(charPtr1 + 8) = igi_subpiece32((const void *)&(string_SplinePathNode_0054ed68), 8);
-    *(uint16_t *)(charPtr1 + 0xc) = igi_subpiece16((const void *)&(string_SplinePathNode_0054ed68), 12);
+    *((uint32_t *)igi_ptr((uintptr_t)(charPtr1))) = *(((uint32_t *)igi_ptr((uintptr_t)((g_mem + 0x0054ED68u)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((charPtr1 + 4)))) = *(((uint32_t *)igi_ptr((uintptr_t)((g_mem + 0x0054ED6Cu)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((charPtr1 + 8)))) = *(((uint32_t *)igi_ptr((uintptr_t)((g_mem + 0x0054ED70u)))));
+    *((uint16_t *)igi_ptr((uintptr_t)((charPtr1 + 0xc)))) = *(((uint16_t *)igi_ptr((uintptr_t)((g_mem + 0x0054ED74u)))));
     charPtr1[0xe] = string_SplinePathNode_0054ed68[0xe];
   }
   return;

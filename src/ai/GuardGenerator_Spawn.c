@@ -25,7 +25,7 @@ void GuardGenerator_Spawn(GuardGenerator * guardGenerator)
   if (*(int32_t *)(group + 0x7c) != 0) {
     Mem_PushMode(1);
     GuardTemplate_Spawn((GuardTemplate *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x7c)), (Task *)(uintptr_t)(intValue1));
-    group = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(group), 1)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+    group = (group & 0xFFFFFF00u) | 1u;
     changedEvent = Param_GetChangedEvent(&group);
     Task_BroadcastChildren((Task *)(uintptr_t)((Task *)(intValue1)), (uint8_t)((uint8_t)(changedEvent)), (void *)(uintptr_t)((void *)0));
     Mem_PopMode();

@@ -43,7 +43,6 @@ void Qvm_OpPushIndexed(Qvm * qvm)
     break;
   case 10:
     intValue8 = 2;
-    virtualMachine = (int32_t *)((uint32_t)(((uint64_t)(igi_subpiece16((const void *)&(virtualMachine), 2)) << 16) | ((uint64_t)(*(uint16_t *)(uintPtr2 + 1)) & 0xFFFFULL)));
     uintValue6 = (uint32_t)*(uint16_t *)(uintPtr2 + 1);
     break;
   default:
