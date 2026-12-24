@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_GetMessage
  * Module    : menu
- * Signature : StatusMessage * StatusMessageScreen_GetMessage(StatusMessageScreen * statusMessageScreen, int intValue)
+ * Signature : StatusMessage * StatusMessageScreen_GetMessage(StatusMessageScreen * statusMessageScreen, int slot_index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-StatusMessage * StatusMessageScreen_GetMessage(StatusMessageScreen * statusMessageScreen, int intValue)
+StatusMessage * StatusMessageScreen_GetMessage(StatusMessageScreen * statusMessageScreen, int slot_index)
 {
   rt_native_method_enter(0x00485D00u, "StatusMessageScreen_GetMessage", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(statusMessageScreen)), (uint64_t)(uint32_t)(intValue));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((statusMessageScreen)))));
-  uint32_t slot = *((uint32_t *)igi_ptr((uintptr_t)((text + 0x20 + intValue * 0x102c))));
+  uint32_t slot = *((uint32_t *)igi_ptr((uintptr_t)((text + 0x20 + slot_index * 0x102c))));
   return ((StatusMessage *)igi_ptr((uintptr_t)(igi_guest_ptr(*((uint32_t *)igi_ptr((uintptr_t)(slot)))))));
 }
