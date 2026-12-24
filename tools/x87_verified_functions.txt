@@ -57,3 +57,28 @@
 0x00481E60 ExplodeObject_HitHandler src/fx/ExplodeObject_HitHandler.c  # x87: fld m32, fadd m32, fst m32, fcomp m32, fnstsw
 0x00519220 Water_GetInfo src/fx/Water_GetInfo.c  # x87: fild m32, fadd st, fstp m32
 0x00411300 HumanPlayer_FadeHitFlash src/human/HumanPlayer_FadeHitFlash.c  # x87: fld m32, fcomp m32, fnstsw, fsub m32, fst m32
+# --- x87 batch 4 (2026-12-24) ---
+0x00411350 HumanPlayer_FadeFlash src/human/HumanPlayer_FadeFlash.c  # x87: fld m32, fcomp m32, fnstsw, fsub m32, fstp m32
+0x00426260 CarAI_GetPedals src/vehicle/CarAI_GetPedals.c  # x87: fld m32, fmul m32, fsubr m32, faddp st, fstp m32, fcomp m32, fnstsw, fcomp m64
+0x004D63B0 BoneObj_FadeSelectCB src/anim/BoneObj_FadeSelectCB.c  # x87: fld m32, fadd m32, fcom m32, fst m32, fdiv m32, fsubr m32, fstp m32
+0x004647D0 HumanView_WeaponAtTarget src/human/HumanView_WeaponAtTarget.c  # x87: fld m32, fcomp m32, fnstsw
+0x00518AB0 Water_PostDraw src/fx/Water_PostDraw.c  # x87: fld m32, fstp m64 (exact widening store)
+0x00518B00 Water_PushLevel src/fx/Water_PushLevel.c  # x87: fld m32, fstp m64 (exact widening store)
+0x00518B40 Water_PopLevel src/fx/Water_PopLevel.c  # x87: fld m32, fstp m64 (exact widening store)
+# --- x87 batch 5 (2026-12-24) ---
+0x0046F9D0 AIStationaryGun_Clamp src/ai/AIStationaryGun_Clamp.c  # x87: fld m32, fcompp, fnstsw, fchs, fcomp st, fcomp m64
+0x004EE1B0 PhysicsObjType_GetSize src/physics/PhysicsObjType_GetSize.c  # x87: fld m32, fcomp m32, fnstsw
+0x0042EC30 Car_ApplyWheelDrop src/vehicle/Car_ApplyWheelDrop.c  # x87: fld m32, fsub m32, fstp m32
+0x004659E0 HumanTaskViewReset src/human/HumanTaskViewReset.c  # x87: fld m64, fptan, fstp st(0), fstp m32
+0x00420290 SlideBar_GetPos src/menu/SlideBar_GetPos.c  # x87: fild m32, fmul m64, fadd m64, fistp m64
+0x004202D0 SlideBar_SetPos src/menu/SlideBar_SetPos.c  # x87: fild m32, fadd m32, fidiv m32, fstp m64
+0x004FDCD0 Particle2D_GetCenter src/fx/Particle2D_GetCenter.c  # x87: fld m64, fadd m64, fstp m64, fmul m64
+0x004FE610 Particle2D_Translate src/fx/Particle2D_Translate.c  # x87: fld m64, fadd m64, fstp m64
+0x004FC7B0 PhysicsObj_IsResting src/physics/PhysicsObj_IsResting.c  # x87: fld m32, fcomp m32, fnstsw, fmul, faddp, fstp
+0x00469D00 ComputerMap_LookAt src/menu/ComputerMap_LookAt.c  # x87: fld m32, fmul m32, fstp m32, fadd m64, fstp m64
+0x00498000 TransContext_ProjectView src/render/TransContext_ProjectView.c  # x87: fld m32, fdivr m64, fmul m32, fadd m32, fstp m32
+0x004ECF80 Body_GetPointVelocity src/human/Body_GetPointVelocity.c  # x87: fld m32, fmul m32, fsubp, fstp m32, fadd m32
+0x004F8EF0 TerrainLightMap_SetDrawInfo src/world/TerrainLightMap_SetDrawInfo.c  # x87: fild m32, fdivr m32, fmul m32, fstp m32, fsubr m64
+# --- x87 batch 7 (2026-12-24) ---
+0x004748B0 StationaryGun_Clamp src/world/StationaryGun_Clamp.c  # x87: fld m32, fmul m32, fcomp st, fnstsw, fchs, fcomp m64
+0x00498140 Offscreen_ClipWindow src/offscreen/Offscreen_ClipWindow.c  # x87: fld m32, fcomp m32, fnstsw, fild m32, faddp st, fstp m32

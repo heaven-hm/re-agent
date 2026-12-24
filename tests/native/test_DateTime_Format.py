@@ -37,9 +37,10 @@ def test_DateTime_Format_is_recorded_blocked_and_rewind_free() -> None:
         f"{NAME} has no BLOCKED record; if it now has a retail differential test, "
         "delete this file and add the real test instead"
     )
+    listed = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(NAME) + r"(?![A-Za-z0-9_])")
     for rel in MANIFESTS:
         path = REPO_ROOT / rel
-        if path.is_file() and NAME in path.read_text():
+        if path.is_file() and listed.search(path.read_text()):
             raise AssertionError(
                 f"{NAME} is BLOCKED but listed in {rel}; a manifest entry would claim "
                 "retail evidence that does not exist"

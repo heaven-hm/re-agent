@@ -17,11 +17,11 @@
 
 void EditCamera_Shutdown(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x005085E0u, "EditCamera_Shutdown", 0u);
 
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a7b278));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7b260) & 0xFFFFULL)))));
-  ParamEnum_Free((ParamEnum *)(uintptr_t)(&globalData_00a7b268));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a7b278)))));
+  TaskType_Free(globalData_00a7b260);
+  ParamEnum_Free((ParamEnum*)igi_ptr(0x00A7B268U));
   return;
 
 }

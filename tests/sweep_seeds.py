@@ -298,6 +298,72 @@ def _animsound_parse(_rng):
     return (0x00C74700, param), mem, {param: 12, pf.FIELD: 0x40, strings: 8}
 
 
+def _menu_item_task_add_to_list(_rng):
+    """MenuItemTask_AddToList(itemListPtr, itemNode): the list is behind *itemListPtr.
+
+    Retail ends in List_AddTail(list, node), which writes through the list's tail pointer
+    at +8 (`0x004AF8F0`). The seed gives the item list a tail word that is a real guest
+    address, so the tail write lands in memory the fixture owns instead of at address 0.
+    """
+    item_list_ptr, listing, previous_tail, node = 0x00B81000, 0x00B81010, 0x00B81040, 0x00B81060
+    mem = {
+        item_list_ptr: u32(listing),
+        listing: bytes(8) + u32(previous_tail),
+        previous_tail: u32(0xA5A5A5A5),
+        node: u32(0x11111111) + u32(0x22222222),
+    }
+    return (item_list_ptr, node), mem, {listing + 8: 4, previous_tail: 4, node: 8}
+
+
+def _human_ai_free_param(_rng):
+    """HumanAI_FreeParam(humanAI, node): the list lives at humanAI + 0x1508.
+
+    The body clears the node and hands it to List_AddTail on the list embedded in the
+    HumanAI object at +0x1508, whose tail pointer at +0x1510 must be a real address.
+    """
+    human_ai, previous_tail, node = 0x00B82000, 0x00B82160, 0x00B82140
+    mem = {
+        human_ai: bytes(0x1510) + u32(previous_tail) + bytes(4),
+        previous_tail: u32(0x5A5A5A5A),
+        node: u32(0x11111111) + u32(0x22222222),
+    }
+    return (human_ai, node), mem, {human_ai + 0x1510: 4, previous_tail: 4, node: 8}
+def _tasktype_isa(_rng):
+    """TaskType_IsA walks the type-chain table at 0x00AF5EE8 until 0x0181.
+
+    A generic scalar seed lands on a node whose chain cycles through 0 and never
+    reaches the sentinel, so the oracle loops until the watchdog fires (measured
+    2026-12-24: WATCHDOG_TRIPPED phase=oracle on seeds 1 and 2). One hop to the base.
+    """
+    table = 0x00AF5EE8
+    mem = {table + 0x30 * 7: struct.pack("<H", 3)}
+    return (7, 3), mem, {table + 0x30 * 7: 2}
+
+
+def _nodegrid_getsize(_rng):
+    """NodeGrid_GetSize reads a Graph node through Graph_GetNode; a random pointer faults."""
+    graph, nodes, weight, handle = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B02004
+    mem = {
+        0x00A77228: struct.pack("<H", 1),
+        0x00A7722C: struct.pack("<I", 0x20),
+        graph + 0x1C: struct.pack("<H", 1),
+        graph + 0x58: struct.pack("<I", 4),
+        graph + 0x5C: struct.pack("<I", 1),
+        graph + 0x6C: struct.pack("<I", nodes),
+        nodes: struct.pack("<I", 0),
+        nodes + 0x28: struct.pack("<I", 0x40A00000),
+    }
+    return (weight, handle, graph, 0), mem, {weight: 4, handle: 4}
+
+
+def _graph_setnodesize(_rng):
+    """Graph_SetNodeSize scans the four-entry table at 0x00A77228; no free slot loops."""
+    table = 0x00A77228
+    entries = b"".join(struct.pack("<hxxi", 5 if i == 0 else 0x0181, 10 if i == 0 else 0)
+                       for i in range(4))
+    return (42, 77), {table: entries}, {table: 4 * 8}
+
+
 SEEDS = {
     "ParamBool8_Parse": _script_param_int,
     "ParamInt16_Parse": _script_param_int16,
@@ -336,6 +402,11 @@ SEEDS = {
     "TaskEvent_Free": _taskevent_free,
     "RocketPod_ParseArgs": _rocketpod_parseargs,
     "AnimSound_Parse": _animsound_parse,
+    "MenuItemTask_AddToList": _menu_item_task_add_to_list,
+    "HumanAI_FreeParam": _human_ai_free_param,
+    "TaskType_IsA": _tasktype_isa,
+    "NodeGrid_GetSize": _nodegrid_getsize,
+    "Graph_SetNodeSize": _graph_setnodesize,
 }
 
 

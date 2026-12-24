@@ -1,0 +1,153 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Warning_SetHandler[0x00498930]-0",
+   "expected": {
+    "eax": 4819248,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9658996,
+      "bytes": "30894900aaaaaaaa"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e210ca2a99767b5d15579200525a90a5575b7c08fa9263e878a21804cf2dffb4",
+   "inputs": {
+    "args": [
+     4819248
+    ],
+    "mem": [
+     {
+      "addr": 9658996,
+      "bytes": "00000000aaaaaaaa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Warning_SetHandler:0",
+    "test_node": "tests/native/test_Warning_SetHandler.py::test_Warning_SetHandler[0x00498930]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Warning_SetHandler[0x11111111]-1",
+   "expected": {
+    "eax": 286331153,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9658996,
+      "bytes": "11111111aaaaaaaa"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "59be771e539c5281e57e5f24cd467ceea5b32e65df255376cac8d0a0c6be3285",
+   "inputs": {
+    "args": [
+     286331153
+    ],
+    "mem": [
+     {
+      "addr": 9658996,
+      "bytes": "00000000aaaaaaaa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Warning_SetHandler:1",
+    "test_node": "tests/native/test_Warning_SetHandler.py::test_Warning_SetHandler[0x11111111]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Warning_SetHandler[0x7fffffff]-2",
+   "expected": {
+    "eax": 2147483647,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9658996,
+      "bytes": "ffffff7faaaaaaaa"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c4913e59f95389ae981262a35682f4e8aa2ba83b02aa79b655d02f3d6dd16878",
+   "inputs": {
+    "args": [
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 9658996,
+      "bytes": "00000000aaaaaaaa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Warning_SetHandler:2",
+    "test_node": "tests/native/test_Warning_SetHandler.py::test_Warning_SetHandler[0x7fffffff]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "975ecc93fc738aec4c9c397237689af404511e63b9438bf972fc2210d20682d6",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T11:20:34Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "6202adf8301f3cafbfe12854d29fe1b13b452fcde09347274a4868d986858d3b",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@f71462c1b"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4913280,
+  "arg_is_ptr": [],
+  "module": "misc",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/misc/Warning_SetHandler.c",
+  "symbol": "Warning_SetHandler"
+ }
+}

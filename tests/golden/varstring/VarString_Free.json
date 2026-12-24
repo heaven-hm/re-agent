@@ -1,0 +1,71 @@
+{
+ "cases": [
+  {
+   "case_id": "test_VarString_Free_clears_an_empty_string-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d0f66c3db0cb61ba17afefdbf19ec529f5a6134c139797ff293a7e4311c003ef",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "VarString_Free:0",
+    "test_node": "tests/native/test_VarString_Free.py::test_VarString_Free_clears_an_empty_string"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "80e63774f1d9c97228194962e4a0d94bb6965afca5477914c24bceb926aa26fa",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T10:21:48Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c52fef20ef7c2ccc1ceb79e68bccaf9448ef116fef56dcf864c785a0664f8082",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@f99e6aa7b"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5182272,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "varstring",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void VarString_Free(VarString * varString)",
+  "source": "src/varstring/VarString_Free.c",
+  "symbol": "VarString_Free"
+ }
+}

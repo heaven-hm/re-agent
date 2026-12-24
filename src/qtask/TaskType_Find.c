@@ -17,6 +17,7 @@
 
 uint16_t TaskType_Find(const char * text)
 {
+  rt_native_method_enter(0x00401A70u, "TaskType_Find", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(text));
   uint8_t byteValue1;
   uint8_t * name2;
@@ -31,7 +32,7 @@ uint16_t TaskType_Find(const char * text)
   do {
     if (*charPtr6 != '\0') {
       name2 = ((uint8_t *)igi_ptr((uintptr_t)(TaskType_GetName((uint16_t)(uintValue4)))));
-      bytePtr5 = name;
+      bytePtr5 = (uint8_t *)igi_ptr((uintptr_t)(name));
       do {
         byteValue1 = *name2;
         byteValue7 = byteValue1 < *bytePtr5;
@@ -56,7 +57,7 @@ label_00401ab8:
     charPtr6 = charPtr6 + 0x30;
     uintValue4 = uintValue4 + 1;
     if (0xafa704 < (int32_t)charPtr6) {
-      Error_Show((const char *)(uintptr_t)(string_QTask_type_s_not_defined_005361e4), name);
+      Error_Show(((const char *)igi_ptr((uintptr_t)((string_QTask_type_s_not_defined_005361e4)))), name);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
