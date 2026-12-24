@@ -677,3 +677,4 @@ App_ResetErrorHandlers	0x00498950	cdecl	call 0x004AF8C0 at 0x00498950 then jmp 0
 Vec2_Normalize	0x004B2900	cdecl	c3 at 0x004B2925 -- `ret` with no immediate, cdecl
 Vec2d_Normalize	0x004B29A0	cdecl	c3 at 0x004B29C1 -- `ret` with no immediate, cdecl
 Vec3d_Normalize	0x004B3100	cdecl	c3 at 0x004B3129 -- `ret` with no immediate, cdecl
+Vec3_RayPlane	0x004B2C70	cdecl	c3 at 0x004B2CF8 -- `ret` with no immediate, cdecl

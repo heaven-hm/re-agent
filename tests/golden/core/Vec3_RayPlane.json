@@ -1,0 +1,97 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Vec3_RayPlane_intersects_ray_with_plane-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000803f0000004000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0000803f0000004000004040"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0000000000000000000080bf"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "00000000000000000000803f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c3b6c2601ea7ae4186af6367dac273c03ed1922cb96aa1911d80a7bc7c698c75",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432,
+     11542528,
+     11546624
+    ],
+    "mem": [
+     {
+      "addr": 11538432,
+      "bytes": "0000803f0000004000004040"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0000000000000000000080bf"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "00000000000000000000803f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3_RayPlane:0",
+    "test_node": "tests/native/test_Vec3_RayPlane.py::test_Vec3_RayPlane_intersects_ray_with_plane"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "fb37fb1dff12aab889a1027754a661083a76ca5b9832531a15f90c0ca7e471db",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T19:41:21Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "edb34469e191851e07c3f38e3e4827b860d12a2de44483a2229e754e3a51d28c",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@c7f8a1e1f"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4926576,
+  "arg_is_ptr": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "module": "core",
+  "nargs": 4,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/Vec3_RayPlane.c",
+  "symbol": "Vec3_RayPlane"
+ }
+}

@@ -88,3 +88,4 @@
 0x004B2900 Vec2_Normalize src/core/Vec2_Normalize.c  # x87: fdivr m64, fmul, fstp m32
 0x004B29A0 Vec2d_Normalize src/core/Vec2d_Normalize.c  # x87: fdivr m64, fmull, fstpl
 0x004B3100 Vec3d_Normalize src/core/Vec3d_Normalize.c  # x87: fdivr m64, fmull, fstpl
+0x004B2C70 Vec3_RayPlane src/core/Vec3_RayPlane.c  # x87: fld m32, fmul, faddp, fdivr, fsub, fstp
