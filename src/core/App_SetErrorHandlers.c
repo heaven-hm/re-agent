@@ -17,10 +17,11 @@
 
 void App_SetErrorHandlers(void)
 {
-  Error_SetExitHandler(DisplayRender_Invoke24);
-  Error_SetHandler(App_MessageBox);
-  Warning_SetHandler(App_MessageBox);
-  Error_SetMessageBoxHandler(App_MessageBox);
+  rt_native_method_enter(0x00498900u, "App_SetErrorHandlers", 0u);
+  Error_SetExitHandler((uint32_t)igi_guest_function("DisplayRender_Invoke24"));
+  Error_SetHandler((uint32_t)igi_guest_function("App_MessageBox"));
+  Warning_SetHandler((uint32_t)igi_guest_function("App_MessageBox"));
+  Error_SetMessageBoxHandler((uint32_t)igi_guest_function("App_MessageBox"));
   return;
 
 }
