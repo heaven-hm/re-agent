@@ -89,6 +89,23 @@
      "gun+0x1fc"
     ]
    }
+  },
+  {
+   "function": "Offscreen_ClipWindow",
+   "va": "0x00498140",
+   "module": "offscreen",
+   "case": "clips_to_integer_window_limits",
+   "code": "import struct\nprim = 0x00B00000\nmem = {0x00BCAAA0: struct.pack(\"<ii\", 100, 200), prim + 0xc: struct.pack(\"<IIII\", 0x41200000, 0x41A00000, 0x42480000, 0x42C80000)}\nres = h.check(\"Offscreen_ClipWindow\", args=[prim], mem=mem, watch={0x00BCAAC0: 16})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498140, executed in the Unicorn oracle.",
+    "fixture_provenance": "Scaled window (10,20) within limit (50,100) and integer backing size (100,200); retail writes min/scaled width and height into the four clip globals.",
+    "observables": [
+     "globals 0xBCAAC0..0xBCAACC"
+    ]
+   }
   }
  ]
 }
