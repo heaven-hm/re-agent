@@ -17,59 +17,59 @@
 
 int32_t FlashBang_Explode(int32_t * position, int32_t * hit, uint32_t radius, uint32_t falloff)
 {
-  uint16_t uintValue1;
-  CodePointer * charPtr2;
+  uint16_t task_type;
+  CodePointer * type_handler;
   uint32_t dynamic;
-  int32_t intValue4;
-  int32_t * ptrVal5;
-  int32_t list;
-  uint32_t event;
-  int32_t intValue8;
-  int32_t intValue9;
-  int32_t * localVar_10;
-  uint32_t localVar_c;
-  int32_t stackInt_8;
-  uint32_t stackUint_4;
+  int32_t flash_task;
+  int32_t * walk_cursor;
+  int32_t human_list;
+  uint32_t event_index;
+  int32_t scratch_int;
+  int32_t human_slot_offset;
+  int32_t * hole_target;
+  uint32_t hole_radius;
+  int32_t hole_depth;
+  uint32_t hole_size;
 
   dynamic = Level_GetDynamic(globalData_005c1144,0);
-  intValue4 = Task_New(dynamic);
-  localVar_10 = position;
-  *(uint32_t *)(intValue4 + 0x40) = radius;
-  *(uint32_t *)(intValue4 + 0x3c) = falloff;
-  ptrVal5 = (int32_t *)(intValue4 + 0x20);
-  for (intValue8 = 6; intValue8 != 0; intValue8 = intValue8 + -1) {
-    *ptrVal5 = *position;
+  flash_task = Task_New(dynamic);
+  hole_target = position;
+  *(uint32_t *)(flash_task + 0x40) = radius;
+  *(uint32_t *)(flash_task + 0x3c) = falloff;
+  walk_cursor = (int32_t *)(flash_task + 0x20);
+  for (scratch_int = 6; scratch_int != 0; scratch_int = scratch_int + -1) {
+    *walk_cursor = *position;
     position = position + 1;
-    ptrVal5 = ptrVal5 + 1;
+    walk_cursor = walk_cursor + 1;
   }
-  localVar_c = radius;
-  intValue8 = 0;
-  ptrVal5 = (int32_t *)Human_GetList();
-  if (0 < *ptrVal5) {
-    intValue9 = 8;
+  hole_radius = radius;
+  scratch_int = 0;
+  walk_cursor = (int32_t *)Human_GetList();
+  if (0 < *walk_cursor) {
+    human_slot_offset = 8;
     do {
-      list = Human_GetList();
-      uintValue1 = *(uint16_t *)(*(int32_t *)(list + intValue9) + 0x1c);
-      event = FlashBang_GetEvent();
-      charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event & 0xff) * 0x180];
-      list = Human_GetList();
-      (*charPtr2)(*(uint32_t *)(list + intValue9));
-      intValue8 = intValue8 + 1;
-      intValue9 = intValue9 + 4;
-      ptrVal5 = (int32_t *)Human_GetList();
-    } while (intValue8 < *ptrVal5);
+      human_list = Human_GetList();
+      task_type = *(uint16_t *)(*(int32_t *)(human_list + human_slot_offset) + 0x1c);
+      event_index = FlashBang_GetEvent();
+      type_handler = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)task_type + (event_index & 0xff) * 0x180];
+      human_list = Human_GetList();
+      (*type_handler)(*(uint32_t *)(human_list + human_slot_offset));
+      scratch_int = scratch_int + 1;
+      human_slot_offset = human_slot_offset + 4;
+      walk_cursor = (int32_t *)Human_GetList();
+    } while (scratch_int < *walk_cursor);
   }
   if (((hit != (int32_t *)0x0) && (*hit != 0)) &&
-     (event = BulletHole_GetEvent(),
-     (&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*hit + 0x1c)] != 0)) {
-    localVar_10 = hit;
-    intValue8 = *hit;
-    stackInt_8 = globalData_005c1148 + 0x18;
-    localVar_c = 0;
-    stackUint_4 = 0x45000000;
-    event = BulletHole_GetEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue8 + 0x1c)])
-              (intValue8,&localVar_10);
+     (event_index = BulletHole_GetEvent(),
+     (&globalData_00a96ae0)[(event_index & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*hit + 0x1c)] != 0)) {
+    hole_target = hit;
+    scratch_int = *hit;
+    hole_depth = globalData_005c1148 + 0x18;
+    hole_radius = 0;
+    hole_size = 0x45000000;
+    event_index = BulletHole_GetEvent();
+    (*(CodePointer *)(&globalData_00a96ae0)[(event_index & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(scratch_int + 0x1c)])
+              (scratch_int,&hole_target);
   }
-  return intValue4;
+  return flash_task;
 }

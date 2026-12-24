@@ -1,0 +1,209 @@
+{
+  "module": "virmodel",
+  "functions": {
+    "VirModel_Add": {
+      "address": "004CEBA0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "name",
+          "type": "char *",
+          "name": "name_cursor"
+        },
+        {
+          "index": 2,
+          "original": "charValue1",
+          "type": "char",
+          "name": "name_char"
+        },
+        {
+          "index": 3,
+          "original": "entryOffset",
+          "type": "int32_t",
+          "name": "record_offset"
+        },
+        {
+          "index": 4,
+          "original": "uintValue3",
+          "type": "uint32_t",
+          "name": "name_length"
+        },
+        {
+          "index": 5,
+          "original": "uintValue4",
+          "type": "uint32_t",
+          "name": "dword_count"
+        },
+        {
+          "index": 6,
+          "original": "charPtr5",
+          "type": "char *",
+          "name": "name_source"
+        },
+        {
+          "index": 7,
+          "original": "entryOffset2",
+          "type": "char *",
+          "name": "record_name"
+        }
+      ],
+      "body_digest": "05c91730804e290717f01f920c354bd4d13fa38cce6765499bf9e2e7ce9a5768"
+    },
+    "VirModel_Get": {
+      "address": "004CEC40",
+      "locals": [
+        {
+          "index": 0,
+          "original": "name",
+          "type": "uint8_t *",
+          "name": "query_name"
+        },
+        {
+          "index": 1,
+          "original": "byteValue1",
+          "type": "uint8_t",
+          "name": "name_byte"
+        },
+        {
+          "index": 2,
+          "original": "entryOffset",
+          "type": "uint8_t *",
+          "name": "entry_name"
+        },
+        {
+          "index": 3,
+          "original": "intValue3",
+          "type": "int32_t",
+          "name": "compare_result"
+        },
+        {
+          "index": 4,
+          "original": "uintValue4",
+          "type": "uint32_t",
+          "name": "copy_length"
+        },
+        {
+          "index": 5,
+          "original": "uintValue5",
+          "type": "uint32_t",
+          "name": "dword_count"
+        },
+        {
+          "index": 6,
+          "original": "bytePtr6",
+          "type": "uint8_t *",
+          "name": "name_source"
+        },
+        {
+          "index": 7,
+          "original": "bytePtr7",
+          "type": "uint8_t *",
+          "name": "entry_name_ptr"
+        },
+        {
+          "index": 9,
+          "original": "byteValue9",
+          "type": "bool",
+          "name": "byte_less"
+        }
+      ],
+      "body_digest": "bc37b097b00d099d6ab83de841c6bc25e8351986a02851e7f1b154309c516d75"
+    },
+    "VirModel_InitAllLods": {
+      "address": "004CF050",
+      "locals": [
+        {
+          "index": 0,
+          "original": "uintPtr1",
+          "type": "uint32_t *",
+          "name": "model_record"
+        }
+      ],
+      "body_digest": "cef046dd1d24995d77c968da4950546a1aeb2382f5372f3e658114e3189b33c6"
+    },
+    "VirModel_InitLods": {
+      "address": "004CED50",
+      "locals": [
+        {
+          "index": 0,
+          "original": "matrix",
+          "type": "int32_t *",
+          "name": "model_record"
+        },
+        {
+          "index": 1,
+          "original": "charValue1",
+          "type": "char",
+          "name": "name_char"
+        },
+        {
+          "index": 2,
+          "original": "find",
+          "type": "int32_t",
+          "name": "lod_handle"
+        },
+        {
+          "index": 3,
+          "original": "uintValue3",
+          "type": "uint32_t",
+          "name": "name_length"
+        },
+        {
+          "index": 4,
+          "original": "uintValue4",
+          "type": "uint32_t",
+          "name": "copy_length"
+        },
+        {
+          "index": 5,
+          "original": "ptrVal5",
+          "type": "int32_t *",
+          "name": "record_cursor"
+        },
+        {
+          "index": 6,
+          "original": "uintPtr6",
+          "type": "uint16_t *",
+          "name": "lod_weight"
+        },
+        {
+          "index": 7,
+          "original": "charPtr7",
+          "type": "char *",
+          "name": "char_source"
+        },
+        {
+          "index": 8,
+          "original": "intValue8",
+          "type": "int32_t",
+          "name": "lod_index"
+        },
+        {
+          "index": 9,
+          "original": "ptrVal9",
+          "type": "int32_t *",
+          "name": "scan_cursor"
+        },
+        {
+          "index": 10,
+          "original": "charPtr10",
+          "type": "char *",
+          "name": "char_target"
+        },
+        {
+          "index": 12,
+          "original": "localVar_24",
+          "type": "uint32_t",
+          "name": "lod_count"
+        },
+        {
+          "index": 13,
+          "original": "localVar_20",
+          "type": "char",
+          "name": "lod_name"
+        }
+      ],
+      "body_digest": "ac3c41033102006d95094afc876a96699176bfb0be57541468cccc48ab88295d"
+    }
+  }
+}

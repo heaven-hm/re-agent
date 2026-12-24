@@ -27,44 +27,44 @@
 VirModel * VirModel_Get(const char * text)
 {
   rt_native_method_enter(0x004CEC40u, "VirModel_Get", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
-  uint8_t * name;
-  uint8_t byteValue1;
-  uint8_t * entryOffset;
-  int32_t intValue3;
-  uint32_t uintValue4;
-  uint32_t uintValue5;
-  uint8_t * bytePtr6;
-  uint8_t * bytePtr7;
+  uint8_t * query_name;
+  uint8_t name_byte;
+  uint8_t * entry_name;
+  int32_t compare_result;
+  uint32_t copy_length;
+  uint32_t dword_count;
+  uint8_t * name_source;
+  uint8_t * entry_name_ptr;
   int32_t modelIndex;
-  bool byteValue9;
+  bool byte_less;
   uint8_t * modelTable = (uint8_t *)igi_ptr((uintptr_t)US_VIRMODEL_TABLE);
   uint16_t * validFlags = (uint16_t *)igi_ptr((uintptr_t)US_VIRMODEL_VALID);
 
-  name = (uint8_t *)igi_ptr((uintptr_t)(text));
-  Crt_StringSearch(name,((void *)igi_ptr((uintptr_t)(string_johan_0053c918))));
+  query_name = (uint8_t *)igi_ptr((uintptr_t)(text));
+  Crt_StringSearch(query_name,((void *)igi_ptr((uintptr_t)(string_johan_0053c918))));
   modelIndex = 0;
   if (0 < globalData_00a4edec) {
     do {
-      entryOffset = name;
-      bytePtr7 = (uint8_t *)igi_ptr((uintptr_t)(US_VIRMODEL_NAMES + (uint32_t)modelIndex * US_VIRMODEL_NAME_STRIDE));
+      entry_name = query_name;
+      entry_name_ptr = (uint8_t *)igi_ptr((uintptr_t)(US_VIRMODEL_NAMES + (uint32_t)modelIndex * US_VIRMODEL_NAME_STRIDE));
       int32_t charIndex = 0;
       do {
-        byteValue1 = entryOffset[charIndex];
-        byteValue9 = byteValue1 < bytePtr7[charIndex];
-        if (byteValue1 != bytePtr7[charIndex]) {
+        name_byte = entry_name[charIndex];
+        byte_less = name_byte < entry_name_ptr[charIndex];
+        if (name_byte != entry_name_ptr[charIndex]) {
 label_004cec91:
-          intValue3 = (1 - (uint32_t)byteValue9) - (uint32_t)(byteValue9 != 0);
+          compare_result = (1 - (uint32_t)byte_less) - (uint32_t)(byte_less != 0);
           goto label_004cec96;
         }
-        if (byteValue1 == 0) break;
-        byteValue1 = entryOffset[charIndex + 1];
-        byteValue9 = byteValue1 < bytePtr7[charIndex + 1];
-        if (byteValue1 != bytePtr7[charIndex + 1]) goto label_004cec91;
+        if (name_byte == 0) break;
+        name_byte = entry_name[charIndex + 1];
+        byte_less = name_byte < entry_name_ptr[charIndex + 1];
+        if (name_byte != entry_name_ptr[charIndex + 1]) goto label_004cec91;
         charIndex = charIndex + 2;
-      } while (byteValue1 != 0);
-      intValue3 = 0;
+      } while (name_byte != 0);
+      compare_result = 0;
 label_004cec96:
-      if (intValue3 == 0) {
+      if (compare_result == 0) {
         if (validFlags[modelIndex * 0x24] == 0) {
           return (VirModel *)((uint32_t *)0x0);
         }
@@ -81,19 +81,19 @@ label_004cec96:
   }
   int32_t slotOffset = globalData_00a4edec * US_VIRMODEL_RECORD_STRIDE;
   uint32_t length = 0;
-  while (name[length] != 0) {
+  while (query_name[length] != 0) {
     length = length + 1;
   }
-  uintValue4 = length + 1;
-  bytePtr6 = name;
-  entryOffset = (uint8_t *)igi_ptr((uintptr_t)(US_VIRMODEL_NAMES + (uint32_t)globalData_00a4edec * US_VIRMODEL_NAME_STRIDE));
+  copy_length = length + 1;
+  name_source = query_name;
+  entry_name = (uint8_t *)igi_ptr((uintptr_t)(US_VIRMODEL_NAMES + (uint32_t)globalData_00a4edec * US_VIRMODEL_NAME_STRIDE));
   uint32_t copyIndex = 0;
-  for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
-    *((uint32_t *)igi_ptr((uintptr_t)(entryOffset + copyIndex))) = *((uint32_t *)igi_ptr((uintptr_t)(bytePtr6 + copyIndex)));
+  for (dword_count = copy_length >> 2; dword_count != 0; dword_count = dword_count - 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)(entry_name + copyIndex))) = *((uint32_t *)igi_ptr((uintptr_t)(name_source + copyIndex)));
     copyIndex = copyIndex + 4;
   }
-  for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
-    *((uint8_t *)igi_ptr((uintptr_t)(entryOffset + copyIndex))) = *((uint8_t *)igi_ptr((uintptr_t)(bytePtr6 + copyIndex)));
+  for (copy_length = copy_length & 3; copy_length != 0; copy_length = copy_length - 1) {
+    *((uint8_t *)igi_ptr((uintptr_t)(entry_name + copyIndex))) = *((uint8_t *)igi_ptr((uintptr_t)(name_source + copyIndex)));
     copyIndex = copyIndex + 1;
   }
   VirModel_InitLods((VirModel *)igi_ptr((uintptr_t)(US_VIRMODEL_TABLE + (uint32_t)globalData_00a4edec * US_VIRMODEL_RECORD_STRIDE)));

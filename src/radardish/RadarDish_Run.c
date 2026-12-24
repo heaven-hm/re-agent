@@ -17,15 +17,15 @@
 
 void RadarDish_Run(RadarDish * radarDish)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(radarDish));
-  int32_t * ptrVal1;
-  int32_t intValue2;
-  float floatValue3;
-  uint32_t uintValue4;
-  uint32_t * uintPtr5;
-  int32_t intValue6;
-  float * floatPtr7;
-  float * floatPtr8;
+  int32_t dish_object = (int32_t)igi_guest_addr((const void *)(radarDish));
+  int32_t * child_task;
+  int32_t rotor_object;
+  float angle_step;
+  uint32_t live_task;
+  uint32_t * next_task;
+  int32_t word_count;
+  float * matrix_source;
+  float * matrix_target;
   float stackFloat_50;
   float stackFloat_4c;
   float stackFloat_48;
@@ -44,91 +44,91 @@ void RadarDish_Run(RadarDish * radarDish)
   float stackFloat_8;
   int32_t stackInt_4;
 
-  uintPtr5 = *(uint32_t **)(result + 8);
-  if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
+  next_task = *(uint32_t **)(dish_object + 8);
+  if ((*next_task != 0) && (next_task != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uintPtr5;
-      if (ptrVal1 == (int32_t *)0x0) {
-        uintValue4 = 0;
+      child_task = (int32_t *)*next_task;
+      if (child_task == (int32_t *)0x0) {
+        live_task = 0;
       }
       else {
-        uintValue4 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        live_task = -(uint32_t)(*child_task != 0) & (uint32_t)child_task;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = live_task;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr5[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr5[7] * 4))(uintPtr5);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)next_task[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)next_task[7] * 4))(next_task);
       }
-      uintPtr5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      next_task = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (uintPtr5 != (uint32_t *)0x0);
+    } while (next_task != (uint32_t *)0x0);
   }
-  if (*(float *)(result + 0x140) != *(float *)(result + 0x13c)) {
-    if (*(float *)(result + 0x13c) <= *(float *)(result + 0x140)) {
-      if ((*(float *)(result + 0x13c) < *(float *)(result + 0x140)) &&
-         (floatValue3 = *(float *)(result + 0x140) -
-                  *(float *)(*(int32_t *)(result + 0x138) + 0x24) * 0.033333335,
-         *(float *)(result + 0x140) = floatValue3, floatValue3 < *(float *)(result + 0x13c))) {
-        *(uint32_t *)(result + 0x140) = *(uint32_t *)(result + 0x13c);
+  if (*(float *)(dish_object + 0x140) != *(float *)(dish_object + 0x13c)) {
+    if (*(float *)(dish_object + 0x13c) <= *(float *)(dish_object + 0x140)) {
+      if ((*(float *)(dish_object + 0x13c) < *(float *)(dish_object + 0x140)) &&
+         (angle_step = *(float *)(dish_object + 0x140) -
+                  *(float *)(*(int32_t *)(dish_object + 0x138) + 0x24) * 0.033333335,
+         *(float *)(dish_object + 0x140) = angle_step, angle_step < *(float *)(dish_object + 0x13c))) {
+        *(uint32_t *)(dish_object + 0x140) = *(uint32_t *)(dish_object + 0x13c);
       }
     }
     else {
-      floatValue3 = *(float *)(*(int32_t *)(result + 0x138) + 0x24) * 0.033333335 +
-              *(float *)(result + 0x140);
-      *(float *)(result + 0x140) = floatValue3;
-      if (*(float *)(result + 0x13c) < floatValue3) {
-        *(uint32_t *)(result + 0x140) = *(uint32_t *)(result + 0x13c);
+      angle_step = *(float *)(*(int32_t *)(dish_object + 0x138) + 0x24) * 0.033333335 +
+              *(float *)(dish_object + 0x140);
+      *(float *)(dish_object + 0x140) = angle_step;
+      if (*(float *)(dish_object + 0x13c) < angle_step) {
+        *(uint32_t *)(dish_object + 0x140) = *(uint32_t *)(dish_object + 0x13c);
       }
     }
   }
-  floatValue3 = *(float *)(result + 0x140) * 0.033333335 + *(float *)(result + 0x144);
-  *(float *)(result + 0x144) = floatValue3;
-  while (360.0 <= floatValue3) {
-    floatValue3 = *(float *)(result + 0x144) - 360.0;
-    *(float *)(result + 0x144) = floatValue3;
+  angle_step = *(float *)(dish_object + 0x140) * 0.033333335 + *(float *)(dish_object + 0x144);
+  *(float *)(dish_object + 0x144) = angle_step;
+  while (360.0 <= angle_step) {
+    angle_step = *(float *)(dish_object + 0x144) - 360.0;
+    *(float *)(dish_object + 0x144) = angle_step;
   }
-  Matrix_SetRotZ((Matrix *)(uintptr_t)(&stackFloat_50), (float)(*(float *)(result + 0x144) * 0.017453292));
+  Matrix_SetRotZ((Matrix *)(uintptr_t)(&stackFloat_50), (float)(*(float *)(dish_object + 0x144) * 0.017453292));
   afStack_28[0] =
-       stackFloat_50 * *(float *)(result + 0x148) +
-       stackFloat_38 * *(float *)(result + 0x150) + stackFloat_44 * *(float *)(result + 0x14c);
+       stackFloat_50 * *(float *)(dish_object + 0x148) +
+       stackFloat_38 * *(float *)(dish_object + 0x150) + stackFloat_44 * *(float *)(dish_object + 0x14c);
   afStack_28[1] =
-       stackFloat_4c * *(float *)(result + 0x148) +
-       stackFloat_34 * *(float *)(result + 0x150) + stackFloat_40 * *(float *)(result + 0x14c);
+       stackFloat_4c * *(float *)(dish_object + 0x148) +
+       stackFloat_34 * *(float *)(dish_object + 0x150) + stackFloat_40 * *(float *)(dish_object + 0x14c);
   afStack_28[2] =
-       stackFloat_48 * *(float *)(result + 0x148) +
-       stackFloat_30 * *(float *)(result + 0x150) + stackFloat_3c * *(float *)(result + 0x14c);
+       stackFloat_48 * *(float *)(dish_object + 0x148) +
+       stackFloat_30 * *(float *)(dish_object + 0x150) + stackFloat_3c * *(float *)(dish_object + 0x14c);
   afStack_28[3] =
-       stackFloat_44 * *(float *)(result + 0x158) +
-       stackFloat_50 * *(float *)(result + 0x154) + stackFloat_38 * *(float *)(result + 0x15c);
-  stackFloat_18 = stackFloat_40 * *(float *)(result + 0x158) +
-              stackFloat_4c * *(float *)(result + 0x154) + stackFloat_34 * *(float *)(result + 0x15c);
-  stackFloat_14 = stackFloat_3c * *(float *)(result + 0x158) +
-              stackFloat_48 * *(float *)(result + 0x154) + stackFloat_30 * *(float *)(result + 0x15c);
-  stackFloat_10 = stackFloat_50 * *(float *)(result + 0x160) +
-              stackFloat_38 * *(float *)(result + 0x168) + stackFloat_44 * *(float *)(result + 0x164);
-  intValue2 = *(int32_t *)(result + 0x178);
-  stackInt_4 = *(int32_t *)(result + 0x16c) + 1 + stackInt_2c;
-  stackFloat_c = stackFloat_4c * *(float *)(result + 0x160) +
-             stackFloat_34 * *(float *)(result + 0x168) + stackFloat_40 * *(float *)(result + 0x164);
-  stackFloat_8 = stackFloat_48 * *(float *)(result + 0x160) +
-             stackFloat_30 * *(float *)(result + 0x168) + stackFloat_3c * *(float *)(result + 0x164);
-  floatPtr7 = afStack_28;
-  floatPtr8 = (float *)(result + 0x70);
-  for (intValue6 = 10; intValue6 != 0; intValue6 = intValue6 + -1) {
-    *floatPtr8 = *floatPtr7;
-    floatPtr7 = floatPtr7 + 1;
-    floatPtr8 = floatPtr8 + 1;
+       stackFloat_44 * *(float *)(dish_object + 0x158) +
+       stackFloat_50 * *(float *)(dish_object + 0x154) + stackFloat_38 * *(float *)(dish_object + 0x15c);
+  stackFloat_18 = stackFloat_40 * *(float *)(dish_object + 0x158) +
+              stackFloat_4c * *(float *)(dish_object + 0x154) + stackFloat_34 * *(float *)(dish_object + 0x15c);
+  stackFloat_14 = stackFloat_3c * *(float *)(dish_object + 0x158) +
+              stackFloat_48 * *(float *)(dish_object + 0x154) + stackFloat_30 * *(float *)(dish_object + 0x15c);
+  stackFloat_10 = stackFloat_50 * *(float *)(dish_object + 0x160) +
+              stackFloat_38 * *(float *)(dish_object + 0x168) + stackFloat_44 * *(float *)(dish_object + 0x164);
+  rotor_object = *(int32_t *)(dish_object + 0x178);
+  stackInt_4 = *(int32_t *)(dish_object + 0x16c) + 1 + stackInt_2c;
+  stackFloat_c = stackFloat_4c * *(float *)(dish_object + 0x160) +
+             stackFloat_34 * *(float *)(dish_object + 0x168) + stackFloat_40 * *(float *)(dish_object + 0x164);
+  stackFloat_8 = stackFloat_48 * *(float *)(dish_object + 0x160) +
+             stackFloat_30 * *(float *)(dish_object + 0x168) + stackFloat_3c * *(float *)(dish_object + 0x164);
+  matrix_source = afStack_28;
+  matrix_target = (float *)(dish_object + 0x70);
+  for (word_count = 10; word_count != 0; word_count = word_count + -1) {
+    *matrix_target = *matrix_source;
+    matrix_source = matrix_source + 1;
+    matrix_target = matrix_target + 1;
   }
-  if (intValue2 != 0) {
-    *(float *)(intValue2 + 4) =
-         *(float *)(result + 0x140) / *(float *)(*(int32_t *)(result + 0x138) + 0x20);
-    intValue2 = *(int32_t *)(result + 0x178);
-    if (*(float *)(intValue2 + 4) < 0.0) {
-      *(uint32_t *)(intValue2 + 4) = 0;
+  if (rotor_object != 0) {
+    *(float *)(rotor_object + 4) =
+         *(float *)(dish_object + 0x140) / *(float *)(*(int32_t *)(dish_object + 0x138) + 0x20);
+    rotor_object = *(int32_t *)(dish_object + 0x178);
+    if (*(float *)(rotor_object + 4) < 0.0) {
+      *(uint32_t *)(rotor_object + 4) = 0;
       return;
     }
-    if (1.0 < *(float *)(intValue2 + 4)) {
-      *(uint32_t *)(intValue2 + 4) = 0x3f800000;
+    if (1.0 < *(float *)(rotor_object + 4)) {
+      *(uint32_t *)(rotor_object + 4) = 0x3f800000;
     }
   }
   return;

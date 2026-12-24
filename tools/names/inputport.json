@@ -1,0 +1,185 @@
+{
+  "module": "inputport",
+  "functions": {
+    "InputPort_InputHandler": {
+      "address": "004ED010",
+      "locals": [
+        {
+          "index": 0,
+          "original": "out",
+          "type": "int32_t",
+          "name": "state_object"
+        },
+        {
+          "index": 1,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "axis_value"
+        },
+        {
+          "index": 2,
+          "original": "uintValue2",
+          "type": "uint32_t",
+          "name": "binding_kind"
+        },
+        {
+          "index": 4,
+          "original": "uintPtr4",
+          "type": "uint32_t *",
+          "name": "binding"
+        },
+        {
+          "index": 5,
+          "original": "uintValue5",
+          "type": "uint32_t",
+          "name": "pressed_mask"
+        },
+        {
+          "index": 6,
+          "original": "intValue6",
+          "type": "int32_t",
+          "name": "binding_count"
+        },
+        {
+          "index": 7,
+          "original": "stackFloat_10",
+          "type": "float",
+          "name": "analog_w"
+        },
+        {
+          "index": 8,
+          "original": "stackFloat_c",
+          "type": "float",
+          "name": "analog_x"
+        },
+        {
+          "index": 9,
+          "original": "stackFloat_8",
+          "type": "float",
+          "name": "analog_z"
+        },
+        {
+          "index": 10,
+          "original": "stackFloat_4",
+          "type": "float",
+          "name": "analog_y"
+        }
+      ],
+      "body_digest": "3871d4c53ec1fa68516358bd53d290b028f8429aff4af34dc93d19172e58ff62"
+    },
+    "InputPort_Run": {
+      "address": "004ED560",
+      "locals": [
+        {
+          "index": 1,
+          "original": "uintPtr1",
+          "type": "uint8_t *",
+          "name": "controller_entry"
+        },
+        {
+          "index": 2,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "port_index"
+        }
+      ],
+      "body_digest": "153dc43ab9ad86dd0751180d6257580c8cf854d1a717db602f3c4bbef70b5939"
+    },
+    "InputPort_Setup": {
+      "address": "004ED5E0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "port_index"
+        },
+        {
+          "index": 1,
+          "original": "intValue2",
+          "type": "int",
+          "name": "binding_count"
+        },
+        {
+          "index": 3,
+          "original": "intValue3",
+          "type": "int",
+          "name": "analog_mode"
+        },
+        {
+          "index": 4,
+          "original": "floatValue",
+          "type": "float",
+          "name": "limit_x"
+        },
+        {
+          "index": 5,
+          "original": "floatValue2",
+          "type": "float",
+          "name": "accel_x"
+        },
+        {
+          "index": 6,
+          "original": "floatValue3",
+          "type": "float",
+          "name": "return_x"
+        },
+        {
+          "index": 7,
+          "original": "floatValue4",
+          "type": "float",
+          "name": "limit_y"
+        },
+        {
+          "index": 8,
+          "original": "floatValue5",
+          "type": "float",
+          "name": "accel_y"
+        },
+        {
+          "index": 9,
+          "original": "floatValue6",
+          "type": "float",
+          "name": "return_y"
+        },
+        {
+          "index": 10,
+          "original": "floatValue7",
+          "type": "float",
+          "name": "limit_z"
+        },
+        {
+          "index": 11,
+          "original": "floatValue8",
+          "type": "float",
+          "name": "accel_z"
+        },
+        {
+          "index": 12,
+          "original": "floatValue9",
+          "type": "float",
+          "name": "return_z"
+        },
+        {
+          "index": 13,
+          "original": "floatValue10",
+          "type": "float",
+          "name": "limit_w"
+        },
+        {
+          "index": 14,
+          "original": "floatValue11",
+          "type": "float",
+          "name": "accel_w"
+        },
+        {
+          "index": 15,
+          "original": "floatValue12",
+          "type": "float",
+          "name": "return_w"
+        }
+      ],
+      "body_digest": "62ce5d64deabbc791ebd228b2d0f419557a0e316d7698755a1a70255c5bfdb60"
+    }
+  }
+}

@@ -17,16 +17,16 @@
 
 uint32_t Light_GetActive(int32_t * count)
 {
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
+  int32_t pending_count;
+  uint32_t * pending_entry;
+  uint32_t * active_entry;
 
-  uintPtr2 = &globalData_00b04200;
-  uintPtr3 = (uint32_t *)(&globalData_00b01a00 + globalData_00b041d0 * 4);
-  for (intValue1 = globalData_00b03df0; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr3 = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    uintPtr3 = uintPtr3 + 1;
+  pending_entry = &globalData_00b04200;
+  active_entry = (uint32_t *)(&globalData_00b01a00 + globalData_00b041d0 * 4);
+  for (pending_count = globalData_00b03df0; pending_count != 0; pending_count = pending_count + -1) {
+    *active_entry = *pending_entry;
+    pending_entry = pending_entry + 1;
+    active_entry = active_entry + 1;
   }
   globalData_00b041d0 = globalData_00b041d0 + globalData_00b03df0;
   *count = globalData_00b03df0;

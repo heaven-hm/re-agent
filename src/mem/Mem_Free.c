@@ -18,13 +18,13 @@
 void Mem_Free(void * dataPtr)
 {
   rt_native_method_enter(0x004B0D10u, "Mem_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
-  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
-  uint32_t uintValue1;
+  int32_t user_pointer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t block_pointer;
 
   globalData_00942300 = globalData_00942300 + -1;
-  uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((param - 4U & 0xfffffffc))));
-  List_Remove(((Node *)igi_ptr((uintptr_t)((uintValue1)))));
-  crt_free(((void *)igi_ptr((uintptr_t)((uintValue1)))));
+  block_pointer = *((uint32_t *)igi_ptr((uintptr_t)((user_pointer - 4U & 0xfffffffc))));
+  List_Remove(((Node *)igi_ptr((uintptr_t)((block_pointer)))));
+  crt_free(((void *)igi_ptr((uintptr_t)((block_pointer)))));
   return;
 
 }
