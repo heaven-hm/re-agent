@@ -17,13 +17,20 @@
 
 void ParamReal64_Format(uint32_t * uintPtr, ParamText * paramText)
 {
-  uint32_t * value = (uint32_t *)igi_ptr((uintptr_t)(uintPtr));
-  int32_t param_text_address = (int32_t)igi_guest_addr((const void *)(paramText));
-  uint32_t name_address = *((uint32_t *)igi_ptr((uintptr_t)(param_text_address + 4)));
-  char * symbol_name = (char *)igi_ptr((uintptr_t)(name_address));
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(uintPtr));
+  int32_t task = (int32_t)igi_guest_addr((const void *)(paramText));
+  char * charPtr1;
+  char charValue2;
+  char * charPtr3;
 
-  while (*symbol_name != '\0') {
-    symbol_name = symbol_name + 1;
+  charPtr3 = *((char **)igi_ptr((uintptr_t)((task + 4))));
+  charValue2 = *charPtr3;
+  while (charValue2 != '\0') {
+    charPtr1 = charPtr3 + 1;
+    charPtr3 = charPtr3 + 1;
+    charValue2 = *charPtr1;
   }
-  Game_DataSymbolLoad(symbol_name, &globalData_00547a60, *value, value[1]);
+  Game_DataSymbolLoad(charPtr3,&globalData_00547a60,*vector,vector[1]);
+  return;
+
 }

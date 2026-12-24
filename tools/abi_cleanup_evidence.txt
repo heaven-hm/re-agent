@@ -547,3 +547,8 @@ SoldierRPG_UpdateInput	0x00456CF0	cdecl	c3 at 0x00456E32 -- `ret` with no immedi
 Viewport_GetRect	0x004E8200	cdecl	c3 at 0x004E8207 -- `ret` with no immediate, cdecl
 AIAction_MoveToEvent	0x0044D7D0	cdecl	c3 at 0x0044D85E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_MoveToEvent(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
 AIEvent_GetPos	0x0044D850	cdecl	c3 at 0x0044D86E -- bare `ret`, the one Vec3d* argument is popped by the caller (void AIEvent_GetPos(Vec3d * vec3D))
+ParamBool8_Format	0x004F0530	cdecl	c3 at 0x004F055A -- bare `ret`, the two arguments are popped by the caller (void ParamBool8_Format(char * text, ParamText * paramText))
+ParamExpression_Format	0x004F04A0	cdecl	c3 at 0x004F04C9 -- bare `ret`, the two arguments are popped by the caller (void ParamExpression_Format(char ** text, ParamText * paramText))
+ParamInt16_Format	0x004F0140	cdecl	c3 at 0x004F016A -- bare `ret`, the two arguments are popped by the caller (void ParamInt16_Format(int16_t * int16Ptr, ParamText * paramText))
+ParamInt32_Format	0x004F00E0	cdecl	c3 at 0x004F0109 -- bare `ret`, the two arguments are popped by the caller (void ParamInt32_Format(int * intPtr, ParamText * paramText))
+ParamString_Format	0x004F0430	cdecl	c3 at 0x004F0457 -- bare `ret`, the two arguments are popped by the caller (void ParamString_Format(char * text, ParamText * paramText))

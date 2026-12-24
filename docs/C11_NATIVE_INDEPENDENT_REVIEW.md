@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 614 |
-| - oracle bucket | 614 |
+| VERIFIED (total) | 619 |
+| - oracle bucket | 619 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 614 |
+| VERIFIED | 619 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -7444,6 +7444,66 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The fixture exercises the first free action slot only; the full action stack path is not covered.
 - Notes: 
 
+### `ParamInt32_Format` @ `0x004F00E0`
+
+- Source: `src/script/ParamInt32_Format.c`
+- Test: `tests/native/test_ParamInt32_Format.py::test_ParamInt32_Format_values`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F00E0: mov eax,[esp+8]; mov eax,[eax+4]; compares byte [eax] to 0 and walks the name byte by byte (mov cl,[eax+1]; inc eax; test cl,cl; jne); mov ecx,[esp+4]; mov edx,[ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3 (Game_DataSymbolLoad/crt_sprintf); ret.
+- Fixture provenance: tests/native/test_ParamInt32_Format.py seeds a dword value at 0x00B00000, a 0x20-byte ParamText at 0x00B01000 whose +4 word points at a NUL-terminated symbol name at 0x00B02000; cases cover 0, 1, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF and empty/short/long names.
+- Observables compared: eax and the watched value, ParamText and symbol-name regions byte for byte versus retail, the sprintf output buffer is written identically on both sides because the C11 body calls the same guest Game_DataSymbolLoad
+- Side effects: Game_DataSymbolLoad formats the symbol through crt_sprintf and writes to the shared script output stream
+- Test result: passed at f804244fd: 8 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: eflags is not compared by the differential harness
+- Notes: The body reads paramText+4 as a guest dword through igi_ptr instead of a pointer-to-pointer cast and walks the name from the guest address; the format pointer 0x0053FDE4 and the value dword match the two pushes in retail.
+
+### `ParamBool8_Format` @ `0x004F0530`
+
+- Source: `src/script/ParamBool8_Format.c`
+- Test: `tests/native/test_ParamBool8_Format.py::test_ParamBool8_Format_boundary_bytes`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F0530: same name walk as ParamInt32_Format; movsx edx, byte ptr [ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3; ret.
+- Fixture provenance: tests/native/test_ParamBool8_Format.py seeds a byte value at 0x00B00000 (0x00, 0x01, 0x7F, 0x80, 0xFF), ParamText at 0x00B01000 and symbol name at 0x00B02000, including empty and short names.
+- Observables compared: eax and the watched value, ParamText and symbol-name regions byte for byte versus retail
+- Side effects: Game_DataSymbolLoad formats the symbol through crt_sprintf
+- Test result: passed at f804244fd: 7 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: eflags is not compared by the differential harness
+- Notes: The byte is sign-extended (movsx), so the body casts the signed char read to int32_t before the call.
+
+### `ParamInt16_Format` @ `0x004F0140`
+
+- Source: `src/script/ParamInt16_Format.c`
+- Test: `tests/native/test_ParamInt16_Format.py::test_ParamInt16_Format_boundary_words`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F0140: same name walk; movsx edx, word ptr [ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3; ret.
+- Fixture provenance: tests/native/test_ParamInt16_Format.py seeds a word value at 0x00B00000 (0x0000, 0x0001, 0x7FFF, 0x8000, 0xFFFF), ParamText at 0x00B01000 and symbol name at 0x00B02000.
+- Observables compared: eax and the watched value, ParamText and symbol-name regions byte for byte versus retail
+- Side effects: Game_DataSymbolLoad formats the symbol through crt_sprintf
+- Test result: passed at f804244fd: 8 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: eflags is not compared by the differential harness
+- Notes: The word is sign-extended (movsx word), so the body casts the signed 16-bit read to int32_t.
+
+### `ParamExpression_Format` @ `0x004F04A0`
+
+- Source: `src/script/ParamExpression_Format.c`
+- Test: `tests/native/test_ParamExpression_Format.py::test_ParamExpression_Format_values`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F04A0: same name walk; mov edx, dword ptr [ecx]; push edx; push 0x53F730; push eax; call 0x4A53B3; ret.
+- Fixture provenance: tests/native/test_ParamExpression_Format.py seeds a dword at 0x00B00000 (0, 1, 0x7FFFFFFF, 0xFFFFFFFF), ParamText at 0x00B01000 and symbol name at 0x00B02000 including empty and long names.
+- Observables compared: eax and the watched value, ParamText and symbol-name regions byte for byte versus retail
+- Side effects: Game_DataSymbolLoad formats the symbol through crt_sprintf
+- Test result: passed at f804244fd: 6 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: eflags is not compared by the differential harness
+- Notes: The format pointer is 0x0053F730 (not 0x53FDE4), taken from the immediate in the retail push.
+
+### `ParamString_Format` @ `0x004F0430`
+
+- Source: `src/script/ParamString_Format.c`
+- Test: `tests/native/test_ParamString_Format.py::test_ParamString_Format_texts`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F0430: same name walk; mov ecx,[esp+4]; push ecx; push 0x53F730; push eax; call 0x4A53B3; ret.
+- Fixture provenance: tests/native/test_ParamString_Format.py seeds a NUL-terminated string at 0x00B00000 (empty, short, long), ParamText at 0x00B01000 and symbol name at 0x00B02000.
+- Observables compared: eax and the watched text, ParamText and symbol-name regions byte for byte versus retail
+- Side effects: Game_DataSymbolLoad formats the symbol through crt_sprintf
+- Test result: passed at f804244fd: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: eflags is not compared by the differential harness
+- Notes: Retail passes the raw first argument (the guest address of the string), not its contents; the body keeps that and hands it to the 0x0053F730 format.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -7546,7 +7606,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2017 retail-evidenced functions; only the entries
+1. Manually inspect the 2022 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

@@ -13487,6 +13487,112 @@
    ],
    "notes": "",
    "accepted": true
+  },
+  "ParamInt32_Format": {
+   "test_node": "tests/native/test_ParamInt32_Format.py::test_ParamInt32_Format_values",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F00E0: mov eax,[esp+8]; mov eax,[eax+4]; compares byte [eax] to 0 and walks the name byte by byte (mov cl,[eax+1]; inc eax; test cl,cl; jne); mov ecx,[esp+4]; mov edx,[ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3 (Game_DataSymbolLoad/crt_sprintf); ret.",
+   "fixture_provenance": "tests/native/test_ParamInt32_Format.py seeds a dword value at 0x00B00000, a 0x20-byte ParamText at 0x00B01000 whose +4 word points at a NUL-terminated symbol name at 0x00B02000; cases cover 0, 1, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF and empty/short/long names.",
+   "observables": [
+    "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail",
+    "the sprintf output buffer is written identically on both sides because the C11 body calls the same guest Game_DataSymbolLoad"
+   ],
+   "side_effects": [
+    "Game_DataSymbolLoad formats the symbol through crt_sprintf and writes to the shared script output stream"
+   ],
+   "test_result": "passed at f804244fd: 8 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "eflags is not compared by the differential harness"
+   ],
+   "notes": "The body reads paramText+4 as a guest dword through igi_ptr instead of a pointer-to-pointer cast and walks the name from the guest address; the format pointer 0x0053FDE4 and the value dword match the two pushes in retail.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewed_at": "2026-12-24"
+  },
+  "ParamBool8_Format": {
+   "test_node": "tests/native/test_ParamBool8_Format.py::test_ParamBool8_Format_boundary_bytes",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0530: same name walk as ParamInt32_Format; movsx edx, byte ptr [ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3; ret.",
+   "fixture_provenance": "tests/native/test_ParamBool8_Format.py seeds a byte value at 0x00B00000 (0x00, 0x01, 0x7F, 0x80, 0xFF), ParamText at 0x00B01000 and symbol name at 0x00B02000, including empty and short names.",
+   "observables": [
+    "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail"
+   ],
+   "side_effects": [
+    "Game_DataSymbolLoad formats the symbol through crt_sprintf"
+   ],
+   "test_result": "passed at f804244fd: 7 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "eflags is not compared by the differential harness"
+   ],
+   "notes": "The byte is sign-extended (movsx), so the body casts the signed char read to int32_t before the call.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewed_at": "2026-12-24"
+  },
+  "ParamInt16_Format": {
+   "test_node": "tests/native/test_ParamInt16_Format.py::test_ParamInt16_Format_boundary_words",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0140: same name walk; movsx edx, word ptr [ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3; ret.",
+   "fixture_provenance": "tests/native/test_ParamInt16_Format.py seeds a word value at 0x00B00000 (0x0000, 0x0001, 0x7FFF, 0x8000, 0xFFFF), ParamText at 0x00B01000 and symbol name at 0x00B02000.",
+   "observables": [
+    "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail"
+   ],
+   "side_effects": [
+    "Game_DataSymbolLoad formats the symbol through crt_sprintf"
+   ],
+   "test_result": "passed at f804244fd: 8 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "eflags is not compared by the differential harness"
+   ],
+   "notes": "The word is sign-extended (movsx word), so the body casts the signed 16-bit read to int32_t.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewed_at": "2026-12-24"
+  },
+  "ParamExpression_Format": {
+   "test_node": "tests/native/test_ParamExpression_Format.py::test_ParamExpression_Format_values",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F04A0: same name walk; mov edx, dword ptr [ecx]; push edx; push 0x53F730; push eax; call 0x4A53B3; ret.",
+   "fixture_provenance": "tests/native/test_ParamExpression_Format.py seeds a dword at 0x00B00000 (0, 1, 0x7FFFFFFF, 0xFFFFFFFF), ParamText at 0x00B01000 and symbol name at 0x00B02000 including empty and long names.",
+   "observables": [
+    "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail"
+   ],
+   "side_effects": [
+    "Game_DataSymbolLoad formats the symbol through crt_sprintf"
+   ],
+   "test_result": "passed at f804244fd: 6 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "eflags is not compared by the differential harness"
+   ],
+   "notes": "The format pointer is 0x0053F730 (not 0x53FDE4), taken from the immediate in the retail push.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewed_at": "2026-12-24"
+  },
+  "ParamString_Format": {
+   "test_node": "tests/native/test_ParamString_Format.py::test_ParamString_Format_texts",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0430: same name walk; mov ecx,[esp+4]; push ecx; push 0x53F730; push eax; call 0x4A53B3; ret.",
+   "fixture_provenance": "tests/native/test_ParamString_Format.py seeds a NUL-terminated string at 0x00B00000 (empty, short, long), ParamText at 0x00B01000 and symbol name at 0x00B02000.",
+   "observables": [
+    "eax and the watched text, ParamText and symbol-name regions byte for byte versus retail"
+   ],
+   "side_effects": [
+    "Game_DataSymbolLoad formats the symbol through crt_sprintf"
+   ],
+   "test_result": "passed at f804244fd: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "eflags is not compared by the differential harness"
+   ],
+   "notes": "Retail passes the raw first argument (the guest address of the string), not its contents; the body keeps that and hands it to the 0x0053F730 format.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewed_at": "2026-12-24"
   }
  },
  "reviewed_at": "2026-12-23",
