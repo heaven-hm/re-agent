@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 747 |
-| - oracle bucket | 747 |
+| VERIFIED (total) | 753 |
+| - oracle bucket | 753 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 747 |
+| VERIFIED | 753 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9040,6 +9040,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: A chain that ends at a node with a zero first word rather than a zero next pointer is not seeded separately.
 - Notes: Each guest pointer level is translated through igi_ptr; the path argument's guest address is recovered with igi_guest_addr before the offset arithmetic.
 
+### `HumanView_ClearAngles` @ `0x00464720`
+
+- Source: `src/human/HumanView_ClearAngles.c`
+- Test: `tests/native/test_HumanView_ClearAngles.py::test_HumanView_ClearAngles_zeroes_the_six_angle_words`
+- Oracle provenance: The body 00464720 mov eax, dword ptr [esp + 4]; 00464724 xor ecx, ecx; 00464726 mov dword ptr [eax + 0x120], ecx; 0046472c mov dword ptr [eax + 0x124], ecx; 00464732 mov dword ptr [eax + 0x128], ecx; 00464738 mov dword ptr [eax + 0x12c], ecx; 0046473e mov dword ptr [eax + 0x130], ecx; 00464744 mov dword ptr [eax + 0x134], ecx; 0046474a ret
+- Fixture provenance: tests/native/test_HumanView_ClearAngles.py seeds a 0x180-byte view with a byte pattern and watches the whole region; the six angle words at +0x120..+0x134 start non-zero and retail clears them.
+- Observables compared: the six angle words at view+0x120..+0x134 versus retail, every other byte of the watched 0x180-byte view versus retail
+- Side effects: writes six zero dwords into the view struct
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
+- Notes: 
+
+### `HumanView_GetEye` @ `0x00465800`
+
+- Source: `src/human/HumanView_GetEye.c`
+- Test: `tests/native/test_HumanView_GetEye.py::test_HumanView_GetEye_copies_the_six_word_eye_vector`
+- Oracle provenance: The body 00465800 mov eax, dword ptr [esp + 8]; 00465804 push esi; 00465805 push edi; 00465806 mov edi, dword ptr [esp + 0xc]; 0046580a lea esi, [eax + 0xe0]; 00465810 mov ecx, 6; 00465815 rep movsd dword ptr es:[edi], dword ptr [esi]; 00465817 pop edi; 00465818 pop esi; 00465819 ret
+- Fixture provenance: tests/native/test_HumanView_GetEye.py seeds a 0x180-byte view with a byte pattern and a 24-byte output buffer filled with 0xFF, and watches the output buffer.
+- Observables compared: the 24-byte output buffer versus retail
+- Side effects: writes six dwords into the caller's output buffer
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
+- Notes: 
+
+### `HumanView_GetMatrix` @ `0x00465880`
+
+- Source: `src/human/HumanView_GetMatrix.c`
+- Test: `tests/native/test_HumanView_GetMatrix.py::test_HumanView_GetMatrix_copies_the_ten_word_matrix`
+- Oracle provenance: The body 00465880 mov eax, dword ptr [esp + 8]; 00465884 push esi; 00465885 push edi; 00465886 mov edi, dword ptr [esp + 0xc]; 0046588a lea esi, [eax + 0xf8]; 00465890 mov ecx, 0xa; 00465895 rep movsd dword ptr es:[edi], dword ptr [esi]; 00465897 pop edi; 00465898 pop esi; 00465899 ret
+- Fixture provenance: tests/native/test_HumanView_GetMatrix.py seeds a 0x180-byte view with a byte pattern and a 40-byte output buffer filled with 0xFF, and watches the output buffer.
+- Observables compared: the 40-byte output matrix versus retail
+- Side effects: writes ten dwords into the caller's output matrix
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
+- Notes: 
+
+### `BinocularOverlay_SetPos` @ `0x00472630`
+
+- Source: `src/camera/BinocularOverlay_SetPos.c`
+- Test: `tests/native/test_BinocularOverlay_SetPos.py::test_BinocularOverlay_SetPos_copies_the_six_word_position`
+- Oracle provenance: The body 00472630 mov eax, dword ptr [esp + 4]; 00472634 push esi; 00472635 mov esi, dword ptr [esp + 0xc]; 00472639 push edi; 0047263a lea edi, [eax + 0x60]; 0047263d mov ecx, 6; 00472642 rep movsd dword ptr es:[edi], dword ptr [esi]; 00472644 pop edi; 00472645 pop esi; 00472646 ret
+- Fixture provenance: tests/native/test_BinocularOverlay_SetPos.py seeds a 0x100-byte overlay and a 24-byte position, and watches the overlay region around the +0x60 target.
+- Observables compared: the overlay position words at +0x60..+0x74 versus retail, every other byte of the watched 0x100-byte overlay versus retail
+- Side effects: writes six dwords into the overlay struct
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
+- Notes: 
+
+### `SectorObject_SetMatrix` @ `0x004E0810`
+
+- Source: `src/object/SectorObject_SetMatrix.c`
+- Test: `tests/native/test_SectorObject_SetMatrix.py::test_SectorObject_SetMatrix_copies_the_ten_word_matrix`
+- Oracle provenance: The body 004e0810 mov eax, dword ptr [esp + 4]; 004e0814 push esi; 004e0815 mov esi, dword ptr [esp + 0xc]; 004e0819 push edi; 004e081a lea edi, [eax + 0x70]; 004e081d mov ecx, 0xa; 004e0822 rep movsd dword ptr es:[edi], dword ptr [esi]; 004e0824 pop edi; 004e0825 pop esi; 004e0826 ret
+- Fixture provenance: tests/native/test_SectorObject_SetMatrix.py seeds a 0x100-byte sector object and a 40-byte matrix, and watches the sector object region around the +0x70 target.
+- Observables compared: the sector object matrix words at +0x70..+0x94 versus retail, every other byte of the watched 0x100-byte sector object versus retail
+- Side effects: writes ten dwords into the sector object struct
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
+- Notes: 
+
+### `Gun_Reset` @ `0x004785F0`
+
+- Source: `src/weapon/Gun_Reset.c`
+- Test: `tests/native/test_Gun_Reset.py::test_Gun_Reset_clears_the_flag_bytes_and_dwords`
+- Oracle provenance: The body 004785f0 mov eax, dword ptr [esp + 4]; 004785f4 xor ecx, ecx; 004785f6 mov byte ptr [eax + 0xf0], cl; 004785fc mov byte ptr [eax + 0x134], cl; 00478602 mov dword ptr [eax + 0x13c], ecx; 00478608 mov dword ptr [eax + 0x140], ecx; 0047860e mov dword ptr [eax + 0x148], ecx; 00478614 mov dword ptr [eax + 0x1a4], ecx; 0047861a mov dword ptr [eax + 0x1a8], ecx; 00478620 mov dword ptr [eax + 0x19c], ecx; 00478626 mov dword ptr [eax + 0x1a0], ecx; 0047862c mov dword ptr [eax + 0x198], ecx; 00478632 mov dword ptr [eax + 0x1ac], ecx; 00478638 ret
+- Fixture provenance: tests/native/test_Gun_Reset.py seeds a 0x200-byte gun with 0xFF and watches the whole region; the two flag bytes and nine dwords start non-zero and retail clears them.
+- Observables compared: the two flag bytes at +0xf0 and +0x134 and the nine cleared dwords versus retail, every other byte of the watched 0x200-byte gun versus retail
+- Side effects: writes two zero bytes and nine zero dwords into the gun struct
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9142,7 +9214,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2150 retail-evidenced functions; only the entries
+1. Manually inspect the 2156 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
