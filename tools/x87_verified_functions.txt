@@ -72,3 +72,7 @@
 0x004FE610 Particle2D_Translate src/fx/Particle2D_Translate.c  # x87: fld m64, fadd m64, fstp m64
 0x004FC7B0 PhysicsObj_IsResting src/physics/PhysicsObj_IsResting.c  # x87: fld m32, fcomp m32, fnstsw, fmul, faddp, fstp
 0x00469D00 ComputerMap_LookAt src/menu/ComputerMap_LookAt.c  # x87: fld m32, fmul m32, fstp m32, fadd m64, fstp m64
+0x00498000 TransContext_ProjectView src/render/TransContext_ProjectView.c  # x87: fld m32, fdivr m64, fmul m32, fadd m32, fstp m32
+0x0042EC30 Car_ApplyWheelDrop src/vehicle/Car_ApplyWheelDrop.c  # x87: fld m32, fsub m32, fstp m32
+0x004ECF80 Body_GetPointVelocity src/human/Body_GetPointVelocity.c  # x87: fld m32, fmul m32, fsubp, fstp m32, fadd m32
+0x004F8EF0 TerrainLightMap_SetDrawInfo src/world/TerrainLightMap_SetDrawInfo.c  # x87: fild m32, fdivr m32, fmul m32, fstp m32, fsubr m64
