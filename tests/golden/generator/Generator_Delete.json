@@ -1,0 +1,144 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Generator_Delete-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5486860,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5490304,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5507452,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5539478,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 5562597,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 5563236,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 11106052,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "27acb1f5d42648b812aa13a344eca2061868bd322379454116f2caa96180d287",
+   "inputs": {
+    "args": [
+     33554448,
+     33558560
+    ],
+    "mem": [
+     {
+      "addr": 5486860,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5490304,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5507452,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5539478,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 5562597,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 5563236,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11106052,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Generator_Delete:0",
+    "test_node": "tests/native/test_Generator_Delete.py::test_Generator_Delete"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "2cebf3a0490ff3614e335a7c2e266d7728e0183e9c9984f9275f1c08997dd196",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:58:44Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c6aeab667c19b3b5bcbebf90783cf96b65e69d682b392ad9ee7253d513afe3a6",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "36746bea75160f41a35aa64ced7279783b20cb4a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4437584,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "generator",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Generator_Delete(Generator * generator)",
+  "source": "src/generator/Generator_Delete.c",
+  "symbol": "Generator_Delete"
+ }
+}
