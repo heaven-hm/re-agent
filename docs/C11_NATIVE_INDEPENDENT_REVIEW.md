@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 819 |
-| - oracle bucket | 819 |
+| VERIFIED (total) | 825 |
+| - oracle bucket | 825 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 819 |
+| VERIFIED | 825 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9832,6 +9832,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Human_GetEyePos` @ `0x00465820`
+
+- Source: `src/human/Human_GetEyePos.c`
+- Test: `tests/native/test_Human_GetEyePos.py::test_Human_GetEyePos_crouching_eye_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00465820, executed in the Unicorn oracle.
+- Fixture provenance: A standing human with a 2.5 double eye offset at +0x30 and four dwords at +0x20..+0x2c; retail writes the standing offset constant and adds the human's eye height.
+- Observables compared: out+0x00..out+0x1c, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanAI_GetTargetPos` @ `0x00451380`
+
+- Source: `src/human/HumanAI_GetTargetPos.c`
+- Test: `tests/native/test_HumanAI_GetTargetPos.py::test_HumanAI_GetTargetPos_crouching_target_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00451380, executed in the Unicorn oracle.
+- Fixture provenance: An AI whose target cube pointer chain resolves to a seeded cube; the standing cube contributes the 2048.0 double offset to the third component.
+- Observables compared: out[0..5], eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanPlayer_ZiplineUpdate` @ `0x0040DEF0`
+
+- Source: `src/human/HumanPlayer_ZiplineUpdate.c`
+- Test: `tests/native/test_HumanPlayer_ZiplineUpdate.py::test_HumanPlayer_ZiplineUpdate_zipline_speed_from_gravity_term`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040DEF0, executed in the Unicorn oracle.
+- Fixture provenance: A human with no climb object and a 4.0 previous speed, with the three seeded position floats at +0xda4; retail computes the blended speed and scales the three floats.
+- Observables compared: human+0x664..0x66f, human+0xdb0, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Water_PreDraw` @ `0x00518A00`
+
+- Source: `src/fx/Water_PreDraw.c`
+- Test: `tests/native/test_Water_PreDraw.py::test_Water_PreDraw_predraw_halves_level_vectors`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00518A00, executed in the Unicorn oracle.
+- Fixture provenance: A water object with a 3.5 float level at +0x4c1c and seeded render vectors; retail halves the three copied vectors, widens the level to the double slot, points the renderer at it and pushes the level onto the stack.
+- Observables compared: water+0x4b4c..0x4b63, 0x00ba2040, 0x00a81020, 0x00a80308, renderer+0xdfc
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SplinePathGuide_SetStart` @ `0x0051B0B0`
+
+- Source: `src/anim/SplinePathGuide_SetStart.c`
+- Test: `tests/native/test_SplinePathGuide_SetStart.py::test_SplinePathGuide_SetStart_locates_segment_by_length`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051B0B0, executed in the Unicorn oracle.
+- Fixture provenance: A spline task with four nodes of lengths 1, 2, 3 and 4 and a 1.0 scale: the scaled total 6 locates node index 2 with ratio 1.0.
+- Observables compared: group+0x28, group+0x38, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerMap_ClampCamera` @ `0x0046A200`
+
+- Source: `src/menu/ComputerMap_ClampCamera.c`
+- Test: `tests/native/test_ComputerMap_ClampCamera.py::test_ComputerMap_ClampCamera_clamps_camera_to_extent`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046A200, executed in the Unicorn oracle.
+- Fixture provenance: A computer limit centred at (100,200,50) with a 4.0 half-size and camera offsets far outside the 8192 extent; retail clamps them to the extent and recentres.
+- Observables compared: 0x005bdd78..0x005bdd8f, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `Body_Reset` @ `0x004EC660`
 
 - Source: `src/human/Body_Reset.c`
@@ -10006,7 +10078,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2222 retail-evidenced functions; only the entries
+1. Manually inspect the 2228 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

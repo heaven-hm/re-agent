@@ -17,33 +17,44 @@
 
 uint32_t ComputerMap_ClampCamera(void)
 {
-  double doubleValue1;
-  double doubleValue2;
-  double doubleValue3;
-  double * get;
-  double localVar_18;
+  rt_native_method_enter(0x0046A200u, "ComputerMap_ClampCamera", 0u);
+  uint8_t * limit = ((uint8_t *)igi_ptr((uintptr_t)(ComputerLimit_Get())));
+  union { __typeof__(1.0) value; uint64_t bits; } extent;
+  union { __typeof__(1.0) value; uint64_t bits; } offset;
+  union { __typeof__(1.0) value; uint64_t bits; } anchor;
+  __typeof__(1.0) low;
+  __typeof__(1.0) high;
 
-  get = (double *)ComputerLimit_Get();
-  if (get != (double *)0x0) {
-    doubleValue1 = (double)(*(float *)(get + 3) * 0.5 * 4096.0);
-    doubleValue3 = -doubleValue1;
-    localVar_18 = _globalData_005bdd78 - *get;
-    if (_globalData_005bdd78 - *get < doubleValue3) {
-      localVar_18 = doubleValue3;
-    }
-    if (doubleValue1 < localVar_18) {
-      localVar_18 = doubleValue1;
-    }
-    doubleValue2 = _globalData_005bdd80 - get[1];
-    if (_globalData_005bdd80 - get[1] < doubleValue3) {
-      doubleValue2 = doubleValue3;
-    }
-    if (doubleValue1 < doubleValue2) {
-      doubleValue2 = doubleValue1;
-    }
-    _globalData_005bdd78 = localVar_18 + *get;
-    _globalData_005bdd80 = doubleValue2 + get[1];
-    _globalData_005bdd88 = (_globalData_005bdd88 - get[2]) + get[2];
+  if (limit == 0) {
+    return 0;
   }
+  extent.value = (__typeof__(1.0))igi_bits_float(*(((uint32_t *)igi_ptr((uintptr_t)((limit + 0x18)))))) *
+      (__typeof__(1.0))igi_bits_float(0x3f000000u) * (__typeof__(1.0))igi_bits_float(0x45800000u);
+  anchor.bits = *(((uint64_t *)igi_ptr((uintptr_t)((limit + 0x00)))));
+  offset.bits = *((uint64_t *)igi_ptr((uintptr_t)0x005bdd78u));
+  low = offset.value - anchor.value;
+  if (low < -extent.value) {
+    low = -extent.value;
+  }
+  if (extent.value < low) {
+    low = extent.value;
+  }
+  offset.value = low + anchor.value;
+  *((uint64_t *)igi_ptr((uintptr_t)0x005bdd78u)) = offset.bits;
+  anchor.bits = *(((uint64_t *)igi_ptr((uintptr_t)((limit + 0x08)))));
+  offset.bits = *((uint64_t *)igi_ptr((uintptr_t)0x005bdd80u));
+  high = offset.value - anchor.value;
+  if (high < -extent.value) {
+    high = -extent.value;
+  }
+  if (extent.value < high) {
+    high = extent.value;
+  }
+  offset.value = high + anchor.value;
+  *((uint64_t *)igi_ptr((uintptr_t)0x005bdd80u)) = offset.bits;
+  anchor.bits = *(((uint64_t *)igi_ptr((uintptr_t)((limit + 0x10)))));
+  offset.bits = *((uint64_t *)igi_ptr((uintptr_t)0x005bdd88u));
+  offset.value = (offset.value - anchor.value) + anchor.value;
+  *((uint64_t *)igi_ptr((uintptr_t)0x005bdd88u)) = offset.bits;
   return 0;
 }

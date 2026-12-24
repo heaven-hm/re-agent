@@ -124,3 +124,9 @@
 0x004057D0 Config_PlayerGetActiveMission src/config/Config_PlayerGetActiveMission.c  # x87: fild m32, fstp m64
 0x0044E740 AIFunction_GetScriptIntegerValue src/ai/AIFunction_GetScriptIntegerValue.c  # x87: fild m32, fstp m64
 0x00404710 Config_GraphicOptionsGetDevice src/config/Config_GraphicOptionsGetDevice.c  # x87: fild m32, fstp m64
+0x00465820 Human_GetEyePos src/human/Human_GetEyePos.c  # x87: fld m64, fadd m64, fstp m64
+0x00451380 HumanAI_GetTargetPos src/human/HumanAI_GetTargetPos.c  # x87: fld m64, fadd m64, fstp m64
+0x0040DEF0 HumanPlayer_ZiplineUpdate src/human/HumanPlayer_ZiplineUpdate.c  # x87: fld m32, fchs, fmul m32, faddp, fst m32, fld st, fstp m32
+0x00518A00 Water_PreDraw src/fx/Water_PreDraw.c  # x87: fld m32, fmul m32, fstp m32, fstp m64
+0x0051B0B0 SplinePathGuide_SetStart src/anim/SplinePathGuide_SetStart.c  # x87: fld m32, fadd m32, fmul m32, fcom m32, fnstsw, fsub m32, fdiv m32, fstp m32
+0x0046A200 ComputerMap_ClampCamera src/menu/ComputerMap_ClampCamera.c  # x87: fld m32, fmul m32, fstp m64, fld m64, fsub m64, fchs, fst m64, fcomp st, fnstsw, fld st, fadd m64
