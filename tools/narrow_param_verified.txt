@@ -1,16 +1,32 @@
-# Functions whose narrow (1/2-byte) reads of incoming stack arguments have been
-# verified against the US retail IGI.EXE and whose recovered C signature
-# declares the matching narrow parameter type at the same cdecl stack slot.
-#
-# The bridge only waives the ABI narrow-stack-param rejection for entries listed
-# here, and only when EVERY narrow argument read matches the C signature width
-# and signedness (tools/gen_src_bridge.py:narrow_param_read_is_safe). Each entry
-# must have a dedicated differential test under tests/native/.
-#
-# Format: address name source  # retail evidence
 0x0048F120 AppContext_SetFullscreen src/core/AppContext_SetFullscreen.c  # movsx eax, byte [esp+4]; mov [0x5C8C00], eax; ret
 0x0048F1A0 AppContext_SetDebugged src/core/AppContext_SetDebugged.c  # movsx eax, byte [esp+4]; mov [0x5C8BF8], eax; ret
 0x0048F1C0 AppContext_SetCompileScripts src/core/AppContext_SetCompileScripts.c  # movsx eax, byte [esp+4]; mov [0x5C8BEC], eax; ret
 0x0048F1E0 AppContext_SetDebugText src/core/AppContext_SetDebugText.c  # movsx eax, byte [esp+4]; mov [0x5C8BF4], eax; ret
 0x0048F240 AppContext_SetLightmapsUsed src/core/AppContext_SetLightmapsUsed.c  # movsx eax, byte [esp+4]; mov [0x5C8BE4], eax; ret
 0x0048F260 AppContext_SetTerrainLightmapsUsed src/core/AppContext_SetTerrainLightmapsUsed.c  # movsx eax, byte [esp+4]; mov [0x5C8BE8], eax; ret
+0x004E7340 Sound_SetSilent src/sound/Sound_SetSilent.c  # mov al, byte [esp+4]; mov [0x00A5E60B], al; ret
+0x004E6060 Sound_SetUnusedByte src/sound/Sound_SetUnusedByte.c  # mov al, byte [esp+4]; mov [0x00A5E608], al; ret
+0x00499F90 Rain_SetFalling src/fx/Rain_SetFalling.c  # mov al, byte [esp+8]; mov [ecx+0x56AC], al; ret
+0x004FE5D0 Particle2D_SetAutoDelete src/fx/Particle2D_SetAutoDelete.c  # mov al, byte [esp+8]; mov [ecx+0xFD], al; ret
+0x00426D80 CarDoor_SetOpen src/vehicle/CarDoor_SetOpen.c  # mov al, byte [esp+8]; mov [ecx+0x140], al; ret
+0x00447D60 Door_SetPicked src/world/Door_SetPicked.c  # mov al, byte [esp+8]; mov [ecx+0x19D], al; ret
+0x00503D50 SimpointObjContainer_SetAutoDelete src/misc/SimpointObjContainer_SetAutoDelete.c  # mov al, byte [esp+8]; mov [ecx+0x60], al; ret
+0x00416D60 Game_SetPaused src/core/Game_SetPaused.c  # mov ecx, [0x57BABC]; mov al, byte [esp+4]; mov [ecx+0xE0], al; ret
+0x00490350 Keyboard_SetBlocked src/keyboard/Keyboard_SetBlocked.c  # mov al, byte [esp+4]; mov [0xC28C60], al; ret
+0x0048F480 AppMain_SetRunning src/core/AppMain_SetRunning.c  # mov al, byte [esp+4]; mov [0x5C8DE8], al; ret
+0x004F9460 Graph_SetNodeSize src/graph/Graph_SetNodeSize.c  # push esi; mov si, word [esp+8]; ... mov [edx*8+0xA77228], si
+0x004E7830 TextWin_SetVisible src/menu/TextWin_SetVisible.c  # movsx eax, byte [esp+8]; mov ecx, [esp+4]; mov [ecx+4], eax; ret
+0x00401860 TaskEvent_Set src/qtask/TaskEvent_Set.c  # mov eax, [esp+8]; mov dx, word [esp+4]; and eax, 0xFF; ... mov [eax+0x54F930], dx
+0x00401890 TaskEvent_Set2 src/qtask/TaskEvent_Set2.c  # mov eax, [esp+8]; mov cx, word [esp+4]; ... mov [eax+0x54F930], cx
+0x00401CF0 TaskType_IsA src/qtask/TaskType_IsA.c  # mov eax, [esp+4]; mov cx, word [esp+8]; cmp ax, cx; je 0x401D1B
+0x00489640 AIDetection_AddMaskType src/ai/AIDetection_AddMaskType.c  # mov ax, word [esp+4]; mov word [ecx*2+0x5C8AC4], ax; mov eax, 1; shl eax, cl
+0x004F1B50 ParamEvent_Free src/script/ParamEvent_Free.c  # movsx eax, byte [esp+4]; mov byte [eax+0xA758C8], 0; ret
+0x00401810 TaskEvent_Alloc2 src/qtask/TaskEvent_Alloc2.c  # mov dx, word [esp+4]; lea ecx, [eax+eax*2]; shl ecx, 1; mov [ecx+0x54F930], dx
+0x00452B80 NodeGrid_Stamp src/nodegrid/NodeGrid_Stamp.c  # mov bl, byte [esp+0x14]; test bl, bl; je 0x452BC9 (dword [eax] -= ecx) else += ecx
+0x005305F0 Lzss_FindNextNode src/lzss/Lzss_FindNextNode.c  # movsx eax, word [esp+8]; mov edx, [esp+4]; mov cx, word [edx+eax*2+2]
+0x004512A0 AITarget_Remove src/ai/AITarget_Remove.c  # mov cl, byte [esp+0x14]; test cl, cl; je ... (increment skipped when zero)
+0x00530520 Lzss_ContractNode src/lzss/Lzss_ContractNode.c  # mov si, word [esp+0x10]; movsx ... (signed short new index)
+0x004EE8E0 Tga_WriteHeader src/core/Tga_WriteHeader.c  # mov dx, word [esp+0xc]; mov [eax+0xc], dx (width word)
+0x00401C10 Task_FindLastChild src/qtask/Task_FindLastChild.c  # mov dx, word [esp+8]; cmp word [eax+0x1c], dx
+0x00401C40 Task_FindNext src/qtask/Task_FindNext.c  # mov cx, word [esp+8]; cmp word [eax+0x1c], cx
+0x00401C80 Task_FindPrev src/qtask/Task_FindPrev.c  # mov cx, word [esp+8]; cmp word [eax+0x1c], cx

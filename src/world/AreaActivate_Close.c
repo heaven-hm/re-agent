@@ -17,12 +17,12 @@
 
 void AreaActivate_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x005049F0u, "AreaActivate_Close", 0u);
 
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a7a7b4));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a7a7b4)))));
   TaskEvent_Free(globalData_0054e69e);
   globalData_0054e69e = 0xff;
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e69c) & 0xFFFFULL)))));
+  TaskType_Free(globalData_0054e69c);
   globalData_0054e69c = 0x181;
   return;
 

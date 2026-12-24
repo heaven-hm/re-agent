@@ -6,10 +6,9 @@
 # evidence record in docs/c11_native_independent_review.json.
 Expr_Parse no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Gun_ParamChangedHandler no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
-ParamEnum_Free no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Parse_Statement no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 RadarDish_Delete no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Resource_Exists no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 RotatingObject_Delete no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 SCameraLens_Delete no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
-SymbolTable_Lookup no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
+SymbolTable_Lookup no fixture reaches the code under test: its out-parameter aliases the caller stack argument slot, so the C body must write guest scratch and the C11-vs-recompiled diff observes that write

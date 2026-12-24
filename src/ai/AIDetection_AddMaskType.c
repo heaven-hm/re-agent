@@ -17,6 +17,7 @@
 
 int AIDetection_AddMaskType(uint16_t uint16Value)
 {
+  rt_native_method_enter(0x00489640u, "AIDetection_AddMaskType", 1u, (uint64_t)(uint32_t)(uint16Value));
   uint32_t type = (uint32_t)(uint16Value);
   int16_t * shortPtr1;
   int32_t intValue2;
@@ -31,7 +32,7 @@ int AIDetection_AddMaskType(uint16_t uint16Value)
     shortPtr1 = shortPtr1 + 1;
     intValue2 = intValue2 + 1;
   } while ((int32_t)shortPtr1 < 0x5c8b04);
-  Warning_Show((const char *)(uintptr_t)(string_AIDetection_QTask_mask_is_full_00541280));
+  Warning_Show(((const char *)igi_ptr((uintptr_t)((string_AIDetection_QTask_mask_is_full_00541280)))));
   return (int)(0);
 
 }
