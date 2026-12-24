@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 828 |
-| - oracle bucket | 828 |
+| VERIFIED (total) | 829 |
+| - oracle bucket | 829 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 828 |
+| VERIFIED | 829 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10012,6 +10012,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only two animation entries are exercised.
 - Notes: 
 
+### `Human_DetectInfoHandler` @ `0x0045FE30`
+
+- Source: `src/human/Human_DetectInfoHandler.c`
+- Test: `tests/native/test_Human_DetectInfoHandler.py::test_Human_DetectInfoHandler_fills_detection_info_message`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148146f9679915a01) at 0x0045FE30, executed in the Unicorn oracle.
+- Fixture provenance: A human with seeded mask, eye height, state flags and origin, and a zeroed message destination.
+- Observables compared: message header fields, eye position doubles
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10114,7 +10126,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2231 retail-evidenced functions; only the entries
+1. Manually inspect the 2232 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
