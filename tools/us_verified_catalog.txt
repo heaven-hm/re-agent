@@ -112,3 +112,4 @@
 0x004F0460 ParamExpression_Parse src/script/ParamExpression_Parse.c
 0x004EF7F0 ParamQTaskNote_Copy src/script/ParamQTaskNote_Copy.c
 0x004E3F80 SplineObjSegment_Delete src/anim/SplineObjSegment_Delete.c
+0x00530740 Lzss_Decompress src/lzss/Lzss_Decompress.c
