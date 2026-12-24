@@ -38,8 +38,13 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
+<<<<<<< HEAD
 | VERIFIED (total) | 758 |
 | - oracle bucket | 758 |
+=======
+| VERIFIED (total) | 761 |
+| - oracle bucket | 761 |
+>>>>>>> origin/develop
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +57,11 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
+<<<<<<< HEAD
 | VERIFIED | 758 |
+=======
+| VERIFIED | 761 |
+>>>>>>> origin/develop
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9148,6 +9157,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: While building this fixture the bucket sentinel link was found wrong: a removed node's prev link must name the slot that points at it, otherwise List_Remove leaves the bucket head on the freed node and the next lookup loops. Fixed in tests/symbol_table_fixtures.py.
 
+<<<<<<< HEAD
 ### `Door_FindNearest` @ `0x00446470`
 
 - Source: `src/world/Door_FindNearest.c`
@@ -9155,11 +9165,21 @@ Oracle bucket (1441 retail-evidenced functions):
 - Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00446470, executed in the Unicorn oracle.
 - Fixture provenance: A query point within the seeded radius of the door.
 - Observables compared: query distance and nearest pointer
+=======
+### `RainObj_MoveDrops` @ `0x004F70B0`
+
+- Source: `src/fx/RainObj_MoveDrops.c`
+- Test: `tests/native/test_RainObj_MoveDrops.py::test_RainObj_MoveDrops_advances_two_drop_positions`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F70B0, executed in the Unicorn oracle.
+- Fixture provenance: Two drop pointers with positions and velocities, rain kill threshold 100.0f; retail advances both positions and keeps the drops above the threshold.
+- Observables compared: d1[0..5], d2[0..5]
+>>>>>>> origin/develop
 - Side effects: none observed
 - Test result: 
 - Limitations: none recorded
 - Notes: 
 
+<<<<<<< HEAD
 ### `Text_GetRect` @ `0x004B6F90`
 
 - Source: `src/menu/Text_GetRect.c`
@@ -9171,6 +9191,55 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test result: 
 - Limitations: none recorded
 - Notes: 
+=======
+### `Light_Remove` @ `0x004DAAF0`
+
+- Source: `src/light/Light_Remove.c`
+- Test: `tests/native/test_Light_Remove.py::test_Light_Remove_swaps_last_light`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DAAF0: read the light's index from the map at 0xB041F4 keyed by the light address, decrement the count at 0xB041E8, and when the removed light is not the last one swap the last entry into the freed slot through the slot table at 0xB041E4, the stride at 0xB041F0 and the base at 0xB041E0.
+- Fixture provenance: tests/native/test_Light_Remove.py seeds the light map, slot table and entry data for a two-light table where light index 0 is removed (swap path) and a one-light table where it is already the last entry.
+- Observables compared: eax versus retail for the swap and last-entry cases, the count global, the slot table, the index map entries and the swapped index map entry, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: decrements the light count global at 0xB041E8, rewrites the slot table and index map entries for the swapped light
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Only two lights are seeded; a table of three or more is not swept.
+- Notes: The body replaces the decompiler's host-width casts with explicit igi_ptr translation at every level.
+
+### `Binocular_StopSound` @ `0x00470800`
+
+- Source: `src/camera/Binocular_StopSound.c`
+- Test: `tests/native/test_Binocular_StopSound.py::test_Binocular_StopSound_clears_task_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00470800: take the sound task pointer at binocular+0x1C4; when present, stop its sound if the task's first word is non-zero, call TaskRef_Remove on the task pointer, and clear the slot.
+- Fixture provenance: tests/native/test_Binocular_StopSound.py seeds a binocular with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded so the reference swap runs on both sides.
+- Observables compared: eax versus retail for the no-task and task-present cases, the binocular object, the task node and the TaskRef registry count, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: clears the sound task slot at binocular+0x1C4, decrements the TaskRef registry count and rewrites its index map through TaskRef_Remove
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher, whose table is not part of this fixture.
+- Notes: TaskRef_Remove is an active native and runs on our side from the fixture's seeded registry.
+
+### `Heli_StopSound` @ `0x00431A80`
+
+- Source: `src/vehicle/Heli_StopSound.c`
+- Test: `tests/native/test_Heli_StopSound.py::test_Heli_StopSound_clears_sound_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00431A80: take the sound task pointer at heli+0x74C; when present, stop its sound if the task's first word is non-zero, call TaskRef_Remove and clear the slot.
+- Fixture provenance: tests/native/test_Heli_StopSound.py seeds a heli with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded.
+- Observables compared: eax versus retail for the no-task and task-present cases, the heli object, the task node and the TaskRef registry count, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: clears the sound task slot at heli+0x74C, decrements the TaskRef registry count and rewrites its index map through TaskRef_Remove
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher.
+- Notes: The body translates heli+0x74C and the task pointer explicitly through igi_ptr.
+
+### `Plane_StopSound` @ `0x00433760`
+
+- Source: `src/vehicle/Plane_StopSound.c`
+- Test: `tests/native/test_Plane_StopSound.py::test_Plane_StopSound_keeps_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00433760: take the sound task pointer at plane+0x834; when present, stop its sound if the task's first word is non-zero and call TaskRef_Remove, leaving the slot populated.
+- Fixture provenance: tests/native/test_Plane_StopSound.py seeds a plane with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded.
+- Observables compared: eax versus retail for the no-task and task-present cases, the plane object, the task node and the TaskRef registry count, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: decrements the TaskRef registry count and rewrites its index map through TaskRef_Remove, leaves the sound task slot at plane+0x834 unchanged, unlike the binocular and heli bodies
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher.
+- Notes: The body translates plane+0x834 and the task pointer explicitly through igi_ptr.
+>>>>>>> origin/develop
 
 ## Faulted functions
 
@@ -9274,7 +9343,11 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
+<<<<<<< HEAD
 1. Manually inspect the 2161 retail-evidenced functions; only the entries
+=======
+1. Manually inspect the 2164 retail-evidenced functions; only the entries
+>>>>>>> origin/develop
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
