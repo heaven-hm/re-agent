@@ -17,6 +17,7 @@
 
 void VirModel_SaveCount(void)
 {
+  rt_native_method_enter(0x004CEF30u, "VirModel_SaveCount", 0u);
   globalData_00a4edf0 = globalData_00a4edec;
   return;
 

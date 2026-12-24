@@ -17,13 +17,15 @@
 
 void Gun_DrawHandler(Gun * gun)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
-  uint32_t type;
+  rt_native_method_enter(0x00478970u, "Gun_DrawHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun)))));
 
-  if ((*(int32_t *)(group + 0x144) != 0) || (*(int32_t *)(*(int32_t *)(group + 0x128) + 0x618) != 5)) {
-    type = RigidDynCubeObj_GetType();
-    (**(CodePointer **)(&globalData_00a982e0 + (type & 0xffff) * 4))(group,0);
+  if ((*(int32_t *)igi_ptr((uintptr_t)(group + 0x144)) != 0) ||
+      (*(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)igi_ptr((uintptr_t)(group + 0x128)) + 0x618)) != 5)) {
+    uint32_t type = (uint32_t)RigidDynCubeObj_GetType();
+    GuestCodePointer handler = igi_guest_code_pointer(0x00A982E0u + (type & 0xFFFFu) * 4u);
+    uint32_t arguments[2] = { (uint32_t)group, 0u };
+    (void)igi_call_guest(handler, 2u, arguments);
   }
   return;
-
 }
