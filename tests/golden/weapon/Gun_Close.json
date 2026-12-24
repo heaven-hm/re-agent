@@ -1,0 +1,1037 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Gun_Close-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507000,
+      "bytes": "05"
+     },
+     {
+      "addr": 5507001,
+      "bytes": "04"
+     },
+     {
+      "addr": 5507002,
+      "bytes": "03"
+     },
+     {
+      "addr": 5507003,
+      "bytes": "02"
+     },
+     {
+      "addr": 5507004,
+      "bytes": "01"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 6022080,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 6022084,
+      "bytes": "0000"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "0100"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "5addd251cb8ad5cccacd4de1613767fbf23571bc15ba955fd118e0efb9fb3790",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5507000,
+      "bytes": "05"
+     },
+     {
+      "addr": 5507001,
+      "bytes": "04"
+     },
+     {
+      "addr": 5507002,
+      "bytes": "03"
+     },
+     {
+      "addr": 5507003,
+      "bytes": "02"
+     },
+     {
+      "addr": 5507004,
+      "bytes": "01"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 6022080,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 6022084,
+      "bytes": "0000"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "0100"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "100000020000000010000002"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "f460a900f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gun_Close:0",
+    "test_node": "tests/native/test_Gun_Close.py::test_Gun_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Gun_Close-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507000,
+      "bytes": "06"
+     },
+     {
+      "addr": 5507001,
+      "bytes": "05"
+     },
+     {
+      "addr": 5507002,
+      "bytes": "04"
+     },
+     {
+      "addr": 5507003,
+      "bytes": "03"
+     },
+     {
+      "addr": 5507004,
+      "bytes": "02"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 6022080,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 6022084,
+      "bytes": "0100"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "0200"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "2162f90f481d2995483c115c2190c7c74f36f7303cb7d83923649679d6bda6ff",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5507000,
+      "bytes": "06"
+     },
+     {
+      "addr": 5507001,
+      "bytes": "05"
+     },
+     {
+      "addr": 5507002,
+      "bytes": "04"
+     },
+     {
+      "addr": 5507003,
+      "bytes": "03"
+     },
+     {
+      "addr": 5507004,
+      "bytes": "02"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 6022080,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 6022084,
+      "bytes": "0100"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "0200"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "100000020000000010000002"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "f460a900f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gun_Close:1",
+    "test_node": "tests/native/test_Gun_Close.py::test_Gun_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Gun_Close-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507000,
+      "bytes": "07"
+     },
+     {
+      "addr": 5507001,
+      "bytes": "06"
+     },
+     {
+      "addr": 5507002,
+      "bytes": "05"
+     },
+     {
+      "addr": 5507003,
+      "bytes": "04"
+     },
+     {
+      "addr": 5507004,
+      "bytes": "03"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568858,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 6022080,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 6022084,
+      "bytes": "0200"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "0300"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493232,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "5fe7ab06f08b2d378f4bf45da2ee55041f5941e9037fa50c082b8c4e47bab08b",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5507000,
+      "bytes": "07"
+     },
+     {
+      "addr": 5507001,
+      "bytes": "06"
+     },
+     {
+      "addr": 5507002,
+      "bytes": "05"
+     },
+     {
+      "addr": 5507003,
+      "bytes": "04"
+     },
+     {
+      "addr": 5507004,
+      "bytes": "03"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568858,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 6022080,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 6022084,
+      "bytes": "0200"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "0300"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "100000020000000010000002"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493232,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "f460a900f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gun_Close:2",
+    "test_node": "tests/native/test_Gun_Close.py::test_Gun_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Gun_Close-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507000,
+      "bytes": "04"
+     },
+     {
+      "addr": 5507001,
+      "bytes": "03"
+     },
+     {
+      "addr": 5507002,
+      "bytes": "02"
+     },
+     {
+      "addr": 5507003,
+      "bytes": "01"
+     },
+     {
+      "addr": 5507004,
+      "bytes": "00"
+     },
+     {
+      "addr": 5568816,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 6022080,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 6022084,
+      "bytes": "ff7f"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "0080"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 13065904,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 13065952,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "e05e8f9fd58a2a0fcab2fdb3c270e9bf8ca98b1c9a0a59cd3b271ed7b9216ca4",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5507000,
+      "bytes": "04"
+     },
+     {
+      "addr": 5507001,
+      "bytes": "03"
+     },
+     {
+      "addr": 5507002,
+      "bytes": "02"
+     },
+     {
+      "addr": 5507003,
+      "bytes": "01"
+     },
+     {
+      "addr": 5507004,
+      "bytes": "00"
+     },
+     {
+      "addr": 5568816,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 6022080,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 6022084,
+      "bytes": "ff7f"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "0080"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "100000020000000010000002"
+     },
+     {
+      "addr": 13065904,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 13065952,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "f460a900f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gun_Close:3",
+    "test_node": "tests/native/test_Gun_Close.py::test_Gun_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Gun_Close-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507000,
+      "bytes": "03"
+     },
+     {
+      "addr": 5507001,
+      "bytes": "02"
+     },
+     {
+      "addr": 5507002,
+      "bytes": "01"
+     },
+     {
+      "addr": 5507003,
+      "bytes": "00"
+     },
+     {
+      "addr": 5507004,
+      "bytes": "ff"
+     },
+     {
+      "addr": 5568816,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5570346,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 6022080,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 6022084,
+      "bytes": "feff"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "ffff"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 14638720,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 14638768,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "5e20599d90dad01fc7d03e86f0d1aad328d2908e4d75908d42084e0fb5029a2e",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5507000,
+      "bytes": "03"
+     },
+     {
+      "addr": 5507001,
+      "bytes": "02"
+     },
+     {
+      "addr": 5507002,
+      "bytes": "01"
+     },
+     {
+      "addr": 5507003,
+      "bytes": "00"
+     },
+     {
+      "addr": 5507004,
+      "bytes": "ff"
+     },
+     {
+      "addr": 5568816,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5570346,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 6022080,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 6022084,
+      "bytes": "feff"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "ffff"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "100000020000000010000002"
+     },
+     {
+      "addr": 14638720,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 14638768,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "f460a900f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gun_Close:4",
+    "test_node": "tests/native/test_Gun_Close.py::test_Gun_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "f2818be31c63eb0de68684a510be081316c8240d791b8290945b9fa28c792287",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T03:24:40Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "640ed40e16f6e1f81c415902161f292208ed74ea272a4477aae64539b8012a80",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@de00b7b5e"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4696640,
+  "arg_is_ptr": [],
+  "module": "weapon",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Gun_Close(void)",
+  "source": "src/weapon/Gun_Close.c",
+  "symbol": "Gun_Close"
+ }
+}

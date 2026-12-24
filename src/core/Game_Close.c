@@ -17,7 +17,7 @@
 
 void Game_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x004166C0u, "Game_Close", 0u);
 
   TaskEvent_Free(globalData_0053954d);
   TaskEvent_Free(globalData_00539547);
@@ -34,13 +34,13 @@ void Game_Close(void)
   TaskEvent_Free(globalData_00539541);
   TaskEvent_Free(globalData_00539540);
   TaskEvent_Free(globalData_0053954e);
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL)))));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057ba9c));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057baa0));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057baa4));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057baa8));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057baac));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057bab0));
+  TaskType_Free(globalData_0057b1a2);
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_0057ba9c)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_0057baa0)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_0057baa4)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_0057baa8)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_0057baac)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_0057bab0)))));
   return;
 
 }

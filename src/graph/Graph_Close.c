@@ -17,9 +17,9 @@
 
 void Graph_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x004FB110u, "Graph_Close", 0u);
 
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a76d10));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a76d10)))));
   TaskEvent_Free(globalData_0054e368);
   TaskEvent_Free(globalData_0054e369);
   TaskEvent_Free(globalData_0054e36a);
@@ -30,7 +30,7 @@ void Graph_Close(void)
   TaskEvent_Free(globalData_0054e370);
   TaskEvent_Free(globalData_0054e36f);
   TaskEvent_Free(globalData_0054e371);
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e364) & 0xFFFFULL)))));
+  TaskType_Free(globalData_0054e364);
   return;
 
 }

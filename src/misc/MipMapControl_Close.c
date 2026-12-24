@@ -17,10 +17,10 @@
 
 void MipMapControl_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x0051EEC0u, "MipMapControl_Close", 0u);
 
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a83790));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054eee0) & 0xFFFFULL)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a83790)))));
+  TaskType_Free(globalData_0054eee0);
   return;
 
 }
