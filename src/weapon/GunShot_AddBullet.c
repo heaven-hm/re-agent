@@ -17,56 +17,46 @@
 
 void GunShot_AddBullet(GunShot * gunShot, Vec3d * pos, Vec3f * dir, char * text2, int intValue, int intValue4)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(gunShot));
-  int32_t * position = (int32_t *)igi_ptr((uintptr_t)(pos));
-  int32_t * direction = (int32_t *)igi_ptr((uintptr_t)(dir));
-  int32_t type = (int32_t)igi_guest_addr((const void *)(text2));
-  int32_t argValue5 = (int32_t)(intValue);
-  int32_t argValue6 = (int32_t)(intValue4);
-  float floatValue1;
-  int32_t intValue2;
-  int32_t intValue3;
-  int32_t * ptrVal4;
-  int32_t intValue5;
-  int32_t * ptrVal6;
+  rt_native_method_enter(0x0047B190u, "GunShot_AddBullet", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gunShot)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dir)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text2)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue4));
+  uint32_t shot = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunShot)))));
+  uint32_t position_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pos)))));
+  uint32_t direction_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dir)))));
+  uint32_t type = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text2)))));
+  uint32_t bullet_count = *(uint32_t *)igi_ptr((uintptr_t)(shot + 0x94u));
+  uint32_t shot_count = *(uint32_t *)igi_ptr((uintptr_t)(shot + 0x90u));
+  uint32_t slot = shot + 0xe0u;
+  uint32_t index = 0;
+  __typeof__(0.0L) speed;
 
-  if (0xe < *(int32_t *)(text + 0x94)) {
-    *(int32_t *)(text + 0x90) = *(int32_t *)(text + 0x90) + 1;
+  if (bullet_count >= 0xfu) {
+    *(uint32_t *)igi_ptr((uintptr_t)(shot + 0x90u)) = shot_count + 1u;
     return;
   }
-  intValue5 = 0;
-  floatValue1 = *(float *)(type + 0x650);
-  intValue2 = *(int32_t *)(type + 0x658);
-  intValue3 = *(int32_t *)(type + 0x654);
-  ptrVal6 = (int32_t *)(text + 0xe0);
-  do {
-    ptrVal4 = ptrVal6;
-    if (*ptrVal4 == 0) break;
-    intValue5 = intValue5 + 1;
-    ptrVal6 = ptrVal4 + 0x12;
-  } while (intValue5 < 0xf);
-  *(int32_t **)(text + 0xa4 + *(int32_t *)(text + 0x94) * 4) = ptrVal4;
-  *ptrVal4 = 1;
-  ptrVal6 = ptrVal4 + 2;
-  for (intValue5 = 6; intValue5 != 0; intValue5 = intValue5 + -1) {
-    *ptrVal6 = *position;
-    position = position + 1;
-    ptrVal6 = ptrVal6 + 1;
+  speed = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(type + 0x650u))) * (__typeof__(0.0L))4096.0;
+  while (index < 0xfu && *(uint32_t *)igi_ptr((uintptr_t)slot) != 0u) {
+    index++;
+    slot += 0x48u;
   }
-  ptrVal4[8] = *direction;
-  ptrVal4[9] = direction[1];
-  intValue5 = direction[2];
-  *(uint8_t *)(ptrVal4 + 0x10) = 0;
-  ptrVal4[10] = intValue5;
-  ptrVal4[0xe] = intValue3;
-  ptrVal4[0xd] = (int32_t)(floatValue1 * 4096.0);
-  ptrVal4[0xf] = intValue2;
-  ptrVal4[0x11] = argValue6;
-  *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal4 + 0x41)) = 0;
-  ptrVal4[0xb] = type;
-  ptrVal4[0xc] = argValue5;
-  *(int32_t *)(text + 0x94) = *(int32_t *)(text + 0x94) + 1;
-  *(int32_t *)(text + 0x90) = *(int32_t *)(text + 0x90) + 1;
+  *(uint32_t *)igi_ptr((uintptr_t)(shot + 0xa4u + bullet_count * 4u)) = slot;
+  *(uint32_t *)igi_ptr((uintptr_t)slot) = 1u;
+  for (int word_index = 0; word_index < 6; word_index++) {
+    *(uint32_t *)igi_ptr((uintptr_t)(slot + 8u + (uint32_t)word_index * 4u)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(position_address + (uint32_t)word_index * 4u));
+  }
+  for (int word_index = 0; word_index < 3; word_index++) {
+    *(uint32_t *)igi_ptr((uintptr_t)(slot + 0x20u + (uint32_t)word_index * 4u)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(direction_address + (uint32_t)word_index * 4u));
+  }
+  *(uint8_t *)igi_ptr((uintptr_t)(slot + 0x40u)) = 0u;
+  *(uint8_t *)igi_ptr((uintptr_t)(slot + 0x41u)) = 0u;
+  *(uint32_t *)igi_ptr((uintptr_t)(slot + 0x2cu)) = type;
+  *(uint32_t *)igi_ptr((uintptr_t)(slot + 0x30u)) = (uint32_t)intValue;
+  *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(slot + 0x34u)) = (__typeof__(0.0f))speed;
+  *(uint32_t *)igi_ptr((uintptr_t)(slot + 0x38u)) = *(uint32_t *)igi_ptr((uintptr_t)(type + 0x654u));
+  *(uint32_t *)igi_ptr((uintptr_t)(slot + 0x3cu)) = *(uint32_t *)igi_ptr((uintptr_t)(type + 0x658u));
+  *(uint32_t *)igi_ptr((uintptr_t)(slot + 0x44u)) = (uint32_t)intValue4;
+  *(uint32_t *)igi_ptr((uintptr_t)(shot + 0x94u)) = bullet_count + 1u;
+  *(uint32_t *)igi_ptr((uintptr_t)(shot + 0x90u)) = shot_count + 1u;
   return;
 
 }

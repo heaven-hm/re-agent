@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 791 |
-| - oracle bucket | 791 |
+| VERIFIED (total) | 794 |
+| - oracle bucket | 794 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 791 |
+| VERIFIED | 794 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9568,6 +9568,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One seeded struct layout is swept.
 - Notes: 
 
+### `GunShot_AddBullet` @ `0x0047B190`
+
+- Source: `src/weapon/GunShot_AddBullet.c`
+- Test: `tests/native/test_GunShot_AddBullet.py::test_GunShot_AddBullet_writes_one_bullet_slot`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0047B190, executed in the Unicorn oracle.
+- Fixture provenance: An empty fifteen-slot bullet list, a seeded bullet type with a half-speed float, and one position/direction pair.
+- Observables compared: bullet list pointer, bullet record fields, list counters
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BoneObj_InitAnimInst` @ `0x004D4F60`
+
+- Source: `src/anim/BoneObj_InitAnimInst.c`
+- Test: `tests/native/test_BoneObj_InitAnimInst.py::test_BoneObj_InitAnimInst_initialises_an_anim_instance_with_negated_global`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D4F60, executed in the Unicorn oracle.
+- Fixture provenance: A zeroed skeleton table slot, a two-node animation description, and flags selecting the negated global-fade branch.
+- Observables compared: anim instance fields, source offset copies, negated fade global
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Qvm_OpPushF` @ `0x004BE9A0`
+
+- Source: `src/qtask/Qvm_OpPushF.c`
+- Test: `tests/native/test_Qvm_OpPushF.py::test_Qvm_OpPushF_pushes_float_from_instruction_stream`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004BE9A0, executed in the Unicorn oracle.
+- Fixture provenance: A seeded Qvm operand stream, stack and type arrays, with the opcode pointer at stream offset four.
+- Observables compared: qvm offset increment, value stack slot, type stack slot
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9670,7 +9706,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2194 retail-evidenced functions; only the entries
+1. Manually inspect the 2197 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

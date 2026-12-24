@@ -724,3 +724,6 @@ HumanView_GetMatrix	0x00465880	cdecl	c3 at 0x00465899 -- bare `ret`, both pointe
 BinocularOverlay_SetPos	0x00472630	cdecl	c3 at 0x00472646 -- bare `ret`, both pointer arguments are popped by the caller (void BinocularOverlay_SetPos(BinocularOverlay * binocularOverlay, const Vec3d * pos))
 SectorObject_SetMatrix	0x004E0810	cdecl	c3 at 0x004E0826 -- bare `ret`, both pointer arguments are popped by the caller (void SectorObject_SetMatrix(SectorObject * sectorObject, const Matrix * matrix2))
 Gun_Reset	0x004785F0	cdecl	c3 at 0x00478638 -- bare `ret`, the one gun pointer is popped by the caller (void Gun_Reset(Gun * gun))
+GunShot_AddBullet	0x0047B190	cdecl	c3 at 0x0047B25B -- `ret` with no immediate, cdecl
+BoneObj_InitAnimInst	0x004D4F60	cdecl	c3 at 0x004D504F -- `ret` with no immediate, cdecl
+Qvm_OpPushF	0x004BE9A0	cdecl	c3 at 0x004BE9C4 -- `ret` with no immediate, cdecl
