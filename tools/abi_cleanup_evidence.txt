@@ -752,3 +752,14 @@ HumanPlayer_ZiplineUpdate	0x0040DEF0	cdecl	c3 at 0x0040DF61 -- `ret` with no imm
 Water_PreDraw	0x00518A00	cdecl	c3 at 0x00518AAF -- `ret` with no immediate, cdecl
 SplinePathGuide_SetStart	0x0051B0B0	cdecl	c3 at 0x0051B120 -- `ret` with no immediate, cdecl
 ComputerMap_ClampCamera	0x0046A200	cdecl	c3 at 0x0046A2CA -- `ret` with no immediate, cdecl
+Param32_Copy	0x004EFA90	cdecl	c3 at 0x004EFA9E -- `ret` with no immediate, caller pops the arguments
+Param32_Paste	0x004EFAA0	cdecl	c3 at 0x004EFAAE -- `ret` with no immediate, caller pops the arguments
+ParamBool8_Copy	0x004F0560	cdecl	c3 at 0x004F056E -- `ret` with no immediate, caller pops the arguments
+ParamBool8_Paste	0x004F0570	cdecl	c3 at 0x004F057E -- `ret` with no immediate, caller pops the arguments
+ParamInt16_Copy	0x004F0170	cdecl	c3 at 0x004F0180 -- `ret` with no immediate, caller pops the arguments
+ParamInt16_Paste	0x004F0190	cdecl	c3 at 0x004F01A0 -- `ret` with no immediate, caller pops the arguments
+Lexer_Line	0x004BF390	cdecl	c3 at 0x004BF39A -- `ret` with no immediate, caller pops the arguments
+Lexer_TextLine	0x004C0230	cdecl	c3 at 0x004C0239 -- `ret` with no immediate, caller pops the arguments
+VarString_HasExpr	0x004F16C0	cdecl	c3 at 0x004F16CB and 0x004F16D6 and 0x004F16DF -- `ret` with no immediate, caller pops the arguments
+ModelLod_GetTexAnimFrames	0x004D0DA0	cdecl	c3 at 0x004D0DB4 -- `ret` with no immediate, caller pops the arguments
+ModelLod_SetTexAnimFrame	0x004D0DC0	cdecl	c3 at 0x004D0DD9 -- `ret` with no immediate, caller pops the arguments

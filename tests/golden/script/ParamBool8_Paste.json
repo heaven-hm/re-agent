@@ -117,19 +117,78 @@
     "esi": "the harness did not report the stack delta and callee-saved registers for this call",
     "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
    }
+  },
+  {
+   "case_id": "test_ParamBool8_Paste_parambool8_paste_fixture-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "5a"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "5a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "061af094d7b7b5743a67effc0759b0e2daecd6c68c6ad9130aeea731f643fb11",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "5a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamBool8_Paste:0",
+    "test_node": "tests/native/test_ParamBool8_Paste.py::test_ParamBool8_Paste_parambool8_paste_fixture"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
   }
  ],
- "content_hash": "827a0725e992560165cf06dbc641c351385f2edf4cc4d55085d9fecc63a1ec95",
+ "content_hash": "9757ec053c4c28a21b9a736765b5330297805c1f5b59f04133a84cd48bced6df",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-24T00:26:45Z",
+  "at": "2026-12-24T22:39:12Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-  "igi1_sha256": "",
+  "igi1_sha256": "c00b9fb1e51bc485b2569a5a269392ea07348f80a4776666d4552b209d0b9917",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
-  "tree": "HEAD@10e1ba932"
+  "tree": "HEAD@e2d1b9f45"
  },
  "schema": "igi-golden-vector/1",
  "target": {
