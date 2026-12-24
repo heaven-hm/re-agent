@@ -331,6 +331,53 @@ def session_provenance_lines(root: Path) -> list[str]:
     return lines
 
 
+COVERAGE_SCORE_REGISTER = Path("tools") / "coverage_score_register.json"
+
+
+def coverage_score_lines(root: Path) -> list[str]:
+    """The parallel four-measure coverage register, published beside the ledger.
+
+    It is independent of the verification classes above: a low score is an
+    honest measurement of test depth, not a claim that a native is unverified,
+    and the aggregate may only rise.
+    """
+    path = root / COVERAGE_SCORE_REGISTER
+    if not path.is_file():
+        return []
+    try:
+        register = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return []
+    aggregate = register.get("aggregate") or {}
+    mean = aggregate.get("mean_minimum")
+    rows = aggregate.get("rows")
+    if not isinstance(mean, (int, float)) or not rows:
+        return []
+    floor = (register.get("floor") or {}).get("mean_minimum", mean)
+    lines = ["## Four-measure coverage score", ""]
+    lines.append("The parallel coverage register (`tools/coverage_score_register.json`) scores")
+    lines.append("every active native in scope on the owner's four measures: retail CFG block")
+    lines.append("coverage, return-value coverage, the argument boundary matrix and fault-path")
+    lines.append("parity. It is independent of the verification classes above and may only rise.")
+    lines.append("")
+    lines.append(f"- scope: {rows} active natives")
+    lines.append(f"- aggregate mean minimum: {float(mean):.6f} (floor {float(floor):.6f})")
+    lines.append(f"- natives at 1.0: {aggregate.get('natives_at_1_0', 0)}")
+    commit = register.get("measurement_commit")
+    if commit:
+        lines.append(f"- measurement commit: `{commit}`")
+    sweep = register.get("sweep") or {}
+    if sweep.get("size") and sweep.get("seed"):
+        lines.append(f"- fuzz sweep: {sweep['size']} cases, seed `{sweep['seed']}`")
+    lines.append("")
+    lines.append("| measure | mean across scope |")
+    lines.append("|---|---:|")
+    for measure, value in (aggregate.get("score_mean") or {}).items():
+        lines.append(f"| {measure} | {float(value):.6f} |")
+    lines.append("")
+    return lines
+
+
 def verified_provenance_lines(summary: dict, provenance: dict) -> list[str]:
     """Where the VERIFIED figure came from, and what the other surfaces say.
 
@@ -454,6 +501,7 @@ def build_markdown(records: list[dict], summary: dict, modules: dict,
     lines.append("")
     lines.extend(verified_provenance_lines(summary, verified_provenance or {}))
     lines.extend(session_provenance_lines(root or Path.cwd()))
+    lines.extend(coverage_score_lines(root or Path.cwd()))
     lines.append("## Per-module coverage")
     lines.append("")
     lines.append("| Module | Total | " + " | ".join(STATUS_ORDER) + " |")
