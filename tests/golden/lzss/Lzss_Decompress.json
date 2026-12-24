@@ -1,0 +1,99 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Lzss_Decompress_empty_bitstream_writes_nothing_and_keeps_destination-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0200b00008000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "0050b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bf16f22e098aae609a1f757471d441bbdd2af7f23f0f91d7b5e59f8c7e58144b",
+   "inputs": {
+    "args": [
+     11534336,
+     11542528,
+     11550720
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0000b00080000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "0050b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lzss_Decompress:0",
+    "test_node": "tests/native/test_Lzss_Decompress.py::test_Lzss_Decompress_empty_bitstream_writes_nothing_and_keeps_destination"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "fbcf682d4679a698fe191301dd9f54cee1ef8e794e3050a78f628f3c33307ef7",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T14:42:03Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "8bfcd0cca7a43e262930c663452adfa574fc7af7492dd90f1b5ef068d0a30a2c",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@c03db5653"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5441344,
+  "arg_is_ptr": [
+   0,
+   1,
+   2
+  ],
+  "module": "lzss",
+  "nargs": 3,
+  "ret_mask": 0,
+  "signature": "void Lzss_Decompress(void * dataPtr, BitStream * bitStream, uint8_t ** dst)",
+  "source": "src/lzss/Lzss_Decompress.c",
+  "symbol": "Lzss_Decompress"
+ }
+}

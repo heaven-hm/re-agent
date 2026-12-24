@@ -40,6 +40,7 @@ PUBLISHED = (
     re.compile(r"^\|\s*`?VERIFIED`?\s*\|\s*(\d+)\s*\|", re.M),
 )
 LEDGER_ROW = re.compile(r"^\|\s*review ledger records[^|]*\|\s*(\d+)\s*\|", re.M | re.I)
+CONFLICT_MARKERS = re.compile(r"^(?:<{7}(?: .*)?|={7}|>{7}(?: .*)?)$", re.M)
 
 
 def published_verified(page_text: str) -> int | None:
@@ -68,6 +69,12 @@ def check(root: Path) -> list[str]:
     if not page_path.is_file() or not ledger_path.is_file():
         return []          # the audit only judges a pair it can see
     page_text = page_path.read_text()
+    markers = CONFLICT_MARKERS.findall(page_text)
+    if markers:
+        return [
+            f"{PAGE} contains {len(markers)} merge conflict marker(s); "
+            "regenerate the page instead of resolving conflicts by hand"
+        ]
     surface = "review ledger"
     published = published_ledger_verified(page_text)
     if published is None:

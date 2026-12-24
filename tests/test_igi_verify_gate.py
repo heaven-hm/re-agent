@@ -1798,3 +1798,18 @@ def test_live_hybrid_is_blocked_when_the_script_is_missing(tmp_path):
     check = igi.check_live_hybrid(tmp_path, str(exe), str(igi1), True, True, tmp_path / "r")
     assert check["status"] == igi.BLOCKED
     assert "scripts/live_levels_check.py" in check["detail"]
+
+
+def test_live_seconds_default_leaves_the_scripted_plan_room(tmp_path):
+    """The live leg's default must clear the input settle plus the scripted plan."""
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts" / "config.ini").write_text("[input]\nsettle = 18\n")
+    assert igi.default_live_seconds(tmp_path) == 38
+
+
+def test_pytest_timeout_is_a_parameter_and_reports_a_timeout(tmp_path):
+    """The differential leg's timeout is overridable and a timeout carries rc -1."""
+    target = tmp_path / "test_slow.py"
+    target.write_text("import time\n\ndef test_slow():\n    time.sleep(5)\n")
+    parsed = igi.run_pytest(tmp_path, [str(target)], tmp_path / "reports", timeout=1)
+    assert parsed["rc"] == -1

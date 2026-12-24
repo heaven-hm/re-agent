@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 704 |
-| - oracle bucket | 704 |
+| VERIFIED (total) | 706 |
+| - oracle bucket | 706 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 704 |
+| VERIFIED | 706 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8476,6 +8476,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Task-type ids are sampled at 0, 1, 9 and 16 only; the pooled branch of TaskType_Free is not taken.
 - Notes: The decompiler extraOutVar was the high half of the word read from 0x54d98c; retail emits mov ax (16-bit) and TaskType_Free takes a uint16_t, so the body passes the global word directly.
 
+### `Adpcm_Init` @ `0x00496420`
+
+- Source: `src/misc/Adpcm_Init.c`
+- Test: `tests/native/test_Adpcm_Init.py::test_Adpcm_Init_clears_the_state_and_stores_the_channels_word`
+- Oracle provenance: The handler stores the 16-bit channels argument at state[0], zeroes state[1..4] and the byte at state+0xa, and leaves eax holding the state pointer. 00496420 mov eax, dword ptr [esp + 4]; 00496424 mov cx, word ptr [esp + 8]; 00496429 mov word ptr [eax], cx; 0049642c xor ecx, ecx; 0049642e mov word ptr [eax + 6], cx; 00496432 mov word ptr [eax + 2], cx; 00496436 mov word ptr [eax + 8], cx; 0049643a mov word ptr [eax + 4], cx; 0049643e mov byte ptr [eax + 0xa], cl; 00496441 ret
+- Fixture provenance: tests/native/test_Adpcm_Init.py seeds 16 incrementing bytes at 0x00B12000 and runs four channels seeds (0x1234, 0x0000, 0xABCD and 0xFFFF1234 so the upper half of the argument slot is garbage). It watches the whole 0x10-byte state and asserts the stored word, the five zeroed fields and the untouched tail bytes. Retail 0x00496424 reads the argument with `mov cx, word ptr [esp + 8]`.
+- Observables compared: eax (the state pointer) versus retail, the channels word and the five cleared fields inside the 0x10-byte state versus retail
+- Side effects: no calls; the only writes are the six fields of the state block
+- Test result: 4 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Four channels seeds are swept; the state block is a synthetic 0x10-byte region.
+- Notes: 
+
+### `Lzss_Decompress` @ `0x00530740`
+
+- Source: `src/lzss/Lzss_Decompress.c`
+- Test: `tests/native/test_Lzss_Decompress.py::test_Lzss_Decompress_empty_bitstream_writes_nothing_and_keeps_destination`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a bitstream at mask 0x80 whose first byte is zero, so the first literal flag and the following 11-bit match distance are both zero and the loop exits immediately. HeapAlloc imports are stubbed so the allocator path runs on both sides; destination pointer and output buffer are watched.
+- Observables compared: destination pointer value, the 0x40-byte output buffer, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: The empty-stream early-exit branch is swept; literal-copy and back-reference paths are not exercised.
+- Notes: 
+
 ### `AIStationaryGun_Clamp` @ `0x0046F9D0`
 
 - Source: `src/ai/AIStationaryGun_Clamp.c`
@@ -8626,7 +8650,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2107 retail-evidenced functions; only the entries
+1. Manually inspect the 2109 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
