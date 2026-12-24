@@ -271924,6 +271924,359 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "TransContext_SetUnk5C",
+   "address": "0x00497E60",
+   "module": "render",
+   "source": "src/render/TransContext_SetUnk5C.c",
+   "signature": "void TransContext_SetUnk5C(TransContext * ctx, float floatValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TransContext_SetUnk5C.py::test_TransContext_SetUnk5C"
+   ],
+   "test_files": [
+    "tests/native/test_TransContext_SetUnk5C.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_TransContext_SetUnk5C.py::test_TransContext_SetUnk5C": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_TransContext_SetUnk5C.py"
+    ],
+    "watch": [
+     "tests/native/test_TransContext_SetUnk5C.py"
+    ],
+    "direct_check": [
+     "tests/native/test_TransContext_SetUnk5C.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_TransContext_SetUnk5C.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00497E60: TransContext_SetUnk5C"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/render/TransContext_SetUnk5C.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice",
+    "review_commit": "2c75cc8d0",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_TransContext_SetUnk5C.py::test_TransContext_SetUnk5C",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x00497E60: `fld dword ptr [esp+8]` / `mov eax, dword ptr [esp+4]` / `fstp dword ptr [eax+0x5c]` / `ret`. The float argument is loaded onto the x87 stack and stored back as a 32-bit float, so the bit pattern is copied unchanged.",
+    "fixture_provenance": "Five cases pass the context pointer 0x00B00000 and bit patterns 0x3F800000, 0xBF000000, 0x7FC00000, 0x00000000 and 0x7F800001; sentinel dwords at +0x58 and +0x60 and 0xFFFFFFFF at +0x5c are seeded so a wrong offset or a numeric (non-bit) conversion shows.",
+    "observables": [
+     "dword at ctx+0x5c equals the argument bit pattern",
+     "sentinel dwords at +0x58 and +0x60 untouched",
+     "eax/esp/x87 top and control word versus retail"
+    ],
+    "side_effects": "stores the 32-bit float pattern at ctx+0x5c",
+    "test_result": "5 dedicated cases passed against the retail oracle; golden vector recorded.",
+    "limitations": [
+     "A synthetic 0x80-byte context; no caller-side effect is exercised."
+    ],
+    "notes": "The decompiled body cast the float to uint32_t numerically; retail is an x87 copy (fld m32 / fstp m32), so the parameter is now uint32_t value_bits and stored unchanged.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "LineFilter_SetLevel",
+   "address": "0x004A4FF0",
+   "module": "misc",
+   "source": "src/misc/LineFilter_SetLevel.c",
+   "signature": "void LineFilter_SetLevel(LineFilter * lineFilter, float floatValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel"
+   ],
+   "test_files": [
+    "tests/native/test_LineFilter_SetLevel.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_LineFilter_SetLevel.py"
+    ],
+    "watch": [
+     "tests/native/test_LineFilter_SetLevel.py"
+    ],
+    "direct_check": [
+     "tests/native/test_LineFilter_SetLevel.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_LineFilter_SetLevel.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004A4FF0: LineFilter_SetLevel"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/LineFilter_SetLevel.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice",
+    "review_commit": "2c75cc8d0",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x004A4FF0: `fld dword ptr [esp+8]` / `mov eax, dword ptr [esp+4]` / `fstp dword ptr [eax+0x30]` / `ret`.",
+    "fixture_provenance": "Five cases pass the task pointer 0x00B00000 and bit patterns 0x3F800000, 0xBF000000, 0x7FC00000, 0x00000000 and 0x7F800001; sentinel dwords at +0x2c and +0x34 and 0xFFFFFFFF at +0x30 are seeded.",
+    "observables": [
+     "dword at task+0x30 equals the argument bit pattern",
+     "sentinel dwords at +0x2c and +0x34 untouched",
+     "eax/esp/x87 top and control word versus retail"
+    ],
+    "side_effects": "stores the 32-bit float pattern at task+0x30",
+    "test_result": "5 dedicated cases passed against the retail oracle; golden vector recorded.",
+    "limitations": [
+     "A synthetic 0x40-byte task block; no caller-side effect is exercised."
+    ],
+    "notes": "Same x87 copy shape as TransContext_SetUnk5C; the parameter is uint32_t level_bits stored unchanged.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "BoneObj_SetFrameRate",
+   "address": "0x004D2D30",
+   "module": "anim",
+   "source": "src/anim/BoneObj_SetFrameRate.c",
+   "signature": "void BoneObj_SetFrameRate(float floatValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BoneObj_SetFrameRate.py::test_BoneObj_SetFrameRate"
+   ],
+   "test_files": [
+    "tests/native/test_BoneObj_SetFrameRate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_BoneObj_SetFrameRate.py::test_BoneObj_SetFrameRate": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_BoneObj_SetFrameRate.py"
+    ],
+    "watch": [
+     "tests/native/test_BoneObj_SetFrameRate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_BoneObj_SetFrameRate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 6,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 6,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 6
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D2D30: BoneObj_SetFrameRate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/BoneObj_SetFrameRate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 6"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 6"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice",
+    "review_commit": "2c75cc8d0",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_BoneObj_SetFrameRate.py::test_BoneObj_SetFrameRate",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x004D2D30: `fld dword ptr [0x534b14]` (4800.0) / `fdiv dword ptr [esp+4]` / `fstp dword ptr [0xa54658]` / `ret`.",
+    "fixture_provenance": "Six cases pass frame-rate bit patterns 0x41700000 (15), 0x45960000 (4800), 0x41200000 (10), 0xBF800000 (-1), 0x00000000 (0) and 0x7FC00000 (NaN) into the global 0x00A54658, which is seeded with 0x11223344 first.",
+    "observables": [
+     "global dword at 0x00A54658 equals retail after the divide",
+     "x87 top and control word versus retail"
+    ],
+    "side_effects": "writes 4800.0 / rate into 0x00A54658",
+    "test_result": "6 dedicated cases passed against the retail oracle; golden vector recorded.",
+    "limitations": [
+     "The 4800.0 constant at 0x534b14 is read from the image; the divide is done in IEEE double then rounded to float."
+    ],
+    "notes": "The decompiled body used a double division with a float parameter; retail is fld/fdiv/fstp on 32-bit floats, so the parameter is uint32_t rate_bits and the body divides through igi_bits_float/igi_float_bits.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -274204,8 +274557,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 731,
-  "VERIFIED_oracle_bucket": 731,
+  "VERIFIED_total": 734,
+  "VERIFIED_oracle_bucket": 734,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -274213,7 +274566,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2387
+  "total_records": 2390
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -274227,7 +274580,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 731,
+  "VERIFIED": 734,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
