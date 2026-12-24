@@ -13667,6 +13667,86 @@
    "source_inspected": true,
    "test_node": "tests/native/test_SplineObjSegment_Delete.py::test_SplineObjSegment_Delete_removes_the_segment_and_frees_two_weight_tables",
    "test_result": ""
+  },
+  "Resource_Find": {
+   "test_node": "tests/native/test_Resource_Find.py::test_Resource_Find_reports_the_loaded_resource",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B64E0: `mov eax,[esp+4]; push 0; push eax; call 0x4b5b90 (Resource_IsLoaded); add esp, 8; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.",
+   "fixture_provenance": "the fixture seeds the resource list at 0x00943E40 with one node whose hash at +0x20 is the polynomial hash of the uppercased, slash-normalised name and whose name sits at +0x38, so Resource_IsLoaded returns 1 instead of the not-found 0 the old body also returned.",
+   "observables": [
+    "eax (the loaded-resource flag from Resource_IsLoaded) against retail",
+    "the stack frame and callee-saved registers against retail"
+   ],
+   "side_effects": "The callee performs the work; the fixture seeds the state that callee reads.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "The callee runs on both sides; this record verifies the caller's return value, not the callee."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Car_GetMountedGun": {
+   "test_node": "tests/native/test_Car_GetMountedGun.py::test_Car_GetMountedGun_returns_the_matching_child",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0042FDD0: `mov esi,[eax+0xe8]; call 0x475300 (StationaryGun_GetType); push eax; push esi; call 0x401be0 (Task_FindChild); add esp, 8; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.",
+   "fixture_provenance": "the fixture links a two-entry child list at car+0xE8 whose second node carries the type the global 0x005BE388 names (the first node's successor is non-null so the scan enters the loop), so Task_FindChild returns a real child rather than null.",
+   "observables": [
+    "eax (the matched child task pointer) against retail",
+    "the stack frame and callee-saved registers against retail"
+   ],
+   "side_effects": "The callee performs the work; the fixture seeds the state that callee reads.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "The callee runs on both sides; this record verifies the caller's return value, not the callee."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Heli_FindDoor": {
+   "test_node": "tests/native/test_Heli_FindDoor.py::test_Heli_FindDoor_returns_the_matching_door_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00431AC0: `call 0x427820 (HeliDoor_GetType); push eax; mov eax,[esp+8]; mov ecx,[eax+0xe8]; push ecx; call 0x401be0 (Task_FindChild); add esp, 8; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.",
+   "fixture_provenance": "the fixture links a two-entry child list at heli+0xE8 whose second node carries the type the global 0x0053BB18 names (the first node's successor is non-null so the scan enters the loop), so Task_FindChild returns a real door task rather than null.",
+   "observables": [
+    "eax (the matched door task pointer) against retail",
+    "the stack frame and callee-saved registers against retail"
+   ],
+   "side_effects": "The callee performs the work; the fixture seeds the state that callee reads.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "The callee runs on both sides; this record verifies the caller's return value, not the callee."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "LocalDevice_Tell": {
+   "test_node": "tests/native/test_LocalDevice_Tell.py::test_LocalDevice_Tell_reports_the_stream_position",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0050A550: `mov eax,[esp+8]; mov ecx,[eax+0x98]; push ecx; call 0x4a6e17 (Crt_FileTell); add esp, 4; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.",
+   "fixture_provenance": "the fixture builds a CRT stream whose buffered position is 0x40 with the text and read flags clear and stores it at device+0x98, so Crt_FileTell returns the buffered position on both sides.",
+   "observables": [
+    "eax (the stream position from Crt_FileTell) against retail, and the stream the callee reads",
+    "the stack frame and callee-saved registers against retail"
+   ],
+   "side_effects": "The callee performs the work; the fixture seeds the state that callee reads.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "The callee runs on both sides; this record verifies the caller's return value, not the callee."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
   }
  },
  "reviewed_at": "2026-12-23",

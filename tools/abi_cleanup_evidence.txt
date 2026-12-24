@@ -557,3 +557,7 @@ InputPort_Run	0x004ED560	cdecl	c3 at 0x004ED5A6 -- `ret` with no immediate, call
 ParamExpression_Parse	0x004F0460	cdecl	c3 at 0x004F0498 -- `ret` with no immediate, caller pops the arguments
 ParamQTaskNote_Copy	0x004EF7F0	cdecl	c3 at 0x004EF824 -- `ret` with no immediate, caller pops the arguments
 SplineObjSegment_Delete	0x004E3F80	cdecl	c3 at 0x004E3FBE -- `ret` with no immediate, caller pops the arguments
+Resource_Find	0x004B64E0	cdecl	c3 at 0x004B64EF -- `ret` with no immediate, caller pops the arguments
+Car_GetMountedGun	0x0042FDD0	cdecl	c3 at 0x0042FDEB -- `ret` with no immediate, caller pops the arguments
+Heli_FindDoor	0x00431AC0	cdecl	c3 at 0x00431AD9 -- `ret` with no immediate, caller pops the arguments
+LocalDevice_Tell	0x0050A550	cdecl	c3 at 0x0050A563 -- `ret` with no immediate, caller pops the arguments
