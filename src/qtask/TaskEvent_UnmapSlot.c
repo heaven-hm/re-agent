@@ -17,10 +17,13 @@
 
 void TaskEvent_UnmapSlot(uint8_t byteValue)
 {
-  uint32_t slot = (uint32_t)(byteValue);
-  (&globalData_0054ff24)[*(char *)(uintptr_t)(int64_t)(((int32_t)&globalData_00a969e0 + (slot & 0xff)))] = 0xff;
-  *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00a969e0 + (slot & 0xff))) = 0xff;
+  rt_native_method_enter(0x00401D50u, "TaskEvent_UnmapSlot", 1u, (uint64_t)(uint32_t)(byteValue));
+  uint32_t slot = (uint32_t)(byteValue) & 0xffu;
+  /* Retail reads the slot's event id as a signed byte (`movsx ecx, byte ptr [eax+0xa969e0]`) and
+     writes 0xff to the per-event mask table entry at 0x0054ff24 + id, then to the slot itself. */
+  int32_t eventId = *(const int8_t *)igi_ptr((uintptr_t)(0x00A969E0u + slot));
+  *(uint8_t *)igi_ptr((uintptr_t)((uint32_t)(0x0054FF24 + eventId))) = 0xff;
+  *(uint8_t *)igi_ptr((uintptr_t)(0x00A969E0u + slot)) = 0xff;
   TaskType_UpdateMasks();
   return;
-
 }

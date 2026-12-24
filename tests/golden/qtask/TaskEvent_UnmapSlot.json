@@ -1,0 +1,177 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TaskEvent_UnmapSlot-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "ff"
+     },
+     {
+      "addr": 11102688,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c7578246964810c1856f0a2d7ce37b04b671d4b75b77adbfe01918a173ac1f72",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "00"
+     },
+     {
+      "addr": 11102688,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskEvent_UnmapSlot:0",
+    "test_node": "tests/native/test_TaskEvent_UnmapSlot.py::test_TaskEvent_UnmapSlot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskEvent_UnmapSlot-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5570347,
+      "bytes": "ff"
+     },
+     {
+      "addr": 11102693,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a4afeb42f175ff67e848db3925b52aef795750ee50a9c7bb15727f9addf1b6cf",
+   "inputs": {
+    "args": [
+     5
+    ],
+    "mem": [
+     {
+      "addr": 5570347,
+      "bytes": "00"
+     },
+     {
+      "addr": 11102693,
+      "bytes": "07"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskEvent_UnmapSlot:1",
+    "test_node": "tests/native/test_TaskEvent_UnmapSlot.py::test_TaskEvent_UnmapSlot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskEvent_UnmapSlot-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5570467,
+      "bytes": "ff"
+     },
+     {
+      "addr": 11102943,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7c11fc194b010274d2cdf410d3bbb4ee23b019f9bca6961a1e042fc2eb3f343a",
+   "inputs": {
+    "args": [
+     255
+    ],
+    "mem": [
+     {
+      "addr": 5570467,
+      "bytes": "00"
+     },
+     {
+      "addr": 11102943,
+      "bytes": "7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskEvent_UnmapSlot:2",
+    "test_node": "tests/native/test_TaskEvent_UnmapSlot.py::test_TaskEvent_UnmapSlot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7683732e6e55ac2f51e0702b7027f56ac83a24c2c0639acb41fab273589176ce",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T22:39:25Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "bb0fa0e6486c327400c6e745080e1d2bd0c9a6247a6b860b7a21fe50ad663109",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@e2d1b9f45"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4201808,
+  "arg_is_ptr": [],
+  "module": "qtask",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void TaskEvent_UnmapSlot(uint8_t byteValue)",
+  "source": "src/qtask/TaskEvent_UnmapSlot.c",
+  "symbol": "TaskEvent_UnmapSlot"
+ }
+}
