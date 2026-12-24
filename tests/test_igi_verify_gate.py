@@ -1777,3 +1777,24 @@ def test_composed_stage_prefixes_only_widen_known_families(tmp_path):
     assert igi.stage_is_emittable("uses-anything", stages)
     assert not igi.stage_is_emittable("use-anything", stages)
     assert not igi.stage_is_emittable("multi-level-ptr-and-more", stages)
+
+
+def test_live_hybrid_is_blocked_and_never_passes_without_exe_or_binary(tmp_path):
+    """The live leg must never skip: no executable or no binary is BLOCKED, not a pass."""
+    report_dir = tmp_path / "reports"
+    check = igi.check_live_hybrid(tmp_path, None, None, False, False, report_dir)
+    assert check["status"] == igi.BLOCKED
+    assert "live-hybrid leg not run" in check["detail"]
+    assert "scripts/live_levels_check.py" in check["detail"]
+    assert check["needed_input"]
+
+
+def test_live_hybrid_is_blocked_when_the_script_is_missing(tmp_path):
+    """Inputs present but the live script gone: BLOCKED names the missing script, never PASS."""
+    exe = tmp_path / "IGI.EXE"
+    igi1 = tmp_path / "igi1"
+    exe.write_bytes(b"stub")
+    igi1.write_bytes(b"stub")
+    check = igi.check_live_hybrid(tmp_path, str(exe), str(igi1), True, True, tmp_path / "r")
+    assert check["status"] == igi.BLOCKED
+    assert "scripts/live_levels_check.py" in check["detail"]
