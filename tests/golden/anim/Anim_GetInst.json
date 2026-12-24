@@ -1,0 +1,187 @@
+{
+ "cases": [
+  {
+   "case_id": "test_function_matches_retail_x86[anim/Anim_GetInst-1]-0",
+   "expected": {
+    "eax": 13052416,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 13051136,
+      "bytes": "00000000000000000026c700"
+     },
+     {
+      "addr": 13051392,
+      "bytes": "00000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000028c700"
+     },
+     {
+      "addr": 13051904,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000010000000029c7000000000000000000"
+     },
+     {
+      "addr": 13051940,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 13052160,
+      "bytes": "00000000000000000000000000000000002ac700"
+     },
+     {
+      "addr": 13052416,
+      "bytes": "bebafeca"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3b09f27f9c1464c22e8595f2bfcbc1709417af3995fed38acaa21c2fa5ac3294",
+   "inputs": {
+    "args": [
+     13051136,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 13051136,
+      "bytes": "00000000000000000026c700"
+     },
+     {
+      "addr": 13051392,
+      "bytes": "00000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000028c700"
+     },
+     {
+      "addr": 13051904,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000010000000029c7000000000000000000"
+     },
+     {
+      "addr": 13052160,
+      "bytes": "00000000000000000000000000000000002ac700"
+     },
+     {
+      "addr": 13052416,
+      "bytes": "bebafeca"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Anim_GetInst:0",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/Anim_GetInst-1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_function_matches_retail_x86[anim/Anim_GetInst-2]-1",
+   "expected": {
+    "eax": 13052416,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 13051136,
+      "bytes": "00000000000000000026c700"
+     },
+     {
+      "addr": 13051392,
+      "bytes": "00000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000028c700"
+     },
+     {
+      "addr": 13051904,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000010000000029c7000000000000000000"
+     },
+     {
+      "addr": 13051940,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 13052160,
+      "bytes": "00000000000000000000000000000000002ac700"
+     },
+     {
+      "addr": 13052416,
+      "bytes": "bebafeca"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3b09f27f9c1464c22e8595f2bfcbc1709417af3995fed38acaa21c2fa5ac3294",
+   "inputs": {
+    "args": [
+     13051136,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 13051136,
+      "bytes": "00000000000000000026c700"
+     },
+     {
+      "addr": 13051392,
+      "bytes": "00000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000028c700"
+     },
+     {
+      "addr": 13051904,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000010000000029c7000000000000000000"
+     },
+     {
+      "addr": 13052160,
+      "bytes": "00000000000000000000000000000000002ac700"
+     },
+     {
+      "addr": 13052416,
+      "bytes": "bebafeca"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Anim_GetInst:1",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/Anim_GetInst-2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "cdd74506da66c00f218671f9131679e89d8cb468b5c1e6dfdad80e0e342be382",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T00:26:40Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@10e1ba932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5071968,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "anim",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/anim/Anim_GetInst.c",
+  "symbol": "Anim_GetInst"
+ }
+}

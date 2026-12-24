@@ -1,0 +1,164 @@
+{
+ "cases": [
+  {
+   "case_id": "test_function_matches_retail_x86[script/ParamVarString_Copy-1]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534688,
+      "bytes": "8001b000"
+     },
+     {
+      "addr": 11534720,
+      "bytes": "6120737472696e6700"
+     },
+     {
+      "addr": 11534752,
+      "bytes": "c001b000"
+     },
+     {
+      "addr": 11534784,
+      "bytes": "6120737472696e67005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7d1b98cb97fbb263c743f83ee5b1c602c313665f36ebb17a3561798869eac640",
+   "inputs": {
+    "args": [
+     11534688,
+     11534752
+    ],
+    "mem": [
+     {
+      "addr": 11534688,
+      "bytes": "8001b000"
+     },
+     {
+      "addr": 11534720,
+      "bytes": "6120737472696e6700"
+     },
+     {
+      "addr": 11534752,
+      "bytes": "c001b000"
+     },
+     {
+      "addr": 11534784,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamVarString_Copy:0",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamVarString_Copy-1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_function_matches_retail_x86[script/ParamVarString_Copy-2]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534688,
+      "bytes": "8001b000"
+     },
+     {
+      "addr": 11534720,
+      "bytes": "6120737472696e6700"
+     },
+     {
+      "addr": 11534752,
+      "bytes": "c001b000"
+     },
+     {
+      "addr": 11534784,
+      "bytes": "6120737472696e67005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7d1b98cb97fbb263c743f83ee5b1c602c313665f36ebb17a3561798869eac640",
+   "inputs": {
+    "args": [
+     11534688,
+     11534752
+    ],
+    "mem": [
+     {
+      "addr": 11534688,
+      "bytes": "8001b000"
+     },
+     {
+      "addr": 11534720,
+      "bytes": "6120737472696e6700"
+     },
+     {
+      "addr": 11534752,
+      "bytes": "c001b000"
+     },
+     {
+      "addr": 11534784,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamVarString_Copy:1",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamVarString_Copy-2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "1edb45eaf8057edfb79cf03ea4a4309e54de8e722283f8ff515e0bbe93bada5e",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T00:26:42Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@10e1ba932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5177968,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "script",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void ParamVarString_Copy(VarString * varString, char ** dst)",
+  "source": "src/script/ParamVarString_Copy.c",
+  "symbol": "ParamVarString_Copy"
+ }
+}

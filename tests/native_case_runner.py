@@ -27,6 +27,13 @@ def check_native_file(h, addr: int, name: str, rel: str) -> None:
         declared_non_terminating.note_skip(name, f"{rel}::{name}")
         pytest.skip(f"{declared_non_terminating.SKIP_PREFIX}: {declared}")
 
+    from tests import sweep_seeds
+    seeded = sweep_seeds.seed_for(name, random.Random(f"{addr:08X}:seed"))
+    if seeded is not None:
+        args, mem, watch = seeded
+        h.check(name, list(args), mem=mem, watch=watch, unrecorded_input_ok=True)
+        return
+
     attempts: list[str] = []
     verified = 0
     strategies = ("zero",) if fn.nargs == 0 else STRATEGIES
