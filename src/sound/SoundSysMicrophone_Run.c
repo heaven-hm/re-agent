@@ -14,57 +14,44 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "sound.h"
-
 void SoundSysMicrophone_Run(SoundSysMicrophone * soundSysMicrophone)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(soundSysMicrophone));
-  CodePointer * charPtr1;
-  int32_t * ptrVal2;
-  int32_t tasks;
-  uint32_t uintValue4;
-  uint32_t * uintPtr5;
-  int32_t intValue6;
-  int32_t intValue7;
-  int32_t stackInt_8;
-  uint8_t stackUint_4;
-
-  stackInt_8 = matrix;
-  stackUint_4 = 1;
-  intValue7 = 0;
-  ptrVal2 = (int32_t *)Sound_GetTasks();
-  if (0 < *ptrVal2) {
-    intValue6 = 8;
-    do {
-      tasks = Sound_GetTasks();
-      charPtr1 = (CodePointer *)(&globalData_00a96ae0)
-                       [(uint32_t)*(uint16_t *)(*(int32_t *)(tasks + intValue6) + 0x1c) +
-                        (uint32_t)globalData_0054db6a * 0x180];
-      tasks = Sound_GetTasks();
-      (*charPtr1)(*(uint32_t *)(tasks + intValue6));
-      intValue7 = intValue7 + 1;
-      intValue6 = intValue6 + 4;
-      ptrVal2 = (int32_t *)Sound_GetTasks();
-    } while (intValue7 < *ptrVal2);
+  rt_native_method_enter(0x004EBCD0u, "SoundSysMicrophone_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundSysMicrophone)));
+  uint32_t matrix = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundSysMicrophone)))));
+  uint32_t tasks = *(uint32_t *)igi_ptr((uintptr_t)0x00A5E60Cu);
+  int32_t task_count = *(int32_t *)igi_ptr((uintptr_t)tasks);
+  uint32_t offset = 8u;
+  for (int32_t index = 0; index < task_count; index++) {
+    uint32_t object = *(uint32_t *)igi_ptr((uintptr_t)(tasks + offset));
+    uint16_t event_type = *(uint16_t *)igi_ptr((uintptr_t)(object + 0x1cu));
+    uint32_t slot = (uint32_t)event_type + (uint32_t)globalData_0054db6a * 0x180u;
+    GuestCodePointer handler = igi_guest_code_pointer(0x00A96AE0u + slot * 4u);
+    if (handler != 0) {
+      uint32_t arguments[1] = { object };
+      (void)igi_call_guest(handler, 1u, arguments);
+    }
+    offset += 4u;
   }
-  uintPtr5 = *(uint32_t **)(matrix + 8);
-  if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
-    do {
-      ptrVal2 = (int32_t *)*uintPtr5;
-      if (ptrVal2 == (int32_t *)0x0) {
-        uintValue4 = 0;
+  uint32_t current = *(uint32_t *)igi_ptr((uintptr_t)(matrix + 8u));
+  if (current != 0 && *(uint32_t *)igi_ptr((uintptr_t)current) != 0) {
+    while (current != 0) {
+      uint32_t child = *(uint32_t *)igi_ptr((uintptr_t)current);
+      uint32_t value = 0;
+      if (child != 0 && *(uint32_t *)igi_ptr((uintptr_t)child) != 0)
+        value = child;
+      uint32_t depth = globalData_00afa7e0;
+      *(uint32_t *)igi_ptr((uintptr_t)(0x00AFA6E0u + depth * 4u)) = value;
+      globalData_00afa7e0 = depth + 1u;
+      uint32_t event_type = (uint16_t)*(uint32_t *)igi_ptr((uintptr_t)(current + 0x1cu));
+      GuestCodePointer handler = igi_guest_code_pointer(0x00A970E0u + event_type * 4u);
+      if (handler != 0) {
+        uint32_t arguments[1] = { current };
+        (void)igi_call_guest(handler, 1u, arguments);
       }
-      else {
-        uintValue4 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
-      }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue4;
-      globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr5[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr5[7] * 4))(uintPtr5);
-      }
-      uintPtr5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
-      globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (uintPtr5 != (uint32_t *)0x0);
+      uint32_t next = *(uint32_t *)igi_ptr((uintptr_t)(0x00AFA6DCu + globalData_00afa7e0 * 4u));
+      globalData_00afa7e0 = globalData_00afa7e0 - 1u;
+      current = next;
+    }
   }
   return;
-
 }
