@@ -93,3 +93,4 @@
 0x004A4FF0 LineFilter_SetLevel src/misc/LineFilter_SetLevel.c  # x87: fld m32, fstp m32
 0x004D2D30 BoneObj_SetFrameRate src/anim/BoneObj_SetFrameRate.c  # x87: fld m32, fdiv m32, fstp m32
 0x004B2C70 Vec3_RayPlane src/core/Vec3_RayPlane.c  # x87: fld m32, fmul, faddp, fdivr, fsub, fstp
+0x00405010 Config_GetActivePlayerProfileIndex src/config/Config_GetActivePlayerProfileIndex.c  # x87: fild m32, fstp m64
