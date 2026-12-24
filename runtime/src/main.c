@@ -676,9 +676,14 @@ uint32_t igi_call_guest(uint32_t guest_address, uint32_t argument_count,
                        "igi_call_guest resolved to GUEST and strict native mode "
                        "refuses guest game code");
     }
-    rt_log_force(RT_CAT_CORE, RT_LOG_INFO, "igi_call_guest: %08X -> %s (caller %08X)",
-                 guest_address,
-                 g_igi_call_kind == IGI_CALL_NATIVE ? "NATIVE" : "GUEST", caller);
+    if (g_igi_call_kind == IGI_CALL_NATIVE) {
+        if (rt_config_native_calls_enabled() && rt_config_filter_match(guest_address, NULL))
+            rt_log_cat(RT_CAT_NATIVE, RT_LOG_INFO,
+                       "igi_call_guest: %08X -> NATIVE (caller %08X)", guest_address, caller);
+    } else if (rt_config_guest_calls_enabled() && rt_config_filter_match(guest_address, NULL)) {
+        rt_log_cat(RT_CAT_GUEST, RT_LOG_INFO,
+                   "igi_call_guest: %08X -> GUEST (caller %08X)", guest_address, caller);
+    }
     return guest_call(c, guest_address, (int)argument_count, argument_words);
 }
 
