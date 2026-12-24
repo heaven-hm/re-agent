@@ -15021,7 +15021,7 @@
    "limitations": [
     "Recorded from the dedicated differential fixture on this head."
    ],
-   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest(). Guest addresses are carried as uint32_t throughout: the body no longer casts (uint32_t *)(uintptr_t), which the bridge refused as host-width-type and which left the hook present while the native stayed out of the dispatch table.",
    "observables": [
     "the list handler receives the list-head pointer, the event slot is looked up by its 16-bit index, and no handler call occurs for a zero slot or empty list."
    ],
@@ -15034,7 +15034,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_SubLevel_Run.py::test_SubLevel_Run_calls_the_list_handler",
-   "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+   "test_result": "3 differential cases IDENTICAL against retail at this head; the body dispatches from build/gen/src_dispatch.c. Two mutations (the handler argument changed to the sub-level pointer, and the node event-index offset 0x1C changed to 0x20) each turned the dedicated test red with the native still active."
   },
   "Switch_AddSymbols": {
    "accepted": true,
