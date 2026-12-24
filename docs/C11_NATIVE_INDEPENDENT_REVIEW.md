@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 452 |
-| - oracle bucket | 452 |
+| VERIFIED (total) | 457 |
+| - oracle bucket | 457 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 452 |
+| VERIFIED | 457 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -5476,6 +5476,66 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; The pool's two heap-pointer words come from each side's allocator and are normalised out.
 - Notes: Body fix for analyzer entry recovery: the decompiled body passed the address of the globalData_00b019e0 host mirror where retail pushes the guest VA 0x00B019E0; rewritten with the igi_ptr guest-pointer adapter.
 
+### `ComputerMap_SetNoise` @ `0x0046A080`
+
+- Source: `src/menu/ComputerMap_SetNoise.c`
+- Test: `tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0046A080: 8b442404 mov eax,[esp+4]; 8b4c240c mov ecx,[esp+0xc]; 8b542408 mov edx,[esp+8]; 89487c mov [eax+0x7c],ecx; 895078 mov [eax+0x78],edx; c3 ret.
+- Fixture provenance: tests/native/test_ComputerMap_SetNoise.py places the map at 0x00A00000 and 0x00B00000, sweeps the level over 0, 1, 0x3F800000, 0x3FC00000, 0xBF800000, 0xFFFFFFFF and the time over 0, 1, 0xF0, 0x7FFFFFFF, and asserts the two dwords at +0x78 and +0x7C; a third case asserts the neighbouring dwords are untouched.
+- Observables compared: the level dword at map+0x78 and the time dword at map+0x7C for two map bases, versus retail, no return value is compared: the declaration is void because retail writes nothing to eax after reading the arguments, and the bridge's caller-read analysis measured no caller that reads eax
+- Side effects: two dword stores into the map object, at +0x78 and +0x7C
+- Test result: passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.
+- Limitations: The parameter is the raw dword, not a float: retail copies the slot without converting it, so the declaration types it uint32_t and the test pins the bit pattern.; ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The third argument is the time (stored at +0x7C) and the second the level (+0x78); the level is copied raw, so it is declared uint32_t rather than a float with a cast.
+
+### `Music_SetSfxVolume` @ `0x00495F30`
+
+- Source: `src/sound/Music_SetSfxVolume.c`
+- Test: `tests/native/test_Music_SetSfxVolume.py::test_Music_SetSfxVolume_stores_the_raw_dword`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00495F30: 8b442404 mov eax, dword [esp+4]; a30c395400 mov dword [0x0054390C], eax; c3 ret.
+- Fixture provenance: tests/native/test_Music_SetSfxVolume.py seeds 0x0054390C with a sentinel and calls with 0, 1, 0x3F800000, 0x3FC00000, 0x41C80000, 0xBF800000, 0x7F7FFFFF and 0xFFFFFFFF.
+- Observables compared: the dword at 0x0054390C versus retail for every case, no return value is compared: the declaration is void because retail writes nothing to eax after reading the arguments, and the bridge's caller-read analysis measured no caller that reads eax
+- Side effects: the single dword store to 0x0054390C
+- Test result: passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.
+- Limitations: The parameter is the raw dword, not a float: retail copies the slot without converting it, so the declaration types it uint32_t and the test pins the bit pattern.; ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: Same three-instruction shape as Mesh3D_SetLodScale: the parameter is the raw dword slot, not a converted float.
+
+### `BandFilter_SetFont` @ `0x004A28B0`
+
+- Source: `src/fx/BandFilter_SetFont.c`
+- Test: `tests/native/test_BandFilter_SetFont.py::test_BandFilter_SetFont_stores_every_argument_dword`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004A28B0: mov eax,[esp+4]; mov ecx,[esp+8]; mov edx,[esp+0xc]; mov [0x935C04],eax; mov eax,[esp+0x10]; mov [0x93603C],ecx; mov ecx,[esp+0x14]; mov [0x936040],edx; mov [0x936044],eax; mov [0x936048],ecx; ret.
+- Fixture provenance: tests/native/test_BandFilter_SetFont.py passes a text pointer 0x00A00000 and four IEEE-754 bit patterns (including 0x3F800000 and 0xC2480000), seeds the five globals with a sentinel, and asserts each global equals its argument dword.
+- Observables compared: the five globals 0x935C04, 0x93603C, 0x936040, 0x936044 and 0x936048 versus retail for every case, no return value is compared: the declaration is void because retail writes nothing to eax after reading the arguments, and the bridge's caller-read analysis measured no caller that reads eax
+- Side effects: five dword stores, one per global
+- Test result: passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.
+- Limitations: The parameter is the raw dword, not a float: retail copies the slot without converting it, so the declaration types it uint32_t and the test pins the bit pattern.; ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: All five arguments are copied raw; the four float-typed parameters in the decompiled declaration truncated their values and are now declared uint32_t.
+
+### `Mesh3D_SetLodScale` @ `0x004D0EE0`
+
+- Source: `src/render/Mesh3D_SetLodScale.c`
+- Test: `tests/native/test_Mesh3D_SetLodScale.py::test_Mesh3D_SetLodScale_stores_the_raw_dword`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D0EE0: 8b442404 mov eax, dword [esp+4]; a370835400 mov dword [0x00548370], eax; c3 ret. Three instructions: the argument slot is copied to the lod scale global and nothing branches or calls.
+- Fixture provenance: tests/native/test_Mesh3D_SetLodScale.py seeds 0x00548370 with a sentinel and calls with 0, 1, 0x3F800000 (1.0f), 0x3FC00000 (1.5f), 0x41C80000, 0xBF800000, 0x7F7FFFFF and 0xFFFFFFFF, asserting the global equals the argument dword.
+- Observables compared: the dword at 0x00548370 versus retail for every case, no return value is compared: the declaration is void because retail writes nothing to eax after reading the arguments, and the bridge's caller-read analysis measured no caller that reads eax
+- Side effects: the single dword store to 0x00548370
+- Test result: passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.
+- Limitations: The parameter is the raw dword, not a float: retail copies the slot without converting it, so the declaration types it uint32_t and the test pins the bit pattern.; ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler's `float` parameter plus a (uint32_t) cast truncated the value; retail copies the bits, and the test pins the bit pattern so a truncating body fails.
+
+### `BoneObj_InitFade` @ `0x004D5FD0`
+
+- Source: `src/anim/BoneObj_InitFade.c`
+- Test: `tests/native/test_BoneObj_InitFade.py::test_BoneObj_InitFade_writes_the_four_dwords`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D5FD0: 8b442404 mov eax,[esp+4]; 8b4c2408 mov ecx,[esp+8]; 8b54240c mov edx,[esp+0xc]; c70000000000 mov dword [eax],0; 894804 mov [eax+4],ecx; c740080000803f mov dword [eax+8],0x3F800000; 89500c mov [eax+0xc],edx; c3 ret.
+- Fixture provenance: tests/native/test_BoneObj_InitFade.py places the fade struct at 0x00A00000 and 0x00B00000, sweeps the duration over 0, 1, 0x3F800000, 0x40400000, 0xBF800000, 0xFFFFFFFF and the result over 0, 1, 2, 0x7FFFFFFF, and asserts the four dwords (0, duration, 0x3F800000, result); a third case asserts the next dword is untouched.
+- Observables compared: the four dwords of the fade struct, byte for byte, versus retail, no return value is compared: the declaration is void because retail writes nothing to eax after reading the arguments, and the bridge's caller-read analysis measured no caller that reads eax
+- Side effects: four dword stores at the fade struct: 0, the duration slot, the constant 0x3F800000 and the result
+- Test result: passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.
+- Limitations: The parameter is the raw dword, not a float: retail copies the slot without converting it, so the declaration types it uint32_t and the test pins the bit pattern.; ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The duration is a raw dword copy; the 0x3F800000 at +8 is retail's own constant (1.0f) and is asserted as a dword.
+
 ### `Script_FindSymbol` @ `0x004BAB80`
 
 - Source: `src/script/Script_FindSymbol.c`
@@ -5602,7 +5662,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1855 retail-evidenced functions; only the entries
+1. Manually inspect the 1860 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
