@@ -1,0 +1,113 @@
+{
+ "cases": [
+  {
+   "case_id": "test_BoneObj_FadeSelectCB_advances_fade_and_reports_remaining-0",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000803f000000400000003f78563412"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e8415adcd01d651ecac7f691404b4fe3aa66363030adc0edfff9ae8e30ca1209",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000400000000078563412"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BoneObj_FadeSelectCB:0",
+    "test_node": "tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_advances_fade_and_reports_remaining"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BoneObj_FadeSelectCB_finishes_fade_and_returns_caller_value-1",
+   "expected": {
+    "eax": 305419896,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000c03f0000803f0000000078563412"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "44a30de802aca9f9940b720977fdf12d8819bdb84d92cc59166d1c7779910ec5",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000003f0000803f1111111178563412"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BoneObj_FadeSelectCB:1",
+    "test_node": "tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_finishes_fade_and_returns_caller_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "4a474b27859683c0a3d7611fccfb35ae508f5a9a93f73f9f2b34e062af2a4617",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T11:09:04Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "0704452a08896b699b2e01e847501e342dfd428788c9baa582833e5d2155cda8",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@11aace492"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5071792,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "anim",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/anim/BoneObj_FadeSelectCB.c",
+  "symbol": "BoneObj_FadeSelectCB"
+ }
+}
