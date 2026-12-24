@@ -11,7 +11,7 @@
  "dispatch": {
   "compiled": 5724,
   "active": 1710,
-  "source": "build/gen/src_dispatch.c from a configure+build of the consolidated pointer-width branch after merging origin/develop 6db990ec1 (g_src_compiled_total, g_src_active_total); includes the 42 pointer-width activations"
+  "source": "build/gen/src_dispatch.c from a configure+build of the consolidated pointer-width branch after merging origin/develop 0012c0674 (g_src_compiled_total, g_src_active_total); includes the 42 pointer-width activations"
  },
  "runtime_totals": {
   "active_functions_executed": 186,
@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 1902,
-  "measured_head": "265e0999a merged with origin/develop 6db990ec1",
+  "active": 1954,
+  "measured_head": "cff5b39ab merged with origin/develop 0012c0674",
   "measured_at": "2026-12-24",
-  "source": "build/gen/src_dispatch.c from a configure+build of the consolidated pointer-width branch after merging origin/develop 6db990ec1 (g_src_compiled_total, g_src_active_total); includes the 42 pointer-width activations"
+  "source": "build/gen/src_dispatch.c from a configure+build of the consolidated pointer-width branch after merging origin/develop 0012c0674 (g_src_compiled_total, g_src_active_total); includes the 42 pointer-width activations"
  }
 }
