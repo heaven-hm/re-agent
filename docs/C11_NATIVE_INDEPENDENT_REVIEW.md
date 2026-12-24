@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 819 |
-| - oracle bucket | 819 |
+| VERIFIED (total) | 823 |
+| - oracle bucket | 823 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 819 |
+| VERIFIED | 823 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9904,6 +9904,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Script_IntValue` @ `0x004B7EA0`
+
+- Source: `src/script/Script_IntValue.c`
+- Test: `tests/native/test_Script_IntValue.py::test_Script_IntValue_writes_the_script_value`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7EA0: `mov eax,[esp+0x20]; mov eax,[eax]` loads the dword the pointer argument names, `fild dword [esp+0x28]` (0x004B7EBC) and `fstp qword [esp+0x10]` (0x004B7ECE) convert it, `mov dword [esp+0x18],0x567c74` (0x004B7EC4) is the ScriptValue type pointer, `rep movsd` copies six dwords from [esp+8] to the out pointer and `ret` at 0x004B7ED9 returns it.
+- Fixture provenance: tests/native/test_Script_IntValue.py seeds the source dword with 0, 5, -1, 123456789 and both int32 extremes and compares the whole 24-byte ScriptValue.
+- Observables compared: the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74, eax (the returned out pointer) versus retail
+- Side effects: writes only the 24-byte out struct through the caller's out pointer
+- Test result: passes at the submitted head: 6 differential case(s) IDENTICAL against retail in tests/native/test_Script_IntValue.py.
+- Limitations: Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that.
+- Notes: Script_*Value constructor of the 24-byte ScriptValue family: rewritten onto the out struct (no local array), int-to-double through a union of __typeof__(1.0) and uint64_t, returns the out pointer, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row. Its gate=FAIL label is replaced by the row in tools/gate_fail_differential_evidence.txt citing the differential test.
+
+### `Script_Bool8Value` @ `0x004B7F00`
+
+- Source: `src/script/Script_Bool8Value.c`
+- Test: `tests/native/test_Script_Bool8Value.py::test_Script_Bool8Value_writes_the_script_value`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7F00: `movsx eax,byte ptr [eax]` (0x004B7F0E) sign-extends the byte the pointer argument names, `fild dword [esp+0x28]` (0x004B7F19), `fstp qword [esp+0x10]` (0x004B7F2F), type pointer 0x567c74 at [esp+0x18] (0x004B7F27), `rep movsd` six dwords from [esp+8], `ret` at 0x004B7F3A.
+- Fixture provenance: tests/native/test_Script_Bool8Value.py seeds the source byte with 0, 1, 0x7F, 0x80 and 0xFF (both signs) and compares the whole 24-byte ScriptValue.
+- Observables compared: the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74, eax (the returned out pointer) versus retail
+- Side effects: writes only the 24-byte out struct through the caller's out pointer
+- Test result: passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Script_Bool8Value.py.
+- Limitations: Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that.
+- Notes: Script_*Value constructor of the 24-byte ScriptValue family: rewritten onto the out struct (no local array), int-to-double through a union of __typeof__(1.0) and uint64_t, returns the out pointer, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row. Its gate=FAIL label is replaced by the row in tools/gate_fail_differential_evidence.txt citing the differential test.
+
+### `Script_Int16Value` @ `0x004B7F60`
+
+- Source: `src/script/Script_Int16Value.c`
+- Test: `tests/native/test_Script_Int16Value.py::test_Script_Int16Value_writes_the_script_value`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7F60: `movsx eax,word ptr [eax]` (0x004B7F6E) sign-extends the word the pointer argument names, `fild dword [esp+0x28]` (0x004B7F79), `fstp qword [esp+0x10]` (0x004B7F8F), type pointer 0x567c74 at [esp+0x18] (0x004B7F87), `rep movsd` six dwords from [esp+8], `ret` at 0x004B7F9A.
+- Fixture provenance: tests/native/test_Script_Int16Value.py seeds the source word with 0, 1, 0x7FFF, 0x8000 and 0xFFFF (both signs) and compares the whole 24-byte ScriptValue.
+- Observables compared: the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74, eax (the returned out pointer) versus retail
+- Side effects: writes only the 24-byte out struct through the caller's out pointer
+- Test result: passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Script_Int16Value.py.
+- Limitations: Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that.
+- Notes: Script_*Value constructor of the 24-byte ScriptValue family: rewritten onto the out struct (no local array), int-to-double through a union of __typeof__(1.0) and uint64_t, returns the out pointer, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row. Its gate=FAIL label is replaced by the row in tools/gate_fail_differential_evidence.txt citing the differential test.
+
+### `Script_ConstantValue` @ `0x004B8830`
+
+- Source: `src/script/Script_ConstantValue.c`
+- Test: `tests/native/test_Script_ConstantValue.py::test_Script_ConstantValue_writes_the_script_value`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B8830: `fild dword [esp+0x24]` (0x004B8838) converts the integer argument, `mov dword [esp+4],eax` stores it in the struct, `fstp qword [esp+0x10]` (0x004B884A), type pointer 0x567c74 at [esp+0x18] (0x004B8854), `rep movsd` six dwords from [esp+8], `ret` at 0x004B8863.
+- Fixture provenance: tests/native/test_Script_ConstantValue.py calls with the integer argument set to 0, 5, -1, 123456789 and both int32 extremes and compares the whole 24-byte ScriptValue.
+- Observables compared: the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74, eax (the returned out pointer) versus retail
+- Side effects: writes only the 24-byte out struct through the caller's out pointer
+- Test result: passes at the submitted head: 6 differential case(s) IDENTICAL against retail in tests/native/test_Script_ConstantValue.py.
+- Limitations: Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that.
+- Notes: Script_*Value constructor of the 24-byte ScriptValue family: rewritten onto the out struct (no local array), int-to-double through a union of __typeof__(1.0) and uint64_t, returns the out pointer, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row. Its gate=FAIL label is replaced by the row in tools/gate_fail_differential_evidence.txt citing the differential test.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10006,7 +10054,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2222 retail-evidenced functions; only the entries
+1. Manually inspect the 2226 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
