@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 175,
+  "VERIFIED": 189,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 175,
-  "VERIFIED_oracle_bucket": 175,
+  "VERIFIED_total": 189,
+  "VERIFIED_oracle_bucket": 189,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 1831
+  "total_records": 1845
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -189649,6 +189649,1770 @@
      "Recorded from the dedicated differential fixture on this head."
     ],
     "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AddAmmo_Close",
+   "address": "0x0046DCE0",
+   "module": "addammo",
+   "source": "src/addammo/AddAmmo_Close.c",
+   "signature": "void AddAmmo_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AddAmmo_Close.py::test_AddAmmo_Close"
+   ],
+   "test_files": [
+    "tests/native/test_AddAmmo_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AddAmmo_Close.py::test_AddAmmo_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AddAmmo_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_AddAmmo_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_AddAmmo_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AddAmmo_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AddAmmo_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0046DCE0: AddAmmo_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/addammo/AddAmmo_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AddAmmo_Close.py::test_AddAmmo_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0046DCE0: 46dce0: mov eax, dword ptr [0x5be310]; 46dce5: push eax; 46dce6: call 0x4c1830 (QTaskList_Free); 46dceb: mov cx, word ptr [0x5be30c]; 46dcf2: push ecx; 46dcf3: call 0x401a20; 46dcf8: add esp, 8; 46dcfb: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_AddAmmo_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AlarmControl_Close",
+   "address": "0x00440BE0",
+   "module": "world",
+   "source": "src/world/AlarmControl_Close.c",
+   "signature": "void AlarmControl_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AlarmControl_Close.py::test_AlarmControl_Close"
+   ],
+   "test_files": [
+    "tests/native/test_AlarmControl_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AlarmControl_Close.py::test_AlarmControl_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AlarmControl_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_AlarmControl_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_AlarmControl_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AlarmControl_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AlarmControl_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00440BE0: AlarmControl_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/AlarmControl_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AlarmControl_Close.py::test_AlarmControl_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00440BE0: 440be0: mov eax, dword ptr [0x57c168]; 440be5: push eax; 440be6: call 0x4c1830 (QTaskList_Free); 440beb: mov cx, word ptr [0x57c164]; 440bf2: push ecx; 440bf3: call 0x401a20; 440bf8: add esp, 8; 440bfb: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_AlarmControl_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AlarmLight_Close",
+   "address": "0x0043A810",
+   "module": "world",
+   "source": "src/world/AlarmLight_Close.c",
+   "signature": "void AlarmLight_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AlarmLight_Close.py::test_AlarmLight_Close"
+   ],
+   "test_files": [
+    "tests/native/test_AlarmLight_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AlarmLight_Close.py::test_AlarmLight_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AlarmLight_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_AlarmLight_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_AlarmLight_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AlarmLight_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AlarmLight_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0043A810: AlarmLight_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/AlarmLight_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AlarmLight_Close.py::test_AlarmLight_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0043A810: 43a810: mov eax, dword ptr [0x57be9c]; 43a815: push eax; 43a816: call 0x4c1830 (QTaskList_Free); 43a81b: mov cx, word ptr [0x57bea0]; 43a822: push ecx; 43a823: call 0x401a20; 43a828: mov dx, word ptr [0x57bea2]; 43a82f: push edx; 43a830: call 0x401a20; 43a835: add esp, 0xc; 43a838: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_AlarmLight_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AmbientArea_Close",
+   "address": "0x0044C810",
+   "module": "ambientarea",
+   "source": "src/ambientarea/AmbientArea_Close.c",
+   "signature": "void AmbientArea_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AmbientArea_Close.py::test_AmbientArea_Close"
+   ],
+   "test_files": [
+    "tests/native/test_AmbientArea_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AmbientArea_Close.py::test_AmbientArea_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AmbientArea_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_AmbientArea_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_AmbientArea_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AmbientArea_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AmbientArea_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0044C810: AmbientArea_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ambientarea/AmbientArea_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AmbientArea_Close.py::test_AmbientArea_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044C810: 44c810: mov eax, dword ptr [0x57c738]; 44c815: push eax; 44c816: call 0x4c1830 (QTaskList_Free); 44c81b: mov cx, word ptr [0x57c734]; 44c822: push ecx; 44c823: call 0x401a20; 44c828: add esp, 8; 44c82b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_AmbientArea_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AmmoPickup_Close",
+   "address": "0x0046DB10",
+   "module": "weapon",
+   "source": "src/weapon/AmmoPickup_Close.c",
+   "signature": "void AmmoPickup_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AmmoPickup_Close.py::test_AmmoPickup_Close"
+   ],
+   "test_files": [
+    "tests/native/test_AmmoPickup_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AmmoPickup_Close.py::test_AmmoPickup_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AmmoPickup_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_AmmoPickup_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_AmmoPickup_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AmmoPickup_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AmmoPickup_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0046DB10: AmmoPickup_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/weapon/AmmoPickup_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AmmoPickup_Close.py::test_AmmoPickup_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0046DB10: 46db10: mov eax, dword ptr [0x5be304]; 46db15: push eax; 46db16: call 0x4c1830 (QTaskList_Free); 46db1b: mov cl, byte ptr [0x53fe28]; 46db21: push ecx; 46db22: call 0x4018c0; 46db27: mov dx, word ptr [0x5be300]; 46db2e: push edx; 46db2f: call 0x401a20; 46db34: add esp, 0xc; 46db37: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_AmmoPickup_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AnimCam_Close",
+   "address": "0x0052A210",
+   "module": "anim",
+   "source": "src/anim/AnimCam_Close.c",
+   "signature": "void AnimCam_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AnimCam_Close.py::test_AnimCam_Close"
+   ],
+   "test_files": [
+    "tests/native/test_AnimCam_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AnimCam_Close.py::test_AnimCam_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AnimCam_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_AnimCam_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_AnimCam_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AnimCam_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AnimCam_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0052A210: AnimCam_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/AnimCam_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AnimCam_Close.py::test_AnimCam_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052A210: 52a210: mov eax, dword ptr [0xa84388]; 52a215: push eax; 52a216: call 0x4c1830 (QTaskList_Free); 52a21b: mov cx, word ptr [0x54f198]; 52a222: push ecx; 52a223: call 0x401a20; 52a228: add esp, 8; 52a22b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_AnimCam_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AnimScaleTask_Close",
+   "address": "0x0052AFB0",
+   "module": "anim",
+   "source": "src/anim/AnimScaleTask_Close.c",
+   "signature": "void AnimScaleTask_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AnimScaleTask_Close.py::test_AnimScaleTask_Close"
+   ],
+   "test_files": [
+    "tests/native/test_AnimScaleTask_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AnimScaleTask_Close.py::test_AnimScaleTask_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AnimScaleTask_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_AnimScaleTask_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_AnimScaleTask_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AnimScaleTask_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AnimScaleTask_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0052AFB0: AnimScaleTask_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/AnimScaleTask_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AnimScaleTask_Close.py::test_AnimScaleTask_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052AFB0: 52afb0: mov eax, dword ptr [0xa84394]; 52afb5: push eax; 52afb6: call 0x4c1830 (QTaskList_Free); 52afbb: mov cx, word ptr [0x54f68c]; 52afc2: push ecx; 52afc3: call 0x401a20; 52afc8: add esp, 8; 52afcb: mov word ptr [0x54f68c], 0x181; 52afd4: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_AnimScaleTask_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AreaActivate_Close",
+   "address": "0x005049F0",
+   "module": "world",
+   "source": "src/world/AreaActivate_Close.c",
+   "signature": "void AreaActivate_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AreaActivate_Close.py::test_AreaActivate_Close"
+   ],
+   "test_files": [
+    "tests/native/test_AreaActivate_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AreaActivate_Close.py::test_AreaActivate_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AreaActivate_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_AreaActivate_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_AreaActivate_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AreaActivate_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AreaActivate_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 005049F0: AreaActivate_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/AreaActivate_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AreaActivate_Close.py::test_AreaActivate_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005049F0: 5049f0: mov eax, dword ptr [0xa7a7b4]; 5049f5: push eax; 5049f6: call 0x4c1830 (QTaskList_Free); 5049fb: mov cl, byte ptr [0x54e69e]; 504a01: push ecx; 504a02: call 0x4018c0; 504a07: mov dx, word ptr [0x54e69c]; 504a0e: mov byte ptr [0x54e69e], 0xff; 504a15: push edx; 504a16: call 0x401a20; 504a1b: add esp, 0xc; 504a1e: mov word ptr [0x54e69c], 0x181; 504a27: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_AreaActivate_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AsciiBox_Shutdown",
+   "address": "0x0041D050",
+   "module": "menu",
+   "source": "src/menu/AsciiBox_Shutdown.c",
+   "signature": "void AsciiBox_Shutdown(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AsciiBox_Shutdown.py::test_AsciiBox_Shutdown"
+   ],
+   "test_files": [
+    "tests/native/test_AsciiBox_Shutdown.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AsciiBox_Shutdown.py::test_AsciiBox_Shutdown": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AsciiBox_Shutdown.py"
+    ],
+    "watch": [
+     "tests/native/test_AsciiBox_Shutdown.py"
+    ],
+    "fakes": [
+     "tests/native/test_AsciiBox_Shutdown.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AsciiBox_Shutdown.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AsciiBox_Shutdown.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0041D050: AsciiBox_Shutdown"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/AsciiBox_Shutdown.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AsciiBox_Shutdown.py::test_AsciiBox_Shutdown",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0041D050: 41d050: mov eax, dword ptr [0x57bbbc]; 41d055: push eax; 41d056: call 0x4c1830 (QTaskList_Free); 41d05b: mov cx, word ptr [0x53b5f4]; 41d062: push ecx; 41d063: call 0x401a20; 41d068: add esp, 8; 41d06b: mov word ptr [0x53b5f4], 0x181; 41d074: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_AsciiBox_Shutdown.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "BinocularOverlay_Close",
+   "address": "0x004725D0",
+   "module": "camera",
+   "source": "src/camera/BinocularOverlay_Close.c",
+   "signature": "void BinocularOverlay_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BinocularOverlay_Close.py::test_BinocularOverlay_Close"
+   ],
+   "test_files": [
+    "tests/native/test_BinocularOverlay_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_BinocularOverlay_Close.py::test_BinocularOverlay_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_BinocularOverlay_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_BinocularOverlay_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_BinocularOverlay_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_BinocularOverlay_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_BinocularOverlay_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004725D0: BinocularOverlay_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/camera/BinocularOverlay_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_BinocularOverlay_Close.py::test_BinocularOverlay_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004725D0: 4725d0: mov eax, dword ptr [0x5be348]; 4725d5: push eax; 4725d6: call 0x4c1830 (QTaskList_Free); 4725db: mov cx, word ptr [0x5401f8]; 4725e2: push ecx; 4725e3: call 0x401a20; 4725e8: mov dx, word ptr [0x5401fa]; 4725ef: push edx; 4725f0: call 0x401a20; 4725f5: add esp, 0xc; 4725f8: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_BinocularOverlay_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Building_Close",
+   "address": "0x00448B50",
+   "module": "world",
+   "source": "src/world/Building_Close.c",
+   "signature": "void Building_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Building_Close.py::test_Building_Close"
+   ],
+   "test_files": [
+    "tests/native/test_Building_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Building_Close.py::test_Building_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Building_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_Building_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_Building_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Building_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Building_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00448B50: Building_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/Building_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Building_Close.py::test_Building_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00448B50: 448b50: mov eax, dword ptr [0x57c204]; 448b55: push eax; 448b56: call 0x4c1830 (QTaskList_Free); 448b5b: mov cx, word ptr [0x57c200]; 448b62: push ecx; 448b63: call 0x401a20; 448b68: add esp, 8; 448b6b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_Building_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Cabinet_Close",
+   "address": "0x00444B00",
+   "module": "world",
+   "source": "src/world/Cabinet_Close.c",
+   "signature": "void Cabinet_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Cabinet_Close.py::test_Cabinet_Close"
+   ],
+   "test_files": [
+    "tests/native/test_Cabinet_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Cabinet_Close.py::test_Cabinet_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Cabinet_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_Cabinet_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_Cabinet_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Cabinet_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Cabinet_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00444B00: Cabinet_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/Cabinet_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Cabinet_Close.py::test_Cabinet_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00444B00: 444b00: mov eax, dword ptr [0x57c1a8]; 444b05: push eax; 444b06: call 0x4c1830 (QTaskList_Free); 444b0b: mov cx, word ptr [0x57c1a4]; 444b12: push ecx; 444b13: call 0x401a20; 444b18: mov dx, word ptr [0x57c1ac]; 444b1f: push edx; 444b20: call 0x401a20; 444b25: add esp, 0xc; 444b28: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_Cabinet_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "CameraFilter_Close",
+   "address": "0x004A4F60",
+   "module": "camera",
+   "source": "src/camera/CameraFilter_Close.c",
+   "signature": "void CameraFilter_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_CameraFilter_Close.py::test_CameraFilter_Close"
+   ],
+   "test_files": [
+    "tests/native/test_CameraFilter_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_CameraFilter_Close.py::test_CameraFilter_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_CameraFilter_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_CameraFilter_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_CameraFilter_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_CameraFilter_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_CameraFilter_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004A4F60: CameraFilter_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/camera/CameraFilter_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_CameraFilter_Close.py::test_CameraFilter_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A4F60: 4a4f60: mov eax, dword ptr [0x935c08]; 4a4f65: push eax; 4a4f66: call 0x4978e0; 4a4f6b: mov ecx, dword ptr [0x935c0c]; 4a4f71: push ecx; 4a4f72: call 0x4978e0; 4a4f77: mov edx, dword ptr [0x936018]; 4a4f7d: push edx; 4a4f7e: call 0x4978e0; 4a4f83: mov eax, dword ptr [0x936014]; 4a4f88: push eax; 4a4f89: call 0x4978e0; 4a4f8e: mov ecx, dword ptr [0x935bfc]; 4a4f94: push ecx; 4a4f95: call 0x4b0eb0; 4a4f9a: mov edx, dword ptr [0x935c00]; 4a4fa0: push edx; 4a4fa1: call 0x4b0eb0; 4a4fa6: mov eax, dword ptr [0x936010]; 4a4fab: push eax; 4a4fac: call 0x4b0eb0; 4a4fb1: mov cx, word ptr [0x543d58]; 4a4fb8: push ecx; 4a4fb9: call 0x401a20; 4a4fbe: mov dx, word ptr [0x543d50]; 4a4fc5: push edx; 4a4fc6: call 0x401a20; 4a4fcb: mov ax, word ptr [0x543d4e]; 4a4fd1: push eax; 4a4fd2: call 0x401a20; 4a4fd7: mov cx, word ptr [0x543d4c]; 4a4fde: push ecx; 4a4fdf: call 0x401a20; 4a4fe4: add esp, 0x2c; 4a4fe7: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_CameraFilter_Close.py seeds the seven render-method handle globals and their render-method slots (name + used=1 at +0x04) and the four task-type globals with their table entries (pooled=0, used=1 at +0x24), then calls the native over boundary ids against US retail through igi1 DIFF + Unicorn and asserts every used byte was cleared. There is no task-list pointer or Mem block in this fixture because retail calls neither QTaskList_Free nor anything that frees a list here.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "CarAI_Close",
+   "address": "0x00426610",
+   "module": "vehicle",
+   "source": "src/vehicle/CarAI_Close.c",
+   "signature": "void CarAI_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_CarAI_Close.py::test_CarAI_Close"
+   ],
+   "test_files": [
+    "tests/native/test_CarAI_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_CarAI_Close.py::test_CarAI_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_CarAI_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_CarAI_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_CarAI_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_CarAI_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_CarAI_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00426610: CarAI_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/vehicle/CarAI_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_CarAI_Close.py::test_CarAI_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00426610: 426610: mov eax, dword ptr [0x57bc74]; 426615: push eax; 426616: call 0x4c1830 (QTaskList_Free); 42661b: mov cx, word ptr [0x53ba50]; 426622: push ecx; 426623: call 0x401a20; 426628: add esp, 8; 42662b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_CarAI_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
+    "observables": [
+     "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free; the freed Mem block leaves the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
     "accepted": true
    },
    "status": "VERIFIED"
