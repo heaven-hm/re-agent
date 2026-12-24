@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 688 |
-| - oracle bucket | 688 |
+| VERIFIED (total) | 698 |
+| - oracle bucket | 698 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 688 |
+| VERIFIED | 698 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8332,6 +8332,126 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Sprite3D_Shutdown` @ `0x00531F40`
+
+- Source: `src/render/Sprite3D_Shutdown.c`
+- Test: `tests/native/test_Sprite3D_Shutdown.py::test_Sprite3D_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00531F40: 531f40: push 0xc28fa0; 531f45: call 0x4b0b70; 531f4a: mov ax, word ptr [0xc28f98]; 531f50: push eax; 531f51: call 0x401a20; 531f56: add esp, 8; 531f59: ret . the decompiled argument was the address of the sprite pool global wrapped in a uintptr_t cast; the disassembly computes the same address (the pool head sits at 0x00C28FA0, not in a pointer global), so the relocated guest-memory form igi_ptr(0x00C28FA0u) is the exact recovery.
+- Fixture provenance: tests/native/test_Sprite3D_Shutdown.py seeds a real Mem block behind the sprite pool head at 0x00C28FA0 and the task-type entry.
+- Observables compared: the watched global windows and seeded tables byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: each callee frees the seeded Mem blocks and updates the state the fixture seeded; the differential compares the resulting memory
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The body dropped the Ghidra extraOutVar pseudo local, whose high half was never derivable from the body.
+
+### `BulletHole_Close` @ `0x0047E6B0`
+
+- Source: `src/fx/BulletHole_Close.c`
+- Test: `tests/native/test_BulletHole_Close.py::test_BulletHole_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0047E6B0: 47e6b0: push 0x5c1120; 47e6b5: call 0x4b0b70; 47e6ba: push 0x5c1108; 47e6bf: call 0x4b0b70; 47e6c4: mov ax, word ptr [0x5c1138]; 47e6ca: push eax; 47e6cb: call 0x401a20; 47e6d0: mov cl, byte ptr [0x540904]; 47e6d6: push ecx; 47e6d7: call 0x4018c0; 47e6dc: add esp, 0x10; 47e6df: mov byte ptr [0x540904], 0xff; 47e6e6: ret . the decompiled arguments were the addresses of two pool globals; the disassembly computes those addresses (heads at 0x005C1120 and 0x005C1108), so the relocated guest-memory form is the exact recovery.
+- Fixture provenance: tests/native/test_BulletHole_Close.py seeds a real Mem block behind both pools, the task-type entry and the task-event slot.
+- Observables compared: the watched global windows and seeded tables byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: each callee frees the seeded Mem blocks and updates the state the fixture seeded; the differential compares the resulting memory
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The body dropped the Ghidra extraOutVar pseudo local, whose high half was never derivable from the body.
+
+### `Dirlight_Close` @ `0x00527480`
+
+- Source: `src/render/Dirlight_Close.c`
+- Test: `tests/native/test_Dirlight_Close.py::test_Dirlight_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00527480: 527480: push 0xba1e00; 527485: call 0x4b0b70; 52748a: mov eax, dword ptr [0xa83d48]; 52748f: push eax; 527490: call 0x4c1830; 527495: mov ecx, dword ptr [0xa83d30]; 52749b: push ecx; 52749c: call 0x4c1830; 5274a1: mov dx, word ptr [0xa83d4c]; 5274a8: push edx; 5274a9: call 0x401a20; 5274ae: mov ax, word ptr [0xa83d34]; 5274b4: push eax; 5274b5: call 0x401a20; 5274ba: add esp, 0x14; 5274bd: ret . the decompiled argument was the address of the dirlight pool global; the disassembly computes that address (head at 0x00BA1E00), so the relocated guest-memory form is the exact recovery.
+- Fixture provenance: tests/native/test_Dirlight_Close.py seeds a real Mem block behind the dirlight pool and both task list globals, and the task-type entries.
+- Observables compared: the watched global windows and seeded tables byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: each callee frees the seeded Mem blocks and updates the state the fixture seeded; the differential compares the resulting memory
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The body dropped the Ghidra extraOutVar pseudo local, whose high half was never derivable from the body.
+
+### `EditCamera_Shutdown` @ `0x005085E0`
+
+- Source: `src/editcamera/EditCamera_Shutdown.c`
+- Test: `tests/native/test_EditCamera_Shutdown.py::test_EditCamera_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005085E0: 5085e0: mov eax, dword ptr [0xa7b278]; 5085e5: push eax; 5085e6: call 0x4c1830; 5085eb: mov cx, word ptr [0xa7b260]; 5085f2: push ecx; 5085f3: call 0x401a20; 5085f8: push 0xa7b268; 5085fd: call 0x4f1d80; 508602: add esp, 0xc; 508605: ret . the decompiled argument was the address of the parameter-enum global; the disassembly computes that address (the enum head sits at 0x00A7B268), so the relocated guest-memory form is the exact recovery.
+- Fixture provenance: tests/native/test_EditCamera_Shutdown.py seeds a real Mem block behind the task list global, the task-type entry and the parameter-enum head.
+- Observables compared: the watched global windows and seeded tables byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: each callee frees the seeded Mem blocks and updates the state the fixture seeded; the differential compares the resulting memory
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The body dropped the Ghidra extraOutVar pseudo local, whose high half was never derivable from the body.
+
+### `LightObj_Shutdown` @ `0x005314F0`
+
+- Source: `src/misc/LightObj_Shutdown.c`
+- Test: `tests/native/test_LightObj_Shutdown.py::test_LightObj_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005314F0: 5314f0: push 0xafa800; 5314f5: call 0x4b0b70; 5314fa: push 0xafa820; 5314ff: call 0x4b0b70; 531504: mov ax, word ptr [0x54f800]; 53150a: push eax; 53150b: call 0x401a20; 531510: mov cx, word ptr [0x54f802]; 531517: mov word ptr [0x54f800], 0x181; 531520: push ecx; 531521: call 0x401a20; 531526: add esp, 0x10; 531529: mov word ptr [0x54f802], 0x181; 531532: ret . the decompiled arguments were the addresses of two pool globals; the disassembly computes those addresses (the pool heads sit at 0x00AFA800 and 0x00AFA820), so the relocated guest-memory form is the exact recovery.
+- Fixture provenance: tests/native/test_LightObj_Shutdown.py seeds a real Mem block behind both light pools and both task-type entries.
+- Observables compared: the watched global windows and seeded tables byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: each callee frees the seeded Mem blocks and updates the state the fixture seeded; the differential compares the resulting memory
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The body dropped the Ghidra extraOutVar pseudo local, whose high half was never derivable from the body.
+
+### `WeaponConfig_Shutdown` @ `0x00407D00`
+
+- Source: `src/weapon/WeaponConfig_Shutdown.c`
+- Test: `tests/native/test_WeaponConfig_Shutdown.py::test_WeaponConfig_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00407D00: 407d00: push 0x5691f0; 407d05: call 0x4f1d80; 407d0a: push 0x5690e0; 407d0f: call 0x4f1d80; 407d14: mov eax, dword ptr [0x569208]; 407d19: push eax; 407d1a: call 0x4c1830; 407d1f: mov ecx, dword ptr [0x569204]; 407d25: push ecx; 407d26: call 0x4c1830; 407d2b: mov dx, word ptr [0x5384c2]; 407d32: push edx; 407d33: call 0x401a20; 407d38: mov ax, word ptr [0x5384c0]; 407d3e: push eax; 407d3f: call 0x401a20; 407d44: mov cl, byte ptr [0x5690d8]; 407d4a: push ecx; 407d4b: call 0x4018c0; 407d50: add esp, 0x1c; 407d53: ret . the decompiled arguments were the addresses of two parameter-enum globals; the disassembly compiles those addresses (heads at 0x005691F0 and 0x005690E0), so the relocated guest-memory form is the exact recovery.
+- Fixture provenance: tests/native/test_WeaponConfig_Shutdown.py seeds a real Mem block behind both task list globals and both parameter-enum heads, the task-type entries and the task-event slot.
+- Observables compared: the watched global windows and seeded tables byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: each callee frees the seeded Mem blocks and updates the state the fixture seeded; the differential compares the resulting memory
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The body dropped the Ghidra extraOutVar pseudo local, whose high half was never derivable from the body.
+
+### `LightmapInfo_Shutdown` @ `0x00526860`
+
+- Source: `src/fx/LightmapInfo_Shutdown.c`
+- Test: `tests/native/test_LightmapInfo_Shutdown.py::test_LightmapInfo_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00526860: 526860: call 0x521040; 526865: mov eax, dword ptr [0xa83b28]; 52686a: push eax; 52686b: call 0x4b0d10; 526870: push 0xa83980; 526875: mov dword ptr [0xa83b28], 0; 52687f: call 0x4975f0; 526884: mov cl, byte ptr [0xa83b44]; 52688a: push ecx; 52688b: call 0x4018c0; 526890: mov dl, byte ptr [0xa8397c]; 526896: push edx; 526897: call 0x4018c0; 52689c: mov al, byte ptr [0xa83a18]; 5268a1: push eax; 5268a2: call 0x4018c0; 5268a7: push 0xa83cf8; 5268ac: call 0x4b0b70; 5268b1: push 0xa83a00; 5268b6: call 0x4b0b70; 5268bb: mov ecx, dword ptr [0xa83b3c]; 5268c1: push ecx; 5268c2: call 0x4c1830; 5268c7: mov dx, word ptr [0x54f040]; 5268ce: push edx; 5268cf: call 0x401a20; 5268d4: add esp, 0x24; 5268d7: ret . the decompiled arguments were the addresses of two pool globals and the scene global; the disassembly computes those addresses (pools at 0x00A83CF8 and 0x00A83A00, scene at 0x00A83980), so the relocated guest-memory form is the exact recovery.
+- Fixture provenance: tests/native/test_LightmapInfo_Shutdown.py seeds a real Mem block behind the lightmap buffers, the scene buffers, the lightmap pool and pool heads, the task list global, the plain memory global, the task-type entry and the three task-event slots.
+- Observables compared: the watched global windows and seeded tables byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: each callee frees the seeded Mem blocks and updates the state the fixture seeded; the differential compares the resulting memory
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The body dropped the Ghidra extraOutVar pseudo local, whose high half was never derivable from the body.
+
+### `SoundDefGroup_Info` @ `0x004EB620`
+
+- Source: `src/sound/SoundDefGroup_Info.c`
+- Test: `tests/native/test_SoundDefGroup_Info.py::test_SoundDefGroup_Info_calls_handler_and_sets_default`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004EB620: 004EB620: push ebx; 004EB621: mov ebx, dword ptr [esp + 8]; 004EB625: push esi; 004EB626: push edi; 004EB627: mov esi, dword ptr [ebx + 0x14]; 004EB62A: call 0x4e6610; 004EB62F: and eax, 0xff; 004EB634: xor ecx, ecx; 004EB636: mov cx, word ptr [esi + 0x1c]; 004EB63A: mov edi, dword ptr [esp + 0x14]; 004EB63E: lea eax, [eax + eax*2]; 004EB641: shl eax, 7; 004EB644: add eax, ecx; 004EB646: mov eax, dword ptr [eax*4 + 0xa96ae0]; 004EB64D: test eax, eax; 004EB64F: je 0x4eb658; 004EB651: push edi; 004EB652: push esi; 004EB653: call eax; 004EB655: add esp, 8; 004EB658: cmp dword ptr [edi], 0; 004EB65B: jne 0x4eb662; 004EB65D: add ebx, 0x48; 004EB660: mov dword ptr [edi], ebx; 004EB662: pop edi; 004EB663: pop esi; 004EB664: pop ebx; 004EB665: ret.
+- Fixture provenance: Seeds gSoundInfoEvent (0x00548813) with 2, a group whose +0x14 points to a child with type 5 at +0x1C, an empty info buffer, and the fake active 0x0048F530 (2-arg cdecl) in table slot 0x00A96AE0+(2*0x180+5)*4.
+- Observables compared: the event/type handler receives (child, infoPtr) and the empty info buffer is set to group+0x48
+- Side effects: reads the group child pointer, resolves the event/type table slot, calls the handler cdecl with (child, info) through igi_call_guest, then supplies group+0x48 when *info==0.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Joystick_Acquire` @ `0x00509CC0`
+
+- Source: `src/joystick/Joystick_Acquire.c`
+- Test: `tests/native/test_Joystick_Acquire.py::test_Joystick_Acquire_returns_true`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00509CC0: 00509CC0: mov eax, dword ptr [esp + 4]; 00509CC4: mov ecx, dword ptr [eax*4 + 0xa7b4e0]; 00509CCB: test ecx, ecx; 00509CCD: je 0x509ce6; 00509CCF: mov eax, dword ptr [eax*4 + 0xa7b2e0]; 00509CD6: push eax; 00509CD7: mov ecx, dword ptr [eax]; 00509CD9: call dword ptr [ecx + 0x1c]; 00509CDC: xor edx, edx; 00509CDE: test eax, eax; 00509CE0: setge dl; 00509CE3: mov eax, edx; 00509CE5: ret.
+- Fixture provenance: Seeds slot index 3 in table 0x00A7B4E0, object pointer in 0x00A7B2E0, an object whose vtable+0x1C is the fake active 0x0048F530 (1-arg pop-4 stdcall), and two return cases (5 and -1) plus a zero-slot case.
+- Observables compared: the active case records the object argument and returns true for a non-negative result and false for a negative result; the zero slot makes no call
+- Side effects: reads the per-index slot and object pointer, loads the object vtable, calls vtable+0x1C with the object through igi_call_guest and returns whether the result is non-negative.
+- Test result: 3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `BoneObj_ReleaseBlendNodeData` @ `0x004D36E0`
+
+- Source: `src/anim/BoneObj_ReleaseBlendNodeData.c`
+- Test: `tests/native/test_BoneObj_ReleaseBlendNodeData.py::test_BoneObj_ReleaseBlendNodeData_calls_callback_and_clears`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D36E0: 004D36E0: push esi; 004D36E1: mov esi, dword ptr [esp + 8]; 004D36E5: push edi; 004D36E6: push esi; 004D36E7: call 0x4d3710; 004D36EC: mov eax, dword ptr [esi + 0x10]; 004D36EF: xor edi, edi; 004D36F1: add esp, 4; 004D36F4: cmp eax, edi; 004D36F6: je 0x4d3701; 004D36F8: mov ecx, dword ptr [esi + 0x18]; 004D36FB: push ecx; 004D36FC: call eax; 004D36FE: add esp, 4; 004D3701: mov dword ptr [esi + 0x18], edi; 004D3704: mov dword ptr [esi + 0x10], edi; 004D3707: mov dword ptr [esi + 0xc], edi; 004D370A: mov dword ptr [esi + 0x14], edi; 004D370D: pop edi; 004D370E: pop esi; 004D370F: ret.
+- Fixture provenance: Seeds a BlendNode whose +0x10 callback field is the fake active 0x0048F530 (1-arg cdecl) and whose +0x18 argument is 0xDEADBEEF; a second case leaves the callback zero.
+- Observables compared: the callback receives 0xDEADBEEF and the fields +0x10/+0x14/+0x18 are zeroed; the null case makes no call
+- Side effects: reads the +0x10 callback and +0x18 argument, calls the callback cdecl through igi_call_guest when non-zero, then clears +0x10/+0x14/+0x18.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8434,7 +8554,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2091 retail-evidenced functions; only the entries
+1. Manually inspect the 2101 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

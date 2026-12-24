@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "bf90cb91b7dac6591169b61cd699bbbde9f9ba24",
-  "branch": "swarm2700/indirect-call-batch7",
-  "describe": "bf90cb91b Activate three flat-state indirect-call natives (batch 7)",
-  "base": "e5ad401a4146a336894fcc5352798538d5997540",
-  "develop": "05cb6565613437a260830d6adfbfc20e68648d7b"
+  "head": "6edffb25d12a8f09f624a52dfa0aabe6cee553cf",
+  "branch": "swarm2700/indirect-call-batch8",
+  "describe": "6edffb25d Record golden vectors and review evidence for batch 8",
+  "base": "552228d4e61f8a74885460d7c1536cb057ed2450",
+  "develop": "4307b95deadebc7d6644aa6e0c4e23508d514a8f"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2329,
-  "manifest_entries": 270,
-  "manifest_unique_names": 270,
-  "manifest_unique_addresses": 270,
+  "active_natives": 2334,
+  "manifest_entries": 274,
+  "manifest_unique_names": 274,
+  "manifest_unique_addresses": 274,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2318,
+  "native_test_files": 2332,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2476,
-  "test_modules_reaching_oracle": 2292
+  "test_modules_total": 2490,
+  "test_modules_reaching_oracle": 2306
  },
  "suite": null,
  "verified_manifest": {
@@ -3000,10 +3000,54 @@
     "retail_oracle_test": "tests/native/test_ComputerMap_LookAt.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
+   },
+   {
+    "name": "TransContext_ProjectView",
+    "addr": "0x00498000",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/render/TransContext_ProjectView.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_TransContext_ProjectView.py",
+    "retail_oracle_test": "tests/native/test_TransContext_ProjectView.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Car_ApplyWheelDrop",
+    "addr": "0x0042EC30",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/vehicle/Car_ApplyWheelDrop.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Car_ApplyWheelDrop.py",
+    "retail_oracle_test": "tests/native/test_Car_ApplyWheelDrop.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Body_GetPointVelocity",
+    "addr": "0x004ECF80",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/Body_GetPointVelocity.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Body_GetPointVelocity.py",
+    "retail_oracle_test": "tests/native/test_Body_GetPointVelocity.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "TerrainLightMap_SetDrawInfo",
+    "addr": "0x004F8EF0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/world/TerrainLightMap_SetDrawInfo.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_TerrainLightMap_SetDrawInfo.py",
+    "retail_oracle_test": "tests/native/test_TerrainLightMap_SetDrawInfo.py",
+    "ledger_status": null,
+    "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 270,
-  "with_dedicated_file": 266,
+  "with_retail_oracle_test": 274,
+  "with_dedicated_file": 270,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -3274,7 +3318,11 @@
    "Particle2D_GetCenter",
    "Particle2D_Translate",
    "PhysicsObj_IsResting",
-   "ComputerMap_LookAt"
+   "ComputerMap_LookAt",
+   "TransContext_ProjectView",
+   "Car_ApplyWheelDrop",
+   "Body_GetPointVelocity",
+   "TerrainLightMap_SetDrawInfo"
   ]
  },
  "targets": {
@@ -13213,9 +13261,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2329,
+  "active_natives": 2334,
   "with_passing_retail_comparison": 3,
-  "without_passing_retail_comparison": 2326,
+  "without_passing_retail_comparison": 2331,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -13308,6 +13356,7 @@
    "AlarmControl_GetParams",
    "AlarmControl_IsAlarm",
    "AlarmControl_IsLastAlarm",
+   "AlarmLightReflector_Draw",
    "AlarmLight_Activate",
    "AlarmLight_Close",
    "AlarmLight_Destroy",
@@ -14088,6 +14137,7 @@
    "Grid_Height",
    "Grid_LoadCharMap",
    "Grid_Print",
+   "Grid_Set",
    "Grid_Width",
    "GuardGenerator_Activate",
    "GuardGenerator_Changed",
@@ -14099,6 +14149,7 @@
    "GuardGenerator_GetType",
    "GuardTemplate_New",
    "GunCA_Close",
+   "GunCasing_DrawHandler",
    "GunFlame_DeleteHandler",
    "GunHolder_Close",
    "GunHolder_Destroy",
@@ -14194,6 +14245,7 @@
    "HumanAI_IsDead",
    "HumanAI_PopRoute",
    "HumanAI_PushAction",
+   "HumanAI_Send",
    "HumanAI_UnregisterFunctions",
    "HumanAttach_Close",
    "HumanAttach_Detect",
@@ -14976,6 +15028,7 @@
    "Screen_GetType",
    "Screen_New",
    "Screen_Shutdown",
+   "ScriptInit",
    "Script_AllocRefs",
    "Script_DeleteSymbol",
    "Script_EvalConst",
@@ -16652,28 +16705,136 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/render/Grid_Set.json",
+   "path": "tests/golden/editcamera/EditCamera_Shutdown.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "5eb11f5d3 Activate Grid_Set and ScriptInit through narrowed stack parameters"
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
   },
   {
-   "path": "tests/golden/script/ScriptInit.json",
+   "path": "tests/golden/fx/BulletHole_Close.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "5eb11f5d3 Activate Grid_Set and ScriptInit through narrowed stack parameters"
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
   },
   {
-   "path": "tests/native/test_Grid_Set.py",
-   "kind": "per-function test",
+   "path": "tests/golden/fx/LightmapInfo_Shutdown.json",
+   "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "5eb11f5d3 Activate Grid_Set and ScriptInit through narrowed stack parameters"
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
   },
   {
-   "path": "tests/native/test_ScriptInit.py",
+   "path": "tests/golden/human/Body_GetPointVelocity.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "7890abf39 x87 batch 6: re-record on latest develop"
+  },
+  {
+   "path": "tests/golden/misc/LightObj_Shutdown.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+  },
+  {
+   "path": "tests/golden/render/Dirlight_Close.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+  },
+  {
+   "path": "tests/golden/render/Sprite3D_Shutdown.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+  },
+  {
+   "path": "tests/golden/render/TransContext_ProjectView.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "7890abf39 x87 batch 6: re-record on latest develop"
+  },
+  {
+   "path": "tests/golden/vehicle/Car_ApplyWheelDrop.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "7890abf39 x87 batch 6: re-record on latest develop"
+  },
+  {
+   "path": "tests/golden/weapon/WeaponConfig_Shutdown.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+  },
+  {
+   "path": "tests/golden/world/TerrainLightMap_SetDrawInfo.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "7890abf39 x87 batch 6: re-record on latest develop"
+  },
+  {
+   "path": "tests/native/test_Body_GetPointVelocity.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "5eb11f5d3 Activate Grid_Set and ScriptInit through narrowed stack parameters"
+   "introduced_on_base": "82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder"
+  },
+  {
+   "path": "tests/native/test_BulletHole_Close.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+  },
+  {
+   "path": "tests/native/test_Car_ApplyWheelDrop.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder"
+  },
+  {
+   "path": "tests/native/test_Dirlight_Close.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+  },
+  {
+   "path": "tests/native/test_EditCamera_Shutdown.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+  },
+  {
+   "path": "tests/native/test_LightObj_Shutdown.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+  },
+  {
+   "path": "tests/native/test_LightmapInfo_Shutdown.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+  },
+  {
+   "path": "tests/native/test_Sprite3D_Shutdown.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+  },
+  {
+   "path": "tests/native/test_TerrainLightMap_SetDrawInfo.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder"
+  },
+  {
+   "path": "tests/native/test_TransContext_ProjectView.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder"
+  },
+  {
+   "path": "tests/native/test_WeaponConfig_Shutdown.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
   }
  ]
 }
