@@ -280,7 +280,7 @@ void SimBoneDynCubeObj_Shutdown(void);
 SimpointObj * SimpointObjContainer_Add(SimpointObjContainer * simpointObjContainer, uint16_t uint16Value, Vec3d * pos, Matrix * matrix2, Vec3f * vel);
 int32_t SimpointObjContainer_New();
 void SimpointObjContainer_Run(SimpointObjContainer * simpointObjContainer);
-uint32_t SimpointObjContainer_SetAutoDelete();
+void SimpointObjContainer_SetAutoDelete(int32_t container, uint8_t enabled);
 void Spas12_Close(void);
 void Spas12_Create(Gun * gun);
 void Spas12_Open(void);

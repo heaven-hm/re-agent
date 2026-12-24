@@ -79,4 +79,11 @@ BreakScript	0x004B8C10	cdecl	c3 at 0x004B8C55 -- plain ret, caller cleans the si
 MenuManager_DeactivatePopuScreen	0x00417960	cdecl	c3 at 0x004179AD -- plain ret, caller cleans the two arguments
 Game_EnablePlayerInput	0x00415830	cdecl	c3 at 0x00415889 -- plain ret, caller cleans the single out-pointer argument
 Game_DisablePlayerInput	0x004157D0	cdecl	c3 at 0x00415829 -- plain ret, caller cleans the single out-pointer argument
+Sound_SetSilent	0x004E7340	cdecl	c3 at 0x004E7349 -- `ret` with no immediate, so the caller pops the one argument slot; the declaration `void Sound_SetSilent(uint8_t enabled)` is cdecl and reads the slot's low byte only
+Sound_SetUnusedByte	0x004E6060	cdecl	c3 at 0x004E6063 -- `ret` with no immediate, so the caller pops the one argument slot; the declaration `void Sound_SetUnusedByte(uint8_t value)` is cdecl
+Rain_SetFalling	0x00499F90	cdecl	c3 at 0x00499F9E -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void Rain_SetFalling(int32_t result, uint8_t enabled)` is cdecl
+Particle2D_SetAutoDelete	0x004FE5D0	cdecl	c3 at 0x004FE5DE -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void Particle2D_SetAutoDelete(int32_t particleSystem, uint8_t enabled)` is cdecl
+CarDoor_SetOpen	0x00426D80	cdecl	c3 at 0x00426D8E -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void CarDoor_SetOpen(int32_t car_door, uint8_t open)` is cdecl
+Door_SetPicked	0x00447D60	cdecl	c3 at 0x00447D6E -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void Door_SetPicked(int32_t door, uint8_t picked)` is cdecl
+SimpointObjContainer_SetAutoDelete	0x00503D50	cdecl	c3 at 0x00503D5B -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void SimpointObjContainer_SetAutoDelete(int32_t container, uint8_t enabled)` is cdecl
 AppContext_SetCountry	0x0048F300	cdecl	c3 at 0x0048F328 -- plain ret, no immediate: the caller pops the single argument
