@@ -1,0 +1,155 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SubLevel_Run_calls_the_list_handler-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e35bf3a684bd4b992cba5d7157da50db61622d36d413c8725403ce2412f0e778",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SubLevel_Run:0",
+    "test_node": "tests/native/test_SubLevel_Run.py::test_SubLevel_Run_calls_the_list_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SubLevel_Run_skips_when_handler_or_list_is_absent-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11104508,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "883c839b957a63e0ecccbbec00e07a1d8df999d88914af17dcce0136c15349fc",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 11104508,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SubLevel_Run:1",
+    "test_node": "tests/native/test_SubLevel_Run.py::test_SubLevel_Run_skips_when_handler_or_list_is_absent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SubLevel_Run_skips_when_handler_or_list_is_absent-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e35bf3a684bd4b992cba5d7157da50db61622d36d413c8725403ce2412f0e778",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SubLevel_Run:2",
+    "test_node": "tests/native/test_SubLevel_Run.py::test_SubLevel_Run_skips_when_handler_or_list_is_absent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0e89753948fbe0bc8660f081db3138b02023d11c899c1b6a8e2a0449e69e481e",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T20:15:15Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "4999eb81334f69d998e5a87a4f5e21eca94842142a1192edda663480be04adac",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "a892c359ed72a61708629213d871821a18fd6ae2"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4753152,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "sublevel",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void SubLevel_Run(SubLevel * sub_level)",
+  "source": "src/sublevel/SubLevel_Run.c",
+  "symbol": "SubLevel_Run"
+ }
+}
