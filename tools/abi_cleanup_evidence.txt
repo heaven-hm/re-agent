@@ -7,16 +7,12 @@
 # `stdcall-ret-imm` -- so a function refused earlier (at `abi` or `safety`) never reached either check.
 # This file is that hole's guard: the lane that activates a native records its retail return form in the
 # same PR, and `check_callee_cleanup` refuses the activation when the declaration does not describe it.
-#
 # A native this diff activates with no row here is reported UNSUPPORTED, never passed: not knowing the
 # retail return form is not evidence that the declaration is right.
-#
 # Row shape: `Symbol<TAB>address<TAB>cleanup<TAB>evidence`
 #   cleanup   `cdecl` (ret with no immediate) or `stdcall:0xNN` (the `ret imm16` immediate, in hex)
 #   evidence  the retail bytes and where they are, so a reader can re-check the row
-#
 # US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
-
 AppMain_WinMain	0x0048F530	stdcall:0x10	c2 10 00 at 0x0048F8DE -- `ret 0x10`, the callee pops four argument dwords; the declaration now says four parameters with the __stdcall marker (this branch), so it describes this cleanup
 AICombatAnya_Enter	0x0048AC90	cdecl	c3 (`ret`) at 0048ACB0 -- cdecl return with no immediate; the callee pops no arguments
 AICombat_EnterFollow	0x0048C850	cdecl	c3 (`ret`) at 0048C85B -- cdecl return with no immediate; the callee pops no arguments
@@ -84,3 +80,11 @@ AmmoList_Find	0x0047CEE0	cdecl	c3 at 0x0047CF05 -- `ret` with no immediate
 NodeGrid_Find	0x00452BE0	cdecl	c3 at 0x00452C09 -- `ret` with no immediate
 Chunk_FirstChild	0x004B7490	cdecl	c3 at 0x004B74BE -- `ret` with no immediate
 Chunk_Data	0x004B74D0	cdecl	c3 at 0x004B7523 -- `ret` with no immediate
+Game_EnableMusic	0x00415A10	cdecl	c3 at 0x00415A51 -- plain ret, caller cleans the single out-pointer argument
+Game_DisableMusic	0x00415A60	cdecl	c3 at 0x00415AA2 -- plain ret, caller cleans the single out-pointer argument
+Config_GraphicOptionsNumPerfLevels	0x00405620	cdecl	c3 at 0x0040565B -- plain ret, caller cleans the single out-pointer argument
+Task_DeclareParameters	0x004F0740	cdecl	c3 at 0x004F077B -- plain ret, caller cleans the single out-pointer argument
+BreakScript	0x004B8C10	cdecl	c3 at 0x004B8C55 -- plain ret, caller cleans the single out-pointer argument
+MenuManager_DeactivatePopuScreen	0x00417960	cdecl	c3 at 0x004179AD -- plain ret, caller cleans the two arguments
+Game_EnablePlayerInput	0x00415830	cdecl	c3 at 0x00415889 -- plain ret, caller cleans the single out-pointer argument
+Game_DisablePlayerInput	0x004157D0	cdecl	c3 at 0x00415829 -- plain ret, caller cleans the single out-pointer argument
