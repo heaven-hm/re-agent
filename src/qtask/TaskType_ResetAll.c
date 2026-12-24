@@ -17,14 +17,12 @@
 
 void TaskType_ResetAll(void)
 {
-  uint32_t * uintPtr1;
-
-  uintPtr1 = &globalData_00af5ee0;
+  rt_native_method_enter(0x004011B0u, "TaskType_ResetAll", 0u);
+  int32_t type_address = 0x00AF5EE0;
   do {
-    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 0x25)) = 0;
-    *uintPtr1 = 0;
-    uintPtr1 = uintPtr1 + 0xc;
-  } while ((int32_t)uintPtr1 < 0xafa6e0);
+    *((uint8_t *)igi_ptr((uintptr_t)((type_address + 0x25)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)(type_address))) = 0;
+    type_address += 0x30;
+  } while (type_address < 0x00AFA6E0);
   return;
-
 }

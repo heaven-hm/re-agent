@@ -17,13 +17,16 @@
 
 void LightSource_Add(void * dataPtr)
 {
-  uint32_t light = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t * uintPtr1;
-
-  uintPtr1 = (uint32_t *)(*(int32_t *)(((uint32_t *)((uint8_t *)(globalData_00a83cfc) + (globalData_00a83d00 * 4)))) * globalData_00a83d08 + globalData_00a83cf8);
-  *(int32_t *)igi_ptr((uintptr_t)(globalData_00a83d0c + (intptr_t)uintPtr1)) = globalData_00a83d00;
-  globalData_00a83d00 = globalData_00a83d00 + 1;
-  *uintPtr1 = light;
+  rt_native_method_enter(0x005268E0u, "LightSource_Add", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t light = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t index = *((uint32_t *)igi_ptr((uintptr_t)(0x00A83D00)));
+  uint32_t address_table = *((uint32_t *)igi_ptr((uintptr_t)(0x00A83CFC)));
+  uint32_t base = *((uint32_t *)igi_ptr((uintptr_t)(0x00A83CF8)));
+  uint32_t stride = *((uint32_t *)igi_ptr((uintptr_t)(0x00A83D08)));
+  uint32_t index_table = *((uint32_t *)igi_ptr((uintptr_t)(0x00A83D0C)));
+  uint32_t slot = *((uint32_t *)igi_ptr((uintptr_t)(address_table + index * 4))) * stride + base;
+  *((uint32_t *)igi_ptr((uintptr_t)(index_table + slot))) = index;
+  *((uint32_t *)igi_ptr((uintptr_t)(0x00A83D00))) = index + 1;
+  *((uint32_t *)igi_ptr((uintptr_t)(slot))) = light;
   return;
-
 }
