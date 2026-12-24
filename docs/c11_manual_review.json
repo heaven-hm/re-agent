@@ -9465,6 +9465,29 @@
    "test_node": "tests/native/test_MenuWindow_New.py::test_MenuWindow_New_returns_the_new_task",
    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation."
   },
+  "Mesh3D_GetBoneWorldVertex": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Mesh3D_GetBoneWorldVertex.py pre-fills a 0x18-byte out block at 0x00B13000 with 0xFF plus four guard bytes above it with 0xA5, calls with the block address, watches 0x1c bytes and asserts the six zeroed dwords, the untouched guard and eax (the bridge accepts the function because retail's eax is the out pointer, which the body now returns).",
+   "limitations": [
+    "One out block is swept; the aliasing case is not exercised."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (the out pointer) versus retail",
+    "the 0x18 zeroed bytes and the four guard bytes above the block versus retail"
+   ],
+   "oracle_provenance": "The handler loads the out pointer from [esp+4], zeroes six dwords of it (offsets 0, 8, 0x10, 4, 0xc, 0x14) and returns with eax holding that pointer. 004d0930 mov eax, dword ptr [esp + 4]; 004d0934 xor ecx, ecx; 004d0936 mov dword ptr [eax], ecx; 004d0938 mov dword ptr [eax + 8], ecx; 004d093b mov dword ptr [eax + 0x10], ecx; 004d093e mov dword ptr [eax + 4], ecx; 004d0941 mov dword ptr [eax + 0xc], ecx; 004d0944 mov dword ptr [eax + 0x14], ecx; 004d0947 ret",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2940b4473",
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy abi-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "no calls; the only writes are the six dwords of the out block"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Mesh3D_GetBoneWorldVertex.py::test_Mesh3D_GetBoneWorldVertex_clears_six_dwords",
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+  },
   "Mesh3D_SetLodScale": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Mesh3D_SetLodScale.py seeds 0x00548370 with a sentinel and calls with 0, 1, 0x3F800000 (1.0f), 0x3FC00000 (1.5f), 0x41C80000, 0xBF800000, 0x7F7FFFFF and 0xFFFFFFFF, asserting the global equals the argument dword.",
@@ -10730,6 +10753,29 @@
    "source_inspected": true,
    "test_node": "tests/native/test_QTaskList_Remove.py::test_QTaskList_Remove",
    "test_result": "passed on d7010cc03: 9 dedicated cases green; the ledger records oracle_verified with oracle_ok=9 and the DIFF leg IDENTICAL on every case. Two mutants were rejected by all six tests in this PR: dropping the last-entry move and decrementing the count by two."
+  },
+  "QscGen_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_QscGen_Init.py pre-fills the six globals with 0xFFFFFFFF, calls with no arguments, watches all six and asserts each is zero. Retail's straight-line clear has no branch, so a CFG gate cannot derive FAIL from it and the row in tools/gate_fail_differential_evidence.txt carries the differential evidence.",
+   "limitations": [
+    "No caller reads the globals back in this fixture."
+   ],
+   "notes": "",
+   "observables": [
+    "eax and ecx (zero) versus retail",
+    "the six cleared globals versus retail"
+   ],
+   "oracle_provenance": "The handler clears the six script-generator globals 0x00A442C4, 0x00A442C0, 0x00A442B8, 0x00A442B4, 0x00A442BC and 0x00A442CC with a single zeroed register. 004bc920 xor eax, eax; 004bc922 mov dword ptr [0xa442c4], eax; 004bc927 mov dword ptr [0xa442c0], eax; 004bc92c mov dword ptr [0xa442b8], eax; 004bc931 mov dword ptr [0xa442b4], eax; 004bc936 mov dword ptr [0xa442bc], eax; 004bc93b mov dword ptr [0xa442cc], eax; 004bc940 ret",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2940b4473",
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy abi-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "no calls; the only writes are the six globals"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_QscGen_Init.py::test_QscGen_Init_clears_the_six_generator_globals",
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
   },
   "QvmAsm_RegisterOps": {
    "accepted": true,
