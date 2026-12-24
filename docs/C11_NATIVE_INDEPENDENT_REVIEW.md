@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 345 |
-| - oracle bucket | 345 |
+| VERIFIED (total) | 352 |
+| - oracle bucket | 352 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 345 |
+| VERIFIED | 352 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -4216,6 +4216,90 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
 - Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
 
+### `Game_CountHuman` @ `0x00416FC0`
+
+- Source: `src/core/Game_CountHuman.c`
+- Test: `tests/native/test_Game_CountHuman.py::test_Game_CountHuman`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00416FC0: 0x00416FC0: mov ecx,[0x0057BABC]; mov eax,[ecx+0xE4]; lea edx,[eax+1]; mov [ecx+0xE4],edx; ret -- loads the human counter, stores the incremented value, and returns the value it loaded, i.e. the count before the increment
+- Fixture provenance: tests/native/test_Game_CountHuman.py seeds the game-context global with a real buffer and the counter at +0xE4 with 0, 1, 0x7FFFFFFF and 0xFFFFFFFF, compares eax and the stored counter against US retail through igi1 DIFF + Unicorn, and asserts the counter advanced by one (wrapping).
+- Observables compared: eax versus retail for every seeded count, the counter word at [context + 0xE4] after the call, byte for byte versus retail, the watched counter window
+- Side effects: I, n, c, r, e, m, e, n, t, s,  , t, h, e,  , h, u, m, a, n,  , c, o, u, n, t, e, r,  , a, t,  , [, g, a, m, e, _, c, o, n, t, e, x, t,  , +,  , 0, x, E, 4, ], .
+- Test result: dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head
+- Limitations: Only the four seeded counts are swept; the function reads no other state.
+- Notes: The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.
+
+### `BoneObj_FindBlendParent` @ `0x004D47B0`
+
+- Source: `src/anim/BoneObj_FindBlendParent.c`
+- Test: `tests/native/test_BoneObj_FindBlendParent.py::test_BoneObj_FindBlendParent`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D47B0: 0x004D47B0: mov eax,[esp+4]; mov eax,[eax+0x74]; test eax,eax; je 0x004D47CC; mov ecx,0x20000; test [eax+4],ecx; jne 0x004D47CC; mov eax,[eax+0x74]; test eax,eax; jne 0x004D47C0; ret -- walks the parent chain from bone+0x74 and stops at the first node whose flags carry bit 0x20000 or at a null link, returning that node in eax
+- Fixture provenance: tests/native/test_BoneObj_FindBlendParent.py builds a chain of 0x80-byte bones in guest memory (flags at +4, parent link at +0x74) and covers a null link, a two-node chain ending on the flag, and a chain that stops one node earlier.
+- Observables compared: eax versus retail for each chain shape
+- Side effects: N, o, n, e, :,  , t, h, e,  , f, u, n, c, t, i, o, n,  , o, n, l, y,  , r, e, a, d, s,  , t, h, e,  , c, h, a, i, n, .
+- Test result: dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head
+- Limitations: The chain shapes are three of the possible shapes; the walk is a two-instruction loop and every branch of it is exercised.
+- Notes: The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.
+
+### `HumanAI_FindFreeAction` @ `0x00450DE0`
+
+- Source: `src/human/HumanAI_FindFreeAction.c`
+- Test: `tests/native/test_HumanAI_FindFreeAction.py::test_HumanAI_FindFreeAction`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450DE0: 0x00450DE0: mov eax,[esp+4]; xor ecx,ecx; add eax,0x908; mov dl,[eax+0x2c]; test dl,dl; je 0x00450E0A; inc ecx; add eax,0x30; cmp ecx,0x20; jl 0x00450DEB; push 0x53DE98; call 0x004AF7B0; add esp,4; jmp 0x00450E08; 0x00450E0A: ret -- returns the address of the first of the 32 0x30-byte action slots whose byte at +0x2C is zero; the full stack calls Error_Show and never returns
+- Fixture provenance: tests/native/test_HumanAI_FindFreeAction.py seeds a 0x1600-byte human block with every action marker non-zero except one, placing the free slot first, in the middle (index 7) and last (index 31), and compares eax against US retail.
+- Observables compared: eax versus retail for each seeded free slot
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , c, o, m, p, a, r, e, d,  , p, a, t, h, s, :,  , o, n, l, y,  , t, h, e,  , s, l, o, t,  , m, a, r, k, e, r, s,  , a, r, e,  , r, e, a, d, .,  , T, h, e,  , f, u, l, l, -, s, t, a, c, k,  , p, a, t, h,  , c, a, l, l, s,  , E, r, r, o, r, _, S, h, o, w,  , a, n, d,  , h, a, n, g, s,  , i, n,  , r, e, t, a, i, l, ,,  , s, o,  , i, t,  , i, s,  , n, o, t,  , s, e, e, d, e, d, .
+- Test result: dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head
+- Limitations: The full-stack path (no free slot) is deliberately not swept: it calls Error_Show and enters an infinite loop.
+- Notes: The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.
+
+### `BoneObj_AllocAnimInst` @ `0x004D4F20`
+
+- Source: `src/anim/BoneObj_AllocAnimInst.c`
+- Test: `tests/native/test_BoneObj_AllocAnimInst.py::test_BoneObj_AllocAnimInst`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D4F20: 0x004D4F20: mov ecx,[0xA54628]; mov eax,[0xA54624]; mov edx,[0xA54620]; mov eax,[eax+ecx*4]; imul eax,[0xA54630]; add eax,edx; mov edx,[0xA54634]; mov [edx+eax],ecx; mov ecx,[0xA54628]; inc ecx; mov [0xA54628],ecx; ret -- the free-list index selects a table entry, the slot address is entry*stride+base, the index is stored at store_base+slot in eax, and eax still holds the slot address on return
+- Fixture provenance: tests/native/test_BoneObj_AllocAnimInst.py seeds an 8-entry table in guest memory and the five globals with distinct values (index 0, 3, 5; stride 0x40; base 0x10), then compares eax, the stored index at store_base+slot and the advanced index global against US retail.
+- Observables compared: eax (the slot address) versus retail for every index, the stored index word at store_base+slot versus retail, the advanced free-list index global versus retail, the watched store window byte for byte versus retail
+- Side effects: S, t, o, r, e, s,  , t, h, e,  , i, n, d, e, x,  , i, n, t, o,  , t, h, e,  , s, t, o, r, e,  , t, a, b, l, e,  , a, n, d,  , a, d, v, a, n, c, e, s,  , t, h, e,  , f, r, e, e, -, l, i, s, t,  , i, n, d, e, x,  , g, l, o, b, a, l, .
+- Test result: dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head
+- Limitations: Three indices are swept; the arithmetic has no branches.
+- Notes: The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.
+
+### `BoneObj_AllocBlendSource` @ `0x004D4710`
+
+- Source: `src/anim/BoneObj_AllocBlendSource.c`
+- Test: `tests/native/test_BoneObj_AllocBlendSource.py::test_BoneObj_AllocBlendSource`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D4710: 0x004D4710: mov ecx,[0xA545F8]; mov eax,[0xA545F4]; mov edx,[0xA545F0]; mov eax,[eax+ecx*4]; imul eax,[0xA54600]; add eax,edx; mov edx,[0xA54604]; mov [edx+eax],ecx; mov ecx,[0xA545F8]; inc ecx; mov [0xA545F8],ecx; ret -- the free-list index selects a table entry, the slot address is entry*stride+base, the index is stored at store_base+slot in eax, and eax still holds the slot address on return
+- Fixture provenance: tests/native/test_BoneObj_AllocBlendSource.py seeds an 8-entry table in guest memory and the five globals with distinct values (index 0, 3, 5; stride 0x40; base 0x10), then compares eax, the stored index at store_base+slot and the advanced index global against US retail.
+- Observables compared: eax (the slot address) versus retail for every index, the stored index word at store_base+slot versus retail, the advanced free-list index global versus retail, the watched store window byte for byte versus retail
+- Side effects: S, t, o, r, e, s,  , t, h, e,  , i, n, d, e, x,  , i, n, t, o,  , t, h, e,  , s, t, o, r, e,  , t, a, b, l, e,  , a, n, d,  , a, d, v, a, n, c, e, s,  , t, h, e,  , f, r, e, e, -, l, i, s, t,  , i, n, d, e, x,  , g, l, o, b, a, l, .
+- Test result: dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head
+- Limitations: Three indices are swept; the arithmetic has no branches.
+- Notes: The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.
+
+### `BoneObj_AllocFade` @ `0x004D5F90`
+
+- Source: `src/anim/BoneObj_AllocFade.c`
+- Test: `tests/native/test_BoneObj_AllocFade.py::test_BoneObj_AllocFade`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D5F90: 0x004D5F90: mov ecx,[0xA54648]; mov eax,[0xA54644]; mov edx,[0xA54640]; mov eax,[eax+ecx*4]; imul eax,[0xA54650]; add eax,edx; mov edx,[0xA54654]; mov [edx+eax],ecx; mov ecx,[0xA54648]; inc ecx; mov [0xA54648],ecx; ret -- the free-list index selects a table entry, the slot address is entry*stride+base, the index is stored at store_base+slot in eax, and eax still holds the slot address on return
+- Fixture provenance: tests/native/test_BoneObj_AllocFade.py seeds an 8-entry table in guest memory and the five globals with distinct values (index 0, 3, 5; stride 0x40; base 0x10), then compares eax, the stored index at store_base+slot and the advanced index global against US retail.
+- Observables compared: eax (the slot address) versus retail for every index, the stored index word at store_base+slot versus retail, the advanced free-list index global versus retail, the watched store window byte for byte versus retail
+- Side effects: S, t, o, r, e, s,  , t, h, e,  , i, n, d, e, x,  , i, n, t, o,  , t, h, e,  , s, t, o, r, e,  , t, a, b, l, e,  , a, n, d,  , a, d, v, a, n, c, e, s,  , t, h, e,  , f, r, e, e, -, l, i, s, t,  , i, n, d, e, x,  , g, l, o, b, a, l, .
+- Test result: dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head
+- Limitations: Three indices are swept; the arithmetic has no branches.
+- Notes: The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.
+
+### `BoneObj_AllocOrientation` @ `0x004D5750`
+
+- Source: `src/anim/BoneObj_AllocOrientation.c`
+- Test: `tests/native/test_BoneObj_AllocOrientation.py::test_BoneObj_AllocOrientation`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D5750: 0x004D5750: mov ecx,[0xA54610]; mov eax,[0xA5460C]; mov edx,[0xA54608]; mov eax,[eax+ecx*4]; imul eax,[0xA54618]; add eax,edx; mov edx,[0xA5461C]; mov [edx+eax],ecx; mov ecx,[0xA54610]; inc ecx; mov [0xA54610],ecx; ret -- the free-list index selects a table entry, the slot address is entry*stride+base, the index is stored at store_base+slot in eax, and eax still holds the slot address on return
+- Fixture provenance: tests/native/test_BoneObj_AllocOrientation.py seeds an 8-entry table in guest memory and the five globals with distinct values (index 0, 3, 5; stride 0x40; base 0x10), then compares eax, the stored index at store_base+slot and the advanced index global against US retail.
+- Observables compared: eax (the slot address) versus retail for every index, the stored index word at store_base+slot versus retail, the advanced free-list index global versus retail, the watched store window byte for byte versus retail
+- Side effects: S, t, o, r, e, s,  , t, h, e,  , i, n, d, e, x,  , i, n, t, o,  , t, h, e,  , s, t, o, r, e,  , t, a, b, l, e,  , a, n, d,  , a, d, v, a, n, c, e, s,  , t, h, e,  , f, r, e, e, -, l, i, s, t,  , i, n, d, e, x,  , g, l, o, b, a, l, .
+- Test result: dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head
+- Limitations: Three indices are swept; the arithmetic has no branches.
+- Notes: The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -4318,7 +4402,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1748 retail-evidenced functions; only the entries
+1. Manually inspect the 1755 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
