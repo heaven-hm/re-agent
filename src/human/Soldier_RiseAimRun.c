@@ -17,34 +17,35 @@
 
 void Soldier_RiseAimRun(HumanSM * humanStateMachine, Human * human2)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanStateMachine));
-  uint32_t human = (uint32_t)igi_guest_addr((const void *)(human2));
+  rt_native_method_enter(0x0045BED0u, "Soldier_RiseAimRun", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanStateMachine)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
+  int32_t stateMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanStateMachine)))));
+  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   uint32_t uintValue1;
-  CodePointer * charPtr2;
+  GuestCodePointer charPtr2;
 
-  uintValue1 = *(uint32_t *)(stateMachine + 8);
+  uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 8))));
   if ((uintValue1 & 4) == 0) {
-    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
-    *(uint32_t *)(stateMachine + 0x10) = 0x1d;
-    charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x74);
-    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
-    (*charPtr2)(stateMachine,human);
+    *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0xc)))) = *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0x10))));
+    *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0x10)))) = 0x1d;
+    charPtr2 = igi_guest_code_pointer((*((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 4)))) + 0x74));
+    *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0x14)))) = charPtr2;
+    { uint32_t arguments[2] = { stateMachine,human }; (void)igi_call_guest(charPtr2, 2u, arguments); }
     return;
   }
   if ((uintValue1 & 0x20000) != 0) {
-    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
-    *(uint32_t *)(stateMachine + 0x10) = 0x21;
-    charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x84);
-    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
-    (*charPtr2)(stateMachine,human);
+    *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0xc)))) = *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0x10))));
+    *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0x10)))) = 0x21;
+    charPtr2 = igi_guest_code_pointer((*((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 4)))) + 0x84));
+    *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0x14)))) = charPtr2;
+    { uint32_t arguments[2] = { stateMachine,human }; (void)igi_call_guest(charPtr2, 2u, arguments); }
     return;
   }
   if ((uintValue1 & 1) != 0) {
-    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
-    *(uint32_t *)(stateMachine + 0x10) = 0x1a;
-    charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x68);
-    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
-    (*charPtr2)(stateMachine,human);
+    *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0xc)))) = *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0x10))));
+    *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0x10)))) = 0x1a;
+    charPtr2 = igi_guest_code_pointer((*((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 4)))) + 0x68));
+    *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0x14)))) = charPtr2;
+    { uint32_t arguments[2] = { stateMachine,human }; (void)igi_call_guest(charPtr2, 2u, arguments); }
   }
   return;
 

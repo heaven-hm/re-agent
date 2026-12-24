@@ -17,12 +17,13 @@
 
 void Siren_Delete(Siren * siren)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(siren));
+  rt_native_method_enter(0x00449330u, "Siren_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(siren)));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((siren)))));
   uint32_t type;
 
   type = ExplodeObject_GetType();
-  (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(text);
-  VarString_Free((VarString *)(uintptr_t)(text + 0x278));
+  { GuestCodePointer handler = igi_guest_code_pointer(0x00a976e0u + ((type & 0xffff) * 4)); uint32_t arguments[1] = { text }; (void)igi_call_guest(handler, 1u, arguments); }
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((text + 0x278)))));
   return;
 
 }

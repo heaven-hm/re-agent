@@ -17,9 +17,11 @@
 
 void ExplodeMagicObj_Hit(ExplodeMagicObj * explodeMagicObj, HitArg * hitArg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(explodeMagicObj));
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(hitArg));
-  *(float *)(object + 0x13c) = *(float *)(arg + 4) + *(float *)(object + 0x13c);
+  rt_native_method_enter(0x0043C2B0u, "ExplodeMagicObj_Hit", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(explodeMagicObj)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(hitArg)));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((explodeMagicObj)))));
+  int32_t arg = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((hitArg)))));
+  uint32_t * target = ((uint32_t *)igi_ptr((uintptr_t)((object + 0x13c))));
+  *target = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((arg + 4))))) + igi_bits_float(*target));
   return;
 
 }

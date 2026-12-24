@@ -15,13 +15,14 @@
  */
 #include "ai.h"
 
+#define CELL_MASK_POOL_ADDR 0x00B019E0u
+
 void CellMask_Init(void)
 {
-  uint32_t rootType;
+  rt_native_method_enter(0x004E55C0u, "CellMask_Init", 0u);
+  uint32_t root_type;
 
-  rootType = Task_GetRootType();
-  globalData_00a5e408 = TaskEvent_Alloc(rootType);
-  Pool_Init(&globalData_00b019e0,4,1000,0);
-  return;
-
+  root_type = Task_GetRootType();
+  globalData_00a5e408 = TaskEvent_Alloc(root_type);
+  Pool_Init((int32_t *)igi_ptr((uintptr_t)(CELL_MASK_POOL_ADDR)), 4, 1000, 0);
 }

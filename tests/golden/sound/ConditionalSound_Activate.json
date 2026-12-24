@@ -1,0 +1,79 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ConditionalSound_Activate-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554628,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "769373e9ea12ea0cd066ac7e28c350ce9edf4bbc1b68078827f718b19864ae6d",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554628,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ConditionalSound_Activate:0",
+    "test_node": "tests/native/test_ConditionalSound_Activate.py::test_ConditionalSound_Activate"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "85ab5bcf696a90436cf7a4a1f0b12d64cbde37b10abdeb7b58244030e2a25354",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T04:37:41Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d3ec5a455b042422c36e6075290d867184f91e53badc76a710cf57ca11e3c5d0",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@f87a41ba7"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4346816,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "sound",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void ConditionalSound_Activate(ConditionalSound * conditionalSound)",
+  "source": "src/sound/ConditionalSound_Activate.c",
+  "symbol": "ConditionalSound_Activate"
+ }
+}

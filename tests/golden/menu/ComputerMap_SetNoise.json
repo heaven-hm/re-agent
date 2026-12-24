@@ -1,0 +1,2185 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "0000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1ef094f353bc574760ee0044f5f28081c1ead61f7465c7196e4405f51ba51404",
+   "inputs": {
+    "args": [
+     10485760,
+     0,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:0",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "0000000001000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2819a7c3df56c10c9cc3ccd3749e7591696aef243228d75c960d1fa1b6ea8795",
+   "inputs": {
+    "args": [
+     10485760,
+     0,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:1",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "00000000f0000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d1d4f0f290989079826f42026d3d3f2e41e36190e21461633b317174aecfd8d3",
+   "inputs": {
+    "args": [
+     10485760,
+     0,
+     240
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:2",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "00000000ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0dce0eac012017f14bca994b0316782f6392c0d2b3b48dfe0d769945013a45dd",
+   "inputs": {
+    "args": [
+     10485760,
+     0,
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:3",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "0100000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3f39c059761621fc9fd73e895e6c635dccb5fa3e4577d8df49e590bfd362d9ca",
+   "inputs": {
+    "args": [
+     10485760,
+     1,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:4",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "0100000001000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2b9a64fe3822746d69b1ba985e9d06d14b98ba9434d7da6e0d2ad89815014aef",
+   "inputs": {
+    "args": [
+     10485760,
+     1,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:5",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "01000000f0000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "055526a186a7c9c7e00be12cd22985d818e0927d5b25349545635cf3bab6ea51",
+   "inputs": {
+    "args": [
+     10485760,
+     1,
+     240
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:6",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-7",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "01000000ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2e8c01133231bf54d1c4fe1643e423b6b39298e1ef32e7c3d10cc5e68230517f",
+   "inputs": {
+    "args": [
+     10485760,
+     1,
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:7",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-8",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "0000803f00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "07e2eb72a81167a77f108d277221101d1dc55eb8fba1f1e892d14b206e155125",
+   "inputs": {
+    "args": [
+     10485760,
+     1065353216,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:8",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-9",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "0000803f01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "342ad4c094d2b5be3dd8dba49555f1515288e62631284a81560c4b8af83767d8",
+   "inputs": {
+    "args": [
+     10485760,
+     1065353216,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:9",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-10",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "0000803ff0000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "20d87436b91a42a09d8e40cd688c2a31f51ba11fec93d2cf7540ca9f3162d293",
+   "inputs": {
+    "args": [
+     10485760,
+     1065353216,
+     240
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:10",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-11",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "0000803fffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2f3f0caf9d63003e783b4fb9eedfe7293faf5c19ec2f639220c8a47d3a8a3ea2",
+   "inputs": {
+    "args": [
+     10485760,
+     1065353216,
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:11",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-12",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "0000c03f00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "67f94fcd4ffc1f5f3cff8d18d0387fa09d66f3ff1b92681a33cef5f886b72333",
+   "inputs": {
+    "args": [
+     10485760,
+     1069547520,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:12",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-13",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "0000c03f01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "aeb836f08b6c2bae9659704494d2270301e9c29ba41d33c6ad7207dd7d586b9d",
+   "inputs": {
+    "args": [
+     10485760,
+     1069547520,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:13",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-14",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "0000c03ff0000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "47069717659a8246b17c59a60c82869dea759376c7675f532a5d6957e5adc0b1",
+   "inputs": {
+    "args": [
+     10485760,
+     1069547520,
+     240
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:14",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-15",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "0000c03fffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9827b717f4b500d3f1e88ed3ba590da266159381c38a279dafc09075a94188da",
+   "inputs": {
+    "args": [
+     10485760,
+     1069547520,
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:15",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-16",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "000080bf00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b1eefff8a9f282a8d3f5e8b46b5d01a8a988dc63740dfd46b5a5bfe73543ae39",
+   "inputs": {
+    "args": [
+     10485760,
+     3212836864,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:16",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-17",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "000080bf01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b823a9d45f62bd7c1200263d6e7bf337decdada193a7ac7b6b0d937e85b037a3",
+   "inputs": {
+    "args": [
+     10485760,
+     3212836864,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:17",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-18",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "000080bff0000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3a13ab1c6f62ef3a3e1e43bab41381d7c45e9ac911f90f9d0c7d6c95d3175a78",
+   "inputs": {
+    "args": [
+     10485760,
+     3212836864,
+     240
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:18",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-19",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "000080bfffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9f60d15eb2d1d6aba970bd96cccf5a485e598514d945e2c4bba994205fe2cac8",
+   "inputs": {
+    "args": [
+     10485760,
+     3212836864,
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:19",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-20",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "ffffffff00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1e5d7f92e7bc97e71ae68083fdbb14c3bfc3d25057b956c0032ff94619296aad",
+   "inputs": {
+    "args": [
+     10485760,
+     4294967295,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:20",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-21",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "ffffffff01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "82e5f64fcc6be84ca8ee29238577bfdfe0825c68785a1c6039885be7c7347e4d",
+   "inputs": {
+    "args": [
+     10485760,
+     4294967295,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:21",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-22",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "fffffffff0000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ab093293bf24e2f13776b1d91a87f52fc8a67cd70529e08cc81da3e7f14ed151",
+   "inputs": {
+    "args": [
+     10485760,
+     4294967295,
+     240
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:22",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-23",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "ffffffffffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f812b8fc10534b46a31df23f8a3722546cbf04c309c4663d5ee5411b89b8377b",
+   "inputs": {
+    "args": [
+     10485760,
+     4294967295,
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 10485880,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:23",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-24",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "0000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7dbce66d17d514e8ec3dec8402afe67b0f75b69964810a0cbbccf9f7c504a521",
+   "inputs": {
+    "args": [
+     11534336,
+     0,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:24",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-25",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "0000000001000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0bfd687121cef93ef388dde614af24d5378cdd23b7634295001beb4f09c21055",
+   "inputs": {
+    "args": [
+     11534336,
+     0,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:25",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-26",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "00000000f0000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "68ec221ff449cb30055a4f4c122131c4cfa0c3df735e484574943ec90e752df8",
+   "inputs": {
+    "args": [
+     11534336,
+     0,
+     240
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:26",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-27",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "00000000ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c0cb902acbef34e1c6975aec096a1592428345855ff44ad0a0a270cf0a0d1ab9",
+   "inputs": {
+    "args": [
+     11534336,
+     0,
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:27",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-28",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "0100000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9a5c40d3a2b6682b37fac789b7313ca2c2cc4bedd0e4dd41effbdc134ee79e77",
+   "inputs": {
+    "args": [
+     11534336,
+     1,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:28",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-29",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "0100000001000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f6d11bb842aac224fb61bba31a7ee0fd9871985f84ab2e0f1c7c5080f122cee8",
+   "inputs": {
+    "args": [
+     11534336,
+     1,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:29",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-30",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "01000000f0000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b2e757e5f20bcc5d76fc69291ece7e5434273d380a63710886730c771b60a89d",
+   "inputs": {
+    "args": [
+     11534336,
+     1,
+     240
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:30",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-31",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "01000000ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "28184c151a346ed9983da41d7e6a8503d0f8142cd1618b7d433f9471e95e86ba",
+   "inputs": {
+    "args": [
+     11534336,
+     1,
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:31",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-32",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "0000803f00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fcf2c8e0b31bb73969e0c0a4b1111d5008d601354e5af003a119c45728d42985",
+   "inputs": {
+    "args": [
+     11534336,
+     1065353216,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:32",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-33",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "0000803f01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a5d89b2ea6da91446f4b439efdee2d38c5f18635b1b0d35fd9030acb50a9b18e",
+   "inputs": {
+    "args": [
+     11534336,
+     1065353216,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:33",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-34",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "0000803ff0000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b80ab796da3585d49233ce48ebcba817fde67835a89adc866928be0c071ea781",
+   "inputs": {
+    "args": [
+     11534336,
+     1065353216,
+     240
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:34",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-35",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "0000803fffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "42cfc56e94feaa15ba52438d29d1b5f14b7976183c2486c69f92c8ccdc817e43",
+   "inputs": {
+    "args": [
+     11534336,
+     1065353216,
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:35",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-36",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "0000c03f00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0cde8bd80f1c2c0f5eb8a269396342be5560e897f0f194dfee48740fe7ff8fbf",
+   "inputs": {
+    "args": [
+     11534336,
+     1069547520,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:36",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-37",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "0000c03f01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2294b2904e87c43f2d5449004309e65e068c520a745ccf796cc931652810cea3",
+   "inputs": {
+    "args": [
+     11534336,
+     1069547520,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:37",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-38",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "0000c03ff0000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "82219051d749ce50db21ea5eebc86776e3995c95bf8db58077a60d98e02e27ac",
+   "inputs": {
+    "args": [
+     11534336,
+     1069547520,
+     240
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:38",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-39",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "0000c03fffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ee10c6b558f97abdc585e315262fd8ac437e72620337f9543d41f9b8a597a031",
+   "inputs": {
+    "args": [
+     11534336,
+     1069547520,
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:39",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-40",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "000080bf00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5c21148b80b9c70d1c87f953c26693e3f594064213e6a96a3378c8cd62bb8c76",
+   "inputs": {
+    "args": [
+     11534336,
+     3212836864,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:40",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-41",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "000080bf01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bb5e43e59d2b6ef91597cafc844de112e29f209b65b977e4a5db2f20543a4e39",
+   "inputs": {
+    "args": [
+     11534336,
+     3212836864,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:41",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-42",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "000080bff0000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8c0caf38c503188f38bbc72f25ad38672e5b79ea3162cbb516728c33f010ab4f",
+   "inputs": {
+    "args": [
+     11534336,
+     3212836864,
+     240
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:42",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-43",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "000080bfffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f3002819802cf670e82bc71b42f41c0956e72b771e2243a318af30931e8443e3",
+   "inputs": {
+    "args": [
+     11534336,
+     3212836864,
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:43",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-44",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "ffffffff00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "75ba9472c75ca8912647287e6aae1f20c4a42b5e9814ad13e16b385114c9955f",
+   "inputs": {
+    "args": [
+     11534336,
+     4294967295,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:44",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-45",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "ffffffff01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "201f0769a24ac03096100ca9bfca3413594f61c1a7c9bb53bbd0b3a4eca72dad",
+   "inputs": {
+    "args": [
+     11534336,
+     4294967295,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:45",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-46",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "fffffffff0000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "65c45c9762aa2e453862bbd5f0b336b34011b85f5c0b2f07fb35cfe2bdab5366",
+   "inputs": {
+    "args": [
+     11534336,
+     4294967295,
+     240
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:46",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_stores_the_level_and_the_time-47",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "ffffffffffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8cdfc5787dae7508bbd7d2f03b7a9c3daee668dca49b2b3dcbbfc62608ca8dea",
+   "inputs": {
+    "args": [
+     11534336,
+     4294967295,
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 11534456,
+      "bytes": "efbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:47",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_stores_the_level_and_the_time"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_SetNoise_leaves_the_neighbouring_dwords_alone-48",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485872,
+      "bytes": "efbeaddeefbeadde0000803f07000000efbeadde"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dddc6badc666bae094f8bf7fd7203c2cbc45c970aed6751fd662c162abf84083",
+   "inputs": {
+    "args": [
+     10485760,
+     1065353216,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 10485872,
+      "bytes": "efbeaddeefbeaddeefbeaddeefbeaddeefbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_SetNoise:48",
+    "test_node": "tests/native/test_ComputerMap_SetNoise.py::test_ComputerMap_SetNoise_leaves_the_neighbouring_dwords_alone"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "4258b2eaacaf1e2e19a19d69d6445aad3c49fcae093f2b935d888d6106f717f9",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:11:47Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c635454488c662bfb34cb04c5a34bebc470f2917f79461e4bfc494c858d81939",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@0c26da865"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4628608,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "menu",
+  "nargs": 3,
+  "ret_mask": 0,
+  "signature": "void ComputerMap_SetNoise(ComputerMap * computerMap, uint32_t noise_level_bits, int32_t noise_time)",
+  "source": "src/menu/ComputerMap_SetNoise.c",
+  "symbol": "ComputerMap_SetNoise"
+ }
+}

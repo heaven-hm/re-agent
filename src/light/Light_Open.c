@@ -15,9 +15,12 @@
  */
 #include "light.h"
 
+#define LIGHT_POOL_ADDR 0x00B041E0u
+
 void Light_Open(void)
 {
-  Pool_Init(&globalData_00b041e0,0x28,3,4);
-  return;
-
+  rt_native_method_enter(0x004DA880u, "Light_Open", 0u);
+  /* The light pool lives at a fixed guest address, so retail passes its host
+   * mirror through the guest-pointer adapter rather than the address of a global. */
+  Pool_Init((int32_t *)igi_ptr((uintptr_t)(LIGHT_POOL_ADDR)), 0x28, 3, 4);
 }

@@ -17,10 +17,10 @@
 
 void GunCA_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x00472A50u, "GunCA_Close", 0u);
 
   TaskType_Free((uint16_t)(_globalData_005402fe));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005402fc) & 0xFFFFULL)))));
+  TaskType_Free(globalData_005402fc);
   return;
 
 }

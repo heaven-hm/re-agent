@@ -17,13 +17,13 @@
 
 void PolyList_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x0049B260u, "PolyList_Close", 0u);
 
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcade8), (int)(globalData_0072057c));
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcad7c), (int)(globalData_007205a4));
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadac), (int)(globalData_007205a8));
-  PtrList_Clear((PtrList *)(uintptr_t)(globalData_00bcadc4), (int)(globalData_007205a0));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00543c64) & 0xFFFFULL)))));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcade8)))), (int)(globalData_0072057c));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcad7c)))), (int)(globalData_007205a4));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcadac)))), (int)(globalData_007205a8));
+  PtrList_Clear(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcadc4)))), (int)(globalData_007205a0));
+  TaskType_Free(globalData_00543c64);
   Primitive_Unregister((int)(globalData_00c311bc));
   return;
 
