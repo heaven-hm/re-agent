@@ -17,17 +17,19 @@
 
 void TagItem_OnChanged(TagItem * tagItem)
 {
-  int32_t tag_object = (int32_t)igi_guest_addr((const void *)(tagItem));
-  int32_t changed_object;
+  rt_native_method_enter(0x004FEA60u, "TagItem_OnChanged", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(tagItem)));
+  uint32_t tag = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((tagItem)))));
+  uint32_t changedObject = *(uint32_t *)igi_ptr((uintptr_t)(tag + 0x14u));
 
-  changed_object = *(int32_t *)(tag_object + 0x14);
-  if (changed_object != 0) {
-    if ((CodePointer *)(&globalData_00a96ae0)[(_globalData_00a7a4f4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(changed_object + 0x1c)] !=
-        (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_00a7a4f4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(changed_object + 0x1c)])
-                (changed_object,tag_object);
+  if (changedObject != 0u) {
+    uint32_t event = *(uint32_t *)igi_ptr((uintptr_t)0x00A7A4F4u) & 0xFFu;
+    uint32_t slotAddress = 0x00A96AE0u +
+        (event * 0x180u + (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(changedObject + 0x1Cu))) * 4u;
+    GuestCodePointer handler = igi_guest_code_pointer(slotAddress);
+    if (handler != 0u) {
+      uint32_t arguments[2] = { changedObject, tag };
+      (void)igi_call_guest(handler, 2u, arguments);
     }
   }
   return;
-
 }

@@ -17,14 +17,15 @@
 
 void Mp5sd_Unzoom(ZoomGun * zoomGun)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(zoomGun));
-  uint16_t type;
-  int32_t deselectEvent;
-
-  *(uint32_t *)(group + 0x1b0) = 0;
-  type = Gun_GetType();
-  deselectEvent = Weapon_GetDeselectEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + deselectEvent * 0x180])(group);
+  rt_native_method_enter(0x00473990u, "Mp5sd_Unzoom", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(zoomGun)));
+  uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((zoomGun)))));
+  *(uint32_t *)igi_ptr((uintptr_t)(group + 0x1B0u)) = 0u;
+  uint32_t type = (uint32_t)Gun_GetType();
+  uint32_t deselectEvent = Weapon_GetDeselectEvent();
+  uint32_t slotAddress = 0x00A96AE0u +
+      (deselectEvent * 0x180u + (type & 0xFFFFu)) * 4u;
+  GuestCodePointer handler = igi_guest_code_pointer(slotAddress);
+  uint32_t arguments[1] = { group };
+  (void)igi_call_guest(handler, 1u, arguments);
   return;
-
 }

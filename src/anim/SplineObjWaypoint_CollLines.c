@@ -17,14 +17,15 @@
 
 void SplineObjWaypoint_CollLines(SplineObjWaypoint * splineObjWaypoint, void * dataPtr)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(splineObjWaypoint));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t type;
+  rt_native_method_enter(0x005030F0u, "SplineObjWaypoint_CollLines", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splineObjWaypoint)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t waypoint = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splineObjWaypoint)))));
+  uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
 
-  if (*(char *)(*(int32_t *)(weight + 0x14) + 0x4d) != '\0') {
-    type = RigidDynCubeObj_GetType();
-    (**(CodePointer **)(&globalData_00a9a0e0 + (type & 0xffff) * 4))(weight,arg);
+  if (*(char *)igi_ptr((uintptr_t)(*(uint32_t *)igi_ptr((uintptr_t)(waypoint + 0x14)) + 0x4d)) != '\0') {
+    uint32_t type = (uint32_t)RigidDynCubeObj_GetType();
+    GuestCodePointer handler = igi_guest_code_pointer(0x00A9A0E0u + (type & 0xFFFFu) * 4u);
+    uint32_t arguments[2] = { waypoint, argument };
+    (void)igi_call_guest(handler, 2u, arguments);
   }
   return;
-
 }

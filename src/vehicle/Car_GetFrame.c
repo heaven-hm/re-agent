@@ -17,12 +17,15 @@
 
 void Car_GetFrame(Car * car, void ** dataPtr)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(car));
-  int32_t * out = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
-  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(count + 0x1c) * 4))(count);
-  *out = count + 0x20;
-  out[1] = count + 0x6dc;
-  out[2] = count + 0x708;
+  rt_native_method_enter(0x0042FC00u, "Car_GetFrame", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(car)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t carAddress = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((car)))));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
+  GuestCodePointer handler = igi_guest_code_pointer(
+      0x00A970E0u + (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(carAddress + 0x1c)) * 4u);
+  uint32_t arguments[1] = { carAddress };
+  (void)igi_call_guest(handler, 1u, arguments);
+  out[0] = carAddress + 0x20u;
+  out[1] = carAddress + 0x6dcu;
+  out[2] = carAddress + 0x708u;
   return;
-
 }
