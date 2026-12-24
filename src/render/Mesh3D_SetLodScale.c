@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_SetLodScale
  * Module    : render
- * Signature : void Mesh3D_SetLodScale(float floatValue)
+ * Signature : void Mesh3D_SetLodScale(uint32_t scale_bits)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "render.h"
 
-void Mesh3D_SetLodScale(float floatValue)
+void Mesh3D_SetLodScale(uint32_t scale_bits)
 {
-  uint32_t scale = (uint32_t)(floatValue);
+  rt_native_method_enter(0x004D0EE0u, "Mesh3D_SetLodScale", 1u, (uint64_t)(uint32_t)(scale_bits));
+  uint32_t scale = scale_bits;
   _globalData_00548370 = scale;
   return;
 

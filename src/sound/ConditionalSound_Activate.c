@@ -15,24 +15,29 @@
  */
 #include "sound.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 void ConditionalSound_Activate(ConditionalSound * conditionalSound)
 {
-  int32_t section = (int32_t)igi_guest_addr((const void *)(conditionalSound));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
-
-  if (*(char *)(section + 0xb4) == '\0') {
-    *(uint8_t *)(section + 0xb4) = 1;
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(section));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isRun_0053ba44,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(section + 0xb0));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isLastRun_0053ba34,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(section + 0xb1));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isPlaying_0053ba24,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(section + 0xb2));
-    Game_DataSymbolLoad(stackBytes_80,string_s_nPlayTick_0053ba14,stackBytes_c0);
-    Script_RegisterInt2((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(section + 0xac));
+  rt_native_method_enter(0x004253C0u, "ConditionalSound_Activate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(conditionalSound)));
+  int32_t section = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((conditionalSound)))));
+  uint32_t frame = src_guest_stack_alloc(0xc0u);
+  char * task_name = (char *)igi_ptr((uintptr_t)(frame + 0u));
+  char * symbol_name = (char *)igi_ptr((uintptr_t)(frame + 0x40u));
+  if (*((char *)igi_ptr((uintptr_t)((section + 0xb4)))) == '\0') {
+    *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb4)))) = 1;
+    Task_GetName(((char *)igi_ptr((uintptr_t)((task_name)))), ((Task *)igi_ptr((uintptr_t)((section)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isRun_0053ba44,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((section + 0xb0)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isLastRun_0053ba34,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((section + 0xb1)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isPlaying_0053ba24,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((section + 0xb2)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_nPlayTick_0053ba14,task_name);
+    Script_RegisterInt2(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((int *)igi_ptr((uintptr_t)((section + 0xac)))));
   }
+  src_guest_stack_free(0xc0u);
   return;
 
 }

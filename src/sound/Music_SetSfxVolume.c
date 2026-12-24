@@ -3,7 +3,7 @@
  *
  * Name      : Music_SetSfxVolume
  * Module    : sound
- * Signature : void Music_SetSfxVolume(float floatValue)
+ * Signature : void Music_SetSfxVolume(uint32_t volume_bits)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "sound.h"
 
-void Music_SetSfxVolume(float floatValue)
+void Music_SetSfxVolume(uint32_t volume_bits)
 {
-  uint32_t value = (uint32_t)(floatValue);
+  rt_native_method_enter(0x00495F30u, "Music_SetSfxVolume", 1u, (uint64_t)(uint32_t)(volume_bits));
+  uint32_t value = volume_bits;
   _globalData_0054390c = value;
   return;
 
