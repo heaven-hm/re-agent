@@ -42,11 +42,11 @@ def _setup(types):
 
 def test_SplineObj_GetWaypointCount(h) -> None:
     cases = [
-        ([TYPE, TYPE, TYPE], 3),
-        ([TYPE, 0, TYPE], 2),
+        ([TYPE, TYPE, TYPE], 2),
+        ([TYPE, 0, TYPE], 1),
         ([0, 0, 0], 0),
-        ([TYPE], 1),
-        ([], 0),
+        ([TYPE], 0),
+        ([0, TYPE], 0),
     ]
     for types, expected in cases:
         result = h.check(

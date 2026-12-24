@@ -17,11 +17,12 @@
 
 void SoundSys_Shutdown(void)
 {
-  rt_native_method_enter(0x004E63E0u, "SoundSys_Shutdown", 0u);
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
-  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a5e60c)))));
-  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a5e610)))));
-  Mem_Free(((void *)igi_ptr((uintptr_t)((globalData_00a5e600)))));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a5e60c));
+  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a5e610));
+  Mem_Free((void *)(uintptr_t)(globalData_00a5e600));
   globalData_00a5e600 = 0;
   if (globalData_00548812 != -1) {
     TaskEvent_Free(globalData_00548812);
@@ -57,12 +58,12 @@ void SoundSys_Shutdown(void)
     TaskEvent_Free2(globalData_0054881c);
   }
   TaskType_Free((uint16_t)(globalData_00548808));
-  TaskType_Free(globalData_0054880e);
-  TaskType_Free(globalData_0054880a);
-  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_DefineGroup_00548858)))));
-  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_DefineSound_0054884c)))));
-  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_DefineGraph_00548840)))));
-  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_DefineTriggerOnce_0054882c)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054880e) & 0xFFFFULL)))));
+  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL)))));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_DefineGroup_00548858));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_DefineSound_0054884c));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_DefineGraph_00548840));
+  Script_UnregisterSymbol((const char *)(uintptr_t)(string_DefineTriggerOnce_0054882c));
   return;
 
 }
