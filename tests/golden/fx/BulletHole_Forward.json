@@ -1,0 +1,255 @@
+{
+ "cases": [
+  {
+   "case_id": "test_BulletHole_Forward_calls_the_target_handler-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539386,
+      "bytes": "09"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "eeffc000"
+     },
+     {
+      "addr": 11116828,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 167829808,
+      "bytes": "10000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "75e4d68d40834f243da03f98642ed00f11438a9132e5edd89ec30a04a86cc790",
+   "inputs": {
+    "args": [
+     167772160,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5539386,
+      "bytes": "09"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11116828,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 167829808,
+      "bytes": "10000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BulletHole_Forward:0",
+    "test_node": "tests/native/test_BulletHole_Forward.py::test_BulletHole_Forward_calls_the_target_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BulletHole_Forward_skips_a_null_target-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539386,
+      "bytes": "09"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11116828,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 167829808,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6fd96a413ae4e2fd30f22625426605b36cd420765375a8eefd1e5a97c8915637",
+   "inputs": {
+    "args": [
+     167772160,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5539386,
+      "bytes": "09"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11116828,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 167829808,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BulletHole_Forward:1",
+    "test_node": "tests/native/test_BulletHole_Forward.py::test_BulletHole_Forward_skips_a_null_target"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BulletHole_Forward_skips_an_empty_slot-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539386,
+      "bytes": "09"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11116828,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 167829808,
+      "bytes": "10000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4d732e1f806bf1b5523e8e16c1b2c24e3cc9bafa2cb8d1e149368dfeefb724e2",
+   "inputs": {
+    "args": [
+     167772160,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5539386,
+      "bytes": "09"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11116828,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 167829808,
+      "bytes": "10000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BulletHole_Forward:2",
+    "test_node": "tests/native/test_BulletHole_Forward.py::test_BulletHole_Forward_skips_an_empty_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3d62fdc9043dc53f545e28458afe5ac4a73877430e7c41d2d14404acc1495c5d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:03Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4706400,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "fx",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void BulletHole_Forward(void * dataPtr, void * dataPtr2)",
+  "source": "src/fx/BulletHole_Forward.c",
+  "symbol": "BulletHole_Forward"
+ }
+}

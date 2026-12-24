@@ -17,13 +17,14 @@
 
 void MenuItemTask_SendPointer(MenuItemTask * menuItemTask, int * pos)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(menuItemTask));
-  uint32_t position = (uint32_t)igi_guest_addr((const void *)(pos));
-  uint32_t pointerEvent;
-
-  pointerEvent = MenuItemTask_GetPointerEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(pointerEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])
-            (task,position);
+  rt_native_method_enter(0x005055D0u, "MenuItemTask_SendPointer", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuItemTask)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuItemTask)))));
+  uint32_t position = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pos)))));
+  uint32_t pointerEvent = (uint32_t)MenuItemTask_GetPointerEvent();
+  uint32_t slotAddress = 0x00A96AE0u +
+      ((pointerEvent & 0xFFu) * 0x180u + (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(task + 0x1c))) * 4u;
+  GuestCodePointer handler = igi_guest_code_pointer(slotAddress);
+  uint32_t arguments[2] = { task, position };
+  (void)igi_call_guest(handler, 2u, arguments);
   return;
-
 }
