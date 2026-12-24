@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 773 |
-| - oracle bucket | 773 |
+| VERIFIED (total) | 779 |
+| - oracle bucket | 779 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 773 |
+| VERIFIED | 779 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9340,6 +9340,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Mesh3D_GetVertex` @ `0x004D0970`
+
+- Source: `src/render/Mesh3D_GetVertex.c`
+- Test: `tests/native/test_Mesh3D_GetVertex.py::test_Mesh3D_GetVertex_scales_indexed_vertex`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D0970, executed in the Unicorn oracle.
+- Fixture provenance: A seeded mesh vertex chain and scale vector at index 1.
+- Observables compared: out x,y,z
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Mesh3D_GetWorldVertex` @ `0x004D0A50`
+
+- Source: `src/render/Mesh3D_GetWorldVertex.c`
+- Test: `tests/native/test_Mesh3D_GetWorldVertex.py::test_Mesh3D_GetWorldVertex_transforms_indexed_world_vertex`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D0A50, executed in the Unicorn oracle.
+- Fixture provenance: A seeded identity transform and scaled vertex at index 0.
+- Observables compared: out world x,y,z
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Line2_Intersect` @ `0x005251D0`
+
+- Source: `src/misc/Line2_Intersect.c`
+- Test: `tests/native/test_Line2_Intersect.py::test_Line2_Intersect_intersects_two_segments`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005251D0, executed in the Unicorn oracle.
+- Fixture provenance: Two crossing segments with a seeded intersection.
+- Observables compared: out x,y
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Matrix_SetScale` @ `0x004B3C20`
+
+- Source: `src/core/Matrix_SetScale.c`
+- Test: `tests/native/test_Matrix_SetScale.py::test_Matrix_SetScale`
+- Oracle provenance: US retail 0x004B3C20: `mov eax,[esp+4]` / `mov ecx,[esp+0xc]` / `fld dword ptr [esp+8]` / `mov edx,[esp+0x10]` / `mov [eax+0x10],ecx` / `fstp dword ptr [eax]` / `xor ecx,ecx` / `mov [eax+0x20],edx` / eight `mov [eax+off],ecx` stores / `ret`. Only the X scale goes through the x87 stack.
+- Fixture provenance: Three cases seed a 40-byte matrix with 0xA5A5A5A5 dwords and pass scale patterns 0x3F800000/0x40000000/0x40400000, 0x00000000/0xBF800000/0x45960000 and 0x7FC00000/0x7F800001/0xFF800000; the whole 40-byte matrix is watched and asserted.
+- Observables compared: matrix[0] = X scale bit pattern through the x87 stack, matrix[4] = Y scale, matrix[8] = Z scale, the seven off-diagonal dwords zeroed, eax/esp/x87 top and control word versus retail
+- Side effects: f, i, l, l, s,  , a,  , 4, x, 4,  , s, c, a, l, e,  , m, a, t, r, i, x,  , a, t,  , t, h, e,  , g, i, v, e, n,  , p, o, i, n, t, e, r
+- Test result: 3 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: The matrix is a synthetic 40-byte block; no caller-side use of the matrix is exercised.
+- Notes: The decompiled body converted the float arguments numerically; retail copies the X scale through ST(0) and moves the Y/Z scales as dwords, so the parameters are uint32_t bit patterns.
+
+### `Qvm_PushFloat` @ `0x004BDA30`
+
+- Source: `src/qtask/Qvm_PushFloat.c`
+- Test: `tests/native/test_Qvm_PushFloat.py::test_Qvm_PushFloat`
+- Oracle provenance: US retail 0x004BDA30: `mov eax,[esp+4]` / `fld dword ptr [esp+8]` / `mov edx,[eax+0x18]` / `mov ecx,[eax+0x1c]` / `dec edx` / `dec ecx` / store both / `mov edx,[eax+0x28]` / `mov [edx+ecx*4],2` / `mov ecx,[eax+0x18]` / `mov edx,[eax+0x24]` / `fstp dword ptr [edx+ecx*4]` / `ret`.
+- Fixture provenance: Three cases seed a Qvm block at 0x00B00000 with value-index/type-index 5/4, 1/1 and 8/7, type stack 0x00B10000 and value stack 0x00B20000 filled with 0x11111111 / 0x22222222, and pass the float patterns 0x3F800000, 0x00000000 and 0x7FC00000. Counters, tag dword and value dword are asserted.
+- Observables compared: both qvm counters decremented by one, type tag 2 written at the new type-stack index, float bit pattern written at the new value-stack index, eax/esp/x87 top and control word versus retail
+- Side effects: p, u, s, h, e, s,  , a,  , f, l, o, a, t,  , c, o, n, s, t, a, n, t,  , o, n, t, o,  , t, h, e,  , q, v, m,  , v, a, l, u, e,  , s, t, a, c, k,  , a, n, d,  , i, t, s,  , t, y, p, e,  , t, a, g,  , o, n, t, o,  , t, h, e,  , t, y, p, e,  , s, t, a, c, k
+- Test result: 3 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: Synthetic stacks; the qvm interpreter that consumes the pushed value is not exercised.
+- Notes: The decompiled body converted the float numerically; retail keeps it on ST(0) and stores the pattern with fstp.
+
+### `AIDetection_Init` @ `0x00489560`
+
+- Source: `src/ai/AIDetection_Init.c`
+- Test: `tests/native/test_AIDetection_Init.py::test_AIDetection_Init_seeds_the_detection_table`
+- Oracle provenance: The handler clears three detection counters, creates the 0xc0-byte detection QTask list at 0x005C8AC0, fills sixteen 0x01810181 sentinels from 0x005C8AC4 and allocates three events. 00489560 push edi; 00489561 push 0xc0; 00489566 mov dword ptr [0x5c8b0c], 0; 00489570 mov dword ptr [0x5c8b10], 0; 0048957a mov dword ptr [0x5c8b14], 0; 00489584 call 0x4c1800; 00489589 mov dword ptr [0x5c8ac0], eax; 0048958e mov ecx, 0x10; 00489593 mov eax, 0x1810181; 00489598 mov edi, 0x5c8ac4; 0048959d rep stosd dword ptr es:[edi], eax; 0048959f push 0; 004895a1 call 0x4017c0; 004895a6 push 0; 004895a8 mov byte ptr [0x54127c], al; 004895ad call 0x4017c0; 004895b2 push 0; 004895b4 mov byte ptr [0x54127d], al; 004895b9 call 0x4017c0
+- Fixture provenance: tests/native/test_AIDetection_Init.py pre-fills the sixteen sentinel words at 0x005C8AC4 with 0xA5, supplies the heap import stubs so the oracle's allocator answers, calls with no arguments and asserts the 0x01810181 sentinels.
+- Observables compared: the sixteen sentinel words at 0x005C8AC4 versus retail, every page the callees touch, compared by the harness's effect check
+- Side effects: QTaskList_New and TaskEvent_Alloc run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with default (zeroed) surrounding state.
+- Notes: 
+
 ### `SoundDefGroup_Run` @ `0x004EB3D0`
 
 - Source: `src/sound/SoundDefGroup_Run.c`
@@ -9454,7 +9526,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2176 retail-evidenced functions; only the entries
+1. Manually inspect the 2182 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

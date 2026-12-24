@@ -2,9 +2,9 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "148cfc4fc4de8cf46bd0faf0b8a1f9be99787dc8",
+  "head": "6f3cd60cc1003bab5cfd90376c37fa6f86f9f2d7",
   "branch": "swarm2700/indirect-call-batch12",
-  "describe": "148cfc4fc Activate SoundDefGroup_Run",
+  "describe": "6f3cd60cc Record golden vector and review evidence for batch 12",
   "base": "909eb031693c824882618d8bfe493a900bdfa72e",
   "develop": "ccb9df2480a31a0bb9693455854efbc92734c50e"
  },
@@ -17,16 +17,16 @@
  },
  "scope": {
   "active_natives": 2419,
-  "manifest_entries": 298,
-  "manifest_unique_names": 298,
-  "manifest_unique_addresses": 298,
+  "manifest_entries": 303,
+  "manifest_unique_names": 303,
+  "manifest_unique_addresses": 303,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2414,
+  "native_test_files": 2420,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2572,
-  "test_modules_reaching_oracle": 2389
+  "test_modules_total": 2578,
+  "test_modules_reaching_oracle": 2395
  },
  "suite": null,
  "verified_manifest": {
@@ -3308,10 +3308,65 @@
     "retail_oracle_test": "tests/native/test_Text_GetRect.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
+   },
+   {
+    "name": "Mesh3D_GetVertex",
+    "addr": "0x004D0970",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/render/Mesh3D_GetVertex.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Mesh3D_GetVertex.py",
+    "retail_oracle_test": "tests/native/test_Mesh3D_GetVertex.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Mesh3D_GetWorldVertex",
+    "addr": "0x004D0A50",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/render/Mesh3D_GetWorldVertex.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Mesh3D_GetWorldVertex.py",
+    "retail_oracle_test": "tests/native/test_Mesh3D_GetWorldVertex.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Line2_Intersect",
+    "addr": "0x005251D0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/misc/Line2_Intersect.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Line2_Intersect.py",
+    "retail_oracle_test": "tests/native/test_Line2_Intersect.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Matrix_SetScale",
+    "addr": "0x004B3C20",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/core/Matrix_SetScale.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Matrix_SetScale.py",
+    "retail_oracle_test": "tests/native/test_Matrix_SetScale.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Qvm_PushFloat",
+    "addr": "0x004BDA30",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/qtask/Qvm_PushFloat.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Qvm_PushFloat.py",
+    "retail_oracle_test": "tests/native/test_Qvm_PushFloat.py",
+    "ledger_status": null,
+    "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 298,
-  "with_dedicated_file": 294,
+  "with_retail_oracle_test": 303,
+  "with_dedicated_file": 299,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -3610,7 +3665,12 @@
    "BoneObj_SetFrameRate",
    "Vec3_RayPlane",
    "Door_FindNearest",
-   "Text_GetRect"
+   "Text_GetRect",
+   "Mesh3D_GetVertex",
+   "Mesh3D_GetWorldVertex",
+   "Line2_Intersect",
+   "Matrix_SetScale",
+   "Qvm_PushFloat"
   ]
  },
  "targets": {

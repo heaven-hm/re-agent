@@ -2,7 +2,7 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch12` at `148cfc4fc` - 148cfc4fc Activate SoundDefGroup_Run
+**Branch:** branch `swarm2700/indirect-call-batch12` at `6f3cd60cc` - 6f3cd60cc Record golden vector and review evidence for batch 12
 **Integration base:** `origin/develop` at `ccb9df248` (merge-base `909eb0316`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
@@ -12,12 +12,12 @@
 | Quantity | Value | Source |
 |---|---:|---|
 | Active C11 natives | 2419 | `build/gen/active_src_files.txt` |
-| Verified manifest entries | 298 (298 names, 298 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
+| Verified manifest entries | 303 (303 names, 303 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2414 | tree |
+| `tests/native/test_*.py` files | 2420 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2389 of 2572 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2395 of 2578 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -26,9 +26,9 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 1. **retail oracle test** - some test module feeds the name or its US address to `Harness.check`, `check_native_file`, or `UnicornOracle.run` (guests-only `Emu.diff` modules do not count);
 2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
-- Entries with a retail-oracle test: **298 / 298**
-- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **294 / 298**
-- Entries without any recorded passing retail comparison in the last session: **298** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
+- Entries with a retail-oracle test: **303 / 303**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **299 / 303**
+- Entries without any recorded passing retail comparison in the last session: **303** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
@@ -85,8 +85,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2414 | 2414 | 2287 |
-| **total** | **2572** | **2572** | **2389** |
+| `native` | 2420 | 2420 | 2293 |
+| **total** | **2578** | **2578** | **2395** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -176,6 +176,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AIDetection_GetEvent0.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_GetEvent1.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_GetEvent2.py` | 1 | 1 | yes |
+| `tests/native/test_AIDetection_Init.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_Remove.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetector_RemoveSlot.py` | 1 | 1 | yes |
 | `tests/native/test_AIEvent_GetCurrent.py` | 1 | 1 | yes |
@@ -1332,6 +1333,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Lightmap_GetResPath.py` | 1 | 1 | yes |
 | `tests/native/test_Lightmap_UploadObject.py` | 1 | 1 | yes |
 | `tests/native/test_Lightmaps_Free.py` | 1 | 1 | yes |
+| `tests/native/test_Line2_Intersect.py` | 1 | 1 | yes |
 | `tests/native/test_LineFilter_DrawPrim.py` | 2 | 2 | yes |
 | `tests/native/test_LineFilter_New.py` | 1 | 1 | yes |
 | `tests/native/test_LineFilter_SetLevel.py` | 1 | 1 | yes |
@@ -1381,6 +1383,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Main_ParseUSACB.py` | 1 | 1 | yes |
 | `tests/native/test_Main_ParseWinInputCB.py` | 1 | 1 | yes |
 | `tests/native/test_Main_ParseWindowCB.py` | 1 | 1 | yes |
+| `tests/native/test_Matrix_SetScale.py` | 1 | 1 | yes |
 | `tests/native/test_Medipack_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Mem_ClearMode.py` | 1 | 1 | yes |
 | `tests/native/test_Mem_GetMode.py` | 1 | 1 | yes |
@@ -1476,6 +1479,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Mesh3D_GetEvent3.py` | 1 | 1 | yes |
 | `tests/native/test_Mesh3D_GetEvent5.py` | 1 | 1 | yes |
 | `tests/native/test_Mesh3D_GetExcludeMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Mesh3D_GetVertex.py` | 1 | 1 | yes |
+| `tests/native/test_Mesh3D_GetWorldVertex.py` | 1 | 1 | yes |
 | `tests/native/test_Mesh3D_SetLodScale.py` | 2 | 2 | yes |
 | `tests/native/test_Mesh3D_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_MeshBatch_Add.py` | 1 | 1 | yes |
@@ -1792,6 +1797,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Qvm_Pop.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_PopSymbol.py` | 1 | 1 | no |
 | `tests/native/test_Qvm_PushAddress.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_PushFloat.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_PushInt.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_PushString.py` | 1 | 1 | no |
 | `tests/native/test_Qvm_PushSymbol.py` | 1 | 1 | yes |

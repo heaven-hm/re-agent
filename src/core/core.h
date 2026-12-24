@@ -352,7 +352,7 @@ void Matrix_SetEuler(Matrix * matrix2, float floatValue, float floatValue2, floa
 void Matrix_SetRotX(Matrix * matrix2, float floatValue);
 void Matrix_SetRotY(Matrix * matrix2, float floatValue);
 void Matrix_SetRotZ(Matrix * matrix2, float floatValue);
-void Matrix_SetScale(Matrix * matrix2, float floatValue, float floatValue2, float floatValue3);
+void Matrix_SetScale(Matrix * matrix2, uint32_t scale_x_bits, uint32_t scale_y_bits, uint32_t scale_z_bits);
 void Matrix_SetYAxis(float * floatPtr, const Vec3f * dir);
 void Profile_AdvanceMission(int intValue);
 void Profile_ApplyPerformance(void);
