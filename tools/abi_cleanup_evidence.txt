@@ -1,4 +1,22 @@
 AppMain_WinMain	0x0048F530	stdcall:0x10	c2 10 00 at 0x0048F8DE -- `ret 0x10`, the callee pops four argument dwords; the declaration now says four parameters with the __stdcall marker (this branch), so it describes this cleanup
+AIDetector_RemoveSlot	0x004894E0	cdecl	c3 at 0x004894FC -- `ret` with no immediate, cdecl (void AIDetector_RemoveSlot(AIDetectSlot * aiDetectSlot))
+AIKickGrenade_End	0x0048E230	cdecl	c3 at 0x0048E248 -- `ret` with no immediate, cdecl (void AIKickGrenade_End(HumanAI * humanAI, AIAction * aiAction))
+AISetCombat_End	0x0048E5F0	cdecl	c3 at 0x0048E61C -- `ret` with no immediate, cdecl (void AISetCombat_End(HumanAI * humanAI, AIAction * aiAction))
+AITarget_Free	0x004511D0	cdecl	c3 at 0x004511EC -- `ret` with no immediate, cdecl (void AITarget_Free(AITarget * aiTarget))
+AmbientArea_Delete	0x0044C700	cdecl	c3 at 0x0044C728 -- `ret` with no immediate, cdecl (void AmbientArea_Delete(AmbientArea * ambientArea))
+Car_SaveState	0x0042FB10	cdecl	c3 at 0x0042FB39 -- `ret` with no immediate, cdecl (void Car_SaveState(Car * car, void ** dataPtr))
+ComputerItem_AddToList	0x0046B940	cdecl	c3 at 0x0046B955 -- `ret` with no immediate, cdecl (void ComputerItem_AddToList(ComputerItem * computerItem, void * dataPtr))
+ComputerMap_ClearTarget	0x0046A0A0	cdecl	c3 at 0x0046A0C3 -- `ret` with no immediate, cdecl (void ComputerMap_ClearTarget(ComputerMap * computerMap))
+ComputerMap_Delete	0x0046AA80	cdecl	c3 at 0x0046AAC3 -- `ret` with no immediate, cdecl (void ComputerMap_Delete(ComputerMap * computerMap))
+Heli_LoadState	0x00432F20	cdecl	c3 at 0x00432F32 -- `ret` with no immediate, cdecl (void Heli_LoadState(Heli * heli, void ** msg))
+Heli_SaveState	0x00432F40	cdecl	c3 at 0x00432F5D -- `ret` with no immediate, cdecl (void Heli_SaveState(Heli * heli, void ** msg))
+Human_GetWeaponHandler	0x00460070	cdecl	c3 at 0x00460084 -- `ret` with no immediate, cdecl (Task * Human_GetWeaponHandler(Human * human2))
+Human_RemoveRefs	0x0045EFD0	cdecl	c3 at 0x0045F048 -- `ret` with no immediate, cdecl (void Human_RemoveRefs(Human * human2))
+Human_SetClimbObject	0x004636A0	cdecl	c3 at 0x004636DA -- `ret` with no immediate, cdecl (uint32_t Human_SetClimbObject(int32_t human, int32_t task))
+ParamEnum_Free	0x004F1D80	cdecl	c3 at 0x004F1DA7 -- `ret` with no immediate, cdecl (void ParamEnum_Free(ParamEnum * paramEnum))
+Plane_SaveState	0x00434DA0	cdecl	c3 at 0x00434DE5 -- `ret` with no immediate, cdecl (void Plane_SaveState(Plane * plane, void ** msg))
+Soldier_EnsureWeapon	0x0045D360	cdecl	c3 at 0x0045D3BD -- `ret` with no immediate, cdecl (void Soldier_EnsureWeapon(Human * human2))
+SoundManager_Delete	0x0051C0A0	cdecl	c3 at 0x0051C0B2 -- `ret` with no immediate, cdecl (void SoundManager_Delete(SoundManager * soundManager))
 AICombatAnya_Enter	0x0048AC90	cdecl	c3 (`ret`) at 0048ACB0 -- cdecl return with no immediate; the callee pops no arguments
 AICombat_EnterFollow	0x0048C850	cdecl	c3 (`ret`) at 0048C85B -- cdecl return with no immediate; the callee pops no arguments
 AICombat_EnterKneel	0x0048C250	cdecl	c3 (`ret`) at 0048C270 -- cdecl return with no immediate; the callee pops no arguments
@@ -26,24 +44,7 @@ Reader_Refill	0x004BF1E0	cdecl	c3 (`ret`) at 004BF1EB -- cdecl return with no im
 Texture_EndList	0x004B25F0	cdecl	c3 (`ret`) at 004B2605 -- cdecl return with no immediate; the callee pops no arguments
 QCube_RunCallbacks	0x004D14A0	cdecl	c3 (`ret`) at 004D14BD -- cdecl return with no immediate; the callee pops no arguments
 Display_RunCallbacks	0x00491CA0	cdecl	c3 (`ret`) at 00491CB3 -- cdecl return with no immediate; the callee pops no arguments
-AIDetector_RemoveSlot	0x004894E0	cdecl	c3 at 0x004894FC -- `ret` with no immediate
-AIKickGrenade_End	0x0048E230	cdecl	c3 at 0x0048E248 -- `ret` with no immediate
-AISetCombat_End	0x0048E5F0	cdecl	c3 at 0x0048E61C -- `ret` with no immediate
-AITarget_Free	0x004511D0	cdecl	c3 at 0x004511EC -- `ret` with no immediate
-AmbientArea_Delete	0x0044C700	cdecl	c3 at 0x0044C728 -- `ret` with no immediate
-Human_RemoveRefs	0x0045EFD0	cdecl	c3 at 0x0045F048 -- `ret` with no immediate
-Soldier_EnsureWeapon	0x0045D360	cdecl	c3 at 0x0045D3BD -- `ret` with no immediate
-ComputerItem_AddToList	0x0046B940	cdecl	c3 at 0x0046B955 -- `ret` with no immediate
-ComputerMap_ClearTarget	0x0046A0A0	cdecl	c3 at 0x0046A0C3 -- `ret` with no immediate
-ComputerMap_Delete	0x0046AA80	cdecl	c3 at 0x0046AAC3 -- `ret` with no immediate
-SoundManager_Delete	0x0051C0A0	cdecl	c3 at 0x0051C0B2 -- `ret` with no immediate
-Car_SaveState	0x0042FB10	cdecl	c3 at 0x0042FB39 -- `ret` with no immediate
-Heli_LoadState	0x00432F20	cdecl	c3 at 0x00432F32 -- `ret` with no immediate
-Heli_SaveState	0x00432F40	cdecl	c3 at 0x00432F5D -- `ret` with no immediate
-Plane_SaveState	0x00434DA0	cdecl	c3 at 0x00434DE5 -- `ret` with no immediate
 AlarmLight_Destroy	0x0043A5F0	cdecl	c3 at 0x0043A65B -- `ret` with no immediate
-Human_GetWeaponHandler	0x00460070	cdecl	c3 at 0x00460084 -- `ret` with no immediate
-Human_SetClimbObject	0x004636A0	cdecl	c3 at 0x004636DA -- `ret` with no immediate
 HumanAI_IsDead	0x00451330	cdecl	c3 at 0x00451340 -- `ret` with no immediate
 Primitive_Register	0x004978D0	cdecl	c3 at 0x004978DD -- `ret` with no immediate
 Sprite_GetHeight	0x004B70F0	cdecl	c3 at 0x004B70FD -- `ret` with no immediate
@@ -59,6 +60,13 @@ BreakScript	0x004B8C10	cdecl	c3 at 0x004B8C55 -- plain ret, caller cleans the si
 MenuManager_DeactivatePopuScreen	0x00417960	cdecl	c3 at 0x004179AD -- plain ret, caller cleans the two arguments
 Game_EnablePlayerInput	0x00415830	cdecl	c3 at 0x00415889 -- plain ret, caller cleans the single out-pointer argument
 Game_DisablePlayerInput	0x004157D0	cdecl	c3 at 0x00415829 -- plain ret, caller cleans the single out-pointer argument
+Sound_SetSilent	0x004E7340	cdecl	c3 at 0x004E7349 -- `ret` with no immediate, so the caller pops the one argument slot; the declaration `void Sound_SetSilent(uint8_t enabled)` is cdecl and reads the slot's low byte only
+Sound_SetUnusedByte	0x004E6060	cdecl	c3 at 0x004E6063 -- `ret` with no immediate, so the caller pops the one argument slot; the declaration `void Sound_SetUnusedByte(uint8_t value)` is cdecl
+Rain_SetFalling	0x00499F90	cdecl	c3 at 0x00499F9E -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void Rain_SetFalling(int32_t result, uint8_t enabled)` is cdecl
+Particle2D_SetAutoDelete	0x004FE5D0	cdecl	c3 at 0x004FE5DE -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void Particle2D_SetAutoDelete(int32_t particleSystem, uint8_t enabled)` is cdecl
+CarDoor_SetOpen	0x00426D80	cdecl	c3 at 0x00426D8E -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void CarDoor_SetOpen(int32_t car_door, uint8_t open)` is cdecl
+Door_SetPicked	0x00447D60	cdecl	c3 at 0x00447D6E -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void Door_SetPicked(int32_t door, uint8_t picked)` is cdecl
+SimpointObjContainer_SetAutoDelete	0x00503D50	cdecl	c3 at 0x00503D5B -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void SimpointObjContainer_SetAutoDelete(int32_t container, uint8_t enabled)` is cdecl
 AIDetection_AddMaskType	0x00489640	cdecl	c3 at 0x00489668 -- `ret` with no immediate, caller pops the arguments
 AITarget_Remove	0x004512A0	cdecl	c3 at 0x004512CD -- `ret` with no immediate, caller pops the arguments
 AppMain_SetRunning	0x0048F480	cdecl	c3 at 0x0048F489 -- `ret` with no immediate, caller pops the arguments
