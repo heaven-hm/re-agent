@@ -17,9 +17,9 @@
 
 const char * Script_FindSymbol(const char * text, ScriptSymbol ** scriptSymbolPtr)
 {
+  rt_native_method_enter(0x004BAB80u, "Script_FindSymbol", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptSymbolPtr)));
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scriptSymbolPtr)))));
-  SymbolTable_Lookup((SymbolTable *)(uintptr_t)(globalData_00a43e88), (void **)(uintptr_t)(out), (const char *)(uintptr_t)(name));
-  return ((const char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  return ((const char *)igi_ptr((uintptr_t)(SymbolTable_Lookup(((SymbolTable *)igi_ptr((uintptr_t)((globalData_00a43e88)))), ((void **)igi_ptr((uintptr_t)((out)))), ((const char *)igi_ptr((uintptr_t)((name))))))));
 
 }
