@@ -14,17 +14,17 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "joystick.h"
-
 int Joystick_Acquire(int intValue)
 {
+  rt_native_method_enter(0x00509CC0u, "Joystick_Acquire", 1u, (uint64_t)(uint32_t)(intValue));
   int32_t index = (int32_t)(intValue);
-  int32_t intValue1;
-
-  if ((&globalData_00a7b4e0)[index] == 0) {
-    return (int)(false);
+  if (*(uint32_t *)igi_ptr(0x00a7b4e0u + (uint32_t)index * 4u) == 0u) {
+    return (int)0;
   }
-  intValue1 = (**(CodePointer **)(uintptr_t)(int64_t)((**(int32_t **)(&globalData_00a7b2e0 + index * 4) + 0x1c)))
-                    (*(int32_t **)(&globalData_00a7b2e0 + index * 4));
-  return (int)(-1 < intValue1);
-
+  uint32_t object = *(uint32_t *)igi_ptr(0x00a7b2e0u + (uint32_t)index * 4u);
+  uint32_t vtable = *(uint32_t *)igi_ptr((uintptr_t)object);
+  GuestCodePointer handler = igi_guest_code_pointer(vtable + 0x1cu);
+  uint32_t arguments[1] = { object };
+  int32_t result = (int32_t)igi_call_guest(handler, 1u, arguments);
+  return (int)(-1 < result);
 }
