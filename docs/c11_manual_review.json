@@ -16987,9 +16987,30 @@
    "notes": "",
    "accepted": true
   },
+  "Anim_SetSpeed": {
+   "reviewed_at": "2026-12-25",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice",
+   "test_node": "tests/native/test_Anim_SetSpeed.py::test_Anim_SetSpeed",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x004D6580: `mov eax,[esp+8]` / `mov ecx,[esp+4]` / push both / call 0x4d6460 (Anim_GetInst) / `fld dword ptr [0xa54658]` / `fmul dword ptr [esp+0x14]` / push eax / `fstp dword ptr [eax+0x28]` / call 0x4d6550 (BoneObj_UpdateAnimDirection) / add esp,0xc / ret.",
+   "fixture_provenance": "Three cases over tracks 0, 1 and 2 seed the bone object at 0x00B00000 with its track table at 0x00B10000 (flags 0x00020000, node pointer at +0x80), the node/holder/inst chain, the 4800.0 frame-rate scale at 0x00A54658 and speeds 1.0, 2.0 and -1.0; inst+8 and inst+0x28 are watched.",
+   "observables": [
+    "inst+0x28 = 4800.0 * speed as 32-bit float",
+    "inst+8 bit 2 toggled by BoneObj_UpdateAnimDirection",
+    "eax/esp/x87 top and control word versus retail"
+   ],
+   "side_effects": "writes the scaled speed into the animation instance and refreshes its direction flag",
+   "test_result": "3 dedicated cases passed against the retail oracle; golden vector recorded.",
+   "limitations": [
+    "The track table and instance chain are synthetic; Anim_GetInst is exercised on the seeded path only."
+   ],
+   "notes": "The decompiled body multiplied a double by the float argument; retail multiplies the 32-bit globals through the x87 stack, so the parameter is uint32_t speed_bits and the body uses igi_bits_float/igi_float_bits."
+  },
   "HumanView_ClearAngles": {
    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "review_commit": "9d94e0e8c",
+   "review_commit": "957900f2d",
    "reviewed_at": "2026-12-25",
    "test_node": "tests/native/test_HumanView_ClearAngles.py::test_HumanView_ClearAngles_zeroes_the_six_angle_words",
    "source_inspected": true,
@@ -17012,7 +17033,7 @@
   },
   "HumanView_GetEye": {
    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "review_commit": "9d94e0e8c",
+   "review_commit": "957900f2d",
    "reviewed_at": "2026-12-25",
    "test_node": "tests/native/test_HumanView_GetEye.py::test_HumanView_GetEye_copies_the_six_word_eye_vector",
    "source_inspected": true,
@@ -17034,7 +17055,7 @@
   },
   "HumanView_GetMatrix": {
    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "review_commit": "9d94e0e8c",
+   "review_commit": "957900f2d",
    "reviewed_at": "2026-12-25",
    "test_node": "tests/native/test_HumanView_GetMatrix.py::test_HumanView_GetMatrix_copies_the_ten_word_matrix",
    "source_inspected": true,
@@ -17056,7 +17077,7 @@
   },
   "BinocularOverlay_SetPos": {
    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "review_commit": "9d94e0e8c",
+   "review_commit": "957900f2d",
    "reviewed_at": "2026-12-25",
    "test_node": "tests/native/test_BinocularOverlay_SetPos.py::test_BinocularOverlay_SetPos_copies_the_six_word_position",
    "source_inspected": true,
@@ -17079,7 +17100,7 @@
   },
   "SectorObject_SetMatrix": {
    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "review_commit": "9d94e0e8c",
+   "review_commit": "957900f2d",
    "reviewed_at": "2026-12-25",
    "test_node": "tests/native/test_SectorObject_SetMatrix.py::test_SectorObject_SetMatrix_copies_the_ten_word_matrix",
    "source_inspected": true,
@@ -17102,7 +17123,7 @@
   },
   "Gun_Reset": {
    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "review_commit": "9d94e0e8c",
+   "review_commit": "957900f2d",
    "reviewed_at": "2026-12-25",
    "test_node": "tests/native/test_Gun_Reset.py::test_Gun_Reset_clears_the_flag_bytes_and_dwords",
    "source_inspected": true,

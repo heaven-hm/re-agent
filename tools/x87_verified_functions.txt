@@ -107,3 +107,5 @@
 0x004FD4E0 Particle2D_GetLight src/fx/Particle2D_GetLight.c  # x87: fld m32, fmul, faddp, fstp m32
 0x00518E50 Water_TestPoints src/fx/Water_TestPoints.c  # x87: fld m64, fcomp, fadd, fld m32
 0x0052BF00 DiscardTerrain_CollQuery src/discardterrain/DiscardTerrain_CollQuery.c  # x87: fld m64, fcomp, fstp m64
+# --- x87 re-merged rows ---
+0x004D6580 Anim_SetSpeed src/anim/Anim_SetSpeed.c  # x87: fld m32, fmul m32, fstp m32

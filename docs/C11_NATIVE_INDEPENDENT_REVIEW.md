@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 790 |
-| - oracle bucket | 790 |
+| VERIFIED (total) | 791 |
+| - oracle bucket | 791 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 790 |
+| VERIFIED | 791 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9484,6 +9484,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One call is swept with default (zeroed) surrounding state.
 - Notes: 
 
+### `Anim_SetSpeed` @ `0x004D6580`
+
+- Source: `src/anim/Anim_SetSpeed.c`
+- Test: `tests/native/test_Anim_SetSpeed.py::test_Anim_SetSpeed`
+- Oracle provenance: US retail 0x004D6580: `mov eax,[esp+8]` / `mov ecx,[esp+4]` / push both / call 0x4d6460 (Anim_GetInst) / `fld dword ptr [0xa54658]` / `fmul dword ptr [esp+0x14]` / push eax / `fstp dword ptr [eax+0x28]` / call 0x4d6550 (BoneObj_UpdateAnimDirection) / add esp,0xc / ret.
+- Fixture provenance: Three cases over tracks 0, 1 and 2 seed the bone object at 0x00B00000 with its track table at 0x00B10000 (flags 0x00020000, node pointer at +0x80), the node/holder/inst chain, the 4800.0 frame-rate scale at 0x00A54658 and speeds 1.0, 2.0 and -1.0; inst+8 and inst+0x28 are watched.
+- Observables compared: inst+0x28 = 4800.0 * speed as 32-bit float, inst+8 bit 2 toggled by BoneObj_UpdateAnimDirection, eax/esp/x87 top and control word versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , s, c, a, l, e, d,  , s, p, e, e, d,  , i, n, t, o,  , t, h, e,  , a, n, i, m, a, t, i, o, n,  , i, n, s, t, a, n, c, e,  , a, n, d,  , r, e, f, r, e, s, h, e, s,  , i, t, s,  , d, i, r, e, c, t, i, o, n,  , f, l, a, g
+- Test result: 3 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: The track table and instance chain are synthetic; Anim_GetInst is exercised on the seeded path only.
+- Notes: The decompiled body multiplied a double by the float argument; retail multiplies the 32-bit globals through the x87 stack, so the parameter is uint32_t speed_bits and the body uses igi_bits_float/igi_float_bits.
+
 ### `HumanView_ClearAngles` @ `0x00464720`
 
 - Source: `src/human/HumanView_ClearAngles.c`
@@ -9658,7 +9670,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2193 retail-evidenced functions; only the entries
+1. Manually inspect the 2194 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
