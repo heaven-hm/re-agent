@@ -134,36 +134,30 @@
       "locals": [
         {
           "index": 0,
-          "original": "list",
-          "type": "uint32_t *",
-          "name": "list_ptr"
+          "original": "list_address",
+          "type": "int32_t",
+          "name": "list_address"
         },
         {
           "index": 1,
-          "original": "num",
+          "original": "wanted_index",
           "type": "int32_t",
-          "name": "target_index"
+          "name": "wanted_index"
         },
         {
           "index": 2,
-          "original": "uintPtr1",
-          "type": "uint32_t *",
-          "name": "previous_node"
-        },
-        {
-          "index": 3,
-          "original": "uintPtr2",
-          "type": "uint32_t *",
+          "original": "current_node",
+          "type": "uint32_t",
           "name": "current_node"
         },
         {
-          "index": 4,
-          "original": "intValue3",
-          "type": "int32_t",
-          "name": "current_index"
+          "index": 3,
+          "original": "next_node",
+          "type": "uint32_t",
+          "name": "next_node"
         }
       ],
-      "body_digest": "244af35c27fe9b5344ee40c33a36e0cd646ba5a27e50353b0a4e8954d7938ad6"
+      "body_digest": "ae78e8a83e25e78ada2b00cb5378af7b5cb7c8a1e1539aca587115201e0d2638"
     },
     "List_InsertBefore": {
       "address": "004AF990",
