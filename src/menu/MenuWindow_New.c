@@ -17,12 +17,12 @@
 
 MenuWindow * MenuWindow_New(void * dataPtr, void * dataPtr2)
 {
+  rt_native_method_enter(0x00424B60u, "MenuWindow_New", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)));
   uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t menu = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2)))));
   uint32_t type;
 
-  type = MenuWindow_GetType(menu);
-  Task_New(parent,type);
-  return ((MenuWindow *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  type = MenuWindow_GetType();
+  return ((MenuWindow *)igi_ptr((uintptr_t)(Task_New(parent, type, menu))));
 
 }

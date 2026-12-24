@@ -12572,6 +12572,366 @@
    "notes": "x87 use is only fild m32/fstp m32 (signed int to single), so the standard C cast reproduces it after the bridge float-token rewrite.",
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane"
+  },
+  "CameraControl_New": {
+   "test_node": "tests/native/test_CameraControl_New.py::test_CameraControl_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E7D40: call 0x4012a0 (Task_New); add esp, 0xc; ...; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "GameScreen_New": {
+   "test_node": "tests/native/test_GameScreen_New.py::test_GameScreen_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00485300: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Level_New": {
+   "test_node": "tests/native/test_Level_New.py::test_Level_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0CB0: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Cursor_New": {
+   "test_node": "tests/native/test_Cursor_New.py::test_Cursor_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00424E20: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "BackgroundFX_New": {
+   "test_node": "tests/native/test_BackgroundFX_New.py::test_BackgroundFX_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004199D0: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "HumanCamera_New": {
+   "test_node": "tests/native/test_HumanCamera_New.py::test_HumanCamera_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00484D40: call 0x4012a0; add esp, 0xc; mov [eax+0x64], edx; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "InputPort_New": {
+   "test_node": "tests/native/test_InputPort_New.py::test_InputPort_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004ED5C0: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "ComputerObject_New": {
+   "test_node": "tests/native/test_ComputerObject_New.py::test_ComputerObject_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467D70: call 0x4012a0; add esp, 0xc; mov [eax+0x20], 0; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "MenuButton_New": {
+   "test_node": "tests/native/test_MenuButton_New.py::test_MenuButton_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00421730: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "MenuItemTask_New": {
+   "test_node": "tests/native/test_MenuItemTask_New.py::test_MenuItemTask_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00505600: call 0x4012a0; add esp, 0xc; ...; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "MenuWindow_New": {
+   "test_node": "tests/native/test_MenuWindow_New.py::test_MenuWindow_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00424B60: push menu; call 0x424850 (MenuWindow_GetType); push eax; push parent; call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "StatusScreen_New": {
+   "test_node": "tests/native/test_StatusScreen_New.py::test_StatusScreen_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00487160: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "LineFilter_New": {
+   "test_node": "tests/native/test_LineFilter_New.py::test_LineFilter_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A23E0: call 0x4012a0; add esp, 0xc; ...; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "MagicObjContainer_New": {
+   "test_node": "tests/native/test_MagicObjContainer_New.py::test_MagicObjContainer_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E0930: call 0x4012a0; add esp, 0xc; mov [eax+0x20], owner; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Screen_New": {
+   "test_node": "tests/native/test_Screen_New.py::test_Screen_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E7580: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "SoundSysMicrophone_New": {
+   "test_node": "tests/native/test_SoundSysMicrophone_New.py::test_SoundSysMicrophone_New_returns_the_new_task",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004EBBA0: call 0x4012a0; add esp, 0xc; ...; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the task type recorded at +0x1C against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "ParamTable_New": {
+   "test_node": "tests/native/test_ParamTable_New.py::test_ParamTable_New_returns_the_new_table",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1950: call 0x4b0c60 (Mem_Alloc); add esp, 8; mov [eax+4], esi; mov [eax], 0; lea ecx, [eax+0xc]; mov [eax+8], ecx; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned NULL.",
+   "fixture_provenance": "The fixture calls the constructor with a capacity and asserts the allocated block's header fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the block header at +0..+8 against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "SortRender_NewList": {
+   "test_node": "tests/native/test_SortRender_NewList.py::test_SortRender_NewList_returns_the_new_list",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B7330: call 0x4b0c60 (Mem_Alloc); add esp, 8; mov [eax+4], esi; mov [eax], 0; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned NULL.",
+   "fixture_provenance": "The fixture calls the constructor with a capacity and asserts the allocated block's header fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+   "observables": [
+    "the allocated block's fields against retail",
+    "the block header at +0..+8 against retail"
+   ],
+   "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
   }
  }
 }

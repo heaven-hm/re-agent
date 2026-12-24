@@ -1,0 +1,79 @@
+{
+ "cases": [
+  {
+   "case_id": "test_InputPort_New_returns_the_new_task-0",
+   "expected": {
+    "eax": 822083612,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10874784,
+      "bytes": "2100"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "80000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fe0f090cd574361323dd6ec74f3a53cfd14425d4b1735e9706487e3bc06e1c46",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 10874784,
+      "bytes": "2100"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "80000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "InputPort_New:0",
+    "test_node": "tests/native/test_InputPort_New.py::test_InputPort_New_returns_the_new_task"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "ed2ab0c8f230141b352d6fe8f96a449003dfb85d055ca6fa05c01ef17611291d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T06:04:18Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c00acf632262eb44f1efb269bc661605cb0689fc89c25ce89af180ed1620e6e9",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@21098a7fa"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5166528,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "inputport",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/inputport/InputPort_New.c",
+  "symbol": "InputPort_New"
+ }
+}

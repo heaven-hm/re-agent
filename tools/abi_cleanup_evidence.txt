@@ -500,3 +500,21 @@ ModelViewBox_Activate	0x00422FC0	cdecl	c3 at 0x00422FFD -- plain ret, caller cle
 ModelViewBox_Deactivate	0x00423000	cdecl	c3 at 0x00423042 -- plain ret, caller cleans the 1 argument(s)
 DiscardTerrainArea_GetInfo	0x0052BE70	cdecl	c3 at 0x0052BED0 -- `ret` with no immediate, cdecl
 DiscardTerrain_GetInfo	0x0052C510	cdecl	c3 at 0x0052C576 -- `ret` with no immediate, cdecl
+CameraControl_New	0x004E7D40	cdecl	c3 at 0x004E7D6B -- `ret` with no immediate, caller pops the arguments
+GameScreen_New	0x00485300	cdecl	c3 at 0x00485316 -- `ret` with no immediate, caller pops the arguments
+Level_New	0x004F0CB0	cdecl	c3 at 0x004F0CC6 -- `ret` with no immediate, caller pops the arguments
+Cursor_New	0x00424E20	cdecl	c3 at 0x00424E37 -- `ret` with no immediate, caller pops the arguments
+BackgroundFX_New	0x004199D0	cdecl	c3 at 0x004199E6 -- `ret` with no immediate, caller pops the arguments
+HumanCamera_New	0x00484D40	cdecl	c3 at 0x00484D5D -- `ret` with no immediate, caller pops the arguments
+InputPort_New	0x004ED5C0	cdecl	c3 at 0x004ED5D6 -- `ret` with no immediate, caller pops the arguments
+ComputerObject_New	0x00467D70	cdecl	c3 at 0x00467D8D -- `ret` with no immediate, caller pops the arguments
+MenuButton_New	0x00421730	cdecl	c3 at 0x00421746 -- `ret` with no immediate, caller pops the arguments
+MenuItemTask_New	0x00505600	cdecl	c3 at 0x0050562F -- `ret` with no immediate, caller pops the arguments
+MenuWindow_New	0x00424B60	cdecl	c3 at 0x00424B78 -- `ret` with no immediate, caller pops the arguments
+StatusScreen_New	0x00487160	cdecl	c3 at 0x00487176 -- `ret` with no immediate, caller pops the arguments
+LineFilter_New	0x004A23E0	cdecl	c3 at 0x004A2420 -- `ret` with no immediate, caller pops the arguments
+MagicObjContainer_New	0x004E0930	cdecl	c3 at 0x004E094D -- `ret` with no immediate, caller pops the arguments
+Screen_New	0x004E7580	cdecl	c3 at 0x004E7596 -- `ret` with no immediate, caller pops the arguments
+SoundSysMicrophone_New	0x004EBBA0	cdecl	c3 at 0x004EBBE7 -- `ret` with no immediate, caller pops the arguments
+ParamTable_New	0x004F1950	cdecl	c3 at 0x004F1978 -- `ret` with no immediate, caller pops the arguments
+SortRender_NewList	0x004B7330	cdecl	c3 at 0x004B7354 -- `ret` with no immediate, caller pops the arguments

@@ -17,8 +17,8 @@
 
 Task * InputPort_New(Task * task)
 {
+  rt_native_method_enter(0x004ED5C0u, "InputPort_New", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)));
   uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task)))));
-  Task_New(parent,globalData_00a5efa0,0);
-  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  return ((Task *)igi_ptr((uintptr_t)(Task_New(parent, globalData_00a5efa0, 0))));
 
 }
