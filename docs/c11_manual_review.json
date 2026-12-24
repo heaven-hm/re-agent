@@ -806,7 +806,7 @@
     "eax (the stored slot) against retail",
     "the byte at 0x0054E83E after the call against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005096A0: `mov al, byte [0x0054E83E]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0054E83E], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005096A0: `mov al, byte [0x0054E83E]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0054E83E], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -1057,7 +1057,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -1082,7 +1082,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -1169,7 +1169,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -1214,7 +1214,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -1282,7 +1282,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -1307,7 +1307,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -1416,7 +1416,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -1847,7 +1847,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -1893,7 +1893,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -1920,7 +1920,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004199D0: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004199D0: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -2014,7 +2014,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -2112,7 +2112,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/BoneMagicObj_IsOther-1]",
-   "test_result": "Reviewer-measured, full mask: seed 1 (miss path) OLD body -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00000001); NEW body -> IDENTICAL, eax 0x00000001. Seed 2 (equal path) -> IDENTICAL before and after, eax 0, which is the expected both-ways result and is why the old body's 0 looked correct at all. Of the reviewer's 8 full-mask probe cases, 7 failed on the old bodies and the single pass was exactly seed 2. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare \u2014 measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. Active in this branch's build."
+   "test_result": "Reviewer-measured, full mask: seed 1 (miss path) OLD body -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00000001); NEW body -> IDENTICAL, eax 0x00000001. Seed 2 (equal path) -> IDENTICAL before and after, eax 0, which is the expected both-ways result and is why the old body's 0 looked correct at all. Of the reviewer's 8 full-mask probe cases, 7 failed on the old bodies and the single pass was exactly seed 2. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare — measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. Active in this branch's build."
   },
   "BoneObj_AllocAnimInst": {
    "accepted": true,
@@ -2335,7 +2335,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -2401,7 +2401,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -2428,7 +2428,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E7D40: call 0x4012a0 (Task_New); add esp, 0xc; ...; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E7D40: call 0x4012a0 (Task_New); add esp, 0xc; ...; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -2446,7 +2446,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -2471,7 +2471,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and any freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and any freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -2520,7 +2520,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -2568,7 +2568,7 @@
     "eax (the matched child task pointer) against retail",
     "the stack frame and callee-saved registers against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0042FDD0: `mov esi,[eax+0xe8]; call 0x475300 (StationaryGun_GetType); push eax; push esi; call 0x401be0 (Task_FindChild); add esp, 8; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0042FDD0: `mov esi,[eax+0xe8]; call 0x475300 (StationaryGun_GetType); push eax; push esi; call 0x401be0 (Task_FindChild); add esp, 8; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -2717,7 +2717,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -2842,7 +2842,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -2869,7 +2869,7 @@
     "eax (the stored slot) against retail",
     "the byte at 0x0053F582 after the call against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467D90: `mov al, byte [0x0053F582]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F582], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467D90: `mov al, byte [0x0053F582]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F582], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -2889,7 +2889,7 @@
     "eax (the stored slot) against retail",
     "the byte at 0x0053F583 after the call against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467DB0: `mov al, byte [0x0053F583]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F583], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467DB0: `mov al, byte [0x0053F583]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F583], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -2909,7 +2909,7 @@
     "eax (the stored slot) against retail",
     "the byte at 0x0053F584 after the call against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467DD0: `mov al, byte [0x0053F584]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F584], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467DD0: `mov al, byte [0x0053F584]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F584], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -2929,7 +2929,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467D70: call 0x4012a0; add esp, 0xc; mov [eax+0x20], 0; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467D70: call 0x4012a0; add esp, 0xc; mov [eax+0x20], 0; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -2970,7 +2970,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the seeded globals, the callee state each one names and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the seeded globals, the callee state each one names and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -3366,7 +3366,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -3393,7 +3393,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00424E20: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00424E20: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -3411,7 +3411,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -3499,7 +3499,7 @@
     "eax (the formatted length from 0x004A53B3) against retail, and the text buffer the callee wrote",
     "the stack frame and callee-saved registers against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052D610: `mov eax, [esp+4]; mov edx, [esp+8]; mov ecx, [eax+0x18]; push ecx; push 0x54f754; push edx; call 0x4a53b3; add esp, 0xc; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052D610: `mov eax, [esp+4]; mov edx, [esp+8]; mov ecx, [eax+0x18]; push ecx; push 0x54f754; push edx; call 0x4a53b3; add esp, 0xc; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -3622,7 +3622,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -3681,7 +3681,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_Direct3D_AddCallback.py::test_Direct3D_AddCallback_returns_the_slot_it_fills",
-   "test_result": "8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the pool base 0xBCAD20 instead of the slot): the seeded case is red \u2014 eax(src=00BCAD20,retail=00BCAD30) \u2014 while the empty-pool case passes, which is correct-by-value because slot 0 IS the base; that is why the seeded case exists."
+   "test_result": "8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the pool base 0xBCAD20 instead of the slot): the seeded case is red — eax(src=00BCAD20,retail=00BCAD30) — while the empty-pool case passes, which is correct-by-value because slot 0 IS the base; that is why the seeded case exists."
   },
   "Direct3D_AddRestoreCallback": {
    "accepted": true,
@@ -3703,7 +3703,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_Direct3D_AddRestoreCallback.py::test_Direct3D_AddRestoreCallback_returns_the_pool_slot_the_callee_filled",
-   "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00BCAD20,retail=00BCAD30); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds."
+   "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences — eax(src=00BCAD20,retail=00BCAD30); mutation 2 (return the argument) 7/7 red with writes=0 — eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds."
   },
   "Direct3D_AddSetModeCallback": {
    "accepted": true,
@@ -3725,7 +3725,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_Direct3D_AddSetModeCallback.py::test_Direct3D_AddSetModeCallback_returns_the_pool_slot_the_callee_filled",
-   "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00BCAD20,retail=00BCAD28); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds."
+   "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences — eax(src=00BCAD20,retail=00BCAD28); mutation 2 (return the argument) 7/7 red with writes=0 — eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds."
   },
   "Direct3D_AddUnsetModeCallback": {
    "accepted": true,
@@ -3747,7 +3747,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_Direct3D_AddUnsetModeCallback.py::test_Direct3D_AddUnsetModeCallback_returns_the_pool_slot_the_callee_filled",
-   "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00BCAD20,retail=00BCAD38); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds."
+   "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences — eax(src=00BCAD20,retail=00BCAD38); mutation 2 (return the argument) 7/7 red with writes=0 — eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds."
   },
   "Direct3D_RemoveRestoreCallback": {
    "accepted": true,
@@ -3770,7 +3770,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[d3d/Direct3D_RemoveRestoreCallback-1]",
-   "test_result": "Reviewer-measured, full mask: OLD body `return 0;` -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30001). NEW body -> IDENTICAL, eax 0x00C30001 (the unlinked head 0x00C30000 | 1). The five committed sweep cases for the batch pass (5 passed) and the reviewer's own full-mask probe passes 8/8 across the four natives and both IsOther seeds. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare \u2014 measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. The native is active in this branch's build (source_file absent from src_native_rejections.json)."
+   "test_result": "Reviewer-measured, full mask: OLD body `return 0;` -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30001). NEW body -> IDENTICAL, eax 0x00C30001 (the unlinked head 0x00C30000 | 1). The five committed sweep cases for the batch pass (5 passed) and the reviewer's own full-mask probe passes 8/8 across the four natives and both IsOther seeds. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare — measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. The native is active in this branch's build (source_file absent from src_native_rejections.json)."
   },
   "DiscardTerrainArea_GetInfo": {
    "accepted": true,
@@ -3801,7 +3801,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -3869,7 +3869,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -3908,7 +3908,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_Display_AddCallback.py::test_Display_AddCallback_returns_the_slot_it_fills",
-   "test_result": "8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the base 0xC28A40 instead of the slot): the seeded case is red \u2014 eax(src=00C28A40,retail=00C28A58) \u2014 and the empty-pool case passes because slot 0 is the base."
+   "test_result": "8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the base 0xC28A40 instead of the slot): the seeded case is red — eax(src=00C28A40,retail=00C28A58) — and the empty-pool case passes because slot 0 is the base."
   },
   "Display_AddFrameCallback": {
    "accepted": true,
@@ -3930,7 +3930,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_Display_AddFrameCallback.py::test_Display_AddFrameCallback_returns_the_slot_the_callee_filled",
-   "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00C28A40,retail=00C28A58); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds."
+   "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences — eax(src=00C28A40,retail=00C28A58); mutation 2 (return the argument) 7/7 red with writes=0 — eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds."
   },
   "Display_AddSetModeCallback": {
    "accepted": true,
@@ -3952,7 +3952,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_Display_AddSetModeCallback.py::test_Display_AddSetModeCallback_returns_the_slot_the_callee_filled",
-   "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences \u2014 eax(src=00C28A40,retail=00C28A50); mutation 2 (return the argument) 7/7 red with writes=0 \u2014 eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds."
+   "test_result": "passed; mutations: return the pool base -> 7/7 red on eax alone (writes=0); return the argument -> 7/7 red on eax alone. Independent reviewer (Particle-1) reproduced all of this at head d45a0e1ae on a from-scratch build: 7 passed; mutation 1 (return the pool base) 7/7 red with writes=0 and zero memory differences — eax(src=00C28A40,retail=00C28A50); mutation 2 (return the argument) 7/7 red with writes=0 — eax(src=00401000,retail=the same slot). The retail body, the callee and both pushed arguments were read from the instructions at each address rather than taken from the quoted text, and each native stayed active (in build/gen/src_dispatch.c, source_file absent from src_native_rejections.json) in both mutation builds."
   },
   "Display_RemoveFrameCallback": {
    "accepted": true,
@@ -3961,12 +3961,12 @@
     "EFLAGS are not compared by the harness; neither body has a flag-dependent observable.",
     "The remove callee runs as real C on our side and as real retail code in the oracle, and both return the same value here, which is what makes the wrapper's own return comparable at all."
    ],
-   "notes": "Same released hold as its siblings, and the same reason: the previous fixture did not distinguish a constant 0 from the callee's value. The shared Direct3D_RemoveCallback callee is the detail worth keeping \u2014 a reader who 'fixed' it to a Display-named remover would change behaviour.",
+   "notes": "Same released hold as its siblings, and the same reason: the previous fixture did not distinguish a constant 0 from the callee's value. The shared Direct3D_RemoveCallback callee is the detail worth keeping — a reader who 'fixed' it to a Display-named remover would change behaviour.",
    "observables": [
     "eax vs retail under a full return mask (ret_mask 0xFFFFFFFF)",
     "guest memory at the ring head slot and both nodes, which the sweep watches"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004916E0: `mov eax,[esp+4]; push 0xbcae00; push eax; call 0x495220; add esp,8; ret`. Nothing after the call writes eax. Note the callee is Direct3D_RemoveCallback (0x00495220), not a Display-named remover \u2014 the original really does share the remover between the two tables, and the body preserves that instead of substituting a Display function.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE (SHA-256 dea34892...) at 0x004916E0: `mov eax,[esp+4]; push 0xbcae00; push eax; call 0x495220; add esp,8; ret`. Nothing after the call writes eax. Note the callee is Direct3D_RemoveCallback (0x00495220), not a Display-named remover — the original really does share the remover between the two tables, and the body preserves that instead of substituting a Display function.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-23",
    "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
@@ -3975,7 +3975,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[display/Display_RemoveFrameCallback-1]",
-   "test_result": "Reviewer-measured, full mask: OLD body -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30201). NEW body -> IDENTICAL, eax 0x00C30201. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare \u2014 measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. Active in this branch's build."
+   "test_result": "Reviewer-measured, full mask: OLD body -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30201). NEW body -> IDENTICAL, eax 0x00C30201. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare — measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. Active in this branch's build."
   },
   "Display_RemoveSetModeCallback": {
    "accepted": true,
@@ -3998,7 +3998,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[display/Display_RemoveSetModeCallback-1]",
-   "test_result": "Reviewer-measured, full mask: OLD body -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30401). NEW body -> IDENTICAL, eax 0x00C30401. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare \u2014 measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. Active in this branch's build."
+   "test_result": "Reviewer-measured, full mask: OLD body -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30401). NEW body -> IDENTICAL, eax 0x00C30401. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare — measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. Active in this branch's build."
   },
   "Display_RunCallbacks": {
    "accepted": true,
@@ -4040,7 +4040,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_Display_SetClearColor.py::test_Display_SetClearColor_returns_the_masked_red_channel",
-   "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return red unmasked, `return red;`): measured in both fixture orders \u2014 with the ORIGINAL fixture the mutant is green on the 0x7F case and red only on 0x1234 (eax(src=00001234,retail=00000034)), so the reported 'second mutation is equivalent' was input-local, not a property of the function; with the STRENGTHENED 0xFFFFFF7F case both are red (eax(src=FFFFFF7F,retail=0000007F)). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) "
+   "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return red unmasked, `return red;`): measured in both fixture orders — with the ORIGINAL fixture the mutant is green on the 0x7F case and red only on 0x1234 (eax(src=00001234,retail=00000034)), so the reported 'second mutation is equivalent' was input-local, not a property of the function; with the STRENGTHENED 0xFFFFFF7F case both are red (eax(src=FFFFFF7F,retail=0000007F)). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) "
   },
   "Door_AddSymbols": {
    "accepted": true,
@@ -4071,7 +4071,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4120,7 +4120,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4145,7 +4145,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4170,7 +4170,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4215,7 +4215,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4261,7 +4261,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4286,7 +4286,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4311,7 +4311,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4447,7 +4447,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4511,7 +4511,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4529,12 +4529,12 @@
   },
   "Expr_IsUnary": {
    "accepted": true,
-   "fixture_provenance": "tests/native/test_Expr_IsUnary.py sweeps 68 inputs \u2014 the whole low range 0..0x3F plus 0x7FFFFFFF, 0x80000000 and 0xFFFFFFFF \u2014 through h.check and asserts eax == 1 exactly for {3,4,0x0D,0x14}. That covers both table edges in both directions: 0x13 in range but not unary, 0x14 in range and unary (the last selector slot), 0x15 out of range via `ja`, 0..2 underflowing the subtract, and the 32-bit extremes where `add eax,-3` wraps. The test skips when the native is absent from the active table, which is why its green result before this PR proved nothing: the native was rejected, so no case ran.",
+   "fixture_provenance": "tests/native/test_Expr_IsUnary.py sweeps 68 inputs — the whole low range 0..0x3F plus 0x7FFFFFFF, 0x80000000 and 0xFFFFFFFF — through h.check and asserts eax == 1 exactly for {3,4,0x0D,0x14}. That covers both table edges in both directions: 0x13 in range but not unary, 0x14 in range and unary (the last selector slot), 0x15 out of range via `ja`, 0..2 underflowing the subtract, and the 32-bit extremes where `add eax,-3` wraps. The test skips when the native is absent from the active table, which is why its green result before this PR proved nothing: the native was rejected, so no case ran.",
    "limitations": [
-    "EFLAGS are not compared, and this is a real limitation rather than a formality: retail leaves the flags of `cmp eax,0x11` and the C switch need not reproduce them, so a caller that consumed flags after this call would be unverified. No caller in this tree does, and the harness does not compare flags anywhere, so the record is defensible \u2014 but the limitation is inherent to the evidence model, not dissolved by this function's shape.",
+    "EFLAGS are not compared, and this is a real limitation rather than a formality: retail leaves the flags of `cmp eax,0x11` and the C switch need not reproduce them, so a caller that consumed flags after this call would be unverified. No caller in this tree does, and the harness does not compare flags anywhere, so the record is defensible — but the limitation is inherent to the evidence model, not dissolved by this function's shape.",
     "The jump-table bytes were read from the image (the authoritative source per AGENTS.md section 2), not from a runtime trace. A trace would corroborate the image rather than supersede it, so this is a corroboration gap, not an evidence gap."
    ],
-   "notes": "Every claim in the draft held when checked at the address, including the two things that are easy to get wrong from a written note: the selector table is 18 bytes while the dword table has only two entries (a read from the wrong base still yields four plausible opcodes), and the C switch on the unsigned value agrees with `add eax,-3` wrapping for the 32-bit extremes. The activation is legitimate: the rule change strips comments and string literals before the function-pointer scan and is accompanied by a measured activation audit (1694->1695, 45->44), and nothing else in the diff relaxes a check. Self-correction worth recording: my first reproduction of the old scan ran on the whole file and matched 'Expr_IsUnary' in the header comment and the rt_native_method_enter string; the bridge scans the PARSED body with the hook line stripped, where the only remaining hit is 'Expr_Precedence' in the comment \u2014 so the draft's attribution is right and my first measurement was of the wrong text.",
+   "notes": "Every claim in the draft held when checked at the address, including the two things that are easy to get wrong from a written note: the selector table is 18 bytes while the dword table has only two entries (a read from the wrong base still yields four plausible opcodes), and the C switch on the unsigned value agrees with `add eax,-3` wrapping for the 32-bit extremes. The activation is legitimate: the rule change strips comments and string literals before the function-pointer scan and is accompanied by a measured activation audit (1694->1695, 45->44), and nothing else in the diff relaxes a check. Self-correction worth recording: my first reproduction of the old scan ran on the whole file and matched 'Expr_IsUnary' in the header comment and the rt_native_method_enter string; the bridge scans the PARSED body with the hook line stripped, where the only remaining hit is 'Expr_Precedence' in the comment — so the draft's attribution is right and my first measurement was of the wrong text.",
    "observables": [
     "eax vs retail (ret_mask 0xFFFFFFFF) across 68 opcode inputs, covering the four unary opcodes, both edges of the table (0x14 in range, 0x15 out), the underflow range 0..2, and the 32-bit extremes"
    ],
@@ -4547,7 +4547,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_Expr_IsUnary.py::test_Expr_IsUnary",
-   "test_result": "1 passed (68 compared cases) on a from-scratch build of fix/takes-func-ptr-comments at 338754ced, where the native is active for the first time \u2014 the reviewer confirmed `\"Expr_IsUnary\"` in build/gen/src_dispatch.c and 44 takes-func-ptr rejections in build/gen/src_native_rejections.json, matching the audit's 1694->1695 and 45->44. The activation was reproduced at the scan itself, on the PARSED body the bridge actually scans (hook line stripped): the old raw-token scan returns 'Expr_Precedence' from the comment on line 22 and the new one returns None, so the comment alone was what held this native out. Two mutations, mutant text re-read on disk and the native still active in build/gen/src_dispatch.c after each build: dropping `case 0x14:` fails with eax(mask=FFFFFFFF,src=00000000,retail=00000001) \u2014 the in-range upper boundary where retail returns 1 \u2014 and adding `case 0x15:` fails at the out-of-range boundary, where retail returns 0. Both boundaries are therefore pinned by the test, not by the table."
+   "test_result": "1 passed (68 compared cases) on a from-scratch build of fix/takes-func-ptr-comments at 338754ced, where the native is active for the first time — the reviewer confirmed `\"Expr_IsUnary\"` in build/gen/src_dispatch.c and 44 takes-func-ptr rejections in build/gen/src_native_rejections.json, matching the audit's 1694->1695 and 45->44. The activation was reproduced at the scan itself, on the PARSED body the bridge actually scans (hook line stripped): the old raw-token scan returns 'Expr_Precedence' from the comment on line 22 and the new one returns None, so the comment alone was what held this native out. Two mutations, mutant text re-read on disk and the native still active in build/gen/src_dispatch.c after each build: dropping `case 0x14:` fails with eax(mask=FFFFFFFF,src=00000000,retail=00000001) — the in-range upper boundary where retail returns 1 — and adding `case 0x15:` fails at the out-of-range boundary, where retail returns 0. Both boundaries are therefore pinned by the test, not by the table."
   },
   "FadeOut_Shutdown": {
    "accepted": true,
@@ -4558,7 +4558,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4627,7 +4627,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4652,7 +4652,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4677,7 +4677,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -4956,7 +4956,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00485300: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00485300: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -4974,7 +4974,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5181,7 +5181,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5248,7 +5248,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5273,7 +5273,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5298,7 +5298,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5323,7 +5323,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5389,7 +5389,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5460,7 +5460,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5505,7 +5505,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5655,7 +5655,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5704,7 +5704,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5729,7 +5729,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5754,7 +5754,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5779,7 +5779,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5825,7 +5825,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5936,7 +5936,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5961,7 +5961,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -5988,7 +5988,7 @@
     "eax (the matched door task pointer) against retail",
     "the stack frame and callee-saved registers against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00431AC0: `call 0x427820 (HeliDoor_GetType); push eax; mov eax,[esp+8]; mov ecx,[eax+0xe8]; push ecx; call 0x401be0 (Task_FindChild); add esp, 8; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00431AC0: `call 0x427820 (HeliDoor_GetType); push eax; mov eax,[esp+8]; mov ecx,[eax+0xe8]; push ecx; call 0x401be0 (Task_FindChild); add esp, 8; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -6059,7 +6059,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -6147,7 +6147,7 @@
     "eax (the stored slot) against retail",
     "the byte at 0x0053C923 after the call against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450CA0: `mov al, byte [0x0053C923]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C923], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450CA0: `mov al, byte [0x0053C923]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C923], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -6167,7 +6167,7 @@
     "eax (the stored slot) against retail",
     "the byte at 0x0053C924 after the call against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450CC0: `mov al, byte [0x0053C924]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C924], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450CC0: `mov al, byte [0x0053C924]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C924], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -6187,7 +6187,7 @@
     "eax (the stored slot) against retail",
     "the byte at 0x0053C922 after the call against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450C80: `mov al, byte [0x0053C922]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C922], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450C80: `mov al, byte [0x0053C922]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C922], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -6296,7 +6296,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00484D40: call 0x4012a0; add esp, 0xc; mov [eax+0x64], edx; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00484D40: call 0x4012a0; add esp, 0xc; mov [eax+0x64], edx; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -6314,7 +6314,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -6357,7 +6357,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -6969,7 +6969,7 @@
     "eax (the stored slot) against retail",
     "the byte at 0x0053F314 after the call against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00460BF0: `mov al, byte [0x0053F314]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F314], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00460BF0: `mov al, byte [0x0053F314]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F314], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -6989,7 +6989,7 @@
     "eax (the stored slot) against retail",
     "the byte at 0x0053F315 after the call against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00460C10: `mov al, byte [0x0053F315]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F315], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00460C10: `mov al, byte [0x0053F315]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F315], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -7302,7 +7302,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -7329,7 +7329,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004ED5C0: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004ED5C0: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -7428,7 +7428,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -7453,7 +7453,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -7497,7 +7497,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -7522,7 +7522,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -7631,7 +7631,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0CB0: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0CB0: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -7809,7 +7809,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A23E0: call 0x4012a0; add esp, 0xc; ...; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A23E0: call 0x4012a0; add esp, 0xc; ...; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -7847,7 +7847,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8008,7 +8008,7 @@
     "eax (the stream position from Crt_FileTell) against retail, and the stream the callee reads",
     "the stack frame and callee-saved registers against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0050A550: `mov eax,[esp+8]; mov ecx,[eax+0x98]; push ecx; call 0x4a6e17 (Crt_FileTell); add esp, 4; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0050A550: `mov eax,[esp+8]; mov ecx,[eax+0x98]; push ecx; call 0x4a6e17 (Crt_FileTell); add esp, 4; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -8068,7 +8068,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E0930: call 0x4012a0; add esp, 0xc; mov [eax+0x20], owner; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E0930: call 0x4012a0; add esp, 0xc; mov [eax+0x20], owner; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -8109,7 +8109,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00421730: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00421730: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -8127,7 +8127,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8152,7 +8152,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8177,7 +8177,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8204,7 +8204,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00505600: call 0x4012a0; add esp, 0xc; ...; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00505600: call 0x4012a0; add esp, 0xc; ...; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -8243,7 +8243,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8268,7 +8268,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8526,7 +8526,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8572,7 +8572,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8597,7 +8597,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8624,7 +8624,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00424B60: push menu; call 0x424850 (MenuWindow_GetType); push eax; push parent; call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00424B60: push menu; call 0x424850 (MenuWindow_GetType); push eax; push parent; call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -8665,7 +8665,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8690,7 +8690,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8715,7 +8715,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8740,7 +8740,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8842,7 +8842,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -8886,7 +8886,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -9036,7 +9036,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -9102,7 +9102,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -9218,7 +9218,7 @@
     "the allocated block's fields against retail",
     "the block header at +0..+8 against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1950: call 0x4b0c60 (Mem_Alloc); add esp, 8; mov [eax+4], esi; mov [eax], 0; lea ecx, [eax+0xc]; mov [eax+8], ecx; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned NULL.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1950: call 0x4b0c60 (Mem_Alloc); add esp, 8; mov [eax+4], esi; mov [eax], 0; lea ecx, [eax+0xc]; mov [eax+8], ecx; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned NULL.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -9255,7 +9255,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -9316,7 +9316,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_Path_GetDir.py::test_Path_GetDir_returns_the_destination_and_cuts_after_the_separator",
-   "test_result": "8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (terminate one byte AFTER the last separator, the mistake the lane first made): red on the separator case only \u2014 mem@02000018(src=5C316C65,retail=00316C65), i.e. the mutant kept '\\' where retail has NUL. Mutation C (drop the no-separator terminator at out[0]): red on the no-separator case only \u2014 mem@02000010(src=69616C70,retail=69616C00). Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. "
+   "test_result": "8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (terminate one byte AFTER the last separator, the mistake the lane first made): red on the separator case only — mem@02000018(src=5C316C65,retail=00316C65), i.e. the mutant kept '\\' where retail has NUL. Mutation C (drop the no-separator terminator at out[0]): red on the no-separator case only — mem@02000010(src=69616C70,retail=69616C00). Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. "
   },
   "PatrolRoute_Next": {
    "accepted": true,
@@ -9349,7 +9349,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -9374,7 +9374,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -9399,7 +9399,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -9445,7 +9445,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -9509,7 +9509,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the seeded globals, the callee state each one names and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the seeded globals, the callee state each one names and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -9568,7 +9568,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_QCube_AddCallback.py::test_QCube_AddCallback_returns_the_slot_it_fills",
-   "test_result": "8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the callback argument): both cases red \u2014 eax(src=004D2B11,retail=00A4EEB8) and eax(src=004D2B11,retail=00A4EEA8). Equivalence claim tested: mutation C (return globalData_00a538e4, the global the body has just written) stays GREEN on both cases, and that is genuinely equivalent rather than a fixture gap \u2014 the body writes the slot address into that global and never rewrites it, so the returned value is byte-identical to eax; passes A and B show the same fixture rejects 0 and the callback."
+   "test_result": "8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the callback argument): both cases red — eax(src=004D2B11,retail=00A4EEB8) and eax(src=004D2B11,retail=00A4EEA8). Equivalence claim tested: mutation C (return globalData_00a538e4, the global the body has just written) stays GREEN on both cases, and that is genuinely equivalent rather than a fixture gap — the body writes the slot address into that global and never rewrites it, so the returned value is byte-identical to eax; passes A and B show the same fixture rejects 0 and the callback."
   },
   "QCube_RunCallbacks": {
    "accepted": true,
@@ -9635,7 +9635,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_QObj_SetRenderData.py::test_QObj_SetRenderData_stores_and_returns_the_data",
-   "test_result": "8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (store at object+0x44 instead of +0x48): red on both cases, and the detail is the memory, not the return \u2014 mem@02000054(src=03000010,retail=00000000), i.e. retail's +0x48 slot stayed zero while the mutant wrote four bytes early. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. "
+   "test_result": "8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (store at object+0x44 instead of +0x48): red on both cases, and the detail is the memory, not the return — mem@02000054(src=03000010,retail=00000000), i.e. retail's +0x48 slot stayed zero while the mutant wrote four bytes early. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. "
   },
   "QTaskList_Remove": {
    "accepted": true,
@@ -9761,7 +9761,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -9819,7 +9819,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_RainDynCubeObj_SetCallback.py::test_RainDynCubeObj_SetCallback_returns_and_stores_the_callback",
-   "test_result": "8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (the global store dropped, return kept): red on both cases through memory \u2014 mem@00A76CC4(src=00000000,retail=004F80E1) and (retail=004F80F2) \u2014 while eax matched. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. "
+   "test_result": "8 passed for the group at head 9f5f46cac (2 cases here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (the global store dropped, return kept): red on both cases through memory — mem@00A76CC4(src=00000000,retail=004F80E1) and (retail=004F80F2) — while eax matched. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. "
   },
   "RainDynCubeObj_Shutdown": {
    "accepted": true,
@@ -9830,7 +9830,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -9855,7 +9855,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -9978,7 +9978,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_RenderMode_SetMethod.py::test_RenderMode_SetMethod_returns_the_word_index_it_stores",
-   "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return the tablet ADDRESS instead of the index): both red \u2014 eax(src=00A954C0,retail=00000107) and eax(src=00A952C8,retail=00000089). Mutation C (the 65-versus-130 slip, `return method + 65*mode`): both red \u2014 eax(src=00000085,retail=00000107). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) "
+   "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return the tablet ADDRESS instead of the index): both red — eax(src=00A954C0,retail=00000107) and eax(src=00A952C8,retail=00000089). Mutation C (the 65-versus-130 slip, `return method + 65*mode`): both red — eax(src=00000085,retail=00000107). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) "
   },
   "Resource_Find": {
    "accepted": true,
@@ -9991,7 +9991,7 @@
     "eax (the loaded-resource flag from Resource_IsLoaded) against retail",
     "the stack frame and callee-saved registers against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B64E0: `mov eax,[esp+4]; push 0; push eax; call 0x4b5b90 (Resource_IsLoaded); add esp, 8; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B64E0: `mov eax,[esp+4]; push 0; push eax; call 0x4b5b90 (Resource_IsLoaded); add esp, 8; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -10069,7 +10069,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10115,7 +10115,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10220,7 +10220,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10266,7 +10266,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10312,7 +10312,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E7580: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E7580: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -10330,7 +10330,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the seeded globals, the callee state each one names and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the seeded globals, the callee state each one names and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10357,7 +10357,7 @@
     "eax (the looked-up symbol pointer from SymbolTable_Lookup) against retail, and the out slot the lookup wrote",
     "the stack frame and callee-saved registers against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BAB80: `mov eax, [esp+4]; mov ecx, [esp+8]; mov edx, [0xa43e88]; push eax; push ecx; push edx; call 0x4c0620; add esp, 0xc; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BAB80: `mov eax, [esp+4]; mov ecx, [esp+8]; mov edx, [0xa43e88]; push eax; push ecx; push edx; call 0x4c0620; add esp, 0xc; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -10491,7 +10491,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10536,7 +10536,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10585,7 +10585,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10610,7 +10610,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10677,7 +10677,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10702,7 +10702,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10727,7 +10727,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10773,7 +10773,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10840,7 +10840,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -10970,7 +10970,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -11331,7 +11331,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -11478,7 +11478,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -11713,7 +11713,7 @@
     "the allocated block's fields against retail",
     "the block header at +0..+8 against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B7330: call 0x4b0c60 (Mem_Alloc); add esp, 8; mov [eax+4], esi; mov [eax], 0; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned NULL.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B7330: call 0x4b0c60 (Mem_Alloc); add esp, 8; mov [eax+4], esi; mov [eax], 0; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned NULL.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -11875,7 +11875,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004EBBA0: call 0x4012a0; add esp, 0xc; ...; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004EBBA0: call 0x4012a0; add esp, 0xc; ...; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -11893,7 +11893,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -12113,7 +12113,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -12222,7 +12222,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -12247,7 +12247,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -12296,7 +12296,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -12379,7 +12379,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -12468,7 +12468,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -12514,7 +12514,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the seeded globals, the callee state each one names and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the seeded globals, the callee state each one names and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -12583,7 +12583,7 @@
     "the allocated block's fields against retail",
     "the task type recorded at +0x1C against retail"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00487160: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00487160: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-24",
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
@@ -12683,7 +12683,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_SubLevel_Create.py::test_SubLevel_Create_clears_the_flag_and_returns_the_pointer",
-   "test_result": "8 passed for the group at head 9f5f46cac (1 case here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (dword store instead of byte): red, and again through memory \u2014 mem@02000030(src=00000000,retail=11223300): the mutant wiped the neighbouring bytes that retail leaves at 0x33 0x22 0x11. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. "
+   "test_result": "8 passed for the group at head 9f5f46cac (1 case here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (dword store instead of byte): red, and again through memory — mem@02000030(src=00000000,retail=11223300): the mutant wiped the neighbouring bytes that retail leaves at 0x33 0x22 0x11. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. "
   },
   "Switch_AddSymbols": {
    "accepted": true,
@@ -12714,7 +12714,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -12739,7 +12739,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -12785,7 +12785,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -12842,7 +12842,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_TaskEvent_Free.py::test_TaskEvent_Free_returns_three_times_the_masked_index",
-   "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (drop the mask, `return 3u * index;`): the 0x1FF case is red \u2014 eax(src=000005FD,retail=000002FD) \u2014 while the low-index case stays green, which is the correct value there and is why the masked case exists. Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) "
+   "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (drop the mask, `return 3u * index;`): the 0x1FF case is red — eax(src=000005FD,retail=000002FD) — while the low-index case stays green, which is the correct value there and is why the masked case exists. Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) "
   },
   "TaskEvent_Free2": {
    "accepted": true,
@@ -12851,7 +12851,7 @@
     "EFLAGS are not compared by the harness; the wrapper has no flag-dependent observable and the callee's flags are not propagated.",
     "x87 state is not applicable: no floating-point instruction in the wrapper or the callee."
    ],
-   "notes": "The record is independent of TaskEvent_Free's: different address (0x004018E0 vs 0x004018C0), different test file and node, and this entry names its own disassembly. Mutations A and B are the pair that matters here \u2014 A is invisible to memory and B is invisible to eax, so neither alone would prove the fixture. A test run was also seen skipping three cases with `Built igi1 binary not found` while the from-scratch build was still running; the skip was not read as a verdict and the suite was re-run after BUILD_EXIT=0.",
+   "notes": "The record is independent of TaskEvent_Free's: different address (0x004018E0 vs 0x004018C0), different test file and node, and this entry names its own disassembly. Mutations A and B are the pair that matters here — A is invisible to memory and B is invisible to eax, so neither alone would prove the fixture. A test run was also seen skipping three cases with `Built igi1 binary not found` while the from-scratch build was still running; the skip was not read as a verdict and the suite was re-run after BUILD_EXIT=0.",
    "observables": [
     "eax vs retail (ret_mask 0xFFFFFFFF)",
     "guest memory write of the used byte at 0x54F930 + 6*(index & 0xff) + 2 vs retail"
@@ -12865,7 +12865,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_TaskEvent_Free2.py::test_TaskEvent_Free2_returns_the_callee_result_not_its_argument",
-   "test_result": "3 passed at head 95c20cf2b. Mutation A, the effect mutation the defect class hides behind (call the callee, then `return index`): all 3 cases red on eax ALONE \u2014 writes=0 and no memory difference in the detail, eax(src=00000105,retail=0000000F) and eax(src=000000FF,retail=000002FD) \u2014 because the callee still ran and still cleared its slot, so every memory assertion passes and only the return comparison catches it. Mutation B (inline 3*(index&0xff) and skip the call): the mirror image, eax identical and memory different \u2014 mem@0054F950(src=BBAA7F01,retail=BBAA7F00) \u2014 so the fixture pins the callee's execution as well as the return. Mutation C (call the callee, `return 0`): 3 red. Activation check after every build: present in build/gen/src_dispatch.c, source_file absent from build/gen/src_native_rejections.json, failure detail carrying the mutant's own value."
+   "test_result": "3 passed at head 95c20cf2b. Mutation A, the effect mutation the defect class hides behind (call the callee, then `return index`): all 3 cases red on eax ALONE — writes=0 and no memory difference in the detail, eax(src=00000105,retail=0000000F) and eax(src=000000FF,retail=000002FD) — because the callee still ran and still cleared its slot, so every memory assertion passes and only the return comparison catches it. Mutation B (inline 3*(index&0xff) and skip the call): the mirror image, eax identical and memory different — mem@0054F950(src=BBAA7F01,retail=BBAA7F00) — so the fixture pins the callee's execution as well as the return. Mutation C (call the callee, `return 0`): 3 red. Activation check after every build: present in build/gen/src_dispatch.c, source_file absent from build/gen/src_native_rejections.json, failure detail carrying the mutant's own value."
   },
   "TaskEvent_Set": {
    "accepted": true,
@@ -13034,7 +13034,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_Task_ClearPair.py::test_Task_ClearPair_clears_both_and_returns_the_first_pointer",
-   "test_result": "8 passed for the group at head 9f5f46cac (1 case here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (drop the second clear): red on the memory \u2014 mem@02000030(src=22222222,retail=00000000) \u2014 while eax still matched, which is exactly the signature of a missing store rather than a wrong return. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. "
+   "test_result": "8 passed for the group at head 9f5f46cac (1 case here). Mutation A (return 0 on every exit, stores untouched, mutant text re-read from src after `cmake --build`): all 8 group cases went red. Mutation B (drop the second clear): red on the memory — mem@02000030(src=22222222,retail=00000000) — while eax still matched, which is exactly the signature of a missing store rather than a wrong return. Activation check after every mutation build, read from the bridge's records (function present in build/gen/src_dispatch.c, its source_file absent from build/gen/src_native_rejections.json): all five are active, and each failure detail carries the mutant's own value. One pass-B build failed on an undeclared global, and that run's results were discarded rather than read, because a failed build re-runs the previous binary. "
   },
   "Task_DeclareParameters": {
    "accepted": true,
@@ -13124,7 +13124,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -13173,7 +13173,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -13198,7 +13198,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -13243,7 +13243,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -13327,7 +13327,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -13474,7 +13474,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -13574,7 +13574,7 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_Viewport_AddCallback.py::test_Viewport_AddCallback_returns_the_callback_argument",
-   "test_result": "8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (found path returns the slot address instead of the callback, full path returns 0): both cases red \u2014 eax(src=00A5EBE8,retail=004E8211) and eax(src=00000000,retail=00A5EC1C). Mutation C (found path returns the table base 0xA5EBE0): red \u2014 eax(src=00A5EBE0,retail=004E8211)."
+   "test_result": "8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (found path returns the slot address instead of the callback, full path returns 0): both cases red — eax(src=00A5EBE8,retail=004E8211) and eax(src=00000000,retail=00A5EC1C). Mutation C (found path returns the table base 0xA5EBE0): red — eax(src=00A5EBE0,retail=004E8211)."
   },
   "Viewport_GetRect": {
    "accepted": true,
@@ -13691,7 +13691,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the seeded globals, the callee state each one names and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the seeded globals, the callee state each one names and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -13873,7 +13873,7 @@
    ],
    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
    "observables": [
-    "the watched windows \u2014 the task-type table entries, the task-event slots, the seeded globals and the freed Mem block \u2014 byte for byte versus retail",
+    "the watched windows — the task-type table entries, the task-event slots, the seeded globals and the freed Mem block — byte for byte versus retail",
     "the faked crt_free call log versus retail",
     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
     "eflags after the call (not compared by the harness)"
@@ -14246,6 +14246,99 @@
    "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane"
+  },
+  "Gun_CollFilter": {
+   "test_node": "tests/native/test_Gun_CollFilter.py::test_Gun_CollFilter",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0047A8E0: 47a8e0: push esi; 47a8e1: mov esi, dword ptr [esp + 8]; 47a8e5: push edi; 47a8e6: mov edi, dword ptr [esp + 0x10]; 47a8ea: mov eax, dword ptr [edi + 8]; 47a8ed: cmp eax, esi; 47a8ef: je 0x47a935; 47a8f1: mov ecx, dword ptr [esi + 0x14]; 47a8f4: cmp eax, ecx; 47a8f6: je 0x47a935; 47a8f8: mov eax, dword ptr [edi + 0xc]; 47a8fb: cmp eax, esi; 47a8fd: je 0x47a935; 47a8ff: cmp eax, ecx; 47a901: je 0x47a935; 47a903: test ecx, ecx; 47a905: je 0x47a92f; 47a907: call 0x4d9fa0; 47a90c: push eax; 47a90d: mov eax, dword ptr [esi + 0x14]; 47a910: mov cx, word ptr [eax + 0x1c]; 47a914: push ecx; 47a915: call 0x401cf0; 47a91a: add esp, 8; 47a91d: test al, al; 47a91f: je 0x47a92f; 47a921: mov edx, dword ptr [esi + 0x14]; 47a924: mov eax, dword ptr [edi + 8]; 47a927: cmp eax, dword ptr [edx + 0x130]; 47a92d: je 0x47a935; 47a92f: mov byte ptr [edi], 1; 47a932: pop edi; 47a933: pop esi; 47a934: ret . The decompiled argument was a union of the pseudo high half (extraOutVar) with the low word of a global, wrapped in a (uint16_t) cast; the disassembly loads the word directly (mov cx, word ptr ...) and the cast discards the high half, so the argument is the low word of the global.",
+   "fixture_provenance": "tests/native/test_Gun_CollFilter.py lays out the gun, message and magic object in guest memory (message ids at +8/+0xC, the magic object pointer at gun+0x14, its int16 type at +0x1C and its id at +0x130), seeds the task-type parent chain and the MagicObj type global, and covers every branch against US retail through igi1 DIFF + Unicorn, comparing the message flag byte and the layout.",
+   "observables": [
+    "the watched/allocated windows — the seeded tables, the message flag byte and the layout — byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "each callee updates the module state it owns; the differential compares the resulting memory"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+   "reviewed_at": "2026-12-24"
+  },
+  "SplineObj_GetWaypointCount": {
+   "test_node": "tests/native/test_SplineObj_GetWaypointCount.py::test_SplineObj_GetWaypointCount",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00502130: 502130: mov eax, dword ptr [esp + 4]; 502134: push esi; 502135: push eax; 502136: call 0x4f1030; 50213b: add esp, 4; 50213e: xor esi, esi; 502140: test eax, eax; 502142: jne 0x502146; 502144: pop esi; 502145: ret . The decompiled argument was a union of the pseudo high half (extraOutVar) with the low word of a global, wrapped in a (uint16_t) cast; the disassembly loads the word directly (mov cx, word ptr ...) and the cast discards the high half, so the argument is the low word of the global.",
+   "fixture_provenance": "tests/native/test_SplineObj_GetWaypointCount.py seeds a real task table entry and a child node chain (next pointer at node+0, int16 type at node+0x1C) and sweeps the type-id global over matching, mixed, zero and single-node chains against US retail through igi1 DIFF + Unicorn, comparing eax and the seeded tables.",
+   "observables": [
+    "the watched/allocated windows — the seeded tables, the message flag byte and the layout — byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "each callee updates the module state it owns; the differential compares the resulting memory"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+   "reviewed_at": "2026-12-24"
+  },
+  "Mem_PushMode": {
+   "reviewer": "Particle-1 (Capy narrow-stack-param lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "1e2c81a2f",
+   "reviewed_at": "2026-12-24",
+   "test_node": "tests/native/test_Mem_PushMode.py::test_Mem_PushMode_saves_the_mode_byte_and_returns_the_new_index",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The handler reads the current mode byte at 0x009422FD, decrements the mode stack index at 0x00A960E0, stores the previous byte at 0x009422E8+index, writes the new mode byte and returns the index. 004b0d60 mov eax, dword ptr [0xa960e0]; 004b0d65 mov cl, byte ptr [0x9422fd]; 004b0d6b mov dl, byte ptr [esp + 4]; 004b0d6f dec eax; 004b0d70 mov dword ptr [0xa960e0], eax; 004b0d75 mov byte ptr [0x9422fd], dl; 004b0d7b mov byte ptr [eax + 0x9422e8], cl; 004b0d81 ret",
+   "fixture_provenance": "tests/native/test_Mem_PushMode.py seeds the mode byte at 0x009422FD with 0x11 and the stack index at 0x00A960E0 with 5, passes 0x22 as the (one-byte) argument, and watches the mode byte, the index and the stack slot at 0x009422E8+4. The argument is one byte in retail: 0x004B0D6B reads it with `mov dl, byte ptr [esp + 4]`.",
+   "observables": [
+    "eax (the decremented stack index) versus retail",
+    "the mode byte at 0x009422FD, the index at 0x00A960E0 and the saved byte at 0x009422E8+4 versus retail"
+   ],
+   "side_effects": [
+    "no calls; the only writes are the three globals named above"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "One seed (index 5) is exercised; the stack-wrap and index-0 boundaries are not."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "App_SetErrorHandlers": {
+   "test_node": "tests/native/test_App_SetErrorHandlers.py::test_App_SetErrorHandlers_installs_the_four_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00498900: 68 30 89 49 00 push 0x00498930; call 0x004AF8A0 (Error_SetExitHandler); 68 D0 88 49 00 push 0x004988D0; call 0x004AF860 (Error_SetHandler); push 0x004988D0; call 0x004AF880 (Warning_SetHandler); push 0x004988D0; call 0x004AF890 (Error_SetMessageBoxHandler); add esp,0x10; ret.",
+   "fixture_provenance": "tests/native/test_App_SetErrorHandlers.py seeds the 0x20-byte handler block at 0x0093625C with 0xAA and watches the whole block, so a wrong handler value or a wide store into a neighbouring slot fails. Its three callees were also fixed to store 32 bits: they used to write an 8-byte CodePointer, zeroing the exit handler at 0x0093626C when Error_SetHandler ran.",
+   "observables": [
+    "handler words 0x0093625C..0x0093627C versus retail",
+    "the exit/error/warning/message-box handlers after all four calls"
+   ],
+   "side_effects": "calls the four handler setters, which store the guest code pointers at 0x0093626C, 0x00936268, 0x00936274 and 0x0093625C",
+   "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the second handler given the wrong callback and the Warning_SetHandler call dropped, both as DiffResult comparisons.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the analyzer entry-recovery leftovers: the bare callback names were refused at takes-func-ptr and now go through igi_guest_function(); the callees Error_SetHandler, Error_SetExitHandler and Warning_SetHandler were storing an 8-byte CodePointer into a 4-byte slot and now store 32 bits.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24",
+   "status": "VERIFIED"
   }
  },
  "reviewed_at": "2026-12-23",
