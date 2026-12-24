@@ -17,10 +17,11 @@
 
 void AITarget_Free(AITarget * aiTarget)
 {
+  rt_native_method_enter(0x004511D0u, "AITarget_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiTarget)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((aiTarget)))));
-  TaskRef_Remove((Task **)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((task + 0xc))))));
+  TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0xc)))))))));
   *((uint8_t *)igi_ptr((uintptr_t)((task + 8)))) = 0;
-  List_Remove((Node *)(uintptr_t)(task));
+  List_Remove(((Node *)igi_ptr((uintptr_t)((task)))));
   return;
 
 }
