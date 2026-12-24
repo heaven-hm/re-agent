@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 747 |
-| - oracle bucket | 747 |
+| VERIFIED (total) | 750 |
+| - oracle bucket | 750 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 747 |
+| VERIFIED | 750 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9040,6 +9040,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: A chain that ends at a node with a zero first word rather than a zero next pointer is not seeded separately.
 - Notes: Each guest pointer level is translated through igi_ptr; the path argument's guest address is recovered with igi_guest_addr before the offset arithmetic.
 
+### `TransContext_SetUnk5C` @ `0x00497E60`
+
+- Source: `src/render/TransContext_SetUnk5C.c`
+- Test: `tests/native/test_TransContext_SetUnk5C.py::test_TransContext_SetUnk5C`
+- Oracle provenance: US retail 0x00497E60: `fld dword ptr [esp+8]` / `mov eax, dword ptr [esp+4]` / `fstp dword ptr [eax+0x5c]` / `ret`. The float argument is loaded onto the x87 stack and stored back as a 32-bit float, so the bit pattern is copied unchanged.
+- Fixture provenance: Five cases pass the context pointer 0x00B00000 and bit patterns 0x3F800000, 0xBF000000, 0x7FC00000, 0x00000000 and 0x7F800001; sentinel dwords at +0x58 and +0x60 and 0xFFFFFFFF at +0x5c are seeded so a wrong offset or a numeric (non-bit) conversion shows.
+- Observables compared: dword at ctx+0x5c equals the argument bit pattern, sentinel dwords at +0x58 and +0x60 untouched, eax/esp/x87 top and control word versus retail
+- Side effects: s, t, o, r, e, s,  , t, h, e,  , 3, 2, -, b, i, t,  , f, l, o, a, t,  , p, a, t, t, e, r, n,  , a, t,  , c, t, x, +, 0, x, 5, c
+- Test result: 5 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: A synthetic 0x80-byte context; no caller-side effect is exercised.
+- Notes: The decompiled body cast the float to uint32_t numerically; retail is an x87 copy (fld m32 / fstp m32), so the parameter is now uint32_t value_bits and stored unchanged.
+
+### `LineFilter_SetLevel` @ `0x004A4FF0`
+
+- Source: `src/misc/LineFilter_SetLevel.c`
+- Test: `tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel`
+- Oracle provenance: US retail 0x004A4FF0: `fld dword ptr [esp+8]` / `mov eax, dword ptr [esp+4]` / `fstp dword ptr [eax+0x30]` / `ret`.
+- Fixture provenance: Five cases pass the task pointer 0x00B00000 and bit patterns 0x3F800000, 0xBF000000, 0x7FC00000, 0x00000000 and 0x7F800001; sentinel dwords at +0x2c and +0x34 and 0xFFFFFFFF at +0x30 are seeded.
+- Observables compared: dword at task+0x30 equals the argument bit pattern, sentinel dwords at +0x2c and +0x34 untouched, eax/esp/x87 top and control word versus retail
+- Side effects: s, t, o, r, e, s,  , t, h, e,  , 3, 2, -, b, i, t,  , f, l, o, a, t,  , p, a, t, t, e, r, n,  , a, t,  , t, a, s, k, +, 0, x, 3, 0
+- Test result: 5 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: A synthetic 0x40-byte task block; no caller-side effect is exercised.
+- Notes: Same x87 copy shape as TransContext_SetUnk5C; the parameter is uint32_t level_bits stored unchanged.
+
+### `BoneObj_SetFrameRate` @ `0x004D2D30`
+
+- Source: `src/anim/BoneObj_SetFrameRate.c`
+- Test: `tests/native/test_BoneObj_SetFrameRate.py::test_BoneObj_SetFrameRate`
+- Oracle provenance: US retail 0x004D2D30: `fld dword ptr [0x534b14]` (4800.0) / `fdiv dword ptr [esp+4]` / `fstp dword ptr [0xa54658]` / `ret`.
+- Fixture provenance: Six cases pass frame-rate bit patterns 0x41700000 (15), 0x45960000 (4800), 0x41200000 (10), 0xBF800000 (-1), 0x00000000 (0) and 0x7FC00000 (NaN) into the global 0x00A54658, which is seeded with 0x11223344 first.
+- Observables compared: global dword at 0x00A54658 equals retail after the divide, x87 top and control word versus retail
+- Side effects: w, r, i, t, e, s,  , 4, 8, 0, 0, ., 0,  , /,  , r, a, t, e,  , i, n, t, o,  , 0, x, 0, 0, A, 5, 4, 6, 5, 8
+- Test result: 6 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: The 4800.0 constant at 0x534b14 is read from the image; the divide is done in IEEE double then rounded to float.
+- Notes: The decompiled body used a double division with a float parameter; retail is fld/fdiv/fstp on 32-bit floats, so the parameter is uint32_t rate_bits and the body divides through igi_bits_float/igi_float_bits.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9142,7 +9178,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2150 retail-evidenced functions; only the entries
+1. Manually inspect the 2153 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
