@@ -5027,6 +5027,26 @@
    "test_node": "tests/native/test_FadeOut_Shutdown.py::test_FadeOut_Shutdown",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "File_CompareTime": {
+   "accepted": true,
+   "fixture_provenance": "Driven through Resource_CompareTime (0x004B6490): the fixture seeds two FILETIME records and the oracle ImportStub answers CompareFileTime.",
+   "limitations": [
+    "File_CompareTime is not an active dispatch entry, so the test calls the caller Resource_CompareTime; eax and the windows are compared."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). Same dropped-result defect as the caller.",
+   "observables": [
+    "eax (the CompareFileTime sign) through the caller against retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005098F0: push the two pointers; call dword [0x0053313C] (CompareFileTime); ret",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24T17:45:00Z",
+   "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
+   "side_effects": "none beyond the FILETIME comparison result",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_File_CompareTime.py::test_File_CompareTime_through_its_caller",
+   "test_result": "passed"
+  },
   "File_FindLoaded": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_File_FindLoaded.py allocates four 0x40-byte guest nodes through the harness allocator, writes each node's successor at +0x00 and its payload at +0x18, writes 0xDEADBEEF at +0x1C so a wrong-offset read cannot accidentally match, and points the 0x00943970 global at the head. Payloads are 0xAAAA0000, 0x11223344, 0x55667788, 0x99AABBCC and the two parametrised cases search payloads[1] and payloads[2], whose nodes are 0x02000060 and 0x020000B0 on this build; each matched node keeps a successor behind it, because a tail-node match is unreachable. The same guest memory is seen by the retail x86 in the oracle and by the C11 body, and the watch is the 4-byte head global.",
@@ -11153,6 +11173,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_RenderMode_SetMethod.py::test_RenderMode_SetMethod_returns_the_word_index_it_stores",
    "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return the tablet ADDRESS instead of the index): both red \u2014 eax(src=00A954C0,retail=00000107) and eax(src=00A952C8,retail=00000089). Mutation C (the 65-versus-130 slip, `return method + 65*mode`): both red \u2014 eax(src=00000085,retail=00000107). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) "
+  },
+  "Resource_CompareTime": {
+   "accepted": true,
+   "fixture_provenance": "mem seeds two 8-byte FILETIME records at 0x00B00000/0x00B00100 (less, equal, greater) and the oracle ImportStub at IAT slot 0x0053313C answers CompareFileTime with the real 64-bit comparison.",
+   "limitations": [
+    "File_CompareTime is the C11 callee on our side and is not an active dispatch entry, so it is verified through this caller."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). Body returned the callee result instead of dropping it.",
+   "observables": [
+    "eax (File_CompareTime's sign) against retail",
+    "the FILETIME windows against retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B6490: mov eax,[esp+8]; mov ecx,[esp+4]; push eax; push ecx; call 0x5098F0 (File_CompareTime); add esp,8; ret",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24T17:45:00Z",
+   "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)",
+   "side_effects": "none beyond the FILETIME comparison result",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_Resource_CompareTime.py::test_Resource_CompareTime_returns_the_comparison",
+   "test_result": "passed"
   },
   "Resource_Find": {
    "accepted": true,
