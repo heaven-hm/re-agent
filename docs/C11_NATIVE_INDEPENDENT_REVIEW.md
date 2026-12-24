@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 708 |
-| - oracle bucket | 708 |
+| VERIFIED (total) | 709 |
+| - oracle bucket | 709 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 708 |
+| VERIFIED | 709 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8572,6 +8572,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body.
 - Notes: Self-review by the implementing lane (Captain ruling 2026-12-24).
 
+### `Lzss_AddString` @ `0x00530630`
+
+- Source: `src/lzss/Lzss_AddString.c`
+- Test: `tests/native/test_Lzss_AddString.py::test_Lzss_AddString_inserts_the_node_on_the_left_link`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00530630: it reads the node index with `mov ax, word [esp+0xc]`, compares the string at the tree root (word at tree+0x3004) against the string at the node through the 0x800-byte window, walks one 6-byte node link per mismatch and inserts the node where the link is null. The bridge had refused the body at narrow-stack-param; the narrow read is now recorded in tools/narrow_param_verified.txt and the two window reads go through igi_ptr so the C11 side indexes the guest window rather than a host address.
+- Fixture provenance: The fixture seeds the LZSS tree in the first argument buffer: root index 1 at tree+0x3004, an empty node 1, and a window whose byte 1 is 'A' and byte 2 is 'B', so the root and node strings differ on the first byte. The second case passes node index 0 for the retail short-circuit.
+- Observables compared: eax (the running match length) against retail, the tree links after the call: node 1's left link, the inserted node's parent, the whole tree buffer and the window byte for byte
+- Side effects: writes the tree links in the first argument buffer and nothing else
+- Test result: Both dedicated differential cases pass against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same cases rides with the activation.
+- Limitations: The fixture stops at the first mismatching byte; the 0x82-byte full match path into Lzss_ReplaceNode is not exercised by these cases.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8674,7 +8686,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2111 retail-evidenced functions; only the entries
+1. Manually inspect the 2112 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
