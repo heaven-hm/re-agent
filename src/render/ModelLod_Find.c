@@ -17,52 +17,31 @@
 
 ModelLod * ModelLod_Find(const char * text)
 {
-  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(text));
-  uint8_t byteValue1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
-  uint32_t * uintPtr4;
-  uint8_t * bytePtr5;
-  int32_t intValue6;
-  uint8_t * bytePtr7;
-  bool byteValue8;
+  rt_native_method_enter(0x004CEE30u, "ModelLod_Find", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  const char * search_name = (const char *)igi_ptr((uintptr_t)(text));
+  uint32_t root_address = *((uint32_t *)igi_ptr((uintptr_t)(0x00A4EC60u)));
+  uint32_t entry_address = *((uint32_t *)igi_ptr((uintptr_t)(root_address)));
 
-  uintPtr4 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a4ec60));
-  uintPtr3 = globalData_00a4ec60;
-  do {
-    uintPtr2 = uintPtr4;
-    if (uintPtr2 == (uint32_t *)0x0) {
-      return (ModelLod *)((uint32_t *)0x0);
-    }
-    uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)(uintPtr3[10])));
-    for (uintPtr3 = *((uint32_t **)igi_ptr((uintptr_t)(uintPtr3[10]))); uintPtr3 != (uint32_t *)0x0;
-        uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr3)))) {
-      bytePtr7 = ((uint8_t *)igi_ptr((uintptr_t)(uintPtr4[2])));
-      bytePtr5 = name;
-      do {
-        byteValue1 = *bytePtr5;
-        byteValue8 = byteValue1 < *bytePtr7;
-        if (byteValue1 != *bytePtr7) {
-label_004cee74:
-          intValue6 = (1 - (uint32_t)byteValue8) - (uint32_t)(byteValue8 != 0);
-          goto label_004cee79;
-        }
-        if (byteValue1 == 0) break;
-        byteValue1 = bytePtr5[1];
-        byteValue8 = byteValue1 < bytePtr7[1];
-        if (byteValue1 != bytePtr7[1]) goto label_004cee74;
-        bytePtr5 = bytePtr5 + 2;
-        bytePtr7 = bytePtr7 + 2;
-      } while (byteValue1 != 0);
-      intValue6 = 0;
-label_004cee79:
-      if (intValue6 == 0) {
-        return (ModelLod *)(uintPtr4);
+  while (entry_address != 0) {
+    uint32_t chain_address = *((uint32_t *)igi_ptr((uintptr_t)(root_address + 0x28)));
+    uint32_t next_address = *((uint32_t *)igi_ptr((uintptr_t)(chain_address)));
+    uint32_t node_address = chain_address;
+    while (next_address != 0) {
+      uint32_t node_name_address = *((uint32_t *)igi_ptr((uintptr_t)(node_address + 8)));
+      const char * node_name = (const char *)igi_ptr((uintptr_t)(node_name_address));
+      const char * probe = search_name;
+      const char * candidate = node_name;
+      while (*probe == *candidate && *probe != '\0') {
+        probe = probe + 1;
+        candidate = candidate + 1;
       }
-      uintPtr4 = uintPtr3;
+      if (*probe == *candidate) {
+        return (ModelLod *)igi_ptr((uintptr_t)(node_address));
+      }
+      node_address = next_address;
+      next_address = *((uint32_t *)igi_ptr((uintptr_t)(node_address)));
     }
-    uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
-    uintPtr3 = uintPtr2;
-  } while( true );
-
+    entry_address = *((uint32_t *)igi_ptr((uintptr_t)(entry_address)));
+  }
+  return (ModelLod *)0;
 }
