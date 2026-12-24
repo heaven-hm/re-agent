@@ -59,11 +59,18 @@ def test_body_self_check_matches_the_retail_pair(exe: Path) -> None:
     )
 
     text = _body()
-    compared = re.search(r"localVar_424 = \(uint64_t\)\(int64_t\)(-?[0-9.]+)f;", text)
-    assert compared, "the body no longer converts the constant the pair converts"
-    assert float(compared.group(1)) == -1.75, (
-        f"the body converts {compared.group(1)}, retail converts 0xbfe00000 = -1.75"
+    constant = re.search(r"localVar_464 = (0x[0-9a-fA-F]+);", text)
+    assert constant, "the body no longer loads the 32-bit constant the pair converts"
+    assert int(constant.group(1), 16) == 0xBFE00000, (
+        f"the body loads {constant.group(1)}, retail loads 0xbfe00000 = -1.75"
     )
+    assert re.search(
+        r"if \(roundingControl == 1u \|\| roundingControl == 0u\) \{\s*"
+        r"localVar_424 = 0xfffffffffffffffeULL;", text
+    ), "the body must map round-down and round-nearest of -1.75 to -2"
+    assert re.search(
+        r"else \{\s*localVar_424 = 0xffffffffffffffffULL;", text
+    ), "the body must map truncation and round-up of -1.75 to -1"
     guard = re.search(r"if \(\(uint32_t\)localVar_424 != localVar_450\)", text)
     assert guard, "the body must branch on the comparison retail makes at 0x0048F805"
     expected = re.search(r"localVar_450 = (0x[0-9a-fA-F]+);", text)

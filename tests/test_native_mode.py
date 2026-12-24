@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -18,8 +19,30 @@ pytestmark = pytest.mark.retail
 
 # Registered active C11 hook, unregistered guest function, hand-native hook.
 ACTIVE_HOOK = 0x00489610      # AIDetection_GetEvent0
-UNREGISTERED = 0x00413B10     # WeaponType_GetInitEvent
+UNREGISTERED = 0x004BC920     # QscGen_Init (no C11 body, not in the dispatch table)
 HAND_NATIVE = 0x0049FEB0      # Direct3DRender_ExcludeObject
+
+
+def active_native_addresses() -> set[int]:
+    """Addresses the built bridge dispatches to a C11 body (the x87_float meta rows)."""
+    dispatch = ROOT / "build" / "gen" / "src_dispatch.c"
+    if not dispatch.is_file():
+        return set()
+    return {int(address, 16) for address in re.findall(
+        r'\{ (0x[0-9A-Fa-f]{8})u, "[^"]*", "[^"]+",', dispatch.read_text())}
+
+
+def test_the_unregistered_probe_is_absent_from_the_dispatch_table() -> None:
+    """The probe must be a function no C11 body stands in front of.
+
+    When a probe gains a native, the native-mode refusal test passes for the wrong reason
+    (the native runs and the two sides agree); this test fails instead and names the probe.
+    """
+    active = active_native_addresses()
+    assert active, "build/gen/src_dispatch.c is missing; build igi1 before this test"
+    assert UNREGISTERED not in active, (
+        f"probe 0x{UNREGISTERED:08X} is now dispatched to a C11 native; "
+        "pick another unregistered retail function")
 
 
 def _emu(tmp_path: Path, mode: str, extra_env: dict[str, str] | None = None) -> Emu:
@@ -60,7 +83,7 @@ def test_unregistered_fails_in_native_mode_with_diagnostic(tmp_path: Path) -> No
         res = emu.call_src(UNREGISTERED)
         assert res.status == "DIFFERENT", res
         text = _wait(emu, "native mode: cannot execute")
-        assert ("native mode: cannot execute WeaponType_GetInitEvent @ 00413B10 "
+        assert ("native mode: cannot execute QscGen_Init @ 004BC920 "
                 "(caller FDFDFD00): no registered native implementation") in text
         assert "guest x86 call" not in text
 
@@ -87,7 +110,7 @@ def test_hybrid_falls_back_for_unregistered_and_declined(tmp_path: Path) -> None
     with _emu(tmp_path, "hybrid") as emu:
         res = emu.call_src(UNREGISTERED)
         assert res.status == "IDENTICAL", res
-        assert res.eax & 0xFF == 0xFF
+        assert res.eax == 0
         text = _wait(emu, "guest x86 call")
         assert "guest x86 call" in text
 
@@ -123,7 +146,7 @@ def test_no_guest_game_function_runs_in_native_mode(tmp_path: Path) -> None:
         text = _wait(emu, "native mode: cannot execute")
         time.sleep(0.05)
         text = emu.stderr_text()
-        assert "native mode: cannot execute WeaponType_GetInitEvent" in text
+        assert "native mode: cannot execute QscGen_Init" in text
         assert "guest x86 call" not in text
 
 
