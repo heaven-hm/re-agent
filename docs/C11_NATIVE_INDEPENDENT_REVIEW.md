@@ -38,11 +38,11 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 828 |
-| - oracle bucket | 828 |
+| VERIFIED (total) | 838 |
+| - oracle bucket | 838 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1469 |
-| - oracle bucket | 1402 |
+| INSUFFICIENT_EVIDENCE (total) | 1459 |
+| - oracle bucket | 1392 |
 | - harness bucket | 67 |
 | BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
@@ -52,9 +52,9 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 828 |
+| VERIFIED | 838 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1402 |
+| INSUFFICIENT_EVIDENCE | 1392 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 | ENTRY_POINT_BLOCKED (register, never promoted) | 1 |
@@ -10010,6 +10010,126 @@ Oracle bucket (1441 retail-evidenced functions):
 - Side effects: none observed
 - Test result: 
 - Limitations: Only two animation entries are exercised.
+- Notes: 
+
+### `HitZone_ClearHit` @ `0x00427F90`
+
+- Source: `src/hitzone/HitZone_ClearHit.c`
+- Test: `tests/native/test_HitZone_ClearHit.py::test_HitZone_ClearHit_clears_three_hit_fields`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds nested task/argument/object pointers and watches the object fields cleared at +0x58, +0x50 and +0x4c.
+- Observables compared: three cleared object fields, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single nested pointer chain.
+- Notes: 
+
+### `Regex_Push` @ `0x004B0690`
+
+- Source: `src/script/Regex_Push.c`
+- Test: `tests/native/test_Regex_Push.py::test_Regex_Push_pushes_first_frame`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds an empty regex stack with non-zero frame values and watches the new stack frame, top index and high-water mark.
+- Observables compared: new frame fields, top index, high-water mark, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Empty-stack push only.
+- Notes: 
+
+### `Regex_Pop` @ `0x004B0720`
+
+- Source: `src/script/Regex_Pop.c`
+- Test: `tests/native/test_Regex_Pop.py::test_Regex_Pop_empty_stack_returns_zero`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds an empty regex stack and watches the unchanged top pointer and the state sentinel written by the empty branch.
+- Observables compared: return value, state sentinel, top pointer, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Empty-stack branch only; populated frame pop is not exercised.
+- Notes: 
+
+### `MenuManager_SetFocus` @ `0x004186E0`
+
+- Source: `src/menu/MenuManager_SetFocus.c`
+- Test: `tests/native/test_MenuManager_SetFocus.py::test_MenuManager_SetFocus_moves_focus_to_index_one`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a menu with an old focused item and a distinct item at index 1; watches the menu fields and both item flags.
+- Observables compared: focused item pointer, index field, old and new item focus flags, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single non-zero focus index.
+- Notes: 
+
+### `SectorObject_MatchLightmaps` @ `0x004DBF00`
+
+- Source: `src/object/SectorObject_MatchLightmaps.c`
+- Test: `tests/native/test_SectorObject_MatchLightmaps.py::test_SectorObject_MatchLightmaps_matches_the_model_pointer`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a sector object with a model pointer matching the argument object's model pointer.
+- Observables compared: result flag at ARG+4, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the matching non-null branch.
+- Notes: 
+
+### `Particle2D_Remove` @ `0x004FDD30`
+
+- Source: `src/fx/Particle2D_Remove.c`
+- Test: `tests/native/test_Particle2D_Remove.py::test_Particle2D_Remove_removes_middle_particle`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a three-entry particle array and removes the middle entry; watches the array and the count field.
+- Observables compared: array swap, decremented particle count, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Middle-entry removal only.
+- Notes: 
+
+### `SlideBar_SetRange` @ `0x00420240`
+
+- Source: `src/menu/SlideBar_SetRange.c`
+- Test: `tests/native/test_SlideBar_SetRange.py::test_SlideBar_SetRange_writes_range_fields`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a slide bar with two geometry pointers and distinct range arguments; watches the updated slide bar fields.
+- Observables compared: slide bar range fields, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single range configuration.
+- Notes: 
+
+### `GlobalLightKeyframe_Delete` @ `0x00528400`
+
+- Source: `src/misc/GlobalLightKeyframe_Delete.c`
+- Test: `tests/native/test_GlobalLightKeyframe_Delete.py::test_GlobalLightKeyframe_Delete_clears_rendered_light_keyframe`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a keyframe item pointing at a target buffer and watches the cleared target dword.
+- Observables compared: cleared target dword, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single target pointer.
+- Notes: 
+
+### `TransparencyList_Start` @ `0x00532100`
+
+- Source: `src/transparencylist/TransparencyList_Start.c`
+- Test: `tests/native/test_TransparencyList_Start.py::test_TransparencyList_Start_sets_global_start_state`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a transparency list node and state block with non-zero range values; watches the four global start fields.
+- Observables compared: four global state fields, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single state block.
+- Notes: 
+
+### `TextureModifier_Collect` @ `0x00505F20`
+
+- Source: `src/render/TextureModifier_Collect.c`
+- Test: `tests/native/test_TextureModifier_Collect.py::test_TextureModifier_Collect_collects_indexed_modifier`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-negative timer, slot index 2 with a non-zero texture table entry, and a non-zero collection cursor; watches the collected slot and cursor.
+- Observables compared: collected index, collection cursor, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single live slot at index 2.
 - Notes: 
 
 ## Faulted functions
