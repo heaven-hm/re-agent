@@ -15,20 +15,25 @@
  */
 #include "anim.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 void AnimTask_RegisterSymbols(AnimTask * animTask)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(animTask));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
-
-  if (*(char *)(task + 0x200f5) == '\0') {
-    *(uint8_t *)(task + 0x200f5) = 1;
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(task));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isRun_0053ba44,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(task + 0x200f4));
-    Game_DataSymbolLoad(stackBytes_80,string_s_nTick_00541254,stackBytes_c0);
-    Script_RegisterInt2((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(task + 0x20154));
+  rt_native_method_enter(0x004F3BA0u, "AnimTask_RegisterSymbols", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(animTask)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((animTask)))));
+  uint32_t frame = src_guest_stack_alloc(0xc0u);
+  char * task_name = (char *)igi_ptr((uintptr_t)(frame + 0u));
+  char * symbol_name = (char *)igi_ptr((uintptr_t)(frame + 0x40u));
+  if (*((char *)igi_ptr((uintptr_t)((task + 0x200f5)))) == '\0') {
+    *((uint8_t *)igi_ptr((uintptr_t)((task + 0x200f5)))) = 1;
+    Task_GetName(((char *)igi_ptr((uintptr_t)((task_name)))), ((Task *)igi_ptr((uintptr_t)((task)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isRun_0053ba44,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((task + 0x200f4)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_nTick_00541254,task_name);
+    Script_RegisterInt2(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((int *)igi_ptr((uintptr_t)((task + 0x20154)))));
   }
+  src_guest_stack_free(0xc0u);
   return;
 
 }
