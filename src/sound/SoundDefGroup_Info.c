@@ -14,24 +14,22 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "sound.h"
-
 void SoundDefGroup_Info(SoundDefGroup * soundDefGroup, SoundInfo * soundInfo)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(soundDefGroup));
-  int32_t * info = (int32_t *)igi_ptr((uintptr_t)(soundInfo));
-  int32_t intValue1;
-  uint32_t infoEvent;
-
-  intValue1 = *(int32_t *)(group + 0x14);
-  infoEvent = Sound_GetInfoEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(infoEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)] !=
-      (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(infoEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
-              (intValue1,info);
+  rt_native_method_enter(0x004EB620u, "SoundDefGroup_Info", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundDefGroup)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundInfo)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundDefGroup)))));
+  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(soundInfo));
+  int32_t intValue1 = *(int32_t *)igi_ptr((uintptr_t)(group + 0x14));
+  uint32_t infoEvent = Sound_GetInfoEvent();
+  uint32_t type = (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(intValue1 + 0x1c));
+  uint32_t slot = 0x00a96ae0u + ((infoEvent & 0xff) * 0x180 + type) * 4u;
+  if (igi_guest_code_pointer(slot) != 0u) {
+    GuestCodePointer handler = igi_guest_code_pointer(slot);
+    uint32_t arguments[2] = { (uint32_t)intValue1, (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(info)))) };
+    (void)igi_call_guest(handler, 2u, arguments);
   }
   if (*info == 0) {
-    *info = group + 0x48;
+    *info = (uint32_t)(group + 0x48);
   }
   return;
-
 }
