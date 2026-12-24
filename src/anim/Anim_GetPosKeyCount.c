@@ -17,8 +17,12 @@
 
 int Anim_GetPosKeyCount(int intValue, int intValue2)
 {
-  int32_t skel = (int32_t)(intValue);
-  int32_t itemId = (int32_t)(intValue2);
-  return (int)(**(uint32_t **)(*(int32_t *)((&globalData_00a538f4)[skel * 10] + itemId * 4) + 8));
-
+  rt_native_method_enter(0x004D7020u, "Anim_GetPosKeyCount", 2u, (uint64_t)(uint32_t)intValue, (uint64_t)(uint32_t)intValue2);
+  int32_t skeleton_index = (int32_t)intValue;
+  int32_t track_index = (int32_t)intValue2;
+  uint32_t skeleton_table_address = 0x00A538F4u;
+  uint32_t entry = *((uint32_t *)igi_ptr((uintptr_t)(skeleton_table_address + (uint32_t)skeleton_index * 40u)));
+  uint32_t slot = *((uint32_t *)igi_ptr((uintptr_t)(entry + (uint32_t)track_index * 4u)));
+  uint32_t node = *((uint32_t *)igi_ptr((uintptr_t)(slot + 8u)));
+  return (int)*((uint32_t *)igi_ptr((uintptr_t)(node)));
 }
