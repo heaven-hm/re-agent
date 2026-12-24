@@ -30,3 +30,4 @@
 0x00401C10 Task_FindLastChild src/qtask/Task_FindLastChild.c  # mov dx, word [esp+8]; cmp word [eax+0x1c], dx
 0x00401C40 Task_FindNext src/qtask/Task_FindNext.c  # mov cx, word [esp+8]; cmp word [eax+0x1c], cx
 0x00401C80 Task_FindPrev src/qtask/Task_FindPrev.c  # mov cx, word [esp+8]; cmp word [eax+0x1c], cx
+0x00530630 Lzss_AddString src/lzss/Lzss_AddString.c  # mov ax, word [esp+0xc]; mov word [esp+...] argument width 2 (short)
