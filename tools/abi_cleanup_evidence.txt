@@ -561,6 +561,14 @@ Resource_Find	0x004B64E0	cdecl	c3 at 0x004B64EF -- `ret` with no immediate, call
 Car_GetMountedGun	0x0042FDD0	cdecl	c3 at 0x0042FDEB -- `ret` with no immediate, caller pops the arguments
 Heli_FindDoor	0x00431AC0	cdecl	c3 at 0x00431AD9 -- `ret` with no immediate, caller pops the arguments
 LocalDevice_Tell	0x0050A550	cdecl	c3 at 0x0050A563 -- `ret` with no immediate, caller pops the arguments
+HumanView_GetForward	0x004658A0	cdecl	c3 at 0x004658C2 -- `ret` with no immediate, cdecl
+SoundDefGraph_SetVolume	0x004EABD0	cdecl	c3 at 0x004EAC08 -- `ret` with no immediate, cdecl
+SoundDefSound_SetVolume	0x004E8B20	cdecl	c3 at 0x004E8B58 -- `ret` with no immediate, cdecl
+TransparencyList_Compare	0x005320D0	cdecl	c3 at 0x005320E6 -- `ret` with no immediate, cdecl
+SCameraLens_Hit	0x004422B0	cdecl	c3 at 0x004422EB -- `ret` with no immediate, cdecl
+ExplodeObject_HitHandler	0x00481E60	cdecl	c3 at 0x00481E98 -- `ret` with no immediate, cdecl
+Water_GetInfo	0x00519220	cdecl	c3 at 0x00519285 -- `ret` with no immediate, cdecl
+HumanPlayer_FadeHitFlash	0x00411300	cdecl	c3 at 0x00411341 -- `ret` with no immediate, cdecl
 ParamBool8_Format	0x004F0530	cdecl	c3 at 0x004F055A -- bare `ret`, the two arguments are popped by the caller (void ParamBool8_Format(char * text, ParamText * paramText))
 ParamExpression_Format	0x004F04A0	cdecl	c3 at 0x004F04C9 -- bare `ret`, the two arguments are popped by the caller (void ParamExpression_Format(char ** text, ParamText * paramText))
 ParamInt16_Format	0x004F0140	cdecl	c3 at 0x004F016A -- bare `ret`, the two arguments are popped by the caller (void ParamInt16_Format(int16_t * int16Ptr, ParamText * paramText))
