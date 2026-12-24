@@ -17,24 +17,19 @@
 
 ScriptValue * Config_GraphicOptionsGetTransparency(ScriptValue * scriptValue)
 {
+  rt_native_method_enter(0x004049C0u, "Config_GraphicOptionsGetTransparency", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)));
   int32_t * out = (int32_t *)igi_ptr((uintptr_t)(scriptValue));
-  int32_t graphicOptions;
-  int32_t * ptrVal2;
-  int32_t aiStack_18 [2];
-  double stackDouble_10;
-  uint8_t * stackUintPtr_8;
+  int32_t value;
+  union ScriptNumber { __typeof__(1.0) number; uint64_t bits; } converted;
 
-  graphicOptions = Config_GetGraphicOptions();
-  aiStack_18[0] = (int32_t)*(char *)(graphicOptions + 0x10);
-  graphicOptions = Config_GetGraphicOptions();
-  stackUintPtr_8 = &globalData_00567c74;
-  stackDouble_10 = (double)(int32_t)*(char *)(graphicOptions + 0x10);
-  ptrVal2 = aiStack_18;
-  for (graphicOptions = 6; graphicOptions != 0; graphicOptions = graphicOptions + -1) {
-    *out = *ptrVal2;
-    ptrVal2 = ptrVal2 + 1;
-    out = out + 1;
-  }
-  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+  value = (int32_t)*(signed char *)(((char *)igi_ptr((uintptr_t)(Config_GetGraphicOptions()))) + 0x10);
 
+  converted.number = (__typeof__(1.0))value;
+  out[0] = value;
+  out[1] = 0;
+  out[2] = (int32_t)converted.bits;
+  out[3] = (int32_t)(converted.bits >> 32);
+  out[4] = 0x00567C74;
+  out[5] = 0;
+  return scriptValue;
 }
