@@ -264,6 +264,176 @@ def body_only_returns_zero(body: str) -> bool:
 RET_MASK_HOLDS = "tools/ret_mask_holds.txt"
 RET_MASK_SHRINK_STAGE = "unrecorded-ret-mask-shrink"
 
+X87_ENTRY_POINT_REGISTER = "tools/x87_entry_point_natives.txt"
+ENTRY_POINT_X87_STATUS = "ENTRY_POINT_BLOCKED"
+X87_UNCOMPARED_COLUMNS = ("control_word", "status_word", "top", "precision", "rounding",
+                          "exception_flags")
+
+
+def _parse_x87_forms(text: str, where: str) -> set[tuple[str, int]]:
+    """Parse ``mnemonic@0xADDRESS`` entries separated by semicolons."""
+    forms: set[tuple[str, int]] = set()
+    for entry in text.split(";"):
+        entry = entry.strip()
+        if not entry:
+            continue
+        mnemonic, _, address_text = entry.partition("@")
+        mnemonic = mnemonic.strip()
+        try:
+            address = int(address_text.strip(), 16)
+        except ValueError:
+            raise SystemExit(f"{where}: x87 form {entry!r} is not `mnemonic@0xADDRESS`")
+        if not mnemonic:
+            raise SystemExit(f"{where}: x87 form {entry!r} names no instruction")
+        forms.add((mnemonic, address))
+    if not forms:
+        raise SystemExit(f"{where}: x87_forms is empty; a row with no x87 instruction has "
+                         "nothing to say about x87")
+    return forms
+
+
+def _parse_x87_uncompared(text: str, where: str) -> dict[str, str]:
+    """Parse ``column=reason`` entries, one per x87 column, each reason non-empty.
+
+    A column marked uncompared without a reason is a blank, not evidence, so the
+    register refuses it here rather than carrying it into a record.
+    """
+    uncompared: dict[str, str] = {}
+    for entry in text.split(";"):
+        entry = entry.strip()
+        if not entry:
+            continue
+        column, sep, reason = entry.partition("=")
+        column = column.strip()
+        reason = reason.strip()
+        if not sep or not column:
+            raise SystemExit(f"{where}: uncompared entry {entry!r} is not `column=reason`")
+        if column not in X87_UNCOMPARED_COLUMNS:
+            raise SystemExit(f"{where}: uncompared column {column!r} is not one of "
+                             f"{', '.join(X87_UNCOMPARED_COLUMNS)}")
+        if not reason:
+            raise SystemExit(f"{where}: x87 column {column!r} is marked uncompared without a "
+                             "reason; name what was not compared and why")
+        if column in uncompared:
+            raise SystemExit(f"{where}: x87 column {column!r} is listed twice")
+        uncompared[column] = reason
+    missing = [c for c in X87_UNCOMPARED_COLUMNS if c not in uncompared]
+    if missing:
+        raise SystemExit(f"{where}: x87 columns {', '.join(missing)} are not accounted for; "
+                         "state each one either compared or uncompared with its reason")
+    return uncompared
+
+
+def load_x87_entry_point_register(root: Path) -> dict[int, dict]:
+    """Read the entry-point x87 register: the narrow allowance the `abi` stage consults.
+
+    The `abi` stage refuses `uses-x87` outright because the x87 model is per-instruction
+    (`tools/x87_verified_functions.txt`). A process entry point can never join that
+    ledger: it cannot be called in isolation, so no igi1-versus-oracle differential of
+    its body exists. A row here says three different things instead -- which x87
+    instructions the body executes, which x87 columns were therefore NOT compared (each
+    with its reason), and what removes the row. It never promotes anything to VERIFIED.
+
+    Every field is mandatory, and a malformed row stops the build: a register nobody
+    can trust must not quietly activate a native.
+    """
+    rows: dict[int, dict] = {}
+    path = root / X87_ENTRY_POINT_REGISTER
+    if not path.is_file():
+        return rows
+    for number, raw in enumerate(path.read_text().splitlines(), start=1):
+        line = raw.split("#", 1)[0].rstrip()
+        if not line.strip():
+            continue
+        where = f"{X87_ENTRY_POINT_REGISTER}:{number}"
+        columns = line.split("\t")
+        if len(columns) != 9:
+            raise SystemExit(f"{where}: expected 9 tab-separated columns"
+                             " (address, symbol, source, status, x87_forms, stack_facts,"
+                             f" unproven_callees, uncompared, unblock_condition), found {len(columns)}")
+        (address_text, symbol, source, status, forms_text, stack_facts, unproven_callees,
+         uncompared_text, unblock_condition) = (column.strip() for column in columns)
+        try:
+            address = int(address_text, 16)
+        except ValueError:
+            raise SystemExit(f"{where}: address {address_text!r} is not hexadecimal")
+        if address in rows:
+            raise SystemExit(f"{where}: 0x{address:08X} is registered twice")
+        if status != ENTRY_POINT_X87_STATUS:
+            raise SystemExit(f"{where}: status {status!r} is refused; an entry point is at most "
+                             f"{ENTRY_POINT_X87_STATUS}, never VERIFIED, because no caller can "
+                             "compare its body end to end")
+        for column_name, value in (("symbol", symbol), ("source", source),
+                                   ("stack_facts", stack_facts),
+                                   ("unproven_callees", unproven_callees),
+                                   ("unblock_condition", unblock_condition)):
+            if not value:
+                raise SystemExit(f"{where}: {column_name} is empty")
+        rows[address] = {
+            "address": address,
+            "symbol": symbol,
+            "source": source,
+            "status": status,
+            "x87_forms": _parse_x87_forms(forms_text, where),
+            "stack_facts": stack_facts,
+            "unproven_callees": unproven_callees,
+            "uncompared": _parse_x87_uncompared(uncompared_text, where),
+            "unblock_condition": unblock_condition,
+            "where": where,
+        }
+    return rows
+
+
+def x87_entry_point_row_problems(row: dict, function_name: str, source_relative: str,
+                                 x87_instruction_forms: set[tuple[str, int]]) -> list[str]:
+    """What stops this row from covering the function it claims, in the tree at hand.
+
+    The row is evidence about one body, so the body has to be the one named: the symbol
+    and source must match what the bridge parsed, and the listed x87 forms must be
+    exactly the instructions the decoder finds -- a missing form is an unclaimed
+    instruction, and an extra form is a claim about code that is not there.
+    """
+    problems: list[str] = []
+    if row["symbol"] != function_name:
+        problems.append(f"row names symbol {row['symbol']!r} but the source defines "
+                        f"{function_name!r}")
+    if row["source"] != source_relative:
+        problems.append(f"row names source {row['source']!r} but the file is "
+                        f"{source_relative!r}")
+    missing = sorted(row["x87_forms"] - x87_instruction_forms)
+    unclaimed = sorted(x87_instruction_forms - row["x87_forms"])
+    if missing:
+        problems.append("row lists x87 instructions the binary does not contain: "
+                        + ", ".join(f"{m}@0x{a:08X}" for m, a in missing))
+    if unclaimed:
+        problems.append("body executes x87 instructions the row does not list: "
+                        + ", ".join(f"{m}@0x{a:08X}" for m, a in unclaimed))
+    return problems
+
+
+def x87_entry_point_stale_rows(rows: dict[int, dict], reached: set[int],
+                               stage_by_address: dict[int, tuple[str, str]]) -> list[str]:
+    """Registered addresses the `abi` stage never had to decide, and why.
+
+    A row only means anything while the bridge still refuses that function for x87. The
+    moment the body stops using x87 -- or the function fails an earlier stage, or is no
+    longer parsed -- the row has become a standing allowance for a reason that is no
+    longer true, and the register must fail instead of leaving it in place.
+    """
+    problems: list[str] = []
+    for address, row in sorted(rows.items()):
+        if address in reached:
+            continue
+        stage_reason = stage_by_address.get(address)
+        if stage_reason is None:
+            problems.append(f"{row['where']}: 0x{address:08X} {row['symbol']} never reached the "
+                            "abi stage (no source file parsed for it); the row is stale")
+        else:
+            problems.append(f"{row['where']}: 0x{address:08X} {row['symbol']} was decided at "
+                            f"{stage_reason[0]}/{stage_reason[1]}, not at abi/uses-x87; the row "
+                            "is stale and must go")
+    return problems
+
 
 def ret_mask_decision(ret_type: str, body: str, *, x86_zeros_eax: bool, held: bool,
                       caller_reads_eax: bool) -> tuple[str, str]:
@@ -291,6 +461,18 @@ def ret_mask_decision(ret_type: str, body: str, *, x86_zeros_eax: bool, held: bo
     if held:
         return "held", "recorded-ret-mask-hold"
     return "reject", RET_MASK_SHRINK_STAGE
+
+
+def dispatch_return_esp(callee_pop_bytes: int) -> str:
+    """The guest esp a dispatch thunk reports to its caller after a native body returns.
+
+    A `ret imm16` callee removes its own arguments, so the caller's stack after the call is
+    `esp + 4 + imm16`; a cdecl callee pops nothing and the caller cleans up, so it is
+    `esp + 4`. Emitting the cdecl form for a stdcall native leaves its argument dwords on
+    the guest stack -- the same wrong frame one message later, and it only shows up when the
+    caller reads something through esp.
+    """
+    return f"esp + {4 + callee_pop_bytes}u"
 
 
 def return_mask_for(ctype: str, fn_mask: str, is_inferred_void: bool = False) -> int:
@@ -993,6 +1175,10 @@ def main() -> int:
     catalog_files: list[Path] = []
     catalog_added: set[Path] = set()
     active_entries: list[tuple[int, str, str, list[tuple[str, str]]]] = []
+    # How many guest bytes each accepted native pops on return: only a signature that
+    # declares stdcall pops its own arguments, and the arity check above has already
+    # made the immediate agree with the declared parameter count.
+    stdcall_pop_bytes: dict[str, int] = {}
     reject_reasons: dict[str, int] = {}
     records: dict[Path, dict] = {}
 
@@ -1114,6 +1300,13 @@ def main() -> int:
                 except ValueError:
                     pass
 
+    # Entry points whose x87 use is proven per instruction but can never join the
+    # differential ledger above, because no caller can compare their body end to end.
+    # The register bridges the x87 reason and nothing else: a function failing any other
+    # ABI rule still fails on that rule below.
+    x87_entry_points = load_x87_entry_point_register(root)
+    x87_entry_point_reached: set[int] = set()
+
     for p in all_src_files:
         info = parsed_by_path.get(p)
         if not info:
@@ -1200,6 +1393,38 @@ def main() -> int:
                             "declared_params": params_declared, "signature": signature})
                     continue
                 ok_bin, r_bin = True, "ok"
+        if not ok_bin and r_bin == "uses-x87" and addr in x87_entry_points:
+            x87_entry_point_reached.add(addr)
+            plan, _res = abi_analysis.analyze_single(funcs[addr], an)
+            # The x87 register answers the x87 refusal and nothing else: a signature that
+            # declares stdcall still has to agree with the binary's own `ret imm16`, or an
+            # allowance for one reason would silently excuse an arity the marker claims.
+            # This is checked here as well as above because the classifier reports a single
+            # reason, so a body with both an x87 instruction and a `ret imm16` never reaches
+            # the stdcall branch above.
+            signature = str((row or {}).get("signature") or "")
+            if abi_conventions.convention_for(signature) == abi_conventions.STDCALL:
+                try:
+                    declared_params = abi_conventions.declared_params(signature)
+                except ValueError:
+                    declared_params = -1
+                arity_problems = abi_conventions.validate_stdcall(plan.ret_imm, declared_params)
+                if arity_problems:
+                    reject(p, "abi", "stdcall-arity-mismatch",
+                           {"detail": "; ".join(arity_problems), "imm": plan.ret_imm,
+                            "declared_params": declared_params, "signature": signature,
+                            "register": X87_ENTRY_POINT_REGISTER})
+                    continue
+            instruction_forms = {(event["mnemonic"].split()[-1], event["address"])
+                                 for event in plan.x87_events}
+            row_problems = x87_entry_point_row_problems(
+                x87_entry_points[addr], name, str(p.relative_to(root)), instruction_forms)
+            if row_problems:
+                reject(p, "abi", "entry-point-x87-register-invalid",
+                       {"detail": "; ".join(row_problems),
+                        "register": X87_ENTRY_POINT_REGISTER})
+                continue
+            ok_bin, r_bin = True, "ok"
         if not ok_bin and not (r_bin == "uses-x87" and addr in x87_verified):
             reject(p, "abi", r_bin, ev_bin)
             continue
@@ -1245,8 +1470,29 @@ def main() -> int:
             rewritten_originals[p] = txt
             p.write_text(new_txt)
 
+        if abi_conventions.convention_for(str((row or {}).get("signature") or "")) == abi_conventions.STDCALL:
+            stdcall_pop_bytes[name] = 4 * len(params)
         active_files.append(p)
         active_entries.append((addr, name, ret_type, params))
+
+    if x87_entry_points:
+        decided_at: dict[int, tuple[str, str]] = {}
+        for record in records.values():
+            address_text = str(record.get("address") or "")
+            if not address_text:
+                continue
+            try:
+                record_address = int(address_text, 16)
+            except ValueError:
+                continue
+            if record.get("primary_reason"):
+                decided_at[record_address] = (str(record.get("stage")),
+                                              str(record["primary_reason"]))
+        stale = x87_entry_point_stale_rows(x87_entry_points, x87_entry_point_reached, decided_at)
+        if stale:
+            raise SystemExit(f"{X87_ENTRY_POINT_REGISTER}: the register no longer describes this "
+                             "tree; remove the row or restore the evidence it states:\n  "
+                             + "\n  ".join(stale))
 
     initial_eligible_count = len(active_entries)
 
@@ -2020,7 +2266,7 @@ void src_stats_write_report(const char *path)
         else:
             lines.append(f"    uint32_t rv = (uint32_t){call_str};")
         lines.append("    c->r[4] = saved_esp;")
-        lines.append("    *ret = ((uint64_t)(esp + 4u) << 32) | rv;")
+        lines.append(f"    *ret = ((uint64_t)({dispatch_return_esp(stdcall_pop_bytes.get(name, 0))}) << 32) | rv;")
         lines.append(f"    if (__builtin_expect(g_src_stats_on != 0, 0)) src_stats_ok({meta_idx}u);")
         lines.append("    return 1;")
         lines.append("}")
