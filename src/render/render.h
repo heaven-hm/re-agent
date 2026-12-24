@@ -38,7 +38,7 @@ Grid * Grid_LoadCharMap(const char * text2, Sprite * sprite);
 Grid * Grid_New(int intValue, int intValue2, Sprite * sprite);
 void Grid_Print(Grid * grid, const char * text2, int intValue, int intValue2);
 void Grid_Scroll(Grid * grid, int intValue);
-void Grid_Set(Grid * grid, int intValue, int intValue2, int intValue3);
+void Grid_Set(Grid * grid, int intValue, int intValue2, uint8_t intValue3);
 void Grid_UpdateRow(Grid * grid, int intValue);
 int Grid_Width(Grid * grid);
 void LODSettings_Changed(LODSettings * lodSettings);

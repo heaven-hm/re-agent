@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "9f160b8f34772408ed7b8e4817595a776279fb9d",
+  "head": "bf90cb91b7dac6591169b61cd699bbbde9f9ba24",
   "branch": "swarm2700/indirect-call-batch7",
-  "describe": "9f160b8f3 Record golden vectors and review evidence for batch 7",
-  "base": "b2ab4bbc8214f019954d298db16b8aee24ff2fb7",
-  "develop": "e5ad401a4146a336894fcc5352798538d5997540"
+  "describe": "bf90cb91b Activate three flat-state indirect-call natives (batch 7)",
+  "base": "e5ad401a4146a336894fcc5352798538d5997540",
+  "develop": "05cb6565613437a260830d6adfbfc20e68648d7b"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2328,
+  "active_natives": 2329,
   "manifest_entries": 270,
   "manifest_unique_names": 270,
   "manifest_unique_addresses": 270,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2316,
+  "native_test_files": 2318,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2474,
-  "test_modules_reaching_oracle": 2290
+  "test_modules_total": 2476,
+  "test_modules_reaching_oracle": 2292
  },
  "suite": null,
  "verified_manifest": {
@@ -13213,9 +13213,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2328,
+  "active_natives": 2329,
   "with_passing_retail_comparison": 3,
-  "without_passing_retail_comparison": 2325,
+  "without_passing_retail_comparison": 2326,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -14182,7 +14182,6 @@
    "HumanAIConfig_Shutdown",
    "HumanAI_AddSymbols",
    "HumanAI_AllocParam",
-   "HumanAI_EndAction",
    "HumanAI_FindFreeAction",
    "HumanAI_FreeParam",
    "HumanAI_GetDoorSlot",
@@ -14978,6 +14977,7 @@
    "Screen_New",
    "Screen_Shutdown",
    "Script_AllocRefs",
+   "Script_DeleteSymbol",
    "Script_EvalConst",
    "Script_FindSymbol",
    "Script_Free",
@@ -15273,6 +15273,7 @@
    "SymbolTable_Create",
    "SymbolTable_Destroy",
    "SymbolTable_Hash",
+   "SymbolTable_Remove",
    "Sync_Create",
    "Sync_Delete",
    "Sync_GetEvent0",
@@ -16651,28 +16652,28 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/native/test_Script_DeleteSymbol.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "0a960bc70 Recover the script-symbol removal chain bodies and add their differential tests"
-  },
-  {
-   "path": "tests/native/test_SymbolTable_Find.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "7d9589a04 Add the SymbolTable_Find tripwire record"
-  },
-  {
-   "path": "tests/native/test_SymbolTable_Remove.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "0a960bc70 Recover the script-symbol removal chain bodies and add their differential tests"
-  },
-  {
-   "path": "tests/symbol_table_fixtures.py",
+   "path": "tests/golden/render/Grid_Set.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "0a960bc70 Recover the script-symbol removal chain bodies and add their differential tests"
+   "introduced_on_base": "5eb11f5d3 Activate Grid_Set and ScriptInit through narrowed stack parameters"
+  },
+  {
+   "path": "tests/golden/script/ScriptInit.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "5eb11f5d3 Activate Grid_Set and ScriptInit through narrowed stack parameters"
+  },
+  {
+   "path": "tests/native/test_Grid_Set.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "5eb11f5d3 Activate Grid_Set and ScriptInit through narrowed stack parameters"
+  },
+  {
+   "path": "tests/native/test_ScriptInit.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "5eb11f5d3 Activate Grid_Set and ScriptInit through narrowed stack parameters"
   }
  ]
 }

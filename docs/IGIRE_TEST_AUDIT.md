@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch7` at `9f160b8f3` - 9f160b8f3 Record golden vectors and review evidence for batch 7
-**Integration base:** `origin/develop` at `e5ad401a4` (merge-base `b2ab4bbc8`)
+**Branch:** branch `swarm2700/indirect-call-batch7` at `bf90cb91b` - bf90cb91b Activate three flat-state indirect-call natives (batch 7)
+**Integration base:** `origin/develop` at `05cb65656` (merge-base `e5ad401a4`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2328 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 2329 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 270 (270 names, 270 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2316 | tree |
+| `tests/native/test_*.py` files | 2318 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2290 of 2474 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2292 of 2476 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **248 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2325 of 2328 active hooks have no passing retail comparison** in the last recorded session: 3 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2326 of 2329 active hooks have no passing retail comparison** in the last recorded session: 3 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,14 +62,14 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-4 test files exist on the integration base and are absent from this branch: **3** per-function native tests and **1** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+4 test files exist on the integration base and are absent from this branch: **2** per-function native tests and **2** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/native/test_Script_DeleteSymbol.py` | per-function test | 0a960bc70 Recover the script-symbol removal chain bodies and add their differential tests |
-| `tests/native/test_SymbolTable_Find.py` | per-function test | 7d9589a04 Add the SymbolTable_Find tripwire record |
-| `tests/native/test_SymbolTable_Remove.py` | per-function test | 0a960bc70 Recover the script-symbol removal chain bodies and add their differential tests |
-| `tests/symbol_table_fixtures.py` | test module | 0a960bc70 Recover the script-symbol removal chain bodies and add their differential tests |
+| `tests/golden/render/Grid_Set.json` | test module | 5eb11f5d3 Activate Grid_Set and ScriptInit through narrowed stack parameters |
+| `tests/golden/script/ScriptInit.json` | test module | 5eb11f5d3 Activate Grid_Set and ScriptInit through narrowed stack parameters |
+| `tests/native/test_Grid_Set.py` | per-function test | 5eb11f5d3 Activate Grid_Set and ScriptInit through narrowed stack parameters |
+| `tests/native/test_ScriptInit.py` | per-function test | 5eb11f5d3 Activate Grid_Set and ScriptInit through narrowed stack parameters |
 
 ## Test modules in this tree
 
@@ -77,8 +77,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2316 | 2316 | 2188 |
-| **total** | **2474** | **2474** | **2290** |
+| `native` | 2318 | 2318 | 2190 |
+| **total** | **2476** | **2476** | **2292** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -966,6 +966,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Grid_Height.py` | 2 | 2 | yes |
 | `tests/native/test_Grid_LoadCharMap.py` | 1 | 1 | yes |
 | `tests/native/test_Grid_Print.py` | 1 | 1 | yes |
+| `tests/native/test_Grid_Set.py` | 1 | 1 | yes |
 | `tests/native/test_Grid_Width.py` | 2 | 2 | yes |
 | `tests/native/test_GuardGenerator_Activate.py` | 2 | 2 | yes |
 | `tests/native/test_GuardGenerator_Create.py` | 1 | 1 | yes |
@@ -1827,6 +1828,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Screen_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Screen_New.py` | 1 | 1 | yes |
 | `tests/native/test_Screen_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_ScriptInit.py` | 1 | 1 | yes |
 | `tests/native/test_Script_AllocRefs.py` | 1 | 1 | yes |
 | `tests/native/test_Script_Compile.py` | 1 | 1 | no |
 | `tests/native/test_Script_DeleteSymbol.py` | 1 | 1 | no |
