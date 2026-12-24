@@ -29,6 +29,10 @@ from capstone import x86 as X
 # Tail-call exits accepted as a clean call-plus-return, one row per address.
 TAIL_CALL_EXIT_REGISTER = "tools/tail_call_exit_natives.txt"
 
+# Callees proven from their retail disassembly to read no stack argument and
+# return with a plain cdecl `ret`; a caller may push any number of argument words.
+NO_STACK_ARG_CALLEES = "tools/no_stack_arg_callees.txt"
+
 # Capstone operand access flags (CS_AC_READ = 1, CS_AC_WRITE = 2).
 AC_READ = 1
 AC_WRITE = 2
@@ -106,6 +110,43 @@ def load_tail_call_exit_register(root: Optional[Path] = None) -> Dict[int, dict]
         rows[address] = {"address": address, "symbol": symbol, "retail_form": retail_form,
                          "differential": differential,
                          "where": f"{TAIL_CALL_EXIT_REGISTER}:{lineno}"}
+    return rows
+
+
+def load_no_stack_arg_callees(root: Optional[Path] = None) -> Dict[int, dict]:
+    """Read the register of callees that read no stack argument.
+
+    Each row names one callee whose retail body reads no `[esp + n]` word and
+    returns with a plain `ret`, so a caller pushing any number of argument words
+    is cdecl-compatible. Shape, tab-separated, all four columns mandatory:
+
+        <address> <Symbol> <retail form> <differential test>
+    """
+    path = (root or Path(__file__).resolve().parent.parent) / NO_STACK_ARG_CALLEES
+    rows: Dict[int, dict] = {}
+    if not path.is_file():
+        return rows
+    for lineno, line in enumerate(path.read_text().splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        columns = [c.strip() for c in line.split("\t")]
+        if len(columns) != 4:
+            raise SystemExit(f"{NO_STACK_ARG_CALLEES}:{lineno}: expected 4 tab-separated columns"
+                             " (address, symbol, retail form, differential test),"
+                             f" found {len(columns)}")
+        address_text, symbol, retail_form, differential = columns
+        try:
+            address = int(address_text, 16)
+        except ValueError:
+            raise SystemExit(f"{NO_STACK_ARG_CALLEES}:{lineno}: address {address_text!r} is not hexadecimal")
+        if address in rows:
+            raise SystemExit(f"{NO_STACK_ARG_CALLEES}:{lineno}: 0x{address:08X} is registered twice")
+        if not symbol or not retail_form or not differential:
+            raise SystemExit(f"{NO_STACK_ARG_CALLEES}:{lineno}: an empty column says nothing")
+        rows[address] = {"address": address, "symbol": symbol, "retail_form": retail_form,
+                         "differential": differential,
+                         "where": f"{NO_STACK_ARG_CALLEES}:{lineno}"}
     return rows
 
 
@@ -682,6 +723,7 @@ class AbiModel:
         self.plans: Dict[int, Plan] = {}
         self._insns: Dict[int, dict] = {}
         self.tail_call_exit_register = load_tail_call_exit_register()
+        self.no_stack_arg_callees = load_no_stack_arg_callees()
         self.tail_call_exit_used: set = set()
         for addr, fn in funcs.items():
             plan = build_plan(fn, an)

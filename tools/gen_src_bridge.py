@@ -1193,6 +1193,19 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
     return True, "ok"
 
 
+def call_arity_acceptable(callee_address: int, nargs: int, declared_params: int,
+                          no_stack_arg_callees: dict) -> bool:
+    """Whether a call-site argument count fits the callee.
+
+    Exact match is the rule; a callee registered in
+    `tools/no_stack_arg_callees.txt` reads no stack argument and returns with a
+    plain `ret`, so any pushed count is cdecl-compatible for it.
+    """
+    if nargs == declared_params:
+        return True
+    return callee_address in no_stack_arg_callees
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("exe")
@@ -1635,6 +1648,29 @@ def main() -> int:
                 f"{tail_row['where']}: the row names symbol {tail_row['symbol']!r} but"
                 f" symbols/symbols.tsv has {(named or {}).get('name')!r} at 0x{tail_address:08X}"
             )
+    for stack_address, stack_row in sorted(abi_model.no_stack_arg_callees.items()):
+        named = sym_by_addr.get(stack_address)
+        if named is None or named["name"] != stack_row["symbol"]:
+            raise SystemExit(
+                f"{stack_row['where']}: the row names symbol {stack_row['symbol']!r} but"
+                f" symbols/symbols.tsv has {(named or {}).get('name')!r} at 0x{stack_address:08X}"
+            )
+        stack_fn = funcs.get(stack_address)
+        stack_insns = getattr(stack_fn, "insns", None) or {}
+        if not stack_insns:
+            raise SystemExit(f"{stack_row['where']}: no decoded instructions at 0x{stack_address:08X}")
+        last = stack_insns[max(stack_insns)]
+        if last.mnem != "ret" or (last.raw.op_str or "").strip():
+            raise SystemExit(
+                f"{stack_row['where']}: the row claims a plain `ret` but 0x{last.addr:08X} is"
+                f" {last.text.strip()!r}"
+            )
+        for ins in stack_insns.values():
+            if re.search(r"\[\s*esp\s*\+\s*(?:0x[0-9a-fA-F]+|[0-9]+)\s*\]", ins.text):
+                raise SystemExit(
+                    f"{stack_row['where']}: the row claims no stack argument is read but"
+                    f" 0x{ins.addr:08X} reads {ins.text.strip()!r}"
+                )
     stale_tail_rows = sorted(set(abi_model.tail_call_exit_register) - abi_model.tail_call_exit_used)
     if stale_tail_rows:
         raise SystemExit(
@@ -1669,12 +1705,13 @@ def main() -> int:
                     # igi_guest_addr/igi_ptr inside the callee, and pointer
                     # returns keep the guest address in their low 32 bits
                     # (g_mem is 4 GiB aligned). Only arity must match.
-                    _, c_ret, c_params, _ = parsed_by_name[callee]
+                    c_addr, c_ret, c_params, _ = parsed_by_name[callee]
                     close = matching_paren(body, m.end() - 1)
                     if close > 0:
                         args_str = body[m.end() : close].strip()
                         nargs = len(split_top_level(args_str)) if args_str else 0
-                        if nargs != len(c_params):
+                        if not call_arity_acceptable(c_addr, nargs, len(c_params),
+                                                     abi_model.no_stack_arg_callees):
                             return False, {
                                 "subreason": "call-arity-mismatch",
                                 "callee": callee,
@@ -1689,12 +1726,13 @@ def main() -> int:
                     "callee_reason": callee_unsafe[callee],
                 }
             if callee in parsed_by_name:
-                _, _, c_params, _ = parsed_by_name[callee]
+                c_addr, _, c_params, _ = parsed_by_name[callee]
                 close = matching_paren(body, m.end() - 1)
                 if close > 0:
                     args_str = body[m.end() : close].strip()
                     nargs = len(split_top_level(args_str)) if args_str else 0
-                    if nargs != len(c_params):
+                    if not call_arity_acceptable(c_addr, nargs, len(c_params),
+                                                 abi_model.no_stack_arg_callees):
                         return False, {
                             "subreason": "call-arity-mismatch",
                             "callee": callee,

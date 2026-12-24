@@ -369,3 +369,45 @@ class TestNarrowParamWaiver(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipIf(bridge is None, "gen_src_bridge dependencies (capstone) not installed")
+class TestNoStackArgCalleeArity(unittest.TestCase):
+    """A registered callee reads no stack argument, so any pushed count is safe."""
+
+    REGISTERED = {0x004C1780: {"symbol": "Debug_Log"}}
+
+    def test_registered_callee_accepts_a_wider_call(self) -> None:
+        self.assertTrue(bridge.call_arity_acceptable(0x004C1780, 8, 0, self.REGISTERED))
+
+    def test_registered_callee_still_accepts_the_exact_count(self) -> None:
+        self.assertTrue(bridge.call_arity_acceptable(0x004C1780, 0, 0, self.REGISTERED))
+
+    def test_unregistered_callee_keeps_exact_arity(self) -> None:
+        self.assertFalse(bridge.call_arity_acceptable(0x00416920, 8, 0, self.REGISTERED))
+        self.assertFalse(bridge.call_arity_acceptable(0x00416920, 2, 3, self.REGISTERED))
+
+    def test_exact_match_is_accepted_without_any_register(self) -> None:
+        self.assertTrue(bridge.call_arity_acceptable(0x00416920, 3, 3, {}))
+
+
+class TestNoStackArgRegister(unittest.TestCase):
+    def test_register_rows_are_well_formed(self) -> None:
+        from tools import abi_analysis as abi
+        rows = abi.load_no_stack_arg_callees()
+        self.assertIn(0x00416920, rows)
+        self.assertIn(0x004C1780, rows)
+        for address, row in rows.items():
+            self.assertEqual(row["address"], address)
+            self.assertTrue(row["retail_form"])
+            self.assertTrue(row["differential"].startswith("tests/native/test_"))
+
+    def test_a_malformed_row_is_refused(self) -> None:
+        import tempfile
+        from tools import abi_analysis as abi
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "tools").mkdir()
+            (root / "tools" / "no_stack_arg_callees.txt").write_text("0x00416920 Game_GetWorld only-two\n")
+            with self.assertRaises(SystemExit):
+                abi.load_no_stack_arg_callees(root)

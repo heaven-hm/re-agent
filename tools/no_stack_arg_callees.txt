@@ -1,0 +1,21 @@
+# Callees proven from the retail disassembly to read no stack argument.
+#
+# A caller's call-site argument count has to match the callee's declared parameters
+# (`call-arity-mismatch`), because a callee that reads `[esp + n]` words observes
+# what the caller pushed. Some retail callees read no stack argument at all and
+# return with a plain `ret`, so the caller's extra pushed words are cdecl-compatible
+# -- the caller pops them and the callee never looks.
+#
+# A row clears the arity refusal for callers of the address it names and nothing
+# else: the symbol must be the function at that address in `symbols/symbols.tsv`,
+# the retail body must end in a plain `ret` and must not read any `[esp + n]` word
+# (checked against the decoded instructions when the bridge runs), and the row names
+# the dedicated differential test of the callee it describes.
+#
+# Shape, tab-separated, all four columns mandatory:
+#
+#   <address> <Symbol> <retail form> <differential test>
+#
+# US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
+0x00416920	Game_GetWorld	0x00416920 mov eax,[0x57BABC]; 0x00416925 mov eax,[eax+0x20]; 0x00416928 ret -- reads no stack argument, plain cdecl ret	tests/native/test_Game_GetWorld.py -- compiled C11 body against the retail bytes over the same seeded game global
+0x004C1780	Debug_Log	0x004C1780 ret -- a bare ret, reads no stack argument, plain cdecl ret	tests/native/test_Debug_Log.py -- compiled C11 body against the retail bytes
