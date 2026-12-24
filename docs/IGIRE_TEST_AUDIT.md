@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch11` at `e65210e39` - e65210e39 Keep SubLevel_Run locals aligned with its declared name override
-**Integration base:** `origin/develop` at `7130edda0` (merge-base `87de5c60a`)
+**Branch:** branch `swarm2700/indirect-call-batch11` at `d60468b3d` - d60468b3d Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch11
+**Integration base:** `origin/develop` at `408c8bbda` (merge-base `7130edda0`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -14,10 +14,10 @@
 | Active C11 natives | 2408 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 296 (296 names, 296 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2407 | tree |
+| `tests/native/test_*.py` files | 2411 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2382 of 2565 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2386 of 2569 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -66,14 +66,14 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/camera/Binocular_StopSound.json` | test module | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
-| `tests/golden/light/Light_Remove.json` | test module | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
-| `tests/golden/vehicle/Heli_StopSound.json` | test module | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
-| `tests/golden/vehicle/Plane_StopSound.json` | test module | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
-| `tests/native/test_Binocular_StopSound.py` | per-function test | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
-| `tests/native/test_Heli_StopSound.py` | per-function test | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
-| `tests/native/test_Light_Remove.py` | per-function test | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
-| `tests/native/test_Plane_StopSound.py` | per-function test | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
+| `tests/golden/render/PolyList_SetPos.json` | test module | 639b75175 Activate four call-free gate-fail natives |
+| `tests/golden/render/Texture_SetColorParams.json` | test module | 639b75175 Activate four call-free gate-fail natives |
+| `tests/golden/vehicle/Vehicle_ResetControls.json` | test module | 639b75175 Activate four call-free gate-fail natives |
+| `tests/golden/weapon/WeaponConfig_Clear.json` | test module | 639b75175 Activate four call-free gate-fail natives |
+| `tests/native/test_PolyList_SetPos.py` | per-function test | 639b75175 Activate four call-free gate-fail natives |
+| `tests/native/test_Texture_SetColorParams.py` | per-function test | 639b75175 Activate four call-free gate-fail natives |
+| `tests/native/test_Vehicle_ResetControls.py` | per-function test | 639b75175 Activate four call-free gate-fail natives |
+| `tests/native/test_WeaponConfig_Clear.py` | per-function test | 639b75175 Activate four call-free gate-fail natives |
 
 ## Test modules in this tree
 
@@ -81,8 +81,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2407 | 2407 | 2280 |
-| **total** | **2565** | **2565** | **2382** |
+| `native` | 2411 | 2411 | 2284 |
+| **total** | **2569** | **2569** | **2386** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -1724,6 +1724,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_PointLightObj_GetInfo.py` | 1 | 1 | yes |
 | `tests/native/test_PolyList_Close.py` | 1 | 1 | yes |
 | `tests/native/test_PolyList_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_PolyList_SetPos.py` | 1 | 1 | yes |
 | `tests/native/test_PolyList_SetStagesCB.py` | 1 | 1 | yes |
 | `tests/native/test_PolyList_SetUnusedMode.py` | 1 | 1 | yes |
 | `tests/native/test_Primitive_Register.py` | 1 | 1 | yes |
@@ -2310,6 +2311,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Texture_GetSizeId.py` | 1 | 1 | yes |
 | `tests/native/test_Texture_ReloadAll.py` | 2 | 2 | yes |
 | `tests/native/test_Texture_ResetColorParams.py` | 1 | 1 | yes |
+| `tests/native/test_Texture_SetColorParams.py` | 1 | 1 | yes |
 | `tests/native/test_Texture_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Tga_WriteHeader.py` | 1 | 1 | yes |
 | `tests/native/test_ToggleBox_Activate.py` | 2 | 2 | yes |
@@ -2369,6 +2371,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Vehicle_GetSaveEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Vehicle_GetStateSizeEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Vehicle_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_ResetControls.py` | 1 | 1 | yes |
 | `tests/native/test_Vehicle_SetTaskList.py` | 1 | 1 | yes |
 | `tests/native/test_ViewSlot_Alloc.py` | 1 | 1 | yes |
 | `tests/native/test_ViewSlot_Free.py` | 1 | 4 | yes |
@@ -2409,6 +2412,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Water_SetTint.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponConfigContainer_Create.py` | 1 | 1 | no |
 | `tests/native/test_WeaponConfigContainer_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_WeaponConfig_Clear.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponConfig_Create.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponConfig_GetEvent.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponConfig_GetParams.py` | 1 | 1 | yes |
