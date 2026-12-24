@@ -69,3 +69,50 @@ LightSource_Add	0x005268E0	cdecl	c3 at 0x00526919 -- `ret` with no immediate; th
 TaskRef_Add	0x00401AE0	cdecl	c3 at 0x00401B1C -- `ret` with no immediate; the declaration has one parameter
 TaskType_ResetAll	0x004011B0	cdecl	c3 at 0x004011C6 -- `ret` with no immediate; the declaration has no parameters
 ParamEnum_Setup	0x004F1D60	cdecl	c3 at 0x004F1D79 -- `ret` with no immediate; the declaration has two parameters
+AIDetector_RemoveSlot	0x004894E0	cdecl	c3 at 0x004894FC -- `ret` with no immediate
+AIKickGrenade_End	0x0048E230	cdecl	c3 at 0x0048E248 -- `ret` with no immediate
+AISetCombat_End	0x0048E5F0	cdecl	c3 at 0x0048E61C -- `ret` with no immediate
+AITarget_Free	0x004511D0	cdecl	c3 at 0x004511EC -- `ret` with no immediate
+AmbientArea_Delete	0x0044C700	cdecl	c3 at 0x0044C728 -- `ret` with no immediate
+Human_RemoveRefs	0x0045EFD0	cdecl	c3 at 0x0045F048 -- `ret` with no immediate
+Soldier_EnsureWeapon	0x0045D360	cdecl	c3 at 0x0045D3BD -- `ret` with no immediate
+ComputerItem_AddToList	0x0046B940	cdecl	c3 at 0x0046B955 -- `ret` with no immediate
+ComputerMap_ClearTarget	0x0046A0A0	cdecl	c3 at 0x0046A0C3 -- `ret` with no immediate
+ComputerMap_Delete	0x0046AA80	cdecl	c3 at 0x0046AAC3 -- `ret` with no immediate
+SoundManager_Delete	0x0051C0A0	cdecl	c3 at 0x0051C0B2 -- `ret` with no immediate
+Car_SaveState	0x0042FB10	cdecl	c3 at 0x0042FB39 -- `ret` with no immediate
+Heli_LoadState	0x00432F20	cdecl	c3 at 0x00432F32 -- `ret` with no immediate
+Heli_SaveState	0x00432F40	cdecl	c3 at 0x00432F5D -- `ret` with no immediate
+Plane_SaveState	0x00434DA0	cdecl	c3 at 0x00434DE5 -- `ret` with no immediate
+AlarmLight_Destroy	0x0043A5F0	cdecl	c3 at 0x0043A65B -- `ret` with no immediate
+Human_GetWeaponHandler	0x00460070	cdecl	c3 at 0x00460084 -- `ret` with no immediate
+Human_SetClimbObject	0x004636A0	cdecl	c3 at 0x004636DA -- `ret` with no immediate
+HumanAI_IsDead	0x00451330	cdecl	c3 at 0x00451340 -- `ret` with no immediate
+Primitive_Register	0x004978D0	cdecl	c3 at 0x004978DD -- `ret` with no immediate
+Sprite_GetHeight	0x004B70F0	cdecl	c3 at 0x004B70FD -- `ret` with no immediate
+Sound_Find	0x00496450	cdecl	c3 at 0x00496467 -- `ret` with no immediate
+AnimCam_LoadState	0x0052A1F0	cdecl	c3 at 0x0052A20B -- `ret` with no immediate
+AnimCam_SaveState	0x0052A1D0	cdecl	c3 at 0x0052A1EB -- `ret` with no immediate
+BoneDynCubeObj_GetInfo	0x004D9480	cdecl	c3 at 0x004D94E4 -- `ret` with no immediate
+Lexer_IsInteger	0x004C01D0	cdecl	c3 at 0x004C01F6 -- `ret` with no immediate
+Grid_Width	0x004B7BF0	cdecl	c3 at 0x004B7C14 -- `ret` with no immediate
+List_GetNth	0x004CF300	cdecl	c3 at 0x004CF323 -- `ret` with no immediate
+Iff_FindChunk	0x00517940	cdecl	c3 at 0x00517979 -- `ret` with no immediate
+Iff_FindNextChunk	0x00517980	cdecl	c3 at 0x005179AF -- `ret` with no immediate
+Sound_HashBucket	0x00497450	cdecl	c3 at 0x0049749B -- `ret` with no immediate
+Offscreen_Clear	0x00498260	cdecl	c3 at 0x00498288 -- `ret` with no immediate
+BoneObj_AllocBlendNode	0x004D35B0	cdecl	c3 at 0x004D35F2 -- `ret` with no immediate
+AIClaim_IsClaimed	0x004532D0	cdecl	c3 at 0x004532EF -- `ret` with no immediate
+GraphStream_Find	0x004FA140	cdecl	c3 at 0x004FA15E -- `ret` with no immediate
+AmmoList_Find	0x0047CEE0	cdecl	c3 at 0x0047CF05 -- `ret` with no immediate
+NodeGrid_Find	0x00452BE0	cdecl	c3 at 0x00452C09 -- `ret` with no immediate
+Chunk_FirstChild	0x004B7490	cdecl	c3 at 0x004B74BE -- `ret` with no immediate
+Chunk_Data	0x004B74D0	cdecl	c3 at 0x004B7523 -- `ret` with no immediate
+Game_EnableMusic	0x00415A10	cdecl	c3 at 0x00415A51 -- plain ret, caller cleans the single out-pointer argument
+Game_DisableMusic	0x00415A60	cdecl	c3 at 0x00415AA2 -- plain ret, caller cleans the single out-pointer argument
+Config_GraphicOptionsNumPerfLevels	0x00405620	cdecl	c3 at 0x0040565B -- plain ret, caller cleans the single out-pointer argument
+Task_DeclareParameters	0x004F0740	cdecl	c3 at 0x004F077B -- plain ret, caller cleans the single out-pointer argument
+BreakScript	0x004B8C10	cdecl	c3 at 0x004B8C55 -- plain ret, caller cleans the single out-pointer argument
+MenuManager_DeactivatePopuScreen	0x00417960	cdecl	c3 at 0x004179AD -- plain ret, caller cleans the two arguments
+Game_EnablePlayerInput	0x00415830	cdecl	c3 at 0x00415889 -- plain ret, caller cleans the single out-pointer argument
+Game_DisablePlayerInput	0x004157D0	cdecl	c3 at 0x00415829 -- plain ret, caller cleans the single out-pointer argument

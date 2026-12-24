@@ -15,32 +15,34 @@
  */
 #include "core.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 ScriptValue * Game_DisablePlayerInput(ScriptValue * scriptValue)
 {
+  rt_native_method_enter(0x004157D0u, "Game_DisablePlayerInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
   int32_t player;
   int32_t intValue2;
-  uint8_t ** uintPtrPtr3;
-  uint8_t * stackPtrArray_18 [6];
+  uint32_t frame = src_guest_stack_alloc(24u);
+  uint32_t * value_words = (uint32_t *)igi_ptr((uintptr_t)(frame + 0u));
 
   intValue2 = 0;
   do {
     player = Game_GetPlayer(intValue2);
     if (player != 0) {
-      Human_LockInput((Human *)(uintptr_t)(player));
+      Human_LockInput(((Human *)igi_ptr((uintptr_t)((player)))));
     }
     intValue2 = intValue2 + 1;
   } while (intValue2 < 4);
-  stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x1)));
-  stackPtrArray_18[2] = (uint8_t *)0x0;
-  stackPtrArray_18[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x3ff00000)));
-  stackPtrArray_18[4] = &globalData_00567c74;
-  uintPtrPtr3 = stackPtrArray_18;
-  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *out = *uintPtrPtr3;
-    uintPtrPtr3 = uintPtrPtr3 + 1;
-    out = out + 1;
+  value_words[0] = 0x1u;
+  value_words[2] = 0u;
+  value_words[3] = 0x3ff00000u;
+  value_words[4] = 0x00567C74u;
+  for (intValue2 = 0; intValue2 != 6; intValue2 = intValue2 + 1) {
+    out[intValue2] = value_words[intValue2];
   }
-  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+  src_guest_stack_free(24u);
+  return scriptValue;
 
 }
