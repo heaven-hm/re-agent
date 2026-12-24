@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 781 |
-| - oracle bucket | 781 |
+| VERIFIED (total) | 785 |
+| - oracle bucket | 785 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 781 |
+| VERIFIED | 785 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9436,6 +9436,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Particle2D_GetLight` @ `0x004FD4E0`
+
+- Source: `src/fx/Particle2D_GetLight.c`
+- Test: `tests/native/test_Particle2D_GetLight.py::test_Particle2D_GetLight_sums_particle_light`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FD4E0, executed in the Unicorn oracle.
+- Fixture provenance: One seeded light entry, base colour, and a 0.5 scale.
+- Observables compared: out rgb
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Water_TestPoints` @ `0x00518E50`
+
+- Source: `src/fx/Water_TestPoints.c`
+- Test: `tests/native/test_Water_TestPoints.py::test_Water_TestPoints_Marks_points_inside_water_bounds`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00518E50, executed in the Unicorn oracle.
+- Fixture provenance: One point inside the seeded water bounds and one outside; the result array starts sentinel.
+- Observables compared: results array
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `DiscardTerrain_CollQuery` @ `0x0052BF00`
+
+- Source: `src/discardterrain/DiscardTerrain_CollQuery.c`
+- Test: `tests/native/test_DiscardTerrain_CollQuery.py::test_DiscardTerrain_CollQuery_clears_inside_query_flags`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052BF00, executed in the Unicorn oracle.
+- Fixture provenance: One query point inside the seeded bounding box.
+- Observables compared: query flag
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Asm_FindLabel` @ `0x004BAFA0`
+
+- Source: `src/asm/Asm_FindLabel.c`
+- Test: `tests/native/test_Asm_FindLabel.py::test_Asm_FindLabel_returns_null_when_the_name_is_missing`
+- Oracle provenance: The handler looks the name up in the assembler's symbol table through SymbolTable_Lookup and converts the found entry back to a pointer. 004bafa0 push ecx; 004bafa1 mov eax, dword ptr [esp + 0xc]; 004bafa5 mov edx, dword ptr [esp + 8]; 004bafa9 push eax; 004bafaa lea ecx, [esp + 4]; 004bafae mov eax, dword ptr [edx + 0x1c]; 004bafb1 push ecx; 004bafb2 push eax; 004bafb3 mov dword ptr [esp + 0xc], 0; 004bafbb call 0x4c0620; 004bafc0 mov eax, dword ptr [esp + 0xc]; 004bafc4 add esp, 0x10; 004bafc7 ret
+- Fixture provenance: tests/native/test_Asm_FindLabel.py seeds a QvmAsm block at 0x00B18000 whose +0x1c word points at a one-bucket symbol table (0x00B18100) with a single empty node (0x00B18300), passes the name string at 0x00B18400 and asserts the missing-label path returns 0.
+- Observables compared: eax (the found label pointer, 0 when the name is missing) versus retail, the seeded symbol table, bucket and node versus retail
+- Side effects: SymbolTable_Lookup writes its out-word into a guest scratch word for both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with default (zeroed) surrounding state.
+- Notes: 
+
 ### `Anim_SetSpeed` @ `0x004D6580`
 
 - Source: `src/anim/Anim_SetSpeed.c`
@@ -9550,7 +9598,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2184 retail-evidenced functions; only the entries
+1. Manually inspect the 2188 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
