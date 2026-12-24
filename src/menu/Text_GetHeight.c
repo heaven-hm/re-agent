@@ -17,8 +17,8 @@
 
 int Text_GetHeight(Text * text)
 {
-  uint32_t * task = (uint32_t *)igi_ptr((uintptr_t)(text));
-  Grid_Height(((Grid *)igi_ptr((uintptr_t)((*task)))));
-  return (int)(0);
-
+  rt_native_method_enter(0x004B7E00u, "Text_GetHeight", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  int32_t text_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
+  uint32_t grid_address = *((uint32_t *)igi_ptr((uintptr_t)(text_address)));
+  return Grid_Height((Grid *)igi_ptr((uintptr_t)(igi_guest_ptr(grid_address))));
 }

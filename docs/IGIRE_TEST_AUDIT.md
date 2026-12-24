@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch6` at `56b3c82e9` - 56b3c82e9 Record golden vectors and review evidence for batch 6
-**Integration base:** `origin/develop` at `adfa484be` (merge-base `be5adcd40`)
+**Branch:** branch `swarm2700/indirect-call-batch6` at `bc9be8cbf` - bc9be8cbf Activate five renderer callback and typewriter natives
+**Integration base:** `origin/develop` at `9c2c80a31` (merge-base `adfa484be`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2306 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 2313 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 263 (263 names, 263 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2299 | tree |
+| `tests/native/test_*.py` files | 2303 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2277 of 2457 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2281 of 2461 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **248 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2301 of 2306 active hooks have no passing retail comparison** in the last recorded session: 5 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2308 of 2313 active hooks have no passing retail comparison** in the last recorded session: 5 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,31 +62,18 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-21 test files exist on the integration base and are absent from this branch: **8** per-function native tests and **13** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+8 test files exist on the integration base and are absent from this branch: **4** per-function native tests and **4** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/anim/BoneObj_FadeSelectCB.json` | test module | efd772cda x87 batch 4: verify four more callee-clean float natives |
-| `tests/golden/anim/SplineObj_GetWaypointCount.json` | test module | ea76a0939 Batch 6 of body-extra-out: 2 natives, the task-tree and coll-filter bodies |
-| `tests/golden/core/App_SetErrorHandlers.json` | test module | fae04de8d Record App_SetErrorHandlers evidence and golden vectors for the handler setters |
-| `tests/golden/error/Error_SetExitHandler.json` | test module | fae04de8d Record App_SetErrorHandlers evidence and golden vectors for the handler setters |
-| `tests/golden/error/Error_SetHandler.json` | test module | fae04de8d Record App_SetErrorHandlers evidence and golden vectors for the handler setters |
-| `tests/golden/human/HumanPlayer_FadeFlash.json` | test module | efd772cda x87 batch 4: verify four more callee-clean float natives |
-| `tests/golden/human/HumanView_WeaponAtTarget.json` | test module | efd772cda x87 batch 4: verify four more callee-clean float natives |
-| `tests/golden/mem/Mem_PushMode.json` | test module | e8b81feb6 Narrow Mem_PushMode's mode argument to one byte and activate it |
-| `tests/golden/misc/Warning_SetHandler.json` | test module | fae04de8d Record App_SetErrorHandlers evidence and golden vectors for the handler setters |
-| `tests/golden/vehicle/CarAI_GetPedals.json` | test module | efd772cda x87 batch 4: verify four more callee-clean float natives |
-| `tests/golden/weapon/Gun_CollFilter.json` | test module | ea76a0939 Batch 6 of body-extra-out: 2 natives, the task-tree and coll-filter bodies |
-| `tests/igire/level_param_test.py` | test module | b862984e3 port: IGI-RE level_param and win_app scenario files (138 differential cases) |
-| `tests/igire/win_app_test.py` | test module | b862984e3 port: IGI-RE level_param and win_app scenario files (138 differential cases) |
-| `tests/native/test_App_SetErrorHandlers.py` | per-function test | f71462c1b Seed and watch the neighbouring handler word so a wide store fails the setter tests |
-| `tests/native/test_BoneObj_FadeSelectCB.py` | per-function test | efd772cda x87 batch 4: verify four more callee-clean float natives |
-| `tests/native/test_CarAI_GetPedals.py` | per-function test | efd772cda x87 batch 4: verify four more callee-clean float natives |
-| `tests/native/test_Gun_CollFilter.py` | per-function test | ea76a0939 Batch 6 of body-extra-out: 2 natives, the task-tree and coll-filter bodies |
-| `tests/native/test_HumanPlayer_FadeFlash.py` | per-function test | efd772cda x87 batch 4: verify four more callee-clean float natives |
-| `tests/native/test_HumanView_WeaponAtTarget.py` | per-function test | efd772cda x87 batch 4: verify four more callee-clean float natives |
-| `tests/native/test_Mem_PushMode.py` | per-function test | e8b81feb6 Narrow Mem_PushMode's mode argument to one byte and activate it |
-| `tests/native/test_SplineObj_GetWaypointCount.py` | per-function test | ea76a0939 Batch 6 of body-extra-out: 2 natives, the task-tree and coll-filter bodies |
+| `tests/golden/menu/Text_GetHeight.json` | test module | 8667ba873 pointer-width batch 4: evidence for the four Text_* natives |
+| `tests/golden/menu/Text_GetWidth.json` | test module | 8667ba873 pointer-width batch 4: evidence for the four Text_* natives |
+| `tests/golden/menu/Text_Height.json` | test module | 8667ba873 pointer-width batch 4: evidence for the four Text_* natives |
+| `tests/golden/menu/Text_Width.json` | test module | 8667ba873 pointer-width batch 4: evidence for the four Text_* natives |
+| `tests/native/test_Text_GetHeight.py` | per-function test | 65f933609 pointer-width batch 4 (wip): four text-size getters onto the guest-pointer adapter |
+| `tests/native/test_Text_GetWidth.py` | per-function test | 65f933609 pointer-width batch 4 (wip): four text-size getters onto the guest-pointer adapter |
+| `tests/native/test_Text_Height.py` | per-function test | 65f933609 pointer-width batch 4 (wip): four text-size getters onto the guest-pointer adapter |
+| `tests/native/test_Text_Width.py` | per-function test | 65f933609 pointer-width batch 4 (wip): four text-size getters onto the guest-pointer adapter |
 
 ## Test modules in this tree
 
@@ -94,8 +81,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2299 | 2299 | 2175 |
-| **total** | **2457** | **2457** | **2277** |
+| `native` | 2303 | 2303 | 2179 |
+| **total** | **2461** | **2461** | **2281** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -2212,6 +2199,10 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_TextWin_VPrintf.py` | 1 | 1 | yes |
 | `tests/native/test_Text_Draw.py` | 1 | 1 | yes |
 | `tests/native/test_Text_Free.py` | 1 | 4 | yes |
+| `tests/native/test_Text_GetHeight.py` | 2 | 2 | yes |
+| `tests/native/test_Text_GetWidth.py` | 2 | 2 | yes |
+| `tests/native/test_Text_Height.py` | 2 | 2 | yes |
+| `tests/native/test_Text_Width.py` | 2 | 2 | yes |
 | `tests/native/test_TextureModifier_Collect.py` | 1 | 1 | yes |
 | `tests/native/test_TextureModifier_Create.py` | 1 | 4 | yes |
 | `tests/native/test_TextureModifier_Delete.py` | 4 | 4 | yes |

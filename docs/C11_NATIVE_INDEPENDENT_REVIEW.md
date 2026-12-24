@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 666 |
-| - oracle bucket | 666 |
+| VERIFIED (total) | 670 |
+| - oracle bucket | 670 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 666 |
+| VERIFIED | 670 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8008,6 +8008,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Text_GetWidth` @ `0x004B7DF0`
+
+- Source: `src/menu/Text_GetWidth.c`
+- Test: `tests/native/test_Text_GetWidth.py::test_Text_GetWidth_widest_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7DF0: mov eax,[esp+4]; mov ecx,[eax]; push ecx; call Grid_Width; add esp,4; ret. The text's first word is the grid pointer and the call's result is returned.
+- Fixture provenance: tests/native/test_Text_GetWidth.py seeds a text at 0x00B00000 whose grid is at 0x00B01000 with three widths (5, 9, 4) at 0x00B02000 and an empty grid.
+- Observables compared: eax (the widest width of the grid) versus retail for every case, the text, grid and width-table regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The grid's frame count is a signed 16-bit field; only non-negative counts are swept.
+- Notes: The decompiled body discarded Grid_Width's result and returned 0; the body now returns it.
+
+### `Text_GetHeight` @ `0x004B7E00`
+
+- Source: `src/menu/Text_GetHeight.c`
+- Test: `tests/native/test_Text_GetHeight.py::test_Text_GetHeight_first_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7E00: mov eax,[esp+4]; mov ecx,[eax]; push ecx; call Grid_Height; add esp,4; ret. The text's first word is the grid pointer and Grid_Height's result is returned.
+- Fixture provenance: tests/native/test_Text_GetHeight.py seeds a text whose grid names a real sprite at 0x00B02000 and frame table at 0x00B03000, covering frame indices 0 and 1 and a negative grid height.
+- Observables compared: eax (the grid height) versus retail for every case, the text, grid, sprite and frame regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: One sprite layout is exercised: frames pointer at sprite+8 and frame count at sprite+0x14.
+- Notes: The decompiled body returned 0 instead of the callee's result.
+
+### `Text_Width` @ `0x004B6E70`
+
+- Source: `src/menu/Text_Width.c`
+- Test: `tests/native/test_Text_Width.py::test_Text_Width_widest_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B6E70: mov eax,[esp+4]; push eax; call Text_GetWidth; add esp,4; ret.
+- Fixture provenance: tests/native/test_Text_Width.py seeds a text whose grid carries three widths (4, 12, 7) and an empty grid.
+- Observables compared: eax (the forwarded width) versus retail for every case, the text, grid and width-table regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Forwarding only; the callee's own limits apply.
+- Notes: The decompiled body dropped the forwarded return value.
+
+### `Text_Height` @ `0x004B6E80`
+
+- Source: `src/menu/Text_Height.c`
+- Test: `tests/native/test_Text_Height.py::test_Text_Height_first_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B6E80: mov eax,[esp+4]; push eax; call Text_GetHeight; add esp,4; ret.
+- Fixture provenance: tests/native/test_Text_Height.py seeds a text whose grid names a real sprite and frame table, covering frame index 0 and a negative grid height.
+- Observables compared: eax (the forwarded height) versus retail for every case, the text, grid, sprite and frame regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Forwarding only; the callee's own limits apply.
+- Notes: The decompiled body dropped the forwarded return value.
+
 ### `Direct3D_FreeVertexBuffers` @ `0x00493A10`
 
 - Source: `src/d3d/Direct3D_FreeVertexBuffers.c`
@@ -8170,7 +8218,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2069 retail-evidenced functions; only the entries
+1. Manually inspect the 2073 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

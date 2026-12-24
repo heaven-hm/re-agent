@@ -11,7 +11,7 @@
  "dispatch": {
   "compiled": 5724,
   "active": 1710,
-  "source": "build/gen/src_dispatch.c from a configure+build of the consolidated pointer-width branch after merging origin/develop 0012c0674 (g_src_compiled_total, g_src_active_total); includes the 42 pointer-width activations"
+  "source": "build/gen/src_dispatch.c from a configure+build of the pointer-width batch 4 branch after merging origin/develop be5adcd40 (g_src_compiled_total, g_src_active_total); includes the four Text_* activations"
  },
  "runtime_totals": {
   "active_functions_executed": 186,
@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2313,
-  "measured_head": "8ffce2222",
+  "active": 2305,
+  "measured_head": "4e7ab03ca merged with origin/develop be5adcd40",
   "measured_at": "2026-12-24",
-  "source": "build/gen/src_dispatch.c from a configure of swarm2700/indirect-call-batch6 at 8ffce2222 after merging origin/develop adfa484be (g_src_compiled_total, g_src_active_total)"
+  "source": "build/gen/src_dispatch.c from a configure+build of the pointer-width batch 4 branch after merging origin/develop be5adcd40 (g_src_compiled_total, g_src_active_total); includes the four Text_* activations"
  }
 }

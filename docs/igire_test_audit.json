@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "56b3c82e910bb2a05c5a28e08ac43a5d3403b369",
+  "head": "bc9be8cbfb33d2555731d45d02ee25456f5df866",
   "branch": "swarm2700/indirect-call-batch6",
-  "describe": "56b3c82e9 Record golden vectors and review evidence for batch 6",
-  "base": "be5adcd4067bec4d3511910f804da8aa150617bd",
-  "develop": "adfa484beb0304ea0e24d00c54e54da7045ff43d"
+  "describe": "bc9be8cbf Activate five renderer callback and typewriter natives",
+  "base": "adfa484beb0304ea0e24d00c54e54da7045ff43d",
+  "develop": "9c2c80a31cf8e9a0c012eec635ed7edf7eb166fa"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2306,
+  "active_natives": 2313,
   "manifest_entries": 263,
   "manifest_unique_names": 263,
   "manifest_unique_addresses": 263,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2299,
+  "native_test_files": 2303,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2457,
-  "test_modules_reaching_oracle": 2277
+  "test_modules_total": 2461,
+  "test_modules_reaching_oracle": 2281
  },
  "suite": null,
  "verified_manifest": {
@@ -13129,9 +13129,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2306,
+  "active_natives": 2313,
   "with_passing_retail_comparison": 5,
-  "without_passing_retail_comparison": 2301,
+  "without_passing_retail_comparison": 2308,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -13335,6 +13335,7 @@
    "AppMain_AddWinProcCallback",
    "AppMain_SetRunning",
    "AppMain_WinMain",
+   "App_SetErrorHandlers",
    "AreaActivate_Activate",
    "AreaActivate_AddCriteria",
    "AreaActivate_Close",
@@ -13388,6 +13389,7 @@
    "BoneObj_DeleteBlendNode",
    "BoneObj_DeleteBlendNodeBranch",
    "BoneObj_FadeFreeCB",
+   "BoneObj_FadeSelectCB",
    "BoneObj_FindBlendParent",
    "BoneObj_Free",
    "BoneObj_FreeAll",
@@ -13436,6 +13438,7 @@
    "CarAI_Create",
    "CarAI_GetCarPos",
    "CarAI_GetParams",
+   "CarAI_GetPedals",
    "CarAI_IsMoveCmd",
    "CarAI_IsStopCmd",
    "CarDoor_Close",
@@ -14025,6 +14028,7 @@
    "GunShot_UpdateTrails",
    "Gun_AddHandler",
    "Gun_Close",
+   "Gun_CollFilter",
    "Gun_Delete",
    "Gun_DrawHandler",
    "Gun_GetEvent0",
@@ -14126,6 +14130,7 @@
    "HumanPlayer_ClearFlagD68",
    "HumanPlayer_Close",
    "HumanPlayer_DeactivateHandler",
+   "HumanPlayer_FadeFlash",
    "HumanPlayer_FadeHitFlash",
    "HumanPlayer_GetParamTableHandler",
    "HumanPlayer_GetType",
@@ -14172,6 +14177,7 @@
    "HumanView_SetZoomed",
    "HumanView_SoundInfoHandler",
    "HumanView_UnlockPitch",
+   "HumanView_WeaponAtTarget",
    "Human_ActivateHandler",
    "Human_ApplyGravity",
    "Human_BeginUse",
@@ -14372,6 +14378,7 @@
    "Mem_GetMode",
    "Mem_Init",
    "Mem_PopMode",
+   "Mem_PushMode",
    "Mem_SetDefaultMode",
    "MenuButton_GetParams",
    "MenuButton_New",
@@ -15096,6 +15103,7 @@
    "SplineObj_Close",
    "SplineObj_Create",
    "SplineObj_GetParams",
+   "SplineObj_GetWaypointCount",
    "SplinePathGuide_Close",
    "SplinePathGuide_Create",
    "SplinePathGuide_Delete",
@@ -15185,7 +15193,6 @@
    "TagItem_OnChanged",
    "TagItem_SetParamType",
    "TagItem_Shutdown",
-   "TaskEvent_Alloc2",
    "TaskEvent_Free",
    "TaskEvent_Free2",
    "TaskEvent_ResetAll",
@@ -16543,130 +16550,52 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/anim/BoneObj_FadeSelectCB.json",
+   "path": "tests/golden/menu/Text_GetHeight.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "efd772cda x87 batch 4: verify four more callee-clean float natives"
+   "introduced_on_base": "8667ba873 pointer-width batch 4: evidence for the four Text_* natives"
   },
   {
-   "path": "tests/golden/anim/SplineObj_GetWaypointCount.json",
+   "path": "tests/golden/menu/Text_GetWidth.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "ea76a0939 Batch 6 of body-extra-out: 2 natives, the task-tree and coll-filter bodies"
+   "introduced_on_base": "8667ba873 pointer-width batch 4: evidence for the four Text_* natives"
   },
   {
-   "path": "tests/golden/core/App_SetErrorHandlers.json",
+   "path": "tests/golden/menu/Text_Height.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "fae04de8d Record App_SetErrorHandlers evidence and golden vectors for the handler setters"
+   "introduced_on_base": "8667ba873 pointer-width batch 4: evidence for the four Text_* natives"
   },
   {
-   "path": "tests/golden/error/Error_SetExitHandler.json",
+   "path": "tests/golden/menu/Text_Width.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "fae04de8d Record App_SetErrorHandlers evidence and golden vectors for the handler setters"
+   "introduced_on_base": "8667ba873 pointer-width batch 4: evidence for the four Text_* natives"
   },
   {
-   "path": "tests/golden/error/Error_SetHandler.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "fae04de8d Record App_SetErrorHandlers evidence and golden vectors for the handler setters"
-  },
-  {
-   "path": "tests/golden/human/HumanPlayer_FadeFlash.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "efd772cda x87 batch 4: verify four more callee-clean float natives"
-  },
-  {
-   "path": "tests/golden/human/HumanView_WeaponAtTarget.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "efd772cda x87 batch 4: verify four more callee-clean float natives"
-  },
-  {
-   "path": "tests/golden/mem/Mem_PushMode.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "e8b81feb6 Narrow Mem_PushMode's mode argument to one byte and activate it"
-  },
-  {
-   "path": "tests/golden/misc/Warning_SetHandler.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "fae04de8d Record App_SetErrorHandlers evidence and golden vectors for the handler setters"
-  },
-  {
-   "path": "tests/golden/vehicle/CarAI_GetPedals.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "efd772cda x87 batch 4: verify four more callee-clean float natives"
-  },
-  {
-   "path": "tests/golden/weapon/Gun_CollFilter.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "ea76a0939 Batch 6 of body-extra-out: 2 natives, the task-tree and coll-filter bodies"
-  },
-  {
-   "path": "tests/igire/level_param_test.py",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "b862984e3 port: IGI-RE level_param and win_app scenario files (138 differential cases)"
-  },
-  {
-   "path": "tests/igire/win_app_test.py",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "b862984e3 port: IGI-RE level_param and win_app scenario files (138 differential cases)"
-  },
-  {
-   "path": "tests/native/test_App_SetErrorHandlers.py",
+   "path": "tests/native/test_Text_GetHeight.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "f71462c1b Seed and watch the neighbouring handler word so a wide store fails the setter tests"
+   "introduced_on_base": "65f933609 pointer-width batch 4 (wip): four text-size getters onto the guest-pointer adapter"
   },
   {
-   "path": "tests/native/test_BoneObj_FadeSelectCB.py",
+   "path": "tests/native/test_Text_GetWidth.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "efd772cda x87 batch 4: verify four more callee-clean float natives"
+   "introduced_on_base": "65f933609 pointer-width batch 4 (wip): four text-size getters onto the guest-pointer adapter"
   },
   {
-   "path": "tests/native/test_CarAI_GetPedals.py",
+   "path": "tests/native/test_Text_Height.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "efd772cda x87 batch 4: verify four more callee-clean float natives"
+   "introduced_on_base": "65f933609 pointer-width batch 4 (wip): four text-size getters onto the guest-pointer adapter"
   },
   {
-   "path": "tests/native/test_Gun_CollFilter.py",
+   "path": "tests/native/test_Text_Width.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "ea76a0939 Batch 6 of body-extra-out: 2 natives, the task-tree and coll-filter bodies"
-  },
-  {
-   "path": "tests/native/test_HumanPlayer_FadeFlash.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "efd772cda x87 batch 4: verify four more callee-clean float natives"
-  },
-  {
-   "path": "tests/native/test_HumanView_WeaponAtTarget.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "efd772cda x87 batch 4: verify four more callee-clean float natives"
-  },
-  {
-   "path": "tests/native/test_Mem_PushMode.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "e8b81feb6 Narrow Mem_PushMode's mode argument to one byte and activate it"
-  },
-  {
-   "path": "tests/native/test_SplineObj_GetWaypointCount.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "ea76a0939 Batch 6 of body-extra-out: 2 natives, the task-tree and coll-filter bodies"
+   "introduced_on_base": "65f933609 pointer-width batch 4 (wip): four text-size getters onto the guest-pointer adapter"
   }
  ]
 }
