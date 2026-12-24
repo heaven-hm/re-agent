@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	246
+ceiling_active_untested	244
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -36,7 +36,7 @@ GuardGenerator_Changed	no tests/native/test_GuardGenerator_Changed.py and no evi
 GuardGenerator_Close	no tests/native/test_GuardGenerator_Close.py and no evidence record; nothing compares this body against retail
 GuardTemplate_New	no tests/native/test_GuardTemplate_New.py and no evidence record; nothing compares this body against retail
 
-# anim: 15
+# anim: 13
 AnimCam_Run	no tests/native/test_AnimCam_Run.py and no evidence record; nothing compares this body against retail
 AnimSound_Fire	no tests/native/test_AnimSound_Fire.py and no evidence record; nothing compares this body against retail
 AnimTask_Close	no tests/native/test_AnimTask_Close.py and no evidence record; nothing compares this body against retail
@@ -48,8 +48,6 @@ BoneObj_AnimFreeCB	no tests/native/test_BoneObj_AnimFreeCB.py and no evidence re
 BoneObj_DeleteBlendNode	no tests/native/test_BoneObj_DeleteBlendNode.py and no evidence record; nothing compares this body against retail
 BoneObj_DeleteBlendNodeBranch	no tests/native/test_BoneObj_DeleteBlendNodeBranch.py and no evidence record; nothing compares this body against retail
 BoneObj_FadeFreeCB	no tests/native/test_BoneObj_FadeFreeCB.py and no evidence record; nothing compares this body against retail
-BoneObj_FreeFade	no tests/native/test_BoneObj_FreeFade.py and no evidence record; nothing compares this body against retail
-BoneObj_FreeOrientation	no tests/native/test_BoneObj_FreeOrientation.py and no evidence record; nothing compares this body against retail
 BoneObj_ParentOrientationCB	no tests/native/test_BoneObj_ParentOrientationCB.py and no evidence record; nothing compares this body against retail
 RigidDynCubeObj_ParseConfigFile	no tests/native/test_RigidDynCubeObj_ParseConfigFile.py and no evidence record; nothing compares this body against retail
 

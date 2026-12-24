@@ -14,34 +14,32 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "joystick.h"
-
 void Joystick_Shutdown(void)
 {
-  int32_t * ptrVal1;
-  int32_t * ptrVal2;
-  int32_t intValue3;
-
-  if (globalData_00a7b4f0 == (int32_t *)0x0) {
+  rt_native_method_enter(0x00509E90u, "Joystick_Shutdown", 0u);
+  if (globalData_00a7b4f0 == 0) {
     globalData_00a7b638 = 0;
     return;
   }
-  intValue3 = 0;
-  if (0 < globalData_00a7b638) {
-    ptrVal2 = &globalData_00a7b4e0;
-    do {
-      ptrVal1 = (int32_t *)*ptrVal2;
-      if (ptrVal1 != (int32_t *)0x0) {
-        (**(CodePointer **)(*ptrVal1 + 0x20))(ptrVal1);
-        (**(CodePointer **)(*(int32_t *)*ptrVal2 + 8))((int32_t *)*ptrVal2);
-        *ptrVal2 = 0;
-      }
-      intValue3 = intValue3 + 1;
-      ptrVal2 = ptrVal2 + 1;
-    } while (intValue3 < globalData_00a7b638);
+  int32_t count = globalData_00a7b638;
+  for (int32_t index = 0; index < count; index++) {
+    uint32_t object = *(uint32_t *)igi_ptr((uintptr_t)(0x00A7B4E0u + (uint32_t)index * 4u));
+    if (object != 0) {
+      uint32_t vtable = *(uint32_t *)igi_ptr((uintptr_t)object);
+      GuestCodePointer handler20 = igi_guest_code_pointer(vtable + 0x20u);
+      GuestCodePointer handler8 = igi_guest_code_pointer(vtable + 8u);
+      uint32_t arguments[1] = { object };
+      (void)igi_call_guest(handler20, 1u, arguments);
+      (void)igi_call_guest(handler8, 1u, arguments);
+      *(uint32_t *)igi_ptr((uintptr_t)(0x00A7B4E0u + (uint32_t)index * 4u)) = 0;
+    }
   }
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a7b4f0)) + 8))(globalData_00a7b4f0);
-  globalData_00a7b4f0 = (int32_t *)0x0;
+  uint32_t device = globalData_00a7b4f0;
+  uint32_t vtable = *(uint32_t *)igi_ptr((uintptr_t)device);
+  GuestCodePointer handler8 = igi_guest_code_pointer(vtable + 8u);
+  uint32_t arguments[1] = { device };
+  (void)igi_call_guest(handler8, 1u, arguments);
+  globalData_00a7b4f0 = 0;
   globalData_00a7b638 = 0;
   return;
-
 }
