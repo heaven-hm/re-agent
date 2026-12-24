@@ -14,3 +14,16 @@
 0x0048F1E0 AppContext_SetDebugText src/core/AppContext_SetDebugText.c  # movsx eax, byte [esp+4]; mov [0x5C8BF4], eax; ret
 0x0048F240 AppContext_SetLightmapsUsed src/core/AppContext_SetLightmapsUsed.c  # movsx eax, byte [esp+4]; mov [0x5C8BE4], eax; ret
 0x0048F260 AppContext_SetTerrainLightmapsUsed src/core/AppContext_SetTerrainLightmapsUsed.c  # movsx eax, byte [esp+4]; mov [0x5C8BE8], eax; ret
+0x00416D60 Game_SetPaused src/core/Game_SetPaused.c  # mov ecx, [0x57BABC]; mov al, byte [esp+4]; mov [ecx+0xE0], al; ret
+0x00490350 Keyboard_SetBlocked src/keyboard/Keyboard_SetBlocked.c  # mov al, byte [esp+4]; mov [0xC28C60], al; ret
+0x0048F480 AppMain_SetRunning src/core/AppMain_SetRunning.c  # mov al, byte [esp+4]; mov [0x5C8DE8], al; ret
+0x004F9460 Graph_SetNodeSize src/graph/Graph_SetNodeSize.c  # push esi; mov si, word [esp+8]; ... mov [edx*8+0xA77228], si
+0x004E7830 TextWin_SetVisible src/menu/TextWin_SetVisible.c  # movsx eax, byte [esp+8]; mov ecx, [esp+4]; mov [ecx+4], eax; ret
+0x00401860 TaskEvent_Set src/qtask/TaskEvent_Set.c  # mov eax, [esp+8]; mov dx, word [esp+4]; and eax, 0xFF; ... mov [eax+0x54F930], dx
+0x00401890 TaskEvent_Set2 src/qtask/TaskEvent_Set2.c  # mov eax, [esp+8]; mov cx, word [esp+4]; ... mov [eax+0x54F930], cx
+0x00401CF0 TaskType_IsA src/qtask/TaskType_IsA.c  # mov eax, [esp+4]; mov cx, word [esp+8]; cmp ax, cx; je 0x401D1B
+0x00489640 AIDetection_AddMaskType src/ai/AIDetection_AddMaskType.c  # mov ax, word [esp+4]; mov word [ecx*2+0x5C8AC4], ax; mov eax, 1; shl eax, cl
+0x004F1B50 ParamEvent_Free src/script/ParamEvent_Free.c  # movsx eax, byte [esp+4]; mov byte [eax+0xA758C8], 0; ret
+0x00401810 TaskEvent_Alloc2 src/qtask/TaskEvent_Alloc2.c  # mov dx, word [esp+4]; lea ecx, [eax+eax*2]; shl ecx, 1; mov [ecx+0x54F930], dx
+0x00452B80 NodeGrid_Stamp src/nodegrid/NodeGrid_Stamp.c  # mov bl, byte [esp+0x14]; test bl, bl; je 0x452BC9 (dword [eax] -= ecx) else += ecx
+0x005305F0 Lzss_FindNextNode src/lzss/Lzss_FindNextNode.c  # movsx eax, word [esp+8]; mov edx, [esp+4]; mov cx, word [edx+eax*2+2]

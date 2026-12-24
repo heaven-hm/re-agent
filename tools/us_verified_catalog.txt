@@ -66,3 +66,11 @@
 0x004955F0 Sound_InitLists src/sound/Sound_InitLists.c
 0x004F17D0 VarString_ParseId src/varstring/VarString_ParseId.c
 0x0047C560 GunShot_UpdateTrails src/weapon/GunShot_UpdateTrails.c
+0x004F9460 Graph_SetNodeSize src/graph/Graph_SetNodeSize.c
+0x00401860 TaskEvent_Set src/qtask/TaskEvent_Set.c
+0x00401890 TaskEvent_Set2 src/qtask/TaskEvent_Set2.c
+0x00401CF0 TaskType_IsA src/qtask/TaskType_IsA.c
+0x00489640 AIDetection_AddMaskType src/ai/AIDetection_AddMaskType.c
+0x004F1B50 ParamEvent_Free src/script/ParamEvent_Free.c
+0x00401810 TaskEvent_Alloc2 src/qtask/TaskEvent_Alloc2.c
+0x00452B80 NodeGrid_Stamp src/nodegrid/NodeGrid_Stamp.c

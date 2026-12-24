@@ -105,8 +105,22 @@ SOUND_FINDS = [
     "SoundDefTriggerOnce_Find",
 ]
 
+# Narrow-argument natives promoted through the manifest; each is compared with the
+# state its table scan needs seeded (a free slot, a matching type, a terminal chain).
+NARROW_PARAM_NAMES = [
+    "Graph_SetNodeSize",
+    "TaskEvent_Set",
+    "TaskEvent_Set2",
+    "TaskType_IsA",
+    "AIDetection_AddMaskType",
+    "ParamEvent_Free",
+    "TaskEvent_Alloc2",
+    "NodeGrid_Stamp",
+]
+
 GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
+    | set(NARROW_PARAM_NAMES)
     | {name for name, _ in COPY_PASTE}
     | {
         "ParamString_Paste",
@@ -258,3 +272,62 @@ def test_dyn_cube_update_slot_counts_guest_parity(emu: Emu) -> None:
     terrain = emu.alloc(0x400)
     emu.u32(0x00536148, 0)
     _assert_guest_identical(emu, "DynCube_UpdateSlotCounts", [terrain, 0])
+
+
+def test_graph_set_node_size_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    table = b"".join(struct.pack("<hxxi", 5 if i == 0 else 0x0181, 10 if i == 0 else 0)
+                     for i in range(4))
+    emu.write(0x00A77228, table)
+    _assert_guest_identical(emu, "Graph_SetNodeSize", [42, 77])
+
+
+def test_task_event_set_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    emu.write(0x0054F930, bytes(0x600))
+    _assert_guest_identical(emu, "TaskEvent_Set", [0x1234, 0x1FF])
+
+
+def test_task_event_set2_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    emu.write(0x0054F930, b"\xff" * 0x600)
+    _assert_guest_identical(emu, "TaskEvent_Set2", [0x4321, 3])
+
+
+def test_task_type_is_a_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    emu.write(0x00AF5EE8 + 0x30 * 7, struct.pack("<H", 3))
+    _assert_guest_identical(emu, "TaskType_IsA", [7, 3])
+    emu.reset()
+    emu.write(0x00AF5EE8 + 0x30 * 7, struct.pack("<H", 9))
+    emu.write(0x00AF5EE8 + 0x30 * 9, struct.pack("<H", 0x0181))
+    _assert_guest_identical(emu, "TaskType_IsA", [7, 3])
+
+
+def test_ai_detection_add_mask_type_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    table = b"".join(struct.pack("<H", 0x0181 if i == 2 else 1) for i in range(32))
+    emu.write(0x005C8AC4, table)
+    _assert_guest_identical(emu, "AIDetection_AddMaskType", [0x0777])
+
+
+def test_param_event_free_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    emu.write(0x00A758C8 - 0x100, b"\x01" * 0x200)
+    _assert_guest_identical(emu, "ParamEvent_Free", [0xFF])
+
+
+def test_task_event_alloc2_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    emu.write(0x0054F930 + 6 * 0x20, bytes(6))
+    _assert_guest_identical(emu, "TaskEvent_Alloc2", [0x2345])
+
+
+def test_node_grid_stamp_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    emu.write(0x0053CA98, struct.pack("<iii", 1, 1, 100) + bytes(12 * 24))
+    grid = emu.alloc(0x200)
+    emu.write(grid, bytes(0x200))
+    emu.u32(grid + 0x14, 4)
+    emu.u32(grid + 0x18, 4)
+    _assert_guest_identical(emu, "NodeGrid_Stamp", [grid, 0, 0, 1])

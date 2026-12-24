@@ -1,0 +1,156 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TaskEvent_Set2_writes_the_event_record-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5568816,
+      "bytes": "21430100ffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fbe05db0afa14682a9f4e428dfd6bb4f60dcf22ef1ce8460bf8569fa111bdb37",
+   "inputs": {
+    "args": [
+     17185,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5568816,
+      "bytes": "ffffffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskEvent_Set2:0",
+    "test_node": "tests/native/test_TaskEvent_Set2.py::test_TaskEvent_Set2_writes_the_event_record"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskEvent_Set2_writes_the_event_record-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5568834,
+      "bytes": "21430100ffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d5d75f39793267351523074706f892dbfff1d5c61cec45b7ed511a6591610267",
+   "inputs": {
+    "args": [
+     17185,
+     3
+    ],
+    "mem": [
+     {
+      "addr": 5568834,
+      "bytes": "ffffffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskEvent_Set2:1",
+    "test_node": "tests/native/test_TaskEvent_Set2.py::test_TaskEvent_Set2_writes_the_event_record"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskEvent_Set2_writes_the_event_record-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5570352,
+      "bytes": "21430100ffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9c9af0bbb4b411041e92e87c091f276b18327e636a6038faa537b6128059e8d6",
+   "inputs": {
+    "args": [
+     17185,
+     256
+    ],
+    "mem": [
+     {
+      "addr": 5570352,
+      "bytes": "ffffffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskEvent_Set2:2",
+    "test_node": "tests/native/test_TaskEvent_Set2.py::test_TaskEvent_Set2_writes_the_event_record"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "b75c74d755c0c2105f567cc7ae830234cd125802950d750b43e6b7ff6342d633",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:02:01Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b46daefb22d81dfb42b0b71f2141759c87bf16589e6f3480dbfa342fa7581dc7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@6fc8efe21"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4200592,
+  "arg_is_ptr": [],
+  "module": "qtask",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void TaskEvent_Set2(uint16_t uint16Value, int intValue)",
+  "source": "src/qtask/TaskEvent_Set2.c",
+  "symbol": "TaskEvent_Set2"
+ }
+}

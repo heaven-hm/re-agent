@@ -17,6 +17,7 @@
 
 void TaskEvent_Set2(uint16_t uint16Value, int intValue)
 {
+  rt_native_method_enter(0x00401890u, "TaskEvent_Set2", 2u, (uint64_t)(uint32_t)(uint16Value), (uint64_t)(uint32_t)(intValue));
   uint32_t type = (uint32_t)(uint16Value);
   int32_t index = (int32_t)(intValue);
   index = index * 6;

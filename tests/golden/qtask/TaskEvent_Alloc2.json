@@ -1,0 +1,119 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TaskEvent_Alloc2_returns_the_first_free_slot-0",
+   "expected": {
+    "eax": 32,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5569008,
+      "bytes": "452301000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f28eb939312f9be29aa98af6c6594100de634e2a580e09d28f4476991491b6a7",
+   "inputs": {
+    "args": [
+     9029
+    ],
+    "mem": [
+     {
+      "addr": 5569008,
+      "bytes": "000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskEvent_Alloc2:0",
+    "test_node": "tests/native/test_TaskEvent_Alloc2.py::test_TaskEvent_Alloc2_returns_the_first_free_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskEvent_Alloc2_skips_a_used_slot-1",
+   "expected": {
+    "eax": 33,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5569008,
+      "bytes": "000001000000"
+     },
+     {
+      "addr": 5569014,
+      "bytes": "452301000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e5d2b953d39c545141fe7d77b79d7e9f0de3f79ba939a5436818225499038a03",
+   "inputs": {
+    "args": [
+     9029
+    ],
+    "mem": [
+     {
+      "addr": 5569008,
+      "bytes": "000001000000"
+     },
+     {
+      "addr": 5569014,
+      "bytes": "000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskEvent_Alloc2:1",
+    "test_node": "tests/native/test_TaskEvent_Alloc2.py::test_TaskEvent_Alloc2_skips_a_used_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7a920c7c70b5cf141139496f3a4f8330b191443ec3d64c1e4047b5b0c301b8c5",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:02:08Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b46daefb22d81dfb42b0b71f2141759c87bf16589e6f3480dbfa342fa7581dc7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@6fc8efe21"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4200464,
+  "arg_is_ptr": [],
+  "module": "qtask",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/qtask/TaskEvent_Alloc2.c",
+  "symbol": "TaskEvent_Alloc2"
+ }
+}

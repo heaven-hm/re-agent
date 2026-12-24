@@ -17,6 +17,7 @@
 
 void AppMain_SetRunning(char character)
 {
+  rt_native_method_enter(0x0048F480u, "AppMain_SetRunning", 1u, (uint64_t)(uint32_t)(character));
   uint32_t enabled = (uint32_t)(character);
   globalData_005c8de8 = enabled;
   return;

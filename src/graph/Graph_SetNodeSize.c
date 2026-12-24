@@ -17,6 +17,7 @@
 
 void Graph_SetNodeSize(uint16_t uint16Value, int intValue)
 {
+  rt_native_method_enter(0x004F9460u, "Graph_SetNodeSize", 2u, (uint64_t)(uint32_t)(uint16Value), (uint64_t)(uint32_t)(intValue));
   int32_t type = (int32_t)(uint16Value);
   uint32_t size = (uint32_t)(intValue);
   int16_t * shortPtr1;
@@ -39,7 +40,7 @@ void Graph_SetNodeSize(uint16_t uint16Value, int intValue)
         (&globalData_00a7722c)[intValue3 * 2] = size;
         return;
       }
-      Error_Show((const char *)(uintptr_t)(string_NO_FREE_NODESIZE_ELEMENTS_0054e374));
+      Error_Show(((const char *)igi_ptr((uintptr_t)((string_NO_FREE_NODESIZE_ELEMENTS_0054e374)))));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );

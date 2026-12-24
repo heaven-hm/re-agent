@@ -17,6 +17,7 @@
 
 char TaskType_IsA(uint16_t uint16Value, uint16_t uint16Value2)
 {
+  rt_native_method_enter(0x00401CF0u, "TaskType_IsA", 2u, (uint64_t)(uint32_t)(uint16Value), (uint64_t)(uint32_t)(uint16Value2));
   uint32_t type = (uint32_t)(uint16Value);
   uint32_t base = (uint32_t)(uint16Value2);
   do {
