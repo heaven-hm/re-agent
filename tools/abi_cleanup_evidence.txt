@@ -763,6 +763,7 @@ Lexer_TextLine	0x004C0230	cdecl	c3 at 0x004C0239 -- `ret` with no immediate, cal
 VarString_HasExpr	0x004F16C0	cdecl	c3 at 0x004F16CB and 0x004F16D6 and 0x004F16DF -- `ret` with no immediate, caller pops the arguments
 ModelLod_GetTexAnimFrames	0x004D0DA0	cdecl	c3 at 0x004D0DB4 -- `ret` with no immediate, caller pops the arguments
 ModelLod_SetTexAnimFrame	0x004D0DC0	cdecl	c3 at 0x004D0DD9 -- `ret` with no immediate, caller pops the arguments
+TransContext_RegisterModeCB	0x00497950	cdecl	c3 at 0x0049796A -- plain `ret`, caller pops
 Body_Reset	0x004EC660	cdecl	c3 at 0x004EC69C -- bare `ret`, the one body pointer is popped by the caller (void Body_Reset(Body * body))
 SoundDefSound_Reset	0x004E8780	cdecl	c3 at 0x004E883A -- bare `ret`, the one sound definition pointer is popped by the caller (void SoundDefSound_Reset(SoundDefSound * soundDefSound))
 SoundDefTriggerOnce_Reset	0x004E99D0	cdecl	c3 at 0x004E9A96 -- bare `ret`, the one sound definition pointer is popped by the caller (void SoundDefTriggerOnce_Reset(SoundDefTriggerOnce * soundDefTriggerOnce))

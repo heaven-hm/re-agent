@@ -193,6 +193,13 @@
    "rule": "body fix: igi_guest_function(\"Name\") for the callback argument",
    "measured": "activated by this body fix only: 2376 -> 2379 active with no native removed, standalone bridge run on IGI.EXE at 27416bf03",
    "test": "tests/native/test_LocalDevice_Register.py"
+  },
+  "TransContext_RegisterModeCB": {
+   "address": "0x00497950",
+   "reason": "takes-func-ptr",
+   "rule": "body fix: (uint32_t)igi_guest_function(\"TransContext_DrawPrim\") for the callback argument",
+   "measured": "activated by this body fix only: 2440 -> 2441 active with no native removed, standalone bridge run on IGI.EXE at e2d1b9f45",
+   "test": "tests/native/test_TransContext_RegisterModeCB.py"
   }
  },
  "rule_changes": [
