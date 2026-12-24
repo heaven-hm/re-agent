@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 789 |
-| - oracle bucket | 789 |
+| VERIFIED (total) | 790 |
+| - oracle bucket | 790 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 789 |
+| VERIFIED | 790 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9300,9 +9300,9 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: Seeds a sub-level whose +8 points to a list-head cell; the cell +0x1c carries event index 7 and its first dword points to a terminal node. A handler-table entry at 0x00A970E0+7*4 is faked, with zero-slot and no-list cases.
 - Observables compared: the list handler receives the list-head pointer, the event slot is looked up by its 16-bit index, and no handler call occurs for a zero slot or empty list.
 - Side effects: reads the sub-level+8 list head, pushes it into the 0x00AFA6E0 stack, looks up the 0x00A970E0 event table by the node +0x1C index, calls the handler through igi_guest_code_pointer/igi_call_guest, then restores the depth.
-- Test result: 3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Test result: 3 differential cases IDENTICAL against retail at this head; the body dispatches from build/gen/src_dispatch.c. Two mutations (the handler argument changed to the sub-level pointer, and the node event-index offset 0x1C changed to 0x20) each turned the dedicated test red with the native still active.
 - Limitations: Recorded from the dedicated differential fixture on this head.
-- Notes: 
+- Notes: The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest(). Guest addresses are carried as uint32_t throughout: the body no longer casts (uint32_t *)(uintptr_t), which the bridge refused as host-width-type and which left the hook present while the native stayed out of the dispatch table.
 
 ### `Level_Run` @ `0x004F0580`
 
@@ -9470,6 +9470,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Side effects: none observed
 - Test result: 
 - Limitations: none recorded
+- Notes: 
+
+### `Asm_FindLabel` @ `0x004BAFA0`
+
+- Source: `src/asm/Asm_FindLabel.c`
+- Test: `tests/native/test_Asm_FindLabel.py::test_Asm_FindLabel_returns_null_when_the_name_is_missing`
+- Oracle provenance: The handler looks the name up in the assembler's symbol table through SymbolTable_Lookup and converts the found entry back to a pointer. 004bafa0 push ecx; 004bafa1 mov eax, dword ptr [esp + 0xc]; 004bafa5 mov edx, dword ptr [esp + 8]; 004bafa9 push eax; 004bafaa lea ecx, [esp + 4]; 004bafae mov eax, dword ptr [edx + 0x1c]; 004bafb1 push ecx; 004bafb2 push eax; 004bafb3 mov dword ptr [esp + 0xc], 0; 004bafbb call 0x4c0620; 004bafc0 mov eax, dword ptr [esp + 0xc]; 004bafc4 add esp, 0x10; 004bafc7 ret
+- Fixture provenance: tests/native/test_Asm_FindLabel.py seeds a QvmAsm block at 0x00B18000 whose +0x1c word points at a one-bucket symbol table (0x00B18100) with a single empty node (0x00B18300), passes the name string at 0x00B18400 and asserts the missing-label path returns 0.
+- Observables compared: eax (the found label pointer, 0 when the name is missing) versus retail, the seeded symbol table, bucket and node versus retail
+- Side effects: SymbolTable_Lookup writes its out-word into a guest scratch word for both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with default (zeroed) surrounding state.
 - Notes: 
 
 ### `HumanView_ClearAngles` @ `0x00464720`
@@ -9646,7 +9658,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2192 retail-evidenced functions; only the entries
+1. Manually inspect the 2193 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
