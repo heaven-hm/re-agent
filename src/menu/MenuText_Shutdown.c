@@ -17,14 +17,14 @@
 
 void MenuText_Shutdown(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x004213E0u, "MenuText_Shutdown", 0u);
 
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057bbf4));
-  Script_UnregisterSymbol((const char *)(uintptr_t)(string_TEXT_BLACK_0053b7d8));
-  Script_UnregisterSymbol((const char *)(uintptr_t)(string_TEXT_WHITE_0053b7cc));
-  Script_UnregisterSymbol((const char *)(uintptr_t)(string_TEXT_GREEN_0053b7c0));
-  Script_UnregisterSymbol((const char *)(uintptr_t)(string_BTEXT_ORANGE_0053b7b3 + 1));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b770) & 0xFFFFULL)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_0057bbf4)))));
+  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_TEXT_BLACK_0053b7d8)))));
+  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_TEXT_WHITE_0053b7cc)))));
+  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_TEXT_GREEN_0053b7c0)))));
+  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_BTEXT_ORANGE_0053b7b3 + 1)))));
+  TaskType_Free(globalData_0053b770);
   globalData_0053b770 = 0x181;
   return;
 
