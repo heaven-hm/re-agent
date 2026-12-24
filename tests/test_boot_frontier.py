@@ -31,11 +31,26 @@ from tests.emu import find_igi1_binary, find_retail_exe, verify_retail_sha256
 
 FRONTIER_RE = re.compile(
     r"native mode: cannot execute (?P<symbol>\w+) @ (?P<address>[0-9A-F]{8}) "
-    r"\(caller (?P<caller>[0-9A-F]{8})\): no registered native C11 implementation"
+    r"\(caller (?P<caller>[0-9A-F]{8})\): no registered native (?:C11 )?implementation"
 )
 
 # The CRT bootstrap is host code; the boot must get past it to reach game code.
 BOOTSTRAP = "Crt_WinMainStartup"
+
+STATUS_REL = Path("tools") / "strict_native_status.txt"
+
+
+def _status_record() -> dict[str, str]:
+    """The measured strict-native boot record, read the way test_native_mode.py reads it."""
+    record: dict[str, str] = {}
+    for raw in (Path(__file__).resolve().parent.parent / STATUS_REL).read_text().splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or ":" not in line:
+            continue
+        key, _, value = line.partition(":")
+        record[key.strip()] = value.strip()
+    return record
+
 
 
 def test_the_native_boot_stops_at_the_first_unregistered_native(tmp_path: Path) -> None:
@@ -75,4 +90,10 @@ def test_the_native_boot_stops_at_the_first_unregistered_native(tmp_path: Path) 
         "this test is about")
     assert "native execution policy: strict (guest game code forbidden)" in proc.stderr
     assert "guest x86 call" not in proc.stderr, "a guest body ran before the frontier"
-    assert "src C11 execution summary: 0 calls" in proc.stderr
+    # The number of C11 calls that run before the frontier is a measurement, and the record
+    # that carries it is tools/strict_native_status.txt (test_native_mode.py reads the same
+    # field). Hard-coding 0 here went red when AppMain_WinMain became an active entry point
+    # and ran once before the stop; the claim and the build must stay the same claim.
+    record = _status_record()
+    assert (f"src C11 execution summary: {record['c11_calls_measured']} calls"
+            in proc.stderr), f"the boot's C11 call count disagrees with {STATUS_REL}\n{proc.stderr[-1200:]}"

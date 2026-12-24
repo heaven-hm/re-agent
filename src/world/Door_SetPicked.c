@@ -3,7 +3,7 @@
  *
  * Name      : Door_SetPicked
  * Module    : world
- * Signature : uint32_t Door_SetPicked(int32_t data, uint32_t picked)
+ * Signature : void Door_SetPicked(int32_t door, uint8_t picked)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Door_SetPicked(int32_t data, uint32_t picked)
+void Door_SetPicked(int32_t door, uint8_t picked)
 {
-  *((uint8_t *)igi_ptr((uintptr_t)((data + 0x19d)))) = picked;
-  return 0;
+  rt_native_method_enter(0x00447D60u, "Door_SetPicked", 2u, (uint64_t)(uint32_t)(door), (uint64_t)(uint32_t)(picked));
+  *((uint8_t *)igi_ptr((uintptr_t)((door + 0x19d)))) = picked;
+  return;
 }
