@@ -17,12 +17,11 @@
 
 void GunParts_Close(void)
 {
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
+  rt_native_method_enter(0x00477BC0u, "GunParts_Close", 0u);
 
   TaskType_Free((uint16_t)(globalData_00540750));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(_globalData_0054074e) & 0xFFFFULL)))));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054074c) & 0xFFFFULL)))));
+  TaskType_Free(_globalData_0054074e);
+  TaskType_Free(globalData_0054074c);
   return;
 
 }
