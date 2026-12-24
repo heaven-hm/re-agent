@@ -745,6 +745,7 @@ Config_IsContentControlPasswordEnabled	0x00403D90	cdecl	c3 at 0x00403DE3 -- `ret
 Config_PlayerGetActiveMission	0x004057D0	cdecl	c3 at 0x00405827 -- `ret` with no immediate, cdecl (Config_PlayerGetActiveMission)
 AIFunction_GetScriptIntegerValue	0x0044E740	cdecl	c3 at 0x0044E78F -- `ret` with no immediate, cdecl (AIFunction_GetScriptIntegerValue)
 Config_GraphicOptionsGetDevice	0x00404710	cdecl	c3 at 0x004047E3 -- `ret` with no immediate, cdecl (Config_GraphicOptionsGetDevice)
+SoundSysMicrophone_Run	0x004EBCD0	cdecl	c3 (`ret`) at 004EBDA1 -- cdecl return with no immediate; the callee pops no arguments
 Body_Reset	0x004EC660	cdecl	c3 at 0x004EC69C -- bare `ret`, the one body pointer is popped by the caller (void Body_Reset(Body * body))
 SoundDefSound_Reset	0x004E8780	cdecl	c3 at 0x004E883A -- bare `ret`, the one sound definition pointer is popped by the caller (void SoundDefSound_Reset(SoundDefSound * soundDefSound))
 SoundDefTriggerOnce_Reset	0x004E99D0	cdecl	c3 at 0x004E9A96 -- bare `ret`, the one sound definition pointer is popped by the caller (void SoundDefTriggerOnce_Reset(SoundDefTriggerOnce * soundDefTriggerOnce))
