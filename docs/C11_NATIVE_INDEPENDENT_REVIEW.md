@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 703 |
-| - oracle bucket | 703 |
+| VERIFIED (total) | 704 |
+| - oracle bucket | 704 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 703 |
+| VERIFIED | 704 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8488,6 +8488,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Four channels seeds are swept; the state block is a synthetic 0x10-byte region.
 - Notes: 
 
+### `Lzss_Decompress` @ `0x00530740`
+
+- Source: `src/lzss/Lzss_Decompress.c`
+- Test: `tests/native/test_Lzss_Decompress.py::test_Lzss_Decompress_empty_bitstream_writes_nothing_and_keeps_destination`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a bitstream at mask 0x80 whose first byte is zero, so the first literal flag and the following 11-bit match distance are both zero and the loop exits immediately. HeapAlloc imports are stubbed so the allocator path runs on both sides; destination pointer and output buffer are watched.
+- Observables compared: destination pointer value, the 0x40-byte output buffer, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: The empty-stream early-exit branch is swept; literal-copy and back-reference paths are not exercised.
+- Notes: 
+
 ### `ControlsMenu_Shutdown` @ `0x00423F90`
 
 - Source: `src/menu/ControlsMenu_Shutdown.c`
@@ -8614,7 +8626,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2106 retail-evidenced functions; only the entries
+1. Manually inspect the 2107 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
