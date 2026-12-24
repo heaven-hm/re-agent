@@ -82,3 +82,6 @@
 # --- x87 batch 7 (2026-12-24) ---
 0x004748B0 StationaryGun_Clamp src/world/StationaryGun_Clamp.c  # x87: fld m32, fmul m32, fcomp st, fnstsw, fchs, fcomp m64
 0x00498140 Offscreen_ClipWindow src/offscreen/Offscreen_ClipWindow.c  # x87: fld m32, fcomp m32, fnstsw, fild m32, faddp st, fstp m32
+0x00497F20 TransContext_Project src/render/TransContext_Project.c  # x87: fld m64, fsub m64, fld m32, fmul m32, faddp, fstp m32, fdivr m64
+0x00470EC0 View_Project src/misc/View_Project.c  # x87: fld m64, fsub m64, fld m32, fmul m32, faddp, fstp m32, fcom m32
+0x004F6FE0 RainObj_IsCameraOutside src/fx/RainObj_IsCameraOutside.c  # x87: fld m64, fadd m64, fcomp m64, fmul m64, fsub m64, fstp m64
