@@ -1,0 +1,2557 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Game_Close-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "0e"
+     },
+     {
+      "addr": 5477697,
+      "bytes": "0d"
+     },
+     {
+      "addr": 5477698,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5477699,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5477700,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5477701,
+      "bytes": "09"
+     },
+     {
+      "addr": 5477702,
+      "bytes": "08"
+     },
+     {
+      "addr": 5477703,
+      "bytes": "02"
+     },
+     {
+      "addr": 5477704,
+      "bytes": "03"
+     },
+     {
+      "addr": 5477705,
+      "bytes": "04"
+     },
+     {
+      "addr": 5477706,
+      "bytes": "05"
+     },
+     {
+      "addr": 5477707,
+      "bytes": "06"
+     },
+     {
+      "addr": 5477708,
+      "bytes": "07"
+     },
+     {
+      "addr": 5477709,
+      "bytes": "01"
+     },
+     {
+      "addr": 5477710,
+      "bytes": "0f"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568858,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568864,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568870,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568876,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568882,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568888,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568894,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568900,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568906,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5747106,
+      "bytes": "0000"
+     },
+     {
+      "addr": 5749404,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 5749412,
+      "bytes": "cc000002"
+     },
+     {
+      "addr": 5749416,
+      "bytes": "1c010002"
+     },
+     {
+      "addr": 5749420,
+      "bytes": "6c010002"
+     },
+     {
+      "addr": 5749424,
+      "bytes": "bc010002"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "cc0000024000000020000000"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554696,
+      "bytes": "1c0100024000000020000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554768,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554776,
+      "bytes": "6c0100024000000020000000"
+     },
+     {
+      "addr": 33554792,
+      "bytes": "50010002"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554856,
+      "bytes": "bc0100024000000020000000"
+     },
+     {
+      "addr": 33554872,
+      "bytes": "a0010002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "c24bd15de14765e8a16aa2d1b51a64e27e17b23e2afef8bb17e35cc0bbaf5a90",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "0e"
+     },
+     {
+      "addr": 5477697,
+      "bytes": "0d"
+     },
+     {
+      "addr": 5477698,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5477699,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5477700,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5477701,
+      "bytes": "09"
+     },
+     {
+      "addr": 5477702,
+      "bytes": "08"
+     },
+     {
+      "addr": 5477703,
+      "bytes": "02"
+     },
+     {
+      "addr": 5477704,
+      "bytes": "03"
+     },
+     {
+      "addr": 5477705,
+      "bytes": "04"
+     },
+     {
+      "addr": 5477706,
+      "bytes": "05"
+     },
+     {
+      "addr": 5477707,
+      "bytes": "06"
+     },
+     {
+      "addr": 5477708,
+      "bytes": "07"
+     },
+     {
+      "addr": 5477709,
+      "bytes": "01"
+     },
+     {
+      "addr": 5477710,
+      "bytes": "0f"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568858,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568864,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568870,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568876,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568882,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568888,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568894,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568900,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568906,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5747106,
+      "bytes": "0000"
+     },
+     {
+      "addr": 5749404,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 5749412,
+      "bytes": "cc000002"
+     },
+     {
+      "addr": 5749416,
+      "bytes": "1c010002"
+     },
+     {
+      "addr": 5749420,
+      "bytes": "6c010002"
+     },
+     {
+      "addr": 5749424,
+      "bytes": "bc010002"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "1000000200000000a0010002"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "b000000210000002"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "0001000260000002"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "cc0000024000000020000000"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "50010002b0000002"
+     },
+     {
+      "addr": 33554696,
+      "bytes": "1c0100024000000020000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554768,
+      "bytes": "a001000200010002"
+     },
+     {
+      "addr": 33554776,
+      "bytes": "6c0100024000000020000000"
+     },
+     {
+      "addr": 33554792,
+      "bytes": "50010002"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "f460a90050010002"
+     },
+     {
+      "addr": 33554856,
+      "bytes": "bc0100024000000020000000"
+     },
+     {
+      "addr": 33554872,
+      "bytes": "a0010002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_Close:0",
+    "test_node": "tests/native/test_Game_Close.py::test_Game_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_Close-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "0f"
+     },
+     {
+      "addr": 5477697,
+      "bytes": "0e"
+     },
+     {
+      "addr": 5477698,
+      "bytes": "0d"
+     },
+     {
+      "addr": 5477699,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5477700,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5477701,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5477702,
+      "bytes": "09"
+     },
+     {
+      "addr": 5477703,
+      "bytes": "03"
+     },
+     {
+      "addr": 5477704,
+      "bytes": "04"
+     },
+     {
+      "addr": 5477705,
+      "bytes": "05"
+     },
+     {
+      "addr": 5477706,
+      "bytes": "06"
+     },
+     {
+      "addr": 5477707,
+      "bytes": "07"
+     },
+     {
+      "addr": 5477708,
+      "bytes": "08"
+     },
+     {
+      "addr": 5477709,
+      "bytes": "02"
+     },
+     {
+      "addr": 5477710,
+      "bytes": "10"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568858,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568864,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568870,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568876,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568882,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568888,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568894,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568900,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568906,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568912,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5747106,
+      "bytes": "0100"
+     },
+     {
+      "addr": 5749404,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 5749412,
+      "bytes": "cc000002"
+     },
+     {
+      "addr": 5749416,
+      "bytes": "1c010002"
+     },
+     {
+      "addr": 5749420,
+      "bytes": "6c010002"
+     },
+     {
+      "addr": 5749424,
+      "bytes": "bc010002"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "cc0000024000000020000000"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554696,
+      "bytes": "1c0100024000000020000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554768,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554776,
+      "bytes": "6c0100024000000020000000"
+     },
+     {
+      "addr": 33554792,
+      "bytes": "50010002"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554856,
+      "bytes": "bc0100024000000020000000"
+     },
+     {
+      "addr": 33554872,
+      "bytes": "a0010002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "387d61a6bb54014745c6f8b75e67e371a6fce4575e86a30cef6a6b13a2606683",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "0f"
+     },
+     {
+      "addr": 5477697,
+      "bytes": "0e"
+     },
+     {
+      "addr": 5477698,
+      "bytes": "0d"
+     },
+     {
+      "addr": 5477699,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5477700,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5477701,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5477702,
+      "bytes": "09"
+     },
+     {
+      "addr": 5477703,
+      "bytes": "03"
+     },
+     {
+      "addr": 5477704,
+      "bytes": "04"
+     },
+     {
+      "addr": 5477705,
+      "bytes": "05"
+     },
+     {
+      "addr": 5477706,
+      "bytes": "06"
+     },
+     {
+      "addr": 5477707,
+      "bytes": "07"
+     },
+     {
+      "addr": 5477708,
+      "bytes": "08"
+     },
+     {
+      "addr": 5477709,
+      "bytes": "02"
+     },
+     {
+      "addr": 5477710,
+      "bytes": "10"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568858,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568864,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568870,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568876,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568882,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568888,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568894,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568900,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568906,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568912,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5747106,
+      "bytes": "0100"
+     },
+     {
+      "addr": 5749404,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 5749412,
+      "bytes": "cc000002"
+     },
+     {
+      "addr": 5749416,
+      "bytes": "1c010002"
+     },
+     {
+      "addr": 5749420,
+      "bytes": "6c010002"
+     },
+     {
+      "addr": 5749424,
+      "bytes": "bc010002"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "1000000200000000a0010002"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "b000000210000002"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "0001000260000002"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "cc0000024000000020000000"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "50010002b0000002"
+     },
+     {
+      "addr": 33554696,
+      "bytes": "1c0100024000000020000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554768,
+      "bytes": "a001000200010002"
+     },
+     {
+      "addr": 33554776,
+      "bytes": "6c0100024000000020000000"
+     },
+     {
+      "addr": 33554792,
+      "bytes": "50010002"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "f460a90050010002"
+     },
+     {
+      "addr": 33554856,
+      "bytes": "bc0100024000000020000000"
+     },
+     {
+      "addr": 33554872,
+      "bytes": "a0010002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_Close:1",
+    "test_node": "tests/native/test_Game_Close.py::test_Game_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_Close-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "10"
+     },
+     {
+      "addr": 5477697,
+      "bytes": "0f"
+     },
+     {
+      "addr": 5477698,
+      "bytes": "0e"
+     },
+     {
+      "addr": 5477699,
+      "bytes": "0d"
+     },
+     {
+      "addr": 5477700,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5477701,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5477702,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5477703,
+      "bytes": "04"
+     },
+     {
+      "addr": 5477704,
+      "bytes": "05"
+     },
+     {
+      "addr": 5477705,
+      "bytes": "06"
+     },
+     {
+      "addr": 5477706,
+      "bytes": "07"
+     },
+     {
+      "addr": 5477707,
+      "bytes": "08"
+     },
+     {
+      "addr": 5477708,
+      "bytes": "09"
+     },
+     {
+      "addr": 5477709,
+      "bytes": "03"
+     },
+     {
+      "addr": 5477710,
+      "bytes": "11"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568858,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568864,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568870,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568876,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568882,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568888,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568894,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568900,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568906,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568912,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568918,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5747106,
+      "bytes": "0200"
+     },
+     {
+      "addr": 5749404,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 5749412,
+      "bytes": "cc000002"
+     },
+     {
+      "addr": 5749416,
+      "bytes": "1c010002"
+     },
+     {
+      "addr": 5749420,
+      "bytes": "6c010002"
+     },
+     {
+      "addr": 5749424,
+      "bytes": "bc010002"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "cc0000024000000020000000"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554696,
+      "bytes": "1c0100024000000020000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554768,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554776,
+      "bytes": "6c0100024000000020000000"
+     },
+     {
+      "addr": 33554792,
+      "bytes": "50010002"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554856,
+      "bytes": "bc0100024000000020000000"
+     },
+     {
+      "addr": 33554872,
+      "bytes": "a0010002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "2e14cc12850eccdb74f4851d21876b1a5935315f266a1ee7d9acce74c725750c",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "10"
+     },
+     {
+      "addr": 5477697,
+      "bytes": "0f"
+     },
+     {
+      "addr": 5477698,
+      "bytes": "0e"
+     },
+     {
+      "addr": 5477699,
+      "bytes": "0d"
+     },
+     {
+      "addr": 5477700,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5477701,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5477702,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5477703,
+      "bytes": "04"
+     },
+     {
+      "addr": 5477704,
+      "bytes": "05"
+     },
+     {
+      "addr": 5477705,
+      "bytes": "06"
+     },
+     {
+      "addr": 5477706,
+      "bytes": "07"
+     },
+     {
+      "addr": 5477707,
+      "bytes": "08"
+     },
+     {
+      "addr": 5477708,
+      "bytes": "09"
+     },
+     {
+      "addr": 5477709,
+      "bytes": "03"
+     },
+     {
+      "addr": 5477710,
+      "bytes": "11"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568858,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568864,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568870,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568876,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568882,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568888,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568894,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568900,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568906,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568912,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568918,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5747106,
+      "bytes": "0200"
+     },
+     {
+      "addr": 5749404,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 5749412,
+      "bytes": "cc000002"
+     },
+     {
+      "addr": 5749416,
+      "bytes": "1c010002"
+     },
+     {
+      "addr": 5749420,
+      "bytes": "6c010002"
+     },
+     {
+      "addr": 5749424,
+      "bytes": "bc010002"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "1000000200000000a0010002"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "b000000210000002"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "0001000260000002"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "cc0000024000000020000000"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "50010002b0000002"
+     },
+     {
+      "addr": 33554696,
+      "bytes": "1c0100024000000020000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554768,
+      "bytes": "a001000200010002"
+     },
+     {
+      "addr": 33554776,
+      "bytes": "6c0100024000000020000000"
+     },
+     {
+      "addr": 33554792,
+      "bytes": "50010002"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "f460a90050010002"
+     },
+     {
+      "addr": 33554856,
+      "bytes": "bc0100024000000020000000"
+     },
+     {
+      "addr": 33554872,
+      "bytes": "a0010002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_Close:2",
+    "test_node": "tests/native/test_Game_Close.py::test_Game_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_Close-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "0d"
+     },
+     {
+      "addr": 5477697,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5477698,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5477699,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5477700,
+      "bytes": "09"
+     },
+     {
+      "addr": 5477701,
+      "bytes": "08"
+     },
+     {
+      "addr": 5477702,
+      "bytes": "07"
+     },
+     {
+      "addr": 5477703,
+      "bytes": "01"
+     },
+     {
+      "addr": 5477704,
+      "bytes": "02"
+     },
+     {
+      "addr": 5477705,
+      "bytes": "03"
+     },
+     {
+      "addr": 5477706,
+      "bytes": "04"
+     },
+     {
+      "addr": 5477707,
+      "bytes": "05"
+     },
+     {
+      "addr": 5477708,
+      "bytes": "06"
+     },
+     {
+      "addr": 5477709,
+      "bytes": "00"
+     },
+     {
+      "addr": 5477710,
+      "bytes": "0e"
+     },
+     {
+      "addr": 5568816,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568858,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568864,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568870,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568876,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568882,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568888,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568894,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568900,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5747106,
+      "bytes": "ff7f"
+     },
+     {
+      "addr": 5749404,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 5749412,
+      "bytes": "cc000002"
+     },
+     {
+      "addr": 5749416,
+      "bytes": "1c010002"
+     },
+     {
+      "addr": 5749420,
+      "bytes": "6c010002"
+     },
+     {
+      "addr": 5749424,
+      "bytes": "bc010002"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 13065904,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "cc0000024000000020000000"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554696,
+      "bytes": "1c0100024000000020000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554768,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554776,
+      "bytes": "6c0100024000000020000000"
+     },
+     {
+      "addr": 33554792,
+      "bytes": "50010002"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554856,
+      "bytes": "bc0100024000000020000000"
+     },
+     {
+      "addr": 33554872,
+      "bytes": "a0010002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "3d1db7fd71a736aaa6b9fd56a16318188b0092bc96b99e593639b3d6b9983010",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "0d"
+     },
+     {
+      "addr": 5477697,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5477698,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5477699,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5477700,
+      "bytes": "09"
+     },
+     {
+      "addr": 5477701,
+      "bytes": "08"
+     },
+     {
+      "addr": 5477702,
+      "bytes": "07"
+     },
+     {
+      "addr": 5477703,
+      "bytes": "01"
+     },
+     {
+      "addr": 5477704,
+      "bytes": "02"
+     },
+     {
+      "addr": 5477705,
+      "bytes": "03"
+     },
+     {
+      "addr": 5477706,
+      "bytes": "04"
+     },
+     {
+      "addr": 5477707,
+      "bytes": "05"
+     },
+     {
+      "addr": 5477708,
+      "bytes": "06"
+     },
+     {
+      "addr": 5477709,
+      "bytes": "00"
+     },
+     {
+      "addr": 5477710,
+      "bytes": "0e"
+     },
+     {
+      "addr": 5568816,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568858,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568864,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568870,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568876,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568882,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568888,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568894,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568900,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5747106,
+      "bytes": "ff7f"
+     },
+     {
+      "addr": 5749404,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 5749412,
+      "bytes": "cc000002"
+     },
+     {
+      "addr": 5749416,
+      "bytes": "1c010002"
+     },
+     {
+      "addr": 5749420,
+      "bytes": "6c010002"
+     },
+     {
+      "addr": 5749424,
+      "bytes": "bc010002"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "1000000200000000a0010002"
+     },
+     {
+      "addr": 13065904,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "b000000210000002"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "0001000260000002"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "cc0000024000000020000000"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "50010002b0000002"
+     },
+     {
+      "addr": 33554696,
+      "bytes": "1c0100024000000020000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554768,
+      "bytes": "a001000200010002"
+     },
+     {
+      "addr": 33554776,
+      "bytes": "6c0100024000000020000000"
+     },
+     {
+      "addr": 33554792,
+      "bytes": "50010002"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "f460a90050010002"
+     },
+     {
+      "addr": 33554856,
+      "bytes": "bc0100024000000020000000"
+     },
+     {
+      "addr": 33554872,
+      "bytes": "a0010002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_Close:3",
+    "test_node": "tests/native/test_Game_Close.py::test_Game_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_Close-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5477697,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5477698,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5477699,
+      "bytes": "09"
+     },
+     {
+      "addr": 5477700,
+      "bytes": "08"
+     },
+     {
+      "addr": 5477701,
+      "bytes": "07"
+     },
+     {
+      "addr": 5477702,
+      "bytes": "06"
+     },
+     {
+      "addr": 5477703,
+      "bytes": "00"
+     },
+     {
+      "addr": 5477704,
+      "bytes": "01"
+     },
+     {
+      "addr": 5477705,
+      "bytes": "02"
+     },
+     {
+      "addr": 5477706,
+      "bytes": "03"
+     },
+     {
+      "addr": 5477707,
+      "bytes": "04"
+     },
+     {
+      "addr": 5477708,
+      "bytes": "05"
+     },
+     {
+      "addr": 5477709,
+      "bytes": "ff"
+     },
+     {
+      "addr": 5477710,
+      "bytes": "0d"
+     },
+     {
+      "addr": 5568816,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568858,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568864,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568870,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568876,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568882,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568888,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5568894,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5570346,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 5747106,
+      "bytes": "feff"
+     },
+     {
+      "addr": 5749404,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 5749412,
+      "bytes": "cc000002"
+     },
+     {
+      "addr": 5749416,
+      "bytes": "1c010002"
+     },
+     {
+      "addr": 5749420,
+      "bytes": "6c010002"
+     },
+     {
+      "addr": 5749424,
+      "bytes": "bc010002"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 14638720,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "cc0000024000000020000000"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554696,
+      "bytes": "1c0100024000000020000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554768,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554776,
+      "bytes": "6c0100024000000020000000"
+     },
+     {
+      "addr": 33554792,
+      "bytes": "50010002"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554856,
+      "bytes": "bc0100024000000020000000"
+     },
+     {
+      "addr": 33554872,
+      "bytes": "a0010002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "711425891ac2cf73ecfac9107db8808f66e6f425d877f8e2e352a3d831853bd6",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5477697,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5477698,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5477699,
+      "bytes": "09"
+     },
+     {
+      "addr": 5477700,
+      "bytes": "08"
+     },
+     {
+      "addr": 5477701,
+      "bytes": "07"
+     },
+     {
+      "addr": 5477702,
+      "bytes": "06"
+     },
+     {
+      "addr": 5477703,
+      "bytes": "00"
+     },
+     {
+      "addr": 5477704,
+      "bytes": "01"
+     },
+     {
+      "addr": 5477705,
+      "bytes": "02"
+     },
+     {
+      "addr": 5477706,
+      "bytes": "03"
+     },
+     {
+      "addr": 5477707,
+      "bytes": "04"
+     },
+     {
+      "addr": 5477708,
+      "bytes": "05"
+     },
+     {
+      "addr": 5477709,
+      "bytes": "ff"
+     },
+     {
+      "addr": 5477710,
+      "bytes": "0d"
+     },
+     {
+      "addr": 5568816,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568840,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568846,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568852,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568858,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568864,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568870,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568876,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568882,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568888,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5568894,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5570346,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 5747106,
+      "bytes": "feff"
+     },
+     {
+      "addr": 5749404,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 5749412,
+      "bytes": "cc000002"
+     },
+     {
+      "addr": 5749416,
+      "bytes": "1c010002"
+     },
+     {
+      "addr": 5749420,
+      "bytes": "6c010002"
+     },
+     {
+      "addr": 5749424,
+      "bytes": "bc010002"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "1000000200000000a0010002"
+     },
+     {
+      "addr": 14638720,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "b000000210000002"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "0001000260000002"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "cc0000024000000020000000"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "50010002b0000002"
+     },
+     {
+      "addr": 33554696,
+      "bytes": "1c0100024000000020000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554768,
+      "bytes": "a001000200010002"
+     },
+     {
+      "addr": 33554776,
+      "bytes": "6c0100024000000020000000"
+     },
+     {
+      "addr": 33554792,
+      "bytes": "50010002"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "f460a90050010002"
+     },
+     {
+      "addr": 33554856,
+      "bytes": "bc0100024000000020000000"
+     },
+     {
+      "addr": 33554872,
+      "bytes": "a0010002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_Close:4",
+    "test_node": "tests/native/test_Game_Close.py::test_Game_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "000276a1248d5782f74469e363811b44376ff518908ad5e622de7dcde0411908",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T03:23:44Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "640ed40e16f6e1f81c415902161f292208ed74ea272a4477aae64539b8012a80",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@de00b7b5e"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4286144,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Game_Close(void)",
+  "source": "src/core/Game_Close.c",
+  "symbol": "Game_Close"
+ }
+}
