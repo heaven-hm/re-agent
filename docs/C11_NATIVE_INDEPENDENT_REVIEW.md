@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 745 |
-| - oracle bucket | 745 |
+| VERIFIED (total) | 747 |
+| - oracle bucket | 747 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 745 |
+| VERIFIED | 747 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9016,6 +9016,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One call is swept with default (zeroed) surrounding state.
 - Notes: 
 
+### `Anim_GetPosKeyCount` @ `0x004D7020`
+
+- Source: `src/anim/Anim_GetPosKeyCount.c`
+- Test: `tests/native/test_Anim_GetPosKeyCount.py::test_Anim_GetPosKeyCount_non_zero_indices`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D7020: mov eax,[esp+4]; mov edx,[esp+8]; lea eax,[eax+eax*4]; mov ecx,[eax*8+0xa538f4]; mov eax,[ecx+edx*4]; mov ecx,[eax+8]; mov eax,[ecx]; ret. The skeleton table at 0x00A538F4 has stride 0x28, the track table is indexed by the second argument times 4, the key list pointer sits at track+8 and the count is the key list's first word.
+- Fixture provenance: tests/native/test_Anim_GetPosKeyCount.py seeds skeleton table slot 0 and 1 (0x00A538F4 and 0x00A5391C) pointing at a skeleton at 0x00B00000, a track at 0x00B01000, and a key list at 0x00B02000 holding counts 7 (indices 1,1) and 3 (indices 0,0).
+- Observables compared: eax (the key count word of the key list) versus retail for both index pairs, the skeleton table slot, skeleton, track and key list regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Only two index pairs are seeded; a key list with a zero count is not exercised separately.
+- Notes: Each guest pointer level is translated through igi_ptr: a nested read that passed a 32-bit guest address as a host pointer faulted the C11 side before this rewrite.
+
+### `PatrolPath_CountCommands` @ `0x004536E0`
+
+- Source: `src/patrolpath/PatrolPath_CountCommands.c`
+- Test: `tests/native/test_PatrolPath_CountCommands.py::test_PatrolPath_CountCommands_two_commands`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004536E0: mov eax,[esp+4]; mov eax,[eax+8]; mov ecx,[eax]; if the first word is zero return 0; otherwise walk next=[node] counting each node until a zero next pointer or a zero first word, returning the count.
+- Fixture provenance: tests/native/test_PatrolPath_CountCommands.py seeds a path at 0x00B00000 whose command pointer at +8 leads to chains of one (0x00B01000), two (0x00B01000 -> 0x00B02000) and three nodes (0x00B01000 -> 0x00B02000 -> 0x00B03000), the empty path seeding a node whose first word is zero.
+- Observables compared: eax (the number of commands in the chain) versus retail for the empty, single and two-command cases, the path and every command node region, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: A chain that ends at a node with a zero first word rather than a zero next pointer is not seeded separately.
+- Notes: Each guest pointer level is translated through igi_ptr; the path argument's guest address is recovered with igi_guest_addr before the offset arithmetic.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9118,7 +9142,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2148 retail-evidenced functions; only the entries
+1. Manually inspect the 2150 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
