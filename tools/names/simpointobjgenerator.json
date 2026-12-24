@@ -1,0 +1,215 @@
+{
+  "module": "simpointobjgenerator",
+  "functions": {
+    "SimpointObjGenerator_Changed": {
+      "address": "0043BDA0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "group",
+          "type": "int32_t",
+          "name": "generator_object"
+        },
+        {
+          "index": 1,
+          "original": "charPtr1",
+          "type": "char *",
+          "name": "model_name"
+        },
+        {
+          "index": 2,
+          "original": "charValue2",
+          "type": "char",
+          "name": "name_char"
+        },
+        {
+          "index": 3,
+          "original": "find",
+          "type": "int32_t",
+          "name": "model_handle"
+        },
+        {
+          "index": 4,
+          "original": "uintValue4",
+          "type": "uint32_t",
+          "name": "name_length"
+        },
+        {
+          "index": 5,
+          "original": "uintValue5",
+          "type": "uint32_t",
+          "name": "dword_count"
+        },
+        {
+          "index": 6,
+          "original": "charPtr6",
+          "type": "char *",
+          "name": "name_source"
+        },
+        {
+          "index": 7,
+          "original": "charPtr7",
+          "type": "char *",
+          "name": "name_cursor"
+        },
+        {
+          "index": 8,
+          "original": "acStack_100",
+          "type": "char",
+          "name": "model_name_copy"
+        },
+        {
+          "index": 9,
+          "original": "stackBytes_80",
+          "type": "uint8_t",
+          "name": "message_buffer"
+        }
+      ],
+      "body_digest": "381ff582f5d29b81c691a2ce3addc6a9b755ea607e7b64515eea84ebc72149b0"
+    },
+    "SimpointObjGenerator_Create": {
+      "address": "0043BB20",
+      "locals": [
+        {
+          "index": 0,
+          "original": "group",
+          "type": "int32_t",
+          "name": "generator_object"
+        },
+        {
+          "index": 1,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "max_extent"
+        },
+        {
+          "index": 3,
+          "original": "radius",
+          "type": "long double",
+          "name": "model_radius"
+        },
+        {
+          "index": 4,
+          "original": "stackUint_18",
+          "type": "uint32_t",
+          "name": "position_x_low"
+        },
+        {
+          "index": 5,
+          "original": "stackUint_14",
+          "type": "uint32_t",
+          "name": "position_x_high"
+        },
+        {
+          "index": 6,
+          "original": "stackUint_10",
+          "type": "uint32_t",
+          "name": "position_y_low"
+        },
+        {
+          "index": 7,
+          "original": "stackUint_c",
+          "type": "uint32_t",
+          "name": "position_y_high"
+        },
+        {
+          "index": 8,
+          "original": "stackUint_8",
+          "type": "uint32_t",
+          "name": "position_z_low"
+        },
+        {
+          "index": 9,
+          "original": "stackUint_4",
+          "type": "uint32_t",
+          "name": "position_z_high"
+        }
+      ],
+      "body_digest": "b4dcdd2b10cde78e976c690b282d7af48cbd1c7e13abec5f226dedadfa286ccd"
+    },
+    "SimpointObjGenerator_Init": {
+      "address": "0043B850",
+      "locals": [
+        {
+          "index": 4,
+          "original": "localVar_158",
+          "type": "uint8_t",
+          "name": "param_name_buffer"
+        },
+        {
+          "index": 5,
+          "original": "localVar_138",
+          "type": "uint8_t",
+          "name": "default_object_pos"
+        },
+        {
+          "index": 6,
+          "original": "localVar_e8",
+          "type": "uint8_t",
+          "name": "default_rotation"
+        },
+        {
+          "index": 7,
+          "original": "localVar_64",
+          "type": "uint8_t",
+          "name": "default_model_string"
+        },
+        {
+          "index": 8,
+          "original": "localVar_54",
+          "type": "uint8_t",
+          "name": "default_group_string"
+        },
+        {
+          "index": 9,
+          "original": "localVar_44",
+          "type": "uint8_t",
+          "name": "default_spare_string"
+        },
+        {
+          "index": 10,
+          "original": "localVar_34",
+          "type": "uint8_t",
+          "name": "default_count"
+        },
+        {
+          "index": 11,
+          "original": "localVar_30",
+          "type": "uint8_t",
+          "name": "default_interval"
+        },
+        {
+          "index": 12,
+          "original": "localVar_2c",
+          "type": "uint8_t",
+          "name": "default_real_a"
+        },
+        {
+          "index": 13,
+          "original": "localVar_28",
+          "type": "uint8_t",
+          "name": "default_real_b"
+        },
+        {
+          "index": 14,
+          "original": "localVar_24",
+          "type": "uint8_t",
+          "name": "default_real_c"
+        },
+        {
+          "index": 15,
+          "original": "localVar_1c",
+          "type": "uint8_t",
+          "name": "default_vector"
+        },
+        {
+          "index": 16,
+          "original": "localVar_10",
+          "type": "uint8_t",
+          "name": "default_vector2"
+        }
+      ],
+      "body_digest": "b383b4015a86a48eabb7d9394a79cd373978232031c16552f14cedc08f7d3eaf"
+    }
+  }
+}

@@ -17,40 +17,40 @@
 
 void NoiseQTask_Changed(NoiseQTask * noiseQTask, const char * text)
 {
-  int32_t num = (int32_t)igi_guest_addr((const void *)(noiseQTask));
-  char * arg = (char *)igi_ptr((uintptr_t)(text));
-  int32_t * ptrVal1;
+  int32_t noise_object = (int32_t)igi_guest_addr((const void *)(noiseQTask));
+  char * field_name = (char *)igi_ptr((uintptr_t)(text));
+  int32_t * child_task;
   uint32_t changedEvent;
-  uint32_t * uintPtr3;
+  uint32_t * next_task;
 
-  if ((((arg == (char *)0x0) || (*arg == '\0')) &&
-      (uintPtr3 = *(uint32_t **)(num + 8), *uintPtr3 != 0)) && (uintPtr3 != (uint32_t *)0x0)) {
+  if ((((field_name == (char *)0x0) || (*field_name == '\0')) &&
+      (next_task = *(uint32_t **)(noise_object + 8), *next_task != 0)) && (next_task != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uintPtr3;
-      if (ptrVal1 == (int32_t *)0x0) {
+      child_task = (int32_t *)*next_task;
+      if (child_task == (int32_t *)0x0) {
         changedEvent = 0;
       }
       else {
-        changedEvent = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        changedEvent = -(uint32_t)(*child_task != 0) & (uint32_t)child_task;
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = changedEvent;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
       changedEvent = Param_GetChangedEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr3[7]] != (CodePointer *)0x0)
+      if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)next_task[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr3[7]])(uintPtr3,0);
+        (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)next_task[7]])(next_task,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uintPtr3 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uintPtr3 != (uint32_t *)0x0);
+      next_task = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (next_task != (uint32_t *)0x0);
   }
-  VarString_Bind((VarString *)(uintptr_t)(num + 0xd8), (Task *)(uintptr_t)(num));
-  if (*(double *)(num + 0xb0) < *(double *)(num + 0xa8)) {
-    *(uint32_t *)(num + 0xb0) = *(uint32_t *)(num + 0xa8);
-    *(uint32_t *)(num + 0xb4) = *(uint32_t *)(num + 0xac);
+  VarString_Bind((VarString *)(uintptr_t)(noise_object + 0xd8), (Task *)(uintptr_t)(noise_object));
+  if (*(double *)(noise_object + 0xb0) < *(double *)(noise_object + 0xa8)) {
+    *(uint32_t *)(noise_object + 0xb0) = *(uint32_t *)(noise_object + 0xa8);
+    *(uint32_t *)(noise_object + 0xb4) = *(uint32_t *)(noise_object + 0xac);
   }
-  *(uint32_t *)(num + 0x70) = *(uint32_t *)(num + 0x90);
-  *(uint32_t *)(num + 0x74) = *(uint32_t *)(num + 0x94);
+  *(uint32_t *)(noise_object + 0x70) = *(uint32_t *)(noise_object + 0x90);
+  *(uint32_t *)(noise_object + 0x74) = *(uint32_t *)(noise_object + 0x94);
   return;
 
 }

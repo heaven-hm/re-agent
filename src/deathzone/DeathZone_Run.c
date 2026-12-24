@@ -17,76 +17,76 @@
 
 void DeathZone_Run(DeathZone * deathZone)
 {
-  int32_t coordZ = (int32_t)igi_guest_addr((const void *)(deathZone));
-  uint16_t uintValue1;
-  CodePointer * charPtr2;
-  char charValue3;
-  int16_t type;
-  uint32_t type2;
-  int32_t * ptrVal6;
-  int32_t list;
-  uint32_t event;
+  int32_t zone_object = (int32_t)igi_guest_addr((const void *)(deathZone));
+  uint16_t task_type;
+  CodePointer * type_handler;
+  char is_vehicle;
+  int16_t train_type;
+  uint32_t vehicle_type;
+  int32_t * human_count_ptr;
+  int32_t human_list;
+  uint32_t event_index;
   uint16_t extraOutVar;
-  int32_t resting;
-  int32_t intValue10;
-  int32_t stackInt_8;
-  int32_t stackInt_4;
+  int32_t scratch_int;
+  int32_t target_object;
+  int32_t zone_pointer;
+  int32_t trigger_position;
 
-  if (*(int32_t *)(coordZ + 0x130) != 0) {
-    type2 = Vehicle_GetType();
-    charValue3 = TaskType_IsA
-                      ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(coordZ + 0x130) + 0x1c)) & 0xFFFFULL)))), (uint16_t)(type2));
-    if (charValue3 != '\0') {
-      intValue10 = *(int32_t *)(coordZ + 0x130);
-      type = Train_GetType();
-      if (*(int16_t *)(intValue10 + 0x1c) == type) {
-        resting = *(int32_t *)(intValue10 + 0x14);
-        type = Train_GetType();
-        if (*(int16_t *)(resting + 0x1c) == type) {
-          intValue10 = resting;
+  if (*(int32_t *)(zone_object + 0x130) != 0) {
+    vehicle_type = Vehicle_GetType();
+    is_vehicle = TaskType_IsA
+                      ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(zone_object + 0x130) + 0x1c)) & 0xFFFFULL)))), (uint16_t)(vehicle_type));
+    if (is_vehicle != '\0') {
+      target_object = *(int32_t *)(zone_object + 0x130);
+      train_type = Train_GetType();
+      if (*(int16_t *)(target_object + 0x1c) == train_type) {
+        scratch_int = *(int32_t *)(target_object + 0x14);
+        train_type = Train_GetType();
+        if (*(int16_t *)(scratch_int + 0x1c) == train_type) {
+          target_object = scratch_int;
         }
-        stackInt_4 = intValue10 + 0x108;
-        if (*(float *)(intValue10 + 0x108) != 0.0) {
-          stackInt_8 = coordZ;
-          intValue10 = 0;
-          ptrVal6 = (int32_t *)Human_GetList();
-          if (0 < *ptrVal6) {
-            resting = 8;
+        trigger_position = target_object + 0x108;
+        if (*(float *)(target_object + 0x108) != 0.0) {
+          zone_pointer = zone_object;
+          target_object = 0;
+          human_count_ptr = (int32_t *)Human_GetList();
+          if (0 < *human_count_ptr) {
+            scratch_int = 8;
             do {
-              list = Human_GetList();
-              uintValue1 = *(uint16_t *)(*(int32_t *)(list + resting) + 0x1c);
-              event = DeathZone_GetEvent();
-              charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event & 0xff) * 0x180];
-              list = Human_GetList();
-              (*charPtr2)(*(uint32_t *)(list + resting));
-              intValue10 = intValue10 + 1;
-              resting = resting + 4;
-              ptrVal6 = (int32_t *)Human_GetList();
-            } while (intValue10 < *ptrVal6);
+              human_list = Human_GetList();
+              task_type = *(uint16_t *)(*(int32_t *)(human_list + scratch_int) + 0x1c);
+              event_index = DeathZone_GetEvent();
+              type_handler = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)task_type + (event_index & 0xff) * 0x180];
+              human_list = Human_GetList();
+              (*type_handler)(*(uint32_t *)(human_list + scratch_int));
+              target_object = target_object + 1;
+              scratch_int = scratch_int + 4;
+              human_count_ptr = (int32_t *)Human_GetList();
+            } while (target_object < *human_count_ptr);
             return;
           }
         }
       }
       else {
-        resting = PhysicsObj_IsResting((PhysObj *)(uintptr_t)(intValue10));
-        if (resting == 0) {
-          stackInt_4 = intValue10 + 0x108;
-          stackInt_8 = coordZ;
-          intValue10 = 0;
-          ptrVal6 = (int32_t *)Human_GetList();
-          if (0 < *ptrVal6) {
-            resting = 8;
+        scratch_int = PhysicsObj_IsResting((PhysObj *)(uintptr_t)(target_object));
+        if (scratch_int == 0) {
+          trigger_position = target_object + 0x108;
+          zone_pointer = zone_object;
+          target_object = 0;
+          human_count_ptr = (int32_t *)Human_GetList();
+          if (0 < *human_count_ptr) {
+            scratch_int = 8;
             do {
-              list = Human_GetList();
-              uintValue1 = *(uint16_t *)(*(int32_t *)(list + resting) + 0x1c);
-              event = DeathZone_GetEvent();
-              charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event & 0xff) * 0x180];
-              list = Human_GetList();
-              (*charPtr2)(*(uint32_t *)(list + resting));
-              intValue10 = intValue10 + 1;
-              resting = resting + 4;
-              ptrVal6 = (int32_t *)Human_GetList();
-            } while (intValue10 < *ptrVal6);
+              human_list = Human_GetList();
+              task_type = *(uint16_t *)(*(int32_t *)(human_list + scratch_int) + 0x1c);
+              event_index = DeathZone_GetEvent();
+              type_handler = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)task_type + (event_index & 0xff) * 0x180];
+              human_list = Human_GetList();
+              (*type_handler)(*(uint32_t *)(human_list + scratch_int));
+              target_object = target_object + 1;
+              scratch_int = scratch_int + 4;
+              human_count_ptr = (int32_t *)Human_GetList();
+            } while (target_object < *human_count_ptr);
           }
         }
       }

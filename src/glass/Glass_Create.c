@@ -17,77 +17,77 @@
 
 void Glass_Create(Glass * glass, MagicCreateArg * magicCreateArg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(glass));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(magicCreateArg));
-  float floatValue1;
-  uint32_t taskList3;
-  int32_t find;
-  int32_t intValue4;
-  uint32_t * uintPtr5;
-  uint32_t * uintPtr6;
-  long double radius;
+  int32_t glass_object = (int32_t)igi_guest_addr((const void *)(glass));
+  uint32_t * create_arg = (uint32_t *)igi_ptr((uintptr_t)(magicCreateArg));
+  float max_extent;
+  uint32_t task_list;
+  int32_t model_handle;
+  int32_t word_count;
+  uint32_t * source_word;
+  uint32_t * target_word;
+  long double model_radius;
 
-  taskList3 = Game_GetTaskList3();
-  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(taskList3)), (void *)(uintptr_t)(glass));
-  find = VirModel_Find((const char *)(uintptr_t)(*arg));
-  if (find == 0) {
-    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *arg);
+  task_list = Game_GetTaskList3();
+  QTaskList_Add((QTaskList *)(uintptr_t)((QTaskList *)(task_list)), (void *)(uintptr_t)(glass));
+  model_handle = VirModel_Find((const char *)(uintptr_t)(*create_arg));
+  if (model_handle == 0) {
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *create_arg);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  uintPtr5 = arg + 8;
-  uintPtr6 = (uint32_t *)(group + 0xf0);
-  for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
-    *uintPtr6 = *uintPtr5;
-    uintPtr5 = uintPtr5 + 1;
-    uintPtr6 = uintPtr6 + 1;
+  source_word = create_arg + 8;
+  target_word = (uint32_t *)(glass_object + 0xf0);
+  for (word_count = 6; word_count != 0; word_count = word_count + -1) {
+    *target_word = *source_word;
+    source_word = source_word + 1;
+    target_word = target_word + 1;
   }
-  uintPtr5 = arg + 0x18;
-  uintPtr6 = (uint32_t *)(group + 0x108);
-  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
-    *uintPtr6 = *uintPtr5;
-    uintPtr5 = uintPtr5 + 1;
-    uintPtr6 = uintPtr6 + 1;
+  source_word = create_arg + 0x18;
+  target_word = (uint32_t *)(glass_object + 0x108);
+  for (word_count = 10; word_count != 0; word_count = word_count + -1) {
+    *target_word = *source_word;
+    source_word = source_word + 1;
+    target_word = target_word + 1;
   }
-  RigidDynCubeObj_Init(arg[1],group,find);
-  if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
-    floatValue1 = *(float *)(group + 0xa0);
+  RigidDynCubeObj_Init(create_arg[1],glass_object,model_handle);
+  if (*(float *)(glass_object + 0x9c) <= *(float *)(glass_object + 0xa0)) {
+    max_extent = *(float *)(glass_object + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(group + 0x9c);
+    max_extent = *(float *)(glass_object + 0x9c);
   }
-  if (*(float *)(group + 0x98) <= floatValue1) {
-    if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
-      floatValue1 = *(float *)(group + 0xa0);
+  if (*(float *)(glass_object + 0x98) <= max_extent) {
+    if (*(float *)(glass_object + 0x9c) <= *(float *)(glass_object + 0xa0)) {
+      max_extent = *(float *)(glass_object + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(group + 0x9c);
+      max_extent = *(float *)(glass_object + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(group + 0x98);
+    max_extent = *(float *)(glass_object + 0x98);
   }
-  radius = (long double)VirModel_GetRadius(*(uint32_t *)(group + 0x6c),2);
-  DynCube_Add(arg[1],group,arg + 2,(float)(radius * (long double)floatValue1));
-  uintPtr5 = arg + 0xe;
-  uintPtr6 = (uint32_t *)(group + 0x70);
-  for (find = 10; find != 0; find = find + -1) {
-    *uintPtr6 = *uintPtr5;
-    uintPtr5 = uintPtr5 + 1;
-    uintPtr6 = uintPtr6 + 1;
+  model_radius = (long double)VirModel_GetRadius(*(uint32_t *)(glass_object + 0x6c),2);
+  DynCube_Add(create_arg[1],glass_object,create_arg + 2,(float)(model_radius * (long double)max_extent));
+  source_word = create_arg + 0xe;
+  target_word = (uint32_t *)(glass_object + 0x70);
+  for (model_handle = 10; model_handle != 0; model_handle = model_handle + -1) {
+    *target_word = *source_word;
+    source_word = source_word + 1;
+    target_word = target_word + 1;
   }
-  *(uint32_t *)(group + 0x13c) = 0;
-  *(uint32_t *)(group + 0x140) = 0x3f400000;
-  taskList3 = Game_GetRandom();
-  radius = (long double)Random_Float((Random *)(uintptr_t)(taskList3));
-  *(uint8_t *)(group + 0x144) = 0;
-  *(float *)(group + 0x140) =
-       (float)(radius * (long double)0.75 + (long double)*(float *)(group + 0x140));
-  *(uint32_t *)(group + 0x138) = arg[0x23];
-  taskList3 = arg[0x22];
-  *(uint32_t *)(group + 0x130) = taskList3;
-  RigidDynCubeObj_CreateMagicObjs(group,group,taskList3);
+  *(uint32_t *)(glass_object + 0x13c) = 0;
+  *(uint32_t *)(glass_object + 0x140) = 0x3f400000;
+  task_list = Game_GetRandom();
+  model_radius = (long double)Random_Float((Random *)(uintptr_t)(task_list));
+  *(uint8_t *)(glass_object + 0x144) = 0;
+  *(float *)(glass_object + 0x140) =
+       (float)(model_radius * (long double)0.75 + (long double)*(float *)(glass_object + 0x140));
+  *(uint32_t *)(glass_object + 0x138) = create_arg[0x23];
+  task_list = create_arg[0x22];
+  *(uint32_t *)(glass_object + 0x130) = task_list;
+  RigidDynCubeObj_CreateMagicObjs(glass_object,glass_object,task_list);
   return;
 
 }

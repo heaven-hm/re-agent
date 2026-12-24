@@ -17,36 +17,36 @@
 
 void DiscardTerrain_GetInfo(DiscardTerrain * discardTerrain, ObjInfo * objInfo)
 {
-  int32_t deltaTime = (int32_t)igi_guest_addr((const void *)(discardTerrain));
-  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(objInfo));
-  uint32_t uintValue1;
-  int32_t intValue2;
-  uint32_t * uintPtr3;
-  uint32_t * uintPtr4;
+  int32_t terrain_object = (int32_t)igi_guest_addr((const void *)(discardTerrain));
+  uint32_t * obj_info = (uint32_t *)igi_ptr((uintptr_t)(objInfo));
+  uint32_t lod_index;
+  int32_t word_count;
+  uint32_t * source_word;
+  uint32_t * target_word;
 
-  uintPtr3 = (uint32_t *)(deltaTime + 0xf0);
-  uintPtr4 = info;
-  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr4 = *uintPtr3;
-    uintPtr3 = uintPtr3 + 1;
-    uintPtr4 = uintPtr4 + 1;
+  source_word = (uint32_t *)(terrain_object + 0xf0);
+  target_word = obj_info;
+  for (word_count = 6; word_count != 0; word_count = word_count + -1) {
+    *target_word = *source_word;
+    source_word = source_word + 1;
+    target_word = target_word + 1;
   }
-  info[6] = 0;
-  info[7] = 0;
-  info[8] = 0;
-  info[9] = 0x3f800000;
-  info[10] = 0;
-  info[0xb] = 0;
-  info[0xc] = 0;
-  info[0xd] = 0x3f800000;
-  info[0xe] = 0;
-  info[0xf] = 0;
-  info[0x10] = 0;
-  info[0x11] = 0x3f800000;
-  info[0x12] = 0;
-  uintValue1 = *(uint32_t *)(deltaTime + 0x150);
-  info[0x14] = 0;
-  info[0x13] = (float)(0x40000000 >> ((uint8_t)uintValue1 & 0x1f));
+  obj_info[6] = 0;
+  obj_info[7] = 0;
+  obj_info[8] = 0;
+  obj_info[9] = 0x3f800000;
+  obj_info[10] = 0;
+  obj_info[0xb] = 0;
+  obj_info[0xc] = 0;
+  obj_info[0xd] = 0x3f800000;
+  obj_info[0xe] = 0;
+  obj_info[0xf] = 0;
+  obj_info[0x10] = 0;
+  obj_info[0x11] = 0x3f800000;
+  obj_info[0x12] = 0;
+  lod_index = *(uint32_t *)(terrain_object + 0x150);
+  obj_info[0x14] = 0;
+  obj_info[0x13] = (float)(0x40000000 >> ((uint8_t)lod_index & 0x1f));
   return;
 
 }

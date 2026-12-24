@@ -1,0 +1,148 @@
+{
+ "cases": [
+  {
+   "case_id": "test_function_matches_retail_x86[script/ParamInt16_Copy-1]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534688,
+      "bytes": "5a5aaaaaaaaa"
+     },
+     {
+      "addr": 11534720,
+      "bytes": "a001b000"
+     },
+     {
+      "addr": 11534752,
+      "bytes": "5a5a1111"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0ed1be64bbd67120682911599f3e20a118f1941d2ffef21ae2ca1494ff99a7f4",
+   "inputs": {
+    "args": [
+     11534688,
+     11534720
+    ],
+    "mem": [
+     {
+      "addr": 11534688,
+      "bytes": "5a5aaaaaaaaa"
+     },
+     {
+      "addr": 11534720,
+      "bytes": "a001b000"
+     },
+     {
+      "addr": 11534752,
+      "bytes": "11111111"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamInt16_Copy:0",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamInt16_Copy-1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_function_matches_retail_x86[script/ParamInt16_Copy-2]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534688,
+      "bytes": "5a5aaaaaaaaa"
+     },
+     {
+      "addr": 11534720,
+      "bytes": "a001b000"
+     },
+     {
+      "addr": 11534752,
+      "bytes": "5a5a1111"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0ed1be64bbd67120682911599f3e20a118f1941d2ffef21ae2ca1494ff99a7f4",
+   "inputs": {
+    "args": [
+     11534688,
+     11534720
+    ],
+    "mem": [
+     {
+      "addr": 11534688,
+      "bytes": "5a5aaaaaaaaa"
+     },
+     {
+      "addr": 11534720,
+      "bytes": "a001b000"
+     },
+     {
+      "addr": 11534752,
+      "bytes": "11111111"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamInt16_Copy:1",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamInt16_Copy-2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "1613bf528658d7b763718aded55e5867bc515477768fb077aae9deac4fcdc32c",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T00:26:42Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@10e1ba932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5177712,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "script",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void ParamInt16_Copy(int16_t * field, int16_t ** dst)",
+  "source": "src/script/ParamInt16_Copy.c",
+  "symbol": "ParamInt16_Copy"
+ }
+}

@@ -17,48 +17,48 @@
 
 void SimpointObjGenerator_Changed(SimpointObjGenerator * simpointObjGenerator)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(simpointObjGenerator));
-  char * charPtr1;
-  char charValue2;
-  int32_t find;
-  uint32_t uintValue4;
-  uint32_t uintValue5;
-  char * charPtr6;
-  char * charPtr7;
-  char acStack_100 [128];
-  uint8_t stackBytes_80 [128];
+  int32_t generator_object = (int32_t)igi_guest_addr((const void *)(simpointObjGenerator));
+  char * model_name;
+  char name_char;
+  int32_t model_handle;
+  uint32_t name_length;
+  uint32_t dword_count;
+  char * name_source;
+  char * name_cursor;
+  char model_name_copy [128];
+  uint8_t message_buffer [128];
 
-  charPtr1 = (char *)(group + 0xf4);
-  find = VirModel_Find((const char *)(uintptr_t)(charPtr1));
-  if (((find == 0) && (charPtr1 != (char *)0x0)) && (*(char *)(group + 0xf5) != '*')) {
-    Game_DataSymbolLoad(stackBytes_80,string_Model_s_not_available_0053bcac,charPtr1);
-    uintValue4 = 0xffffffff;
-    charPtr6 = charPtr1;
+  model_name = (char *)(generator_object + 0xf4);
+  model_handle = VirModel_Find((const char *)(uintptr_t)(model_name));
+  if (((model_handle == 0) && (model_name != (char *)0x0)) && (*(char *)(generator_object + 0xf5) != '*')) {
+    Game_DataSymbolLoad(message_buffer,string_Model_s_not_available_0053bcac,model_name);
+    name_length = 0xffffffff;
+    name_source = model_name;
     do {
-      charPtr7 = charPtr6;
-      if (uintValue4 == 0) break;
-      uintValue4 = uintValue4 - 1;
-      charPtr7 = charPtr6 + 1;
-      charValue2 = *charPtr6;
-      charPtr6 = charPtr7;
-    } while (charValue2 != '\0');
-    uintValue4 = ~uintValue4;
-    charPtr6 = charPtr7 - uintValue4;
-    charPtr7 = acStack_100;
-    for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
-      *(uint32_t *)charPtr7 = *(uint32_t *)charPtr6;
-      charPtr6 = charPtr6 + 4;
-      charPtr7 = charPtr7 + 4;
+      name_cursor = name_source;
+      if (name_length == 0) break;
+      name_length = name_length - 1;
+      name_cursor = name_source + 1;
+      name_char = *name_source;
+      name_source = name_cursor;
+    } while (name_char != '\0');
+    name_length = ~name_length;
+    name_source = name_cursor - name_length;
+    name_cursor = model_name_copy;
+    for (dword_count = name_length >> 2; dword_count != 0; dword_count = dword_count - 1) {
+      *(uint32_t *)name_cursor = *(uint32_t *)name_source;
+      name_source = name_source + 4;
+      name_cursor = name_cursor + 4;
     }
-    for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
-      *charPtr7 = *charPtr6;
-      charPtr6 = charPtr6 + 1;
-      charPtr7 = charPtr7 + 1;
+    for (name_length = name_length & 3; name_length != 0; name_length = name_length - 1) {
+      *name_cursor = *name_source;
+      name_source = name_source + 1;
+      name_cursor = name_cursor + 1;
     }
-    Game_DataSymbolLoad(charPtr1,string_s_0053bca0,acStack_100);
+    Game_DataSymbolLoad(model_name,string_s_0053bca0,model_name_copy);
   }
-  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(group), (void **)(uintptr_t)(find));
-  *(uint32_t *)(group + 0xf0) = 0;
+  RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(generator_object), (void **)(uintptr_t)(model_handle));
+  *(uint32_t *)(generator_object + 0xf0) = 0;
   return;
 
 }

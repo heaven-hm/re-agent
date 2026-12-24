@@ -17,96 +17,96 @@
 
 void NoiseQTask_Update(NoiseQTask * noiseQTask)
 {
-  int32_t num = (int32_t)igi_guest_addr((const void *)(noiseQTask));
-  int32_t * ptrVal1;
-  double doubleValue2;
-  char expr;
-  uint32_t uintValue4;
-  int32_t intValue5;
-  uint32_t * uintPtr6;
-  long double floatValue7;
+  int32_t noise_object = (int32_t)igi_guest_addr((const void *)(noiseQTask));
+  int32_t * child_task;
+  double frame_delta;
+  char has_expression;
+  uint32_t live_task;
+  int32_t random_offset;
+  uint32_t * next_task;
+  long double evaluated_value;
 
-  uintPtr6 = *(uint32_t **)(num + 8);
-  if ((*uintPtr6 != 0) && (uintPtr6 != (uint32_t *)0x0)) {
+  next_task = *(uint32_t **)(noise_object + 8);
+  if ((*next_task != 0) && (next_task != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uintPtr6;
-      if (ptrVal1 == (int32_t *)0x0) {
-        uintValue4 = 0;
+      child_task = (int32_t *)*next_task;
+      if (child_task == (int32_t *)0x0) {
+        live_task = 0;
       }
       else {
-        uintValue4 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        live_task = -(uint32_t)(*child_task != 0) & (uint32_t)child_task;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = live_task;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr6[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr6[7] * 4))(uintPtr6);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)next_task[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)next_task[7] * 4))(next_task);
       }
-      uintPtr6 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      next_task = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (uintPtr6 != (uint32_t *)0x0);
+    } while (next_task != (uint32_t *)0x0);
   }
-  expr = VarString_HasExpr((VarString *)(uintptr_t)(num + 0xd8));
-  if (expr == '\0') {
-    *(uint32_t *)(num + 0x60) = *(uint32_t *)(num + 0x88);
-    *(uint32_t *)(num + 100) = *(uint32_t *)(num + 0x8c);
-  }
-  else {
-    floatValue7 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(num + 0xd8), (Task *)(uintptr_t)(num));
-    *(double *)(num + 0x60) = (double)floatValue7;
-  }
-  if (*(double *)(num + 0x60) <= *(double *)(num + 0x70)) {
-    if ((*(double *)(num + 0x60) < *(double *)(num + 0x70)) &&
-       (doubleValue2 = *(double *)(num + 0x70) - *(double *)(num + 0xa0),
-       *(double *)(num + 0x70) = doubleValue2, doubleValue2 < *(double *)(num + 0x60))) {
-      *(uint32_t *)(num + 0x70) = *(uint32_t *)(num + 0x60);
-      *(uint32_t *)(num + 0x74) = *(uint32_t *)(num + 100);
-    }
+  has_expression = VarString_HasExpr((VarString *)(uintptr_t)(noise_object + 0xd8));
+  if (has_expression == '\0') {
+    *(uint32_t *)(noise_object + 0x60) = *(uint32_t *)(noise_object + 0x88);
+    *(uint32_t *)(noise_object + 100) = *(uint32_t *)(noise_object + 0x8c);
   }
   else {
-    doubleValue2 = *(double *)(num + 0x98) + *(double *)(num + 0x70);
-    *(double *)(num + 0x70) = doubleValue2;
-    if (*(double *)(num + 0x60) < doubleValue2) {
-      *(uint32_t *)(num + 0x70) = *(uint32_t *)(num + 0x60);
-      *(uint32_t *)(num + 0x74) = *(uint32_t *)(num + 100);
-    }
+    evaluated_value = (long double)VarString_EvalReal((VarString *)(uintptr_t)(noise_object + 0xd8), (Task *)(uintptr_t)(noise_object));
+    *(double *)(noise_object + 0x60) = (double)evaluated_value;
   }
-  if (*(int32_t *)(num + 0x80) < 1) {
-    doubleValue2 = *(double *)(num + 0xb0) - *(double *)(num + 0xa8);
-    intValue5 = *(int32_t *)(num + 0xbc) - *(int32_t *)(num + 0xb8);
-    *(int32_t *)(num + 0x80) = *(int32_t *)(num + 0xb8);
-    if (intValue5 != 0) {
-      intValue5 = Random_Int(&globalData_00a83840,intValue5 + 1);
-      *(int32_t *)(num + 0x80) = *(int32_t *)(num + 0x80) + intValue5;
-    }
-    *(uint32_t *)(num + 0x78) = *(uint32_t *)(num + 0xa8);
-    *(uint32_t *)(num + 0x7c) = *(uint32_t *)(num + 0xac);
-    if (0.0 < doubleValue2) {
-      floatValue7 = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a83840));
-      *(double *)(num + 0x78) =
-           (double)(floatValue7 * (long double)doubleValue2 + (long double)*(double *)(num + 0x78));
+  if (*(double *)(noise_object + 0x60) <= *(double *)(noise_object + 0x70)) {
+    if ((*(double *)(noise_object + 0x60) < *(double *)(noise_object + 0x70)) &&
+       (frame_delta = *(double *)(noise_object + 0x70) - *(double *)(noise_object + 0xa0),
+       *(double *)(noise_object + 0x70) = frame_delta, frame_delta < *(double *)(noise_object + 0x60))) {
+      *(uint32_t *)(noise_object + 0x70) = *(uint32_t *)(noise_object + 0x60);
+      *(uint32_t *)(noise_object + 0x74) = *(uint32_t *)(noise_object + 100);
     }
   }
   else {
-    *(int32_t *)(num + 0x80) = *(int32_t *)(num + 0x80) + -1;
+    frame_delta = *(double *)(noise_object + 0x98) + *(double *)(noise_object + 0x70);
+    *(double *)(noise_object + 0x70) = frame_delta;
+    if (*(double *)(noise_object + 0x60) < frame_delta) {
+      *(uint32_t *)(noise_object + 0x70) = *(uint32_t *)(noise_object + 0x60);
+      *(uint32_t *)(noise_object + 0x74) = *(uint32_t *)(noise_object + 100);
+    }
   }
-  *(uint32_t *)(num + 0x68) = *(uint32_t *)(num + 0x70);
-  *(uint32_t *)(num + 0x6c) = *(uint32_t *)(num + 0x74);
-  expr = ScreenGrab_IsActive();
-  if (expr != '\0') {
-    *(double *)(num + 0x68) = *(double *)(num + 0x78) + *(double *)(num + 0x68);
+  if (*(int32_t *)(noise_object + 0x80) < 1) {
+    frame_delta = *(double *)(noise_object + 0xb0) - *(double *)(noise_object + 0xa8);
+    random_offset = *(int32_t *)(noise_object + 0xbc) - *(int32_t *)(noise_object + 0xb8);
+    *(int32_t *)(noise_object + 0x80) = *(int32_t *)(noise_object + 0xb8);
+    if (random_offset != 0) {
+      random_offset = Random_Int(&globalData_00a83840,random_offset + 1);
+      *(int32_t *)(noise_object + 0x80) = *(int32_t *)(noise_object + 0x80) + random_offset;
+    }
+    *(uint32_t *)(noise_object + 0x78) = *(uint32_t *)(noise_object + 0xa8);
+    *(uint32_t *)(noise_object + 0x7c) = *(uint32_t *)(noise_object + 0xac);
+    if (0.0 < frame_delta) {
+      evaluated_value = (long double)Random_Float((Random *)(uintptr_t)(&globalData_00a83840));
+      *(double *)(noise_object + 0x78) =
+           (double)(evaluated_value * (long double)frame_delta + (long double)*(double *)(noise_object + 0x78));
+    }
   }
-  if (*(double *)(num + 0xd0) != 0.0) {
-    *(double *)(num + 0x68) =
-         (double)(int32_t)(int64_t)ROUND(*(double *)(num + 0x68) / *(double *)(num + 0xd0)) *
-         *(double *)(num + 0xd0);
+  else {
+    *(int32_t *)(noise_object + 0x80) = *(int32_t *)(noise_object + 0x80) + -1;
   }
-  if (*(double *)(num + 0xc0) <= *(double *)(num + 0x68)) {
-    if (*(double *)(num + 200) < *(double *)(num + 0x68)) {
-      *(uint64_t *)(num + 0x68) = *(uint64_t *)(num + 200);
+  *(uint32_t *)(noise_object + 0x68) = *(uint32_t *)(noise_object + 0x70);
+  *(uint32_t *)(noise_object + 0x6c) = *(uint32_t *)(noise_object + 0x74);
+  has_expression = ScreenGrab_IsActive();
+  if (has_expression != '\0') {
+    *(double *)(noise_object + 0x68) = *(double *)(noise_object + 0x78) + *(double *)(noise_object + 0x68);
+  }
+  if (*(double *)(noise_object + 0xd0) != 0.0) {
+    *(double *)(noise_object + 0x68) =
+         (double)(int32_t)(int64_t)ROUND(*(double *)(noise_object + 0x68) / *(double *)(noise_object + 0xd0)) *
+         *(double *)(noise_object + 0xd0);
+  }
+  if (*(double *)(noise_object + 0xc0) <= *(double *)(noise_object + 0x68)) {
+    if (*(double *)(noise_object + 200) < *(double *)(noise_object + 0x68)) {
+      *(uint64_t *)(noise_object + 0x68) = *(uint64_t *)(noise_object + 200);
     }
     return;
   }
-  *(uint64_t *)(num + 0x68) = *(uint64_t *)(num + 0xc0);
+  *(uint64_t *)(noise_object + 0x68) = *(uint64_t *)(noise_object + 0xc0);
   return;
 
 }

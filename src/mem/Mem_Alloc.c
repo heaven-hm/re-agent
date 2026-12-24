@@ -17,42 +17,42 @@
 
 uint32_t Mem_Alloc(int32_t size, int32_t align)
 {
-  size_t _Size;
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
-  int32_t intValue4;
-  int32_t intValue5;
-  uint32_t uintValue6;
+  size_t allocation_size;
+  uint32_t * current_block;
+  uint32_t * next_block;
+  uint32_t * block_header;
+  int32_t total_block_size;
+  int32_t total_requested;
+  uint32_t user_pointer;
 
-  _Size = size + 0x1c + align;
+  allocation_size = size + 0x1c + align;
   globalData_00942300 = globalData_00942300 + 1;
-  uintPtr3 = Crt_MemoryAlloc(_Size);
-  if (uintPtr3 != (uint32_t *)0x0) {
-    uintValue6 = (int32_t)uintPtr3 + align + 0x1b & ~(align - 1U);
-    *((uint32_t **)igi_ptr((uintptr_t)((uintValue6 - 4 & 0xfffffffc)))) = uintPtr3;
-    uintPtr3[1] = 0;
-    *uintPtr3 = 0;
+  block_header = Crt_MemoryAlloc(allocation_size);
+  if (block_header != (uint32_t *)0x0) {
+    user_pointer = (int32_t)block_header + align + 0x1b & ~(align - 1U);
+    *((uint32_t **)igi_ptr((uintptr_t)((user_pointer - 4 & 0xfffffffc)))) = block_header;
+    block_header[1] = 0;
+    *block_header = 0;
     if (globalData_009422fc == '\0') {
       Mem_Init();
     }
-    List_AddTail((List *)(uintptr_t)(&globalData_00a960f0), (Node *)(uintptr_t)(uintPtr3));
-    uintPtr3[2] = uintValue6;
-    uintPtr3[3] = _Size;
-    uintPtr3[4] = size;
-    return uintValue6;
+    List_AddTail((List *)(uintptr_t)(&globalData_00a960f0), (Node *)(uintptr_t)(block_header));
+    block_header[2] = user_pointer;
+    block_header[3] = allocation_size;
+    block_header[4] = size;
+    return user_pointer;
   }
-  intValue4 = 0;
-  intValue5 = 0;
-  uintPtr2 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a960f0));
-  uintPtr3 = globalData_00a960f0;
-  while (uintPtr1 = uintPtr2, uintPtr1 != (uint32_t *)0x0) {
-    intValue4 = intValue4 + uintPtr3[3];
-    intValue5 = intValue5 + uintPtr3[4];
-    uintPtr3 = uintPtr1;
-    uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
+  total_block_size = 0;
+  total_requested = 0;
+  next_block = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a960f0));
+  block_header = globalData_00a960f0;
+  while (current_block = next_block, current_block != (uint32_t *)0x0) {
+    total_block_size = total_block_size + block_header[3];
+    total_requested = total_requested + block_header[4];
+    block_header = current_block;
+    next_block = ((uint32_t *)igi_ptr((uintptr_t)(*current_block)));
   }
-  Error_Show((const char *)(uintptr_t)(string_Mem_Alloc_failed_to_allocate_00546e3c), _Size, intValue5, intValue4);
+  Error_Show((const char *)(uintptr_t)(string_Mem_Alloc_failed_to_allocate_00546e3c), allocation_size, total_requested, total_block_size);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

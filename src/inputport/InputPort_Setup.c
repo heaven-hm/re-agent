@@ -3,7 +3,7 @@
  *
  * Name      : InputPort_Setup
  * Module    : inputport
- * Signature : void InputPort_Setup(int intValue, int intValue2, InputBinding * inputBinding, int intValue3, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8, float floatValue9, float floatValue10, float floatValue11, float floatValue12)
+ * Signature : void InputPort_Setup(int port_index, int binding_count, InputBinding * inputBinding, int analog_mode, float limit_x, float accel_x, float return_x, float limit_y, float accel_y, float return_y, float limit_z, float accel_z, float return_z, float limit_w, float accel_w, float return_w)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "inputport.h"
 
-void InputPort_Setup(int intValue, int intValue2, InputBinding * inputBinding, int intValue3, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8, float floatValue9, float floatValue10, float floatValue11, float floatValue12)
+void InputPort_Setup(int port_index, int binding_count, InputBinding * inputBinding, int analog_mode, float limit_x, float accel_x, float return_x, float limit_y, float accel_y, float return_y, float limit_z, float accel_z, float return_z, float limit_w, float accel_w, float return_w)
 {
-  int32_t port = (int32_t)(intValue);
-  uint32_t count = (uint32_t)(intValue2);
+  int32_t port = (int32_t)(port_index);
+  uint32_t count = (uint32_t)(binding_count);
   uint32_t bindings = (uint32_t)igi_guest_addr((const void *)(inputBinding));
-  uint32_t analog = (uint32_t)(intValue3);
-  uint32_t limitX = (uint32_t)(floatValue);
-  uint32_t accelX = (uint32_t)(floatValue2);
-  uint32_t retX = (uint32_t)(floatValue3);
-  uint32_t limitY = (uint32_t)(floatValue4);
-  uint32_t accelY = (uint32_t)(floatValue5);
-  uint32_t retY = (uint32_t)(floatValue6);
-  uint32_t limitZ = (uint32_t)(floatValue7);
-  uint32_t accelZ = (uint32_t)(floatValue8);
-  uint32_t retZ = (uint32_t)(floatValue9);
-  uint32_t limitW = (uint32_t)(floatValue10);
-  uint32_t accelW = (uint32_t)(floatValue11);
-  uint32_t retW = (uint32_t)(floatValue12);
+  uint32_t analog = (uint32_t)(analog_mode);
+  uint32_t limitX = (uint32_t)(limit_x);
+  uint32_t accelX = (uint32_t)(accel_x);
+  uint32_t retX = (uint32_t)(return_x);
+  uint32_t limitY = (uint32_t)(limit_y);
+  uint32_t accelY = (uint32_t)(accel_y);
+  uint32_t retY = (uint32_t)(return_y);
+  uint32_t limitZ = (uint32_t)(limit_z);
+  uint32_t accelZ = (uint32_t)(accel_z);
+  uint32_t retZ = (uint32_t)(return_z);
+  uint32_t limitW = (uint32_t)(limit_w);
+  uint32_t accelW = (uint32_t)(accel_w);
+  uint32_t retW = (uint32_t)(return_w);
   port = port * 0xb0;
   *(uint32_t *)(&globalData_00bc20a4 + port) = count;
   *(uint32_t *)(&globalData_00bc20a8 + port) = bindings;

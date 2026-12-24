@@ -1,0 +1,299 @@
+{
+  "module": "deathzone",
+  "functions": {
+    "DeathZone_Create": {
+      "address": "00465CD0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "coordZ",
+          "type": "int32_t",
+          "name": "zone_object"
+        },
+        {
+          "index": 1,
+          "original": "valueA",
+          "type": "uint32_t *",
+          "name": "create_arg"
+        },
+        {
+          "index": 2,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "max_extent"
+        },
+        {
+          "index": 3,
+          "original": "find",
+          "type": "int32_t",
+          "name": "model_handle"
+        },
+        {
+          "index": 4,
+          "original": "intValue3",
+          "type": "int32_t",
+          "name": "word_count"
+        },
+        {
+          "index": 5,
+          "original": "uintPtr4",
+          "type": "uint32_t *",
+          "name": "source_word"
+        },
+        {
+          "index": 6,
+          "original": "uintPtr5",
+          "type": "uint32_t *",
+          "name": "target_word"
+        },
+        {
+          "index": 7,
+          "original": "radius",
+          "type": "long double",
+          "name": "model_radius"
+        }
+      ],
+      "body_digest": "48279f5d7f015d8733b1850a86ccd1863f82a4d93a9daa91f96a219bcefd0c26"
+    },
+    "DeathZone_Run": {
+      "address": "00465DE0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "coordZ",
+          "type": "int32_t",
+          "name": "zone_object"
+        },
+        {
+          "index": 1,
+          "original": "uintValue1",
+          "type": "uint16_t",
+          "name": "task_type"
+        },
+        {
+          "index": 2,
+          "original": "charPtr2",
+          "type": "CodePointer *",
+          "name": "type_handler"
+        },
+        {
+          "index": 3,
+          "original": "charValue3",
+          "type": "char",
+          "name": "is_vehicle"
+        },
+        {
+          "index": 4,
+          "original": "type",
+          "type": "int16_t",
+          "name": "train_type"
+        },
+        {
+          "index": 5,
+          "original": "type2",
+          "type": "uint32_t",
+          "name": "vehicle_type"
+        },
+        {
+          "index": 6,
+          "original": "ptrVal6",
+          "type": "int32_t *",
+          "name": "human_count_ptr"
+        },
+        {
+          "index": 7,
+          "original": "list",
+          "type": "int32_t",
+          "name": "human_list"
+        },
+        {
+          "index": 8,
+          "original": "event",
+          "type": "uint32_t",
+          "name": "event_index"
+        },
+        {
+          "index": 10,
+          "original": "resting",
+          "type": "int32_t",
+          "name": "scratch_int"
+        },
+        {
+          "index": 11,
+          "original": "intValue10",
+          "type": "int32_t",
+          "name": "target_object"
+        },
+        {
+          "index": 12,
+          "original": "stackInt_8",
+          "type": "int32_t",
+          "name": "zone_pointer"
+        },
+        {
+          "index": 13,
+          "original": "stackInt_4",
+          "type": "int32_t",
+          "name": "trigger_position"
+        }
+      ],
+      "body_digest": "76af5cc285c183abb50dae2bcde14b3ef25d95f3f819b289526c9c7d16186877"
+    },
+    "DeathZone_Move": {
+      "address": "00465F50",
+      "locals": [
+        {
+          "index": 0,
+          "original": "coordZ",
+          "type": "int32_t",
+          "name": "zone_object"
+        },
+        {
+          "index": 1,
+          "original": "valueA",
+          "type": "uint32_t *",
+          "name": "move_arg"
+        },
+        {
+          "index": 2,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "max_extent"
+        },
+        {
+          "index": 3,
+          "original": "doubleValue2",
+          "type": "double",
+          "name": "world_x"
+        },
+        {
+          "index": 4,
+          "original": "floatPtr3",
+          "type": "float *",
+          "name": "transform"
+        },
+        {
+          "index": 5,
+          "original": "charValue4",
+          "type": "char",
+          "name": "is_vehicle"
+        },
+        {
+          "index": 8,
+          "original": "intValue6",
+          "type": "int32_t",
+          "name": "word_count"
+        },
+        {
+          "index": 9,
+          "original": "uintPtr7",
+          "type": "uint32_t *",
+          "name": "source_word"
+        },
+        {
+          "index": 10,
+          "original": "uintPtr8",
+          "type": "uint64_t *",
+          "name": "packed_source"
+        },
+        {
+          "index": 11,
+          "original": "doublePtr9",
+          "type": "double *",
+          "name": "double_target"
+        },
+        {
+          "index": 12,
+          "original": "doublePtr10",
+          "type": "double *",
+          "name": "rotated_target"
+        },
+        {
+          "index": 13,
+          "original": "radius",
+          "type": "long double",
+          "name": "model_radius"
+        },
+        {
+          "index": 14,
+          "original": "stackDouble_58",
+          "type": "double",
+          "name": "zone_position_x"
+        },
+        {
+          "index": 15,
+          "original": "stackDouble_50",
+          "type": "double",
+          "name": "zone_position_y"
+        },
+        {
+          "index": 16,
+          "original": "stackDouble_48",
+          "type": "double",
+          "name": "zone_position_z"
+        },
+        {
+          "index": 17,
+          "original": "stackDouble_40",
+          "type": "double",
+          "name": "moved_position_x"
+        },
+        {
+          "index": 18,
+          "original": "stackDouble_38",
+          "type": "double",
+          "name": "moved_position_y"
+        },
+        {
+          "index": 19,
+          "original": "stackDouble_30",
+          "type": "double",
+          "name": "moved_position_z"
+        },
+        {
+          "index": 20,
+          "original": "stackUint_28",
+          "type": "uint64_t",
+          "name": "world_matrix_0"
+        },
+        {
+          "index": 21,
+          "original": "stackUint_20",
+          "type": "uint64_t",
+          "name": "world_matrix_1"
+        },
+        {
+          "index": 22,
+          "original": "stackUint_18",
+          "type": "uint64_t",
+          "name": "world_matrix_2"
+        },
+        {
+          "index": 23,
+          "original": "stackFloat_10",
+          "type": "float",
+          "name": "world_matrix_3"
+        },
+        {
+          "index": 24,
+          "original": "stackFloat_c",
+          "type": "float",
+          "name": "world_matrix_4"
+        },
+        {
+          "index": 25,
+          "original": "stackFloat_8",
+          "type": "float",
+          "name": "world_matrix_5"
+        },
+        {
+          "index": 26,
+          "original": "stackInt_4",
+          "type": "int32_t",
+          "name": "world_matrix_refcount"
+        }
+      ],
+      "body_digest": "066b37d4b74f6fbe1289a4070779314fac70d0a448c5fc9539726479a3b744b6"
+    }
+  }
+}

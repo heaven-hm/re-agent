@@ -17,34 +17,34 @@
 
 void Model_SetAnimDir(const char * dir)
 {
-  char * direction = (char *)igi_ptr((uintptr_t)(dir));
-  char charValue1;
-  uint32_t uintValue2;
-  uint32_t uintValue3;
-  char * charPtr4;
-  char * charPtr5;
+  char * path_cursor = (char *)igi_ptr((uintptr_t)(dir));
+  char path_char;
+  uint32_t path_length;
+  uint32_t dword_count;
+  char * path_source;
+  char * path_target;
 
-  uintValue2 = 0xffffffff;
+  path_length = 0xffffffff;
   do {
-    charPtr4 = direction;
-    if (uintValue2 == 0) break;
-    uintValue2 = uintValue2 - 1;
-    charPtr4 = direction + 1;
-    charValue1 = *direction;
-    direction = charPtr4;
-  } while (charValue1 != '\0');
-  uintValue2 = ~uintValue2;
-  charPtr4 = charPtr4 - uintValue2;
-  charPtr5 = (char *)&globalData_00a4edf8;
-  for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *(uint32_t *)charPtr5 = *(uint32_t *)charPtr4;
-    charPtr4 = charPtr4 + 4;
-    charPtr5 = charPtr5 + 4;
+    path_source = path_cursor;
+    if (path_length == 0) break;
+    path_length = path_length - 1;
+    path_source = path_cursor + 1;
+    path_char = *path_cursor;
+    path_cursor = path_source;
+  } while (path_char != '\0');
+  path_length = ~path_length;
+  path_source = path_source - path_length;
+  path_target = (char *)&globalData_00a4edf8;
+  for (dword_count = path_length >> 2; dword_count != 0; dword_count = dword_count - 1) {
+    *(uint32_t *)path_target = *(uint32_t *)path_source;
+    path_source = path_source + 4;
+    path_target = path_target + 4;
   }
-  for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
-    *charPtr5 = *charPtr4;
-    charPtr4 = charPtr4 + 1;
-    charPtr5 = charPtr5 + 1;
+  for (path_length = path_length & 3; path_length != 0; path_length = path_length - 1) {
+    *path_target = *path_source;
+    path_source = path_source + 1;
+    path_target = path_target + 1;
   }
   return;
 
