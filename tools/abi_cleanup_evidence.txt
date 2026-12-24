@@ -586,3 +586,7 @@ Qvm_CallHandler	0x004BD3F0	cdecl	c3 (`ret`) at 004BD42C -- cdecl return with no 
 Water_PostDraw	0x00518AB0	cdecl	c3 at 0x00518AE0 and 0x00518AF0 -- `ret` with no immediate, cdecl
 Water_PushLevel	0x00518B00	cdecl	c3 at 0x00518B34 -- `ret` with no immediate, cdecl
 Water_PopLevel	0x00518B40	cdecl	c3 at 0x00518B70 and 0x00518B80 -- `ret` with no immediate, cdecl
+SymbolTable_Find	0x004C04B0	cdecl	c3 at 0x004C0522 -- bare `ret`, the three arguments are popped by the caller (char SymbolTable_Find(SymbolTable * symbolTable, Symbol ** symbolPtr, const char * text))
+TagItem_Find	0x004FE730	cdecl	c3 at 0x004FE7B2 -- bare `ret`, the two arguments are popped by the caller (TagItem * TagItem_Find(Task * task, const char * text))
+TaskNote_Find	0x004F11A0	cdecl	c3 at 0x004F11E3 -- bare `ret`, the task argument is popped by the caller (TaskNote * TaskNote_Find(Task * task2))
+ModelLod_Find	0x004CEE30	cdecl	c3 at 0x004CEE93 -- bare `ret`, the text argument is popped by the caller (ModelLod * ModelLod_Find(const char * text))

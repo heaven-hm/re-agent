@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 653 |
-| - oracle bucket | 653 |
+| VERIFIED (total) | 657 |
+| - oracle bucket | 657 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 653 |
+| VERIFIED | 657 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -7912,6 +7912,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Counter values are sampled at 1, 2, 5 and 4 only.
 - Notes: x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.
 
+### `SymbolTable_Find` @ `0x004C04B0`
+
+- Source: `src/script/SymbolTable_Find.c`
+- Test: `tests/native/test_SymbolTable_Find.py::test_SymbolTable_Find_first_node`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004C04B0: hash = SymbolTable_Hash(text, table->count) at 0x4C0530; bucket = *(table->buckets + hash*0xc); node = *bucket; next = *node; if next == 0 writes 0 through the out pointer and returns 0; otherwise compares the node name at node+8 with the text, returns the node and writes it through the out pointer on a match, else walks next and repeats while next != 0.
+- Fixture provenance: tests/native/test_SymbolTable_Find.py seeds a two-word SymbolTable at 0x00B00000 (bucket pointer, count 1), one bucket at 0x00B01000 pointing at NODE1, a three-node chain NODE1..NODE3 with names at node+8, an out slot at 0x00B06000 initialised to 0xDEADBEEF and a search string at 0x00B07000 (alpha/beta/delta), plus a single-node chain case.
+- Observables compared: eax (1 on a match, 0 on a miss) versus retail for every case, the out slot and node regions byte for byte versus retail
+- Side effects: the out slot receives the matched node address or 0
+- Test result: passed at 28d242a64: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: eflags is not compared by the differential harness; only unit bucket counts are exercised; the hash modulo is proved by SymbolTable_Hash's own test
+- Notes: The body reads the bucket head through the guest pointer adapter (uint32 dword then igi_ptr) instead of a pointer-to-pointer cast and walks the 12-byte node chain; the last node's next word zero ends the search before it is compared, as retail does.
+
+### `TagItem_Find` @ `0x004FE730`
+
+- Source: `src/tagitem/TagItem_Find.c`
+- Test: `tests/native/test_TagItem_Find.py::test_TagItem_Find_first_node`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004FE730: head = *(task+8); if *head == 0 returns 0; walks the chain calling TaskType_IsA(*(uint16*)(node+0x1c), *(uint16*)0xA7A4FC), compares the inline name at node+0x20 with the text, returns the node on a match, and stops when the next node pointer or that node's successor word is zero.
+- Fixture provenance: tests/native/test_TagItem_Find.py seeds a task at 0x00B00000 with the list head at +8, three 0x40-byte nodes with next/type/name inline, the class word at 0x00A7A4FC (0) and a search string at 0x00B05000 (tank/apc/heli); the type-mismatch case seeds the type chain terminator at 0x00AF5EE8 + 5*0x18*2.
+- Observables compared: eax (node address or 0) versus retail for every case, the node region byte for byte versus retail
+- Side effects: none: the body reads guest memory only
+- Test result: passed at 28d242a64: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: eflags is not compared by the differential harness
+- Notes: The body loads the head through the guest-pointer adapter and compares the inline name at node+0x20, keeping retail's quirk that a chain whose next node's successor word is zero ends the search.
+
+### `TaskNote_Find` @ `0x004F11A0`
+
+- Source: `src/qtask/TaskNote_Find.c`
+- Test: `tests/native/test_TaskNote_Find.py::test_TaskNote_Find_first_note`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F11A0: hash = TaskRef_Hash(task); node = *(0xA70CA8 + hash*12); next = *node; if next == 0 returns 0; loops: id = **(node+8); id == 0 calls TaskNote_Free(node), id == task returns node, then node = next and next = *node until next == 0.
+- Fixture provenance: tests/native/test_TaskNote_Find.py seeds a task at 0x00B00000 (hash 0x85 -> slot 0x00A712E4 holding NODE1), a three-node chain with task-id pointers at node+8, and id words equal to the task, to other values (miss), or moved to the second node.
+- Observables compared: eax (note address or 0) versus retail for every case, the note table slot, node and id words byte for byte versus retail
+- Side effects: a node whose id is zero would call TaskNote_Free; no case seeds a zero id because the free path mutates shared list state
+- Test result: passed at 28d242a64: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: eflags is not compared by the differential harness; the TaskNote_Free branch is not exercised: a zero id would free shared registry state
+- Notes: The body indexes the note table by guest address arithmetic (0x00A70CA8 + hash*12) and loads the chain head as a dword; the first node is the value stored in the slot, not the slot address.
+
+### `ModelLod_Find` @ `0x004CEE30`
+
+- Source: `src/render/ModelLod_Find.c`
+- Test: `tests/native/test_ModelLod_Find.py::test_ModelLod_Find_first_node`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004CEE30: root = *(0xA4EC60); entry = *root; while entry != 0: chain = *(root+0x28); node = chain; next = *node; while next != 0: compare the name at node+8 with the text, return node on a match, node = next, next = *node; then entry = *entry.
+- Fixture provenance: tests/native/test_ModelLod_Find.py seeds the root pointer at 0x00A4EC60, a root at 0x00B00000 whose +0 is the outer chain and +0x28 the inner chain head, a three-node inner chain, an empty outer chain, and a search string at 0x00B06000 (lod0/lod1/absent).
+- Observables compared: eax (lod node address or 0) versus retail for every case, the seeded regions byte for byte versus retail
+- Side effects: none: the body reads guest memory only
+- Test result: passed at 28d242a64: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: eflags is not compared by the differential harness; the outer chain is empty in every case, so the outer-loop re-scan is not exercised
+- Notes: The body reads the root pointer through the guest pointer adapter and keeps retail's inner-chain walk, where the last node (next word zero) is never compared; globalData_00a4ec60 is read at its guest address 0x00A4EC60 because its macro is an untyped dword and the bridge rejects untyped global arithmetic.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8014,7 +8062,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2056 retail-evidenced functions; only the entries
+1. Manually inspect the 2060 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
