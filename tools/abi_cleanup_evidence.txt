@@ -680,3 +680,9 @@ Vec3d_Normalize	0x004B3100	cdecl	c3 at 0x004B3129 -- `ret` with no immediate, cd
 TerrainMesh_Init	0x0050FAC0	cdecl	call 0x004B0E70 at 0x0050FAC5 then jmp 0x00516600 at 0x0050FAD2 -- registers the render method and tail-jumps into TerrDraw_Init (void TerrainMesh_Init(void))
 Anim_GetPosKeyCount	0x004D7020	cdecl	c3 at 0x004D703A -- `ret` with no immediate, cdecl
 PatrolPath_CountCommands	0x004536E0	cdecl	c3 at 0x00453705 -- `ret` with no immediate, cdecl
+HumanView_ClearAngles	0x00464720	cdecl	c3 at 0x0046474A -- bare `ret`, the one view pointer is popped by the caller (void HumanView_ClearAngles(HumanView * humanView))
+HumanView_GetEye	0x00465800	cdecl	c3 at 0x00465819 -- bare `ret`, both pointer arguments are popped by the caller (void HumanView_GetEye(double * doublePtr, HumanView * humanView))
+HumanView_GetMatrix	0x00465880	cdecl	c3 at 0x00465899 -- bare `ret`, both pointer arguments are popped by the caller (void HumanView_GetMatrix(Matrix * matrix, HumanView * humanView))
+BinocularOverlay_SetPos	0x00472630	cdecl	c3 at 0x00472646 -- bare `ret`, both pointer arguments are popped by the caller (void BinocularOverlay_SetPos(BinocularOverlay * binocularOverlay, const Vec3d * pos))
+SectorObject_SetMatrix	0x004E0810	cdecl	c3 at 0x004E0826 -- bare `ret`, both pointer arguments are popped by the caller (void SectorObject_SetMatrix(SectorObject * sectorObject, const Matrix * matrix2))
+Gun_Reset	0x004785F0	cdecl	c3 at 0x00478638 -- bare `ret`, the one gun pointer is popped by the caller (void Gun_Reset(Gun * gun))

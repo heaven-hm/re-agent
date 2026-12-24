@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "case_id": "test_BinocularOverlay_SetPos_copies_the_six_word_position-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241607f9ebddcfb1a39587796b5d4f31231506f8e01080f161d242b323940474e555c636a71787f868d949ba295b4d3f211304f6e8daccbea0928476685a4c3e201203f5e7d9cbbdaf91837567594b3d2f1102f4e6d8cabcae90827466584a3c2e1001f3e5d7c9bbad9f81736557493b2d1f00f2e4d6c8baac9e80726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee"
+     },
+     {
+      "addr": 33554720,
+      "bytes": "01080f161d242b323940474e555c636a71787f868d949ba2"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8e11542bb17b36c2d026116c60fe3e723329e0cbec71fa1cc17b04bff5826229",
+   "inputs": {
+    "args": [
+     33554448,
+     33554720
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241607f9ebddcfb1a39587796b5d4f31231506f8eadcceb0a29486786a5c4e30221405f7e9dbcdbfa1938577695b4d3f211304f6e8daccbea0928476685a4c3e201203f5e7d9cbbdaf91837567594b3d2f1102f4e6d8cabcae90827466584a3c2e1001f3e5d7c9bbad9f81736557493b2d1f00f2e4d6c8baac9e80726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee"
+     },
+     {
+      "addr": 33554720,
+      "bytes": "01080f161d242b323940474e555c636a71787f868d949ba2"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BinocularOverlay_SetPos:0",
+    "test_node": "tests/native/test_BinocularOverlay_SetPos.py::test_BinocularOverlay_SetPos_copies_the_six_word_position"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "148eba1f86c18365e2a09a3d4c3957029cc198229088b46bc77eb8ee42f18f16",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T20:33:31Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b7698ed44bd16685bb07e8eac531244da40a36f776c6f4d438ebbee3e3a05828",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@215ce5a15"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4662832,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "camera",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void BinocularOverlay_SetPos(BinocularOverlay * binocularOverlay, const Vec3d * pos)",
+  "source": "src/camera/BinocularOverlay_SetPos.c",
+  "symbol": "BinocularOverlay_SetPos"
+ }
+}

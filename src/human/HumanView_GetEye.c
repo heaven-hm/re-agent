@@ -17,17 +17,16 @@
 
 void HumanView_GetEye(double * doublePtr, HumanView * humanView)
 {
+  rt_native_method_enter(0x00465800u, "HumanView_GetEye", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(doublePtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanView)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(doublePtr));
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(humanView));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  uint32_t view = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanView)))));
 
-  uintPtr2 = (uint32_t *)(vector + 0xe0);
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *out = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    out = out + 1;
-  }
+  out[0] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0xe0));
+  out[1] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0xe4));
+  out[2] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0xe8));
+  out[3] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0xec));
+  out[4] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0xf0));
+  out[5] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0xf4));
   return;
 
 }

@@ -17,13 +17,14 @@
 
 void HumanView_ClearAngles(HumanView * humanView)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(humanView));
-  *(uint32_t *)(vector + 0x120) = 0;
-  *(uint32_t *)(vector + 0x124) = 0;
-  *(uint32_t *)(vector + 0x128) = 0;
-  *(uint32_t *)(vector + 300) = 0;
-  *(uint32_t *)(vector + 0x130) = 0;
-  *(uint32_t *)(vector + 0x134) = 0;
+  rt_native_method_enter(0x00464720u, "HumanView_ClearAngles", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanView)));
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanView)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x120)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x124)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x128)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 300)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x130)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x134)))) = 0;
   return;
 
 }
