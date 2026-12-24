@@ -17,12 +17,13 @@
 
 void Vec2_Normalize(float * floatPtr)
 {
-  float * vector = (float *)igi_ptr((uintptr_t)(floatPtr));
-  long double floatValue1;
-
-  floatValue1 = (long double)Vec2_Length(vector);
-  *vector = (float)((long double)*vector * ((long double)1.0 / floatValue1));
-  vector[1] = (float)((long double)vector[1] * ((long double)1.0 / floatValue1));
+  rt_native_method_enter(0x004B2900u, "Vec2_Normalize", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)));
+  __typeof__(igi_bits_float(0u)) * values = (__typeof__(igi_bits_float(0u)) *)igi_ptr((uintptr_t)floatPtr);
+  __typeof__(0.0L) x = (__typeof__(0.0L))values[0];
+  __typeof__(0.0L) y = (__typeof__(0.0L))values[1];
+  __typeof__(0.0L) length = (__typeof__(0.0L))SQRT((__typeof__(1.0))(x * x + y * y));
+  __typeof__(0.0L) inverse = (__typeof__(0.0L))1.0 / length;
+  values[0] = inverse * x;
+  values[1] = inverse * y;
   return;
-
 }
