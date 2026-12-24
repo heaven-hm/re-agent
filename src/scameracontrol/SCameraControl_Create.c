@@ -17,15 +17,16 @@
 
 void SCameraControl_Create(SCameraControl * sCameraControl, void * dataPtr)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(sCameraControl));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  rt_native_method_enter(0x00440D30u, "SCameraControl_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sCameraControl)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sCameraControl)))));
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t type;
 
   type = Terminal_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(count,arg);
-  *(uint8_t *)(count + 0x2a0) = 0;
-  *(uint8_t *)(count + 0x2a1) = 0;
-  VarString_Init((VarString *)(uintptr_t)(count + 0x2a4));
+  { GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + ((type & 0xffff) * 4u)); uint32_t arguments[2] = { count,arg }; (void)igi_call_guest(handler, 2u, arguments); }
+  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x2a0)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x2a1)))) = 0;
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((count + 0x2a4)))));
   return;
 
 }

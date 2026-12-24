@@ -1,0 +1,113 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Voice_Stop_calls_stdcall_virtual_handler-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bfc8015c287603f471cc99e7c22fae3300fd3315442f33ef4f987ac921b06c2f",
+   "inputs": {
+    "args": [
+     33554608
+    ],
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Voice_Stop:0",
+    "test_node": "tests/native/test_Voice_Stop.py::test_Voice_Stop_calls_stdcall_virtual_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Voice_Stop_skips_when_disabled-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cb7204cbca86029a9360edf3c1286a7d59e983e4ff1f5784e27c7f54c5b6d7e0",
+   "inputs": {
+    "args": [
+     33554608
+    ],
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Voice_Stop:1",
+    "test_node": "tests/native/test_Voice_Stop.py::test_Voice_Stop_skips_when_disabled"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "ed08c5786b3e3c2dca149b09ec27ab13d2864f50f4904247f2f90ae3a0f07795",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:58:46Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c6aeab667c19b3b5bcbebf90783cf96b65e69d682b392ad9ee7253d513afe3a6",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "36746bea75160f41a35aa64ced7279783b20cb4a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4812352,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "sound",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Voice_Stop(Voice * voice)",
+  "source": "src/sound/Voice_Stop.c",
+  "symbol": "Voice_Stop"
+ }
+}
