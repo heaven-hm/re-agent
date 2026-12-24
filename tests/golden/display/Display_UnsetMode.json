@@ -1,0 +1,161 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Display_UnsetMode_calls_handler_and_clears_state-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5514016,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 6070317,
+      "bytes": "00"
+     },
+     {
+      "addr": 11095692,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 12749656,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8906a4908351cff7924536f752c6e8363cb9032969dda8904d4c5eee68919fd1",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5514016,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 6070317,
+      "bytes": "01"
+     },
+     {
+      "addr": 11095692,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 12749656,
+      "bytes": "34120000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Display_UnsetMode:0",
+    "test_node": "tests/native/test_Display_UnsetMode.py::test_Display_UnsetMode_calls_handler_and_clears_state"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Display_UnsetMode_skips_when_disabled-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5514016,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 6070317,
+      "bytes": "00"
+     },
+     {
+      "addr": 11095692,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 12749656,
+      "bytes": "34120000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9293deb6335e074807749fd67361fe11556cdb3e74372f02ac6307b0ec3278a3",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5514016,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 6070317,
+      "bytes": "00"
+     },
+     {
+      "addr": 11095692,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 12749656,
+      "bytes": "34120000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Display_UnsetMode:1",
+    "test_node": "tests/native/test_Display_UnsetMode.py::test_Display_UnsetMode_skips_when_disabled"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "11478d9d1a25f22fa84737648d09a90b32abb8bee5bb5a894d27dc42b66e70ae",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T06:23:52Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "7d3bb5f45c3ea0b7d76f90c38115901cfa7a838c17aba8098fab0ed2e2b9f06d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "498b3ae8f22566bfd5576a4967b651756201b5be"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4790864,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "display",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Display_UnsetMode(DisplayMode * displayMode)",
+  "source": "src/display/Display_UnsetMode.c",
+  "symbol": "Display_UnsetMode"
+ }
+}

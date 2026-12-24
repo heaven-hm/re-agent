@@ -61,41 +61,41 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | surface | VERIFIED |
 |---|---:|
 | this page | 10 |
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
+| review ledger records (`functions[]`, 2055 entries) | 652 |
+| review ledger `summary` block | 652 |
 =======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
+| review ledger records (`functions[]`, 2055 entries) | 652 |
+| review ledger `summary` block | 652 |
 =======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
+| review ledger records (`functions[]`, 2055 entries) | 652 |
+| review ledger `summary` block | 652 |
 =======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
+| review ledger records (`functions[]`, 2055 entries) | 652 |
+| review ledger `summary` block | 652 |
 =======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
+| review ledger records (`functions[]`, 2055 entries) | 652 |
+| review ledger `summary` block | 652 |
 =======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
+| review ledger records (`functions[]`, 2055 entries) | 652 |
+| review ledger `summary` block | 652 |
 =======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
+| review ledger records (`functions[]`, 2055 entries) | 652 |
+| review ledger `summary` block | 652 |
 =======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
+| review ledger records (`functions[]`, 2055 entries) | 652 |
+| review ledger `summary` block | 652 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
+| review ledger records (`functions[]`, 2055 entries) | 652 |
+| review ledger `summary` block | 652 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
+| review ledger records (`functions[]`, 2055 entries) | 652 |
+| review ledger `summary` block | 652 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
+| review ledger records (`functions[]`, 2055 entries) | 652 |
+| review ledger `summary` block | 652 |
 >>>>>>> origin/develop
 | this page, as last committed | 10 |
 | the page published on `origin/develop` | 15 |
@@ -125,6 +125,26 @@ The session's failures, named rather than averaged away:
 - tests/test_coverage_consistency.py::test_published_verified_matches_the_ledger -- the page published VERIFIED 61 against the ledger's 64; this regeneration is that fix
 - tests/test_igi_verify_gate.py (4 checks) -- the base tree's own gate self-tests fail at origin/develop 1d4d960a5 with no diff involved, reproduced on a clean develop worktree: 4 failed, 58 passed
 - tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic -- native mode cannot execute AppMain_WinMain at 0048F530 (caller FDFDFD00), one function earlier than the AppContext_SetCountry refusal that test asserts
+
+## Four-measure coverage score
+
+The parallel coverage register (`tools/coverage_score_register.json`) scores
+every active native in scope on the owner's four measures: retail CFG block
+coverage, return-value coverage, the argument boundary matrix and fault-path
+parity. It is independent of the verification classes above and may only rise.
+
+- scope: 2262 active natives
+- aggregate mean minimum: 0.297419 (floor 0.297419)
+- natives at 1.0: 585
+- measurement commit: `bff72d3596c85d3f9ca9b15fb9406dee7a532c34`
+- fuzz sweep: 32 cases, seed `coverage-score/1`
+
+| measure | mean across scope |
+|---|---:|
+| argument_matrix | 0.534869 |
+| cfg_blocks | 0.822407 |
+| fault_parity | 0.376804 |
+| return_values | 0.773221 |
 
 ## Per-module coverage
 

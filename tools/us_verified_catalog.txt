@@ -104,3 +104,11 @@
 0x004F13C0 VarString_AddRef src/varstring/VarString_AddRef.c
 0x004F1740 VarString_CheckRefs src/varstring/VarString_CheckRefs.c
 0x004CF050 VirModel_InitAllLods src/virmodel/VirModel_InitAllLods.c
+0x0052AE50 AnimScaleTask_Create src/anim/AnimScaleTask_Create.c
+0x00472400 BinocularOverlay_DrawHandler src/camera/BinocularOverlay_DrawHandler.c
+0x004B77F0 Grid_Print src/render/Grid_Print.c
+0x005233A0 Hemicube_Free src/misc/Hemicube_Free.c
+0x004ED560 InputPort_Run src/inputport/InputPort_Run.c
+0x004F0460 ParamExpression_Parse src/script/ParamExpression_Parse.c
+0x004EF7F0 ParamQTaskNote_Copy src/script/ParamQTaskNote_Copy.c
+0x004E3F80 SplineObjSegment_Delete src/anim/SplineObjSegment_Delete.c

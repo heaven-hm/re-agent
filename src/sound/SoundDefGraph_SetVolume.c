@@ -17,13 +17,14 @@
 
 void SoundDefGraph_SetVolume(void * dataPtr, const float * floatPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(dataPtr));
-  float * vector = (float *)igi_ptr((uintptr_t)(floatPtr));
-  if (0.0 <= *vector) {
-    *(float *)(task + 0xb8) = *vector;
+  rt_native_method_enter(0x004EABD0u, "SoundDefGraph_SetVolume", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
+  if (igi_bits_float(vector[0]) >= 0.0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((task + 0xb8)))) = vector[0];
   }
-  if (0.0 <= vector[1]) {
-    *(float *)(task + 0xbc) = vector[1];
+  if (igi_bits_float(vector[1]) >= 0.0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((task + 0xbc)))) = vector[1];
   }
   return;
 

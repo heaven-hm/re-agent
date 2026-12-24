@@ -1,0 +1,77 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SoundDefGraph_SetVolume_accepts_nonnegative_and_skips_negative-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534520,
+      "bytes": "0000803f00000000"
+     },
+     {
+      "addr": 11535360,
+      "bytes": "0000803f000080bf"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e1fc4c80355c907cb243e6e73c10d49d2f81fc7daae33509734e2b86859d32f2",
+   "inputs": {
+    "args": [
+     11534336,
+     11535360
+    ],
+    "mem": [
+     {
+      "addr": 11535360,
+      "bytes": "0000803f000080bf"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundDefGraph_SetVolume:0",
+    "test_node": "tests/native/test_SoundDefGraph_SetVolume.py::test_SoundDefGraph_SetVolume_accepts_nonnegative_and_skips_negative"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3fe541e82a437e2bf586e7863d6cc4cbae543abeff52651401fc0c307f121ec7",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T09:40:49Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "f89c55c358e2028619c7df5e033926635da1492270c8d666904ba95559352b96",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@af2b2b71e"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5155792,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "sound",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void SoundDefGraph_SetVolume(void * dataPtr, const float * floatPtr)",
+  "source": "src/sound/SoundDefGraph_SetVolume.c",
+  "symbol": "SoundDefGraph_SetVolume"
+ }
+}
