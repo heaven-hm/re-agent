@@ -17,6 +17,6 @@
 
 uint32_t Resource_Find(uint32_t name)
 {
-  Resource_IsLoaded((const char *)(uintptr_t)(name), (Resource **)(uintptr_t)(0));
-  return 0;
+  rt_native_method_enter(0x004B64E0u, "Resource_Find", 1u, (uint64_t)(uint32_t)(name));
+  return (uint32_t)Resource_IsLoaded(((const char *)igi_ptr((uintptr_t)((name)))), ((Resource **)igi_ptr((uintptr_t)((0)))));
 }

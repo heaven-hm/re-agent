@@ -17,6 +17,7 @@
 
 void AnimScaleTask_Create(AnimScaleTask * animScaleTask)
 {
+  rt_native_method_enter(0x0052AE50u, "AnimScaleTask_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(animScaleTask)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((animScaleTask)))));
   uint32_t list;
   int32_t intValue2;
@@ -55,7 +56,7 @@ void AnimScaleTask_Create(AnimScaleTask * animScaleTask)
   *((uint32_t *)igi_ptr((uintptr_t)((task + 100)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x60)))) = 0;
   list = AnimTask_GetList();
-  List_AddTail(((List *)igi_ptr((uintptr_t)((((List *)igi_ptr((uintptr_t)((list)))))))), ((Node *)igi_ptr((uintptr_t)(((Node *)0)))));
+  List_AddTail(((List *)igi_ptr((uintptr_t)((((List *)igi_ptr((uintptr_t)((list)))))))), ((Node *)igi_ptr((uintptr_t)((task + 0x60)))));
   *((int32_t *)igi_ptr((uintptr_t)((task + 0x68)))) = task;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x20160)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x20164)))) = 0;
