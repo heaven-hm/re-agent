@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 783 |
-| - oracle bucket | 783 |
+| VERIFIED (total) | 785 |
+| - oracle bucket | 785 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 783 |
+| VERIFIED | 785 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9400,6 +9400,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Synthetic stacks; the qvm interpreter that consumes the pushed value is not exercised.
 - Notes: The decompiled body converted the float numerically; retail keeps it on ST(0) and stores the pattern with fstp.
 
+### `AIDetection_Init` @ `0x00489560`
+
+- Source: `src/ai/AIDetection_Init.c`
+- Test: `tests/native/test_AIDetection_Init.py::test_AIDetection_Init_seeds_the_detection_table`
+- Oracle provenance: The handler clears three detection counters, creates the 0xc0-byte detection QTask list at 0x005C8AC0, fills sixteen 0x01810181 sentinels from 0x005C8AC4 and allocates three events. 00489560 push edi; 00489561 push 0xc0; 00489566 mov dword ptr [0x5c8b0c], 0; 00489570 mov dword ptr [0x5c8b10], 0; 0048957a mov dword ptr [0x5c8b14], 0; 00489584 call 0x4c1800; 00489589 mov dword ptr [0x5c8ac0], eax; 0048958e mov ecx, 0x10; 00489593 mov eax, 0x1810181; 00489598 mov edi, 0x5c8ac4; 0048959d rep stosd dword ptr es:[edi], eax; 0048959f push 0; 004895a1 call 0x4017c0; 004895a6 push 0; 004895a8 mov byte ptr [0x54127c], al; 004895ad call 0x4017c0; 004895b2 push 0; 004895b4 mov byte ptr [0x54127d], al; 004895b9 call 0x4017c0
+- Fixture provenance: tests/native/test_AIDetection_Init.py pre-fills the sixteen sentinel words at 0x005C8AC4 with 0xA5, supplies the heap import stubs so the oracle's allocator answers, calls with no arguments and asserts the 0x01810181 sentinels.
+- Observables compared: the sixteen sentinel words at 0x005C8AC4 versus retail, every page the callees touch, compared by the harness's effect check
+- Side effects: QTaskList_New and TaskEvent_Alloc run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with default (zeroed) surrounding state.
+- Notes: 
+
+### `Config_GetActivePlayerProfileIndex` @ `0x00405010`
+
+- Source: `src/config/Config_GetActivePlayerProfileIndex.c`
+- Test: `tests/native/test_Config_GetActivePlayerProfileIndex.py::test_Config_GetActivePlayerProfileIndex_writes_the_script_value`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00405010: `mov eax,[0xBC2384]` and `fild dword [0xBC2384]` (0x00405019), the integer is written at esp+0, `fstp qword [esp+0x10]` (0x0040502d) writes the double at esp+8, `mov dword [esp+0x18], 0x567C74` (0x00405037) is the ScriptValue type pointer, then `rep movsd` copies six dwords from esp+0 to the out pointer loaded from [esp+0x20], and `ret` at 0x00405046 returns with eax = that out pointer. Dwords 1 and 5 of the struct are never written by retail.
+- Fixture provenance: tests/native/test_Config_GetActivePlayerProfileIndex.py::test_Config_GetActivePlayerProfileIndex_writes_the_script_value seeds the active-profile-index global 0x00BC2384 and a 24-byte out buffer filled with 0xA5 sentinels, then calls with the buffer address for six values (0, 5, -1, 123456789, 0x7FFFFFFF, -0x80000000) and watches the whole struct. Both implementations run over the same guest memory and nothing is faked.
+- Observables compared: the 24-byte ScriptValue returned through the out pointer versus retail (index, the two untouched dwords as the oracle leaves them, the double bit pattern, the type pointer 0x00567C74), eax (the returned out pointer) versus retail, the six values cover zero, both signs and both int32 extremes so the int-to-double conversion is compared bit for bit
+- Side effects: writes only the 24-byte out struct; no callee is invoked
+- Test result: passes at the submitted head: six values green in tests/native/test_Config_GetActivePlayerProfileIndex.py; the symbol passes in tests/test_x87_native_batch.py through its tools/x87_verified_functions.txt row. Mutating the high double dword to 0 turned the test red while the native stayed active (present in build/gen/src_dispatch.c), then the restored body passed again.
+- Limitations: Retail leaves dwords 1 and 5 of the struct untouched; the oracle's stack is zero there, so the body writes 0 and the comparison pins that. A caller that expects different garbage in those dwords is not modelled.
+- Notes: First member of the ScriptValue getter family: the rewritten body drops the local array (blocked as local-stack-array) and the raw uintptr_t/global-address forms (host-width-type, untyped-global-arith), produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, and returns the out pointer retail returns instead of the NULL the decompiler emitted (unrecorded-ret-mask-shrink).
+
 ### `HumanView_ClearAngles` @ `0x00464720`
 
 - Source: `src/human/HumanView_ClearAngles.c`
@@ -9574,7 +9598,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2186 retail-evidenced functions; only the entries
+1. Manually inspect the 2188 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

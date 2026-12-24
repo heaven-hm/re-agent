@@ -103,3 +103,4 @@
 # --- x87 batch 10 (2026-12-25) ---
 0x004B3C20 Matrix_SetScale src/core/Matrix_SetScale.c  # x87: fld m32, fstp m32
 0x004BDA30 Qvm_PushFloat src/qtask/Qvm_PushFloat.c  # x87: fld m32, fstp m32
+0x00405010 Config_GetActivePlayerProfileIndex src/config/Config_GetActivePlayerProfileIndex.c  # x87: fild m32, fstp m64
