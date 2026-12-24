@@ -8476,17 +8476,17 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Task-type ids are sampled at 0, 1, 9 and 16 only; the pooled branch of TaskType_Free is not taken.
 - Notes: The decompiler extraOutVar was the high half of the word read from 0x54d98c; retail emits mov ax (16-bit) and TaskType_Free takes a uint16_t, so the body passes the global word directly.
 
-### `AIGraph_Shutdown` @ `0x00509650`
+### `Adpcm_Init` @ `0x00496420`
 
-- Source: `src/ai/AIGraph_Shutdown.c`
-- Test: `tests/native/test_AIGraph_Shutdown.py::test_AIGraph_Shutdown_sweep`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00509650: NodeCriteria_Unregister over the 0x00A7B2D0/0x00A7B2D4/0x00A7B2D8 criteria bits, QTaskList_Free on the list pointer at 0x00A7B2CC, TaskEvent_Free on the byte at 0x0054E83E when it is not the 0xFF sentinel (`cmp al,0xff` at 0x00509684), and TaskType_Free with the 16-bit id at 0x0054E83C (`mov dx, word ptr [0x54e83c]` at 0x0050968C, so the register's upper half is stale, not an argument).
-- Fixture provenance: the fixture seeds a real Mem block behind the list pointer (mem_block + link_mem_blocks), a task-type table entry with used=1 and pooled=0 for the swept id and the event-table slot for the swept byte, then sweeps the type id through 0, 1, 0x7FFF and 0xFFFE and the event byte through the 0xFF sentinel, a live slot 0x05 and slot 0x00, comparing the entry, the event used byte, the two globals and the freed block against retail.
-- Observables compared: eax and the freed task-type entry used byte against retail, the event slot used byte: the 0xFF sentinel must skip TaskEvent_Free while a live slot is cleared, the Mem allocator list and the 0x00A7B2CC/0x0054E83E globals against retail
-- Side effects: N, o, d, e, C, r, i, t, e, r, i, a, _, U, n, r, e, g, i, s, t, e, r, ,,  , Q, T, a, s, k, L, i, s, t, _, F, r, e, e, ,,  , T, a, s, k, E, v, e, n, t, _, F, r, e, e,  , a, n, d,  , T, a, s, k, T, y, p, e, _, F, r, e, e,  , r, u, n,  , f, o, r,  , r, e, a, l,  , o, n,  , b, o, t, h,  , s, i, d, e, s, ;,  , t, h, e,  , f, i, x, t, u, r, e,  , s, e, e, d, s,  , t, h, e,  , s, t, a, t, e,  , e, a, c, h,  , o, f,  , t, h, e, m,  , r, e, a, d, s, .
-- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on every sweep case); a golden vector recorded from the same case rides with the activation.
-- Limitations: The 32 task-registry records at 0x0057D844 and the nine script slots at 0x0058A9F4 are seeded zero so the TaskRef_Remove and Script_Free branches are not exercised.; The shared callees run on both sides; this record verifies the caller's own arguments and branches, not the callees.
-- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The body no longer carries the decompiler's uninitialised high half into the TaskType_Free argument, and the event byte is compared against its 0xFF sentinel instead of -1.
+- Source: `src/misc/Adpcm_Init.c`
+- Test: `tests/native/test_Adpcm_Init.py::test_Adpcm_Init_clears_the_state_and_stores_the_channels_word`
+- Oracle provenance: The handler stores the 16-bit channels argument at state[0], zeroes state[1..4] and the byte at state+0xa, and leaves eax holding the state pointer. 00496420 mov eax, dword ptr [esp + 4]; 00496424 mov cx, word ptr [esp + 8]; 00496429 mov word ptr [eax], cx; 0049642c xor ecx, ecx; 0049642e mov word ptr [eax + 6], cx; 00496432 mov word ptr [eax + 2], cx; 00496436 mov word ptr [eax + 8], cx; 0049643a mov word ptr [eax + 4], cx; 0049643e mov byte ptr [eax + 0xa], cl; 00496441 ret
+- Fixture provenance: tests/native/test_Adpcm_Init.py seeds 16 incrementing bytes at 0x00B12000 and runs four channels seeds (0x1234, 0x0000, 0xABCD and 0xFFFF1234 so the upper half of the argument slot is garbage). It watches the whole 0x10-byte state and asserts the stored word, the five zeroed fields and the untouched tail bytes. Retail 0x00496424 reads the argument with `mov cx, word ptr [esp + 8]`.
+- Observables compared: eax (the state pointer) versus retail, the channels word and the five cleared fields inside the 0x10-byte state versus retail
+- Side effects: no calls; the only writes are the six fields of the state block
+- Test result: 4 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Four channels seeds are swept; the state block is a synthetic 0x10-byte region.
+- Notes: 
 
 ## Faulted functions
 
