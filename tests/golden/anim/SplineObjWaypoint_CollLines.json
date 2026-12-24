@@ -1,0 +1,164 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SplineObjWaypoint_CollLines_calls_the_handler_when_collide_is_set-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "1000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "80000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "eeffc000"
+     },
+     {
+      "addr": 11116832,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a01477ee0c17535594bb4a4f5c543d6f60f1a4b1eb6d0aa4241c7614cb77ecab",
+   "inputs": {
+    "args": [
+     33554560,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "1000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11116832,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineObjWaypoint_CollLines:0",
+    "test_node": "tests/native/test_SplineObjWaypoint_CollLines.py::test_SplineObjWaypoint_CollLines_calls_the_handler_when_collide_is_set"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplineObjWaypoint_CollLines_skips_the_handler_when_collide_is_clear-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "1000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11116832,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a01477ee0c17535594bb4a4f5c543d6f60f1a4b1eb6d0aa4241c7614cb77ecab",
+   "inputs": {
+    "args": [
+     33554560,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "1000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11116832,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineObjWaypoint_CollLines:1",
+    "test_node": "tests/native/test_SplineObjWaypoint_CollLines.py::test_SplineObjWaypoint_CollLines_skips_the_handler_when_collide_is_clear"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "abedcbd690e5578ff10d6cf1e3180a8ef09508ea71ab4291a97bd1d6c5b7d836",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:00Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5255408,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "anim",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void SplineObjWaypoint_CollLines(SplineObjWaypoint * splineObjWaypoint, void * dataPtr)",
+  "source": "src/anim/SplineObjWaypoint_CollLines.c",
+  "symbol": "SplineObjWaypoint_CollLines"
+ }
+}

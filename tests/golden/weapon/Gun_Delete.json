@@ -1,0 +1,87 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Gun_Delete-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6022086,
+      "bytes": "0600"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 11106040,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "639036ce106d1105eea2116e1f5badea7129c26389f50592391725d89f3f254e",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 6022086,
+      "bytes": "0600"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11106040,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gun_Delete:0",
+    "test_node": "tests/native/test_Gun_Delete.py::test_Gun_Delete"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "e9452597130e98a7375c5fdf9175c6b8a8220fd268cdcf5a07a11c8f96bc8695",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:18:59Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4674720,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "weapon",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Gun_Delete(Gun * gun)",
+  "source": "src/weapon/Gun_Delete.c",
+  "symbol": "Gun_Delete"
+ }
+}

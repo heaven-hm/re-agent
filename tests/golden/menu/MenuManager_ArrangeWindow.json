@@ -1,0 +1,148 @@
+{
+ "cases": [
+  {
+   "case_id": "test_MenuManager_ArrangeWindow_calls_the_arrange_handler-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5486864,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 11110708,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5fa1b2e93ab608f181bf030140ba6a2af2b0e316012f76675d62462f5cc938b6",
+   "inputs": {
+    "args": [
+     33554528,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5486864,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110708,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MenuManager_ArrangeWindow:0",
+    "test_node": "tests/native/test_MenuManager_ArrangeWindow.py::test_MenuManager_ArrangeWindow_calls_the_arrange_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_MenuManager_ArrangeWindow_skips_a_null_window-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5486864,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110708,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "777c0fc6d2f6c97338b874099dc9a8728d3fca07b00fdbfa6f0e9549eea69131",
+   "inputs": {
+    "args": [
+     33554448,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5486864,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110708,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MenuManager_ArrangeWindow:1",
+    "test_node": "tests/native/test_MenuManager_ArrangeWindow.py::test_MenuManager_ArrangeWindow_skips_a_null_window"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c94699d0f3956945fe932119d972b0b51e9c9ce85bf61edef3bf5349367dd0f2",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:01Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4290144,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "menu",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void MenuManager_ArrangeWindow(MenuManager * menuManager, Task * task)",
+  "source": "src/menu/MenuManager_ArrangeWindow.c",
+  "symbol": "MenuManager_ArrangeWindow"
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SplineObjWaypoint_Slot10_calls_the_handler_when_collide_is_set-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "1200"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "80000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "eeffc000"
+     },
+     {
+      "addr": 11118376,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8d001cf943dc57cae2e8f4262faddaa44d5405554e9cda320e5a069781bb255a",
+   "inputs": {
+    "args": [
+     33554560,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "1200"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11118376,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineObjWaypoint_Slot10:0",
+    "test_node": "tests/native/test_SplineObjWaypoint_Slot10.py::test_SplineObjWaypoint_Slot10_calls_the_handler_when_collide_is_set"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplineObjWaypoint_Slot10_skips_the_handler_when_collide_is_clear-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "1200"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11118376,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8d001cf943dc57cae2e8f4262faddaa44d5405554e9cda320e5a069781bb255a",
+   "inputs": {
+    "args": [
+     33554560,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "1200"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11118376,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineObjWaypoint_Slot10:1",
+    "test_node": "tests/native/test_SplineObjWaypoint_Slot10.py::test_SplineObjWaypoint_Slot10_skips_the_handler_when_collide_is_clear"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "f05535055d1405d974b92e60f404276d91a488468358728377f2a8f07ae1dbe5",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:00Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5255504,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "anim",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void SplineObjWaypoint_Slot10(SplineObjWaypoint * splineObjWaypoint, void * dataPtr)",
+  "source": "src/anim/SplineObjWaypoint_Slot10.c",
+  "symbol": "SplineObjWaypoint_Slot10"
+ }
+}

@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 360 |
-| - oracle bucket | 360 |
+| VERIFIED (total) | 415 |
+| - oracle bucket | 415 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 360 |
+| VERIFIED | 415 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -4372,6 +4372,666 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; The callees' pooled path is not exercised: every case sets pooled=0 so Pool_Free is not entered.
 - Notes: Activated by the analyzer entry recovery (the address was swallowed inside 0x005315B0's tail-jump chain).
 
+### `DialogWindow_Delete` @ `0x00419C20`
+
+- Source: `src/menu/DialogWindow_Delete.c`
+- Test: `tests/native/test_DialogWindow_Delete.py::test_DialogWindow_Delete`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00419C20: .
+- Fixture provenance: Seeds the deactivate event global 0x0054DDAC = 7, the window type at +0x1C = 9 and the handler-table slot at 0x00A96AE0 + (7*0x180 + 9)*4 with AppContext_SethWnd (0x0048F0E0), which stores the full 32-bit argument at 0x005C8BC4; asserts the witness equals the dialog window address.
+- Observables compared: the call and its single window argument (recorded by the real active native AppContext_SethWnd at 0x005C8BC4)
+- Side effects: computes the slot address from Level_GetDeactivateEvent() and the window type at +0x1C, reads the 32-bit handler pointer and calls it cdecl with (window) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `DialogWindow_Run` @ `0x00419C90`
+
+- Source: `src/menu/DialogWindow_Run.c`
+- Test: `tests/native/test_DialogWindow_Run.py::test_DialogWindow_Run`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00419C90: .
+- Fixture provenance: Seeds the menu window type global 0x0053B90C = 4 and the event-1 slot 0x00A970E0 + 4*4 with AppContext_SethWnd (0x0048F0E0); asserts the witness equals the dialog window.
+- Observables compared: the call and its single window argument (recorded at 0x005C8BC4 by AppContext_SethWnd)
+- Side effects: reads the type from MenuWindow_GetType(), reads the handler pointer at 0x00A970E0 + (type & 0xFFFF)*4 and calls it cdecl with (window) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `MagicObj_EnterHandler` @ `0x004D99E0`
+
+- Source: `src/object/MagicObj_EnterHandler.c`
+- Test: `tests/native/test_MagicObj_EnterHandler.py::test_MagicObj_EnterHandler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D99E0: .
+- Fixture provenance: Seeds the type global 0x00547F42 = 11 and the event-4 slot 0x00A982E0 + 11*4 with AppContext_SetActiveCallback (0x0048F180); asserts the recorded first argument is the object and the second is 0.
+- Observables compared: both call arguments (object, 0) recorded at 0x005C8C18/0x005C8C1C by the real active AppContext_SetActiveCallback
+- Side effects: reads RigidDynCubeObj_GetType(), reads the handler pointer at 0x00A982E0 + (type & 0xFFFF)*4 and calls it cdecl with (object, 0) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Gun_Delete` @ `0x004754A0`
+
+- Source: `src/weapon/Gun_Delete.c`
+- Test: `tests/native/test_Gun_Delete.py::test_Gun_Delete`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004754A0: .
+- Fixture provenance: Seeds the gun type global 0x005BE3C6 = 6 and the event-2 slot 0x00A976E0 + 6*4 with AppContext_SethWnd; asserts the witness equals the gun address.
+- Observables compared: the call and its single gun argument (recorded at 0x005C8BC4 by AppContext_SethWnd)
+- Side effects: reads the type through Gun_GetType(), reads the handler pointer at 0x00A976E0 + (type & 0xFFFF)*4 and calls it cdecl with (gun) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Gun_DrawHandler` @ `0x00478970`
+
+- Source: `src/weapon/Gun_DrawHandler.c`
+- Test: `tests/native/test_Gun_DrawHandler.py::test_Gun_DrawHandler_skips_when_hidden_and_ammo_display_is_five`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00478970: 00478970: 56 push esi; 00478971: 8b742408 mov esi, dword ptr [esp + 8]; 00478975: 8b8644010000 mov eax, dword ptr [esi + 0x144]; 0047897B: 85c0 test eax, eax; 0047897D: 750f jne 0x47898e; 0047897F: 8b8628010000 mov eax, dword ptr [esi + 0x128]; 00478985: 83b81806000005 cmp dword ptr [eax + 0x618], 5; 0047898C: 7419 je 0x4789a7; 0047898E: e82dbf0400 call 0x4c48c0; 00478993: 25ffff0000 and eax, 0xffff; 00478998: 6a00 push 0; 0047899A: 56 push esi; 0047899B: 8b0485e082a900 mov eax, dword ptr [eax*4 + 0xa982e0]; 004789A2: ffd0 call eax; 004789A4: 83c408 add esp, 8; 004789A7: 5e pop esi; 004789A8: c3 ret.
+- Fixture provenance: Three cases: hidden + ammoDisplay 5 (no call), rounds 2 + display 5 (call), rounds 0 + display 4 (call). Seeds the type global 0x00547F42 = 8 and the event-4 slot 0x00A982E0 + 8*4 with AppContext_SetActiveCallback; asserts both recorded arguments and the gun type branch.
+- Observables compared: three paths: both guards hold (no call, witnesses stay at sentinel) and either guard fails (the call runs with arguments (gun, 0) recorded at 0x005C8C18/0x005C8C1C)
+- Side effects: checks the two guards at gun+0x144 and *(gun+0x128)+0x618 then reads the event-4 handler and calls it cdecl with (gun, 0) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Sound_Stop` @ `0x004E6C00`
+
+- Source: `src/sound/Sound_Stop.c`
+- Test: `tests/native/test_Sound_Stop.py::test_Sound_Stop_calls_the_seeded_handler_and_returns_its_value`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E6C00: .
+- Fixture provenance: Seeds the stop event global 0x0054881C = 6, task type at +0x1C = 13 and the handler slot at 0x00A96AE0 + (6*0x180 + 13)*4; the first case uses AppContext_SethWnd (0x0048F0E0) and asserts both the witness and eax equal the task; the second seeds slot 0 and asserts the sentinel survives and eax is 0.
+- Observables compared: two paths: a seeded handler returning its argument as eax (call recorded at 0x005C8BC4 and return value) and an empty slot (no call, eax 0)
+- Side effects: computes the slot address from Sound_GetStopEvent() and task+0x1C, reads the handler pointer, and only when non-zero calls it cdecl with (task) through igi_call_guest, returning the handler's eax (0 on the empty path).
+- Test result: 2 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `MenuItemTask_SendPointer` @ `0x005055D0`
+
+- Source: `src/menu/MenuItemTask_SendPointer.c`
+- Test: `tests/native/test_MenuItemTask_SendPointer.py::test_MenuItemTask_SendPointer`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005055D0: .
+- Fixture provenance: Seeds the pointer event global 0x0054E70A = 3, task type at +0x1C = 17 and the handler slot at 0x00A96AE0 + (3*0x180 + 17)*4 with AppContext_SetActiveCallback (0x0048F180); asserts both recorded arguments in order.
+- Observables compared: both call arguments (task, position) recorded at 0x005C8C18/0x005C8C1C
+- Side effects: computes the slot address from MenuItemTask_GetPointerEvent() & 0xFF and task+0x1C and calls cdecl with (task, position) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SplineObjWaypoint_CollLine` @ `0x00503120`
+
+- Source: `src/anim/SplineObjWaypoint_CollLine.c`
+- Test: `tests/native/test_SplineObjWaypoint_CollLine.py::test_SplineObjWaypoint_CollLine_calls_the_handler_when_collide_is_set`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00503120: 00503120: 56 push esi; 00503121: 8b742408 mov esi, dword ptr [esp + 8]; 00503125: 8b4614 mov eax, dword ptr [esi + 0x14]; 00503128: 8a484d mov cl, byte ptr [eax + 0x4d]; 0050312B: 84c9 test cl, cl; 0050312D: 741c je 0x50314b; 0050312F: e88c17fcff call 0x4c48c0; 00503134: 8b4c240c mov ecx, dword ptr [esp + 0xc]; 00503138: 25ffff0000 and eax, 0xffff; 0050313D: 51 push ecx; 0050313E: 56 push esi; 0050313F: 8b0485e09aa900 mov eax, dword ptr [eax*4 + 0xa99ae0]; 00503146: ffd0 call eax; 00503148: 83c408 add esp, 8; 0050314B: 5e pop esi; 0050314C: c3 ret.
+- Fixture provenance: Seeds the type global 0x00547F42 = 15 and the event-8 slot 0x00A99AE0 + 15*4 with AppContext_SetActiveCallback; the owner spline object's collide byte at +0x4D is 1 then 0 across the two cases.
+- Observables compared: two paths: collide set (call recorded at 0x005C8C18/0x005C8C1C with waypoint and argument) and collide clear (no call)
+- Side effects: checks the collide byte at *(waypoint+0x14)+0x4D, then reads the event-8 handler at 0x00A99AE0 + (type & 0xFFFF)*4 and calls cdecl with (waypoint, argument) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SplineObjWaypoint_CollLines` @ `0x005030F0`
+
+- Source: `src/anim/SplineObjWaypoint_CollLines.c`
+- Test: `tests/native/test_SplineObjWaypoint_CollLines.py::test_SplineObjWaypoint_CollLines_calls_the_handler_when_collide_is_set`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005030F0: .
+- Fixture provenance: Seeds the type global 0x00547F42 = 16 and the event-9 slot 0x00A9A0E0 + 16*4 with AppContext_SetActiveCallback; the collide byte at *(waypoint+0x14)+0x4D is 1 then 0.
+- Observables compared: two paths: collide set (call recorded at 0x005C8C18/0x005C8C1C with waypoint and argument) and collide clear (no call)
+- Side effects: checks the collide byte, reads the event-9 handler at 0x00A9A0E0 + (type & 0xFFFF)*4 and calls cdecl with (waypoint, argument) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SplineObjWaypoint_Slot10` @ `0x00503150`
+
+- Source: `src/anim/SplineObjWaypoint_Slot10.c`
+- Test: `tests/native/test_SplineObjWaypoint_Slot10.py::test_SplineObjWaypoint_Slot10_calls_the_handler_when_collide_is_set`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00503150: 00503150: 56 push esi; 00503151: 8b742408 mov esi, dword ptr [esp + 8]; 00503155: 8b4614 mov eax, dword ptr [esi + 0x14]; 00503158: 8a484d mov cl, byte ptr [eax + 0x4d]; 0050315B: 84c9 test cl, cl; 0050315D: 741c je 0x50317b; 0050315F: e85c17fcff call 0x4c48c0; 00503164: 8b4c240c mov ecx, dword ptr [esp + 0xc]; 00503168: 25ffff0000 and eax, 0xffff; 0050316D: 51 push ecx; 0050316E: 56 push esi; 0050316F: 8b0485e0a6a900 mov eax, dword ptr [eax*4 + 0xa9a6e0]; 00503176: ffd0 call eax; 00503178: 83c408 add esp, 8; 0050317B: 5e pop esi; 0050317C: c3 ret.
+- Fixture provenance: Seeds the type global 0x00547F42 = 18 and the event-10 slot 0x00A9A6E0 + 18*4 with AppContext_SetActiveCallback; the collide byte at *(waypoint+0x14)+0x4D is 1 then 0.
+- Observables compared: two paths: collide set (call recorded at 0x005C8C18/0x005C8C1C with waypoint and argument) and collide clear (no call)
+- Side effects: checks the collide byte, reads the event-10 handler at 0x00A9A6E0 + (type & 0xFFFF)*4 and calls cdecl with (waypoint, argument) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SplineObjWaypoint_Slot11` @ `0x00503180`
+
+- Source: `src/anim/SplineObjWaypoint_Slot11.c`
+- Test: `tests/native/test_SplineObjWaypoint_Slot11.py::test_SplineObjWaypoint_Slot11_calls_the_handler_when_collide_is_set`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00503180: 00503180: 56 push esi; 00503181: 8b742408 mov esi, dword ptr [esp + 8]; 00503185: 8b4614 mov eax, dword ptr [esi + 0x14]; 00503188: 8a484d mov cl, byte ptr [eax + 0x4d]; 0050318B: 84c9 test cl, cl; 0050318D: 741c je 0x5031ab; 0050318F: e82c17fcff call 0x4c48c0; 00503194: 8b4c240c mov ecx, dword ptr [esp + 0xc]; 00503198: 25ffff0000 and eax, 0xffff; 0050319D: 51 push ecx; 0050319E: 56 push esi; 0050319F: 8b0485e0aca900 mov eax, dword ptr [eax*4 + 0xa9ace0]; 005031A6: ffd0 call eax; 005031A8: 83c408 add esp, 8; 005031AB: 5e pop esi; 005031AC: c3 ret.
+- Fixture provenance: Seeds the type global 0x00547F42 = 19 and the event-11 slot 0x00A9ACE0 + 19*4 with AppContext_SetActiveCallback; the collide byte at *(waypoint+0x14)+0x4D is 1 then 0.
+- Observables compared: two paths: collide set (call recorded at 0x005C8C18/0x005C8C1C with waypoint and argument) and collide clear (no call)
+- Side effects: checks the collide byte, reads the event-11 handler at 0x00A9ACE0 + (type & 0xFFFF)*4 and calls cdecl with (waypoint, argument) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `MenuManager_ArrangeWindow` @ `0x00417660`
+
+- Source: `src/menu/MenuManager_ArrangeWindow.c`
+- Test: `tests/native/test_MenuManager_ArrangeWindow.py::test_MenuManager_ArrangeWindow_calls_the_arrange_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00417660: 00417660: 56 push esi; 00417661: 8b74240c mov esi, dword ptr [esp + 0xc]; 00417665: 85f6 test esi, esi; 00417667: 7420 je 0x417689; 00417669: e8f2d10000 call 0x424860; 0041766E: 8d0440 lea eax, [eax + eax*2]; 00417671: 33c9 xor ecx, ecx; 00417673: 668b4e1c mov cx, word ptr [esi + 0x1c]; 00417677: 56 push esi; 00417678: c1e007 shl eax, 7; 0041767B: 03c1 add eax, ecx; 0041767D: 8b0485e06aa900 mov eax, dword ptr [eax*4 + 0xa96ae0]; 00417684: ffd0 call eax; 00417686: 83c404 add esp, 4; 00417689: 5e pop esi; 0041768A: c3 ret.
+- Fixture provenance: Seeds the arrange event global 0x0053B910 = 5, window type at +0x1C = 21 and the handler slot at 0x00A96AE0 + (5*0x180 + 21)*4 with AppContext_SethWnd (0x0048F0E0); asserts the witness for the task, and that a null task leaves the sentinel.
+- Observables compared: two paths: a non-null window (call recorded at 0x005C8BC4 with the task argument) and a null window (no call)
+- Side effects: when the task is non-null computes the slot from MenuWindow_GetArrangeEvent() and task+0x1C and calls cdecl with (task) through igi_call_guest.
+- Test result: 2 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `StationaryGun_Event14` @ `0x00474F30`
+
+- Source: `src/world/StationaryGun_Event14.c`
+- Test: `tests/native/test_StationaryGun_Event14.py::test_StationaryGun_Event14`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00474F30: .
+- Fixture provenance: Allocates an object with type 10 at +0x1C and an output triple filled with 0xA5A5A5A5, seeds the event-1 slot 0x00A970E0 + 10*4 with AppContext_SethWnd; asserts the witness equals the object and all three output words are zero.
+- Observables compared: the call (recorded at 0x005C8BC4 with the object argument) and the zeroed output triple at the int* argument
+- Side effects: zeros out[0..2], reads the event-1 handler at 0x00A970E0 + *(uint16)(object+0x1C)*4 and calls it cdecl with (object) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Car_GetFrame` @ `0x0042FC00`
+
+- Source: `src/vehicle/Car_GetFrame.c`
+- Test: `tests/native/test_Car_GetFrame.py::test_Car_GetFrame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0042FC00: .
+- Fixture provenance: Seeds the car type at +0x1C = 12 and the event-1 slot 0x00A970E0 + 12*4 with AppContext_SethWnd; asserts the witness equals the car and the output triple equals (car+0x20, car+0x6DC, car+0x708).
+- Observables compared: the call (recorded at 0x005C8BC4 with the car argument) and the three frame pointers written to the output triple
+- Side effects: reads the event-1 handler at 0x00A970E0 + type*4, calls cdecl with (car) through igi_call_guest, then writes the three frame pointers.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Device_Register` @ `0x004B1B90`
+
+- Source: `src/device/Device_Register.c`
+- Test: `tests/native/test_Device_Register.py::test_Device_Register_marks_the_initialised_device_present`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B1B90: .
+- Fixture provenance: Uses the real active callback TaskRef_Hash (0x004EE960, returns device_type % 0xFB): inputs 0x10C and 0x20F produce indices 17 and 20 whose present flags must become 1 and be returned in eax; input 0 returns 0 and leaves the watched first-device flag at the sentinel.
+- Observables compared: three paths: callback returning a non-zero index (the store of 1 at 0x00943708 + index*0x8C and the returned eax) and a callback returning 0 (no store, eax 0)
+- Side effects: calls the GuestCodePointer callback argument cdecl with (device_type) through igi_call_guest, marks the returned device index present at 0x00943708 + index*0x8C when non-zero, and returns the index.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `DialogWindow_Changed` @ `0x00419C50`
+
+- Source: `src/menu/DialogWindow_Changed.c`
+- Test: `tests/native/test_DialogWindow_Changed.py::test_DialogWindow_Changed`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00419C50: .
+- Fixture provenance: Seeds the changed event global 0x0054E0E5 = 2, menu window type global 0x0053B90C = 4 and the slot at 0x00A96AE0 + (2*0x180 + 4)*4 with AppContext_SetActiveCallback (0x0048F180); asserts the recorded arguments in order.
+- Observables compared: the call and its (window, argument) arguments recorded at 0x005C8C18/0x005C8C1C
+- Side effects: computes the slot from Param_GetChangedEvent() & 0xFF and MenuWindow_GetType(), then calls cdecl with (window, argument) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `HumanPlayer_ParamChangedHandler` @ `0x004108C0`
+
+- Source: `src/human/HumanPlayer_ParamChangedHandler.c`
+- Test: `tests/native/test_HumanPlayer_ParamChangedHandler.py::test_HumanPlayer_ParamChangedHandler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004108C0: .
+- Fixture provenance: Seeds the changed event global 0x0054E0E5 = 3, human type global 0x005BDAF8 = 5 and the slot at 0x00A96AE0 + (3*0x180 + 5)*4 with AppContext_SetActiveCallback; asserts both recorded arguments.
+- Observables compared: the call and its (human, argument) arguments recorded at 0x005C8C18/0x005C8C1C
+- Side effects: computes the slot from Param_GetChangedEvent() & 0xFF and Human_GetType(), then calls cdecl with (human, argument) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Mp5sd_Unzoom` @ `0x00473990`
+
+- Source: `src/mp/Mp5sd_Unzoom.c`
+- Test: `tests/native/test_Mp5sd_Unzoom.py::test_Mp5sd_Unzoom`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00473990: 00473990: 56 push esi; 00473991: 8b742408 mov esi, dword ptr [esp + 8]; 00473995: 57 push edi; 00473996: c786b001000000000000 mov dword ptr [esi + 0x1b0], 0; 004739A0: e84b420000 call 0x477bf0; 004739A5: 668bf8 mov di, ax; 004739A8: 81e7ffff0000 and edi, 0xffff; 004739AE: e87de60700 call 0x4f2030; 004739B3: 8d0440 lea eax, [eax + eax*2]; 004739B6: 56 push esi; 004739B7: c1e007 shl eax, 7; 004739BA: 03f8 add edi, eax; 004739BC: 8b04bde06aa900 mov eax, dword ptr [edi*4 + 0xa96ae0]; 004739C3: ffd0 call eax; 004739C5: 83c404 add esp, 4; 004739C8: 5f pop edi; 004739C9: 5e pop esi; 004739CA: c3 ret.
+- Fixture provenance: Seeds the gun type global 0x005BE3C6 = 6, deselect event global 0x00A76C04 = 2 and the slot at 0x00A96AE0 + (2*0x180 + 6)*4 with AppContext_SethWnd; asserts the witness equals the gun and the gun field at +0x1B0 is zero.
+- Observables compared: the call (recorded at 0x005C8BC4 with the gun argument) and the cleared 0x1B0 field
+- Side effects: clears gun+0x1B0, computes the slot from Gun_GetType() and Weapon_GetDeselectEvent(), then calls cdecl with (gun) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `PlaceExplosiveTBA_Create` @ `0x004389A0`
+
+- Source: `src/placeexplosivetba/PlaceExplosiveTBA_Create.c`
+- Test: `tests/native/test_PlaceExplosiveTBA_Create.py::test_PlaceExplosiveTBA_Create`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004389A0: .
+- Fixture provenance: Seeds the type global 0x0053C7DC = 7 and the slot 0x00A96AE0 + 7*4 with AppContext_SetActiveCallback; asserts recorded arguments, then task+0x2A8 = 0x3F400000 and task+0x2AC = 0xFFFFFFFF.
+- Observables compared: the call and its (task, argument) arguments recorded at 0x005C8C18/0x005C8C1C, and the two stores after the call
+- Side effects: reads GenericTBA_GetType(), calls the slot handler cdecl with (task, argument) through igi_call_guest, then stores 0x3F400000 at +0x2A8 and 0xFFFFFFFF at +0x2AC.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Train_OnWorldEvent0` @ `0x0042BB60`
+
+- Source: `src/vehicle/Train_OnWorldEvent0.c`
+- Test: `tests/native/test_Train_OnWorldEvent0.py::test_Train_OnWorldEvent0`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0042BB60: .
+- Fixture provenance: Seeds World_GetEvent0 global 0x00548176 = 4, vehicle type global 0x0054E200 = 8 and the slot at 0x00A96AE0 + (4*0x180 + 8)*4 with AppContext_SetActiveCallback; asserts both recorded arguments.
+- Observables compared: the call and its (task, argument) arguments recorded at 0x005C8C18/0x005C8C1C
+- Side effects: computes the slot from World_GetEvent0() & 0xFF and Vehicle_GetType(), then calls cdecl with (task, argument) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `DialogWindow_Create` @ `0x00419BE0`
+
+- Source: `src/menu/DialogWindow_Create.c`
+- Test: `tests/native/test_DialogWindow_Create.py::test_DialogWindow_Create`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00419BE0: .
+- Fixture provenance: Seeds menu window type global 0x0053B90C = 9 and the slot 0x00A96AE0 + 9*4 with AppContext_SetActiveCallback; asserts recorded arguments and window fields +0x3C=1, +0x40=1, +0x58=0, +0x54=0, +0x59=1.
+- Observables compared: the call and its (window, argument) arguments recorded at 0x005C8C18/0x005C8C1C, and the five fields written after the call
+- Side effects: reads MenuWindow_GetType(), calls the slot handler cdecl with (window, argument), then writes the five window fields.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Human_ActivateHandler` @ `0x00460950`
+
+- Source: `src/human/Human_ActivateHandler.c`
+- Test: `tests/native/test_Human_ActivateHandler.py::test_Human_ActivateHandler_activates_an_inactive_human`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00460950: 00460950: 56 push esi; 00460951: 8b742408 mov esi, dword ptr [esp + 8]; 00460955: 8a86f60c0000 mov al, byte ptr [esi + 0xcf6]; 0046095B: 84c0 test al, al; 0046095D: 7537 jne 0x460996; 0046095F: 57 push edi; 00460960: c686f60c000001 mov byte ptr [esi + 0xcf6], 1; 00460967: e8a4e00600 call 0x4cea10; 0046096C: 25ff000000 and eax, 0xff; 00460971: 8d3c40 lea edi, [eax + eax*2]; 00460974: c1e707 shl edi, 7; 00460977: e8948c0700 call 0x4d9610; 0046097C: 8b4c2410 mov ecx, dword ptr [esp + 0x10]; 00460980: 25ffff0000 and eax, 0xffff; 00460985: 03f8 add edi, eax; 00460987: 51 push ecx; 00460988: 56 push esi; 00460989: 8b04bde06aa900 mov eax, dword ptr [edi*4 + 0xa96ae0]; 00460990: ffd0 call eax; 00460992: 83c408 add esp, 8; 00460995: 5f pop edi; 00460996: 5e pop esi; 00460997: c3 ret.
+- Fixture provenance: Seeds World_GetEvent0 0x00548176 = 5, bone type 0x00548618 = 10 and slot 0x00A96AE0 + (5*0x180 + 10)*4 with AppContext_SetActiveCallback; human +0xCF6 = 0 then 1 across cases.
+- Observables compared: two paths: inactive human (flag set to 1 and call with (human, argument) recorded at 0x005C8C18/0x005C8C1C) and already active (no call, flag stays 1)
+- Side effects: checks human+0xCF6, sets it to 1, computes the event-table slot and calls cdecl with (human, argument) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Human_DeactivateHandler` @ `0x004609A0`
+
+- Source: `src/human/Human_DeactivateHandler.c`
+- Test: `tests/native/test_Human_DeactivateHandler.py::test_Human_DeactivateHandler_deactivates_an_active_human`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004609A0: .
+- Fixture provenance: Seeds World_GetEvent1 0x00548177 = 6, bone type 0x00548618 = 10 and slot 0x00A96AE0 + (6*0x180 + 10)*4 with AppContext_SetActiveCallback; human +0xCF6 = 1 then 0.
+- Observables compared: two paths: active human (flag cleared and call with (human, argument) recorded) and already inactive (no call)
+- Side effects: checks human+0xCF6, clears it, computes the event-table slot and calls cdecl with (human, argument) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Gun_AddHandler` @ `0x0047A9E0`
+
+- Source: `src/weapon/Gun_AddHandler.c`
+- Test: `tests/native/test_Gun_AddHandler.py::test_Gun_AddHandler_adds_a_ready_gun`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0047A9E0: .
+- Fixture provenance: Seeds World_GetEvent0 0x00548176 = 7, rigid type 0x00547F42 = 11 and slot 0x00A96AE0 + (7*0x180 + 11)*4 with AppContext_SetActiveCallback; first case bytes +0xF1=0, +0xF4=1, +0xF0=0; second +0xF1=1.
+- Observables compared: two paths: guards satisfied (call with (gun, argument) recorded and gun+0xF0 set to 1) and a gun already flagged at +0xF1 (no call)
+- Side effects: checks the three guard bytes, computes the slot from World_GetEvent0() and RigidDynCubeObj_GetType(), calls cdecl with (gun, argument), then sets gun+0xF0 = 1.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Rotor_ForwardEvent9` @ `0x0042D9B0`
+
+- Source: `src/vehicle/Rotor_ForwardEvent9.c`
+- Test: `tests/native/test_Rotor_ForwardEvent9.py::test_Rotor_ForwardEvent9_calls_the_rotor_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0042D9B0: .
+- Fixture provenance: Allocates a target object with type 14 at +0x1C, a part whose +0x130 points to it, seeds Game_GetEvent9 (0x00539549) = 8 and the slot at 0x00A96AE0 + (8*0x180 + 14)*4; first uses AppContext_SetActiveCallback, second seeds slot 0.
+- Observables compared: two paths: seeded handler (call with (rotor object, argument) recorded) and empty slot (no call)
+- Side effects: reads the rotor object from part+0x130, computes the slot from Game_GetEvent9() & 0xFF and the target type, and when the handler is non-zero calls cdecl with (target, argument) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `BulletHole_Forward` @ `0x0047D060`
+
+- Source: `src/fx/BulletHole_Forward.c`
+- Test: `tests/native/test_BulletHole_Forward.py::test_BulletHole_Forward_calls_the_target_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0047D060: .
+- Fixture provenance: Places the target pointer at task 0x0A000000 + 0xE130 via the fixture map, seeds QObj_GetEvent global 0x0054863A = 9 and the slot 0x00A96AE0 + (9*0x180 + 15)*4; first case uses AppContext_SetActiveCallback and asserts arguments, the other two assert the sentinels.
+- Observables compared: three paths: seeded handler and target (call with (target, argument) recorded), null target (no call), empty slot (no call)
+- Side effects: reads the target from task+0xE130; when non-null computes the slot from QObj_GetEvent() & 0xFF and the target type, and when the handler is non-zero calls cdecl with (target, argument) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `TypeWriterBox_Create` @ `0x0041A370`
+
+- Source: `src/menu/TypeWriterBox_Create.c`
+- Test: `tests/native/test_TypeWriterBox_Create.py::test_TypeWriterBox_Create`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041A370: .
+- Fixture provenance: Seeds menu window type global 0x0053B90C = 12 and the slot 0x00A96AE0 + 12*4 with AppContext_SetActiveCallback; asserts recorded arguments and fields +0x28=100, +0x2C=100, +0x3C=1, +0x40=1, +0x78/0x7C/0x80/0x84/0x54=0.
+- Observables compared: the call and its (box, argument) arguments recorded at 0x005C8C18/0x005C8C1C, and the ten fields written after the call
+- Side effects: reads MenuWindow_GetType(), calls the slot handler cdecl with (box, argument), then writes the ten post-call fields.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `HumanPlayer_DeactivateHandler` @ `0x00410900`
+
+- Source: `src/human/HumanPlayer_DeactivateHandler.c`
+- Test: `tests/native/test_HumanPlayer_DeactivateHandler.py::test_HumanPlayer_DeactivateHandler_deactivates_an_active_human`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00410900: 00410900: e85bb70500 call 0x46c060; 00410905: 85c0 test eax, eax; 00410907: 7405 je 0x41090e; 00410909: e842b70500 call 0x46c050; 0041090E: 56 push esi; 0041090F: 8b742408 mov esi, dword ptr [esp + 8]; 00410913: 8a86f60c0000 mov al, byte ptr [esi + 0xcf6]; 00410919: 84c0 test al, al; 0041091B: 7437 je 0x410954; 0041091D: 57 push edi; 0041091E: c686f60c000000 mov byte ptr [esi + 0xcf6], 0; 00410925: e8f6e00b00 call 0x4cea20; 0041092A: 25ff000000 and eax, 0xff; 0041092F: 8d3c40 lea edi, [eax + eax*2]; 00410932: c1e707 shl edi, 7; 00410935: e8d68c0c00 call 0x4d9610; 0041093A: 8b4c2410 mov ecx, dword ptr [esp + 0x10]; 0041093E: 25ffff0000 and eax, 0xffff; 00410943: 03f8 add edi, eax; 00410945: 51 push ecx; 00410946: 56 push esi; 00410947: 8b04bde06aa900 mov eax, dword ptr [edi*4 + 0xa96ae0]; 0041094E: ffd0 call eax; 00410950: 83c408 add esp, 8; 00410953: 5f pop edi; 00410954: 5e pop esi; 00410955: c3 ret.
+- Fixture provenance: Seeds the computer global 0x005BE2CC = 0 (so Computer_Get returns null and Computer_Delete is skipped), World_GetEvent1 0x00548177 = 10, bone type 0x00548618 = 13 and slot 0x00A96AE0 + (10*0x180 + 13)*4 with AppContext_SetActiveCallback; human +0xCF6 = 1 then 0.
+- Observables compared: two paths: empty computer slot with active human (flag cleared and call with (human, argument) recorded) and already inactive human (no call)
+- Side effects: calls Computer_Get and Computer_Delete when non-null, then checks human+0xCF6, clears it, computes the event-table slot and calls cdecl with (human, argument) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `TagItem_OnChanged` @ `0x004FEA60`
+
+- Source: `src/tagitem/TagItem_OnChanged.c`
+- Test: `tests/native/test_TagItem_OnChanged.py::test_TagItem_OnChanged_calls_the_object_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004FEA60: .
+- Fixture provenance: Seeds the tag event global 0x00A7A4F4 = 4 and the slot 0x00A96AE0 + (4*0x180 + 16)*4 with AppContext_SetActiveCallback; the tag's +0x14 holds the changed object in case 1 and 0 in case 2; slot 0 in case 3.
+- Observables compared: three paths: changed object present (call with (changed object, tag) recorded), null object (no call), empty slot (no call)
+- Side effects: reads the changed object from tag+0x14; when non-null computes the slot from the tag event global & 0xFF and the object type, and when the handler is non-zero calls cdecl with (changed object, tag) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SoundManager_GetInfo` @ `0x0051C0C0`
+
+- Source: `src/sound/SoundManager_GetInfo.c`
+- Test: `tests/native/test_SoundManager_GetInfo.py::test_SoundManager_GetInfo_calls_the_target_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0051C0C0: .
+- Fixture provenance: Seeds Sound_GetInfoEvent global 0x00548813 = 5, a target object with type 17 at +0x1C, a manager whose +0x14 points to it, and the slot 0x00A96AE0 + (5*0x180 + 17)*4 with AppContext_SetActiveCallback (case 2 uses slot 0).
+- Observables compared: two paths: seeded handler (call with (target, argument) recorded) and empty slot (no call)
+- Side effects: reads the target from manager+0x14, computes the slot from Sound_GetInfoEvent() & 0xFF and the target type, and when the handler is non-zero calls cdecl with (target, argument) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Human_UseRun` @ `0x0045CA80`
+
+- Source: `src/human/Human_UseRun.c`
+- Test: `tests/native/test_Human_UseRun.py::test_Human_UseRun_advances_a_ready_state_machine`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0045CA80: .
+- Fixture provenance: Allocates a state machine with byte +8 = 1 or 0, +4 = a one-word table holding AppContext_SetActiveCallback (0x0048F180), +0x10 = 0x55; asserts the recorded arguments, the +0xC/+0x10 rotation and the handler installed at +0x14.
+- Observables compared: two paths: ready state machine (call with (state machine, human) recorded, +0xC/+0x10/+0x14 transitions) and not ready (no call, no stores)
+- Side effects: when byte +8 is odd, rotates +0x10 into +0xC, clears +0x10, reads the handler at *(state+4), stores it at +0x14 and calls cdecl with (state machine, human) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `HumanPlayer_WeaponComputerRun` @ `0x0040FDF0`
+
+- Source: `src/human/HumanPlayer_WeaponComputerRun.c`
+- Test: `tests/native/test_HumanPlayer_WeaponComputerRun.py::test_HumanPlayer_WeaponComputerRun_leaves_state_0x2d`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0040FDF0: .
+- Fixture provenance: Seeds the human +0x2FC = 0x40 or 0x2D and the state machine with +4 = a table whose +4 holds AppContext_SetActiveCallback; asserts the recorded arguments, the byte +0x4D0, the state rotation and the handler at +0x14.
+- Observables compared: two paths: human not in state 0x2D (call with (state machine, human) recorded, +0x4D0 set, +0xC/+0x10/+0x14 transitions) and human in 0x2D (no call, nothing changes)
+- Side effects: checks human+0x2FC != 0x2D, sets human+0x4D0 = 1, rotates the state machine, reads the handler at *(state+4)+4, stores it at +0x14 and calls cdecl through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `HumanPlayer_WeaponDisabledRun` @ `0x0040E980`
+
+- Source: `src/human/HumanPlayer_WeaponDisabledRun.c`
+- Test: `tests/native/test_HumanPlayer_WeaponDisabledRun.py::test_HumanPlayer_WeaponDisabledRun_advances_a_ready_human`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0040E980: .
+- Fixture provenance: Seeds the human byte +0xD44 = 0 then 1, and the state machine with +4 = a table whose +4 holds AppContext_SetActiveCallback; asserts recorded arguments, +0xC/+0x10 transition and the handler at +0x14.
+- Observables compared: two paths: enabled human (call with (state machine, human) recorded and state transition) and disabled human at +0xD44 (no call)
+- Side effects: when human+0xD44 is zero, rotates the state machine, reads the handler at *(state+4)+4, stores it at +0x14 and calls cdecl with (state machine, human) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `HumanPlayer_WeaponWaitRun` @ `0x0040FD70`
+
+- Source: `src/human/HumanPlayer_WeaponWaitRun.c`
+- Test: `tests/native/test_HumanPlayer_WeaponWaitRun.py::test_HumanPlayer_WeaponWaitRun_advances_a_ready_state_machine`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0040FD70: .
+- Fixture provenance: Seeds state machine byte +8 = 1 then 0, +4 = a table whose +4 holds AppContext_SetActiveCallback; asserts recorded arguments, the +0xC/+0x10 rotation and the handler at +0x14.
+- Observables compared: two paths: ready state machine (call with (state machine, human) recorded and state transition) and not ready (no call)
+- Side effects: when byte +8 is odd, rotates the state machine, reads the handler at *(state+4)+4, stores it at +0x14 and calls cdecl with (state machine, human) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `HumanPlayer_WeaponComputerEnter` @ `0x0040FDA0`
+
+- Source: `src/human/HumanPlayer_WeaponComputerEnter.c`
+- Test: `tests/native/test_HumanPlayer_WeaponComputerEnter.py::test_HumanPlayer_WeaponComputerEnter`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0040FDA0: .
+- Fixture provenance: Seeds human+0x2FC = 0x55, human+0x4D0 = 0xAA and human+0x2F0 pointing to an owner whose +0xB4 holds AppContext_SetActiveCallback (0x0048F180); asserts the recorded arguments, human+0x2F8 = 0x55, human+0x2FC = 0x2D, human+0x300 = the handler, human+0x4D0 = 0 and state machine +0x14 = igi_guest_function("HumanPlayer_WeaponComputerRun") == 0x0040FDF0.
+- Observables compared: the call with arguments (human+0x2EC, human) recorded at 0x005C8C18/0x005C8C1C, the inner state fields, the cleared +0x4D0 byte and the outer +0x14 handler
+- Side effects: copies human+0x2FC into the inner machine +0xC, sets its +0x10 to 0x2D, reads the handler at *(human+0x2F0)+0xB4, stores it at inner+0x14 and calls cdecl with (inner, human); clears human+0x4D0 and stores the guest address of HumanPlayer_WeaponComputerRun into the outer state machine +0x14 via igi_guest_function().
+- Test result: 1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AnimCam_Create` @ `0x00528760`
+
+- Source: `src/anim/AnimCam_Create.c`
+- Test: `tests/native/test_AnimCam_Create.py::test_AnimCam_Create`
+- Oracle provenance: US retail 0x00528760: rep stosd 10 dwords of 0xFFFFFFFF at [arg+0xd8]; word/byte clears through +0x216; mov ecx,[0x0054F418]/[0x0054F41C] and mov cx,[0x0054F420] copied to +0x1a8/+0x1ac/+0x1b0; call AnimCam_Reset.
+- Fixture provenance: Two cases seed a 0x220-byte AnimCam filled with 0x00 or 0xAA and a distinctive ten-byte string at 0x0054F418; the buffer is read back after the call and the watched region covers it.
+- Observables compared: the whole 0x220-byte AnimCam after the call versus retail, eax versus retail
+- Side effects: c, l, e, a, r, s,  , t, h, e,  , f, i, e, l, d,  , a, r, e, a, ,,  , c, o, p, i, e, s,  , t, h, e,  , t, e, n, -, b, y, t, e,  , n, a, m, e, ,,  , c, a, l, l, s,  , A, n, i, m, C, a, m, _, R, e, s, e, t,  , (, n, a, t, i, v, e,  , o, n,  , o, u, r,  , s, i, d, e, )
+- Test result: 2 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only two initial fill patterns are exercised; the loop runs over one fixed count.
+- Notes: string copy rewritten onto guest reads; the pointer loop was rewritten to an indexed clear.
+
+### `AnimCam_ReadSelectKeys` @ `0x00529AE0`
+
+- Source: `src/anim/AnimCam_ReadSelectKeys.c`
+- Test: `tests/native/test_AnimCam_ReadSelectKeys.py::test_AnimCam_ReadSelectKeys`
+- Oracle provenance: US retail 0x00529AE0: byte [arg2+0xd4]=1; keys at 0x00C28C7F/0x00C28CFF gate the block; modifier 0x00C28C8C/0x00C28C98 selects +0x1bc vs +0x1b8; key bytes 0x00C28C6D,0x00C28C64..6C copy the +0xd8..+0xfc slots; 0x00C28C6C clears +0x1f0; 0x00C28C91..93 with 0x00C28D91..93 clear toggle +0x214..+0x216.
+- Fixture provenance: Five cases seed the 0x200-byte key block at 0x00C28C62 with selected held keys and a 0x220-byte AnimCam whose +0xd8.. slots are distinct; cases cover no keys, direct +0xdc copy, modifier +0xd8 copy, +0x1f0 clear and the three toggles.
+- Observables compared: eax versus retail, the whole key block and AnimCam buffer after the call versus retail
+- Side effects: w, r, i, t, e, s,  , o, n, l, y,  , t, h, e,  , A, n, i, m, C, a, m,  , s, t, r, u, c, t,  , a, n, d,  , t, h, e,  , k, e, y,  , b, l, o, c, k
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: The key block is a synthetic pattern, not a live DirectInput snapshot.
+- Notes: the byte subpiece reads (+2/+3) rewritten to guest reads; the rest was already in the accepted form.
+
+### `D3DTex_GetTMUs` @ `0x0050BB80`
+
+- Source: `src/core/D3DTex_GetTMUs.c`
+- Test: `tests/native/test_D3DTex_GetTMUs.py::test_D3DTex_GetTMUs`
+- Oracle provenance: US retail 0x0050BB80: mov cx, word ptr [0x00BCACBA]; mov eax, dword ptr [0x00BCACB8]; cmp cx, ax; jae 0x0050BB9D; xor eax,eax; mov ax,cx; mov ecx,[esp+4]; mov [ecx],eax; ret (else stores the low word eax & 0xffff).
+- Fixture provenance: Six cases write the low/high words of 0x00BCACB8 from two lists: (4,2), (4,4), (4,6), (0,1), (0xFFFF,0), (0,0xFFFF), and pass a freshly allocated out buffer that is read back.
+- Observables compared: the stored out dword versus retail, the watched global words after the call
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , 4, -, b, y, t, e,  , c, a, l, l, e, r,  , o, u, t,  , s, l, o, t
+- Test result: 6 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the two branches (high<low and high>=low) and the 16-bit extremes were exercised.
+- Notes: igi_subpiece16 +2 and the low-word extraction rewritten to guest reads.
+
+### `File_Init` @ `0x004B1200`
+
+- Source: `src/core/File_Init.c`
+- Test: `tests/native/test_File_Init.py::test_File_Init`
+- Oracle provenance: US retail 0x004B1200: call 0x004B12D0; rep stosd 0xAF dwords of 0 at 0x009436B0; mov byte [0x00943A18],0; call 0x005098B0; then relink 0x00943970/74/78/88.
+- Fixture provenance: One case fills 0x009436B0..+0x2BC and the global block at 0x0094396C.. with 0xFF and passes no arguments; the watched windows capture the clear and the four relinked globals.
+- Observables compared: the cleared span and global block after the call versus retail
+- Side effects: c, l, e, a, r, s,  , 0, x, A, F,  , d, w, o, r, d, s, ,,  , r, e, l, i, n, k, s,  , t, h, e,  , l, i, s, t,  , g, l, o, b, a, l, s, ,,  , c, a, l, l, s,  , A, l, i, a, s, _, C, l, e, a, r,  , a, n, d,  , L, o, c, a, l, D, e, v, i, c, e, _, R, e, g, i, s, t, e, r,  , (, b, o, t, h,  , n, a, t, i, v, e, )
+- Test result: 1 dedicated case passed against retail; golden vector recorded.
+- Limitations: The two callees run their native bodies and are observed only through the watched effect windows.
+- Notes: the store_subpiece8 to the 0x00943A18 byte was rewritten to the guest byte store; the pointer-walk clear was rewritten to an indexed clear.
+
+### `Model_Init` @ `0x004CEEB0`
+
+- Source: `src/model/Model_Init.c`
+- Test: `tests/native/test_Model_Init.py::test_Model_Init`
+- Oracle provenance: US retail 0x004CEEB0: rep stosd 0x2A30 dwords of 0 at 0x00A443A0; relinks 0x00A4EC60..; calls RenderMode_CreateMethod four times with 0x00548258..230 and stores the results at 0x00548200..0x0054820C.
+- Fixture provenance: One case seeds 0xFF in the first and last 0x40 bytes of the cleared span plus the global blocks, so a wrong clear length is visible at both boundaries, and passes no arguments.
+- Observables compared: the boundary windows and global blocks after the call versus retail
+- Side effects: c, l, e, a, r, s,  , t, h, e,  , s, p, a, n, ,,  , r, e, l, i, n, k, s,  , g, l, o, b, a, l, s, ,,  , c, a, l, l, s,  , R, e, n, d, e, r, M, o, d, e, _, C, r, e, a, t, e, M, e, t, h, o, d,  , f, o, u, r,  , t, i, m, e, s,  , (, n, a, t, i, v, e, )
+- Test result: 1 dedicated case passed against retail; golden vector recorded.
+- Limitations: Only the boundary windows are watched rather than the whole 43 KiB cleared span; the start and end windows pin the length.
+- Notes: the pointer-walk clear was rewritten to an indexed guest clear and the store_subpiece8 to a guest byte store.
+
+### `PointLightObj_GetInfo` @ `0x005313F0`
+
+- Source: `src/misc/PointLightObj_GetInfo.c`
+- Test: `tests/native/test_PointLightObj_GetInfo.py::test_PointLightObj_GetInfo`
+- Oracle provenance: US retail 0x005313F0: rep movsd 6 words from [arg1+0x20] to arg2; stores zero/1.0 fixed lights at +0x18..+0x48; copies [arg1+0x74] to +0x4c; if [arg2+0x50] is non-null copies the ten bytes at 0x0054F830.
+- Fixture provenance: Two cases seed a source object with distinct words at +0x20..+0x37 and +0x74, an info buffer with the name pointer null or set, and the ten-byte name string.
+- Observables compared: the info buffer and name buffer after the call versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , i, n, f, o,  , b, u, f, f, e, r,  , a, n, d,  , t, h, e,  , n, a, m, e,  , b, u, f, f, e, r
+- Test result: 2 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the two pointer states are exercised.
+- Notes: igi_subpiece32/16 string reads rewritten to guest reads.
+
+### `RigidDynCubeObj_GetEvent1` @ `0x004C56E0`
+
+- Source: `src/anim/RigidDynCubeObj_GetEvent1.c`
+- Test: `tests/native/test_RigidDynCubeObj_GetEvent1.py::test_RigidDynCubeObj_GetEvent1`
+- Oracle provenance: US retail 0x004C56E0: mov al, byte ptr [0x00547F3C+1]; ret.
+- Fixture provenance: Five cases place the value in byte +1 of the dword at 0x00547F3C with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the low byte of eax is defined by retail; the harness compares the full masked return with the event table mask.
+- Notes: igi_subpiece8 +1 rewritten to the guest byte read.
+
+### `RigidDynCubeObj_GetEvent2` @ `0x004C56F0`
+
+- Source: `src/anim/RigidDynCubeObj_GetEvent2.c`
+- Test: `tests/native/test_RigidDynCubeObj_GetEvent2.py::test_RigidDynCubeObj_GetEvent2`
+- Oracle provenance: US retail 0x004C56F0: mov al, byte ptr [0x00547F3C+2]; ret.
+- Fixture provenance: Five cases place the value in byte +2 of the dword at 0x00547F3C with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the low byte of eax is defined by retail; the harness compares the full masked return with the event table mask.
+- Notes: igi_subpiece8 +2 rewritten to the guest byte read.
+
+### `RigidDynCubeObj_GetEvent3` @ `0x004C5700`
+
+- Source: `src/anim/RigidDynCubeObj_GetEvent3.c`
+- Test: `tests/native/test_RigidDynCubeObj_GetEvent3.py::test_RigidDynCubeObj_GetEvent3`
+- Oracle provenance: US retail 0x004C5700: mov al, byte ptr [0x00547F3C+3]; ret.
+- Fixture provenance: Five cases place the value in byte +3 of the dword at 0x00547F3C with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the low byte of eax is defined by retail; the harness compares the full masked return with the event table mask.
+- Notes: igi_subpiece8 +3 rewritten to the guest byte read.
+
+### `ScreenGrab_ParamsChanged` @ `0x004EE600`
+
+- Source: `src/render/ScreenGrab_ParamsChanged.c`
+- Test: `tests/native/test_ScreenGrab_ParamsChanged.py::test_ScreenGrab_ParamsChanged`
+- Oracle provenance: US retail 0x004EE600: if [arg+0x20] is null allocates 0xB bytes and copies the eleven-byte name table 0x0054DCCC..; branch on +0x24 sets 0x0054DCBC=100000 and 0x00A70C5B=1 on the rising edge, else clears 0x00A70C5B and copies +0x24 to +0x25.
+- Fixture provenance: Three cases pass the already-allocated pointer so the name-allocation branch is not entered (the heap address differs between the src allocator and the oracle HeapAlloc stub), and cover the idle, rising-edge and steady states through the +0x24/+0x25 flags.
+- Observables compared: the group bytes and the two watched globals after the call versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , n, a, m, e,  , b, u, f, f, e, r,  , w, h, e, n,  , a, l, l, o, c, a, t, e, d,  , (, s, k, i, p, p, e, d,  , i, n,  , t, h, e, s, e,  , c, a, s, e, s, ),  , a, n, d,  , u, p, d, a, t, e, s,  , t, h, e,  , l, a, t, c, h,  , g, l, o, b, a, l, s
+- Test result: 3 dedicated cases passed against retail; golden vector recorded.
+- Limitations: The allocation branch is not in the case set because the native allocator and the oracle HeapAlloc stub return different guest addresses, so the stored pointer cannot match byte for byte.
+- Notes: the name copy was rewritten to guest reads; the pointer store is a 32-bit guest word.
+
+### `SectorObject_GetType` @ `0x004DEE80`
+
+- Source: `src/object/SectorObject_GetType.c`
+- Test: `tests/native/test_SectorObject_GetType.py::test_SectorObject_GetType`
+- Oracle provenance: US retail 0x004DEE80: mov ax, word ptr [0x00548696]; ret. The high word at 0x00548694+2.
+- Fixture provenance: Five cases pack the low word as 0xDEAD and sweep the high word 0x0000, 0x0001, 0x7FFF, 0x8000, 0xFFFF.
+- Observables compared: eax (16-bit) versus retail, the watched 4-byte global after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Neighbours are sentinels.
+- Notes: igi_subpiece16 +2 rewritten to the guest word read.
+
+### `SplinePathNode_GetInfo` @ `0x005199D0`
+
+- Source: `src/anim/SplinePathNode_GetInfo.c`
+- Test: `tests/native/test_SplinePathNode_GetInfo.py::test_SplinePathNode_GetInfo`
+- Oracle provenance: US retail 0x005199D0: rep movsd 6 words from [arg1+0x20] to arg2; rep movsd 10 words from [arg1+0x38] to arg2+0x24; stores 0x46A00000 at +0x4c; non-null [arg2+0x50] copies the fourteen bytes at 0x0054ED68.
+- Fixture provenance: Two cases seed a source object with distinct words at +0x20..+0x37 and +0x38..+0x5f, an info buffer with the name pointer null or set, and the fourteen-byte name string.
+- Observables compared: the info buffer and name buffer after the call versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , i, n, f, o,  , b, u, f, f, e, r,  , a, n, d,  , t, h, e,  , n, a, m, e,  , b, u, f, f, e, r
+- Test result: 2 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the two pointer states are exercised.
+- Notes: the two pointer-walk copy loops were rewritten to indexed guest copies.
+
+### `SpotLightObj_GetInfo` @ `0x00531480`
+
+- Source: `src/misc/SpotLightObj_GetInfo.c`
+- Test: `tests/native/test_SpotLightObj_GetInfo.py::test_SpotLightObj_GetInfo`
+- Oracle provenance: US retail 0x00531480: same six-word copy from [arg1+0x20], fixed 1.0 light fields at +0x18..+0x48, [arg1+0x74] to +0x4c; non-null [arg2+0x50] copies the ten bytes at 0x0054F83C.
+- Fixture provenance: Two cases seed a source object with distinct words, an info buffer with the name pointer null or set, and the ten-byte name string at 0x0054F83C.
+- Observables compared: the info buffer and name buffer after the call versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , i, n, f, o,  , b, u, f, f, e, r,  , a, n, d,  , t, h, e,  , n, a, m, e,  , b, u, f, f, e, r
+- Test result: 2 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the two pointer states are exercised.
+- Notes: igi_subpiece32/16 string reads rewritten to guest reads.
+
+### `Train_ReadInputHandler` @ `0x0042B2F0`
+
+- Source: `src/vehicle/Train_ReadInputHandler.c`
+- Test: `tests/native/test_Train_ReadInputHandler.py::test_Train_ReadInputHandler`
+- Oracle provenance: US retail 0x0042B2F0: writes 0xBF800000 to the first word of *msg, then per-key throttle values from 0x00C28C62.. to the second word when the 0x00C28C7F/0x00C28CFF activation keys are held; spans the whole 0x3DCCCCCD..0x3F800000 table.
+- Fixture provenance: Three cases seed the 0x200-byte key block and pass a real message-pointer pair pointing at two sentinel words; cases cover no keys, the forward key 0x00C28C64 and the active branch with its negative counterpart clear.
+- Observables compared: both message words after the call versus retail, the key block after the call, eax versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , t, w, o,  , m, e, s, s, a, g, e,  , w, o, r, d, s
+- Test result: 3 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Not every key of the eleven-entry table is pressed in the fixture; the 0x00C28C64 case and the idle case pin the offsets.
+- Notes: the byte subpiece reads (+2/+3) rewritten to guest reads.
+
+### `WeaponType_Close` @ `0x00414810`
+
+- Source: `src/weapon/WeaponType_Close.c`
+- Test: `tests/native/test_WeaponType_Close.py::test_WeaponType_Close`
+- Oracle provenance: US retail 0x00414810: four ParamEnum_Free calls; loop over the 0x0057B18C count with stride 0x6E8 bytes freeing two pointers at each slot; seven TaskEvent_Free calls on the bytes of the two event dwords at 0x005391AC/0x005391B0; clears the count.
+- Fixture provenance: Three cases count 0, 1 and 2 with zeroed slots (so the frees are skipped) and the four ParamEnum headers seeded with the empty self-linked layout; the event dwords carry 0x44332211 and 0x88776655 so all seven byte extractions differ.
+- Observables compared: the table slots, event dword bytes and count after the call versus retail, eax versus retail
+- Side effects: f, r, e, e, s,  , t, a, b, l, e,  , p, o, i, n, t, e, r, s,  , w, h, e, n,  , n, o, n, -, z, e, r, o, ,,  , c, l, e, a, r, s,  , t, h, e,  , P, a, r, a, m, E, n, u, m,  , l, i, s, t,  , h, e, a, d, s,  , (, e, m, p, t, y,  , h, e, r, e, ), ,,  , u, p, d, a, t, e, s,  , t, h, e,  , e, v, e, n, t,  , t, a, b, l, e,  , b, y, t, e, s,  , a, n, d,  , z, e, r, o, s,  , t, h, e,  , c, o, u, n, t
+- Test result: 3 dedicated cases passed against retail; golden vector recorded.
+- Limitations: The Mem_Free path for a non-zero slot is not exercised because the fixture cannot seed a real Mem_Alloc block from the test; the loop body runs with zero slots.
+- Notes: the eight byte subpiece reads and the pointer-walk loop were rewritten onto guest memory; the table loop indexes 0x0056E938 + index*0x6E8.
+
+### `WeaponType_GetInitEvent` @ `0x00413B10`
+
+- Source: `src/weapon/WeaponType_GetInitEvent.c`
+- Test: `tests/native/test_WeaponType_GetInitEvent.py::test_WeaponType_GetInitEvent`
+- Oracle provenance: US retail 0x00413B10: movzx eax, byte ptr [0x005391AD]; ret. Byte +1 of the 0x005391AC dword.
+- Fixture provenance: Five cases place the value in byte +1 with 0xAA/0x55/0xCC sentinels in the other bytes; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: As Weapon_GetFireEvent: the neighbours are sentinels.
+- Notes: igi_subpiece8 +1 rewritten to the guest byte read.
+
+### `WeaponType_GetSizeEvent2` @ `0x00413B30`
+
+- Source: `src/weapon/WeaponType_GetSizeEvent2.c`
+- Test: `tests/native/test_WeaponType_GetSizeEvent2.py::test_WeaponType_GetSizeEvent2`
+- Oracle provenance: US retail 0x00413B30: movzx eax, byte ptr [0x005391AF]; ret. Byte +3 of the 0x005391AC dword.
+- Fixture provenance: Five cases place the value in byte +3 with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Neighbours are sentinels.
+- Notes: igi_subpiece8 +3 rewritten to the guest byte read.
+
+### `Weapon_GetFireEvent` @ `0x00413B20`
+
+- Source: `src/weapon/Weapon_GetFireEvent.c`
+- Test: `tests/native/test_Weapon_GetFireEvent.py::test_Weapon_GetFireEvent`
+- Oracle provenance: US retail 0x00413B20: 0F B6 05 AE 91 53 00 movzx eax, byte ptr [0x005391AE]; C3 ret. The body reads byte +2 of the 0x005391AC event dword.
+- Fixture provenance: Five cases seed the dword at 0x005391AC with 0xAA/0x55/value/0xCC so only the third byte varies; the value sweeps 0x00, 0x01, 0x7F, 0x80, 0xFF. The watched window is the dword itself.
+- Observables compared: eax (zero-extended byte) versus retail, the 0x005391AC dword after the call versus retail
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded (tests/golden/weapon/Weapon_GetFireEvent.json).
+- Limitations: Neighbour bytes are sentinels rather than flushed memory values; the offset, not the neighbours, is what the case proves.
+- Notes: The helper token igi_subpiece8(&globalData_005391ac, 2) was rewritten to the guest-memory byte read.
+
+### `Weapon_GetTypeEvent` @ `0x00413B50`
+
+- Source: `src/weapon/Weapon_GetTypeEvent.c`
+- Test: `tests/native/test_Weapon_GetTypeEvent.py::test_Weapon_GetTypeEvent`
+- Oracle provenance: US retail 0x00413B50: movzx eax, byte ptr [0x005391B1]; ret. Byte +1 of the 0x005391B0 dword.
+- Fixture provenance: Five cases place the value in byte +1 with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Neighbours are sentinels.
+- Notes: igi_subpiece8 +1 rewritten to the guest byte read.
+
+### `Weapon_GetUnusedPointsEvent` @ `0x00413B60`
+
+- Source: `src/weapon/Weapon_GetUnusedPointsEvent.c`
+- Test: `tests/native/test_Weapon_GetUnusedPointsEvent.py::test_Weapon_GetUnusedPointsEvent`
+- Oracle provenance: US retail 0x00413B60: movzx eax, byte ptr [0x005391B2]; ret. Byte +2 of the 0x005391B0 dword.
+- Fixture provenance: Five cases place the value in byte +2 with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Neighbours are sentinels.
+- Notes: igi_subpiece8 +2 rewritten to the guest byte read.
+
 ### `Light_Open` @ `0x004DA880`
 
 - Source: `src/light/Light_Open.c`
@@ -4498,7 +5158,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1763 retail-evidenced functions; only the entries
+1. Manually inspect the 1818 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

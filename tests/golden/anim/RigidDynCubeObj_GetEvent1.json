@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_RigidDynCubeObj_GetEvent1-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537596,
+      "bytes": "aa0033cc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f1892c30d210c7b70a5b4d7046ccf6c0a0e40b753eddc8620bf87a5d447ddf45",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5537596,
+      "bytes": "aa0033cc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RigidDynCubeObj_GetEvent1:0",
+    "test_node": "tests/native/test_RigidDynCubeObj_GetEvent1.py::test_RigidDynCubeObj_GetEvent1"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_RigidDynCubeObj_GetEvent1-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537596,
+      "bytes": "aa0133cc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b5e613ba68a13def6f5ddc2078706fb34c7e1ed99ed886ba08e5594600c09845",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5537596,
+      "bytes": "aa0133cc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RigidDynCubeObj_GetEvent1:1",
+    "test_node": "tests/native/test_RigidDynCubeObj_GetEvent1.py::test_RigidDynCubeObj_GetEvent1"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_RigidDynCubeObj_GetEvent1-2",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537596,
+      "bytes": "aa7f33cc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "49e790950b743116e557b62b5f09bc6b2264c5101919ede06474d6c747c2e526",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5537596,
+      "bytes": "aa7f33cc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RigidDynCubeObj_GetEvent1:2",
+    "test_node": "tests/native/test_RigidDynCubeObj_GetEvent1.py::test_RigidDynCubeObj_GetEvent1"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_RigidDynCubeObj_GetEvent1-3",
+   "expected": {
+    "eax": 128,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537596,
+      "bytes": "aa8033cc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1b5156317edaef4f6d575395ff4c6574e8d7db4de381c24e1aab21f6f4764ce3",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5537596,
+      "bytes": "aa8033cc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RigidDynCubeObj_GetEvent1:3",
+    "test_node": "tests/native/test_RigidDynCubeObj_GetEvent1.py::test_RigidDynCubeObj_GetEvent1"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_RigidDynCubeObj_GetEvent1-4",
+   "expected": {
+    "eax": 255,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537596,
+      "bytes": "aaff33cc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c133cc67d2f36de238c387bb8023afc0036aef027390eafdec3d6f5ea67963ba",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5537596,
+      "bytes": "aaff33cc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RigidDynCubeObj_GetEvent1:4",
+    "test_node": "tests/native/test_RigidDynCubeObj_GetEvent1.py::test_RigidDynCubeObj_GetEvent1"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "575e6a39ce8870b52c3b2d65b2266a87e34613a8716a2cd6dd4a749352e2f9bd",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:19:00Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "0543d76082eb572b2748c22e88bdf2d3d45d57da15a09cbbc3932e106ea5cdf5",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@77361f32c"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5002976,
+  "arg_is_ptr": [],
+  "module": "anim",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/anim/RigidDynCubeObj_GetEvent1.c",
+  "symbol": "RigidDynCubeObj_GetEvent1"
+ }
+}
