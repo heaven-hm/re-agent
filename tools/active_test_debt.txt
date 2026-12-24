@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	243
+ceiling_active_untested	242
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -228,7 +228,6 @@ ModelFile_Free	no tests/native/test_ModelFile_Free.py and no evidence record; no
 # object: 5
 DynCube_UpdateSlotCounts	no tests/native/test_DynCube_UpdateSlotCounts.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 MineField_Changed	no tests/native/test_MineField_Changed.py and no evidence record; nothing compares this body against retail
-SectorObject_Create	no tests/native/test_SectorObject_Create.py and no evidence record; nothing compares this body against retail
 SectorObject_Delete	no tests/native/test_SectorObject_Delete.py and no evidence record; nothing compares this body against retail
 SectorObject_SetModel	no tests/native/test_SectorObject_SetModel.py and no evidence record; nothing compares this body against retail
 

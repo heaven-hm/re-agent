@@ -659,5 +659,8 @@ View_Project	0x00470EC0	cdecl	c3 at 0x00470F61 -- `ret` with no immediate, cdecl
 RainObj_IsCameraOutside	0x004F6FE0	cdecl	c3 at 0x004F70A1 -- `ret` with no immediate, cdecl
 Resource_CompareTime	0x004B6490	cdecl	c3 at 0x004B64A2 -- `ret` with no immediate, cdecl (int Resource_CompareTime(const int * intPtr, const int * intPtr2))
 File_CompareTime	0x005098F0	cdecl	c3 at 0x00509900 -- `ret` with no immediate, cdecl (LONG File_CompareTime(const FILETIME * filetime, const FILETIME * filetime2))
+StatusMessageScreen_RemoveLine	0x00485D20	cdecl	c3 at 0x00485DA5 -- bare `ret`, the two arguments are popped by the caller (void StatusMessageScreen_RemoveLine(StatusMessageScreen * statusMessageScreen, int intValue))
+SectorObject_Create	0x004DDF60	cdecl	c3 at 0x004DDFE4 -- bare `ret`, the argument is popped by the caller (void SectorObject_Create(SectorObject * sectorObject))
+TaskEvent_WarnLeaks	0x00401270	cdecl	c3 at 0x00401294 -- bare `ret`, no arguments (void TaskEvent_WarnLeaks(void))
 Anim_GetPosKeyCount	0x004D7020	cdecl	c3 at 0x004D703A -- `ret` with no immediate, cdecl
 PatrolPath_CountCommands	0x004536E0	cdecl	c3 at 0x00453705 -- `ret` with no immediate, cdecl

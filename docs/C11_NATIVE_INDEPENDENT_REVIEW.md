@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 728 |
-| - oracle bucket | 728 |
+| VERIFIED (total) | 731 |
+| - oracle bucket | 731 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 728 |
+| VERIFIED | 731 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8788,6 +8788,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
 - Notes: Activated by the tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` (TaskType_UpdateMasks) and was refused at abi tail-call; the caller was then refused as unsafe-callee-abi.
 
+### `StatusMessageScreen_RemoveLine` @ `0x00485D20`
+
+- Source: `src/menu/StatusMessageScreen_RemoveLine.c`
+- Test: `tests/native/test_StatusMessageScreen_RemoveLine.py::test_StatusMessageScreen_RemoveLine_clears_slot_and_frees_texts`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00485D20: calls StatusMessageScreen_GetMessage(text, index) (slot = *(text+0x20+index*0x102c), message = *slot); when the message is non-zero it writes 0 to message+0x1cc when globalData_00bc2360 is zero (otherwise the dword at globalData_00bc2360+0x68), sets the removed byte at message+0x1d6 to 1 and clears message+0x1d0; then calls TaskRef_Remove(slot), clears text+0x20+index*0x102c and the byte at text+0x40, and calls Text_Free on the three text handles at text+0x30..0x38, zeroing each handle.
+- Fixture provenance: tests/native/test_StatusMessageScreen_RemoveLine.py builds three real Text/Grid objects with tests/fixtures/res_sprite.build_text and links their Mem blocks so the active Text_Free -> Grid_Free -> Mem_Free chain runs for real; it seeds the screen object, the slot pointer, the message block (+0x18 refcount 5, +0x1cc 0xAAAAAAAA, +0x1d0 0xBBBBBBBB), the TaskRef registry count (1) and its map pointer so the balance check takes the equal path, and the current-screen global as 0; the non-active crt_free is faked on both sides.
+- Observables compared: the watched screen, slot and message windows byte for byte versus retail, eax is not compared: the recovered signature is void (ret_mask 0)
+- Side effects: the three Text objects are freed through Text_Free -> Grid_Free -> Mem_Free, emptying the Mem allocator count, the slot's TaskRef count is released and the slot and message cleared
+- Test result: passed at 0dd2a6813: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: eflags is not compared by the differential harness; only slot index 0 is exercised
+- Notes: The body reads the slot pointer and message through the guest memory adapter; the TaskRef registry count and map are seeded so TaskRef_Remove takes its equal-count path.
+
+### `SectorObject_Create` @ `0x004DDF60`
+
+- Source: `src/object/SectorObject_Create.c`
+- Test: `tests/native/test_SectorObject_Create.py::test_SectorObject_Create_initialises_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DDF60: calls RigidDynCubeObj_Init(globalData_00a44344, sectorObj, 0), writes 1.0f at sectorObj+0x70/+0x80/+0x90, zeroes +0x74..+0x94, clears +0x148, fills the sixteen dwords at +0x14c with 0x01010101, sets +0x18c to 1 and calls Pool_Init(sectorObj+0x130, 4, 100, 0).
+- Fixture provenance: tests/native/test_SectorObject_Create.py seeds a 0x200-byte object at 0x00B00000 with a recognisable byte pattern (the bytes (i*7+3)&0xFF); the two heap-pointer words Pool_Init writes at +0x130 are excluded from the compared windows because each side allocates them from its own heap; the retail path's HeapAlloc is stubbed through HEAP_IMPORT_STUBS.
+- Observables compared: the object windows (+0x68..+0xa8, +0x138..+0x150, +0x148..+0x190) byte for byte versus retail, eax is not compared: the recovered signature is void (ret_mask 0)
+- Side effects: the object's rotation block, state words, pool header and the sixteen 0x01010101 words
+- Test result: passed at 0dd2a6813: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: the two pool heap pointers at +0x130..+0x137 come from each side's allocator and are not compared; eflags is not compared by the differential harness
+- Notes: The pool's heap pointers come from each side's own allocator; the deterministic pool header words (used, capacity, stride, element size) are compared.
+
+### `TaskEvent_WarnLeaks` @ `0x00401270`
+
+- Source: `src/qtask/TaskEvent_WarnLeaks.c`
+- Test: `tests/native/test_TaskEvent_WarnLeaks.py::test_TaskEvent_WarnLeaks_reports_a_live_record`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00401270: walks charPtr from 0x0054F932 in steps of 6 while the pointer is below 0x0054FF26, and calls Warning_Show(0x0053618C) for every record whose first byte is non-zero; nothing is written.
+- Fixture provenance: tests/native/test_TaskEvent_WarnLeaks.py seeds the whole 6-byte-stride record table (0x0054F932..0x0054FF26) zeroed for the quiet case and with one live record (byte at table+6*7) for the leak case, with the warning handler global at 0x00936274 zeroed on both sides.
+- Observables compared: the whole record table byte for byte versus retail in both cases, eax is not compared: the recovered signature is void (ret_mask 0)
+- Side effects: none: the body reads guest memory only, and the warning handler is zeroed so Warning_Show writes nothing
+- Test result: passed at 0dd2a6813: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: eflags is not compared by the differential harness; the warning handler pointer is zero, so the call is not observed by a faked callee
+- Notes: The loop bound is the record table end 0x0054FF26 in steps of 6; the fixture drives both the quiet and the live-record path.
+
 ### `Anim_GetPosKeyCount` @ `0x004D7020`
 
 - Source: `src/anim/Anim_GetPosKeyCount.c`
@@ -8914,7 +8950,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2131 retail-evidenced functions; only the entries
+1. Manually inspect the 2134 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
