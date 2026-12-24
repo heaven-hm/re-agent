@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 761 |
-| - oracle bucket | 761 |
+| VERIFIED (total) | 765 |
+| - oracle bucket | 765 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 761 |
+| VERIFIED | 765 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9208,6 +9208,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher.
 - Notes: The body translates plane+0x834 and the task pointer explicitly through igi_ptr.
 
+### `Vehicle_ResetControls` @ `0x004F4600`
+
+- Source: `src/vehicle/Vehicle_ResetControls.c`
+- Test: `tests/native/test_Vehicle_ResetControls.py::test_Vehicle_ResetControls_clears_the_control_block`
+- Oracle provenance: The handler zeroes the eight dwords at vehicle+0x720..0x73c and the byte at vehicle+0x744. 004f4600 mov eax, dword ptr [esp + 4]; 004f4604 xor ecx, ecx; 004f4606 mov dword ptr [eax + 0x724], ecx; 004f460c mov dword ptr [eax + 0x728], ecx; 004f4612 mov dword ptr [eax + 0x72c], ecx; 004f4618 mov dword ptr [eax + 0x720], ecx; 004f461e mov dword ptr [eax + 0x734], ecx; 004f4624 mov dword ptr [eax + 0x738], ecx; 004f462a mov dword ptr [eax + 0x73c], ecx; 004f4630 mov dword ptr [eax + 0x730], ecx; 004f4636 mov byte ptr [eax + 0x744], cl; 004f463c ret
+- Fixture provenance: tests/native/test_Vehicle_ResetControls.py pre-fills a 0x750-byte vehicle block at 0x00B14000 with 0xA5, calls with the block address, and asserts the eight cleared dwords, the cleared byte at +0x744 and untouched neighbours.
+- Observables compared: the written block versus retail, the neighbouring bytes versus retail
+- Side effects: no calls; the only writes are inside the seeded block
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with a single seeded block.
+- Notes: 
+
+### `WeaponConfig_Clear` @ `0x00407BB0`
+
+- Source: `src/weapon/WeaponConfig_Clear.c`
+- Test: `tests/native/test_WeaponConfig_Clear.py::test_WeaponConfig_Clear_clears_the_entries_and_sets_the_sentinel`
+- Oracle provenance: The handler clears 0x1ba dwords from weaponConfig+0x20, sets the byte at weaponConfig+0x6fc to 1 and writes 0xffffffff over the first cleared dword. 00407bb0 push esi; 00407bb1 mov esi, dword ptr [esp + 8]; 00407bb5 push edi; 00407bb6 mov ecx, 0x1ba; 00407bbb lea edx, [esi + 0x20]; 00407bbe xor eax, eax; 00407bc0 mov edi, edx; 00407bc2 rep stosd dword ptr es:[edi], eax; 00407bc4 mov byte ptr [esi + 0x6fc], 1; 00407bcb pop edi; 00407bcc mov dword ptr [edx], 0xffffffff; 00407bd2 pop esi; 00407bd3 ret
+- Fixture provenance: tests/native/test_WeaponConfig_Clear.py pre-fills a 0x720-byte config block at 0x00B15000 with 0xA5 plus a guard word below it, calls with the block address, and asserts the 0x1ba cleared entries (skipping the dword overlapped by the byte at +0x6fc), the byte at +0x6fc and the 0xffffffff sentinel at +0x20.
+- Observables compared: the written block versus retail, the neighbouring bytes versus retail
+- Side effects: no calls; the only writes are inside the seeded block
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with a single seeded block.
+- Notes: 
+
+### `Texture_SetColorParams` @ `0x004B2720`
+
+- Source: `src/render/Texture_SetColorParams.c`
+- Test: `tests/native/test_Texture_SetColorParams.py::test_Texture_SetColorParams_copies_seven_words`
+- Oracle provenance: The handler copies seven dwords from the argument into the fixed block at 0x00943B20. 004b2720 push esi; 004b2721 mov esi, dword ptr [esp + 8]; 004b2725 push edi; 004b2726 mov ecx, 7; 004b272b mov edi, 0x943b20; 004b2730 rep movsd dword ptr es:[edi], dword ptr [esi]; 004b2732 pop edi; 004b2733 pop esi; 004b2734 ret
+- Fixture provenance: tests/native/test_Texture_SetColorParams.py seeds seven distinct dwords at 0x00B16000 and a 0x20-byte destination block at 0x00943B20 pre-filled with 0xA5, and asserts the seven copied words and the untouched word above them.
+- Observables compared: the written block versus retail, the neighbouring bytes versus retail
+- Side effects: no calls; the only writes are inside the seeded block
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with a single seeded block.
+- Notes: 
+
+### `PolyList_SetPos` @ `0x0049A430`
+
+- Source: `src/render/PolyList_SetPos.c`
+- Test: `tests/native/test_PolyList_SetPos.py::test_PolyList_SetPos_copies_six_words`
+- Oracle provenance: The handler copies six dwords from the position argument into polyList+0x20. 0049a430 mov eax, dword ptr [esp + 4]; 0049a434 push esi; 0049a435 mov esi, dword ptr [esp + 0xc]; 0049a439 push edi; 0049a43a lea edi, [eax + 0x20]; 0049a43d mov ecx, 6; 0049a442 rep movsd dword ptr es:[edi], dword ptr [esi]; 0049a444 pop edi; 0049a445 pop esi; 0049a446 ret
+- Fixture provenance: tests/native/test_PolyList_SetPos.py seeds six distinct dwords at 0x00B17100 and a 0x50-byte list block at 0x00B17000 pre-filled with 0xA5, and asserts the copied words at list+0x20 and the untouched header and tail.
+- Observables compared: the written block versus retail, the neighbouring bytes versus retail
+- Side effects: no calls; the only writes are inside the seeded block
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with a single seeded block.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9310,7 +9358,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2164 retail-evidenced functions; only the entries
+1. Manually inspect the 2168 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
