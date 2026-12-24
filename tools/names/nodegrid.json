@@ -1,0 +1,28 @@
+{
+ "module": "nodegrid",
+ "functions": {
+  "NodeGrid_Stamp": {
+   "address": "00452B80",
+   "parameters": [
+    {
+     "index": 1,
+     "original": "intValue",
+     "type": "int",
+     "name": "offset_x"
+    },
+    {
+     "index": 2,
+     "original": "intValue4",
+     "type": "int",
+     "name": "offset_y"
+    },
+    {
+     "index": 3,
+     "original": "character",
+     "type": "char",
+     "name": "add_value"
+    }
+   ]
+  }
+ }
+}
