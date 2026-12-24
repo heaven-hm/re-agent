@@ -4843,6 +4843,186 @@
    "accepted": true,
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
    "reviewed_at": "2026-12-24"
+  },
+  "AIGraph_GetEvent": {
+   "test_node": "tests/native/test_AIGraph_GetEvent.py::test_AIGraph_GetEvent_returns_the_stored_slot",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005096A0: `mov al, byte [0x0054E83E]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0054E83E], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "fixture_provenance": "tests/native/test_AIGraph_GetEvent.py seeds the byte at 0x0054E83E with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+   "observables": [
+    "eax (the stored slot) against retail",
+    "the byte at 0x0054E83E after the call against retail"
+   ],
+   "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+   "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+   "limitations": [
+    "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "ComputerObject_GetEvent0": {
+   "test_node": "tests/native/test_ComputerObject_GetEvent0.py::test_ComputerObject_GetEvent0_returns_the_stored_slot",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467D90: `mov al, byte [0x0053F582]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F582], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "fixture_provenance": "tests/native/test_ComputerObject_GetEvent0.py seeds the byte at 0x0053F582 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+   "observables": [
+    "eax (the stored slot) against retail",
+    "the byte at 0x0053F582 after the call against retail"
+   ],
+   "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+   "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+   "limitations": [
+    "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "ComputerObject_GetEvent1": {
+   "test_node": "tests/native/test_ComputerObject_GetEvent1.py::test_ComputerObject_GetEvent1_returns_the_stored_slot",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467DB0: `mov al, byte [0x0053F583]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F583], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "fixture_provenance": "tests/native/test_ComputerObject_GetEvent1.py seeds the byte at 0x0053F583 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+   "observables": [
+    "eax (the stored slot) against retail",
+    "the byte at 0x0053F583 after the call against retail"
+   ],
+   "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+   "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+   "limitations": [
+    "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "ComputerObject_GetEvent2": {
+   "test_node": "tests/native/test_ComputerObject_GetEvent2.py::test_ComputerObject_GetEvent2_returns_the_stored_slot",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467DD0: `mov al, byte [0x0053F584]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F584], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "fixture_provenance": "tests/native/test_ComputerObject_GetEvent2.py seeds the byte at 0x0053F584 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+   "observables": [
+    "eax (the stored slot) against retail",
+    "the byte at 0x0053F584 after the call against retail"
+   ],
+   "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+   "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+   "limitations": [
+    "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "HumanAI_GetDoorSlot": {
+   "test_node": "tests/native/test_HumanAI_GetDoorSlot.py::test_HumanAI_GetDoorSlot_returns_the_stored_slot",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450CA0: `mov al, byte [0x0053C923]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C923], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "fixture_provenance": "tests/native/test_HumanAI_GetDoorSlot.py seeds the byte at 0x0053C923 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+   "observables": [
+    "eax (the stored slot) against retail",
+    "the byte at 0x0053C923 after the call against retail"
+   ],
+   "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+   "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+   "limitations": [
+    "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "HumanAI_GetEvent3Slot": {
+   "test_node": "tests/native/test_HumanAI_GetEvent3Slot.py::test_HumanAI_GetEvent3Slot_returns_the_stored_slot",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450CC0: `mov al, byte [0x0053C924]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C924], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "fixture_provenance": "tests/native/test_HumanAI_GetEvent3Slot.py seeds the byte at 0x0053C924 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+   "observables": [
+    "eax (the stored slot) against retail",
+    "the byte at 0x0053C924 after the call against retail"
+   ],
+   "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+   "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+   "limitations": [
+    "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "HumanAI_GetEventSlot": {
+   "test_node": "tests/native/test_HumanAI_GetEventSlot.py::test_HumanAI_GetEventSlot_returns_the_stored_slot",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450C80: `mov al, byte [0x0053C922]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C922], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "fixture_provenance": "tests/native/test_HumanAI_GetEventSlot.py seeds the byte at 0x0053C922 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+   "observables": [
+    "eax (the stored slot) against retail",
+    "the byte at 0x0053C922 after the call against retail"
+   ],
+   "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+   "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+   "limitations": [
+    "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Human_GetEvent0": {
+   "test_node": "tests/native/test_Human_GetEvent0.py::test_Human_GetEvent0_returns_the_stored_slot",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00460BF0: `mov al, byte [0x0053F314]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F314], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "fixture_provenance": "tests/native/test_Human_GetEvent0.py seeds the byte at 0x0053F314 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+   "observables": [
+    "eax (the stored slot) against retail",
+    "the byte at 0x0053F314 after the call against retail"
+   ],
+   "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+   "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+   "limitations": [
+    "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Human_GetEvent1": {
+   "test_node": "tests/native/test_Human_GetEvent1.py::test_Human_GetEvent1_returns_the_stored_slot",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00460C10: `mov al, byte [0x0053F315]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F315], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+   "fixture_provenance": "tests/native/test_Human_GetEvent1.py seeds the byte at 0x0053F315 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+   "observables": [
+    "eax (the stored slot) against retail",
+    "the byte at 0x0053F315 after the call against retail"
+   ],
+   "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+   "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+   "limitations": [
+    "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
   }
  }
 }

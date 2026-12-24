@@ -147,3 +147,12 @@ TextBox_Shutdown	0x0041B260	cdecl	c3 at 0x0041B284 -- bare `ret`, the void(void)
 ToggleBox_Shutdown	0x0041E660	cdecl	c3 at 0x0041E684 -- bare `ret`, the void(void) body pops nothing; ToggleBox_Shutdown
 AppContext_SetCountry	0x0048F300	cdecl	c3 at 0x0048F328 -- plain ret, no immediate: the caller pops the single argument
 StatusScreen_GetActionSprites	0x004871B0	cdecl	c3 at 0x004871B5 -- `ret` with no immediate, caller pops the arguments
+AIGraph_GetEvent	0x005096A0	cdecl	c3 at 0x005096B8 -- `ret` with no immediate, caller pops the arguments
+ComputerObject_GetEvent0	0x00467D90	cdecl	c3 at 0x00467DB0 -- `ret` with no immediate, caller pops the arguments
+ComputerObject_GetEvent1	0x00467DB0	cdecl	c3 at 0x00467DD0 -- `ret` with no immediate, caller pops the arguments
+ComputerObject_GetEvent2	0x00467DD0	cdecl	c3 at 0x00467DF0 -- `ret` with no immediate, caller pops the arguments
+HumanAI_GetDoorSlot	0x00450CA0	cdecl	c3 at 0x00450CB8 -- `ret` with no immediate, caller pops the arguments
+HumanAI_GetEvent3Slot	0x00450CC0	cdecl	c3 at 0x00450CD8 -- `ret` with no immediate, caller pops the arguments
+HumanAI_GetEventSlot	0x00450C80	cdecl	c3 at 0x00450C98 -- `ret` with no immediate, caller pops the arguments
+Human_GetEvent0	0x00460BF0	cdecl	c3 at 0x00460C08 -- `ret` with no immediate, caller pops the arguments
+Human_GetEvent1	0x00460C10	cdecl	c3 at 0x00460C28 -- `ret` with no immediate, caller pops the arguments

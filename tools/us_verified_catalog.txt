@@ -76,3 +76,12 @@
 0x00452B80 NodeGrid_Stamp src/nodegrid/NodeGrid_Stamp.c
 0x004512A0 AITarget_Remove src/ai/AITarget_Remove.c
 0x004871B0 StatusScreen_GetActionSprites src/menu/StatusScreen_GetActionSprites.c
+0x005096A0 AIGraph_GetEvent src/ai/AIGraph_GetEvent.c
+0x00467D90 ComputerObject_GetEvent0 src/menu/ComputerObject_GetEvent0.c
+0x00467DB0 ComputerObject_GetEvent1 src/menu/ComputerObject_GetEvent1.c
+0x00467DD0 ComputerObject_GetEvent2 src/menu/ComputerObject_GetEvent2.c
+0x00450CA0 HumanAI_GetDoorSlot src/human/HumanAI_GetDoorSlot.c
+0x00450CC0 HumanAI_GetEvent3Slot src/human/HumanAI_GetEvent3Slot.c
+0x00450C80 HumanAI_GetEventSlot src/human/HumanAI_GetEventSlot.c
+0x00460BF0 Human_GetEvent0 src/human/Human_GetEvent0.c
+0x00460C10 Human_GetEvent1 src/human/Human_GetEvent1.c
