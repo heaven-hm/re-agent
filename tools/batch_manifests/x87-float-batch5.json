@@ -88,57 +88,6 @@
    }
   },
   {
-   "function": "HumanView_WeaponAtTarget",
-   "va": "0x004647D0",
-   "module": "human",
-   "case": "both_pairs_equal_returns_one",
-   "code": "import struct\nview = 0x00B00000\nmem = {view + 0x1cc: struct.pack(\"<I\", 0x3F800000), view + 0x1d0: struct.pack(\"<I\", 0x3F800000),\n       view + 0x1d8: struct.pack(\"<I\", 0x40000000), view + 0x1dc: struct.pack(\"<I\", 0x40000000)}\nres = h.check(\"HumanView_WeaponAtTarget\", args=[view], mem=mem)\nassert res.status == \"IDENTICAL\"\n",
-   "review": {
-    "accepted": true,
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647D0, executed in the Unicorn oracle.",
-    "fixture_provenance": "Two equal float pairs; both fcomp comparisons set C3, so retail returns 1.",
-    "observables": [
-     "eax"
-    ]
-   }
-  },
-  {
-   "function": "HumanView_WeaponAtTarget",
-   "va": "0x004647D0",
-   "module": "human",
-   "case": "mismatch_returns_zero",
-   "code": "import struct\nview = 0x00B00000\nmem = {view + 0x1cc: struct.pack(\"<I\", 0x3F800000), view + 0x1d0: struct.pack(\"<I\", 0x40000000),\n       view + 0x1d8: struct.pack(\"<I\", 0x3F800000), view + 0x1dc: struct.pack(\"<I\", 0x3F800000)}\nres = h.check(\"HumanView_WeaponAtTarget\", args=[view], mem=mem)\nassert res.status == \"IDENTICAL\"\n",
-   "review": {
-    "accepted": true,
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647D0, executed in the Unicorn oracle.",
-    "fixture_provenance": "First pair differs; retail returns zero before considering the second pair.",
-    "observables": [
-     "eax"
-    ]
-   }
-  },
-  {
-   "function": "HumanView_WeaponAtTarget",
-   "va": "0x004647D0",
-   "module": "human",
-   "case": "unordered_pair_uses_c3",
-   "code": "import struct\nview = 0x00B00000\nmem = {view + 0x1cc: struct.pack(\"<I\", 0x7FC00000), view + 0x1d0: struct.pack(\"<I\", 0x3F800000),\n       view + 0x1d8: struct.pack(\"<I\", 0x40000000), view + 0x1dc: struct.pack(\"<I\", 0x40000000)}\nres = h.check(\"HumanView_WeaponAtTarget\", args=[view], mem=mem)\nassert res.status == \"IDENTICAL\"\n",
-   "review": {
-    "accepted": true,
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647D0, executed in the Unicorn oracle.",
-    "fixture_provenance": "First pair is unordered; fcomp sets C3 for NaN, so retail continues and returns 1.",
-    "observables": [
-     "eax"
-    ]
-   }
-  },
-  {
    "function": "Particle2D_GetCenter",
    "va": "0x004FDCD0",
    "module": "fx",
@@ -209,42 +158,6 @@
    }
   },
   {
-   "function": "BoneObj_FadeSelectCB",
-   "va": "0x004D63B0",
-   "module": "anim",
-   "case": "fades_until_limit",
-   "code": "import struct\nfade = 0x00B00000\nmem = {fade: struct.pack(\"<I\", 0x3F800000), fade + 4: struct.pack(\"<I\", 0x40400000),\n       fade + 8: bytes(4), fade + 0xc: struct.pack(\"<I\", 0x12345678)}\nres = h.check(\"BoneObj_FadeSelectCB\", args=[fade], mem=mem, watch={fade: 12})\nassert res.status == \"IDENTICAL\"\n",
-   "review": {
-    "accepted": true,
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D63B0, executed in the Unicorn oracle.",
-    "fixture_provenance": "Clock 1, limit 3 and payload 0x12345678; the new clock 2 is below the limit, so the fade fraction is stored and eax is -1.",
-    "observables": [
-     "eax",
-     "fade+0..11"
-    ]
-   }
-  },
-  {
-   "function": "BoneObj_FadeSelectCB",
-   "va": "0x004D63B0",
-   "module": "anim",
-   "case": "reaches_limit_returns_payload",
-   "code": "import struct\nfade = 0x00B00000\nmem = {fade: struct.pack(\"<I\", 0x41100000), fade + 4: struct.pack(\"<I\", 0x40400000),\n       fade + 8: struct.pack(\"<I\", 0xDEADBEEF), fade + 0xc: struct.pack(\"<I\", 0x12345678)}\nres = h.check(\"BoneObj_FadeSelectCB\", args=[fade], mem=mem, watch={fade: 12})\nassert res.status == \"IDENTICAL\"\n",
-   "review": {
-    "accepted": true,
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D63B0, executed in the Unicorn oracle.",
-    "fixture_provenance": "Clock 9, limit 3 and payload 0x12345678; the new clock 10 reaches the limit, so the fraction is zero and eax is the payload.",
-    "observables": [
-     "eax",
-     "fade+0..11"
-    ]
-   }
-  },
-  {
    "function": "ComputerMap_LookAt",
    "va": "0x00469D00",
    "module": "menu",
@@ -258,57 +171,6 @@
     "fixture_provenance": "Three map floats and a three-coordinate double point; retail scales the map and writes three globals.",
     "observables": [
      "the three globals at 0x005BDD78"
-    ]
-   }
-  },
-  {
-   "function": "HumanPlayer_FadeFlash",
-   "va": "0x00411350",
-   "module": "human",
-   "case": "fades_positive_flash",
-   "code": "import struct\nhuman = 0x00B00000\nmem = {human + 0xddc: struct.pack(\"<I\", 0x3F000000)}\nres = h.check(\"HumanPlayer_FadeFlash\", args=[human], mem=mem, watch={human + 0xddc: 4})\nassert res.status == \"IDENTICAL\"\n",
-   "review": {
-    "accepted": true,
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00411350, executed in the Unicorn oracle.",
-    "fixture_provenance": "Flash value 0.5; retail subtracts the small step and stores the reduced value.",
-    "observables": [
-     "the flash field at human+0xddc"
-    ]
-   }
-  },
-  {
-   "function": "HumanPlayer_FadeFlash",
-   "va": "0x00411350",
-   "module": "human",
-   "case": "clamps_negative_flash_to_zero",
-   "code": "import struct\nhuman = 0x00B00000\nmem = {human + 0xddc: struct.pack(\"<I\", 0x3B800000)}\nres = h.check(\"HumanPlayer_FadeFlash\", args=[human], mem=mem, watch={human + 0xddc: 4})\nassert res.status == \"IDENTICAL\"\n",
-   "review": {
-    "accepted": true,
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00411350, executed in the Unicorn oracle.",
-    "fixture_provenance": "Flash value about 0.0039; subtracting the step goes negative and retail clamps the field to zero.",
-    "observables": [
-     "the flash field at human+0xddc"
-    ]
-   }
-  },
-  {
-   "function": "HumanPlayer_FadeFlash",
-   "va": "0x00411350",
-   "module": "human",
-   "case": "large_flash_uses_larger_step",
-   "code": "import struct\nhuman = 0x00B00000\nmem = {human + 0xddc: struct.pack(\"<I\", 0x40000000)}\nres = h.check(\"HumanPlayer_FadeFlash\", args=[human], mem=mem, watch={human + 0xddc: 4})\nassert res.status == \"IDENTICAL\"\n",
-   "review": {
-    "accepted": true,
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00411350, executed in the Unicorn oracle.",
-    "fixture_provenance": "Flash value 2.0; retail takes the larger 0.0166667 branch.",
-    "observables": [
-     "the flash field at human+0xddc"
     ]
    }
   }

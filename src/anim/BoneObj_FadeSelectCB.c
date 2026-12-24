@@ -18,16 +18,15 @@
 int BoneObj_FadeSelectCB(Fade * fade)
 {
   rt_native_method_enter(0x004D63B0u, "BoneObj_FadeSelectCB", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(fade)));
-  uint8_t * entry = (uint8_t *)igi_ptr((uintptr_t)fade);
-  __typeof__(1.0) step = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((entry))))) + 1.0;
-  __typeof__(1.0) limit = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((entry + 4)))));
+  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(fade));
 
-  *((uint32_t *)igi_ptr((uintptr_t)((entry)))) = igi_float_bits(step);
-  if (!igi_nan_cmp(step) && !igi_nan_cmp(limit) && !(step < limit)) {
-    *((uint32_t *)igi_ptr((uintptr_t)((entry + 8)))) = 0;
-    return *((int32_t *)igi_ptr((uintptr_t)((entry + 0xc))));
+  uint32_t floatValue1 = igi_float_bits(igi_bits_float(filePtr[0]) + igi_bits_float(0x3f800000u));
+  filePtr[0] = floatValue1;
+  if (igi_bits_float(filePtr[1]) <= igi_bits_float(floatValue1)) {
+    filePtr[2] = 0;
+    return (int)(filePtr[3]);
   }
-  *((uint32_t *)igi_ptr((uintptr_t)((entry + 8)))) = igi_float_bits(1.0 - step / limit);
+  filePtr[2] = igi_float_bits(igi_bits_float(0x3f800000u) - igi_bits_float(floatValue1) / igi_bits_float(filePtr[1]));
   return -1;
 
 }

@@ -18,12 +18,16 @@
 char HumanView_WeaponAtTarget(HumanView * humanView)
 {
   rt_native_method_enter(0x004647D0u, "HumanView_WeaponAtTarget", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanView)));
-  uint32_t * view = (uint32_t *)igi_ptr((uintptr_t)humanView);
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanView)))));
+  uint32_t firstBits = *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x1cc))));
+  uint32_t secondBits = *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x1d0))));
 
-  if (!igi_x87_equal(igi_bits_float(view[0x1cc / 4]), igi_bits_float(view[0x1d0 / 4]))) {
+  if (!igi_x87_equal(igi_bits_float(firstBits), igi_bits_float(secondBits))) {
     return 0;
   }
-  if (!igi_x87_equal(igi_bits_float(view[0x1d8 / 4]), igi_bits_float(view[0x1dc / 4]))) {
+  firstBits = *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x1d8))));
+  secondBits = *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x1dc))));
+  if (!igi_x87_equal(igi_bits_float(firstBits), igi_bits_float(secondBits))) {
     return 0;
   }
   return 1;
