@@ -2,9 +2,9 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "a892c359ed72a61708629213d871821a18fd6ae2",
+  "head": "956668e0199100b2325f33ff591716d64cb99bce",
   "branch": "swarm2700/indirect-call-batch11",
-  "describe": "a892c359e Activate MagicObj_RunHandler, Dynamic_Run, Level_Run, SubLevel_Run and Controller_Update",
+  "describe": "956668e01 Record golden vectors and review evidence for batch 11",
   "base": "215ce5a151073238d848bb39a4b36ac1e0241621",
   "develop": "92f2ab3519d61695f6998b117904abe914b26a8c"
  },
@@ -17,16 +17,16 @@
  },
  "scope": {
   "active_natives": 2399,
-  "manifest_entries": 291,
-  "manifest_unique_names": 291,
-  "manifest_unique_addresses": 291,
+  "manifest_entries": 295,
+  "manifest_unique_names": 295,
+  "manifest_unique_addresses": 295,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2392,
+  "native_test_files": 2399,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2550,
-  "test_modules_reaching_oracle": 2367
+  "test_modules_total": 2557,
+  "test_modules_reaching_oracle": 2374
  },
  "suite": null,
  "verified_manifest": {
@@ -3231,10 +3231,54 @@
     "retail_oracle_test": "tests/native/test_Vec3d_Normalize.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
+   },
+   {
+    "name": "TransContext_SetUnk5C",
+    "addr": "0x00497E60",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/render/TransContext_SetUnk5C.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_TransContext_SetUnk5C.py",
+    "retail_oracle_test": "tests/native/test_TransContext_SetUnk5C.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "LineFilter_SetLevel",
+    "addr": "0x004A4FF0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/misc/LineFilter_SetLevel.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_LineFilter_SetLevel.py",
+    "retail_oracle_test": "tests/native/test_LineFilter_SetLevel.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "BoneObj_SetFrameRate",
+    "addr": "0x004D2D30",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/anim/BoneObj_SetFrameRate.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_BoneObj_SetFrameRate.py",
+    "retail_oracle_test": "tests/native/test_BoneObj_SetFrameRate.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Vec3_RayPlane",
+    "addr": "0x004B2C70",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/core/Vec3_RayPlane.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Vec3_RayPlane.py",
+    "retail_oracle_test": "tests/native/test_Vec3_RayPlane.py",
+    "ledger_status": null,
+    "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 291,
-  "with_dedicated_file": 287,
+  "with_retail_oracle_test": 295,
+  "with_dedicated_file": 291,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -3526,7 +3570,11 @@
    "RainObj_IsCameraOutside",
    "Vec2_Normalize",
    "Vec2d_Normalize",
-   "Vec3d_Normalize"
+   "Vec3d_Normalize",
+   "TransContext_SetUnk5C",
+   "LineFilter_SetLevel",
+   "BoneObj_SetFrameRate",
+   "Vec3_RayPlane"
   ]
  },
  "targets": {

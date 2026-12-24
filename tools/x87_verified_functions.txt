@@ -88,3 +88,8 @@
 0x004B2900 Vec2_Normalize src/core/Vec2_Normalize.c  # x87: fdivr m64, fmul, fstp m32
 0x004B29A0 Vec2d_Normalize src/core/Vec2d_Normalize.c  # x87: fdivr m64, fmull, fstpl
 0x004B3100 Vec3d_Normalize src/core/Vec3d_Normalize.c  # x87: fdivr m64, fmull, fstpl
+# --- x87 batch 9 (2026-12-25) ---
+0x00497E60 TransContext_SetUnk5C src/render/TransContext_SetUnk5C.c  # x87: fld m32, fstp m32
+0x004A4FF0 LineFilter_SetLevel src/misc/LineFilter_SetLevel.c  # x87: fld m32, fstp m32
+0x004D2D30 BoneObj_SetFrameRate src/anim/BoneObj_SetFrameRate.c  # x87: fld m32, fdiv m32, fstp m32
+0x004B2C70 Vec3_RayPlane src/core/Vec3_RayPlane.c  # x87: fld m32, fmul, faddp, fdivr, fsub, fstp
