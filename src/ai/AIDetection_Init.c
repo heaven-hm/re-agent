@@ -17,21 +17,18 @@
 
 void AIDetection_Init(void)
 {
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x00489560u, "AIDetection_Init", 0u);
+  int32_t slot_index;
 
   _globalData_005c8b0c = 0;
   _globalData_005c8b10 = 0;
   _globalData_005c8b14 = 0;
   globalData_005c8ac0 = QTaskList_New((int)(0xc0));
-  uintPtr2 = (uint32_t *)&globalData_005c8ac4;
-  for (intValue1 = 0x10; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = 0x1810181;
-    uintPtr2 = uintPtr2 + 1;
+  for (slot_index = 0; slot_index != 0x10; slot_index = slot_index + 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)(0x005c8ac4u + (uint32_t)slot_index * 4u))) = 0x1810181;
   }
   globalData_0054127c = TaskEvent_Alloc(0);
   globalData_0054127d = TaskEvent_Alloc(0);
   globalData_0054127e = TaskEvent_Alloc(0);
   return;
-
 }

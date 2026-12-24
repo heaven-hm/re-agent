@@ -17,16 +17,19 @@
 
 void Door_FindNearest(Door * door, NearQuery * nearQuery)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(door));
-  int32_t quat = (int32_t)igi_guest_addr((const void *)(nearQuery));
-  long double floatValue1;
-
-  floatValue1 = (long double)Vec3d_DistanceSq(quat,data + 0x20);
-  if ((0.0 <= *(double *)(quat + 0x18)) && ((long double)*(double *)(quat + 0x18) <= floatValue1)) {
-    return;
-  }
-  *(double *)(quat + 0x18) = (double)floatValue1;
-  *(int32_t *)(quat + 0x20) = data;
+  rt_native_method_enter(0x00446470u, "Door_FindNearest", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(door)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(nearQuery)));
+  uint8_t * door_data = (uint8_t *)igi_ptr((uintptr_t)door);
+  uint8_t * query = (uint8_t *)igi_ptr((uintptr_t)nearQuery);
+  __typeof__(0.0L) dx = (__typeof__(0.0L))*(__typeof__(1.0) *)igi_ptr((uintptr_t)query) -
+      (__typeof__(0.0L))*(__typeof__(1.0) *)igi_ptr((uintptr_t)(door_data + 0x20));
+  __typeof__(0.0L) dy = (__typeof__(0.0L))*(__typeof__(1.0) *)igi_ptr((uintptr_t)(query + 8)) -
+      (__typeof__(0.0L))*(__typeof__(1.0) *)igi_ptr((uintptr_t)(door_data + 0x28));
+  __typeof__(0.0L) dz = (__typeof__(0.0L))*(__typeof__(1.0) *)igi_ptr((uintptr_t)(query + 16)) -
+      (__typeof__(0.0L))*(__typeof__(1.0) *)igi_ptr((uintptr_t)(door_data + 0x30));
+  __typeof__(0.0L) distance = dx * dx + dy * dy + dz * dz;
+  __typeof__(1.0) stored = *(__typeof__(1.0) *)igi_ptr((uintptr_t)(query + 0x18));
+  if (0.0 <= stored && (__typeof__(0.0L))stored <= distance) return;
+  *(__typeof__(1.0) *)igi_ptr((uintptr_t)(query + 0x18)) = (__typeof__(1.0))distance;
+  *(uint32_t *)igi_ptr((uintptr_t)(query + 0x20)) = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(door))));
   return;
-
 }

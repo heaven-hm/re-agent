@@ -17,16 +17,12 @@
 
 void Texture_SetColorParams(const float * floatPtr)
 {
-  uint32_t * param = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x004B2720u, "Texture_SetColorParams", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)));
+  uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
+  int32_t word_index;
 
-  uintPtr2 = &globalData_00943b20;
-  for (intValue1 = 7; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = *param;
-    param = param + 1;
-    uintPtr2 = uintPtr2 + 1;
+  for (word_index = 0; word_index != 7; word_index = word_index + 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)(0x00943B20u + (uint32_t)word_index * 4u))) = source[word_index];
   }
   return;
-
 }
