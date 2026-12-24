@@ -17,18 +17,23 @@
 
 void PolyList_SetStagesCB(void)
 {
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0x11,2);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0x10,2);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0xc,1);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0x12,2);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0xb,0);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,4,3);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,5,2);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,6,0);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,1,4);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,2,2);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,3,0);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,1,1,1);
+  rt_native_method_enter(0x0049A5E0u, "PolyList_SetStagesCB", 0u);
+  uint32_t object = globalData_005ca114;
+  uint32_t vtable = *(uint32_t *)igi_ptr((uintptr_t)object);
+  GuestCodePointer handler = igi_guest_code_pointer(vtable + 0x94u);
+  uint32_t arguments[4] = { object, 0, 0x11, 2 };
+  (void)igi_call_guest(handler, 4u, arguments);
+  arguments[2] = 0x10; arguments[3] = 2; (void)igi_call_guest(handler, 4u, arguments);
+  arguments[2] = 0xc;  arguments[3] = 1; (void)igi_call_guest(handler, 4u, arguments);
+  arguments[2] = 0x12; arguments[3] = 2; (void)igi_call_guest(handler, 4u, arguments);
+  arguments[2] = 0xb;  arguments[3] = 0; (void)igi_call_guest(handler, 4u, arguments);
+  arguments[2] = 4;    arguments[3] = 3; (void)igi_call_guest(handler, 4u, arguments);
+  arguments[2] = 5;    arguments[3] = 2; (void)igi_call_guest(handler, 4u, arguments);
+  arguments[2] = 6;    arguments[3] = 0; (void)igi_call_guest(handler, 4u, arguments);
+  arguments[2] = 1;    arguments[3] = 4; (void)igi_call_guest(handler, 4u, arguments);
+  arguments[2] = 2;    arguments[3] = 2; (void)igi_call_guest(handler, 4u, arguments);
+  arguments[2] = 3;    arguments[3] = 0; (void)igi_call_guest(handler, 4u, arguments);
+  arguments[1] = 1;    arguments[2] = 1; arguments[3] = 1;
+  (void)igi_call_guest(handler, 4u, arguments);
   return;
-
 }
