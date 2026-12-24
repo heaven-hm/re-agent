@@ -254,3 +254,42 @@ HeightMap_Shutdown	0x00507D40	cdecl	c3 at 0x00507D5B -- bare `ret`, the void(voi
 StationaryGun_Close	0x004752E0	cdecl	c3 at 0x004752FB -- bare `ret`, the void(void) body pops nothing; StationaryGun_Close
 Switch_Close	0x00445DC0	cdecl	c3 at 0x00445DDB -- bare `ret`, the void(void) body pops nothing; Switch_Close
 TerrainLightMap_Shutdown	0x004F8FB0	cdecl	c3 at 0x004F8FCB -- bare `ret`, the void(void) body pops nothing; TerrainLightMap_Shutdown
+AIFunction_SetAlarmAccess	0x0044E330	cdecl	c3 at 0x0044E386 -- plain ret, caller cleans the three arguments
+AIFunction_SetAlarmControlID	0x0044E2D0	cdecl	c3 at 0x0044E326 -- plain ret, caller cleans the three arguments
+AIFunction_SetAlarmTriggerID	0x0044E270	cdecl	c3 at 0x0044E2C6 -- plain ret, caller cleans the three arguments
+AIFunction_SetDeathAnimation	0x0044E210	cdecl	c3 at 0x0044E266 -- plain ret, caller cleans the three arguments
+AIFunction_SetEventPriority	0x0044E0C0	cdecl	c3 at 0x0044E143 -- plain ret, caller cleans the three arguments
+AIFunction_SetGunnerID	0x0044E390	cdecl	c3 at 0x0044E3E6 -- plain ret, caller cleans the three arguments
+AIFunction_SetInstantDeath	0x0044E1B0	cdecl	c3 at 0x0044E20B -- plain ret, caller cleans the three arguments
+AIFunction_SetInvulnerability	0x0044E150	cdecl	c3 at 0x0044E1A6 -- plain ret, caller cleans the three arguments
+AIFunction_SetScriptIntegerValue	0x0044E6D0	cdecl	c3 at 0x0044E731 -- plain ret, caller cleans the three arguments
+Config_GraphicOptionsSetPerformanceFlags	0x00404F00	cdecl	c3 at 0x00404F54 -- plain ret, caller cleans the three arguments
+Config_GraphicOptionsSetResolution	0x00404510	cdecl	c3 at 0x0040458C -- plain ret, caller cleans the three arguments
+Config_GraphicOptionsSetTransparency	0x00404960	cdecl	c3 at 0x004049B6 -- plain ret, caller cleans the three arguments
+Config_SetActivePlayerProfileIndex	0x00405050	cdecl	c3 at 0x0040509F -- plain ret, caller cleans the three arguments
+Config_SetContentControlPassword	0x00403C10	cdecl	c3 at 0x00403C61 -- plain ret, caller cleans the three arguments
+Config_SoundOptionsSetMusic	0x00404B90	cdecl	c3 at 0x00404BE6 -- plain ret, caller cleans the three arguments
+Config_SoundOptionsSetReverseStereo	0x00404E50	cdecl	c3 at 0x00404EA6 -- plain ret, caller cleans the three arguments
+Config_SoundOptionsSetSoundsEffects	0x00404A10	cdecl	c3 at 0x00404A66 -- plain ret, caller cleans the three arguments
+Config_SoundOptionsSetSpeech	0x00404CF0	cdecl	c3 at 0x00404D46 -- plain ret, caller cleans the three arguments
+CreateTerrainTileMap	0x004C6760	cdecl	c3 at 0x004C67D0 -- plain ret, caller cleans the three arguments
+GOActiveMission	0x00403750	cdecl	c3 at 0x004037B5 -- plain ret, caller cleans the three arguments
+GOGameDiff	0x00403AC0	cdecl	c3 at 0x00403B25 -- plain ret, caller cleans the three arguments
+GOGfxDevice	0x00404010	cdecl	c3 at 0x0040407B -- plain ret, caller cleans the three arguments
+GOGfxDisp	0x00403950	cdecl	c3 at 0x004039FB -- plain ret, caller cleans the three arguments
+GOGfxPerformance	0x004040F0	cdecl	c3 at 0x00404155 -- plain ret, caller cleans the three arguments
+GOInMouInv	0x00403870	cdecl	c3 at 0x004038D5 -- plain ret, caller cleans the three arguments
+GOInRemap	0x004037C0	cdecl	c3 at 0x00403860 -- plain ret, caller cleans the three arguments
+GOIsBlood	0x00403DF0	cdecl	c3 at 0x00403E55 -- plain ret, caller cleans the three arguments
+GOPlayer	0x004036B0	cdecl	c3 at 0x0040374F -- plain ret, caller cleans the three arguments
+GOStart	0x00403660	cdecl	c3 at 0x004036AA -- plain ret, caller cleans the three arguments
+GameMaterial_SetActive	0x00407DE0	cdecl	c3 at 0x00407E2F -- plain ret, caller cleans the three arguments
+Game_CutsceneDelete	0x00415AB0	cdecl	c3 at 0x00415B0B -- plain ret, caller cleans the single out-pointer argument
+Game_SetMission	0x00415890	cdecl	c3 at 0x004158DF -- plain ret, caller cleans the three arguments
+MenuManager_ActivatePopupScreen	0x00417900	cdecl	c3 at 0x00417958 -- plain ret, caller cleans the three arguments
+MenuManager_PopScreen	0x00417710	cdecl	c3 at 0x00417789 -- plain ret, caller cleans the three arguments
+MenuManager_PushScreen	0x00417690	cdecl	c3 at 0x00417708 -- plain ret, caller cleans the three arguments
+MenuManager_RequestScreen	0x004174A0	cdecl	c3 at 0x00417513 -- plain ret, caller cleans the three arguments
+MenuManager_SetEnabled	0x004179B0	cdecl	c3 at 0x00417A17 -- plain ret, caller cleans the three arguments
+MenuManager_SetLanguage	0x00417810	cdecl	c3 at 0x00417872 -- plain ret, caller cleans the three arguments
+Script_SetWarningLevelCmd	0x004B8C60	cdecl	c3 at 0x004B8CB0 -- plain ret, caller cleans the three arguments
