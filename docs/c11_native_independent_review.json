@@ -277215,7 +277215,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "b8b65c05f",
+    "review_commit": "f47f051ec",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_Particle2D_GetLight.py::test_Particle2D_GetLight_sums_particle_light",
     "source_inspected": true,
@@ -277327,7 +277327,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "b8b65c05f",
+    "review_commit": "f47f051ec",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_Water_TestPoints.py::test_Water_TestPoints_Marks_points_inside_water_bounds",
     "source_inspected": true,
@@ -277439,7 +277439,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "b8b65c05f",
+    "review_commit": "f47f051ec",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_DiscardTerrain_CollQuery.py::test_DiscardTerrain_CollQuery_clears_inside_query_flags",
     "source_inspected": true,
