@@ -1,0 +1,22 @@
+{
+ "module": "graph",
+ "functions": {
+  "Graph_SetNodeSize": {
+   "address": "004F9460",
+   "parameters": [
+    {
+     "index": 0,
+     "original": "uint16Value",
+     "type": "uint16_t",
+     "name": "node_type"
+    },
+    {
+     "index": 1,
+     "original": "intValue",
+     "type": "int",
+     "name": "node_size"
+    }
+   ]
+  }
+ }
+}
