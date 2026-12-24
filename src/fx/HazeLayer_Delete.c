@@ -18,7 +18,7 @@
 
 void HazeLayer_Delete(HazeLayer * layer)
 {
-  rt_native_method_enter(0x004DA160u, "HazeLayer_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((layer))))));
+  rt_native_method_enter(0x004DA160u, "HazeLayer_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(layer)));
   GuestHazeLayer *self = (GuestHazeLayer *)igi_ptr((uintptr_t)(layer));
   uint32_t layerAddress = igi_guest_addr(self);
   DynCube_Remove(self->world, layerAddress);

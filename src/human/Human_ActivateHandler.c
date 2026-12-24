@@ -17,7 +17,7 @@
 
 void Human_ActivateHandler(Human * human2, void * dataPtr)
 {
-  rt_native_method_enter(0x00460950u, "Human_ActivateHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x00460950u, "Human_ActivateHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
 

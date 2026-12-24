@@ -17,7 +17,7 @@
 
 void HandiCamFilter_Delete(HandiCamFilter * handiCamFilter)
 {
-  rt_native_method_enter(0x004A29A0u, "HandiCamFilter_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((handiCamFilter))))));
+  rt_native_method_enter(0x004A29A0u, "HandiCamFilter_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(handiCamFilter)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((handiCamFilter)))));
   Sprite_Free(((Sprite *)igi_ptr((uintptr_t)((task + 0x34)))));
   Sprite_Delete(((Sprite *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x30)))))))));

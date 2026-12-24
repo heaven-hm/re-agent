@@ -17,7 +17,7 @@
 
 Resource * Resource_Register(const char * text, int intValue, void * dataPtr)
 {
-  rt_native_method_enter(0x004B6420u, "Resource_Register", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x004B6420u, "Resource_Register", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   uint32_t size = (uint32_t)(intValue);
   uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));

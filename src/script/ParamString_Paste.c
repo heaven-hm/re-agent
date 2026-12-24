@@ -17,7 +17,7 @@
 
 void ParamString_Paste(char * text, char ** src)
 {
-  rt_native_method_enter(0x004F03D0u, "ParamString_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((src))))));
+  rt_native_method_enter(0x004F03D0u, "ParamString_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
   char * field = (char *)igi_ptr((uintptr_t)(text));
   uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
   char charValue1;

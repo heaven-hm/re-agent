@@ -17,7 +17,7 @@
 
 void ComputerObjectives_OnSelect(ComputerButtonItem * computerButtonItem, int * intPtr)
 {
-  rt_native_method_enter(0x00469060u, "ComputerObjectives_OnSelect", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerButtonItem))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
+  rt_native_method_enter(0x00469060u, "ComputerObjectives_OnSelect", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerButtonItem)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
   int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerButtonItem)))));
   int32_t * itemId = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   uint8_t buttons;

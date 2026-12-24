@@ -17,7 +17,7 @@
 
 void Lzss_ContractNode(LzssNode * lzssNode, short int16Value, short int16Value2)
 {
-  rt_native_method_enter(0x00530520u, "Lzss_ContractNode", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lzssNode))))), (uint64_t)(uint32_t)(int16Value), (uint64_t)(uint32_t)(int16Value2));
+  rt_native_method_enter(0x00530520u, "Lzss_ContractNode", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lzssNode)), (uint64_t)(uint32_t)(int16Value), (uint64_t)(uint32_t)(int16Value2));
   int32_t tree = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lzssNode)))));
   int32_t old = (int32_t)(int16Value);
   int32_t new = (int32_t)(int16Value2);

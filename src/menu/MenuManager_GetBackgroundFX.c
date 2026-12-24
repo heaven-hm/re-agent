@@ -17,7 +17,7 @@
 
 Task * MenuManager_GetBackgroundFX(MenuManager * menuManager)
 {
-  rt_native_method_enter(0x00419040u, "MenuManager_GetBackgroundFX", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager))))));
+  rt_native_method_enter(0x00419040u, "MenuManager_GetBackgroundFX", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
   int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
   return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr(*((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x27e0))))))));
 }

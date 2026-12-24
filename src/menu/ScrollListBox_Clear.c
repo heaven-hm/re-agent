@@ -17,7 +17,7 @@
 
 void ScrollListBox_Clear(ScrollListBox * scrollListBox)
 {
-  rt_native_method_enter(0x0041BBD0u, "ScrollListBox_Clear", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scrollListBox))))));
+  rt_native_method_enter(0x0041BBD0u, "ScrollListBox_Clear", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scrollListBox)));
   int32_t listBox = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scrollListBox)))));
   uint32_t * uintPtr1;
   int32_t intValue2;

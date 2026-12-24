@@ -21,7 +21,7 @@
 
 int32_t Sound_HashName(char * key)
 {
-  rt_native_method_enter(0x00497410u, "Sound_HashName", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((key))))));
+  rt_native_method_enter(0x00497410u, "Sound_HashName", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(key)));
   char *cursor = (char *)igi_ptr((uintptr_t)(key));
   int32_t hash = 0;
   uint32_t weight = 1;

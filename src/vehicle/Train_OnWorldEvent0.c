@@ -17,7 +17,7 @@
 
 void Train_OnWorldEvent0(Train * train, void * dataPtr)
 {
-  rt_native_method_enter(0x0042BB60u, "Train_OnWorldEvent0", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((train))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x0042BB60u, "Train_OnWorldEvent0", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(train)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((train)))));
   uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t event0 = (uint32_t)World_GetEvent0();

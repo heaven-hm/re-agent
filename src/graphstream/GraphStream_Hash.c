@@ -21,7 +21,7 @@
 
 int32_t GraphStream_Hash(char * name)
 {
-  rt_native_method_enter(0x004F9E70u, "GraphStream_Hash", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((name))))));
+  rt_native_method_enter(0x004F9E70u, "GraphStream_Hash", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(name)));
   int32_t hash = 0;
   uint32_t weight = 1;
 

@@ -17,7 +17,7 @@
 
 void Config_GetKey(int intValue, int * intPtr, const char ** text)
 {
-  rt_native_method_enter(0x00406240u, "Config_GetKey", 3u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
+  rt_native_method_enter(0x00406240u, "Config_GetKey", 3u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   int32_t index = (int32_t)(intValue);
   uint32_t * value = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   int32_t * name = (int32_t *)igi_ptr((uintptr_t)(text));

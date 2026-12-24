@@ -17,7 +17,7 @@
 
 void Heli_SaveState(Heli * heli, void ** msg)
 {
-  rt_native_method_enter(0x00432F40u, "Heli_SaveState", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((msg))))));
+  rt_native_method_enter(0x00432F40u, "Heli_SaveState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heli)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;

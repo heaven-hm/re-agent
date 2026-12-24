@@ -27,7 +27,7 @@ _Static_assert(sizeof(GuestBitStreamWriter) == 0xC, "GuestBitStreamWriter");
 
 void BitStream_WriteBit(BitStream * bitStream, int intValue)
 {
-  rt_native_method_enter(0x00530810u, "BitStream_WriteBit", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bitStream))))), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x00530810u, "BitStream_WriteBit", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(bitStream)), (uint64_t)(uint32_t)(intValue));
   GuestBitStreamWriter *stream = (GuestBitStreamWriter *)igi_ptr((uintptr_t)(bitStream));
 
   if (intValue != 0) {

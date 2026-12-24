@@ -17,7 +17,7 @@
 
 void EditRigidObj_Delete(EditRigidObj * editRigidObj)
 {
-  rt_native_method_enter(0x004F2B50u, "EditRigidObj_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((editRigidObj))))));
+  rt_native_method_enter(0x004F2B50u, "EditRigidObj_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(editRigidObj)));
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((editRigidObj)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((object + 0xe8)))) != 0) {
     Task_Delete(((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0xe8)))))))));

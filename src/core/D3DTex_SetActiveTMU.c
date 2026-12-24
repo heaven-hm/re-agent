@@ -17,7 +17,7 @@
 
 void D3DTex_SetActiveTMU(int * intPtr)
 {
-  rt_native_method_enter(0x0050BBB0u, "D3DTex_SetActiveTMU", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
+  rt_native_method_enter(0x0050BBB0u, "D3DTex_SetActiveTMU", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
   uint32_t * input = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   globalData_00a7ceac = *input;
   return;

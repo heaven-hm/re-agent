@@ -17,7 +17,7 @@
 
 void TextWin_Scroll(TextWin * textWin)
 {
-  rt_native_method_enter(0x004E77D0u, "TextWin_Scroll", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textWin))))));
+  rt_native_method_enter(0x004E77D0u, "TextWin_Scroll", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textWin)));
   uint32_t * weight = (uint32_t *)igi_ptr((uintptr_t)(textWin));
   Grid_Scroll(((Grid *)igi_ptr((uintptr_t)((*weight)))), (int)(1));
   return;

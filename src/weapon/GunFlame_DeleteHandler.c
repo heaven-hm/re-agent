@@ -17,7 +17,7 @@
 
 void GunFlame_DeleteHandler(GunPart * gunPart)
 {
-  rt_native_method_enter(0x004776A0u, "GunFlame_DeleteHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunPart))))));
+  rt_native_method_enter(0x004776A0u, "GunFlame_DeleteHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gunPart)));
   uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunPart)))));
   uint32_t listeners;
 

@@ -17,7 +17,7 @@
 
 void WeaponSlots_Init(Task ** taskPtr)
 {
-  rt_native_method_enter(0x004F2050u, "WeaponSlots_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((taskPtr))))));
+  rt_native_method_enter(0x004F2050u, "WeaponSlots_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(taskPtr)));
   uint32_t * slots = (uint32_t *)igi_ptr((uintptr_t)(taskPtr));
   *slots = 0;
   slots[1] = 0;

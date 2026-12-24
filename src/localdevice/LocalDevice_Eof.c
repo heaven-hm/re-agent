@@ -17,7 +17,7 @@
 
 int LocalDevice_Eof(int intValue, LocalFile * localFile)
 {
-  rt_native_method_enter(0x0050A570u, "LocalDevice_Eof", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((localFile))))));
+  rt_native_method_enter(0x0050A570u, "LocalDevice_Eof", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(localFile)));
   uint32_t dev = (uint32_t)(intValue);
   uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((localFile)))));
   int32_t intValue1;

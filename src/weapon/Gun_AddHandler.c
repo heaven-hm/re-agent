@@ -17,7 +17,7 @@
 
 void Gun_AddHandler(Gun * gun, void * dataPtr)
 {
-  rt_native_method_enter(0x0047A9E0u, "Gun_AddHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x0047A9E0u, "Gun_AddHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun)))));
   uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
 

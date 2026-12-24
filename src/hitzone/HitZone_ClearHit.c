@@ -17,7 +17,7 @@
 
 void HitZone_ClearHit(void * task, void ** arg_out)
 {
-  rt_native_method_enter(0x00427F90u, "HitZone_ClearHit", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((arg_out))))));
+  rt_native_method_enter(0x00427F90u, "HitZone_ClearHit", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(arg_out)));
   uint32_t task_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task)))));
   int32_t * arg_value = (int32_t *)igi_ptr((uintptr_t)(arg_out));
   *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*arg_value + 0x20)))) + 0x58)))) = 0;

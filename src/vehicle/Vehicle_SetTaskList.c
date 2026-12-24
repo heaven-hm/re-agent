@@ -17,7 +17,7 @@
 
 void Vehicle_SetTaskList(void * dataPtr)
 {
-  rt_native_method_enter(0x004F4870u, "Vehicle_SetTaskList", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x004F4870u, "Vehicle_SetTaskList", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t list = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   globalData_00a76c40 = list;
   return;

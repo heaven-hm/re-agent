@@ -18,7 +18,7 @@
 
 void Alias_Set(const char *name, const char *path)
 {
-  rt_native_method_enter(0x004B12F0u, "Alias_Set", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((name))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((path))))));
+  rt_native_method_enter(0x004B12F0u, "Alias_Set", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(name)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(path)));
   GuestFileAlias *aliases = (GuestFileAlias *)igi_ptr((uintptr_t)US_FILE_ALIASES_BASE);
   int device = Device_Find(((char *)igi_ptr((uintptr_t)(path))));
   int aliasIndex;

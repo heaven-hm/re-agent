@@ -17,7 +17,7 @@
 
 void GlobalLightKeyframe_Delete(GlobalLightKeyframe * globalLightKeyframe)
 {
-  rt_native_method_enter(0x00528400u, "GlobalLightKeyframe_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((globalLightKeyframe))))));
+  rt_native_method_enter(0x00528400u, "GlobalLightKeyframe_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(globalLightKeyframe)));
   int32_t itemIndex = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((globalLightKeyframe)))));
   *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((itemIndex + 0x14)))) + 0x194)))) = 0xff7fffff;
   return;

@@ -17,7 +17,7 @@
 
 void TypeWriterBox_Create(TypeWriterBox * typeWriterBox, void * dataPtr)
 {
-  rt_native_method_enter(0x0041A370u, "TypeWriterBox_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((typeWriterBox))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x0041A370u, "TypeWriterBox_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(typeWriterBox)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t typewriter = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((typeWriterBox)))));
   uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t type = (uint32_t)MenuWindow_GetType();

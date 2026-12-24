@@ -17,7 +17,7 @@
 
 Node * HumanAI_AllocParam(HumanAI * humanAI)
 {
-  rt_native_method_enter(0x00451030u, "HumanAI_AllocParam", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI))))));
+  rt_native_method_enter(0x00451030u, "HumanAI_AllocParam", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
   int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
   uint32_t candidate = *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x1508))));
   if (*((uint32_t *)igi_ptr((uintptr_t)(candidate))) == 0) {

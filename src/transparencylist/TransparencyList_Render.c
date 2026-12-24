@@ -17,7 +17,7 @@
 
 void TransparencyList_Render(TransparencyList * transparencyList)
 {
-  rt_native_method_enter(0x00532140u, "TransparencyList_Render", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((transparencyList))))));
+  rt_native_method_enter(0x00532140u, "TransparencyList_Render", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(transparencyList)));
   int32_t list_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((transparencyList)))));
   uint32_t pass_handle;
   int32_t frame_record;

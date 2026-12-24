@@ -35,7 +35,7 @@ _Static_assert(offsetof(GuestGraphStreamValue, link) == 0x0C, "GuestGraphStreamV
 
 void Graph_ReadLinkID1(GraphStreamValue * graphStreamValue)
 {
-  rt_native_method_enter(0x004FB080u, "Graph_ReadLinkID1", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStreamValue))))));
+  rt_native_method_enter(0x004FB080u, "Graph_ReadLinkID1", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStreamValue)));
   GuestGraphStreamValue *value = (GuestGraphStreamValue *)igi_ptr((uintptr_t)(graphStreamValue));
 
   *(uint32_t *)igi_ptr((uintptr_t)(US_GRAPH_LINK_ID1)) = 0xffffffffu;

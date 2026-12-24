@@ -17,7 +17,7 @@
 
 void SoundInst_Push(SoundInst * soundInst, SoundInst ** soundInstPtr)
 {
-  rt_native_method_enter(0x004E6290u, "SoundInst_Push", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundInst))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundInstPtr))))));
+  rt_native_method_enter(0x004E6290u, "SoundInst_Push", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundInst)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundInstPtr)));
   uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(soundInst));
   uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(soundInstPtr));
   uint32_t uintValue1;

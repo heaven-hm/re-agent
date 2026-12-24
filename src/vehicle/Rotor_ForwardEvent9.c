@@ -17,7 +17,7 @@
 
 void Rotor_ForwardEvent9(Part * part, void * dataPtr)
 {
-  rt_native_method_enter(0x0042D9B0u, "Rotor_ForwardEvent9", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((part))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x0042D9B0u, "Rotor_ForwardEvent9", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(part)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((part)))));
   uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t target = *(uint32_t *)igi_ptr((uintptr_t)(object + 0x130u));

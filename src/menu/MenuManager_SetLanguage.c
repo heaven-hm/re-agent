@@ -20,7 +20,7 @@ extern void src_guest_stack_free(uint32_t size);
 
 ScriptValue * MenuManager_SetLanguage(ScriptValue * scriptValue, MenuManager * menuManager, void * dataPtr)
 {
-  rt_native_method_enter(0x00417810u, "MenuManager_SetLanguage", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scriptValue))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x00417810u, "MenuManager_SetLanguage", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
   int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
   uint32_t args = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));

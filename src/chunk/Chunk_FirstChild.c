@@ -17,7 +17,7 @@
 
 Chunk * Chunk_FirstChild(Chunk * block)
 {
-  rt_native_method_enter(0x004B7490u, "Chunk_FirstChild", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((block))))));
+  rt_native_method_enter(0x004B7490u, "Chunk_FirstChild", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(block)));
   int32_t block_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((block)))));
   if (block_address == 0) {
     return (Chunk *)0;

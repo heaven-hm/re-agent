@@ -17,7 +17,7 @@
 
 void Script_RegisterIntFunction(const char * text, void * dataPtr, void * dataPtr2, int intValue)
 {
-  rt_native_method_enter(0x004B88C0u, "Script_RegisterIntFunction", 4u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2))))), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004B88C0u, "Script_RegisterIntFunction", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)), (uint64_t)(uint32_t)(intValue));
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2)))));

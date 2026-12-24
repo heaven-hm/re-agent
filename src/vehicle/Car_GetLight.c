@@ -17,7 +17,7 @@
 
 void Car_GetLight(Car * car, void ** dataPtr)
 {
-  rt_native_method_enter(0x0042FC70u, "Car_GetLight", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((car))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x0042FC70u, "Car_GetLight", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(car)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((car)))));
   int32_t * out = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = count + 0xa90;

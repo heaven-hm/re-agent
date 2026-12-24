@@ -17,7 +17,7 @@
 
 void AppContext_SetCountry(const char * text)
 {
-  rt_native_method_enter(0x0048F300u, "AppContext_SetCountry", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
+  rt_native_method_enter(0x0048F300u, "AppContext_SetCountry", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   // Retail 0x0048F300-0x0048F328, 19 instructions and no branch:
   //   or ecx,-1; xor eax,eax; repne scasb       -- inline strlen over the argument
   //   not ecx; sub edi,ecx; mov esi,edi         -- back to the start of the string

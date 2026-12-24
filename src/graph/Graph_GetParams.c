@@ -17,7 +17,7 @@
 
 void Graph_GetParams(Graph * graph, void ** dataPtr)
 {
-  rt_native_method_enter(0x004FAE40u, "Graph_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graph))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x004FAE40u, "Graph_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graph)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graph)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_00a76d10;

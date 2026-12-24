@@ -20,7 +20,7 @@ extern void src_guest_stack_free(uint32_t size);
 
 ScriptValue * Config_GraphicOptionsSetResolution(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)
 {
-  rt_native_method_enter(0x00404510u, "Config_GraphicOptionsSetResolution", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scriptValue))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2))))));
+  rt_native_method_enter(0x00404510u, "Config_GraphicOptionsSetResolution", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
   uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t args = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2)))));

@@ -17,7 +17,7 @@
 
 Node * List_RemHead(List * list)
 {
-  rt_native_method_enter(0x004AF930u, "List_RemHead", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((list))))));
+  rt_native_method_enter(0x004AF930u, "List_RemHead", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(list)));
   int32_t list_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((list)))));
   uint32_t first_node = *((uint32_t *)igi_ptr((uintptr_t)(list_address)));
   if ((int32_t)first_node == list_address + 4) {

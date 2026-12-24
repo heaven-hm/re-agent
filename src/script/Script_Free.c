@@ -17,7 +17,7 @@
 
 void Script_Free(Script * script)
 {
-  rt_native_method_enter(0x004B83D0u, "Script_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((script))))));
+  rt_native_method_enter(0x004B83D0u, "Script_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(script)));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((script)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x8c)))) == 0) {
     Resource_Unload(((const char *)igi_ptr((uintptr_t)((text)))));

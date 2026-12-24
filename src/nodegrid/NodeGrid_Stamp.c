@@ -17,7 +17,7 @@
 
 void NodeGrid_Stamp(NodeGrid * nodeGrid, int offset_x, int offset_y, char add_value)
 {
-  rt_native_method_enter(0x00452B80u, "NodeGrid_Stamp", 4u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((nodeGrid))))), (uint64_t)(uint32_t)(offset_x), (uint64_t)(uint32_t)(offset_y), (uint64_t)(uint32_t)(add_value));
+  rt_native_method_enter(0x00452B80u, "NodeGrid_Stamp", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(nodeGrid)), (uint64_t)(uint32_t)(offset_x), (uint64_t)(uint32_t)(offset_y), (uint64_t)(uint32_t)(add_value));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((nodeGrid)))));
   int32_t coordX = (int32_t)(offset_x);
   int32_t coordY = (int32_t)(offset_y);

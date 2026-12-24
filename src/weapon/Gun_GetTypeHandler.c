@@ -17,7 +17,7 @@
 
 void Gun_GetTypeHandler(Gun * gun, WeaponType ** weaponTypePtr)
 {
-  rt_native_method_enter(0x00479C80u, "Gun_GetTypeHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((weaponTypePtr))))));
+  rt_native_method_enter(0x00479C80u, "Gun_GetTypeHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(weaponTypePtr)));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(weaponTypePtr));
   *out = *((uint32_t *)igi_ptr((uintptr_t)((group + 0x128))));

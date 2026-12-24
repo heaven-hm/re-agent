@@ -18,7 +18,7 @@
 
 void Chunk_GetInfo(unsigned int * out_size, unsigned int * out_align, Chunk * block)
 {
-  rt_native_method_enter(0x004B7540u, "Chunk_GetInfo", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((out_size))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((out_align))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((block))))));
+  rt_native_method_enter(0x004B7540u, "Chunk_GetInfo", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(out_size)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(out_align)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(block)));
   GuestChunk *self = (GuestChunk *)igi_ptr((uintptr_t)(block));
   if (self == 0) {
     return;

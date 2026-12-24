@@ -29,7 +29,7 @@ _Static_assert(sizeof(GuestGraphNodeIdScratch) == US_GRAPH_NODE_ID_SCRATCH_WORDS
 
 void Graph_ReadNodeID(GraphStreamValue * graphStreamValue)
 {
-  rt_native_method_enter(0x004FAF50u, "Graph_ReadNodeID", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStreamValue))))));
+  rt_native_method_enter(0x004FAF50u, "Graph_ReadNodeID", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStreamValue)));
     GuestGraphNodeIdScratch *scratch =
         (GuestGraphNodeIdScratch *)igi_ptr(US_GRAPH_NODE_ID_SCRATCH_BASE);
     GraphStreamValue *value = (GraphStreamValue *)igi_ptr((uintptr_t)graphStreamValue);

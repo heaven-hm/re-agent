@@ -17,7 +17,7 @@
 
 void DialogWindow_Run(DialogWindow * dialogWindow)
 {
-  rt_native_method_enter(0x00419C90u, "DialogWindow_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dialogWindow))))));
+  rt_native_method_enter(0x00419C90u, "DialogWindow_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dialogWindow)));
   uint32_t window = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dialogWindow)))));
   uint32_t type = (uint32_t)MenuWindow_GetType();
   GuestCodePointer handler = igi_guest_code_pointer(0x00A970E0u + (type & 0xFFFFu) * 4u);

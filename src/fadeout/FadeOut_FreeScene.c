@@ -17,7 +17,7 @@
 
 void FadeOut_FreeScene(FadeOut * fadeOut)
 {
-  rt_native_method_enter(0x004E92B0u, "FadeOut_FreeScene", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fadeOut))))));
+  rt_native_method_enter(0x004E92B0u, "FadeOut_FreeScene", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(fadeOut)));
   int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fadeOut)))));
   Scene_Free(((Scene *)igi_ptr((uintptr_t)((filePtr + 0x30)))));
   return;

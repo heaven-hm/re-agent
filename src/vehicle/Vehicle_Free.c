@@ -17,7 +17,7 @@
 
 void Vehicle_Free(Vehicle * vehicle)
 {
-  rt_native_method_enter(0x004F4640u, "Vehicle_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vehicle))))));
+  rt_native_method_enter(0x004F4640u, "Vehicle_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vehicle)));
   uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vehicle)))));
   Vehicle_DeleteParts(((Vehicle *)igi_ptr((uintptr_t)((vector)))));
   PhysicsObj_Free(((PhysObj *)igi_ptr((uintptr_t)((vector)))));

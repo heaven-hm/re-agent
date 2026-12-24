@@ -17,7 +17,7 @@
 
 void EditHazinglayer_Create(EditHazinglayer * editHazinglayer)
 {
-  rt_native_method_enter(0x0052AFE0u, "EditHazinglayer_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((editHazinglayer))))));
+  rt_native_method_enter(0x0052AFE0u, "EditHazinglayer_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(editHazinglayer)));
   int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((editHazinglayer)))));
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x28)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x30)))) = 0;

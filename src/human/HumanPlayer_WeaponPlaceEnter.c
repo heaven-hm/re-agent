@@ -17,7 +17,7 @@
 
 void HumanPlayer_WeaponPlaceEnter(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  rt_native_method_enter(0x0040F930u, "HumanPlayer_WeaponPlaceEnter", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayerStateMachine))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayer))))));
+  rt_native_method_enter(0x0040F930u, "HumanPlayer_WeaponPlaceEnter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayerStateMachine)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)));
   int32_t stateMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayerStateMachine)))));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayer)))));
   *((uint8_t *)igi_ptr((uintptr_t)((human + 0x4d1)))) = 1;

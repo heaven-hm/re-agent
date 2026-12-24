@@ -17,7 +17,7 @@
 
 void DiscardTerrainArea_Create(DiscardTerrainArea * discardTerrainArea)
 {
-  rt_native_method_enter(0x0052B7F0u, "DiscardTerrainArea_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((discardTerrainArea))))));
+  rt_native_method_enter(0x0052B7F0u, "DiscardTerrainArea_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(discardTerrainArea)));
   int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((discardTerrainArea)))));
   *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x20)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x28)))) = 0;

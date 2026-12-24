@@ -17,7 +17,7 @@
 
 void EditorMagicObj_GetArgSize(EditorMagicObj * editorMagicObj, int * intPtr)
 {
-  rt_native_method_enter(0x0051BAA0u, "EditorMagicObj_GetArgSize", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((editorMagicObj))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
+  rt_native_method_enter(0x0051BAA0u, "EditorMagicObj_GetArgSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(editorMagicObj)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((editorMagicObj)))));
   uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   *size = 0xc;

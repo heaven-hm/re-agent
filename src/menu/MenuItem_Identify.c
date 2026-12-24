@@ -17,7 +17,7 @@
 
 void MenuItem_Identify(MenuItem * menuItem, MenuItem ** menuItemPtr)
 {
-  rt_native_method_enter(0x00505840u, "MenuItem_Identify", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuItem))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuItemPtr))))));
+  rt_native_method_enter(0x00505840u, "MenuItem_Identify", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuItem)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuItemPtr)));
   uint32_t item = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuItem)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(menuItemPtr));
   *out = item;

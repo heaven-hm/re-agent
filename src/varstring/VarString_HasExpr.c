@@ -18,7 +18,7 @@
 
 char VarString_HasExpr(VarString * varString)
 {
-  rt_native_method_enter(0x004F16C0u, "VarString_HasExpr", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((varString))))));
+  rt_native_method_enter(0x004F16C0u, "VarString_HasExpr", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(varString)));
   GuestVarString *self = (GuestVarString *)igi_ptr((uintptr_t)(varString));
   if (self->text == 0) {
     return (char)(false);

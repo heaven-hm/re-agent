@@ -31,7 +31,7 @@ _Static_assert(offsetof(GuestPtrList, items) == 0x14, "GuestPtrList.items");
 
 void PtrList_Clear(PtrList * ptrList, int intValue)
 {
-  rt_native_method_enter(0x004B7450u, "PtrList_Clear", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ptrList))))), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004B7450u, "PtrList_Clear", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ptrList)), (uint64_t)(uint32_t)(intValue));
   GuestPtrList *list = (GuestPtrList *)igi_ptr((uintptr_t)(ptrList));
   int32_t index = (int32_t)(intValue);
 

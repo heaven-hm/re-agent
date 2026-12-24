@@ -17,7 +17,7 @@
 
 void TextWin_Free(TextWin * textWin)
 {
-  rt_native_method_enter(0x004E7660u, "TextWin_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textWin))))));
+  rt_native_method_enter(0x004E7660u, "TextWin_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textWin)));
   int32_t * weight = (int32_t *)igi_ptr((uintptr_t)(textWin));
   if (*weight != 0) {
     Grid_Free(((Grid *)igi_ptr((uintptr_t)((*weight)))));

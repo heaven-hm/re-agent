@@ -17,7 +17,7 @@
 
 void MenuTextConditional_Delete(MenuTextConditional * menuTextConditional)
 {
-  rt_native_method_enter(0x004205F0u, "MenuTextConditional_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuTextConditional))))));
+  rt_native_method_enter(0x004205F0u, "MenuTextConditional_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuTextConditional)));
   int32_t material = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuTextConditional)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((material + 0x114)))) != 0) {
     Text_Free(((Text *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((material + 0x114)))))))));

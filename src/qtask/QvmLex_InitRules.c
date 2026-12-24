@@ -17,7 +17,7 @@
 
 void QvmLex_InitRules(List * list)
 {
-  rt_native_method_enter(0x004C0660u, "QvmLex_InitRules", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((list))))));
+  rt_native_method_enter(0x004C0660u, "QvmLex_InitRules", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(list)));
   uint32_t * rules = (uint32_t *)igi_ptr((uintptr_t)(list));
   rules[2] = rules;
   *rules = rules + 1;

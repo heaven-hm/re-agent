@@ -17,7 +17,7 @@
 
 void Terminal_GetParamsHandler(Task * task, void ** dataPtr)
 {
-  rt_native_method_enter(0x00443A00u, "Terminal_GetParamsHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x00443A00u, "Terminal_GetParamsHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_0057c1a0;
   return;

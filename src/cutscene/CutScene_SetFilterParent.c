@@ -17,7 +17,7 @@
 
 void CutScene_SetFilterParent(void * dataPtr)
 {
-  rt_native_method_enter(0x004F65C0u, "CutScene_SetFilterParent", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x004F65C0u, "CutScene_SetFilterParent", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   globalData_00a76c80 = parent;
   return;

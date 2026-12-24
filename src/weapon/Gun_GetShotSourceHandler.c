@@ -17,7 +17,7 @@
 
 void Gun_GetShotSourceHandler(Gun * gun, void ** dataPtr)
 {
-  rt_native_method_enter(0x0047A940u, "Gun_GetShotSourceHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x0047A940u, "Gun_GetShotSourceHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun)))));
   int32_t out = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t source = *((uint32_t *)igi_ptr((uintptr_t)((group + 0x130))));

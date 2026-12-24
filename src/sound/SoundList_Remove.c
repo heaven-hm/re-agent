@@ -17,7 +17,7 @@
 
 void SoundList_Remove(SoundList * soundList, Sound * sound)
 {
-  rt_native_method_enter(0x00496640u, "SoundList_Remove", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundList))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sound))))));
+  rt_native_method_enter(0x00496640u, "SoundList_Remove", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundList)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(sound)));
   uint32_t lists = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundList)))));
   uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sound)))));
   List_Remove(((Node *)igi_ptr((uintptr_t)((text)))));

@@ -18,7 +18,7 @@
 
 void Viewport_Delete(Viewport * view)
 {
-  rt_native_method_enter(0x004E8090u, "Viewport_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((view))))));
+  rt_native_method_enter(0x004E8090u, "Viewport_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(view)));
   GuestViewport *self = (GuestViewport *)igi_ptr((uintptr_t)(view));
   QTaskList_Free((QTaskList *)igi_ptr(self->sortList));
   globalData_00a5ec60 = globalData_00a5ec60 + -1;

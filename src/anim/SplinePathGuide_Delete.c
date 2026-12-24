@@ -17,7 +17,7 @@
 
 void SplinePathGuide_Delete(SplinePathGuide * splinePathGuide)
 {
-  rt_native_method_enter(0x0051AE90u, "SplinePathGuide_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePathGuide))))));
+  rt_native_method_enter(0x0051AE90u, "SplinePathGuide_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePathGuide)));
   uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePathGuide)))));
   QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a83760)))), ((void *)igi_ptr((uintptr_t)((group)))));
   return;

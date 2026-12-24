@@ -17,7 +17,7 @@
 
 void Heli_Create(Heli * heli)
 {
-  rt_native_method_enter(0x00431540u, "Heli_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli))))));
+  rt_native_method_enter(0x00431540u, "Heli_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heli)));
   uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli)))));
   uint32_t taskList3;
 

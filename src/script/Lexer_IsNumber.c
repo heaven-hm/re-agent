@@ -17,7 +17,7 @@
 
 int Lexer_IsNumber(Token * token)
 {
-  rt_native_method_enter(0x004C0170u, "Lexer_IsNumber", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((token))))));
+  rt_native_method_enter(0x004C0170u, "Lexer_IsNumber", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(token)));
   int32_t token_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((token)))));
   char first_byte;
   char second_byte;

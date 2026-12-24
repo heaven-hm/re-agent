@@ -17,7 +17,7 @@
 
 void SplinePath_GetParamTable(SplinePath * splinePath, ParamTable ** paramTablePtr)
 {
-  rt_native_method_enter(0x0051A230u, "SplinePath_GetParamTable", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePath))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((paramTablePtr))))));
+  rt_native_method_enter(0x0051A230u, "SplinePath_GetParamTable", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePath)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramTablePtr)));
   uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePath)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(paramTablePtr));
   *out = globalData_00a83750;

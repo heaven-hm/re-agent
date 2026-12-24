@@ -17,7 +17,7 @@
 
 void List_Remove(Node * node)
 {
-  rt_native_method_enter(0x004AF960u, "List_Remove", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((node))))));
+  rt_native_method_enter(0x004AF960u, "List_Remove", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(node)));
   int32_t * node_ptr = (int32_t *)igi_ptr((uintptr_t)(node));
   *((int32_t *)igi_ptr((uintptr_t)(node_ptr[1]))) = *node_ptr;
   *((int32_t *)igi_ptr((uintptr_t)((*node_ptr + 4)))) = node_ptr[1];

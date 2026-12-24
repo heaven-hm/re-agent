@@ -17,7 +17,7 @@
 
 void Mem_Free(void * dataPtr)
 {
-  rt_native_method_enter(0x004B0D10u, "Mem_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x004B0D10u, "Mem_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   int32_t user_pointer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t block_pointer;
 

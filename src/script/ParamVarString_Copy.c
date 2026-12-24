@@ -17,7 +17,7 @@
 
 void ParamVarString_Copy(VarString * varString, char ** dst)
 {
-  rt_native_method_enter(0x004F0270u, "ParamVarString_Copy", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((varString))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dst))))));
+  rt_native_method_enter(0x004F0270u, "ParamVarString_Copy", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(varString)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)));
   uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(varString));
   uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
   char charValue1;

@@ -17,7 +17,7 @@
 
 Task * HumanAI_GetTarget(HumanAI * humanAI)
 {
-  rt_native_method_enter(0x004513E0u, "HumanAI_GetTarget", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI))))));
+  rt_native_method_enter(0x004513E0u, "HumanAI_GetTarget", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
   int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
   uint32_t target_list = *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3aa8))));
   uint32_t target_node = *((uint32_t *)igi_ptr((uintptr_t)((target_list + 0xc))));

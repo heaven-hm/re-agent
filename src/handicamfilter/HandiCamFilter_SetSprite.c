@@ -17,7 +17,7 @@
 
 void HandiCamFilter_SetSprite(const char * text, int intValue, int intValue2)
 {
-  rt_native_method_enter(0x004A29C0u, "HandiCamFilter_SetSprite", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
+  rt_native_method_enter(0x004A29C0u, "HandiCamFilter_SetSprite", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   uint32_t coordX = (uint32_t)(intValue);
   uint32_t coordY = (uint32_t)(intValue2);

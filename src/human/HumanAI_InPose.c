@@ -17,7 +17,7 @@
 
 char HumanAI_InPose(HumanAI * humanAI, int intValue)
 {
-  rt_native_method_enter(0x0048EFE0u, "HumanAI_InPose", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI))))), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x0048EFE0u, "HumanAI_InPose", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)), (uint64_t)(uint32_t)(intValue));
   int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
   int32_t pose = (int32_t)(intValue);
     int32_t state;

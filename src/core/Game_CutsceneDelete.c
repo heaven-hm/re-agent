@@ -20,7 +20,7 @@ extern void src_guest_stack_free(uint32_t size);
 
 ScriptValue * Game_CutsceneDelete(ScriptValue * scriptValue)
 {
-  rt_native_method_enter(0x00415AB0u, "Game_CutsceneDelete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scriptValue))))));
+  rt_native_method_enter(0x00415AB0u, "Game_CutsceneDelete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
   int32_t intValue1;
   int32_t word_index;

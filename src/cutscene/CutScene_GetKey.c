@@ -17,7 +17,7 @@
 
 CutKey * CutScene_GetKey(CutKey * cutKey, int intValue, int intValue2)
 {
-  rt_native_method_enter(0x004F4910u, "CutScene_GetKey", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cutKey))))), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
+  rt_native_method_enter(0x004F4910u, "CutScene_GetKey", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cutKey)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
   int32_t keys = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cutKey)))));
   int32_t count = (int32_t)(intValue);
   int32_t index = (int32_t)(intValue2);

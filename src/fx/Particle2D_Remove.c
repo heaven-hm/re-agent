@@ -17,7 +17,7 @@
 
 void Particle2D_Remove(Particle2DTask * particle2DTask, int intValue)
 {
-  rt_native_method_enter(0x004FDD30u, "Particle2D_Remove", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((particle2DTask))))), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004FDD30u, "Particle2D_Remove", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(particle2DTask)), (uint64_t)(uint32_t)(intValue));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((particle2DTask)))));
   int32_t index = (int32_t)(intValue);
   int32_t intValue1;

@@ -17,7 +17,7 @@
 
 const char * QvmDis_GetText(QvmTable * qvmTable, int intValue)
 {
-  rt_native_method_enter(0x004C1530u, "QvmDis_GetText", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvmTable))))), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004C1530u, "QvmDis_GetText", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvmTable)), (uint64_t)(uint32_t)(intValue));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvmTable)))));
   int32_t index = (int32_t)(intValue);
   int32_t intValue1;

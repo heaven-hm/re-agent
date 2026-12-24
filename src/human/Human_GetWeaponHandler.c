@@ -17,7 +17,7 @@
 
 Task * Human_GetWeaponHandler(Human * human2)
 {
-  rt_native_method_enter(0x00460070u, "Human_GetWeaponHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2))))));
+  rt_native_method_enter(0x00460070u, "Human_GetWeaponHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   /* Retail returns the value of the call at 0x004F2060: the slot at human+0x4c4 is
    * the weapon handler and 0 selects its first entry. */

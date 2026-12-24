@@ -18,7 +18,7 @@
 
 void VarString_Init(VarString * varString)
 {
-  rt_native_method_enter(0x004F1320u, "VarString_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((varString))))));
+  rt_native_method_enter(0x004F1320u, "VarString_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(varString)));
   GuestVarString *self = (GuestVarString *)igi_ptr((uintptr_t)(varString));
   self->text = 0;
   self->expanded = 0;

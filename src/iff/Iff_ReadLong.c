@@ -17,7 +17,7 @@
 
 uint32_t Iff_ReadLong(uint8_t * param)
 {
-  rt_native_method_enter(0x005179D0u, "Iff_ReadLong", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((param))))));
+  rt_native_method_enter(0x005179D0u, "Iff_ReadLong", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(param)));
   /* IFF longs are big-endian, assembled byte by byte. */
   uint32_t byte0 = param[0];
   uint32_t byte1 = param[1];

@@ -17,7 +17,7 @@
 
 void Task_FalseHandler(void * dataPtr, char * text)
 {
-  rt_native_method_enter(0x0045F920u, "Task_FalseHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
+  rt_native_method_enter(0x0045F920u, "Task_FalseHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(text));
   *out = 0;

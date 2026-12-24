@@ -17,7 +17,7 @@
 
 void SplinePathGuide_Create(SplinePathGuide * splinePathGuide)
 {
-  rt_native_method_enter(0x0051AE50u, "SplinePathGuide_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePathGuide))))));
+  rt_native_method_enter(0x0051AE50u, "SplinePathGuide_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePathGuide)));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePathGuide)))));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x20)))) = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x24)))) = 0xffffffff;

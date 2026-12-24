@@ -17,7 +17,7 @@
 
 IffNode * Iff_Parse(unsigned char * bytePtr)
 {
-  rt_native_method_enter(0x00517A00u, "Iff_Parse", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bytePtr))))));
+  rt_native_method_enter(0x00517A00u, "Iff_Parse", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(bytePtr)));
   uint32_t blob_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bytePtr)))));
   int32_t first_tag;
   uint32_t root_node;

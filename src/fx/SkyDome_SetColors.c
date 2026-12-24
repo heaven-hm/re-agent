@@ -17,7 +17,7 @@
 
 void SkyDome_SetColors(SkyDome * skyDome, const float * floatPtr, const float * floatPtr2, const float * floatPtr3, const float * floatPtr4, const float * floatPtr5)
 {
-  rt_native_method_enter(0x0052D2B0u, "SkyDome_SetColors", 6u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((skyDome))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((floatPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((floatPtr2))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((floatPtr3))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((floatPtr4))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((floatPtr5))))));
+  rt_native_method_enter(0x0052D2B0u, "SkyDome_SetColors", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(skyDome)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr4)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr5)));
   uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(skyDome));
   uint32_t * top = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
   uint32_t * vecC2 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr2));

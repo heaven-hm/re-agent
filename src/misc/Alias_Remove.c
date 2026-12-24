@@ -18,7 +18,7 @@
 
 void Alias_Remove(const char *name)
 {
-  rt_native_method_enter(0x004B13A0u, "Alias_Remove", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((name))))));
+  rt_native_method_enter(0x004B13A0u, "Alias_Remove", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(name)));
   GuestFileAlias *aliases = (GuestFileAlias *)igi_ptr((uintptr_t)US_FILE_ALIASES_BASE);
   int aliasIndex;
 

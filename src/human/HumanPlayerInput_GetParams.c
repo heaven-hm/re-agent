@@ -17,7 +17,7 @@
 
 void HumanPlayerInput_GetParams(HumanPlayerInput * humanPlayerInput, void ** dataPtr)
 {
-  rt_native_method_enter(0x0045DF40u, "HumanPlayerInput_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayerInput))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x0045DF40u, "HumanPlayerInput_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayerInput)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayerInput)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_005bdac8;

@@ -17,7 +17,7 @@
 
 void ComputerItem_AddToList(ComputerItem * computerItem, void * dataPtr)
 {
-  rt_native_method_enter(0x0046B940u, "ComputerItem_AddToList", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerItem))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x0046B940u, "ComputerItem_AddToList", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerItem)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerItem)))));
   uint32_t list = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   MenuItemTask_AddToList(((ItemList **)igi_ptr((uintptr_t)((list)))), ((ItemNode *)igi_ptr((uintptr_t)((item + 0x54)))));

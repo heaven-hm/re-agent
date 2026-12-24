@@ -22,7 +22,7 @@
 
 void MenuWindow_GetSize(MenuWindow * menuWindow, ChildSize * childSize)
 {
-  rt_native_method_enter(0x00424400u, "MenuWindow_GetSize", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuWindow))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((childSize))))));
+  rt_native_method_enter(0x00424400u, "MenuWindow_GetSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuWindow)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(childSize)));
   const uint8_t *window = (const uint8_t *)igi_ptr((uintptr_t)(menuWindow));
   uint8_t *sizeOut = (uint8_t *)igi_ptr((uintptr_t)(childSize));
 

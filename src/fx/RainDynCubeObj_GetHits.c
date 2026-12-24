@@ -17,7 +17,7 @@
 
 void RainDynCubeObj_GetHits(void ** dataPtr, int * intPtr, int * intPtr2)
 {
-  rt_native_method_enter(0x004F8140u, "RainDynCubeObj_GetHits", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr2))))));
+  rt_native_method_enter(0x004F8140u, "RainDynCubeObj_GetHits", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr2)));
   int32_t hits = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   int32_t counts = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr)))));
   int32_t * num = (int32_t *)igi_ptr((uintptr_t)(intPtr2));

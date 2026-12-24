@@ -17,7 +17,7 @@
 
 int LocalDevice_Read(int intValue, LocalFile * localFile, void * buf, int intValue2)
 {
-  rt_native_method_enter(0x0050A450u, "LocalDevice_Read", 4u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((localFile))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((buf))))), (uint64_t)(uint32_t)(intValue2));
+  rt_native_method_enter(0x0050A450u, "LocalDevice_Read", 4u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(localFile)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(buf)), (uint64_t)(uint32_t)(intValue2));
   uint32_t dev = (uint32_t)(intValue);
   int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((localFile)))));
   uint32_t buffer = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((buf)))));

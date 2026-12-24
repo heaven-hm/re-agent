@@ -17,7 +17,7 @@
 
 Task ** TaskRef_Add(Task * task2)
 {
-  rt_native_method_enter(0x00401AE0u, "TaskRef_Add", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2))))));
+  rt_native_method_enter(0x00401AE0u, "TaskRef_Add", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   uint32_t index = *((uint32_t *)igi_ptr((uintptr_t)(0x00567C40)));
   uint32_t address_table = *((uint32_t *)igi_ptr((uintptr_t)(0x00567C3C)));

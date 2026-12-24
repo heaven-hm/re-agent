@@ -17,7 +17,7 @@
 
 AsmRef * Asm_AddLabelRef(QvmAsm * qvmAsm, const char * text)
 {
-  rt_native_method_enter(0x004BAFD0u, "Asm_AddLabelRef", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvmAsm))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
+  rt_native_method_enter(0x004BAFD0u, "Asm_AddLabelRef", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvmAsm)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   uint32_t valueA = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvmAsm)))));
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   int32_t label;

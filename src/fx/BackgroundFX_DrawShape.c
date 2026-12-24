@@ -17,7 +17,7 @@
 
 void BackgroundFX_DrawShape(BgShape * bgShape, BgTransform * bgTransform)
 {
-  rt_native_method_enter(0x00419950u, "BackgroundFX_DrawShape", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bgShape))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bgTransform))))));
+  rt_native_method_enter(0x00419950u, "BackgroundFX_DrawShape", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(bgShape)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(bgTransform)));
   int32_t * text = (int32_t *)igi_ptr((uintptr_t)(bgShape));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bgTransform)))));
   int32_t intValue1;

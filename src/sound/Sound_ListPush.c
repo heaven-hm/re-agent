@@ -17,7 +17,7 @@
 
 void Sound_ListPush(SoundNode * soundNode, SoundNode ** soundNodePtr)
 {
-  rt_native_method_enter(0x00495620u, "Sound_ListPush", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundNode))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundNodePtr))))));
+  rt_native_method_enter(0x00495620u, "Sound_ListPush", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundNode)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundNodePtr)));
   int32_t node_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundNode)))));
   int32_t head_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundNodePtr)))));
   uint32_t head = *((uint32_t *)igi_ptr((uintptr_t)(head_address)));

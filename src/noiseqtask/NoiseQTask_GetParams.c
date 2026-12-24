@@ -17,7 +17,7 @@
 
 void NoiseQTask_GetParams(NoiseQTask * noiseQTask, void ** dataPtr)
 {
-  rt_native_method_enter(0x005203F0u, "NoiseQTask_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((noiseQTask))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x005203F0u, "NoiseQTask_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(noiseQTask)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t num = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((noiseQTask)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_00a8383c;

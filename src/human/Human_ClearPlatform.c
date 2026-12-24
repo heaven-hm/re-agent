@@ -17,7 +17,7 @@
 
 void Human_ClearPlatform(Human * human2)
 {
-  rt_native_method_enter(0x00463550u, "Human_ClearPlatform", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2))))));
+  rt_native_method_enter(0x00463550u, "Human_ClearPlatform", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x76c)))) = 0;
   Human_ShowShadow(((Human *)igi_ptr((uintptr_t)((human)))));

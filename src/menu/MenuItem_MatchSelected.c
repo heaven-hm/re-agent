@@ -17,7 +17,7 @@
 
 void MenuItem_MatchSelected(MenuItem * menuItem, MenuItemSearch * menuItemSearch)
 {
-  rt_native_method_enter(0x00505A60u, "MenuItem_MatchSelected", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuItem))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuItemSearch))))));
+  rt_native_method_enter(0x00505A60u, "MenuItem_MatchSelected", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuItem)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuItemSearch)));
   int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuItem)))));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuItemSearch)))));
   if (*((char *)igi_ptr((uintptr_t)((item + 0x4e)))) != '\0') {

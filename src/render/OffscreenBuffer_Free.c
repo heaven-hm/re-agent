@@ -17,7 +17,7 @@
 
 void OffscreenBuffer_Free(OffscreenBuffer * offscreenBuffer)
 {
-  rt_native_method_enter(0x004983D0u, "OffscreenBuffer_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((offscreenBuffer))))));
+  rt_native_method_enter(0x004983D0u, "OffscreenBuffer_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(offscreenBuffer)));
   int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((offscreenBuffer)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((valueB + 8)))) == globalData_00bcaaa8) {
     globalData_00bcaaa8 = 0;

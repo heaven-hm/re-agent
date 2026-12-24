@@ -17,7 +17,7 @@
 
 uint32_t Task_ClearPair(uint32_t * valueA, uint32_t * valueB)
 {
-  rt_native_method_enter(0x00401F40u, "Task_ClearPair", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((valueA))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((valueB))))));
+  rt_native_method_enter(0x00401F40u, "Task_ClearPair", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(valueA)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(valueB)));
   *valueA = 0;
   /* Retail: mov eax,[esp+4]; mov ecx,[esp+8]; mov [eax],0; mov [ecx],0; ret. */
   *valueA = 0;

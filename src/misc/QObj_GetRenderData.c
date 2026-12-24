@@ -17,7 +17,7 @@
 
 void * QObj_GetRenderData(QObj * qObj)
 {
-  rt_native_method_enter(0x004D9800u, "QObj_GetRenderData", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qObj))))));
+  rt_native_method_enter(0x004D9800u, "QObj_GetRenderData", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qObj)));
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qObj)))));
   return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x48)))))))));
 

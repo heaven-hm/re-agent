@@ -17,7 +17,7 @@
 
 void WeaponConfig_Create(WeaponConfig * weaponConfig)
 {
-  rt_native_method_enter(0x00407BA0u, "WeaponConfig_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((weaponConfig))))));
+  rt_native_method_enter(0x00407BA0u, "WeaponConfig_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(weaponConfig)));
   uint32_t count = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((weaponConfig)))));
   WeaponConfig_Clear(((WeaponConfig *)igi_ptr((uintptr_t)((count)))));
   return;

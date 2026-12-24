@@ -17,7 +17,7 @@
 
 unsigned int SymbolTable_Hash(const char * text, unsigned int uintValue)
 {
-  rt_native_method_enter(0x004C0530u, "SymbolTable_Hash", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))), (uint64_t)(uint32_t)(uintValue));
+  rt_native_method_enter(0x004C0530u, "SymbolTable_Hash", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)(uintValue));
   uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(text));
   uint32_t count = (uint32_t)(uintValue);
   uint8_t byteValue1;

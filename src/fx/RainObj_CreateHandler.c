@@ -20,7 +20,7 @@
 
 void RainObj_CreateHandler(RainObj * rainObj)
 {
-  rt_native_method_enter(0x004F6C00u, "RainObj_CreateHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rainObj))))));
+  rt_native_method_enter(0x004F6C00u, "RainObj_CreateHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(rainObj)));
   uint8_t *obj = (uint8_t *)igi_ptr((uintptr_t)rainObj);
   uint32_t *slots = (uint32_t *)igi_ptr((uintptr_t)US_RAINOBJ_LIST_BASE);
   uint32_t slot;

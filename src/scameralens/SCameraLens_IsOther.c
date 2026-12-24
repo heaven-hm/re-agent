@@ -20,7 +20,7 @@
 
 void SCameraLens_IsOther(SCameraLens * sCameraLens, char * text)
 {
-  rt_native_method_enter(0x004423C0u, "SCameraLens_IsOther", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sCameraLens))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
+  rt_native_method_enter(0x004423C0u, "SCameraLens_IsOther", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sCameraLens)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   int32_t *textWords = (int32_t *)igi_ptr((uintptr_t)(text));
   int32_t camera = *((int32_t *)igi_ptr((uintptr_t)((uint32_t)sCameraLens + SCAMERA_LENS_CAMERA_OFFSET)));
   uint8_t *result = (uint8_t *)igi_ptr((uintptr_t)(text));

@@ -17,7 +17,7 @@
 
 void TextWin_SetVisible(TextWin * textWin, char character)
 {
-  rt_native_method_enter(0x004E7830u, "TextWin_SetVisible", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textWin))))), (uint64_t)(uint32_t)(character));
+  rt_native_method_enter(0x004E7830u, "TextWin_SetVisible", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textWin)), (uint64_t)(uint32_t)(character));
   int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textWin)))));
   int32_t enabled = (int32_t)(character);
   *((int32_t *)igi_ptr((uintptr_t)((weight + 4)))) = (int32_t)enabled;

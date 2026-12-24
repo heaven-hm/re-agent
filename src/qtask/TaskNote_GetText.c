@@ -18,7 +18,7 @@
 
 const char * TaskNote_GetText(Task *task)
 {
-  rt_native_method_enter(0x004F1180u, "TaskNote_GetText", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task))))));
+  rt_native_method_enter(0x004F1180u, "TaskNote_GetText", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)));
   uint32_t note = (uint32_t)igi_guest_addr(TaskNote_Find(task));
 
   if (note == 0) {

@@ -20,7 +20,7 @@ extern void src_guest_stack_free(uint32_t size);
 
 ScriptValue * Game_DisablePlayerInput(ScriptValue * scriptValue)
 {
-  rt_native_method_enter(0x004157D0u, "Game_DisablePlayerInput", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scriptValue))))));
+  rt_native_method_enter(0x004157D0u, "Game_DisablePlayerInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
   int32_t player;
   int32_t intValue2;

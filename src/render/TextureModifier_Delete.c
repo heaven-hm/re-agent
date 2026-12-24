@@ -21,7 +21,7 @@
 
 void TextureModifier_Delete(TextureModifier * textureModifier)
 {
-  rt_native_method_enter(0x00506240u, "TextureModifier_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textureModifier))))));
+  rt_native_method_enter(0x00506240u, "TextureModifier_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textureModifier)));
   uint8_t *obj = (uint8_t *)igi_ptr((uintptr_t)textureModifier);
   int32_t index;
 

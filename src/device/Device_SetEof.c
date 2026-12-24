@@ -20,7 +20,7 @@
 
 void Device_SetEof(int device_index, void * dataPtr)
 {
-  rt_native_method_enter(0x004B1D40u, "Device_SetEof", 2u, (uint64_t)(uint32_t)(device_index), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x004B1D40u, "Device_SetEof", 2u, (uint64_t)(uint32_t)(device_index), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   int32_t device = device_index;
   /* The callback is the pointer argument itself; the guest roundtrip is a no-op. */
   uint32_t callback = igi_guest_addr(dataPtr);

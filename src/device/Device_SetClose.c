@@ -17,7 +17,7 @@
 
 void Device_SetClose(int device_index, void * dataPtr)
 {
-  rt_native_method_enter(0x004B1C40u, "Device_SetClose", 2u, (uint64_t)(uint32_t)(device_index), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x004B1C40u, "Device_SetClose", 2u, (uint64_t)(uint32_t)(device_index), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   int32_t dev = (int32_t)(device_index);
   uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   *((uint32_t *)igi_ptr((uintptr_t)((&globalData_009436bc + dev * 0x8c)))) = callback;

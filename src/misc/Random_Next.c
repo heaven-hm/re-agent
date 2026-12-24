@@ -17,7 +17,7 @@
 
 unsigned int Random_Next(Random * random)
 {
-  rt_native_method_enter(0x004B4740u, "Random_Next", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((random))))));
+  rt_native_method_enter(0x004B4740u, "Random_Next", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(random)));
   /* Three-word xorshift-style step over { a, b, c }; returns the new a. */
   uint32_t *state = (uint32_t *)igi_ptr((uintptr_t)(random));
   uint32_t value = state[2] ^ (state[0] >> 7);

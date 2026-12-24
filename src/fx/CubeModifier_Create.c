@@ -55,7 +55,7 @@ _Static_assert(sizeof(GuestCubeModifier) == 0x178, "GuestCubeModifier");
 
 void CubeModifier_Create(CubeModifier * cubeModifier)
 {
-  rt_native_method_enter(0x0052B320u, "CubeModifier_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cubeModifier))))));
+  rt_native_method_enter(0x0052B320u, "CubeModifier_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cubeModifier)));
   GuestCubeModifier *self = (GuestCubeModifier *)igi_ptr((uintptr_t)cubeModifier);
   uint32_t *slots = (uint32_t *)igi_ptr((uintptr_t)US_CUBE_MODIFIERS_BASE);
   uint32_t slot;

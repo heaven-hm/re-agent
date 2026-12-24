@@ -17,7 +17,7 @@
 
 void List_AddTail(List * list, Node * node)
 {
-  rt_native_method_enter(0x004AF8F0u, "List_AddTail", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((list))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((node))))));
+  rt_native_method_enter(0x004AF8F0u, "List_AddTail", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(list)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(node)));
   int32_t list_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((list)))));
   int32_t node_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((node)))));
   uint32_t previous_tail = *((uint32_t *)igi_ptr((uintptr_t)((list_address + 8))));

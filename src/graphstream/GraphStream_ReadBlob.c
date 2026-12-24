@@ -20,7 +20,7 @@ extern void src_guest_stack_free(uint32_t size);
 
 char GraphStream_ReadBlob(GraphStream * graphStream, void * dataPtr, int intValue)
 {
-  rt_native_method_enter(0x004FA9D0u, "GraphStream_ReadBlob", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStream))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004FA9D0u, "GraphStream_ReadBlob", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStream)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)(intValue));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStream)))));
   uint32_t out = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t size = (uint32_t)(intValue);

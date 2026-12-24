@@ -17,7 +17,7 @@
 
 void GunHolder_GetDetection(GunHolder * gunHolder, void ** dataPtr)
 {
-  rt_native_method_enter(0x0046E9E0u, "GunHolder_GetDetection", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunHolder))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x0046E9E0u, "GunHolder_GetDetection", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gunHolder)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunHolder)))));
   int32_t * out = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = task + 0x168;
