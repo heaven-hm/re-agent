@@ -38,7 +38,7 @@ uint16_t CarDoor_GetType();
 void CarDoor_Init(void);
 void CarDoor_Move(VehiclePart * vehiclePart, PartMoveArg * partMoveArg);
 void CarDoor_ParseArgs(void * dataPtr, PartScriptArg * partScriptArg);
-uint32_t CarDoor_SetOpen();
+void CarDoor_SetOpen(int32_t car_door, uint8_t open);
 void Car_ApplyWheelDrop(Car * car);
 void Car_Blast(Car * car, char * text);
 void Car_Close(void);

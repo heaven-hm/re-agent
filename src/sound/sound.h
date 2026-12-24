@@ -203,8 +203,8 @@ void Sound_SetListener(const float * floatPtr, const double * pos, const double 
 void Sound_SetPitch(Task * task2, float floatValue);
 void Sound_SetPos(Task * task2, Vec3d * pos);
 void Sound_SetRate(int intValue);
-uint32_t Sound_SetSilent();
-uint32_t Sound_SetUnusedByte();
+void Sound_SetSilent(uint8_t enabled);
+void Sound_SetUnusedByte(uint8_t value);
 void Sound_SetUnusedOff(int intValue);
 void Sound_SetUpdateRate(int intValue);
 uint32_t Sound_SetVolume();

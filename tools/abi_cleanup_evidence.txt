@@ -79,6 +79,27 @@ BreakScript	0x004B8C10	cdecl	c3 at 0x004B8C55 -- plain ret, caller cleans the si
 MenuManager_DeactivatePopuScreen	0x00417960	cdecl	c3 at 0x004179AD -- plain ret, caller cleans the two arguments
 Game_EnablePlayerInput	0x00415830	cdecl	c3 at 0x00415889 -- plain ret, caller cleans the single out-pointer argument
 Game_DisablePlayerInput	0x004157D0	cdecl	c3 at 0x00415829 -- plain ret, caller cleans the single out-pointer argument
+Sound_SetSilent	0x004E7340	cdecl	c3 at 0x004E7349 -- `ret` with no immediate, so the caller pops the one argument slot; the declaration `void Sound_SetSilent(uint8_t enabled)` is cdecl and reads the slot's low byte only
+Sound_SetUnusedByte	0x004E6060	cdecl	c3 at 0x004E6063 -- `ret` with no immediate, so the caller pops the one argument slot; the declaration `void Sound_SetUnusedByte(uint8_t value)` is cdecl
+Rain_SetFalling	0x00499F90	cdecl	c3 at 0x00499F9E -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void Rain_SetFalling(int32_t result, uint8_t enabled)` is cdecl
+Particle2D_SetAutoDelete	0x004FE5D0	cdecl	c3 at 0x004FE5DE -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void Particle2D_SetAutoDelete(int32_t particleSystem, uint8_t enabled)` is cdecl
+CarDoor_SetOpen	0x00426D80	cdecl	c3 at 0x00426D8E -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void CarDoor_SetOpen(int32_t car_door, uint8_t open)` is cdecl
+Door_SetPicked	0x00447D60	cdecl	c3 at 0x00447D6E -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void Door_SetPicked(int32_t door, uint8_t picked)` is cdecl
+SimpointObjContainer_SetAutoDelete	0x00503D50	cdecl	c3 at 0x00503D5B -- `ret` with no immediate, so the caller pops both argument slots; the declaration `void SimpointObjContainer_SetAutoDelete(int32_t container, uint8_t enabled)` is cdecl
+AddAmmo_Close	0x0046DCE0	cdecl	c3 at 0x0046DCFB -- bare `ret`, the void(void) body pops nothing; AddAmmo_Close
+AlarmControl_Close	0x00440BE0	cdecl	c3 at 0x00440BFB -- bare `ret`, the void(void) body pops nothing; AlarmControl_Close
+AlarmLight_Close	0x0043A810	cdecl	c3 at 0x0043A838 -- bare `ret`, the void(void) body pops nothing; AlarmLight_Close
+AmbientArea_Close	0x0044C810	cdecl	c3 at 0x0044C82B -- bare `ret`, the void(void) body pops nothing; AmbientArea_Close
+AmmoPickup_Close	0x0046DB10	cdecl	c3 at 0x0046DB37 -- bare `ret`, the void(void) body pops nothing; AmmoPickup_Close
+AnimCam_Close	0x0052A210	cdecl	c3 at 0x0052A22B -- bare `ret`, the void(void) body pops nothing; AnimCam_Close
+AnimScaleTask_Close	0x0052AFB0	cdecl	c3 at 0x0052AFD4 -- bare `ret`, the void(void) body pops nothing; AnimScaleTask_Close
+AreaActivate_Close	0x005049F0	cdecl	c3 at 0x00504A27 -- bare `ret`, the void(void) body pops nothing; AreaActivate_Close
+AsciiBox_Shutdown	0x0041D050	cdecl	c3 at 0x0041D074 -- bare `ret`, the void(void) body pops nothing; AsciiBox_Shutdown
+BinocularOverlay_Close	0x004725D0	cdecl	c3 at 0x004725F8 -- bare `ret`, the void(void) body pops nothing; BinocularOverlay_Close
+Building_Close	0x00448B50	cdecl	c3 at 0x00448B6B -- bare `ret`, the void(void) body pops nothing; Building_Close
+Cabinet_Close	0x00444B00	cdecl	c3 at 0x00444B28 -- bare `ret`, the void(void) body pops nothing; Cabinet_Close
+CameraFilter_Close	0x004A4F60	cdecl	c3 at 0x004A4FE7 -- bare `ret`, the void(void) body pops nothing; CameraFilter_Close
+CarAI_Close	0x00426610	cdecl	c3 at 0x0042662B -- bare `ret`, the void(void) body pops nothing; CarAI_Close
 AIFunction_SetAlarmAccess	0x0044E330	cdecl	c3 at 0x0044E386 -- plain ret, caller cleans the three arguments
 AIFunction_SetAlarmControlID	0x0044E2D0	cdecl	c3 at 0x0044E326 -- plain ret, caller cleans the three arguments
 AIFunction_SetAlarmTriggerID	0x0044E270	cdecl	c3 at 0x0044E2C6 -- plain ret, caller cleans the three arguments

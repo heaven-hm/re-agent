@@ -98,7 +98,7 @@ void Door_ParamsChanged(Door * door, char * text);
 void Door_Place(Door * door);
 void Door_RemoveSymbols(Door * door);
 void Door_RunHandler(Door * door);
-uint32_t Door_SetPicked();
+void Door_SetPicked(int32_t door, uint8_t picked);
 void Door_Toggle(char * doorBytes);
 void Door_UpdateLocal(Door * door);
 uint32_t ElevatorFloorIndicator_Action();
