@@ -15,16 +15,23 @@
  */
 #include "anim.h"
 
-void Anim_SetSpeed(BoneObj * boneObj, int intValue, float floatValue)
+void Anim_SetSpeed(BoneObj * boneObj, int intValue, uint32_t speed_bits)
 {
-  uint32_t object = (uint32_t)igi_guest_addr((const void *)(boneObj));
-  uint32_t track = (uint32_t)(intValue);
-  double speed = (double)(floatValue);
-  int32_t inst;
+  rt_native_method_enter(0x004D6580u, "Anim_SetSpeed", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(boneObj)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(speed_bits));
+  rt_native_method_enter(0x004D6580u, "Anim_SetSpeed", 3u,
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((boneObj))))),
+                         (uint64_t)(uint32_t)(intValue),
+                         (uint64_t)(uint32_t)(speed_bits));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((boneObj)))));
+  int32_t instGuest;
+  AnimInst * inst;
 
-  inst = Anim_GetInst((BoneObj *)(uintptr_t)(object), (int)(track));
-  *(float *)(inst + 0x28) = globalData_00a54658 * speed;
-  BoneObj_UpdateAnimDirection((AnimInst *)(uintptr_t)(inst));
+  inst = Anim_GetInst(((BoneObj *)igi_ptr((uintptr_t)((object)))), (int)(intValue));
+  /* Retail: fld dword ptr [0xa54658] (the 4800 frame-rate scale) / fmul dword ptr [esp+0x14]
+     (the speed argument) / fstp dword ptr [eax+0x28], then BoneObj_UpdateAnimDirection(inst). */
+  instGuest = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((inst)))));
+  *(uint32_t *)igi_ptr((uintptr_t)(instGuest + 0x28)) =
+      igi_float_bits(igi_bits_float(globalData_00a54658) * igi_bits_float(speed_bits));
+  BoneObj_UpdateAnimDirection((AnimInst *)igi_ptr((uintptr_t)(instGuest)));
   return;
-
 }
