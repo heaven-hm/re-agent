@@ -103,6 +103,18 @@
    "rule": "tail-jump target entry recovery from symbols/symbols.tsv",
    "measured": "activated by this analyzer change only: 1713 -> 1719 active with no native removed, measured from scratch at 6fc8efe21",
    "test": "tests/native/test_VirModel_SaveCount.py"
+  },
+  "Light_Open": {
+   "address": "0x004DA880",
+   "rule": "body fix after analyzer tail-jump entry recovery",
+   "measured": "activated by this body fix only: 2006 -> 2008 active with no native removed, measured from a configure of this branch at 4c252b83e",
+   "test": "tests/native/test_Light_Open.py"
+  },
+  "CellMask_Init": {
+   "address": "0x004E55C0",
+   "rule": "body fix after analyzer tail-jump entry recovery",
+   "measured": "activated by this body fix only: 2006 -> 2008 active with no native removed, measured from a configure of this branch at 4c252b83e",
+   "test": "tests/native/test_CellMask_Init.py"
   }
  },
  "rule_changes": [
