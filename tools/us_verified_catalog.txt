@@ -119,3 +119,14 @@
 0x004DDF60 SectorObject_Create src/object/SectorObject_Create.c
 0x00485D20 StatusMessageScreen_RemoveLine src/menu/StatusMessageScreen_RemoveLine.c
 0x00401270 TaskEvent_WarnLeaks src/qtask/TaskEvent_WarnLeaks.c
+0x004EFA90 Param32_Copy src/script/Param32_Copy.c
+0x004EFAA0 Param32_Paste src/script/Param32_Paste.c
+0x004F0560 ParamBool8_Copy src/script/ParamBool8_Copy.c
+0x004F0570 ParamBool8_Paste src/script/ParamBool8_Paste.c
+0x004F0170 ParamInt16_Copy src/script/ParamInt16_Copy.c
+0x004F0190 ParamInt16_Paste src/script/ParamInt16_Paste.c
+0x004BF390 Lexer_Line src/script/Lexer_Line.c
+0x004C0230 Lexer_TextLine src/script/Lexer_TextLine.c
+0x004F16C0 VarString_HasExpr src/varstring/VarString_HasExpr.c
+0x004D0DA0 ModelLod_GetTexAnimFrames src/render/ModelLod_GetTexAnimFrames.c
+0x004D0DC0 ModelLod_SetTexAnimFrame src/render/ModelLod_SetTexAnimFrame.c

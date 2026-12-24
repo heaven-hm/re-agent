@@ -38,11 +38,11 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 794 |
-| - oracle bucket | 794 |
+| VERIFIED (total) | 805 |
+| - oracle bucket | 805 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1469 |
-| - oracle bucket | 1402 |
+| INSUFFICIENT_EVIDENCE (total) | 1458 |
+| - oracle bucket | 1391 |
 | - harness bucket | 67 |
 | BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
@@ -52,9 +52,9 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 794 |
+| VERIFIED | 805 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1402 |
+| INSUFFICIENT_EVIDENCE | 1391 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 | ENTRY_POINT_BLOCKED (register, never promoted) | 1 |
@@ -9602,6 +9602,138 @@ Oracle bucket (1441 retail-evidenced functions):
 - Side effects: none observed
 - Test result: 
 - Limitations: none recorded
+- Notes: 
+
+### `Param32_Copy` @ `0x004EFA90`
+
+- Source: `src/script/Param32_Copy.c`
+- Test: `tests/native/test_Param32_Copy.py::test_Param32_Copy_param32_copy_fixture`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a source dword, a destination pointer slot, and a non-zero destination value; the body copies one dword through the pointer.
+- Observables compared: destination dword at OUT, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Only one non-zero copy is swept.
+- Notes: 
+
+### `Param32_Paste` @ `0x004EFAA0`
+
+- Source: `src/script/Param32_Paste.c`
+- Test: `tests/native/test_Param32_Paste.py::test_Param32_Paste_param32_paste_fixture`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a source pointer slot and a non-zero destination dword; the body pastes one dword through the source pointer.
+- Observables compared: destination dword at OUT, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Only one non-zero paste is swept.
+- Notes: 
+
+### `ParamBool8_Copy` @ `0x004F0560`
+
+- Source: `src/script/ParamBool8_Copy.c`
+- Test: `tests/native/test_ParamBool8_Copy.py::test_ParamBool8_Copy_parambool8_copy_fixture`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-zero byte source, a destination pointer slot, and a zero destination buffer; the body copies one byte through the pointer.
+- Observables compared: destination dword at OUT, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Only one non-zero byte copy is swept.
+- Notes: 
+
+### `ParamBool8_Paste` @ `0x004F0570`
+
+- Source: `src/script/ParamBool8_Paste.c`
+- Test: `tests/native/test_ParamBool8_Paste.py::test_ParamBool8_Paste_parambool8_paste_fixture`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a source pointer slot and a zero destination byte; the body pastes one byte through the source pointer.
+- Observables compared: destination byte at DST, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Only one non-zero byte paste is swept.
+- Notes: 
+
+### `ParamInt16_Copy` @ `0x004F0170`
+
+- Source: `src/script/ParamInt16_Copy.c`
+- Test: `tests/native/test_ParamInt16_Copy.py::test_ParamInt16_Copy_paramint16_copy_fixture`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-zero 16-bit source, a destination pointer slot, and a non-zero destination buffer; the body copies one 16-bit value through the pointer.
+- Observables compared: destination dword at OUT, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Only one non-zero copy is swept.
+- Notes: 
+
+### `ParamInt16_Paste` @ `0x004F0190`
+
+- Source: `src/script/ParamInt16_Paste.c`
+- Test: `tests/native/test_ParamInt16_Paste.py::test_ParamInt16_Paste_paramint16_paste_fixture`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a source pointer slot and a non-zero destination dword; the body pastes one 16-bit value through the source pointer.
+- Observables compared: destination dword at DST, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Only one non-zero paste is swept.
+- Notes: 
+
+### `Lexer_Line` @ `0x004BF390`
+
+- Source: `src/script/Lexer_Line.c`
+- Test: `tests/native/test_Lexer_Line.py::test_Lexer_Line_lexer_line_fixture`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the lexer pointer and a non-zero line value at lexer+0xc; the body returns line+1.
+- Observables compared: return value, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single non-zero line value.
+- Notes: 
+
+### `Lexer_TextLine` @ `0x004C0230`
+
+- Source: `src/script/Lexer_TextLine.c`
+- Test: `tests/native/test_Lexer_TextLine.py::test_Lexer_TextLine_lexer_textline_fixture`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the lexer pointer and a non-zero line value at lexer+0xc; the body returns that line.
+- Observables compared: return value, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single non-zero line value.
+- Notes: 
+
+### `VarString_HasExpr` @ `0x004F16C0`
+
+- Source: `src/varstring/VarString_HasExpr.c`
+- Test: `tests/native/test_VarString_HasExpr.py::test_VarString_HasExpr_varstring_hasexpr_fixture`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a VarString with non-null text, non-null expanded string, and a non-null expression so the body takes the true branch.
+- Observables compared: return value, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the true branch with populated fields is swept.
+- Notes: 
+
+### `ModelLod_GetTexAnimFrames` @ `0x004D0DA0`
+
+- Source: `src/render/ModelLod_GetTexAnimFrames.c`
+- Test: `tests/native/test_ModelLod_GetTexAnimFrames.py::test_ModelLod_GetTexAnimFrames_modellod_gettexanimframes_fixture`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a GuestModelLod, its GuestMesh, and a non-zero animation index; the body reads the animation frame at index 2.
+- Observables compared: return value, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single non-zero animation index.
+- Notes: 
+
+### `ModelLod_SetTexAnimFrame` @ `0x004D0DC0`
+
+- Source: `src/render/ModelLod_SetTexAnimFrame.c`
+- Test: `tests/native/test_ModelLod_SetTexAnimFrame.py::test_ModelLod_SetTexAnimFrame_modellod_settexanimframe_fixture`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a GuestModelLod and mesh with a non-zero animation index; the body writes the frame at index 2+1 dword offset.
+- Observables compared: animation table dword at index 2, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single non-zero animation index.
 - Notes: 
 
 ## Faulted functions

@@ -727,3 +727,14 @@ Gun_Reset	0x004785F0	cdecl	c3 at 0x00478638 -- bare `ret`, the one gun pointer i
 GunShot_AddBullet	0x0047B190	cdecl	c3 at 0x0047B25B -- `ret` with no immediate, cdecl
 BoneObj_InitAnimInst	0x004D4F60	cdecl	c3 at 0x004D504F -- `ret` with no immediate, cdecl
 Qvm_OpPushF	0x004BE9A0	cdecl	c3 at 0x004BE9C4 -- `ret` with no immediate, cdecl
+Param32_Copy	0x004EFA90	cdecl	c3 at 0x004EFA9E -- `ret` with no immediate, caller pops the arguments
+Param32_Paste	0x004EFAA0	cdecl	c3 at 0x004EFAAE -- `ret` with no immediate, caller pops the arguments
+ParamBool8_Copy	0x004F0560	cdecl	c3 at 0x004F056E -- `ret` with no immediate, caller pops the arguments
+ParamBool8_Paste	0x004F0570	cdecl	c3 at 0x004F057E -- `ret` with no immediate, caller pops the arguments
+ParamInt16_Copy	0x004F0170	cdecl	c3 at 0x004F0180 -- `ret` with no immediate, caller pops the arguments
+ParamInt16_Paste	0x004F0190	cdecl	c3 at 0x004F01A0 -- `ret` with no immediate, caller pops the arguments
+Lexer_Line	0x004BF390	cdecl	c3 at 0x004BF39A -- `ret` with no immediate, caller pops the arguments
+Lexer_TextLine	0x004C0230	cdecl	c3 at 0x004C0239 -- `ret` with no immediate, caller pops the arguments
+VarString_HasExpr	0x004F16C0	cdecl	c3 at 0x004F16CB and 0x004F16D6 and 0x004F16DF -- `ret` with no immediate, caller pops the arguments
+ModelLod_GetTexAnimFrames	0x004D0DA0	cdecl	c3 at 0x004D0DB4 -- `ret` with no immediate, caller pops the arguments
+ModelLod_SetTexAnimFrame	0x004D0DC0	cdecl	c3 at 0x004D0DD9 -- `ret` with no immediate, caller pops the arguments
