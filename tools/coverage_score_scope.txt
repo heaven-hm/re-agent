@@ -1,4 +1,4 @@
-# Four-measure coverage register scope: the whole active set at commit be5adcd40.
+# Four-measure coverage register scope: the whole active set at commit 1dd140ddd.
 # One row per active native: Symbol<TAB>address<TAB>module<TAB>ret_mask<TAB>nargs<TAB>arg_is_ptr_bitmask.
 # Generated from build/gen/src_dispatch.c (tools/gen_src_bridge.py) at that commit,
 # with the retail executable dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
@@ -204,6 +204,7 @@ AppContext_SethWnd	0x0048F0E0	core	0xFFFFFFFF	1	0x00
 AppMain_AddWinProcCallback	0x0048F490	core	0x00000000	1	0x00
 AppMain_SetRunning	0x0048F480	core	0x00000000	1	0x00
 AppMain_WinMain	0x0048F530	core	0xFFFFFFFF	4	0x05
+App_SetErrorHandlers	0x00498900	core	0x00000000	0	0x00
 AreaActivate_Activate	0x00504530	world	0x00000000	1	0x01
 AreaActivate_AddCriteria	0x00504A30	world	0xFFFFFFFF	2	0x01
 AreaActivate_Close	0x005049F0	world	0x00000000	0	0x00
@@ -894,6 +895,7 @@ GunShot_Release	0x0047B170	weapon	0x00000000	2	0x01
 GunShot_UpdateTrails	0x0047C560	weapon	0x00000000	1	0x01
 Gun_AddHandler	0x0047A9E0	weapon	0x00000000	2	0x03
 Gun_Close	0x0047AA40	weapon	0x00000000	0	0x00
+Gun_CollFilter	0x0047A8E0	weapon	0x00000000	2	0x03
 Gun_Delete	0x004754A0	weapon	0x00000000	1	0x01
 Gun_DrawHandler	0x00478970	weapon	0x00000000	1	0x01
 Gun_GetEvent0	0x00477C00	weapon	0x000000FF	0	0x00
@@ -1241,6 +1243,7 @@ Mem_Free	0x004B0D10	mem	0x00000000	1	0x01
 Mem_GetMode	0x004B0DB0	mem	0x000000FF	0	0x00
 Mem_Init	0x004B0BA0	mem	0x00000000	0	0x00
 Mem_PopMode	0x004B0D90	mem	0x00000000	0	0x00
+Mem_PushMode	0x004B0D60	mem	0xFFFFFFFF	1	0x00
 Mem_SetDefaultMode	0x004B0D40	mem	0x00000000	0	0x00
 MenuButton_GetParams	0x004216F0	menu	0x00000000	2	0x03
 MenuButton_New	0x00421730	menu	0xFFFFFFFF	1	0x01
@@ -1965,6 +1968,7 @@ SplineObjWaypoint_Slot11	0x00503180	anim	0x00000000	2	0x03
 SplineObj_Close	0x005031B0	anim	0x00000000	0	0x00
 SplineObj_Create	0x005026E0	anim	0x00000000	1	0x01
 SplineObj_GetParams	0x00502E80	anim	0x00000000	2	0x03
+SplineObj_GetWaypointCount	0x00502130	anim	0xFFFFFFFF	1	0x00
 SplinePathGuide_Close	0x0051B3A0	anim	0x00000000	0	0x00
 SplinePathGuide_Create	0x0051AE50	anim	0x00000000	1	0x01
 SplinePathGuide_Delete	0x0051AE90	anim	0x00000000	1	0x01
@@ -2054,7 +2058,6 @@ TagItemString256_GetParams	0x004FEB70	misc	0x00000000	2	0x03
 TagItem_OnChanged	0x004FEA60	tagitem	0x00000000	1	0x01
 TagItem_SetParamType	0x004FEAC0	tagitem	0x00000000	2	0x03
 TagItem_Shutdown	0x004FEB80	tagitem	0x00000000	0	0x00
-TaskEvent_Alloc2	0x00401810	qtask	0xFFFFFFFF	1	0x00
 TaskEvent_Free	0x004018C0	qtask	0xFFFFFFFF	1	0x00
 TaskEvent_Free2	0x004018E0	qtask	0xFFFFFFFF	1	0x00
 TaskEvent_ResetAll	0x004011D0	qtask	0x00000000	0	0x00

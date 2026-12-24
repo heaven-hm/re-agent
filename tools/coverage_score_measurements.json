@@ -1,7 +1,7 @@
 {
- "committed_sha256": "ab1f9a4e20ca54b55b2fa1fc6a5af5e9f552497ba74910a500740006951b6a4e",
+ "committed_sha256": "6dc21f3ff5e389507cf4fefdf4fb9f3e2c98501f3043a4dc7cdf09519f39f0e1",
  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
- "measurement_commit": "be5adcd4067bec4d3511910f804da8aa150617bd",
+ "measurement_commit": "1dd140dddc9be0113d6090082b52183ee7d19859",
  "natives": {
   "AIAction_Activate": {
    "address": 4510752,
@@ -16697,6 +16697,56 @@
     "unsupported": 32
    },
    "symbol": "AppMain_WinMain"
+  },
+  "App_SetErrorHandlers": {
+   "address": 4819200,
+   "arg_is_ptr": [],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4819200,
+     "last": "ret",
+     "n_instr": 10,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {},
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4819200,
+     4819210,
+     4819220,
+     4819230,
+     4819240,
+     4913248,
+     4913280,
+     4913296,
+     4913312
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 0,
+    "fault_inputs": []
+   },
+   "module": "core",
+   "nargs": 0,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 0,
+    "fault_inputs": [],
+    "ok": 32,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "App_SetErrorHandlers"
   },
   "AreaActivate_Activate": {
    "address": 5260592,
@@ -68595,6 +68645,210 @@
    },
    "symbol": "Gun_Close"
   },
+  "Gun_CollFilter": {
+   "address": 4696288,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4696288,
+     "last": "je",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4696373
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4696305
+      }
+     ]
+    },
+    {
+     "addr": 4696305,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4696373
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4696312
+      }
+     ]
+    },
+    {
+     "addr": 4696312,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4696373
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4696319
+      }
+     ]
+    },
+    {
+     "addr": 4696319,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4696373
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4696323
+      }
+     ]
+    },
+    {
+     "addr": 4696323,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4696367
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4696327
+      }
+     ]
+    },
+    {
+     "addr": 4696327,
+     "last": "je",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4696367
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4696353
+      }
+     ]
+    },
+    {
+     "addr": 4696353,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4696373
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4696367
+      }
+     ]
+    },
+    {
+     "addr": 4696367,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    },
+    {
+     "addr": 4696373,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 10,
+    "executed_blocks": [
+     4201712,
+     4201726,
+     4201750,
+     4201755,
+     4201758,
+     4696288,
+     4696305,
+     4696312,
+     4696319,
+     4696323,
+     4696327,
+     4696332,
+     4696346,
+     4696353,
+     4696367,
+     4696373,
+     5087136
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "3dd37b35f209fa48",
+     "8ed97e27b0b1ab23",
+     "a5e3af9ee0a24fcc",
+     "acc6831a57445235"
+    ]
+   },
+   "module": "weapon",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 15,
+    "fault_inputs": [
+     "0c74fc458ff18478",
+     "16e540778e8c2fb1",
+     "2c87372df2fe428e",
+     "2cb8ee1ab7cf31b5",
+     "3e732c68947c2f69",
+     "6d3ff77e50b1798a",
+     "879230a57c55fd6e",
+     "8ed97e27b0b1ab23",
+     "a7ba2952e318f493",
+     "acc6831a57445235",
+     "ad3e1db39e6ab685",
+     "b2a6ad8399acb348",
+     "b95fe24acbefc008",
+     "ea793bb58cefcecb",
+     "fa5d5df4bbf28613"
+    ],
+    "ok": 12,
+    "timeout": 0,
+    "unsupported": 5
+   },
+   "symbol": "Gun_CollFilter"
+  },
   "Gun_Delete": {
    "address": 4674720,
    "arg_is_ptr": [
@@ -97803,6 +98057,57 @@
     "unsupported": 0
    },
    "symbol": "Mem_PopMode"
+  },
+  "Mem_PushMode": {
+   "address": 4918624,
+   "arg_is_ptr": [],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4918624,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "-1": false,
+      "0": false,
+      "1": false,
+      "max": false,
+      "min": false,
+      "typical": true
+     }
+    },
+    "asserted_eax": [
+     4
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4918624
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 0,
+    "fault_inputs": []
+   },
+   "module": "mem",
+   "nargs": 1,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     4
+    ],
+    "fault": 0,
+    "fault_inputs": [],
+    "ok": 32,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Mem_PushMode"
   },
   "Mem_SetDefaultMode": {
    "address": 4918592,
@@ -159963,6 +160268,134 @@
    },
    "symbol": "SplineObj_GetParams"
   },
+  "SplineObj_GetWaypointCount": {
+   "address": 5251376,
+   "arg_is_ptr": [],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5251376,
+     "last": "jne",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5251398
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5251396
+      }
+     ]
+    },
+    {
+     "addr": 5251396,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": 5251398,
+     "last": "je",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5251441
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5251419
+      }
+     ]
+    },
+    {
+     "addr": 5251419,
+     "last": "jne",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5251419
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5251441
+      }
+     ]
+    },
+    {
+     "addr": 5251441,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "-1": false,
+      "0": false,
+      "1": false,
+      "max": false,
+      "min": false,
+      "typical": true
+     }
+    },
+    "asserted_eax": [
+     0,
+     1,
+     2
+    ],
+    "cases": 6,
+    "executed_blocks": [
+     4201440,
+     4201453,
+     4201458,
+     4201464,
+     4201472,
+     4201474,
+     4201536,
+     4201546,
+     4201551,
+     4201555,
+     4201566,
+     4201572,
+     4201583,
+     4201585,
+     5181488,
+     5181496,
+     5181503,
+     5181514,
+     5251376,
+     5251387,
+     5251398,
+     5251412,
+     5251419,
+     5251434,
+     5251441
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 0,
+    "fault_inputs": []
+   },
+   "module": "anim",
+   "nargs": 1,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 0,
+    "fault_inputs": [],
+    "ok": 32,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "SplineObj_GetWaypointCount"
+  },
   "SplinePathGuide_Close": {
    "address": 5354400,
    "arg_is_ptr": [],
@@ -166586,121 +167019,6 @@
     "unsupported": 0
    },
    "symbol": "TagItem_Shutdown"
-  },
-  "TaskEvent_Alloc2": {
-   "address": 4200464,
-   "arg_is_ptr": [],
-   "cfg_reachable_blocks": [
-    {
-     "addr": 4200464,
-     "last": "mov",
-     "n_instr": 2,
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": 4200474
-      }
-     ]
-    },
-    {
-     "addr": 4200474,
-     "last": "je",
-     "n_instr": 2,
-     "succ": [
-      {
-       "kind": "cond",
-       "to": 4200506
-      },
-      {
-       "kind": "fallthrough",
-       "to": 4200479
-      }
-     ]
-    },
-    {
-     "addr": 4200479,
-     "last": "jl",
-     "n_instr": 4,
-     "succ": [
-      {
-       "kind": "cond",
-       "to": 4200474
-      },
-      {
-       "kind": "fallthrough",
-       "to": 4200491
-      }
-     ]
-    },
-    {
-     "addr": 4200491,
-     "last": "add",
-     "n_instr": 3,
-     "succ": [
-      {
-       "kind": "fallthrough",
-       "to": 4200504
-      }
-     ]
-    },
-    {
-     "addr": 4200504,
-     "last": "jmp",
-     "n_instr": 1,
-     "succ": [
-      {
-       "kind": "uncond",
-       "to": 4200504
-      }
-     ]
-    },
-    {
-     "addr": 4200506,
-     "last": "ret",
-     "n_instr": 7,
-     "succ": []
-    }
-   ],
-   "committed": {
-    "argument_cells": {
-     "0": {
-      "-1": false,
-      "0": false,
-      "1": false,
-      "max": false,
-      "min": false,
-      "typical": true
-     }
-    },
-    "asserted_eax": [
-     32
-    ],
-    "cases": 2,
-    "executed_blocks": [
-     4200464,
-     4200506
-    ],
-    "fault_asserted_inputs": [],
-    "recording_errors": []
-   },
-   "fault_probes": {
-    "count": 0,
-    "fault_inputs": []
-   },
-   "module": "qtask",
-   "nargs": 1,
-   "ret_mask": 4294967295,
-   "sweep": {
-    "distinct_eax": [
-     32
-    ],
-    "fault": 0,
-    "fault_inputs": [],
-    "ok": 32,
-    "timeout": 0,
-    "unsupported": 0
-   },
-   "symbol": "TaskEvent_Alloc2"
   },
   "TaskEvent_Free": {
    "address": 4200640,
