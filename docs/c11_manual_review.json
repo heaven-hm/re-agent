@@ -815,6 +815,28 @@
    "test_node": "tests/native/test_AIGraph_GetEvent.py::test_AIGraph_GetEvent_returns_the_stored_slot",
    "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases."
   },
+  "AIGraph_Shutdown": {
+   "accepted": true,
+   "fixture_provenance": "the fixture seeds a real Mem block behind the list pointer (mem_block + link_mem_blocks), a task-type table entry with used=1 and pooled=0 for the swept id and the event-table slot for the swept byte, then sweeps the type id through 0, 1, 0x7FFF and 0xFFFE and the event byte through the 0xFF sentinel, a live slot 0x05 and slot 0x00, comparing the entry, the event used byte, the two globals and the freed block against retail.",
+   "limitations": [
+    "The 32 task-registry records at 0x0057D844 and the nine script slots at 0x0058A9F4 are seeded zero so the TaskRef_Remove and Script_Free branches are not exercised.",
+    "The shared callees run on both sides; this record verifies the caller's own arguments and branches, not the callees."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The body no longer carries the decompiler's uninitialised high half into the TaskType_Free argument, and the event byte is compared against its 0xFF sentinel instead of -1.",
+   "observables": [
+    "eax and the freed task-type entry used byte against retail",
+    "the event slot used byte: the 0xFF sentinel must skip TaskEvent_Free while a live slot is cleared",
+    "the Mem allocator list and the 0x00A7B2CC/0x0054E83E globals against retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00509650: NodeCriteria_Unregister over the 0x00A7B2D0/0x00A7B2D4/0x00A7B2D8 criteria bits, QTaskList_Free on the list pointer at 0x00A7B2CC, TaskEvent_Free on the byte at 0x0054E83E when it is not the 0xFF sentinel (`cmp al,0xff` at 0x00509684), and TaskType_Free with the 16-bit id at 0x0054E83C (`mov dx, word ptr [0x54e83c]` at 0x0050968C, so the register's upper half is stale, not an argument).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "side_effects": "NodeCriteria_Unregister, QTaskList_Free, TaskEvent_Free and TaskType_Free run for real on both sides; the fixture seeds the state each of them reads.",
+   "source_inspected": true,
+   "test_node": "tests/native/test_AIGraph_Shutdown.py::test_AIGraph_Shutdown_sweep",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on every sweep case); a golden vector recorded from the same case rides with the activation."
+  },
   "AIIdle_Start": {
    "accepted": true,
    "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIIdle_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048E520.",
