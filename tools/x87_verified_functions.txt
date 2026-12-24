@@ -92,3 +92,6 @@
 0x00497E60 TransContext_SetUnk5C src/render/TransContext_SetUnk5C.c  # x87: fld m32, fstp m32
 0x004A4FF0 LineFilter_SetLevel src/misc/LineFilter_SetLevel.c  # x87: fld m32, fstp m32
 0x004D2D30 BoneObj_SetFrameRate src/anim/BoneObj_SetFrameRate.c  # x87: fld m32, fdiv m32, fstp m32
+# --- x87 batch 10 (2026-12-25) ---
+0x004B3C20 Matrix_SetScale src/core/Matrix_SetScale.c  # x87: fld m32, fstp m32
+0x004BDA30 Qvm_PushFloat src/qtask/Qvm_PushFloat.c  # x87: fld m32, fstp m32

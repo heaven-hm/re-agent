@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 750 |
-| - oracle bucket | 750 |
+| VERIFIED (total) | 752 |
+| - oracle bucket | 752 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 750 |
+| VERIFIED | 752 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9076,6 +9076,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The 4800.0 constant at 0x534b14 is read from the image; the divide is done in IEEE double then rounded to float.
 - Notes: The decompiled body used a double division with a float parameter; retail is fld/fdiv/fstp on 32-bit floats, so the parameter is uint32_t rate_bits and the body divides through igi_bits_float/igi_float_bits.
 
+### `Matrix_SetScale` @ `0x004B3C20`
+
+- Source: `src/core/Matrix_SetScale.c`
+- Test: `tests/native/test_Matrix_SetScale.py::test_Matrix_SetScale`
+- Oracle provenance: US retail 0x004B3C20: `mov eax,[esp+4]` / `mov ecx,[esp+0xc]` / `fld dword ptr [esp+8]` / `mov edx,[esp+0x10]` / `mov [eax+0x10],ecx` / `fstp dword ptr [eax]` / `xor ecx,ecx` / `mov [eax+0x20],edx` / eight `mov [eax+off],ecx` stores / `ret`. Only the X scale goes through the x87 stack.
+- Fixture provenance: Three cases seed a 40-byte matrix with 0xA5A5A5A5 dwords and pass scale patterns 0x3F800000/0x40000000/0x40400000, 0x00000000/0xBF800000/0x45960000 and 0x7FC00000/0x7F800001/0xFF800000; the whole 40-byte matrix is watched and asserted.
+- Observables compared: matrix[0] = X scale bit pattern through the x87 stack, matrix[4] = Y scale, matrix[8] = Z scale, the seven off-diagonal dwords zeroed, eax/esp/x87 top and control word versus retail
+- Side effects: f, i, l, l, s,  , a,  , 4, x, 4,  , s, c, a, l, e,  , m, a, t, r, i, x,  , a, t,  , t, h, e,  , g, i, v, e, n,  , p, o, i, n, t, e, r
+- Test result: 3 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: The matrix is a synthetic 40-byte block; no caller-side use of the matrix is exercised.
+- Notes: The decompiled body converted the float arguments numerically; retail copies the X scale through ST(0) and moves the Y/Z scales as dwords, so the parameters are uint32_t bit patterns.
+
+### `Qvm_PushFloat` @ `0x004BDA30`
+
+- Source: `src/qtask/Qvm_PushFloat.c`
+- Test: `tests/native/test_Qvm_PushFloat.py::test_Qvm_PushFloat`
+- Oracle provenance: US retail 0x004BDA30: `mov eax,[esp+4]` / `fld dword ptr [esp+8]` / `mov edx,[eax+0x18]` / `mov ecx,[eax+0x1c]` / `dec edx` / `dec ecx` / store both / `mov edx,[eax+0x28]` / `mov [edx+ecx*4],2` / `mov ecx,[eax+0x18]` / `mov edx,[eax+0x24]` / `fstp dword ptr [edx+ecx*4]` / `ret`.
+- Fixture provenance: Three cases seed a Qvm block at 0x00B00000 with value-index/type-index 5/4, 1/1 and 8/7, type stack 0x00B10000 and value stack 0x00B20000 filled with 0x11111111 / 0x22222222, and pass the float patterns 0x3F800000, 0x00000000 and 0x7FC00000. Counters, tag dword and value dword are asserted.
+- Observables compared: both qvm counters decremented by one, type tag 2 written at the new type-stack index, float bit pattern written at the new value-stack index, eax/esp/x87 top and control word versus retail
+- Side effects: p, u, s, h, e, s,  , a,  , f, l, o, a, t,  , c, o, n, s, t, a, n, t,  , o, n, t, o,  , t, h, e,  , q, v, m,  , v, a, l, u, e,  , s, t, a, c, k,  , a, n, d,  , i, t, s,  , t, y, p, e,  , t, a, g,  , o, n, t, o,  , t, h, e,  , t, y, p, e,  , s, t, a, c, k
+- Test result: 3 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: Synthetic stacks; the qvm interpreter that consumes the pushed value is not exercised.
+- Notes: The decompiled body converted the float numerically; retail keeps it on ST(0) and stores the pattern with fstp.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9178,7 +9202,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2153 retail-evidenced functions; only the entries
+1. Manually inspect the 2155 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
