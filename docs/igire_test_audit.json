@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "c24228b379faac85853bbdab040b0d41c3a61af5",
-  "branch": "swarm2700/indirect-call-batch9",
-  "describe": "c24228b37 Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch9",
-  "base": "60c46a025a0d76ef336d53261ee0655192550269",
-  "develop": "d42d4c7cb963715b64140f6969be2134a2bb6490"
+  "head": "9007b1ffb40c2904ea927937610b4ef0735e0a73",
+  "branch": "swarm2700/indirect-call-batch10",
+  "describe": "9007b1ffb Activate Joystick_Shutdown and SectorObject slots 8-10",
+  "base": "345a3eae6838d05fe8126715c88f0e24da21bff4",
+  "develop": "ec48f11fca81abf4075eba674e2ae835ef6c8efc"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2352,
+  "active_natives": 2362,
   "manifest_entries": 281,
   "manifest_unique_names": 281,
   "manifest_unique_addresses": 281,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2346,
+  "native_test_files": 2350,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2504,
-  "test_modules_reaching_oracle": 2320
+  "test_modules_total": 2508,
+  "test_modules_reaching_oracle": 2324
  },
  "suite": null,
  "verified_manifest": {
@@ -1293,7 +1293,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_TaskType_Find.py",
     "retail_oracle_test": "tests/native/test_TaskType_Find.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -1304,7 +1304,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_VarString_Free.py",
     "retail_oracle_test": "tests/native/test_VarString_Free.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2965,7 +2965,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_AIStationaryGun_Clamp.py",
     "retail_oracle_test": "tests/native/test_AIStationaryGun_Clamp.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2976,7 +2976,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_PhysicsObjType_GetSize.py",
     "retail_oracle_test": "tests/native/test_PhysicsObjType_GetSize.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -3108,7 +3108,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_StationaryGun_Clamp.py",
     "retail_oracle_test": "tests/native/test_StationaryGun_Clamp.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -3119,7 +3119,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_Offscreen_ClipWindow.py",
     "retail_oracle_test": "tests/native/test_Offscreen_ClipWindow.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    }
   ],
@@ -13345,9 +13345,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2352,
-  "with_passing_retail_comparison": 2,
-  "without_passing_retail_comparison": 2350,
+  "active_natives": 2362,
+  "with_passing_retail_comparison": 4,
+  "without_passing_retail_comparison": 2358,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -13415,6 +13415,7 @@
    "AISetCombat_End",
    "AISetCombat_Start",
    "AIStationaryGun_CanSee",
+   "AIStationaryGun_Clamp",
    "AIStationaryGun_Close",
    "AIStationaryGun_GetDefSize",
    "AIStationaryGun_GetType",
@@ -13843,6 +13844,7 @@
    "CutScene_SetFilterParent",
    "CutScene_SetTicksPerSecond",
    "D3DQVertex_SetBlendStates",
+   "D3DQVertex_SetTextureStates",
    "D3DTex_DeAllocPalette",
    "D3DTex_EnumFormats",
    "D3DTex_GetActiveTMU",
@@ -13892,6 +13894,7 @@
    "DialogWindow_Run",
    "DialogWindow_Shutdown",
    "Direct3DRender_CopyUV",
+   "Direct3DRender_DeinitModels",
    "Direct3DRender_InitModels",
    "Direct3DRender_Shutdown",
    "Direct3DRender_UnloadModel",
@@ -14784,6 +14787,7 @@
    "OffscreenBuffer_Free",
    "OffscreenBuffer_SetTarget",
    "Offscreen_Clear",
+   "Offscreen_ClipWindow",
    "Offscreen_GetMode",
    "Offscreen_Open",
    "Offscreen_Shutdown",
@@ -14920,6 +14924,7 @@
    "PhysicsObjType_GetCount",
    "PhysicsObjType_GetFreeEvent",
    "PhysicsObjType_GetParseEvent",
+   "PhysicsObjType_GetSize",
    "PhysicsObjType_GetSizeEvent",
    "PhysicsObjType_ParseConfigFile",
    "PhysicsObj_Close",
@@ -15377,6 +15382,7 @@
    "Static_Create",
    "Static_Delete",
    "StationaryGun_Attach",
+   "StationaryGun_Clamp",
    "StationaryGun_Close",
    "StationaryGun_DeleteHandler",
    "StationaryGun_Detect",
@@ -15452,6 +15458,7 @@
    "TaskRef_Add",
    "TaskRef_Hash",
    "TaskRef_Remove",
+   "TaskType_Find",
    "TaskType_Free",
    "TaskType_GetMask",
    "TaskType_GetName",
@@ -15585,6 +15592,7 @@
    "TypeWriterBox_Shutdown",
    "VarString_AddRef",
    "VarString_CheckRefs",
+   "VarString_Free",
    "VarString_HasExpr",
    "VarString_Init",
    "VarString_ParseId",
@@ -16808,76 +16816,22 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/ai/AIStationaryGun_Clamp.json",
+   "path": "tests/golden/ai/AIGraph_Shutdown.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "9849acfd0 x87 batch 7: verify StationaryGun_Clamp"
+   "introduced_on_base": "14be3990d Re-record AIGraph_Shutdown after the develop merge"
   },
   {
-   "path": "tests/golden/offscreen/Offscreen_ClipWindow.json",
+   "path": "tests/golden/vehicle/Missile_CollFilter.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "aa0b79c31 x87 batch 7: verify Offscreen_ClipWindow"
+   "introduced_on_base": "89ce46628 Activate AIGraph_Shutdown and pin Missile_CollFilter's 16-bit type compare"
   },
   {
-   "path": "tests/golden/physics/PhysicsObjType_GetSize.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "9849acfd0 x87 batch 7: verify StationaryGun_Clamp"
-  },
-  {
-   "path": "tests/golden/qtask/TaskType_Find.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "05dc5393d Activate TaskType_Find and VarString_Free from the pointer-assign bucket"
-  },
-  {
-   "path": "tests/golden/varstring/VarString_Free.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "05dc5393d Activate TaskType_Find and VarString_Free from the pointer-assign bucket"
-  },
-  {
-   "path": "tests/golden/world/StationaryGun_Clamp.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "9849acfd0 x87 batch 7: verify StationaryGun_Clamp"
-  },
-  {
-   "path": "tests/native/test_AIStationaryGun_Clamp.py",
+   "path": "tests/native/test_AIGraph_Shutdown.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "9849acfd0 x87 batch 7: verify StationaryGun_Clamp"
-  },
-  {
-   "path": "tests/native/test_Offscreen_ClipWindow.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "aa0b79c31 x87 batch 7: verify Offscreen_ClipWindow"
-  },
-  {
-   "path": "tests/native/test_PhysicsObjType_GetSize.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "9849acfd0 x87 batch 7: verify StationaryGun_Clamp"
-  },
-  {
-   "path": "tests/native/test_StationaryGun_Clamp.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "9849acfd0 x87 batch 7: verify StationaryGun_Clamp"
-  },
-  {
-   "path": "tests/native/test_TaskType_Find.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "05dc5393d Activate TaskType_Find and VarString_Free from the pointer-assign bucket"
-  },
-  {
-   "path": "tests/native/test_VarString_Free.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "05dc5393d Activate TaskType_Find and VarString_Free from the pointer-assign bucket"
+   "introduced_on_base": "89ce46628 Activate AIGraph_Shutdown and pin Missile_CollFilter's 16-bit type compare"
   }
  ]
 }
