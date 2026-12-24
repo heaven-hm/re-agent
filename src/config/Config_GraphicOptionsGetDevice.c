@@ -17,68 +17,47 @@
 
 ScriptValue * Config_GraphicOptionsGetDevice(ScriptValue * scriptValue)
 {
+  rt_native_method_enter(0x00404710u, "Config_GraphicOptionsGetDevice", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)));
   int32_t * out = (int32_t *)igi_ptr((uintptr_t)(scriptValue));
-  uint8_t byteValue1;
-  int32_t graphicOptions;
-  uint8_t * bytePtr3;
-  int32_t intValue4;
-  uint8_t * bytePtr5;
-  int32_t * ptrVal6;
-  uint8_t * bytePtr7;
-  bool byteValue8;
-  int32_t aiStack_18 [2];
-  double stackDouble_10;
-  uint8_t * stackUintPtr_8;
+  int32_t count = globalData_00567c90;
+  int32_t value = 0;
+  int32_t index;
+  int32_t equal;
+  int32_t configured_byte;
+  int32_t listed_byte;
+  uint32_t configured;
+  uint32_t listed;
+  union ScriptNumber { __typeof__(1.0) number; uint64_t bits; } converted;
 
-  intValue4 = 0;
-  if (0 < globalData_00567c90) {
-    bytePtr7 = &globalData_00567c98;
-    do {
-      graphicOptions = Config_GetGraphicOptions();
-      bytePtr3 = (uint8_t *)(graphicOptions + 0x13);
-      bytePtr5 = bytePtr7;
-      do {
-        byteValue1 = *bytePtr3;
-        byteValue8 = byteValue1 < *bytePtr5;
-        if (byteValue1 != *bytePtr5) {
-label_0040475d:
-          graphicOptions = (1 - (uint32_t)byteValue8) - (uint32_t)(byteValue8 != 0);
-          goto label_00404762;
+  if (count > 0) {
+    listed = 0x00567C98u;
+    for (index = 0; index < count; index = index + 1) {
+      configured = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((Config_GetGraphicOptions()))))) + 0x13u;
+      equal = 1;
+      for (;;) {
+        configured_byte = (int32_t)*(signed char *)igi_ptr((uintptr_t)(configured));
+        listed_byte = (int32_t)*(signed char *)igi_ptr((uintptr_t)(listed));
+        if (configured_byte != listed_byte) {
+          equal = 0;
+          break;
         }
-        if (byteValue1 == 0) break;
-        byteValue1 = bytePtr3[1];
-        byteValue8 = byteValue1 < bytePtr5[1];
-        if (byteValue1 != bytePtr5[1]) goto label_0040475d;
-        bytePtr3 = bytePtr3 + 2;
-        bytePtr5 = bytePtr5 + 2;
-      } while (byteValue1 != 0);
-      graphicOptions = 0;
-label_00404762:
-      if (graphicOptions == 0) {
-        aiStack_18[0] = intValue4;
-        stackDouble_10 = (double)intValue4;
-        stackUintPtr_8 = &globalData_00567c74;
-        ptrVal6 = aiStack_18;
-        for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
-          *out = *ptrVal6;
-          ptrVal6 = ptrVal6 + 1;
-          out = out + 1;
-        }
-        return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+        if (configured_byte == 0) break;
+        configured = configured + 1u;
+        listed = listed + 1u;
       }
-      intValue4 = intValue4 + 1;
-      bytePtr7 = bytePtr7 + 0x404;
-    } while (intValue4 < globalData_00567c90);
+      if (equal != 0) {
+        value = index;
+        break;
+      }
+      listed = listed + 0x404u;
+    }
   }
-  aiStack_18[0] = 0;
-  stackDouble_10 = 0.0;
-  stackUintPtr_8 = &globalData_00567c74;
-  ptrVal6 = aiStack_18;
-  for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
-    *out = *ptrVal6;
-    ptrVal6 = ptrVal6 + 1;
-    out = out + 1;
-  }
-  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
-
+  converted.number = (__typeof__(1.0))value;
+  out[0] = value;
+  out[1] = 0;
+  out[2] = (int32_t)converted.bits;
+  out[3] = (int32_t)(converted.bits >> 32);
+  out[4] = 0x00567C74;
+  out[5] = 0;
+  return scriptValue;
 }
