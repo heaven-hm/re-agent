@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Tell
  * Module    : localdevice
- * Signature : int LocalDevice_Tell(int intValue, LocalFile * localFile)
+ * Signature : int LocalDevice_Tell(int device_index, LocalFile * localFile)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "localdevice.h"
 
-int LocalDevice_Tell(int intValue, LocalFile * localFile)
+int LocalDevice_Tell(int device_index, LocalFile * localFile)
 {
-  uint32_t dev = (uint32_t)(intValue);
+  rt_native_method_enter(0x0050A550u, "LocalDevice_Tell", 2u, (uint64_t)(uint32_t)(device_index), (uint64_t)(uint32_t)igi_guest_addr((const void *)(localFile)));
+  uint32_t dev = (uint32_t)(device_index);
   int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((localFile)))));
-  Crt_FileTell(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x98)))));
-  return (int)(0);
+  return Crt_FileTell(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x98)))));
 
 }
