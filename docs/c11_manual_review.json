@@ -11369,6 +11369,76 @@
    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24",
    "status": "VERIFIED"
+  },
+  "QvmAsm_RegisterOps": {
+   "test_node": "tests/native/test_QvmAsm_RegisterOps.py::test_QvmAsm_RegisterOps_fills_the_handler_table",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C0900: a loop over opcode 0..0x30 calls Qvm_SetHandler(opcode, 2, QvmAsm_OpPlain 0x004C0F80), then the listed opcodes override slot 2 with QvmAsm_OpPush (0x004C0F80 area), 0x14-0x16 with QvmAsm_OpBranch (0x004C12E0) and 0x18 with QvmAsm_OpCall (0x004C1600); the table base is 0x00A96108.",
+   "fixture_provenance": "tests/native/test_QvmAsm_RegisterOps.py seeds the whole handler table span at 0x00A96108 with zeros and watches every slot the registrar writes; no callee is faked.",
+   "observables": [
+    "handler table 0x00A96108..0x00A96498 versus retail",
+    "the per-opcode handler pointer words for opcodes 0..0x30"
+   ],
+   "side_effects": "calls Qvm_SetHandler once per opcode list entry; writes guest code pointers into the handler table",
+   "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the loop bound 0x31 -> 0x30 and the opcode 0x18 handler replaced by QvmAsm_OpPlain, both as DiffResult comparisons on the table.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared.",
+    "EFLAGS are not compared by the harness.",
+    "The body writes only the handler table; nothing else is seeded."
+   ],
+   "notes": "Body fix for the analyzer entry-recovery leftovers: the bare function names passed to Qvm_SetHandler were refused at takes-func-ptr; they now go through igi_guest_function().",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24",
+   "status": "VERIFIED"
+  },
+  "QvmDis_RegisterOps": {
+   "test_node": "tests/native/test_QvmDis_RegisterOps.py::test_QvmDis_RegisterOps_fills_the_handler_table",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C10E0: a loop over opcode 0..0x30 calls Qvm_SetHandler(opcode, 3, QvmDis_OpPlain), then the listed opcodes override slot 3 (QvmDis_OpPush, Qvm_InvokeDataSymbolLoad at 0x004C0E00, QvmDis_OpPushW, QvmDis_OpPushF, QvmDis_OpPushIndexed, QvmDis_OpBranch at 0x004C12E0, QvmDis_OpCall at 0x004C1600) and opcode 7 gets Qvm_OpNotImplemented (0x004BC950); the table base is 0x00A96108.",
+   "fixture_provenance": "tests/native/test_QvmDis_RegisterOps.py seeds the handler table span at 0x00A96108 with zeros (slot 3 of every opcode) and watches every word the registrar writes; no callee is faked.",
+   "observables": [
+    "handler table 0x00A96108..0x00A96498 versus retail",
+    "the per-opcode handler pointer words for opcodes 0..0x30"
+   ],
+   "side_effects": "calls Qvm_SetHandler once per opcode list entry; writes guest code pointers into the handler table",
+   "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the loop bound 0x31 -> 0x30 and QvmDis_OpPushW replaced by QvmDis_OpPushF, both as DiffResult comparisons.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared.",
+    "EFLAGS are not compared by the harness.",
+    "The body writes only the handler table; nothing else is seeded."
+   ],
+   "notes": "Body fix for the analyzer entry-recovery leftovers: bare function names passed to Qvm_SetHandler (takes-func-ptr) now go through igi_guest_function().",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24",
+   "status": "VERIFIED"
+  },
+  "TerrDraw_Init": {
+   "test_node": "tests/native/test_TerrDraw_Init.py::test_TerrDraw_Init_registers_callbacks_and_fills_the_table",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00516600: push 0x516640 call 0x00495170 (Direct3D_AddSetModeCallback); push 0x5166C0 call 0x004951E0 (AddUnsetModeCallback); push 0x5166F0 call 0x00495200 (AddRestoreCallback); then mov eax,0xA7E080; loop: lea ecx,[eax+4]; mov [eax],ecx; mov [eax+8],eax; add eax,0xc; mov [ecx],0; cmp eax,0xA7F85C; jl loop; ret.",
+   "fixture_provenance": "tests/native/test_TerrDraw_Init.py seeds the 509 0xc-stride records 0x00A7E080..0x00A7F85C, the 10-slot guest callback pool at 0x00BCAD20 and the three callback list heads at 0x005CA118..0x005CA124, and watches all three; no callee is faked.",
+   "observables": [
+    "509 record words 0x00A7E080..0x00A7F85C versus retail",
+    "callback pool 0x00BCAD20..0x00BCAD70 versus retail",
+    "callback list heads 0x005CA118..0x005CA124 versus retail"
+   ],
+   "side_effects": "registers the three TerrDraw Direct3D callbacks through the callback pool and fills 509 self-referential records",
+   "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: table end cut by one record and the entry stride 0xc -> 0x10, both as DiffResult comparisons.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared.",
+    "EFLAGS are not compared by the harness.",
+    "The callback names go through igi_guest_function() so no function-pointer value is taken in C."
+   ],
+   "notes": "Body fix: callback names as bare function pointers (takes-func-ptr) now go through igi_guest_function(); the record table is walked with igi_ptr and the retail 0xc stride.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24",
+   "status": "VERIFIED"
   }
  }
 }

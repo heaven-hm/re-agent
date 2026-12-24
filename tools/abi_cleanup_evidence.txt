@@ -444,3 +444,6 @@ AIAction_RunToNode	0x0044D510	cdecl	c3 at 0x0044D57E -- bare `ret`, the three ha
 AIAction_WalkToNode	0x0044D4A0	cdecl	c3 at 0x0044D50E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_WalkToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
 Glow_QueueAll	0x00512BA0	cdecl	c3 at 0x00512C15 and 0x00512C21 -- plain `ret`, caller pops (void, no arguments)
 Script_FreeSymbols	0x004BAD40	cdecl	c3 at 0x004BAD91 -- plain `ret`, caller pops (void, no arguments)
+QvmAsm_RegisterOps	0x004C0900	cdecl	c3 at 0x004C0A03 -- plain `ret`, caller pops (void, no arguments)
+QvmDis_RegisterOps	0x004C10E0	cdecl	c3 at 0x004C11E3 -- plain `ret`, caller pops (void, no arguments)
+TerrDraw_Init	0x00516600	cdecl	c3 at 0x0051663E -- plain `ret`, caller pops (void, no arguments)
