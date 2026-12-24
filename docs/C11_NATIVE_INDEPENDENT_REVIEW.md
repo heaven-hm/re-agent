@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 625 |
-| - oracle bucket | 625 |
+| VERIFIED (total) | 637 |
+| - oracle bucket | 637 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 625 |
+| VERIFIED | 637 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -7564,6 +7564,150 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The DynCube removal is faked; the body updating the two weight tables is compared.
 - Notes: 
 
+### `Car_GetMountedGun` @ `0x0042FDD0`
+
+- Source: `src/vehicle/Car_GetMountedGun.c`
+- Test: `tests/native/test_Car_GetMountedGun.py::test_Car_GetMountedGun_returns_the_matching_child`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0042FDD0: `mov esi,[eax+0xe8]; call 0x475300 (StationaryGun_GetType); push eax; push esi; call 0x401be0 (Task_FindChild); add esp, 8; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.
+- Fixture provenance: the fixture links a two-entry child list at car+0xE8 whose second node carries the type the global 0x005BE388 names (the first node's successor is non-null so the scan enters the loop), so Task_FindChild returns a real child rather than null.
+- Observables compared: eax (the matched child task pointer) against retail, the stack frame and callee-saved registers against retail
+- Side effects: T, h, e,  , c, a, l, l, e, e,  , p, e, r, f, o, r, m, s,  , t, h, e,  , w, o, r, k, ;,  , t, h, e,  , f, i, x, t, u, r, e,  , s, e, e, d, s,  , t, h, e,  , s, t, a, t, e,  , t, h, a, t,  , c, a, l, l, e, e,  , r, e, a, d, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: The callee runs on both sides; this record verifies the caller's return value, not the callee.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero.
+
+### `Heli_FindDoor` @ `0x00431AC0`
+
+- Source: `src/vehicle/Heli_FindDoor.c`
+- Test: `tests/native/test_Heli_FindDoor.py::test_Heli_FindDoor_returns_the_matching_door_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00431AC0: `call 0x427820 (HeliDoor_GetType); push eax; mov eax,[esp+8]; mov ecx,[eax+0xe8]; push ecx; call 0x401be0 (Task_FindChild); add esp, 8; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.
+- Fixture provenance: the fixture links a two-entry child list at heli+0xE8 whose second node carries the type the global 0x0053BB18 names (the first node's successor is non-null so the scan enters the loop), so Task_FindChild returns a real door task rather than null.
+- Observables compared: eax (the matched door task pointer) against retail, the stack frame and callee-saved registers against retail
+- Side effects: T, h, e,  , c, a, l, l, e, e,  , p, e, r, f, o, r, m, s,  , t, h, e,  , w, o, r, k, ;,  , t, h, e,  , f, i, x, t, u, r, e,  , s, e, e, d, s,  , t, h, e,  , s, t, a, t, e,  , t, h, a, t,  , c, a, l, l, e, e,  , r, e, a, d, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: The callee runs on both sides; this record verifies the caller's return value, not the callee.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero.
+
+### `Resource_Find` @ `0x004B64E0`
+
+- Source: `src/core/Resource_Find.c`
+- Test: `tests/native/test_Resource_Find.py::test_Resource_Find_reports_the_loaded_resource`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B64E0: `mov eax,[esp+4]; push 0; push eax; call 0x4b5b90 (Resource_IsLoaded); add esp, 8; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.
+- Fixture provenance: the fixture seeds the resource list at 0x00943E40 with one node whose hash at +0x20 is the polynomial hash of the uppercased, slash-normalised name and whose name sits at +0x38, so Resource_IsLoaded returns 1 instead of the not-found 0 the old body also returned.
+- Observables compared: eax (the loaded-resource flag from Resource_IsLoaded) against retail, the stack frame and callee-saved registers against retail
+- Side effects: T, h, e,  , c, a, l, l, e, e,  , p, e, r, f, o, r, m, s,  , t, h, e,  , w, o, r, k, ;,  , t, h, e,  , f, i, x, t, u, r, e,  , s, e, e, d, s,  , t, h, e,  , s, t, a, t, e,  , t, h, a, t,  , c, a, l, l, e, e,  , r, e, a, d, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: The callee runs on both sides; this record verifies the caller's return value, not the callee.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero.
+
+### `LocalDevice_Tell` @ `0x0050A550`
+
+- Source: `src/localdevice/LocalDevice_Tell.c`
+- Test: `tests/native/test_LocalDevice_Tell.py::test_LocalDevice_Tell_reports_the_stream_position`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0050A550: `mov eax,[esp+8]; mov ecx,[eax+0x98]; push ecx; call 0x4a6e17 (Crt_FileTell); add esp, 4; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned 0 or NULL.
+- Fixture provenance: the fixture builds a CRT stream whose buffered position is 0x40 with the text and read flags clear and stores it at device+0x98, so Crt_FileTell returns the buffered position on both sides.
+- Observables compared: eax (the stream position from Crt_FileTell) against retail, and the stream the callee reads, the stack frame and callee-saved registers against retail
+- Side effects: T, h, e,  , c, a, l, l, e, e,  , p, e, r, f, o, r, m, s,  , t, h, e,  , w, o, r, k, ;,  , t, h, e,  , f, i, x, t, u, r, e,  , s, e, e, d, s,  , t, h, e,  , s, t, a, t, e,  , t, h, a, t,  , c, a, l, l, e, e,  , r, e, a, d, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: The callee runs on both sides; this record verifies the caller's return value, not the callee.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero.
+
+### `HumanView_GetForward` @ `0x004658A0`
+
+- Source: `src/human/HumanView_GetForward.c`
+- Test: `tests/native/test_HumanView_GetForward.py::test_HumanView_GetForward_copies_matrix_forward_vector`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004658A0, executed in the Unicorn oracle.
+- Fixture provenance: GuestHumanView seeded with a deterministic byte pattern; retail copies the three forward-axis matrix entries into the out vector.
+- Observables compared: out[0..2]
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoundDefGraph_SetVolume` @ `0x004EABD0`
+
+- Source: `src/sound/SoundDefGraph_SetVolume.c`
+- Test: `tests/native/test_SoundDefGraph_SetVolume.py::test_SoundDefGraph_SetVolume_accepts_nonnegative_and_skips_negative`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EABD0, executed in the Unicorn oracle.
+- Fixture provenance: Volume pair 1.0f and -1.0f; retail stores only a nonnegative value (fcomp with C0 test).
+- Observables compared: task+0xb8, task+0xbc
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoundDefSound_SetVolume` @ `0x004E8B20`
+
+- Source: `src/sound/SoundDefSound_SetVolume.c`
+- Test: `tests/native/test_SoundDefSound_SetVolume.py::test_SoundDefSound_SetVolume_accepts_nonnegative_and_skips_negative`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E8B20, executed in the Unicorn oracle.
+- Fixture provenance: Volume pair 1.0f and -1.0f; retail stores only a nonnegative value into text+0xc4 and text+200.
+- Observables compared: text+0xc4, text+200
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `TransparencyList_Compare` @ `0x005320D0`
+
+- Source: `src/transparencylist/TransparencyList_Compare.c`
+- Test: `tests/native/test_TransparencyList_Compare.py::test_TransparencyList_Compare_equal_depths_return_zero`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005320D0, executed in the Unicorn oracle.
+- Fixture provenance: Two float depths 1.0f and 2.0f; retail returns -1 when the first is deeper and 1 for the reverse.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SCameraLens_Hit` @ `0x004422B0`
+
+- Source: `src/scameralens/SCameraLens_Hit.c`
+- Test: `tests/native/test_SCameraLens_Hit.py::test_SCameraLens_Hit_accumulates_damage_past_threshold`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004422B0, executed in the Unicorn oracle.
+- Fixture provenance: Active lens owner flag 0, damage 1.0f added to 1.0f, threshold 2.0f; retail stores the sum and sets the hit byte.
+- Observables compared: lens+0x104, lens+0x25cc
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ExplodeObject_HitHandler` @ `0x00481E60`
+
+- Source: `src/fx/ExplodeObject_HitHandler.c`
+- Test: `tests/native/test_ExplodeObject_HitHandler.py::test_ExplodeObject_HitHandler_accumulates_hit_and_clears_at_threshold`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00481E60, executed in the Unicorn oracle.
+- Fixture provenance: Explode object not yet hit, damage 1.0f added to 1.0f, threshold 2.0f; retail stores the sum and clears the hit counter.
+- Observables compared: object+0x1e8, object+0x1ec, object+500
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Water_GetInfo` @ `0x00519220`
+
+- Source: `src/fx/Water_GetInfo.c`
+- Test: `tests/native/test_Water_GetInfo.py::test_Water_GetInfo_fills_object_info_and_doubled_lod_scale`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148146f9679915a01) at 0x00519220, executed in the Unicorn oracle.
+- Fixture provenance: Water source words and a lod shift of 2; retail fills the obj info block and stores twice the converted scale.
+- Observables compared: info[0..0x15]
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanPlayer_FadeHitFlash` @ `0x00411300`
+
+- Source: `src/human/HumanPlayer_FadeHitFlash.c`
+- Test: `tests/native/test_HumanPlayer_FadeHitFlash.py::test_HumanPlayer_FadeHitFlash_decrements_and_clamps_flash_values`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x00411300, executed in the Unicorn oracle.
+- Fixture provenance: Four flash timer floats; retail decrements non-zero values by 0.022222223f and clamps below zero to zero.
+- Observables compared: human+0xdcc..+0xddc
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `Mem_PushMode` @ `0x004B0D60`
 
 - Source: `src/mem/Mem_PushMode.c`
@@ -7678,7 +7822,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2028 retail-evidenced functions; only the entries
+1. Manually inspect the 2040 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

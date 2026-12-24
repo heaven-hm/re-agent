@@ -1,0 +1,120 @@
+{
+ "cases": [
+  {
+   "case_id": "test_LocalDevice_Tell_reports_the_stream_position-0",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554452,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554460,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554464,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554680,
+      "bytes": "10000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2793a39decd20d9772f276c0d26f88fc0df7ac44dfc684e59d00bb8366a84f38",
+   "inputs": {
+    "args": [
+     0,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554452,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554460,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554464,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554680,
+      "bytes": "10000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LocalDevice_Tell:0",
+    "test_node": "tests/native/test_LocalDevice_Tell.py::test_LocalDevice_Tell_reports_the_stream_position"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "e19b0500ec9cf4d3dee588b7003c5247d60b280242e05691bf80f11891f858aa",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T09:15:29Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "7388f4c91d89d8d061efbdc78aca874ba181a4d2eae48f99f4efca9a9d8d975b",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@f82374ebc"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5285200,
+  "arg_is_ptr": [
+   1
+  ],
+  "module": "localdevice",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/localdevice/LocalDevice_Tell.c",
+  "symbol": "LocalDevice_Tell"
+ }
+}
