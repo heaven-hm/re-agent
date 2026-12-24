@@ -34,3 +34,4 @@
 0x004B76F0 Grid_Set src/render/Grid_Set.c  # mov dl, byte [esp+0x10] -- the fourth argument is read as one byte
 0x004F0E50 ScriptInit src/script/ScriptInit.c  # mov cl, byte [esp+8] -- the taskNewEnabled argument is read as one byte
 0x00496420 Adpcm_Init src/misc/Adpcm_Init.c  # mov cx, word [esp+8]; mov [eax], cx -- the channels argument is read as one 16-bit word
+0x00530630 Lzss_AddString src/lzss/Lzss_AddString.c  # mov ax, word [esp+0xc]; mov word [esp+...] argument width 2 (short)
