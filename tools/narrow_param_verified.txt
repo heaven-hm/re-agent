@@ -31,3 +31,5 @@
 0x00401C40 Task_FindNext src/qtask/Task_FindNext.c  # mov cx, word [esp+8]; cmp word [eax+0x1c], cx
 0x00401C80 Task_FindPrev src/qtask/Task_FindPrev.c  # mov cx, word [esp+8]; cmp word [eax+0x1c], cx
 0x004B0D60 Mem_PushMode src/mem/Mem_PushMode.c  # mov dl, byte [esp+4]; mov cl, byte [0x9422fd]; mov [0x9422fd], dl; ret -- the mode argument is read as one byte
+0x004B76F0 Grid_Set src/render/Grid_Set.c  # mov dl, byte [esp+0x10] -- the fourth argument is read as one byte
+0x004F0E50 ScriptInit src/script/ScriptInit.c  # mov cl, byte [esp+8] -- the taskNewEnabled argument is read as one byte
