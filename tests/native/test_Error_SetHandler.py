@@ -17,12 +17,14 @@ CALLBACKS = (0x00498930, 0x11111111, 0x7FFFFFFF, 0xFFFFFFFF)
 @pytest.mark.parametrize("callback", CALLBACKS, ids=[f"{c:#010x}" for c in CALLBACKS])
 def test_Error_SetHandler(h, callback) -> None:
     def setup(hh):
-        hh.write(HANDLER, bytes(4))
+        # The word after the handler is seeded too: retail stores 32 bits,
+        # so an 8-byte host store would overwrite the neighbour.
+        hh.write(HANDLER, b'\x00\x00\x00\x00\xaa\xaa\xaa\xaa')
         return (callback,)
 
     # The active table records this function as returning nothing (mask 0x0), which
     # is what let a body returning 0 pass: retail leaves the argument in eax. A
     # widened mask is the only permitted override, and it is what catches that.
-    res = h.check("Error_SetHandler", setup=setup, watch={HANDLER: 4},
+    res = h.check("Error_SetHandler", setup=setup, watch={HANDLER: 8},
                   ret_mask=0xFFFFFFFF)
     assert res is not None

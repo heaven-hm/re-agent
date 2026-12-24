@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_App_SetErrorHandlers_installs_the_four_handlers-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9658972,
+      "bytes": "d0884900aaaaaaaaaaaaaaaad088490030894900aaaaaaaad0884900aaaaaaaa"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8665fcd5ff299b324b378d2aee5b6eca11d5c9fbc935a53e98dd61bf13e45793",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 9658972,
+      "bytes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "App_SetErrorHandlers:0",
+    "test_node": "tests/native/test_App_SetErrorHandlers.py::test_App_SetErrorHandlers_installs_the_four_handlers"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "89fd048160ac28df41ba1c7fac22d2f4a33b8de225a34054678efd3160944cbd",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T11:20:33Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "6202adf8301f3cafbfe12854d29fe1b13b452fcde09347274a4868d986858d3b",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@f71462c1b"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4819200,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void App_SetErrorHandlers(void)",
+  "source": "src/core/App_SetErrorHandlers.c",
+  "symbol": "App_SetErrorHandlers"
+ }
+}
