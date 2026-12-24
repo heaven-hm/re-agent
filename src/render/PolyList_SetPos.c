@@ -17,17 +17,13 @@
 
 void PolyList_SetPos(PolyList * polyList, const Vec3d * pos)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(polyList));
+  rt_native_method_enter(0x0049A430u, "PolyList_SetPos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(polyList)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)));
+  int32_t base = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((polyList)))));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  int32_t word_index;
 
-  uintPtr2 = (uint32_t *)(param + 0x20);
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = *position;
-    position = position + 1;
-    uintPtr2 = uintPtr2 + 1;
+  for (word_index = 0; word_index != 6; word_index = word_index + 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)((uint32_t)base + 0x20u + (uint32_t)word_index * 4u))) = position[word_index];
   }
   return;
-
 }
