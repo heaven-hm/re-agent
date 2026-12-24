@@ -98588,7 +98588,26 @@
     "status": "oracle_verified",
     "verified_cases": 3
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a keyframe item pointing at a target buffer and watches the cleared target dword.",
+    "limitations": [
+     "Single target pointer."
+    ],
+    "notes": "",
+    "observables": [
+     "cleared target dword",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_GlobalLightKeyframe_Delete.py::test_GlobalLightKeyframe_Delete_clears_rendered_light_keyframe",
+    "test_result": ""
+   },
    "module": "misc",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -113783,7 +113802,26 @@
     "status": "oracle_verified",
     "verified_cases": 1
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds nested task/argument/object pointers and watches the object fields cleared at +0x58, +0x50 and +0x4c.",
+    "limitations": [
+     "Single nested pointer chain."
+    ],
+    "notes": "",
+    "observables": [
+     "three cleared object fields",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_HitZone_ClearHit.py::test_HitZone_ClearHit_clears_three_hit_fields",
+    "test_result": ""
+   },
    "module": "hitzone",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -155268,7 +155306,28 @@
     "status": "oracle_verified",
     "verified_cases": 5
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a menu with an old focused item and a distinct item at index 1; watches the menu fields and both item flags.",
+    "limitations": [
+     "Single non-zero focus index."
+    ],
+    "notes": "",
+    "observables": [
+     "focused item pointer",
+     "index field",
+     "old and new item focus flags",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_MenuManager_SetFocus.py::test_MenuManager_SetFocus_moves_focus_to_index_one",
+    "test_result": ""
+   },
    "module": "menu",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -181353,7 +181412,27 @@
     "status": "oracle_verified",
     "verified_cases": 4
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a three-entry particle array and removes the middle entry; watches the array and the count field.",
+    "limitations": [
+     "Middle-entry removal only."
+    ],
+    "notes": "",
+    "observables": [
+     "array swap",
+     "decremented particle count",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_Particle2D_Remove.py::test_Particle2D_Remove_removes_middle_particle",
+    "test_result": ""
+   },
    "module": "fx",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -199743,7 +199822,28 @@
     "status": "oracle_verified",
     "verified_cases": 6
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds an empty regex stack and watches the unchanged top pointer and the state sentinel written by the empty branch.",
+    "limitations": [
+     "Empty-stack branch only; populated frame pop is not exercised."
+    ],
+    "notes": "",
+    "observables": [
+     "return value",
+     "state sentinel",
+     "top pointer",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_Regex_Pop.py::test_Regex_Pop_empty_stack_returns_zero",
+    "test_result": ""
+   },
    "module": "script",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -199865,7 +199965,28 @@
     "status": "oracle_verified",
     "verified_cases": 5
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds an empty regex stack with non-zero frame values and watches the new stack frame, top index and high-water mark.",
+    "limitations": [
+     "Empty-stack push only."
+    ],
+    "notes": "",
+    "observables": [
+     "new frame fields",
+     "top index",
+     "high-water mark",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_Regex_Push.py::test_Regex_Push_pushes_first_frame",
+    "test_result": ""
+   },
    "module": "script",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -210569,7 +210690,26 @@
     "status": "oracle_verified",
     "verified_cases": 4
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a sector object with a model pointer matching the argument object's model pointer.",
+    "limitations": [
+     "Only the matching non-null branch."
+    ],
+    "notes": "",
+    "observables": [
+     "result flag at ARG+4",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_SectorObject_MatchLightmaps.py::test_SectorObject_MatchLightmaps_matches_the_model_pointer",
+    "test_result": ""
+   },
    "module": "object",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -213979,7 +214119,26 @@
     "status": "oracle_verified",
     "verified_cases": 2
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a slide bar with two geometry pointers and distinct range arguments; watches the updated slide bar fields.",
+    "limitations": [
+     "Single range configuration."
+    ],
+    "notes": "",
+    "observables": [
+     "slide bar range fields",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_SlideBar_SetRange.py::test_SlideBar_SetRange_writes_range_fields",
+    "test_result": ""
+   },
    "module": "menu",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -252779,7 +252938,27 @@
     "status": "oracle_verified",
     "verified_cases": 12
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a non-negative timer, slot index 2 with a non-zero texture table entry, and a non-zero collection cursor; watches the collected slot and cursor.",
+    "limitations": [
+     "Single live slot at index 2."
+    ],
+    "notes": "",
+    "observables": [
+     "collected index",
+     "collection cursor",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_TextureModifier_Collect.py::test_TextureModifier_Collect_collects_indexed_modifier",
+    "test_result": ""
+   },
    "module": "render",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -257411,7 +257590,26 @@
     "status": "oracle_verified",
     "verified_cases": 3
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a transparency list node and state block with non-zero range values; watches the four global start fields.",
+    "limitations": [
+     "Single state block."
+    ],
+    "notes": "",
+    "observables": [
+     "four global state fields",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_TransparencyList_Start.py::test_TransparencyList_Start_sets_global_start_state",
+    "test_result": ""
+   },
    "module": "transparencylist",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
