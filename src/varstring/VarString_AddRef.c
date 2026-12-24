@@ -17,6 +17,7 @@
 
 void VarString_AddRef(VarString * varString, Task * task2)
 {
+  rt_native_method_enter(0x004F13C0u, "VarString_AddRef", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(varString)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((varString)))));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   int32_t intValue1;

@@ -17,15 +17,16 @@
 
 void AIGraph_Delete(AIGraph * aiGraph)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(aiGraph));
+  rt_native_method_enter(0x00509610u, "AIGraph_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiGraph)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((aiGraph)))));
   uint32_t type;
 
-  if (*(int32_t *)(group + 0xb8) != 0) {
-    Mem_Free((void *)(uintptr_t)(*(int32_t *)(group + 0xb8)));
-    *(uint32_t *)(group + 0xb8) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((group + 0xb8)))) != 0) {
+    Mem_Free(((void *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((group + 0xb8)))))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0xb8)))) = 0;
   }
   type = Graph_GetType();
-  (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(group);
+  { GuestCodePointer handler = igi_guest_code_pointer(0x00a976e0u + ((type & 0xffff) * 4)); uint32_t arguments[1] = { group }; (void)igi_call_guest(handler, 1u, arguments); }
   return;
 
 }
