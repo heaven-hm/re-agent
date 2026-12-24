@@ -112,7 +112,7 @@ def canonical_scalar_ctype(ctype: str) -> str | None:
              "HRESULT", "LRESULT", "LPARAM", "LCID", "MMRESULT", "MCIERROR"):
         return "int32_t"
     if t in ("uint32_t", "unsigned", "unsigned int", "DWORD", "UINT", "ULONG",
-             "COLORREF", "WPARAM"):
+             "COLORREF", "WPARAM", "GuestCodePointer"):
         return "uint32_t"
     return None
 
@@ -682,6 +682,29 @@ def body_has_indirect_call(body: str) -> bool:
         position = open_idx + 1
 
 
+_GUEST_FUNCTION_CALL = re.compile(r"\bigi_guest_function\s*\(")
+_GUEST_FUNCTION_REF = re.compile(r"\bigi_guest_function\s*\(\s*\"([^\"\\]*)\"\s*\)")
+
+
+def guest_function_reference_problem(body: str, known_symbols: set[str] | None) -> str | None:
+    """Return the offending expression when ``igi_guest_function`` is not a known symbol name.
+
+    ``igi_guest_function("Name")`` is the guest code-pointer constructor: it returns the
+    retail address of a recovered function, resolved from ``symbols/symbols.tsv`` at
+    run time. The literal must name a recovered symbol, so a typo cannot silently store 0
+    in a callback slot; anything other than a string literal is refused as well. A call
+    through such an address goes through ``igi_call_guest``, never a C function pointer.
+    """
+    for match in _GUEST_FUNCTION_CALL.finditer(body):
+        ref = _GUEST_FUNCTION_REF.match(body, match.start())
+        if not ref:
+            return body[match.start():match.start() + 80]
+        name = ref.group(1)
+        if known_symbols is not None and name not in known_symbols:
+            return name
+    return None
+
+
 def param_used_as_pointer(body: str, pname: str) -> bool:
     """Heuristic: the decompiled body dereferences or indexes this parameter.
 
@@ -747,7 +770,8 @@ def parse_src_signature(path: Path):
 
 
 def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], body: str,
-                     evidence: dict | None = None, relaxed_verified: bool = False) -> tuple[bool, str]:
+                     evidence: dict | None = None, relaxed_verified: bool = False,
+                     known_symbols: set[str] | None = None) -> tuple[bool, str]:
     """Check the recovered C body for host/guest pointer and ABI hazards.
 
     `evidence` (when given) receives structured details about the primary
@@ -784,8 +808,19 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
         "CodePointer", "swi(", "ExceptionList", "long double",
     )
     for tok in bad_tokens:
-        if tok in body:
+        # `GuestCodePointer` is the accepted guest code-pointer type, distinct from the
+        # decompiler's host `CodePointer`; every other token keeps its substring rule.
+        if tok == "CodePointer":
+            hit = re.search(r"(?<![A-Za-z0-9_])CodePointer(?![A-Za-z0-9_])", body)
+        else:
+            hit = tok in body
+        if hit:
             return fail(f"uses-{tok}", f"token={tok}", token=tok)
+    # The guest code-pointer model: `igi_guest_function("Name")` must name a recovered
+    # symbol, and the retail address it returns is called through igi_call_guest.
+    guest_ref_problem = guest_function_reference_problem(body, known_symbols)
+    if guest_ref_problem:
+        return fail("unknown-guest-function", guest_ref_problem, expression=guest_ref_problem)
     # Reject address-of-local-variable or local-array escaping to host stack
     # (guest_call_host mirrors 512B from a host pointer, which smashes smaller locals).
     param_names = {pn for _, pn in params}
@@ -840,8 +875,9 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
     hw = re.search(r"\b(?:long|size_t|ssize_t|intptr_t|uintptr_t|UINT_PTR|ULONG_PTR|LONG_PTR|INT_PTR|DWORD_PTR)\b", stripped_body)
     if hw:
         return fail("host-width-type", hw.group(0), token=hw.group(0))
-    # Indirect calls need an explicit guest function-address adapter.  They are
-    # not activated until that representation exists (see docs/NATIVE_PIPELINE.md).
+    # A raw indirect call is still refused.  The guest code-pointer model is
+    # igi_guest_function() / igi_guest_code_pointer() + igi_call_guest()
+    # (see docs/NATIVE_PIPELINE.md), never a C function-pointer expression.
     if body_has_indirect_call(body):
         return fail("indirect-call", "call through function-pointer expression")
     # Untyped &globalData_ indexing: globals.h has lost the original array element
@@ -1170,7 +1206,8 @@ def main() -> int:
         ev_src: dict = {}
         safe_body = wrap_guest_pointer_casts(body)
         ok_src, r_src = src_body_is_safe(row, ret_type, params, safe_body, ev_src,
-                                         relaxed_verified=(addr in relaxed_verified))
+                                         relaxed_verified=(addr in relaxed_verified),
+                                         known_symbols=set(sym_by_name) | set(parsed_by_name))
         if not ok_src:
             reject(p, "safety", r_src, ev_src)
             continue
@@ -1528,6 +1565,28 @@ def main() -> int:
         "static uint64_t g_src_native_calls = 0;",
         f"const uint32_t g_src_compiled_total = {len(all_src_files)}u;",
         f"const uint32_t g_src_active_total = {len(active_entries)}u;",
+        "",
+        "/* Recovered symbol address table for igi_guest_function(). */",
+        "typedef struct SrcSymbolAddress { const char *name; uint32_t address; } SrcSymbolAddress;",
+        "static const SrcSymbolAddress g_src_symbol_addresses[] = {",
+        *[
+            f'    {{ "{symbol_name}", 0x{int(row["address"], 16):08X}u }},'
+            for symbol_name, row in sorted(sym_by_name.items())
+        ],
+        "};",
+        "",
+        "uint32_t src_symbol_address(const char *function_name)",
+        "{",
+        "    if (function_name == NULL)",
+        "        return 0u;",
+        "    for (size_t index = 0;",
+        "         index < sizeof(g_src_symbol_addresses) / sizeof(g_src_symbol_addresses[0]);",
+        "         index++) {",
+        "        if (strcmp(g_src_symbol_addresses[index].name, function_name) == 0)",
+        "            return g_src_symbol_addresses[index].address;",
+        "    }",
+        "    return 0u;",
+        "}",
         "",
     ]
     tramp_meta_rows = "\n".join(
