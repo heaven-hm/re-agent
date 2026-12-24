@@ -148,3 +148,10 @@ StatusMessage_Close	0x00485950	cdecl	c3 at 0x0048596B -- bare `ret`, the void(vo
 TextBox_Shutdown	0x0041B260	cdecl	c3 at 0x0041B284 -- bare `ret`, the void(void) body pops nothing; TextBox_Shutdown
 ToggleBox_Shutdown	0x0041E660	cdecl	c3 at 0x0041E684 -- bare `ret`, the void(void) body pops nothing; ToggleBox_Shutdown
 AppContext_SetCountry	0x0048F300	cdecl	c3 at 0x0048F328 -- plain ret, no immediate: the caller pops the single argument
+Game_CountHuman	0x00416FC0	cdecl	c3 at 0x00416FD5 -- plain ret, no immediate: the caller pops nothing (int Game_CountHuman(void))
+BoneObj_FindBlendParent	0x004D47B0	cdecl	c3 at 0x004D47CC -- plain ret, no immediate: the caller pops the single argument (Bone * BoneObj_FindBlendParent(Bone * bone))
+HumanAI_FindFreeAction	0x00450DE0	cdecl	c3 at 0x00450E0A -- plain ret, no immediate: the caller pops the single argument (AIAction * HumanAI_FindFreeAction(HumanAI * humanAI))
+BoneObj_AllocAnimInst	0x004D4F20	cdecl	c3 at 0x004D4F53 -- plain ret, no immediate: the void body pops nothing (AnimInst * BoneObj_AllocAnimInst(void))
+BoneObj_AllocBlendSource	0x004D4710	cdecl	c3 at 0x004D4743 -- plain ret, no immediate: the void body pops nothing (BlendSource * BoneObj_AllocBlendSource(void))
+BoneObj_AllocFade	0x004D5F90	cdecl	c3 at 0x004D5FC3 -- plain ret, no immediate: the void body pops nothing (Fade * BoneObj_AllocFade(void))
+BoneObj_AllocOrientation	0x004D5750	cdecl	c3 at 0x004D5783 -- plain ret, no immediate: the void body pops nothing (OrientData * BoneObj_AllocOrientation(void))
