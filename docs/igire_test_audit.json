@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "e4de7ebb69c39e5adc7a69e9eb3f8275307e9469",
+  "head": "c1e424c5f06f12bfa32cf9004439c56075f540d7",
   "branch": "swarm2700/indirect-call-batch5",
-  "describe": "e4de7ebb6 Refresh status table and dispatch count after merging latest develop",
-  "base": "29aff28e5497cd881e722144ba11a46395ec2d98",
-  "develop": "11aace492d04fe778c8ab8b0392ea68034b0a853"
+  "describe": "c1e424c5f Update the coverage ledger row to the merged review figures",
+  "base": "11aace492d04fe778c8ab8b0392ea68034b0a853",
+  "develop": "08f63e3dfd372c45b71e5722ccaddc1c56ad8e7f"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2285,
+  "active_natives": 2293,
   "manifest_entries": 256,
   "manifest_unique_names": 256,
   "manifest_unique_addresses": 256,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2278,
+  "native_test_files": 2283,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2436,
-  "test_modules_reaching_oracle": 2256
+  "test_modules_total": 2441,
+  "test_modules_reaching_oracle": 2261
  },
  "suite": null,
  "verified_manifest": {
@@ -13045,9 +13045,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2285,
+  "active_natives": 2293,
   "with_passing_retail_comparison": 9,
-  "without_passing_retail_comparison": 2276,
+  "without_passing_retail_comparison": 2284,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -13711,6 +13711,7 @@
    "ExplodeObject_GetParamTableHandler",
    "ExplodeObject_GetParams",
    "ExplodeObject_GetType",
+   "ExplodeObject_HitHandler",
    "ExplodeObject_RegisterVarsHandler",
    "Explosion_Close",
    "Explosion_CreateHandler",
@@ -14036,6 +14037,7 @@
    "HumanPlayer_ClearFlagD68",
    "HumanPlayer_Close",
    "HumanPlayer_DeactivateHandler",
+   "HumanPlayer_FadeHitFlash",
    "HumanPlayer_GetParamTableHandler",
    "HumanPlayer_GetType",
    "HumanPlayer_InputChannelHandler",
@@ -14073,6 +14075,7 @@
    "HumanView_ClearCamOverride",
    "HumanView_ClearWeaponAngles",
    "HumanView_Free",
+   "HumanView_GetForward",
    "HumanView_JoinWorldHandler",
    "HumanView_LeaveWorldHandler",
    "HumanView_LockPitch",
@@ -14753,6 +14756,7 @@
    "SCameraControl_Delete",
    "SCameraControl_GetParams",
    "SCameraLens_GetList",
+   "SCameraLens_Hit",
    "SCameraLens_IsOther",
    "SCamera_AddSymbols",
    "SCamera_Close",
@@ -14904,6 +14908,7 @@
    "SoundDefGraph_GetType",
    "SoundDefGraph_Run",
    "SoundDefGraph_SetPitch",
+   "SoundDefGraph_SetVolume",
    "SoundDefGraph_Shutdown",
    "SoundDefGraph_Stop",
    "SoundDefGroup_Create",
@@ -14917,6 +14922,7 @@
    "SoundDefSound_GetName",
    "SoundDefSound_GetType",
    "SoundDefSound_SetPitch",
+   "SoundDefSound_SetVolume",
    "SoundDefSound_Shutdown",
    "SoundDefSound_Stop",
    "SoundDefTriggerOnce_Delete",
@@ -15206,6 +15212,7 @@
    "TransContext_Invalidate",
    "TransContext_Queue",
    "TransContext_SetAutoNear",
+   "TransparencyList_Compare",
    "TransparencyList_Delete",
    "TransparencyList_Render",
    "TransparencyList_Shutdown",
@@ -15273,6 +15280,7 @@
    "Water_Close",
    "Water_Delete",
    "Water_FindById",
+   "Water_GetInfo",
    "Water_GetParamTable",
    "Water_SetTint",
    "WeaponAmmoPickup",
@@ -16434,88 +16442,64 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/fx/ExplodeObject_HitHandler.json",
+   "path": "tests/golden/script/ParamBool8_Format.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+   "introduced_on_base": "502253812 pointer-width leftovers: certify five Param*_Format activations"
   },
   {
-   "path": "tests/golden/fx/Water_GetInfo.json",
+   "path": "tests/golden/script/ParamExpression_Format.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+   "introduced_on_base": "502253812 pointer-width leftovers: certify five Param*_Format activations"
   },
   {
-   "path": "tests/golden/human/HumanPlayer_FadeHitFlash.json",
+   "path": "tests/golden/script/ParamInt16_Format.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+   "introduced_on_base": "502253812 pointer-width leftovers: certify five Param*_Format activations"
   },
   {
-   "path": "tests/golden/human/HumanView_GetForward.json",
+   "path": "tests/golden/script/ParamInt32_Format.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+   "introduced_on_base": "502253812 pointer-width leftovers: certify five Param*_Format activations"
   },
   {
-   "path": "tests/golden/scameralens/SCameraLens_Hit.json",
+   "path": "tests/golden/script/ParamString_Format.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+   "introduced_on_base": "502253812 pointer-width leftovers: certify five Param*_Format activations"
   },
   {
-   "path": "tests/golden/sound/SoundDefSound_SetVolume.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
-  },
-  {
-   "path": "tests/native/test_ExplodeObject_HitHandler.py",
+   "path": "tests/native/test_ParamBool8_Format.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+   "introduced_on_base": "f804244fd pointer-width leftovers: differential tests for the seven Param*_Format natives"
   },
   {
-   "path": "tests/native/test_HumanPlayer_FadeHitFlash.py",
+   "path": "tests/native/test_ParamExpression_Format.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+   "introduced_on_base": "502253812 pointer-width leftovers: certify five Param*_Format activations"
   },
   {
-   "path": "tests/native/test_HumanView_GetForward.py",
+   "path": "tests/native/test_ParamInt16_Format.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+   "introduced_on_base": "f804244fd pointer-width leftovers: differential tests for the seven Param*_Format natives"
   },
   {
-   "path": "tests/native/test_SCameraLens_Hit.py",
+   "path": "tests/native/test_ParamInt32_Format.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+   "introduced_on_base": "f804244fd pointer-width leftovers: differential tests for the seven Param*_Format natives"
   },
   {
-   "path": "tests/native/test_SoundDefGraph_SetVolume.py",
+   "path": "tests/native/test_ParamString_Format.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
-  },
-  {
-   "path": "tests/native/test_SoundDefSound_SetVolume.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
-  },
-  {
-   "path": "tests/native/test_TransparencyList_Compare.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
-  },
-  {
-   "path": "tests/native/test_Water_GetInfo.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+   "introduced_on_base": "f804244fd pointer-width leftovers: differential tests for the seven Param*_Format natives"
   }
  ]
 }
