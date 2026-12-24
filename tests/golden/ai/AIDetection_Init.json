@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AIDetection_Init_seeds_the_detection_table-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6064836,
+      "bytes": "81018101810181018101810181018101810181018101810181018101810181018101810181018101810181018101810181018101810181018101810181018101"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6fd9ce5cd6a13402647f2b527cff82c4ade9662ed78adce209def50dc8a6a991",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6064836,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIDetection_Init:0",
+    "test_node": "tests/native/test_AIDetection_Init.py::test_AIDetection_Init_seeds_the_detection_table"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0d23d8b100e61999b96b792b51cab4e9a8097af076cc02a6126fde58cfda0b3b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T20:53:45Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9d5f555dbff55774134290efc525cd2bd34d9de2a5e092a9c98ca5efa36406a6",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@408c8bbda"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4756832,
+  "arg_is_ptr": [],
+  "module": "ai",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void AIDetection_Init(void)",
+  "source": "src/ai/AIDetection_Init.c",
+  "symbol": "AIDetection_Init"
+ }
+}

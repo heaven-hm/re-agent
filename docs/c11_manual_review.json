@@ -16610,6 +16610,29 @@
    ],
    "notes": "",
    "accepted": true
+  },
+  "AIDetection_Init": {
+   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "408c8bbda",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_AIDetection_Init.py::test_AIDetection_Init_seeds_the_detection_table",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The handler clears three detection counters, creates the 0xc0-byte detection QTask list at 0x005C8AC0, fills sixteen 0x01810181 sentinels from 0x005C8AC4 and allocates three events. 00489560 push edi; 00489561 push 0xc0; 00489566 mov dword ptr [0x5c8b0c], 0; 00489570 mov dword ptr [0x5c8b10], 0; 0048957a mov dword ptr [0x5c8b14], 0; 00489584 call 0x4c1800; 00489589 mov dword ptr [0x5c8ac0], eax; 0048958e mov ecx, 0x10; 00489593 mov eax, 0x1810181; 00489598 mov edi, 0x5c8ac4; 0048959d rep stosd dword ptr es:[edi], eax; 0048959f push 0; 004895a1 call 0x4017c0; 004895a6 push 0; 004895a8 mov byte ptr [0x54127c], al; 004895ad call 0x4017c0; 004895b2 push 0; 004895b4 mov byte ptr [0x54127d], al; 004895b9 call 0x4017c0",
+   "fixture_provenance": "tests/native/test_AIDetection_Init.py pre-fills the sixteen sentinel words at 0x005C8AC4 with 0xA5, supplies the heap import stubs so the oracle's allocator answers, calls with no arguments and asserts the 0x01810181 sentinels.",
+   "observables": [
+    "the sixteen sentinel words at 0x005C8AC4 versus retail",
+    "every page the callees touch, compared by the harness's effect check"
+   ],
+   "side_effects": [
+    "QTaskList_New and TaskEvent_Alloc run on the same guest memory as retail"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "One call is swept with default (zeroed) surrounding state."
+   ],
+   "notes": "",
+   "accepted": true
   }
  },
  "reviewed_at": "2026-12-25",
