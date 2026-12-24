@@ -1,0 +1,105 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanPlayer_ParamChangedHandler-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5562597,
+      "bytes": "03"
+     },
+     {
+      "addr": 6019832,
+      "bytes": "0500"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "eeffc000"
+     },
+     {
+      "addr": 11107572,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5f2000346ab676fce6324edb0cbac8d775389a2157f3e556e4e832d8793541db",
+   "inputs": {
+    "args": [
+     33554448,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5562597,
+      "bytes": "03"
+     },
+     {
+      "addr": 6019832,
+      "bytes": "0500"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11107572,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanPlayer_ParamChangedHandler:0",
+    "test_node": "tests/native/test_HumanPlayer_ParamChangedHandler.py::test_HumanPlayer_ParamChangedHandler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "448b60808ad8baefae7b2eba2c89aae6eab62a74a903ac7bd40404cadb9303e0",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:01Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4262080,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void HumanPlayer_ParamChangedHandler(HumanPlayer * humanPlayer, void * dataPtr)",
+  "source": "src/human/HumanPlayer_ParamChangedHandler.c",
+  "symbol": "HumanPlayer_ParamChangedHandler"
+ }
+}

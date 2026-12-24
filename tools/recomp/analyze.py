@@ -247,8 +247,9 @@ class Analyzer:
                     ptrs.add(v)
         return ptrs
 
-    def run(self):
+    def run(self, entry_seeds=None):
         banned = set()
+        seeds = set(entry_seeds or ())
         while True:
             funcs, entries = self._run_once(banned)
             bad = {e for e, f in funcs.items() if f.bad and e != self.pe.entry}
@@ -258,7 +259,20 @@ class Analyzer:
         self.alt_entries = self._alt_entries(funcs)
         for a in sorted(self.alt_entries):
             funcs[a] = self.analyze_function(a, entries)
-        return funcs, entries
+        # A recovered entry the graph never reached from a call or a stored
+        # pointer (a tail-jump target, or a function only an unrecovered caller
+        # reaches) still has its own body and boundary in the symbol table.
+        known = entries | seeds
+        self.seed_entries = set()
+        for a in sorted(seeds):
+            if a in funcs or not self.in_text(a):
+                continue
+            fn = self.analyze_function(a, known)
+            if fn.bad:
+                continue
+            funcs[a] = fn
+            self.seed_entries.add(a)
+        return funcs, known
 
     def _alt_entries(self, funcs):
         """Data-referenced labels inside functions (SEH handlers, etc.): they get their

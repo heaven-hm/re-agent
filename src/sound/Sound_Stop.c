@@ -17,11 +17,16 @@
 
 uint32_t Sound_Stop(int32_t task)
 {
-  int32_t stopEvent;
+  rt_native_method_enter(0x004E6C00u, "Sound_Stop", 1u, (uint64_t)(uint32_t)(task));
+  uint32_t stopEvent = (uint32_t)Sound_GetStopEvent();
+  uint32_t slotAddress = 0x00A96AE0u +
+      (stopEvent * 0x180u + (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(task + 0x1c))) * 4u;
+  GuestCodePointer handler = igi_guest_code_pointer(slotAddress);
+  uint32_t result = 0u;
 
-  stopEvent = Sound_GetStopEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[stopEvent * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)] != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[stopEvent * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])(task);
+  if (handler != 0u) {
+    uint32_t arguments[1] = { (uint32_t)task };
+    result = igi_call_guest(handler, 1u, arguments);
   }
-  return 0;
+  return result;
 }

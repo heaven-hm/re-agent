@@ -17,19 +17,19 @@
 
 void HumanPlayer_WeaponWaitRun(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
-  uint32_t human = (uint32_t)igi_guest_addr((const void *)(humanPlayer));
-  uint32_t uintValue1;
-  CodePointer * charPtr2;
+  rt_native_method_enter(0x0040FD70u, "HumanPlayer_WeaponWaitRun", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayerStateMachine)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)));
+  uint32_t stateMachine = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayerStateMachine)))));
+  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayer)))));
 
-  if ((*(uint8_t *)(stateMachine + 8) & 1) != 0) {
-    uintValue1 = *(uint32_t *)(stateMachine + 0x10);
-    *(uint32_t *)(stateMachine + 0x10) = 1;
-    *(uint32_t *)(stateMachine + 0xc) = uintValue1;
-    charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 4);
-    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
-    (*charPtr2)(stateMachine,human);
+  if ((*(uint8_t *)igi_ptr((uintptr_t)(stateMachine + 8u)) & 1u) != 0u) {
+    uint32_t previous = *(uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10u));
+    *(uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10u)) = 1u;
+    *(uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0xCu)) = previous;
+    uint32_t table = *(uint32_t *)igi_ptr((uintptr_t)(stateMachine + 4u));
+    GuestCodePointer handler = igi_guest_code_pointer(table + 4u);
+    *(uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x14u)) = (uint32_t)handler;
+    uint32_t arguments[2] = { stateMachine, human };
+    (void)igi_call_guest(handler, 2u, arguments);
   }
   return;
-
 }

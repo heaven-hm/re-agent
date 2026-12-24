@@ -17,18 +17,21 @@
 
 void Gun_AddHandler(Gun * gun, void * dataPtr)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t event0;
-  uint32_t type;
+  rt_native_method_enter(0x0047A9E0u, "Gun_AddHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun)))));
+  uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
 
-  if (((*(char *)(group + 0xf1) == '\0') && (*(char *)(group + 0xf4) != '\0')) &&
-     (*(char *)(group + 0xf0) == '\0')) {
-    event0 = World_GetEvent0();
-    type = RigidDynCubeObj_GetType();
-    (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (type & 0xffff)])(group,arg);
-    *(uint8_t *)(group + 0xf0) = 1;
+  if ((*(char *)igi_ptr((uintptr_t)(group + 0xF1u)) == '\0') &&
+      (*(char *)igi_ptr((uintptr_t)(group + 0xF4u)) != '\0') &&
+      (*(char *)igi_ptr((uintptr_t)(group + 0xF0u)) == '\0')) {
+    uint32_t event0 = (uint32_t)World_GetEvent0();
+    uint32_t type = (uint32_t)RigidDynCubeObj_GetType();
+    uint32_t slotAddress = 0x00A96AE0u +
+        ((event0 & 0xFFu) * 0x180u + (type & 0xFFFFu)) * 4u;
+    GuestCodePointer handler = igi_guest_code_pointer(slotAddress);
+    uint32_t arguments[2] = { group, argument };
+    (void)igi_call_guest(handler, 2u, arguments);
+    *(uint8_t *)igi_ptr((uintptr_t)(group + 0xF0u)) = 1u;
   }
   return;
-
 }

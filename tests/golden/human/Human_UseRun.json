@@ -1,0 +1,132 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Human_UseRun_advances_a_ready_state_machine-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "30000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "60000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d0ae69003f209786fc3d92531d1d0407689c25dff4fa1a45ce0f721c1fd1caef",
+   "inputs": {
+    "args": [
+     33554480,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_UseRun:0",
+    "test_node": "tests/native/test_Human_UseRun.py::test_Human_UseRun_advances_a_ready_state_machine"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Human_UseRun_skips_a_state_machine_that_is_not_ready-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d0ae69003f209786fc3d92531d1d0407689c25dff4fa1a45ce0f721c1fd1caef",
+   "inputs": {
+    "args": [
+     33554480,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_UseRun:1",
+    "test_node": "tests/native/test_Human_UseRun.py::test_Human_UseRun_skips_a_state_machine_that_is_not_ready"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "9a338c94b2ae31ebd0f4d265255aad21fd1fdf0a8ad8feae02b4653cf46d4769",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:04Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4573824,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Human_UseRun(HumanSM * humanStateMachine, Human * human2)",
+  "source": "src/human/Human_UseRun.c",
+  "symbol": "Human_UseRun"
+ }
+}
