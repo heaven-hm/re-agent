@@ -1,0 +1,39 @@
+{
+ "name": "x87-float-batch10",
+ "rows": [
+  {
+   "function": "Door_FindNearest",
+   "va": "0x00446470",
+   "module": "world",
+   "case": "updates_query_when_inside_radius",
+   "code": "import struct\ndoor, query = 0x00B00000, 0x00B01000\ndoor_bytes = bytearray(0x40)\ndoor_bytes[0x20:0x38] = struct.pack(\"<ddd\", 1.0, 2.0, 3.0)\nquery_bytes = bytearray(0x40)\nquery_bytes[0:0x18] = struct.pack(\"<ddd\", 4.0, 6.0, 3.0)\nquery_bytes[0x18:0x20] = struct.pack(\"<d\", 100.0)\nmem = {door: bytes(door_bytes), query: bytes(query_bytes)}\nres = h.check(\"Door_FindNearest\", args=[door, query], mem=mem, watch={query: 0x28})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00446470, executed in the Unicorn oracle.",
+    "fixture_provenance": "A query point within the seeded radius of the door.",
+    "observables": [
+     "query distance and nearest pointer"
+    ]
+   }
+  },
+  {
+   "function": "Text_GetRect",
+   "va": "0x004B6F90",
+   "module": "menu",
+   "case": "returns_rounded_text_rect",
+   "code": "import struct\ntext, rect, grid, sprite, frames = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000, 0x00B04000\ntext_bytes = bytearray(0x10)\ntext_bytes[0:4] = struct.pack(\"<I\", grid)\ntext_bytes[4:12] = struct.pack(\"<ff\", 3.6, -2.4)\ngrid_bytes = bytearray(0x20)\ngrid_bytes[6:8] = struct.pack(\"<h\", 1)\ngrid_bytes[8:12] = struct.pack(\"<I\", sprite)\ngrid_bytes[12:16] = struct.pack(\"<I\", 0x00B05000)\nsprite_bytes = bytearray(0x20)\nsprite_bytes[8:12] = struct.pack(\"<I\", frames)\nsprite_bytes[0x14:0x18] = struct.pack(\"<i\", 0)\nwidths = struct.pack(\"<h\", 7) + b\"\\x00\\x00\"\nframe = bytearray(0x24)\nframe[0xc:0xe] = struct.pack(\"<h\", 5)\nmem = {text: bytes(text_bytes), grid: bytes(grid_bytes), sprite: bytes(sprite_bytes), 0x00B05000: widths, frames: bytes(frame)}\nres = h.check(\"Text_GetRect\", args=[text, rect], mem=mem, watch={rect: 16})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B6F90, executed in the Unicorn oracle.",
+    "fixture_provenance": "A text item with fractional coordinates, a one-frame grid width, and a sprite height.",
+    "observables": [
+     "rect x, y, width, height"
+    ]
+   }
+  }
+ ]
+}

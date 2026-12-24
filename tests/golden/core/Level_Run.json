@@ -1,0 +1,251 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Level_Run_calls_the_list_handler-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967204,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 11534372,
+      "bytes": "0c000000"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "07000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9b1a44d59d0e0a514b34f9c7db487de5cf98d5e9a3dbe05a768d7cc9d44ae6f2",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10967204,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 11534372,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "07000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_Run:0",
+    "test_node": "tests/native/test_Level_Run.py::test_Level_Run_calls_the_list_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_Run_skips_when_handler_or_list_is_absent-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967204,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11104508,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534372,
+      "bytes": "0c000000"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "07000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ee625b0207a7da9e21d5541d0b1ff0e974f0cdec8324599e90aa9d312fbb49c7",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10967204,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11104508,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534372,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "07000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_Run:1",
+    "test_node": "tests/native/test_Level_Run.py::test_Level_Run_skips_when_handler_or_list_is_absent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_Run_skips_when_handler_or_list_is_absent-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967204,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 11534372,
+      "bytes": "0c000000"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "07000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9b1a44d59d0e0a514b34f9c7db487de5cf98d5e9a3dbe05a768d7cc9d44ae6f2",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10967204,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 11534372,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "07000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_Run:2",
+    "test_node": "tests/native/test_Level_Run.py::test_Level_Run_skips_when_handler_or_list_is_absent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c9bec42c69239d7fd8a8e39c4ef6725d1b343d6d117a5d7cffc13914aa0be3a5",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T20:15:14Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "4999eb81334f69d998e5a87a4f5e21eca94842142a1192edda663480be04adac",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "a892c359ed72a61708629213d871821a18fd6ae2"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5178752,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "core",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Level_Run(Task * task2)",
+  "source": "src/core/Level_Run.c",
+  "symbol": "Level_Run"
+ }
+}

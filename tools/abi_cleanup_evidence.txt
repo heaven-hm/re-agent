@@ -694,6 +694,20 @@ Light_Remove	0x004DAAF0	cdecl	c3 at 0x004DAB48 -- `ret` with no immediate, cdecl
 Binocular_StopSound	0x00470800	cdecl	c3 at 0x00470838 -- `ret` with no immediate, cdecl
 Heli_StopSound	0x00431A80	cdecl	c3 at 0x00431AB8 -- `ret` with no immediate, cdecl
 Plane_StopSound	0x00433760	cdecl	c3 at 0x0043378E -- `ret` with no immediate, cdecl
+Vehicle_ResetControls	0x004F4600	cdecl	c3 at 0x004F463C -- bare `ret`, the one vehicle argument is popped by the caller (void Vehicle_ResetControls(Vehicle * vehicle))
+WeaponConfig_Clear	0x00407BB0	cdecl	c3 at 0x00407BD3 -- bare `ret`, the one config argument is popped by the caller (void WeaponConfig_Clear(WeaponConfig * weaponConfig))
+Texture_SetColorParams	0x004B2720	cdecl	c3 at 0x004B2734 -- bare `ret`, the one pointer argument is popped by the caller (void Texture_SetColorParams(const float * floatPtr))
+PolyList_SetPos	0x0049A430	cdecl	c3 at 0x0049A446 -- bare `ret`, the two arguments are popped by the caller (void PolyList_SetPos(PolyList * polyList, const Vec3d * pos))
+Door_FindNearest	0x00446470	cdecl	c3 at 0x004464A9 -- `ret` with no immediate, cdecl
+Text_GetRect	0x004B6F90	cdecl	c3 at 0x004B6FF2 -- `ret` with no immediate, cdecl
+MagicObj_RunHandler	0x004D9970	cdecl	c3 (`ret`) at 004D99D7 -- cdecl return with no immediate; the callee pops no arguments
+SubLevel_Run	0x00488700	cdecl	c3 (`ret`) at 00488767 -- cdecl return with no immediate; the callee pops no arguments
+Level_Run	0x004F0580	cdecl	c3 (`ret`) at 004F05FF -- cdecl return with no immediate; the callee pops no arguments
+Dynamic_Run	0x004F0660	cdecl	c3 (`ret`) at 004F06D0 -- cdecl return with no immediate; the callee pops no arguments
+Controller_Update	0x00507EC0	cdecl	c3 (`ret`) at 00507F0D -- cdecl return with no immediate; the callee pops no arguments
+Mesh3D_GetVertex	0x004D0970	cdecl	c3 at 0x004D09D2 -- `ret` with no immediate, cdecl
+Mesh3D_GetWorldVertex	0x004D0A50	cdecl	c3 at 0x004D0B24 -- `ret` with no immediate, cdecl
+Line2_Intersect	0x005251D0	cdecl	c3 at 0x00525202 -- `ret` with no immediate, cdecl
 HumanView_ClearAngles	0x00464720	cdecl	c3 at 0x0046474A -- bare `ret`, the one view pointer is popped by the caller (void HumanView_ClearAngles(HumanView * humanView))
 HumanView_GetEye	0x00465800	cdecl	c3 at 0x00465819 -- bare `ret`, both pointer arguments are popped by the caller (void HumanView_GetEye(double * doublePtr, HumanView * humanView))
 HumanView_GetMatrix	0x00465880	cdecl	c3 at 0x00465899 -- bare `ret`, both pointer arguments are popped by the caller (void HumanView_GetMatrix(Matrix * matrix, HumanView * humanView))

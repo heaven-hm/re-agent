@@ -17,48 +17,48 @@
 
 void Line2_Intersect(float * floatPtr, const float * floatPtr2, const float * floatPtr3, const float * floatPtr4, const float * floatPtr5)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
-  float * argValue0 = (float *)igi_ptr((uintptr_t)(floatPtr2));
-  float * argValue1 = (float *)igi_ptr((uintptr_t)(floatPtr3));
-  float * vecB0 = (float *)igi_ptr((uintptr_t)(floatPtr4));
-  float * vecB1 = (float *)igi_ptr((uintptr_t)(floatPtr5));
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-
-  if ((*argValue0 == *vecB0) && (argValue0[1] == vecB0[1])) {
-    *out = *argValue0;
-    out[1] = argValue0[1];
+  rt_native_method_enter(0x005251D0u, "Line2_Intersect", 5u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr4)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr5)));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)floatPtr);
+  uint8_t * a0 = (uint8_t *)igi_ptr((uintptr_t)floatPtr2);
+  uint8_t * a1 = (uint8_t *)igi_ptr((uintptr_t)floatPtr3);
+  uint8_t * b0 = (uint8_t *)igi_ptr((uintptr_t)floatPtr4);
+  uint8_t * b1 = (uint8_t *)igi_ptr((uintptr_t)floatPtr5);
+  __typeof__(0.0L) ax0 = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)a0));
+  __typeof__(0.0L) ay0 = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(a0 + 4)));
+  __typeof__(0.0L) ax1 = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)a1));
+  __typeof__(0.0L) ay1 = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(a1 + 4)));
+  __typeof__(0.0L) bx0 = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)b0));
+  __typeof__(0.0L) by0 = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(b0 + 4)));
+  __typeof__(0.0L) bx1 = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)b1));
+  __typeof__(0.0L) by1 = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(b1 + 4)));
+  if (ax0 == bx0 && ay0 == by0) {
+    *(uint32_t *)igi_ptr((uintptr_t)out) = igi_float_bits(ax0);
+    *(uint32_t *)igi_ptr((uintptr_t)(out + 4)) = igi_float_bits(ay0);
     return;
   }
-  if ((*argValue0 == *vecB1) && (argValue0[1] == vecB1[1])) {
-    *out = *argValue0;
-    out[1] = argValue0[1];
+  if (ax0 == bx1 && ay0 == by1) {
+    *(uint32_t *)igi_ptr((uintptr_t)out) = igi_float_bits(ax0);
+    *(uint32_t *)igi_ptr((uintptr_t)(out + 4)) = igi_float_bits(ay0);
     return;
   }
-  if ((*argValue1 == *vecB0) && (argValue1[1] == vecB0[1])) {
-    *out = *argValue1;
-    out[1] = argValue1[1];
+  if (ax1 == bx0 && ay1 == by0) {
+    *(uint32_t *)igi_ptr((uintptr_t)out) = igi_float_bits(ax1);
+    *(uint32_t *)igi_ptr((uintptr_t)(out + 4)) = igi_float_bits(ay1);
     return;
   }
-  if ((*argValue1 == *vecB1) && (argValue1[1] == vecB1[1])) {
-    *out = *argValue1;
-    out[1] = argValue1[1];
+  if (ax1 == bx1 && ay1 == by1) {
+    *(uint32_t *)igi_ptr((uintptr_t)out) = igi_float_bits(ax1);
+    *(uint32_t *)igi_ptr((uintptr_t)(out + 4)) = igi_float_bits(ay1);
     return;
   }
-  floatValue1 = -(argValue1[1] - argValue0[1]);
-  floatValue6 = *argValue1 - *argValue0;
-  floatValue7 = -(vecB1[1] - vecB0[1]);
-  floatValue4 = *vecB1 - *vecB0;
-  floatValue5 = -(floatValue1 * *argValue0) - floatValue6 * argValue0[1];
-  floatValue3 = -(floatValue7 * *vecB0) - floatValue4 * vecB0[1];
-  floatValue2 = floatValue4 * floatValue1 - floatValue7 * floatValue6;
-  *out = -((floatValue5 * floatValue4 - floatValue3 * floatValue6) / floatValue2);
-  out[1] = -((floatValue3 * floatValue1 - floatValue5 * floatValue7) / floatValue2);
+  __typeof__(0.0L) c1 = -(ay1 - ay0);
+  __typeof__(0.0L) c6 = ax1 - ax0;
+  __typeof__(0.0L) c7 = -(by1 - by0);
+  __typeof__(0.0L) c4 = bx1 - bx0;
+  __typeof__(0.0L) c5 = -(c1 * ax0) - c6 * ay0;
+  __typeof__(0.0L) c3 = -(c7 * bx0) - c4 * by0;
+  __typeof__(0.0L) c2 = c4 * c1 - c7 * c6;
+  *(uint32_t *)igi_ptr((uintptr_t)out) = igi_float_bits(-((c5 * c4 - c3 * c6) / c2));
+  *(uint32_t *)igi_ptr((uintptr_t)(out + 4)) = igi_float_bits(-((c3 * c1 - c5 * c7) / c2));
   return;
-
 }
