@@ -17,10 +17,10 @@
 
 void SkyTask_Shutdown(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x0052C7F0u, "SkyTask_Shutdown", 0u);
 
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a84558));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a84558)))));
+  TaskType_Free(globalData_0054f6e4);
   globalData_0054f6e4 = 0x181;
   return;
 
