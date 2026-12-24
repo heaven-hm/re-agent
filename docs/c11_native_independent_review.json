@@ -259702,7 +259702,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 bucket slice",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "e5ad401a4",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_HumanCamera_Close.py::test_HumanCamera_Close",
     "source_inspected": true,
@@ -259814,7 +259814,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 bucket slice",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "e5ad401a4",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Viewport_Shutdown.py::test_Viewport_Shutdown",
     "source_inspected": true,
