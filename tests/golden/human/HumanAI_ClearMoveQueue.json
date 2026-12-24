@@ -1,0 +1,169 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanAI_ClearMoveQueue_single_node-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5810632,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010b00000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "13ea4aafaa447ceae800d5390bbf9463a0cf71b6000754be4685acff01cd303a",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 5810632,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010b00000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanAI_ClearMoveQueue:0",
+    "test_node": "tests/native/test_HumanAI_ClearMoveQueue.py::test_HumanAI_ClearMoveQueue_single_node"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanAI_ClearMoveQueue_two_nodes-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5810632,
+      "bytes": "00000000000000000010b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010b00000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "cca958000014b000"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "000000000012b000"
+     },
+     {
+      "addr": 11538944,
+      "bytes": "0011b00000000000"
+     },
+     {
+      "addr": 11539456,
+      "bytes": "0010b00000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3aac35b3852da0175c03d178b2b733ebf45b13180a1615aa4c76423640fa516e",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 5810632,
+      "bytes": "00000000000000000014b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010b00000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0011b0000012b000"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "000000000010b000"
+     },
+     {
+      "addr": 11538944,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11539456,
+      "bytes": "0000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanAI_ClearMoveQueue:1",
+    "test_node": "tests/native/test_HumanAI_ClearMoveQueue.py::test_HumanAI_ClearMoveQueue_two_nodes"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "f9bfbd701b0f96ab766795613adb47ce999f05f638d9997de36be7c2be33f376",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T22:39:59Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "e2e45c47644a53f47650e501fb6b88d9c7e07ed7c36b2b67257c7da04c4227c2",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@e2d1b9f45"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4521856,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "human",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void HumanAI_ClearMoveQueue(HumanAI * humanAI)",
+  "source": "src/human/HumanAI_ClearMoveQueue.c",
+  "symbol": "HumanAI_ClearMoveQueue"
+ }
+}

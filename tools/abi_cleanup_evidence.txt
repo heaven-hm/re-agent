@@ -781,3 +781,6 @@ MenuItemTask_AddToList	0x00504DC0	cdecl	c3 at 0x00504DE1 -- `ret` with no immedi
 SoundList_Add	0x00496250	cdecl	c3 at 0x0049627A -- `ret` with no immediate, caller pops the arguments
 MenuExpr_Eval	0x00419070	cdecl	c3 at 0x00419086 -- `ret` with no immediate, caller pops the arguments
 Human_DetectInfoHandler	0x0045FE30	cdecl	c3 at 0x0045FE6C -- `ret` with no immediate, cdecl
+HumanAI_ClearMoveQueue	0x0044FF80	cdecl	c3 at 0x0044FFBD -- `ret` with no immediate, cdecl
+ConditionalSound_UpdatePlaying	0x004252E0	cdecl	c3 at 0x00425337 -- `ret` with no immediate, cdecl
+PatrolRoute_Seek	0x00453880	cdecl	c3 at 0x004538DF -- `ret` with no immediate, cdecl
