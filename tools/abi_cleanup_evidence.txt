@@ -469,3 +469,14 @@ Glow_QueueAll	0x00512BA0	cdecl	c3 at 0x00512C15 and 0x00512C21 -- plain `ret`, c
 Script_FreeSymbols	0x004BAD40	cdecl	c3 at 0x004BAD91 -- plain `ret`, caller pops (void, no arguments)
 DateTime_FormatMs	0x0052D610	cdecl	c3 at 0x0052D62A -- `ret` with no immediate, caller pops the arguments
 Script_FindSymbol	0x004BAB80	cdecl	c3 at 0x004BAB99 -- `ret` with no immediate, caller pops the arguments
+FadeOut_Shutdown	0x004E9410	cdecl	c3 at 0x004E942C -- bare `ret`, the void(void) body pops nothing; FadeOut_Shutdown
+Explosion_Close	0x00480FA0	cdecl	c3 at 0x00480FD5 -- bare `ret`, the void(void) body pops nothing; Explosion_Close
+SimpointObj_Close	0x00503BD0	cdecl	c3 at 0x00503BEC -- bare `ret`, the void(void) body pops nothing; SimpointObj_Close
+GunCA_Close	0x00472A50	cdecl	c3 at 0x00472A6C -- bare `ret`, the void(void) body pops nothing; GunCA_Close
+GunParts_Close	0x00477BC0	cdecl	c3 at 0x00477BE9 -- bare `ret`, the void(void) body pops nothing; GunParts_Close
+SplineObjSegment_Shutdown	0x004E43B0	cdecl	c3 at 0x004E43C9 -- bare `ret`, the void(void) body pops nothing; SplineObjSegment_Shutdown
+GunShot_Close	0x0047C4A0	cdecl	c3 at 0x0047C4BB -- bare `ret`, the void(void) body pops nothing; GunShot_Close
+TagItem_Shutdown	0x004FEB80	cdecl	c3 at 0x004FEC08 -- bare `ret`, the void(void) body pops nothing; TagItem_Shutdown
+QvmAsm_RegisterOps	0x004C0900	cdecl	c3 at 0x004C0A03 -- plain `ret`, caller pops (void, no arguments)
+QvmDis_RegisterOps	0x004C10E0	cdecl	c3 at 0x004C11E3 -- plain `ret`, caller pops (void, no arguments)
+TerrDraw_Init	0x00516600	cdecl	c3 at 0x0051663E -- plain `ret`, caller pops (void, no arguments)

@@ -15,22 +15,24 @@
  */
 #include "misc.h"
 
+#define TERRDRAW_TABLE_BASE 0x00A7E080u
+#define TERRDRAW_TABLE_END 0x00A7F85Cu
+#define TERRDRAW_ENTRY_STRIDE 0xCu
+
 void TerrDraw_Init(void)
 {
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x00516600u, "TerrDraw_Init", 0u);
+  uint32_t entry;
 
-  Direct3D_AddSetModeCallback(TerrDraw_SetMode);
-  Direct3D_AddUnsetModeCallback(TerrDraw_UnsetMode);
-  Direct3D_AddRestoreCallback(TerrDraw_Restore);
-  uintPtr2 = &globalData_00a7e080;
-  do {
-    uintPtr1 = uintPtr2 + 1;
-    *uintPtr2 = uintPtr1;
-    uintPtr2[2] = uintPtr2;
-    uintPtr2 = uintPtr2 + 3;
-    *uintPtr1 = 0;
-  } while ((int32_t)uintPtr2 < 0xa7f85c);
-  return;
-
+  Direct3D_AddSetModeCallback((uint32_t)igi_guest_function("TerrDraw_SetMode"));
+  Direct3D_AddUnsetModeCallback((uint32_t)igi_guest_function("TerrDraw_UnsetMode"));
+  Direct3D_AddRestoreCallback((uint32_t)igi_guest_function("TerrDraw_Restore"));
+  /* 509 fixed-stride records: each links itself to the next word and clears
+   * the pointer word that follows. */
+  for (entry = TERRDRAW_TABLE_BASE; entry < TERRDRAW_TABLE_END; entry += TERRDRAW_ENTRY_STRIDE) {
+    uint32_t *record = (uint32_t *)igi_ptr((uintptr_t)entry);
+    record[0] = entry + 4;
+    record[2] = entry;
+    record[1] = 0;
+  }
 }
