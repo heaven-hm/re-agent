@@ -17,10 +17,10 @@
 
 void Plane_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x00434DF0u, "Plane_Close", 0u);
 
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057bd54));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053bee8) & 0xFFFFULL)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_0057bd54)))));
+  TaskType_Free(globalData_0053bee8);
   return;
 
 }

@@ -17,11 +17,11 @@
 
 void MenuItemTask_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x005055A0u, "MenuItemTask_Close", 0u);
 
   TaskEvent_Free(globalData_0054e70a);
   TaskEvent_Free(globalData_0054e70b);
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e708) & 0xFFFFULL)))));
+  TaskType_Free(globalData_0054e708);
   return;
 
 }

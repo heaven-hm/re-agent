@@ -17,12 +17,12 @@
 
 void ComputerObject_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x00467D30u, "ComputerObject_Close", 0u);
 
   TaskEvent_Free(globalData_0053f582);
   TaskEvent_Free(globalData_0053f583);
   TaskEvent_Free(globalData_0053f584);
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f580) & 0xFFFFULL)))));
+  TaskType_Free(globalData_0053f580);
   return;
 
 }
