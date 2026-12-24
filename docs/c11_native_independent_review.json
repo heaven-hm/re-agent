@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 568,
+  "VERIFIED": 570,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 568,
-  "VERIFIED_oracle_bucket": 568,
+  "VERIFIED_total": 570,
+  "VERIFIED_oracle_bucket": 570,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2224
+  "total_records": 2226
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -246247,6 +246247,226 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "ModelViewBox_Activate",
+   "address": "0x00422FC0",
+   "module": "modelviewbox",
+   "source": "src/modelviewbox/ModelViewBox_Activate.c",
+   "signature": "void ModelViewBox_Activate(ModelViewBox * modelViewBox)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ModelViewBox_Activate.py::test_ModelViewBox_Activate_sets_flag",
+    "tests/native/test_ModelViewBox_Activate.py::test_ModelViewBox_Activate_keeps_flag"
+   ],
+   "test_files": [
+    "tests/native/test_ModelViewBox_Activate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ModelViewBox_Activate.py::test_ModelViewBox_Activate_sets_flag": "handwritten",
+    "tests/native/test_ModelViewBox_Activate.py::test_ModelViewBox_Activate_keeps_flag": "handwritten"
+   },
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_ModelViewBox_Activate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00422FC0: ModelViewBox_Activate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/modelviewbox/ModelViewBox_Activate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 file (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "status": "VERIFIED",
+   "manual_review": {
+    "test_node": "tests/native/test_ModelViewBox_Activate.py::test_ModelViewBox_Activate_sets_flag",
+    "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "reviewed_at": "2026-12-24",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00422FC0: mov eax, dword ptr [esp + 4]; sub esp, 0xc0; mov cl, byte ptr [eax + 0x54]; test cl, cl; jne 0x422ff7; mov byte ptr [eax + 0x54], 1; push eax; lea eax, [esp + 4]; push eax; call 0x4f1270; lea ecx, [esp + 8]; lea edx, [esp + 0x48]; push ecx; push 0x53b68c; push edx; call 0x4a53b3; add esp, 0x14; add esp, 0xc0; ret.",
+    "fixture_provenance": "Retail sets the activation byte at object+0x54 (Activate) or clears it (Deactivate) and builds the task name with Task_GetName plus the isOn script text with Game_DataSymbolLoad on a 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40). The fixture seeds a zeroed ModelViewBox and the task type name Task_GetName reads, and compares both the activating and the already-set path through Harness.check against the Unicorn oracle; the recorded golden vector holds the same cases.",
+    "observables": [
+     "the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax"
+    ],
+    "side_effects": "the activation byte, the symbol table nodes and eax",
+    "test_result": "4 differential case(s) passing against the Unicorn retail oracle (2 per native: activating and already-set paths).",
+    "limitations": [
+     "The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.",
+     "EFLAGS are not compared by the harness; the body has no flag-dependent observable."
+    ],
+    "notes": "The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.",
+    "accepted": true
+   }
+  },
+  {
+   "symbol": "ModelViewBox_Deactivate",
+   "address": "0x00423000",
+   "module": "modelviewbox",
+   "source": "src/modelviewbox/ModelViewBox_Deactivate.c",
+   "signature": "void ModelViewBox_Deactivate(ModelViewBox * modelViewBox)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ModelViewBox_Deactivate.py::test_ModelViewBox_Deactivate_clears_flag",
+    "tests/native/test_ModelViewBox_Deactivate.py::test_ModelViewBox_Deactivate_keeps_flag"
+   ],
+   "test_files": [
+    "tests/native/test_ModelViewBox_Deactivate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ModelViewBox_Deactivate.py::test_ModelViewBox_Deactivate_clears_flag": "handwritten",
+    "tests/native/test_ModelViewBox_Deactivate.py::test_ModelViewBox_Deactivate_keeps_flag": "handwritten"
+   },
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_ModelViewBox_Deactivate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00423000: ModelViewBox_Deactivate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/modelviewbox/ModelViewBox_Deactivate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 file (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "status": "VERIFIED",
+   "manual_review": {
+    "test_node": "tests/native/test_ModelViewBox_Deactivate.py::test_ModelViewBox_Deactivate_clears_flag",
+    "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "reviewed_at": "2026-12-24",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00423000: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x54]; test al, al; je 0x42303b; lea eax, [esp + 4]; push esi; push eax; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53b68c; push edx; call 0x4a53b3; add esp, 0x14; mov byte ptr [esi + 0x54], 0; pop esi; add esp, 0xc0; ret.",
+    "fixture_provenance": "Retail sets the activation byte at object+0x54 (Activate) or clears it (Deactivate) and builds the task name with Task_GetName plus the isOn script text with Game_DataSymbolLoad on a 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40). The fixture seeds a zeroed ModelViewBox and the task type name Task_GetName reads, and compares both the activating and the already-set path through Harness.check against the Unicorn oracle; the recorded golden vector holds the same cases.",
+    "observables": [
+     "the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax"
+    ],
+    "side_effects": "the activation byte, the symbol table nodes and eax",
+    "test_result": "4 differential case(s) passing against the Unicorn retail oracle (2 per native: activating and already-set paths).",
+    "limitations": [
+     "The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.",
+     "EFLAGS are not compared by the harness; the body has no flag-dependent observable."
+    ],
+    "notes": "The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.",
+    "accepted": true
+   }
   },
   {
    "symbol": "ComputerStartup_Close",

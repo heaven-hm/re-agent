@@ -1,0 +1,145 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ModelViewBox_Deactivate_clears_flag-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11493088,
+      "bytes": "0001b000"
+     },
+     {
+      "addr": 11493125,
+      "bytes": "01"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "4d6f64656c56696577426f785461736b00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cd2d44d70a77975834be82d28e1aae70c6eaccd2bf8bcfa8587fa266b01ef2d4",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 11493088,
+      "bytes": "0001b000"
+     },
+     {
+      "addr": 11493125,
+      "bytes": "01"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "4d6f64656c56696577426f785461736b00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelViewBox_Deactivate:0",
+    "test_node": "tests/native/test_ModelViewBox_Deactivate.py::test_ModelViewBox_Deactivate_clears_flag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ModelViewBox_Deactivate_keeps_flag-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11493088,
+      "bytes": "0001b000"
+     },
+     {
+      "addr": 11493125,
+      "bytes": "01"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "4d6f64656c56696577426f785461736b00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cd2d44d70a77975834be82d28e1aae70c6eaccd2bf8bcfa8587fa266b01ef2d4",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 11493088,
+      "bytes": "0001b000"
+     },
+     {
+      "addr": 11493125,
+      "bytes": "01"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "4d6f64656c56696577426f785461736b00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelViewBox_Deactivate:1",
+    "test_node": "tests/native/test_ModelViewBox_Deactivate.py::test_ModelViewBox_Deactivate_keeps_flag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "812a73453bf12843228a083125adae5b2c5a13b682fd3d1988c85403c76498b3",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:27:14Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "7a7b7e9a22c5490207e33a2da892ce102f13f256676f62a153cd9cd3b29f2e67",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@a9be9bcb2"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4337664,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "modelviewbox",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void ModelViewBox_Deactivate(ModelViewBox * modelViewBox)",
+  "source": "src/modelviewbox/ModelViewBox_Deactivate.c",
+  "symbol": "ModelViewBox_Deactivate"
+ }
+}
