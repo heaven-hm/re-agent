@@ -545,6 +545,8 @@ OffscreenBuffer_SetTarget	0x00498410	cdecl	c3 at 0x00498455 -- `ret` with no imm
 SoundSysMicrophone_GetPos	0x004EBDE0	cdecl	c3 at 0x004EBDE7 -- `ret` with no immediate, cdecl
 SoldierRPG_UpdateInput	0x00456CF0	cdecl	c3 at 0x00456E32 -- `ret` with no immediate, cdecl
 Viewport_GetRect	0x004E8200	cdecl	c3 at 0x004E8207 -- `ret` with no immediate, cdecl
+AIAction_MoveToEvent	0x0044D7D0	cdecl	c3 at 0x0044D85E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_MoveToEvent(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIEvent_GetPos	0x0044D850	cdecl	c3 at 0x0044D86E -- bare `ret`, the one Vec3d* argument is popped by the caller (void AIEvent_GetPos(Vec3d * vec3D))
 AnimScaleTask_Create	0x0052AE50	cdecl	c3 at 0x0052AF0D -- `ret` with no immediate, caller pops the arguments
 BinocularOverlay_DrawHandler	0x00472400	cdecl	c3 at 0x0047243D -- `ret` with no immediate, caller pops the arguments
 Grid_Print	0x004B77F0	cdecl	c3 at 0x004B7840 -- `ret` with no immediate, caller pops the arguments

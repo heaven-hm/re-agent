@@ -96,7 +96,7 @@ def test_a_row_the_bridge_never_consulted_is_stale(bridge) -> None:
     rows = bridge.load_gate_fail_evidence(ROOT)
     stale = bridge.gate_fail_evidence_stale(rows, set())
     assert stale and "was not decided at gate-fail" in stale[0]
-    assert bridge.gate_fail_evidence_stale(rows, {0x0048F300}) == []
+    assert bridge.gate_fail_evidence_stale(rows, set(rows)) == []
 
 
 def test_the_retail_form_is_the_retail_code() -> None:
