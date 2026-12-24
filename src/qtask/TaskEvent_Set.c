@@ -3,7 +3,7 @@
  *
  * Name      : TaskEvent_Set
  * Module    : qtask
- * Signature : void TaskEvent_Set(uint16_t uint16Value, uint8_t byteValue)
+ * Signature : void TaskEvent_Set(uint16_t event_type, uint8_t slot_index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "qtask.h"
 
-void TaskEvent_Set(uint16_t uint16Value, uint8_t byteValue)
+void TaskEvent_Set(uint16_t event_type, uint8_t slot_index)
 {
-  uint32_t type = (uint32_t)(uint16Value);
-  uint32_t index = (uint32_t)(byteValue);
+  rt_native_method_enter(0x00401860u, "TaskEvent_Set", 2u, (uint64_t)(uint32_t)(event_type), (uint64_t)(uint32_t)(slot_index));
+  uint32_t type = (uint32_t)(event_type);
+  uint32_t index = (uint32_t)(slot_index);
   int32_t intValue1;
 
   intValue1 = (index & 0xff) * 6;
