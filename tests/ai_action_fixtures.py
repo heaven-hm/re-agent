@@ -32,6 +32,9 @@ HUMAN_SIZE = 0x1510
 LIST_GLOBAL = 0x005BDA5C
 EVENT_GLOBAL = 0x005BDA60
 VALUE_GLOBAL = 0x005BDA64
+EVENT_HOLDER = 0x00B14300
+EVENT_STATE = 0x00B14340
+EVENT_WORDS = (0x3F800000, 0x40000000, 0x40400000, 0x40800000, 0x40A00000, 0x40C00000)
 
 
 def action_memory(values, *, pool_node: bool = True, event_pos: bool = False) -> dict[int, bytes]:
@@ -57,7 +60,11 @@ def action_memory(values, *, pool_node: bool = True, event_pos: bool = False) ->
         mem[POOL_NEXT] = bytes(0x30)
         mem[POOL_PREV] = bytes(0x30)
     if event_pos:
-        event = bytearray(0x30)
-        mem[EVENT_GLOBAL] = u32(0x00B14300)
-        mem[0x00B14300] = bytes(event)
+        event = bytearray(0x40)
+        struct.pack_into("<I", event, 0, 1)
+        for index, word in enumerate(EVENT_WORDS):
+            struct.pack_into("<I", event, 0x10 + 4 * index, word)
+        mem[EVENT_GLOBAL] = u32(EVENT_HOLDER)
+        mem[EVENT_HOLDER] = u32(EVENT_STATE)
+        mem[EVENT_STATE] = bytes(event)
     return mem
