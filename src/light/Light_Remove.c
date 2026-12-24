@@ -17,22 +17,23 @@
 
 void Light_Remove(Light * light_handle)
 {
-  int32_t light_address = (int32_t)igi_guest_addr((const void *)(light_handle));
-  int32_t light_index;
-  uint32_t moved_light_index;
-  int32_t last_light_index;
-  int32_t last_entry_offset;
-
-  light_index = *((int32_t *)igi_ptr((uintptr_t)((globalData_00b041f4 + light_address))));
-  globalData_00b041e8 = globalData_00b041e8 + -1;
-  if (light_index != globalData_00b041e8) {
-    last_entry_offset = *(int32_t *)(uintptr_t)(int64_t)((((uint32_t *)((uint8_t *)(globalData_00b041e4) + (globalData_00b041e8 * 4))))) * globalData_00b041f0 + globalData_00b041e0;
-    moved_light_index = *(uint32_t *)(uintptr_t)(int64_t)((((uint32_t *)((uint8_t *)(globalData_00b041e4) + (light_index * 4)))));
-    last_light_index = *((int32_t *)igi_ptr((uintptr_t)((globalData_00b041f4 + last_entry_offset))));
-    *(uint32_t *)(uintptr_t)(int64_t)((((uint32_t *)((uint8_t *)(globalData_00b041e4) + (light_index * 4))))) = *(uint32_t *)(uintptr_t)(int64_t)((((uint32_t *)((uint8_t *)(globalData_00b041e4) + (last_light_index * 4)))));
-    *(uint32_t *)(uintptr_t)(int64_t)((((uint32_t *)((uint8_t *)(globalData_00b041e4) + (last_light_index * 4))))) = moved_light_index;
-    *((int32_t *)igi_ptr((uintptr_t)((globalData_00b041f4 + last_entry_offset)))) = light_index;
+  rt_native_method_enter(0x004DAAF0u, "Light_Remove", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(light_handle)));
+  int32_t light_address = (int32_t)igi_guest_addr((const void *)igi_ptr((uintptr_t)(light_handle)));
+  int32_t light_index = 0;
+  uint32_t moved_light_index = 0;
+  int32_t last_light_index = 0;
+  int32_t last_entry_offset = 0;
+  uint32_t index_base = globalData_00b041f4;
+  light_index = (int32_t)*(uint32_t *)igi_ptr((uintptr_t)(index_base + (uint32_t)light_address));
+  uint32_t last_index = globalData_00b041e8 - 1u;
+  globalData_00b041e8 = last_index;
+  if ((uint32_t)light_index != last_index) {
+    uint32_t slot_table = globalData_00b041e4;
+    last_entry_offset = (int32_t)(*(uint32_t *)igi_ptr((uintptr_t)(slot_table + last_index * 4u)) * globalData_00b041f0 + globalData_00b041e0);
+    moved_light_index = *(uint32_t *)igi_ptr((uintptr_t)(slot_table + (uint32_t)light_index * 4u));
+    last_light_index = (int32_t)*(uint32_t *)igi_ptr((uintptr_t)(index_base + (uint32_t)last_entry_offset));
+    *(uint32_t *)igi_ptr((uintptr_t)(slot_table + (uint32_t)light_index * 4u)) = *(uint32_t *)igi_ptr((uintptr_t)(slot_table + (uint32_t)last_light_index * 4u));
+    *(uint32_t *)igi_ptr((uintptr_t)(slot_table + (uint32_t)last_light_index * 4u)) = moved_light_index;
+    *(uint32_t *)igi_ptr((uintptr_t)(index_base + (uint32_t)last_entry_offset)) = (uint32_t)light_index;
   }
-  return;
-
 }
