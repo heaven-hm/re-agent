@@ -17,26 +17,32 @@
 
 void Water_PreDraw(Water * water)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(water));
-  float * floatPtr1;
-  uint32_t uintValue2;
+  rt_native_method_enter(0x00518A00u, "Water_PreDraw", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(water)));
+  uint32_t weight = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(water))));
+  uint8_t * object = (uint8_t *)igi_ptr((uintptr_t)water);
+  uint32_t level_index;
+  union { __typeof__(1.0) value; uint64_t bits; } level;
+  __typeof__(1.0) half = (__typeof__(1.0))igi_bits_float(0x3f000000u);
 
   Level_IsRunning();
-  floatPtr1 = (float *)(weight + 0x4b4c);
-  *floatPtr1 = globalData_00b818a0;
-  *(uint32_t *)(weight + 0x4b50) = globalData_00b818a4;
-  *(uint32_t *)(weight + 0x4b54) = globalData_00b818a8;
-  *(uint32_t *)(weight + 0x4b58) = globalData_00ba2030;
-  *(uint32_t *)(weight + 0x4b5c) = globalData_00ba2034;
-  uintValue2 = globalData_00ba2038;
-  *floatPtr1 = *floatPtr1 * 0.5;
-  *(uint32_t *)(weight + 0x4b60) = uintValue2;
-  *(float *)(weight + 0x4b50) = *(float *)(weight + 0x4b50) * 0.5;
-  *(float *)(weight + 0x4b54) = *(float *)(weight + 0x4b54) * 0.5;
-  _globalData_00ba2040 = (double)*(float *)(weight + 0x4c1c);
-  *(uint8_t **)(globalData_00a44344 + 0xdfc) = &globalData_00ba2040;
-  globalData_00a81020 = globalData_00a81020 + 1;
-  *(int32_t *)(&globalData_00a80308 + globalData_00a81020 * 4) = weight;
+  *((uint32_t *)igi_ptr((uintptr_t)(object + 0x4b4c))) = *((uint32_t *)igi_ptr((uintptr_t)0x00b818a0u));
+  *((uint32_t *)igi_ptr((uintptr_t)(object + 0x4b50))) = *((uint32_t *)igi_ptr((uintptr_t)0x00b818a4u));
+  *((uint32_t *)igi_ptr((uintptr_t)(object + 0x4b54))) = *((uint32_t *)igi_ptr((uintptr_t)0x00b818a8u));
+  *((uint32_t *)igi_ptr((uintptr_t)(object + 0x4b58))) = *((uint32_t *)igi_ptr((uintptr_t)0x00ba2030u));
+  *((uint32_t *)igi_ptr((uintptr_t)(object + 0x4b5c))) = *((uint32_t *)igi_ptr((uintptr_t)0x00ba2034u));
+  *((uint32_t *)igi_ptr((uintptr_t)(object + 0x4b60))) = *((uint32_t *)igi_ptr((uintptr_t)0x00ba2038u));
+  *((uint32_t *)igi_ptr((uintptr_t)(object + 0x4b4c))) = igi_float_bits(half *
+      (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(object + 0x4b4c)))));
+  *((uint32_t *)igi_ptr((uintptr_t)(object + 0x4b50))) = igi_float_bits(half *
+      (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(object + 0x4b50)))));
+  *((uint32_t *)igi_ptr((uintptr_t)(object + 0x4b54))) = igi_float_bits(half *
+      (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(object + 0x4b54)))));
+  level.value = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(object + 0x4c1c))));
+  *((uint64_t *)igi_ptr((uintptr_t)0x00ba2040u)) = level.bits;
+  *((uint32_t *)igi_ptr((uintptr_t)((uint32_t)globalData_00a44344 + 0xdfc))) = 0x00ba2040u;
+  level_index = (uint32_t)globalData_00a81020 + 1u;
+  globalData_00a81020 = (int32_t)level_index;
+  *((uint32_t *)igi_ptr((uintptr_t)(0x00a80308u + level_index * 4u))) = weight;
   return;
 
 }
