@@ -5757,6 +5757,10 @@ uint32_t igi_call_guest(uint32_t guest_address, uint32_t argument_count,
                         const uint32_t *argument_words);
 uint32_t igi_call_guest_last_kind(void);
 
+/* Retail address of a recovered function for a guest callback slot
+ * (runtime/src/main.c, resolved from symbols/symbols.tsv). */
+uint32_t igi_guest_function(const char *function_name);
+
 /* Guest x87 control-word accessors (runtime/src/main.c). */
 uint32_t igi_x87_control(void);
 void igi_x87_set_control(uint32_t control);
