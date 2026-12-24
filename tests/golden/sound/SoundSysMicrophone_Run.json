@@ -1,0 +1,113 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SoundSysMicrophone_Run_calls_list_handler-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5343923d44f5b4274f60c3d5ffc587d2cbe0a85cd5fc1793fbc6852df514f29d",
+   "inputs": {
+    "args": [
+     33554496
+    ],
+    "mem": [
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundSysMicrophone_Run:0",
+    "test_node": "tests/native/test_SoundSysMicrophone_Run.py::test_SoundSysMicrophone_Run_calls_list_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SoundSysMicrophone_Run_skips_empty_list-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5343923d44f5b4274f60c3d5ffc587d2cbe0a85cd5fc1793fbc6852df514f29d",
+   "inputs": {
+    "args": [
+     33554496
+    ],
+    "mem": [
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundSysMicrophone_Run:1",
+    "test_node": "tests/native/test_SoundSysMicrophone_Run.py::test_SoundSysMicrophone_Run_skips_empty_list"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "51adbec1aad3fa59c59ea492a1241d99c1d6a83976ed80cc598e3b714fff399f",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T22:33:33Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "f021cb61c0427cc1fcbf4c1603ff818bad5ff9f472c7a5e8b740dc50c274a6dd",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "cf14be573b4a9f3794572016932c27d462b24672"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5160144,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "sound",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void SoundSysMicrophone_Run(SoundSysMicrophone * soundSysMicrophone)",
+  "source": "src/sound/SoundSysMicrophone_Run.c",
+  "symbol": "SoundSysMicrophone_Run"
+ }
+}

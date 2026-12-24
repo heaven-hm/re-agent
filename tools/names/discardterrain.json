@@ -157,7 +157,7 @@
         {
           "index": 2,
           "original": "doublePtr1",
-          "type": "double *",
+          "type": "uint32_t",
           "name": "query_point"
         },
         {
@@ -173,7 +173,7 @@
           "name": "point_index"
         }
       ],
-      "body_digest": "97fd12e142267328575b284de2a731cf7b945646e097eb4bc5a9a03565acff98"
+      "body_digest": "b489bfc72947aa90a3b62218a936fd325e5981b3a4ac0e54fdbb7d574412e828"
     },
     "DiscardTerrain_GetInfo": {
       "address": "0052C510",
