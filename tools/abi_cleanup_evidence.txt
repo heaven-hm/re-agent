@@ -644,5 +644,9 @@ VarString_Free	0x004F1340	cdecl	c3 at 0x004F13C9 -- `ret` with no immediate, cal
 D3DQVertex_SetTextureStates	0x0050DE00	cdecl	c3 (`ret`) at 0050E0C7 -- cdecl return with no immediate; the callee pops no arguments
 Direct3DRender_DeinitModels	0x0049C800	cdecl	c3 (`ret`) at 0049C839 and 0049C845 -- cdecl return with no immediate; the callee pops no arguments
 AIGraph_Shutdown	0x00509650	cdecl	c3 at 0x0050969A -- `ret` with no immediate, caller pops the arguments
+Joystick_Shutdown	0x00509E90	cdecl	c3 (`ret`) at 00509EF4 and 00509EFF -- cdecl return with no immediate; the callee pops no arguments
+SectorObject_Slot8	0x004DE360	cdecl	c3 (`ret`) at 004DE3E8 -- cdecl return with no immediate; the callee pops no arguments
+SectorObject_Slot9	0x004DE2D0	cdecl	c3 (`ret`) at 004DE358 -- cdecl return with no immediate; the callee pops no arguments
+SectorObject_Slot10	0x004DE240	cdecl	c3 (`ret`) at 004DE2C8 -- cdecl return with no immediate; the callee pops no arguments
 Mesh3D_GetBoneWorldVertex	0x004D0930	cdecl	c3 at 0x004D0947 -- bare `ret`, the one out pointer argument is popped by the caller (uint32_t Mesh3D_GetBoneWorldVertex(uint32_t * out))
 QscGen_Init	0x004BC920	cdecl	c3 at 0x004BC940 -- bare `ret`, no arguments (void QscGen_Init(void))
