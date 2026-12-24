@@ -1,0 +1,80 @@
+{
+ "cases": [
+  {
+   "case_id": "test_DateTime_FormatMs_returns_the_formatted_length-0",
+   "expected": {
+    "eax": 4,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "e80700000c00000018000000090000001e0000000f000000fa00000000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "3032353000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "39d1e6519dc4eee65ec1f533f3d9e59867902a14c86df27bfb60cc63d99f2462",
+   "inputs": {
+    "args": [
+     33554448,
+     33554496
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "e80700000c00000018000000090000001e0000000f000000fa00000000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "DateTime_FormatMs:0",
+    "test_node": "tests/native/test_DateTime_FormatMs.py::test_DateTime_FormatMs_returns_the_formatted_length"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "2e24ceecb0d18504b13cdf7c15f1b597458ffe8035705863636df35549fd6d43",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:03:26Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "4fa89b01b76c5bb30b852956857081c1a1afaf43658517e263baf12113f455a4",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@0c26da865"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5428752,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "datetime",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/datetime/DateTime_FormatMs.c",
+  "symbol": "DateTime_FormatMs"
+ }
+}

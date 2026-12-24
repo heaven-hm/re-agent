@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 511,
+  "VERIFIED": 513,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 511,
-  "VERIFIED_oracle_bucket": 511,
+  "VERIFIED_total": 513,
+  "VERIFIED_oracle_bucket": 513,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2167
+  "total_records": 2169
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -240021,6 +240021,233 @@
     "reviewed_at": "2026-12-24",
     "status": "VERIFIED",
     "review_commit": "f55dc6895"
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Script_FindSymbol",
+   "address": "0x004BAB80",
+   "module": "script",
+   "source": "src/script/Script_FindSymbol.c",
+   "signature": "const char * Script_FindSymbol(const char * text, ScriptSymbol ** scriptSymbolPtr)",
+   "return_type": "const char *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Script_FindSymbol.py::test_Script_FindSymbol_returns_the_looked_up_symbol"
+   ],
+   "test_files": [
+    "tests/native/test_Script_FindSymbol.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Script_FindSymbol.py::test_Script_FindSymbol_returns_the_looked_up_symbol": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Script_FindSymbol.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Script_FindSymbol.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004BAB80: Script_FindSymbol"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/Script_FindSymbol.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "0c26da865",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Script_FindSymbol.py::test_Script_FindSymbol_returns_the_looked_up_symbol",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BAB80: `mov eax, [esp+4]; mov ecx, [esp+8]; mov edx, [0xa43e88]; push eax; push ecx; push edx; call 0x4c0620; add esp, 0xc; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.",
+    "fixture_provenance": "the fixture builds a one-bucket symbol table seeded through 0x00A43E88 whose entry matches the queried name, calls Script_FindSymbol(name, out) and compares the returned symbol pointer against the oracle.",
+    "observables": [
+     "eax (the looked-up symbol pointer from SymbolTable_Lookup) against retail, and the out slot the lookup wrote",
+     "the stack frame and callee-saved registers against retail"
+    ],
+    "side_effects": "The callee at 0x004C0620 performs the write; the compared memory region covers what the fixture watches.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "The callee's own body runs on both sides; this record verifies the caller's return value, not the callee."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero; retail returns the callee's eax.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "DateTime_FormatMs",
+   "address": "0x0052D610",
+   "module": "datetime",
+   "source": "src/datetime/DateTime_FormatMs.c",
+   "signature": "uint32_t DateTime_FormatMs(int32_t date_time, uint32_t text)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_DateTime_FormatMs.py::test_DateTime_FormatMs_returns_the_formatted_length"
+   ],
+   "test_files": [
+    "tests/native/test_DateTime_FormatMs.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_DateTime_FormatMs.py::test_DateTime_FormatMs_returns_the_formatted_length": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_DateTime_FormatMs.py"
+    ],
+    "direct_check": [
+     "tests/native/test_DateTime_FormatMs.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_DateTime_FormatMs.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0052D610: DateTime_FormatMs"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/datetime/DateTime_FormatMs.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "0c26da865",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_DateTime_FormatMs.py::test_DateTime_FormatMs_returns_the_formatted_length",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052D610: `mov eax, [esp+4]; mov edx, [esp+8]; mov ecx, [eax+0x18]; push ecx; push 0x54f754; push edx; call 0x4a53b3; add esp, 0xc; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.",
+    "fixture_provenance": "the fixture allocates a date-time struct (2024-12-24 09:30:15.250) and a 0x80-byte text buffer, calls DateTime_FormatMs(date_time, text) and compares eax and the written text against the oracle.",
+    "observables": [
+     "eax (the formatted length from 0x004A53B3) against retail, and the text buffer the callee wrote",
+     "the stack frame and callee-saved registers against retail"
+    ],
+    "side_effects": "The callee at 0x004A53B3 performs the write; the compared memory region covers what the fixture watches.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "The callee's own body runs on both sides; this record verifies the caller's return value, not the callee."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero; retail returns the callee's eax.",
+    "accepted": true
    },
    "status": "VERIFIED"
   }
