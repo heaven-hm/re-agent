@@ -3,7 +3,7 @@
  *
  * Name      : Mem_PushMode
  * Module    : mem
- * Signature : uint32_t Mem_PushMode(uint32_t mode)
+ * Signature : uint32_t Mem_PushMode(uint8_t mode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,19 @@
  */
 #include "mem.h"
 
-uint32_t Mem_PushMode(uint32_t mode)
+uint32_t Mem_PushMode(uint8_t mode)
 {
+  rt_native_method_enter(0x004B0D60u, "Mem_PushMode", 1u, (uint64_t)(uint32_t)(mode));
   int32_t mode_stack_index;
   uint8_t previous_mode;
 
+  /* Retail saves the current mode byte at 0x009422FD, decrements the mode stack
+   * index at 0x00A960E0 and stores the saved byte at index+0x009422E8; eax at
+   * return is the decremented index. */
   previous_mode = globalData_009422fd;
   globalData_009422fd = mode;
-  mode_stack_index = globalData_00a960e0 + 3;
-  globalData_00a960e0 = globalData_00a960e0 + -1;
-  *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_009422e4 + mode_stack_index)) = previous_mode;
-  return 0;
+  mode_stack_index = globalData_00a960e0 - 1;
+  globalData_00a960e0 = mode_stack_index;
+  *((uint8_t *)igi_ptr((uintptr_t)(0x009422E8u + (uint32_t)mode_stack_index))) = previous_mode;
+  return (uint32_t)mode_stack_index;
 }
