@@ -1,0 +1,185 @@
+{
+  "module": "dragunov",
+  "functions": {
+    "Dragunov_Config": {
+      "address": "00473330",
+      "locals": [
+        {
+          "index": 1,
+          "original": "matrix",
+          "type": "uint32_t *",
+          "name": "config_msg"
+        },
+        {
+          "index": 2,
+          "original": "find",
+          "type": "int32_t",
+          "name": "min_fov_tag"
+        },
+        {
+          "index": 3,
+          "original": "alloc",
+          "type": "uint32_t",
+          "name": "fov_storage"
+        },
+        {
+          "index": 4,
+          "original": "floatValue3",
+          "type": "long double",
+          "name": "min_fov_radians"
+        }
+      ],
+      "body_digest": "e2408b063936fe0f30e927d72e3c5e3d18b6801ba689f1325198dd2adc7a8af6"
+    },
+    "Dragunov_Use": {
+      "address": "00472E50",
+      "locals": [
+        {
+          "index": 0,
+          "original": "group",
+          "type": "int32_t",
+          "name": "zoom_gun_object"
+        },
+        {
+          "index": 1,
+          "original": "message",
+          "type": "int32_t",
+          "name": "use_message"
+        },
+        {
+          "index": 2,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "weapon_object"
+        },
+        {
+          "index": 3,
+          "original": "floatPtr2",
+          "type": "float *",
+          "name": "min_fov_ptr"
+        },
+        {
+          "index": 4,
+          "original": "intValue3",
+          "type": "int32_t",
+          "name": "view_object"
+        },
+        {
+          "index": 5,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "zoom_state"
+        },
+        {
+          "index": 6,
+          "original": "event0",
+          "type": "uint32_t",
+          "name": "event_index"
+        },
+        {
+          "index": 7,
+          "original": "type",
+          "type": "uint32_t",
+          "name": "gun_type"
+        },
+        {
+          "index": 8,
+          "original": "floatValue7",
+          "type": "long double",
+          "name": "tan_limit"
+        }
+      ],
+      "body_digest": "c0d5ab80349d8db16d5c164997d9ad3b4bdbfc1b85b40f4f7a086aa5e74315cd"
+    },
+    "Dragunov_Render": {
+      "address": "00473040",
+      "locals": [
+        {
+          "index": 0,
+          "original": "group",
+          "type": "int32_t",
+          "name": "zoom_gun_object"
+        },
+        {
+          "index": 1,
+          "original": "message",
+          "type": "uint32_t",
+          "name": "render_message"
+        },
+        {
+          "index": 2,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "screen_extent_x"
+        },
+        {
+          "index": 3,
+          "original": "floatValue2",
+          "type": "float",
+          "name": "edge_offset"
+        },
+        {
+          "index": 4,
+          "original": "floatValue3",
+          "type": "float",
+          "name": "screen_extent_y"
+        },
+        {
+          "index": 5,
+          "original": "floatValue4",
+          "type": "float",
+          "name": "half_extent_y"
+        },
+        {
+          "index": 6,
+          "original": "floatValue5",
+          "type": "float",
+          "name": "half_extent_x"
+        },
+        {
+          "index": 7,
+          "original": "floatValue6",
+          "type": "float",
+          "name": "neg_edge_offset"
+        },
+        {
+          "index": 8,
+          "original": "floatValue7",
+          "type": "float",
+          "name": "right_edge_x"
+        },
+        {
+          "index": 9,
+          "original": "mode",
+          "type": "int32_t",
+          "name": "screen_width_px"
+        },
+        {
+          "index": 10,
+          "original": "mode2",
+          "type": "int32_t",
+          "name": "screen_height_px"
+        },
+        {
+          "index": 11,
+          "original": "event",
+          "type": "uint32_t",
+          "name": "event_index"
+        },
+        {
+          "index": 12,
+          "original": "type",
+          "type": "uint32_t",
+          "name": "gun_type"
+        },
+        {
+          "index": 13,
+          "original": "intValue12",
+          "type": "int32_t",
+          "name": "sprite_extent"
+        }
+      ],
+      "body_digest": "22a1b6e0a8455046e56137bb752677a17bcc927f8d9ecc0b89f0e8d2985f733d"
+    }
+  }
+}

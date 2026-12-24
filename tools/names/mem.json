@@ -1,0 +1,125 @@
+{
+  "module": "mem",
+  "functions": {
+    "Mem_Alloc": {
+      "address": "004B0C60",
+      "locals": [
+        {
+          "index": 0,
+          "original": "_Size",
+          "type": "size_t",
+          "name": "allocation_size"
+        },
+        {
+          "index": 1,
+          "original": "uintPtr1",
+          "type": "uint32_t *",
+          "name": "current_block"
+        },
+        {
+          "index": 2,
+          "original": "uintPtr2",
+          "type": "uint32_t *",
+          "name": "next_block"
+        },
+        {
+          "index": 3,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "block_header"
+        },
+        {
+          "index": 4,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "total_block_size"
+        },
+        {
+          "index": 5,
+          "original": "intValue5",
+          "type": "int32_t",
+          "name": "total_requested"
+        },
+        {
+          "index": 6,
+          "original": "uintValue6",
+          "type": "uint32_t",
+          "name": "user_pointer"
+        }
+      ],
+      "body_digest": "f406c3691d9442f617264b2374919d46e64847097d9b7c4855672d39ec37249a"
+    },
+    "Mem_Free": {
+      "address": "004B0D10",
+      "locals": [
+        {
+          "index": 0,
+          "original": "param",
+          "type": "int32_t",
+          "name": "user_pointer"
+        },
+        {
+          "index": 1,
+          "original": "uintValue1",
+          "type": "uint32_t",
+          "name": "block_pointer"
+        }
+      ],
+      "body_digest": "5aea9d192151518809b01082a21fbe07f66616f4a59fdc40e2c90062bdd28ad2"
+    },
+    "Mem_PushMode": {
+      "address": "004B0D60",
+      "locals": [
+        {
+          "index": 0,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "mode_stack_index"
+        },
+        {
+          "index": 1,
+          "original": "uintValue2",
+          "type": "uint8_t",
+          "name": "previous_mode"
+        }
+      ],
+      "body_digest": "3e5a7e3255bc462888dbf7e7ba37f25aeabbe3042f2f122ed74915f8e89493c3"
+    },
+    "Mem_Shutdown": {
+      "address": "004B0BE0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "uintPtr1",
+          "type": "uint32_t *",
+          "name": "current_block"
+        },
+        {
+          "index": 1,
+          "original": "uintPtr2",
+          "type": "uint32_t *",
+          "name": "block_header"
+        },
+        {
+          "index": 2,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "next_block"
+        },
+        {
+          "index": 3,
+          "original": "uintPtr4",
+          "type": "uint8_t *",
+          "name": "leak_noun"
+        },
+        {
+          "index": 4,
+          "original": "intValue5",
+          "type": "int32_t",
+          "name": "leaked_count"
+        }
+      ],
+      "body_digest": "3480b857a3c2eb72778851070ec02df719785e3607fd8e3ccc66b372ac3a5479"
+    }
+  }
+}

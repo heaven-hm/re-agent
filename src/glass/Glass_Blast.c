@@ -17,36 +17,36 @@
 
 void Glass_Blast(Glass * glass, BlastArg * blastArg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(glass));
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(blastArg));
-  int32_t intValue1;
-  long double floatValue2;
-  double stackDouble_18;
-  double stackDouble_10;
-  double stackDouble_8;
+  int32_t glass_object = (int32_t)igi_guest_addr((const void *)(glass));
+  int32_t blast_arg = (int32_t)igi_guest_addr((const void *)(blastArg));
+  int32_t model_lod;
+  long double blast_damage;
+  double world_x;
+  double world_y;
+  double world_z;
 
-  intValue1 = *(int32_t *)(*(int32_t *)(**(int32_t **)(group + 0x6c) + 0xc) + 0xc);
-  stackDouble_18 = (double)(*(float *)(intValue1 + 0x30) * *(float *)(group + 0x70) +
-                       *(float *)(group + 0x74) * *(float *)(intValue1 + 0x34) +
-                       *(float *)(group + 0x78) * *(float *)(intValue1 + 0x38) +
-                      (float)*(double *)(group + 0x20));
-  stackDouble_10 = (double)(*(float *)(group + 0x7c) * *(float *)(intValue1 + 0x30) +
-                       *(float *)(group + 0x80) * *(float *)(intValue1 + 0x34) +
-                       *(float *)(group + 0x84) * *(float *)(intValue1 + 0x38) +
-                      (float)*(double *)(group + 0x28));
-  stackDouble_8 = (double)(*(float *)(group + 0x88) * *(float *)(intValue1 + 0x30) +
-                      *(float *)(group + 0x8c) * *(float *)(intValue1 + 0x34) +
-                      *(float *)(group + 0x90) * *(float *)(intValue1 + 0x38) +
-                     (float)*(double *)(group + 0x30));
-  floatValue2 = (long double)Game_BlastFalloff(arg,group,&stackDouble_18,
+  model_lod = *(int32_t *)(*(int32_t *)(**(int32_t **)(glass_object + 0x6c) + 0xc) + 0xc);
+  world_x = (double)(*(float *)(model_lod + 0x30) * *(float *)(glass_object + 0x70) +
+                       *(float *)(glass_object + 0x74) * *(float *)(model_lod + 0x34) +
+                       *(float *)(glass_object + 0x78) * *(float *)(model_lod + 0x38) +
+                      (float)*(double *)(glass_object + 0x20));
+  world_y = (double)(*(float *)(glass_object + 0x7c) * *(float *)(model_lod + 0x30) +
+                       *(float *)(glass_object + 0x80) * *(float *)(model_lod + 0x34) +
+                       *(float *)(glass_object + 0x84) * *(float *)(model_lod + 0x38) +
+                      (float)*(double *)(glass_object + 0x28));
+  world_z = (double)(*(float *)(glass_object + 0x88) * *(float *)(model_lod + 0x30) +
+                      *(float *)(glass_object + 0x8c) * *(float *)(model_lod + 0x34) +
+                      *(float *)(glass_object + 0x90) * *(float *)(model_lod + 0x38) +
+                     (float)*(double *)(glass_object + 0x30));
+  blast_damage = (long double)Game_BlastFalloff(blast_arg,glass_object,&world_x,
                                      *(uint32_t *)
-                                      (*(int32_t *)(*(int32_t *)(**(int32_t **)(group + 0x6c) + 0xc) + 0xc) +
+                                      (*(int32_t *)(*(int32_t *)(**(int32_t **)(glass_object + 0x6c) + 0xc) + 0xc) +
                                       0x3c),0);
-  *(float *)(group + 0x13c) = (float)(floatValue2 + (long double)*(float *)(group + 0x13c));
-  if ((floatValue2 != (long double)0.0) && (*(char *)(group + 0x144) == '\0')) {
-    *(uint8_t *)(group + 0x144) = 1;
+  *(float *)(glass_object + 0x13c) = (float)(blast_damage + (long double)*(float *)(glass_object + 0x13c));
+  if ((blast_damage != (long double)0.0) && (*(char *)(glass_object + 0x144) == '\0')) {
+    *(uint8_t *)(glass_object + 0x144) = 1;
     GlassShatter_SpawnFrom
-              ((void **)(uintptr_t)(*(uint32_t *)(group + 0x6c)), (const Matrix *)(uintptr_t)((float *)(group + 0x70)), (const Vec3d *)(uintptr_t)((double *)(group + 0x20)), (const Vec3d *)(uintptr_t)(*(uint32_t *)(arg + 4)), (float)(*(uint32_t *)(arg + 0x10)), (float)(0x43cccccd));
+              ((void **)(uintptr_t)(*(uint32_t *)(glass_object + 0x6c)), (const Matrix *)(uintptr_t)((float *)(glass_object + 0x70)), (const Vec3d *)(uintptr_t)((double *)(glass_object + 0x20)), (const Vec3d *)(uintptr_t)(*(uint32_t *)(blast_arg + 4)), (float)(*(uint32_t *)(blast_arg + 0x10)), (float)(0x43cccccd));
   }
   return;
 

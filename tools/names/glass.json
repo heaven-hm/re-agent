@@ -1,0 +1,179 @@
+{
+  "module": "glass",
+  "functions": {
+    "Glass_Create": {
+      "address": "004497F0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "group",
+          "type": "int32_t",
+          "name": "glass_object"
+        },
+        {
+          "index": 1,
+          "original": "arg",
+          "type": "uint32_t *",
+          "name": "create_arg"
+        },
+        {
+          "index": 2,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "max_extent"
+        },
+        {
+          "index": 3,
+          "original": "taskList3",
+          "type": "uint32_t",
+          "name": "task_list"
+        },
+        {
+          "index": 4,
+          "original": "find",
+          "type": "int32_t",
+          "name": "model_handle"
+        },
+        {
+          "index": 5,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "word_count"
+        },
+        {
+          "index": 6,
+          "original": "uintPtr5",
+          "type": "uint32_t *",
+          "name": "source_word"
+        },
+        {
+          "index": 7,
+          "original": "uintPtr6",
+          "type": "uint32_t *",
+          "name": "target_word"
+        },
+        {
+          "index": 8,
+          "original": "radius",
+          "type": "long double",
+          "name": "model_radius"
+        }
+      ],
+      "body_digest": "cd4533edcc719d35f45781364e0ffdbf8a5c9c3b061553c67da2cbfced04e8fb"
+    },
+    "Glass_Run": {
+      "address": "00449A80",
+      "locals": [
+        {
+          "index": 0,
+          "original": "group",
+          "type": "int32_t",
+          "name": "glass_object"
+        },
+        {
+          "index": 1,
+          "original": "ptrVal1",
+          "type": "int32_t *",
+          "name": "child_task"
+        },
+        {
+          "index": 2,
+          "original": "uintValue2",
+          "type": "uint32_t",
+          "name": "live_task"
+        },
+        {
+          "index": 3,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "next_task"
+        }
+      ],
+      "body_digest": "fad15d9804f3a9b357d87a0688b89e3822a1cf4b047786d8cfa86d2109c112d7"
+    },
+    "Glass_Blast": {
+      "address": "00449BA0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "group",
+          "type": "int32_t",
+          "name": "glass_object"
+        },
+        {
+          "index": 1,
+          "original": "arg",
+          "type": "int32_t",
+          "name": "blast_arg"
+        },
+        {
+          "index": 2,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "model_lod"
+        },
+        {
+          "index": 3,
+          "original": "floatValue2",
+          "type": "long double",
+          "name": "blast_damage"
+        },
+        {
+          "index": 4,
+          "original": "stackDouble_18",
+          "type": "double",
+          "name": "world_x"
+        },
+        {
+          "index": 5,
+          "original": "stackDouble_10",
+          "type": "double",
+          "name": "world_y"
+        },
+        {
+          "index": 6,
+          "original": "stackDouble_8",
+          "type": "double",
+          "name": "world_z"
+        }
+      ],
+      "body_digest": "db1f67f9e6cd7e27bb4eb80656aaa9e16cd36e93772c6aa6f2fab4397b601f43"
+    },
+    "Glass_Hit": {
+      "address": "00449B00",
+      "locals": [
+        {
+          "index": 0,
+          "original": "group",
+          "type": "int32_t",
+          "name": "glass_object"
+        },
+        {
+          "index": 2,
+          "original": "floatValue1",
+          "type": "float",
+          "name": "accumulated_damage"
+        },
+        {
+          "index": 3,
+          "original": "stackFloat_c",
+          "type": "float",
+          "name": "impact_x"
+        },
+        {
+          "index": 4,
+          "original": "stackFloat_8",
+          "type": "float",
+          "name": "impact_y"
+        },
+        {
+          "index": 5,
+          "original": "stackFloat_4",
+          "type": "float",
+          "name": "impact_z"
+        }
+      ],
+      "body_digest": "79bc1cb08000db610263a0cdaea8f143e4d6fe8642e764dd9013d54ea4594d38"
+    }
+  }
+}

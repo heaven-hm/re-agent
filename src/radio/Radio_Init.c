@@ -23,13 +23,13 @@ void Radio_Init(void)
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
   uint16_t extraOutVar03;
-  uint8_t * uintPtr2;
-  uint8_t * uintPtr3;
-  int32_t intValue4;
-  uint8_t localVar_2e8 [580];
-  uint8_t localVar_a4 [80];
-  uint8_t localVar_54 [64];
-  uint8_t localVar_14 [20];
+  uint8_t * default_sound_value;
+  uint8_t * sound_binding;
+  int32_t sound_index;
+  uint8_t param_name_buffer [580];
+  uint8_t default_var_string [80];
+  uint8_t default_sound_values [64];
+  uint8_t default_spare_sound [20];
 
   type = ExplodeObject_GetType(0,0);
   type = TaskType_New(string_Radio_0053c2f4,0x2e8,type);
@@ -49,21 +49,21 @@ void Radio_Init(void)
   TaskType_SetHandler(globalData_0053c2e0,type);
   type = ExplodeObject_GetParams();
   globalData_0057bef8 = ParamTable_Extend((ParamTable *)(uintptr_t)((ParamTable *)(type)), (int)((int)0));
-  intValue4 = 0;
-  uintPtr2 = localVar_54;
-  uintPtr3 = &globalData_0057befc;
+  sound_index = 0;
+  default_sound_value = default_sound_values;
+  sound_binding = &globalData_0057befc;
   do {
-    Game_DataSymbolLoad(uintPtr3,string_Radio_sound_d_0053c2e4,intValue4);
+    Game_DataSymbolLoad(sound_binding,string_Radio_sound_d_0053c2e4,sound_index);
     type = Param_String16(7,0);
-    ParamTable_Add(globalData_0057bef8,localVar_2e8,uintPtr2,type);
-    uintPtr3 = uintPtr3 + 0xf;
-    intValue4 = intValue4 + 1;
-    uintPtr2 = uintPtr2 + 0x10;
-  } while ((int32_t)uintPtr3 < 0x57bf38);
+    ParamTable_Add(globalData_0057bef8,param_name_buffer,default_sound_value,type);
+    sound_binding = sound_binding + 0xf;
+    sound_index = sound_index + 1;
+    default_sound_value = default_sound_value + 0x10;
+  } while ((int32_t)sound_binding < 0x57bf38);
   type = Param_String16(7,0);
-  ParamTable_Add(globalData_0057bef8,localVar_2e8,localVar_14,type);
+  ParamTable_Add(globalData_0057bef8,param_name_buffer,default_spare_sound,type);
   type = Param_VarString(7,0);
-  ParamTable_Add(globalData_0057bef8,localVar_2e8,localVar_a4,type);
+  ParamTable_Add(globalData_0057bef8,param_name_buffer,default_var_string,type);
   return;
 
 }

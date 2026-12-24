@@ -17,71 +17,71 @@
 
 void SimpointObjGenerator_Create(SimpointObjGenerator * simpointObjGenerator)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(simpointObjGenerator));
-  float floatValue1;
+  int32_t generator_object = (int32_t)igi_guest_addr((const void *)(simpointObjGenerator));
+  float max_extent;
   uint32_t world;
-  long double radius;
-  uint32_t stackUint_18;
-  uint32_t stackUint_14;
-  uint32_t stackUint_10;
-  uint32_t stackUint_c;
-  uint32_t stackUint_8;
-  uint32_t stackUint_4;
+  long double model_radius;
+  uint32_t position_x_low;
+  uint32_t position_x_high;
+  uint32_t position_y_low;
+  uint32_t position_y_high;
+  uint32_t position_z_low;
+  uint32_t position_z_high;
 
-  stackUint_18 = 0;
-  stackUint_14 = 0;
-  stackUint_10 = 0;
-  stackUint_c = 0;
-  stackUint_8 = 0;
-  stackUint_4 = 0;
-  world = Game_GetWorld(group,0);
+  position_x_low = 0;
+  position_x_high = 0;
+  position_y_low = 0;
+  position_y_high = 0;
+  position_z_low = 0;
+  position_z_high = 0;
+  world = Game_GetWorld(generator_object,0);
   RigidDynCubeObj_Init(world);
-  if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
-    floatValue1 = *(float *)(group + 0xa0);
+  if (*(float *)(generator_object + 0x9c) <= *(float *)(generator_object + 0xa0)) {
+    max_extent = *(float *)(generator_object + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(group + 0x9c);
+    max_extent = *(float *)(generator_object + 0x9c);
   }
-  if (*(float *)(group + 0x98) <= floatValue1) {
-    if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
-      floatValue1 = *(float *)(group + 0xa0);
+  if (*(float *)(generator_object + 0x98) <= max_extent) {
+    if (*(float *)(generator_object + 0x9c) <= *(float *)(generator_object + 0xa0)) {
+      max_extent = *(float *)(generator_object + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(group + 0x9c);
+      max_extent = *(float *)(generator_object + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(group + 0x98);
+    max_extent = *(float *)(generator_object + 0x98);
   }
-  radius = (long double)VirModel_GetRadius(*(uint32_t *)(group + 0x6c),2);
-  world = Game_GetWorld(group,&stackUint_18,(float)(radius * (long double)floatValue1));
+  model_radius = (long double)VirModel_GetRadius(*(uint32_t *)(generator_object + 0x6c),2);
+  world = Game_GetWorld(generator_object,&position_x_low,(float)(model_radius * (long double)max_extent));
   DynCube_Add(world);
-  *(uint32_t *)(group + 0x70) = 0x3f800000;
-  *(uint32_t *)(group + 0x74) = 0;
-  *(uint32_t *)(group + 0x78) = 0;
-  *(uint32_t *)(group + 0x7c) = 0;
-  *(uint32_t *)(group + 0x80) = 0x3f800000;
-  *(uint32_t *)(group + 0x84) = 0;
-  *(uint32_t *)(group + 0x88) = 0;
-  *(uint32_t *)(group + 0x8c) = 0;
-  *(uint32_t *)(group + 0x90) = 0x3f800000;
-  *(uint32_t *)(group + 0x94) = 0;
-  *(uint32_t *)(group + 0xf0) = 0;
-  *(uint8_t *)(group + 0xf4) = 0;
-  *(uint8_t *)(group + 0x104) = 0;
-  *(uint8_t *)(group + 0x114) = 0;
-  *(uint32_t *)(group + 0x124) = 0x1e;
-  *(uint32_t *)(group + 0x128) = 0xf;
-  *(uint32_t *)(group + 300) = 0x3f7ae148;
-  *(uint32_t *)(group + 0x130) = 0x3f800000;
-  *(uint32_t *)(group + 0x134) = 0x41200000;
-  *(uint32_t *)(group + 0x138) = 0;
-  *(uint32_t *)(group + 0x13c) = 0;
-  *(uint32_t *)(group + 0x140) = 0;
-  *(uint32_t *)(group + 0x144) = 0x3f800000;
-  *(uint32_t *)(group + 0x148) = 0;
-  *(uint32_t *)(group + 0x14c) = 0;
-  *(uint32_t *)(group + 0x150) = 0;
+  *(uint32_t *)(generator_object + 0x70) = 0x3f800000;
+  *(uint32_t *)(generator_object + 0x74) = 0;
+  *(uint32_t *)(generator_object + 0x78) = 0;
+  *(uint32_t *)(generator_object + 0x7c) = 0;
+  *(uint32_t *)(generator_object + 0x80) = 0x3f800000;
+  *(uint32_t *)(generator_object + 0x84) = 0;
+  *(uint32_t *)(generator_object + 0x88) = 0;
+  *(uint32_t *)(generator_object + 0x8c) = 0;
+  *(uint32_t *)(generator_object + 0x90) = 0x3f800000;
+  *(uint32_t *)(generator_object + 0x94) = 0;
+  *(uint32_t *)(generator_object + 0xf0) = 0;
+  *(uint8_t *)(generator_object + 0xf4) = 0;
+  *(uint8_t *)(generator_object + 0x104) = 0;
+  *(uint8_t *)(generator_object + 0x114) = 0;
+  *(uint32_t *)(generator_object + 0x124) = 0x1e;
+  *(uint32_t *)(generator_object + 0x128) = 0xf;
+  *(uint32_t *)(generator_object + 300) = 0x3f7ae148;
+  *(uint32_t *)(generator_object + 0x130) = 0x3f800000;
+  *(uint32_t *)(generator_object + 0x134) = 0x41200000;
+  *(uint32_t *)(generator_object + 0x138) = 0;
+  *(uint32_t *)(generator_object + 0x13c) = 0;
+  *(uint32_t *)(generator_object + 0x140) = 0;
+  *(uint32_t *)(generator_object + 0x144) = 0x3f800000;
+  *(uint32_t *)(generator_object + 0x148) = 0;
+  *(uint32_t *)(generator_object + 0x14c) = 0;
+  *(uint32_t *)(generator_object + 0x150) = 0;
   return;
 
 }

@@ -1,0 +1,147 @@
+{
+ "cases": [
+  {
+   "case_id": "test_function_matches_retail_x86[qtask/QvmDis_GetText-1]-0",
+   "expected": {
+    "eax": 13053956,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 13053440,
+      "bytes": "00000000000000000200000040000000002fc7000030c7000000000000000000"
+     },
+     {
+      "addr": 13053696,
+      "bytes": "0000000004000000"
+     },
+     {
+      "addr": 13053952,
+      "bytes": "0000000068656c6c6f00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f5620b32400fcf1d6ef80d7aa99bbd3e06fed150490927de57be1ea9b33a3ac9",
+   "inputs": {
+    "args": [
+     13053440,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 13053440,
+      "bytes": "00000000000000000200000040000000002fc7000030c7000000000000000000"
+     },
+     {
+      "addr": 13053696,
+      "bytes": "0000000004000000"
+     },
+     {
+      "addr": 13053952,
+      "bytes": "0000000068656c6c6f00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "QvmDis_GetText:0",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/QvmDis_GetText-1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_function_matches_retail_x86[qtask/QvmDis_GetText-2]-1",
+   "expected": {
+    "eax": 13053956,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 13053440,
+      "bytes": "00000000000000000200000040000000002fc7000030c7000000000000000000"
+     },
+     {
+      "addr": 13053696,
+      "bytes": "0000000004000000"
+     },
+     {
+      "addr": 13053952,
+      "bytes": "0000000068656c6c6f00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f5620b32400fcf1d6ef80d7aa99bbd3e06fed150490927de57be1ea9b33a3ac9",
+   "inputs": {
+    "args": [
+     13053440,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 13053440,
+      "bytes": "00000000000000000200000040000000002fc7000030c7000000000000000000"
+     },
+     {
+      "addr": 13053696,
+      "bytes": "0000000004000000"
+     },
+     {
+      "addr": 13053952,
+      "bytes": "0000000068656c6c6f00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "QvmDis_GetText:1",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[qtask/QvmDis_GetText-2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "1e82748abfafa11b44e41ac43ece5fd5f6527edfa858e5e8245b33d39cbd8a7b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T00:26:38Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@10e1ba932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4986160,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "qtask",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/qtask/QvmDis_GetText.c",
+  "symbol": "QvmDis_GetText"
+ }
+}

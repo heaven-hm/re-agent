@@ -17,33 +17,33 @@
 
 int32_t Device_Find(char * path)
 {
-  char charValue1;
-  int32_t intValue2;
-  uint32_t uintValue3;
-  int32_t intValue4;
-  char * _Str1;
-  char * charPtr5;
+  char name_char;
+  int32_t compare_result;
+  uint32_t name_length;
+  int32_t device_index;
+  char * device_name;
+  char * name_cursor;
 
-  intValue4 = 1;
-  _Str1 = &globalData_009437b8;
+  device_index = 1;
+  device_name = &globalData_009437b8;
   do {
-    if (*((int32_t *)igi_ptr((uintptr_t)((_Str1 + -0x24)))) != 0) {
-      uintValue3 = 0xffffffff;
-      charPtr5 = _Str1;
+    if (*((int32_t *)igi_ptr((uintptr_t)((device_name + -0x24)))) != 0) {
+      name_length = 0xffffffff;
+      name_cursor = device_name;
       do {
-        if (uintValue3 == 0) break;
-        uintValue3 = uintValue3 - 1;
-        charValue1 = *charPtr5;
-        charPtr5 = charPtr5 + 1;
-      } while (charValue1 != '\0');
-      intValue2 = Crt_StringCompareBounded(_Str1,path,~uintValue3 - 1);
-      if (intValue2 == 0) {
-        return intValue4;
+        if (name_length == 0) break;
+        name_length = name_length - 1;
+        name_char = *name_cursor;
+        name_cursor = name_cursor + 1;
+      } while (name_char != '\0');
+      compare_result = Crt_StringCompareBounded(device_name,path,~name_length - 1);
+      if (compare_result == 0) {
+        return device_index;
       }
     }
-    _Str1 = _Str1 + 0x8c;
-    intValue4 = intValue4 + 1;
-    if (0x9439e7 < (int32_t)_Str1) {
+    device_name = device_name + 0x8c;
+    device_index = device_index + 1;
+    if (0x9439e7 < (int32_t)device_name) {
       return 0;
     }
   } while( true );

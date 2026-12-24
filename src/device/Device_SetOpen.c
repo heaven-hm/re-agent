@@ -3,7 +3,7 @@
  *
  * Name      : Device_SetOpen
  * Module    : device
- * Signature : void Device_SetOpen(int intValue, void * dataPtr)
+ * Signature : void Device_SetOpen(int device_index, void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "device.h"
 
-void Device_SetOpen(int intValue, void * dataPtr)
+void Device_SetOpen(int device_index, void * dataPtr)
 {
-  rt_native_method_enter(0x004B1C20u, "Device_SetOpen", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
-  int32_t dev = (int32_t)(intValue);
+  rt_native_method_enter(0x004B1C20u, "Device_SetOpen", 2u, (uint64_t)(uint32_t)(device_index), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  int32_t dev = (int32_t)(device_index);
   uint32_t callback = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   *((uint32_t *)igi_ptr((uintptr_t)((&globalData_009436b8 + dev * 0x8c)))) = callback;
   return;

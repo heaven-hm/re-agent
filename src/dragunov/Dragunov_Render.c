@@ -17,56 +17,56 @@
 
 void Dragunov_Render(ZoomGun * zoomGun, void * msg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(zoomGun));
-  uint32_t message = (uint32_t)igi_guest_addr((const void *)(msg));
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  int32_t mode;
-  int32_t mode2;
-  uint32_t event;
-  uint32_t type;
-  int32_t intValue12;
+  int32_t zoom_gun_object = (int32_t)igi_guest_addr((const void *)(zoomGun));
+  uint32_t render_message = (uint32_t)igi_guest_addr((const void *)(msg));
+  float screen_extent_x;
+  float edge_offset;
+  float screen_extent_y;
+  float half_extent_y;
+  float half_extent_x;
+  float neg_edge_offset;
+  float right_edge_x;
+  int32_t screen_width_px;
+  int32_t screen_height_px;
+  uint32_t event_index;
+  uint32_t gun_type;
+  int32_t sprite_extent;
 
-  mode = Display_GetMode();
-  mode = *(int32_t *)(mode + 4);
-  mode2 = Display_GetMode();
-  mode2 = *(int32_t *)(mode2 + 8);
-  if (*(int32_t *)(group + 0x1b0) == 0) {
-    event = StatusScreen_GetEvent();
-    type = Gun_GetType();
-    (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (type & 0xffff)])(group,message);
+  screen_width_px = Display_GetMode();
+  screen_width_px = *(int32_t *)(screen_width_px + 4);
+  screen_height_px = Display_GetMode();
+  screen_height_px = *(int32_t *)(screen_height_px + 8);
+  if (*(int32_t *)(zoom_gun_object + 0x1b0) == 0) {
+    event_index = StatusScreen_GetEvent();
+    gun_type = Gun_GetType();
+    (*(CodePointer *)(&globalData_00a96ae0)[(event_index & 0xff) * 0x180 + (gun_type & 0xffff)])(zoom_gun_object,render_message);
     return;
   }
-  floatValue1 = (float)mode;
-  intValue12 = Sprite_Width((Sprite *)(uintptr_t)(globalData_005be360 + 0x18));
-  floatValue2 = floatValue1 / (float)intValue12;
-  floatValue3 = (float)mode2;
-  floatValue4 = floatValue3 * 0.5;
-  floatValue5 = floatValue1 * 0.5;
-  floatValue6 = -floatValue2;
-  QVertex_DrawQuad(globalData_005be360 + 0x18,floatValue6,floatValue6,floatValue5,floatValue6,floatValue6,floatValue4,floatValue5,floatValue4,0x43000000,
+  screen_extent_x = (float)screen_width_px;
+  sprite_extent = Sprite_Width((Sprite *)(uintptr_t)(globalData_005be360 + 0x18));
+  edge_offset = screen_extent_x / (float)sprite_extent;
+  screen_extent_y = (float)screen_height_px;
+  half_extent_y = screen_extent_y * 0.5;
+  half_extent_x = screen_extent_x * 0.5;
+  neg_edge_offset = -edge_offset;
+  QVertex_DrawQuad(globalData_005be360 + 0x18,neg_edge_offset,neg_edge_offset,half_extent_x,neg_edge_offset,neg_edge_offset,half_extent_y,half_extent_x,half_extent_y,0x43000000,
                    0x43000000,0x43000000,0,0x1000000,0);
-  floatValue7 = floatValue1 + floatValue2;
-  QVertex_DrawQuad(globalData_005be360 + 0x18,floatValue7,floatValue6,floatValue5,floatValue6,floatValue7,floatValue4,floatValue5,floatValue4,0x43000000,
+  right_edge_x = screen_extent_x + edge_offset;
+  QVertex_DrawQuad(globalData_005be360 + 0x18,right_edge_x,neg_edge_offset,half_extent_x,neg_edge_offset,right_edge_x,half_extent_y,half_extent_x,half_extent_y,0x43000000,
                    0x43000000,0x43000000,0,0x1000000,0);
-  floatValue2 = floatValue3 + floatValue2;
-  QVertex_DrawQuad(globalData_005be360 + 0x18,floatValue6,floatValue2,floatValue5,floatValue2,floatValue6,floatValue4,floatValue5,floatValue4,0x43000000,
+  edge_offset = screen_extent_y + edge_offset;
+  QVertex_DrawQuad(globalData_005be360 + 0x18,neg_edge_offset,edge_offset,half_extent_x,edge_offset,neg_edge_offset,half_extent_y,half_extent_x,half_extent_y,0x43000000,
                    0x43000000,0x43000000,0,0x1000000,0);
-  QVertex_DrawQuad(globalData_005be360 + 0x18,floatValue7,floatValue2,floatValue5,floatValue2,floatValue7,floatValue4,floatValue5,floatValue4,0x43000000,
+  QVertex_DrawQuad(globalData_005be360 + 0x18,right_edge_x,edge_offset,half_extent_x,edge_offset,right_edge_x,half_extent_y,half_extent_x,half_extent_y,0x43000000,
                    0x43000000,0x43000000,0,0x1000000,0);
-  intValue12 = Sprite_Height((Sprite *)(uintptr_t)(globalData_005be364 + 0x18));
-  floatValue2 = (float)(mode2 / 2 - intValue12 / 2);
-  QVertex_DrawQuad(globalData_005be364 + 0x18,0,floatValue2,floatValue1,floatValue2,0,(float)intValue12 + floatValue2,floatValue1,
-                   (float)intValue12 + floatValue2,0x43000000,0x43000000,0x43000000,0,0x1000000,0);
-  mode2 = Sprite_Width((Sprite *)(uintptr_t)(globalData_005be35c + 0x18));
-  floatValue1 = (float)(mode / 2 - mode2 / 2);
-  QVertex_DrawQuad(globalData_005be35c + 0x18,floatValue1,0,(float)mode2 + floatValue1,0,floatValue1,floatValue3,
-                   (float)mode2 + floatValue1,floatValue3,0x43000000,0x43000000,0x43000000,0,0x1000000,0);
+  sprite_extent = Sprite_Height((Sprite *)(uintptr_t)(globalData_005be364 + 0x18));
+  edge_offset = (float)(screen_height_px / 2 - sprite_extent / 2);
+  QVertex_DrawQuad(globalData_005be364 + 0x18,0,edge_offset,screen_extent_x,edge_offset,0,(float)sprite_extent + edge_offset,screen_extent_x,
+                   (float)sprite_extent + edge_offset,0x43000000,0x43000000,0x43000000,0,0x1000000,0);
+  screen_height_px = Sprite_Width((Sprite *)(uintptr_t)(globalData_005be35c + 0x18));
+  screen_extent_x = (float)(screen_width_px / 2 - screen_height_px / 2);
+  QVertex_DrawQuad(globalData_005be35c + 0x18,screen_extent_x,0,(float)screen_height_px + screen_extent_x,0,screen_extent_x,screen_extent_y,
+                   (float)screen_height_px + screen_extent_x,screen_extent_y,0x43000000,0x43000000,0x43000000,0,0x1000000,0);
   return;
 
 }

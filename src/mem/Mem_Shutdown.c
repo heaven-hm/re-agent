@@ -17,30 +17,30 @@
 
 void Mem_Shutdown(void)
 {
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
-  uint8_t * uintPtr4;
-  int32_t intValue5;
+  uint32_t * current_block;
+  uint32_t * block_header;
+  uint32_t * next_block;
+  uint8_t * leak_noun;
+  int32_t leaked_count;
 
-  intValue5 = 0;
+  leaked_count = 0;
   Debug_Log();
-  uintPtr3 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a960f0));
-  uintPtr2 = globalData_00a960f0;
-  while (uintPtr1 = uintPtr3, uintPtr1 != (uint32_t *)0x0) {
-    Mem_Free((void *)(uintptr_t)(uintPtr2[2]));
-    intValue5 = intValue5 + 1;
-    uintPtr2 = uintPtr1;
-    uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
+  next_block = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a960f0));
+  block_header = globalData_00a960f0;
+  while (current_block = next_block, current_block != (uint32_t *)0x0) {
+    Mem_Free((void *)(uintptr_t)(block_header[2]));
+    leaked_count = leaked_count + 1;
+    block_header = current_block;
+    next_block = ((uint32_t *)igi_ptr((uintptr_t)(*current_block)));
   }
   globalData_009422fc = 0;
   Mem_ClearMode();
-  if (intValue5 != 0) {
-    uintPtr4 = &globalData_00567c74;
-    if (intValue5 != 1) {
-      uintPtr4 = &globalData_00541078;
+  if (leaked_count != 0) {
+    leak_noun = &globalData_00567c74;
+    if (leaked_count != 1) {
+      leak_noun = &globalData_00541078;
     }
-    Warning_Show((const char *)(uintptr_t)(string_d_block_s_of_memory_have_not_be_00546e0c), intValue5, uintPtr4);
+    Warning_Show((const char *)(uintptr_t)(string_d_block_s_of_memory_have_not_be_00546e0c), leaked_count, leak_noun);
   }
   if (globalData_00942300 != 0) {
     Warning_Show((const char *)(uintptr_t)(string_Internal_memory_allocator_incons_00546dd4), globalData_00942300);
