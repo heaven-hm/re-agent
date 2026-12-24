@@ -94,6 +94,26 @@ void igi_x87_set_status(uint32_t status)
     rt_current_ctx()->fsw = status & 0xFFFFu;
 }
 
+/* The x87 conversions a C11 body calls instead of a C `float`/`double` cast (declared in
+ * src/win32.h). Both read the guest control word, so the rounding mode is the guest's:
+ * `fild m32; fstp m32` is an integer loaded onto the x87 stack and stored as a
+ * single-precision float, and `fld m32; fistp m32` is the reverse, which rounds the
+ * fraction by RC and gives the integer-indefinite 0x80000000 for out-of-range inputs and
+ * NaNs. */
+uint32_t igi_x87_i32_to_f32(uint32_t value)
+{
+    uint32_t bits = 0;
+    rt_fst32(rt_current_ctx()->fcw, (uint8_t *)&bits, (double)(int32_t)value);
+    return bits;
+}
+
+int32_t igi_x87_f32_to_i32(uint32_t bits)
+{
+    float f;
+    memcpy(&f, &bits, 4);
+    return rt_fist32(rt_current_ctx(), (double)f);
+}
+
 /* ---- logging ------------------------------------------------------------ */
 
 static FILE *log_file;
