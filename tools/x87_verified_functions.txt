@@ -62,3 +62,6 @@
 0x00426260 CarAI_GetPedals src/vehicle/CarAI_GetPedals.c  # x87: fld m32, fmul m32, fsubr m32, faddp st, fstp m32, fcomp m32, fnstsw, fcomp m64
 0x004D63B0 BoneObj_FadeSelectCB src/anim/BoneObj_FadeSelectCB.c  # x87: fld m32, fadd m32, fcom m32, fst m32, fdiv m32, fsubr m32, fstp m32
 0x004647D0 HumanView_WeaponAtTarget src/human/HumanView_WeaponAtTarget.c  # x87: fld m32, fcomp m32, fnstsw
+0x00518AB0 Water_PostDraw src/fx/Water_PostDraw.c  # x87: fld m32, fstp m64 (exact widening store)
+0x00518B00 Water_PushLevel src/fx/Water_PushLevel.c  # x87: fld m32, fstp m64 (exact widening store)
+0x00518B40 Water_PopLevel src/fx/Water_PopLevel.c  # x87: fld m32, fstp m64 (exact widening store)
