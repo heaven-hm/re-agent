@@ -614,3 +614,15 @@ def test_var_string_free_guest_parity(emu: Emu) -> None:
     vector = emu.alloc(bytes(0x80))
     emu.write(vector, bytes(0x80))
     _assert_guest_identical(emu, "VarString_Free", [vector])
+
+
+def test_lzss_add_string_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    tree = emu.alloc(bytes(0x3008))
+    emu.write(tree + 0x3004, struct.pack("<h", 1))
+    window = emu.alloc(bytes(0x800))
+    emu.write(window + 1, b"A")
+    emu.write(window + 2, b"B")
+    via_tree = emu.alloc(struct.pack("<I", 0))
+    _assert_guest_identical(emu, "Lzss_AddString", [tree, window, 2, via_tree])
+

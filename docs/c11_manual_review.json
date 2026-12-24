@@ -15636,6 +15636,29 @@
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
   },
+  "Lzss_AddString": {
+   "test_node": "tests/native/test_Lzss_AddString.py::test_Lzss_AddString_inserts_the_node_on_the_left_link",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00530630: it reads the node index with `mov ax, word [esp+0xc]`, compares the string at the tree root (word at tree+0x3004) against the string at the node through the 0x800-byte window, walks one 6-byte node link per mismatch and inserts the node where the link is null. The bridge had refused the body at narrow-stack-param; the narrow read is now recorded in tools/narrow_param_verified.txt and the two window reads go through igi_ptr so the C11 side indexes the guest window rather than a host address.",
+   "fixture_provenance": "The fixture seeds the LZSS tree in the first argument buffer: root index 1 at tree+0x3004, an empty node 1, and a window whose byte 1 is 'A' and byte 2 is 'B', so the root and node strings differ on the first byte. The second case passes node index 0 for the retail short-circuit.",
+   "observables": [
+    "eax (the running match length) against retail",
+    "the tree links after the call: node 1's left link, the inserted node's parent",
+    "the whole tree buffer and the window byte for byte"
+   ],
+   "side_effects": [
+    "writes the tree links in the first argument buffer and nothing else"
+   ],
+   "test_result": "Both dedicated differential cases pass against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same cases rides with the activation.",
+   "limitations": [
+    "The fixture stops at the first mismatching byte; the 0x82-byte full match path into Lzss_ReplaceNode is not exercised by these cases."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
   "StatusMessageScreen_RemoveLine": {
    "test_node": "tests/native/test_StatusMessageScreen_RemoveLine.py::test_StatusMessageScreen_RemoveLine_clears_slot_and_frees_texts",
    "source_inspected": true,
