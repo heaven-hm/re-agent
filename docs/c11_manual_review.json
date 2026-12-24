@@ -17991,27 +17991,28 @@
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
   },
   "TaskEvent_UnmapSlot": {
-   "reviewed_at": "2026-12-25",
    "test_node": "tests/native/test_TaskEvent_UnmapSlot.py::test_TaskEvent_UnmapSlot",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "US retail 0x00401D50: `mov eax,[esp+4]` / `and eax,0xff` / `movsx ecx, byte ptr [eax+0xa969e0]` / `lea eax,[eax+0xa969e0]` / `mov byte ptr [ecx+0x54ff24],0xff` / `mov byte ptr [eax],0xff` / `jmp 0x4014b0` (tail call to TaskType_UpdateMasks).",
-   "fixture_provenance": "Three cases pass slots 0, 5 and 0xff with the slot byte seeded to signed event ids 0, 7 and 0x7f in the table at 0x00A969E0 and the mask byte at 0x0054FF24+id pre-cleared; slot byte and mask byte are watched.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00401D50: 0x00401D50 mov eax,[esp+4]; and eax,0xff; movsx ecx,byte [eax+0xa969e0]; lea eax,[eax+0xa969e0]; mov byte [ecx+0x54ff24],0xff; mov byte [eax],0xff; jmp 0x004014B0 -- the body clears the slot byte and the mapped event byte then tail-jumps into TaskType_UpdateMasks.",
+   "fixture_provenance": "tests/native/test_TaskEvent_UnmapSlot.py seeds the slot table at 0x00A969E0 and the event array at 0x0054FF24 and sweeps the slot values 0, 1, 5 and 0xFF.",
    "observables": [
-    "slot byte at 0x00A969E0+slot becomes 0xff",
-    "mask byte at 0x0054FF24+id becomes 0xff",
-    "TaskType_UpdateMasks side effects",
-    "eax/esp versus retail"
+    "the watched slot table and event array byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
    ],
-   "side_effects": "marks the slot and its event mask as unused, then refreshes the task-type masks",
-   "test_result": "3 dedicated cases passed against the retail oracle; golden vector recorded.",
+   "side_effects": [
+    "the slot byte and the event byte both become 0xFF; TaskType_UpdateMasks runs after them"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
    "limitations": [
-    "A zeroed task-type table, so TaskType_UpdateMasks walks empty entries.",
-    "Negative (>= 0x80) event ids are not exercised."
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
    ],
-   "notes": "Gate-fail row cleared through tools/gate_fail_differential_evidence.txt; the CFG gate cannot derive FAIL from a branchless body whose only control transfer is a tail call.",
+   "notes": "The symbols.tsv CFG gate row is FAIL and unprovable in-repo; the gate refusal is cleared by the tools/gate_fail_differential_evidence.txt row, which rests on this differential and is recorded as DIFFERENTIAL_VERIFIED, not VERIFIED.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 gate-fail slice"
+   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewed_at": "2026-12-25"
   },
   "D3DTex_Unregister": {
    "reviewed_at": "2026-12-25",
