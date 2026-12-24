@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 683 |
-| - oracle bucket | 683 |
+| VERIFIED (total) | 681 |
+| - oracle bucket | 681 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 683 |
+| VERIFIED | 681 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8224,52 +8224,28 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
 - Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
 
-### `TransContext_ProjectView` @ `0x00498000`
+### `Grid_Set` @ `0x004B76F0`
 
-- Source: `src/render/TransContext_ProjectView.c`
-- Test: `tests/native/test_TransContext_ProjectView.py::test_TransContext_ProjectView_projects_with_reciprocal_depth`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498000, executed in the Unicorn oracle.
-- Fixture provenance: Vector (1,3,2) and nonzero projection globals; retail divides by the third component, scales and offsets both words.
-- Observables compared: out[0..1]
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
+- Source: `src/render/Grid_Set.c`
+- Test: `tests/native/test_Grid_Set.py::test_Grid_Set_writes_one_byte_at_the_strided_offset`
+- Oracle provenance: The handler moves the grid pointer into eax, takes the signed 16-bit row stride at grid+4, multiplies it by the third argument, adds grid + 0x10 plus the second argument and stores the low byte of the fourth argument there. 004b76f0 mov eax, dword ptr [esp + 4]; 004b76f4 mov dl, byte ptr [esp + 0x10]; 004b76f8 movsx ecx, word ptr [eax + 4]; 004b76fc imul ecx, dword ptr [esp + 0xc]; 004b7701 add ecx, eax; 004b7703 mov eax, dword ptr [esp + 8]; 004b7707 mov byte ptr [ecx + eax + 0x10], dl; 004b770b ret
+- Fixture provenance: tests/native/test_Grid_Set.py seeds the grid at 0x00B10000 with a signed 16-bit row stride at grid+4 and runs three placements (stride 8 with coordX 3 coordY 2, the origin, and stride 4 with coordX 5 coordY 3 plus 0x1234CD as the byte argument so the upper bits of the argument slot must be ignored). It watches the 0x40 bytes from the grid base and asserts the written byte at grid + 0x10 + coordX + stride * coordY. The argument the bridge refused was the fourth: retail 0x004B76F4 reads it with `mov dl, byte ptr [esp + 0x10]`.
+- Observables compared: the one byte written at grid + 0x10 + coordX + stride * coordY versus retail, every other byte of the watched 0x40-byte grid window versus retail
+- Side effects: no calls; the only write is the single byte in the grid
+- Test result: 3 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Three placements are seeded; negative strides and coordX values past the stride are not exercised.
 - Notes: 
 
-### `Car_ApplyWheelDrop` @ `0x0042EC30`
+### `ScriptInit` @ `0x004F0E50`
 
-- Source: `src/vehicle/Car_ApplyWheelDrop.c`
-- Test: `tests/native/test_Car_ApplyWheelDrop.py::test_Car_ApplyWheelDrop_null_body_is_noop`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0042EC30, executed in the Unicorn oracle.
-- Fixture provenance: One wheel index 1 and drop 0.5, with wheel height 3.0; retail stores 2.5.
-- Observables compared: the wheel slot at car+1*0x38+0x1d0
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
-### `Body_GetPointVelocity` @ `0x004ECF80`
-
-- Source: `src/human/Body_GetPointVelocity.c`
-- Test: `tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_computes_point_velocity`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECF80, executed in the Unicorn oracle.
-- Fixture provenance: A body angular term and point offsets; retail computes the cross-product terms and adds the body velocity.
-- Observables compared: out[0..2]
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
-### `TerrainLightMap_SetDrawInfo` @ `0x004F8EF0`
-
-- Source: `src/world/TerrainLightMap_SetDrawInfo.c`
-- Test: `tests/native/test_TerrainLightMap_SetDrawInfo.py::test_TerrainLightMap_SetDrawInfo_writes_lightmap_entry`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F8EF0, executed in the Unicorn oracle.
-- Fixture provenance: Lightmap index 1, shift 19 and scale denominator 2; retail writes the six lightmap fields at the indexed global entry.
-- Observables compared: global entry at 0x00BA80A4+0x30
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
+- Source: `src/script/ScriptInit.c`
+- Test: `tests/native/test_ScriptInit.py::test_ScriptInit_stores_the_four_globals_and_returns_the_file_word`
+- Oracle provenance: The handler stores file at 0x00A70C98, the one-byte taskNewEnabled at 0x0054DD16, line at 0x00A70C74, the one-byte insertHead at 0x00A758BC and zero at 0x00A758A8, and leaves eax holding the file word with its low byte replaced by insertHead. 004f0e50 mov eax, dword ptr [esp + 4]; 004f0e54 mov cl, byte ptr [esp + 8]; 004f0e58 mov edx, dword ptr [esp + 0xc]; 004f0e5c mov dword ptr [0xa70c98], eax; 004f0e61 mov al, byte ptr [esp + 0x10]; 004f0e65 mov byte ptr [0x54dd16], cl; 004f0e6b mov dword ptr [0xa70c74], edx; 004f0e71 mov byte ptr [0xa758bc], al; 004f0e76 mov dword ptr [0xa758a8], 0; 004f0e80 ret
+- Fixture provenance: tests/native/test_ScriptInit.py pre-fills the five globals with 0xFF, runs three seeds (0x12345678/0x9A/0x00ABCDEF/0x55, all zero, and one whose byte arguments carry garbage in the upper bits) and watches the five globals. Retail 0x004F0E54 and 0x004F0E61 read the second and fourth arguments as bytes, so both were narrowed to uint8_t; the return word is the file argument with its low byte replaced by insertHead, which the body reproduces and the oracle confirms to the ledger's 8-bit eax mask.
+- Observables compared: the five globals (0x00A70C98, 0x0054DD16, 0x00A70C74, 0x00A758BC, 0x00A758A8) versus retail, eax's low byte versus retail
+- Side effects: no calls; the only writes are the five globals
+- Test result: 3 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Three seeds are exercised; the globals are not read back by any callee in this fixture.
 - Notes: 
 
 ## Faulted functions
@@ -8374,7 +8350,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2086 retail-evidenced functions; only the entries
+1. Manually inspect the 2084 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

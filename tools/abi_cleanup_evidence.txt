@@ -612,6 +612,8 @@ TypeWriterBox_Delete	0x0041A3C0	cdecl	c3 (`ret`) at 0041A407 -- cdecl return wit
 D3DQVertex_SetBlendStates	0x0050E000	cdecl	c3 (`ret`) at 0050E037 -- cdecl return with no immediate; the callee pops no arguments
 Script_DeleteSymbol	0x004BAB30	cdecl	c3 at 0x004BAB6C -- plain ret, caller cleans the one argument
 SymbolTable_Remove	0x004C0460	cdecl	c3 at 0x004C0494 -- plain ret, caller cleans the two arguments
+Grid_Set	0x004B76F0	cdecl	c3 at 0x004B770B -- bare `ret`, the four handler arguments are popped by the caller (void Grid_Set(Grid * grid, int intValue, int intValue2, uint8_t intValue3))
+ScriptInit	0x004F0E50	cdecl	c3 at 0x004F0E80 -- bare `ret`, the four arguments are popped by the caller (uint32_t ScriptInit(uint32_t file, uint8_t taskNewEnabled, uint32_t line, uint8_t insertHead))
 TransContext_ProjectView	0x00498000	cdecl	c3 at 0x00498039 -- `ret` with no immediate, cdecl
 Car_ApplyWheelDrop	0x0042EC30	cdecl	c3 at 0x0042EC90 -- `ret` with no immediate, cdecl
 Body_GetPointVelocity	0x004ECF80	cdecl	c3 at 0x004ECFF9 -- `ret` with no immediate, cdecl
