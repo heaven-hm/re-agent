@@ -100,3 +100,23 @@ Task_FindNext	0x00401C40	cdecl	c3 at 0x00401C71 -- `ret` with no immediate, call
 Task_FindPrev	0x00401C80	cdecl	c3 at 0x00401CB7 -- `ret` with no immediate, caller pops the arguments
 TaskType_IsA	0x00401CF0	cdecl	c3 at 0x00401D1D -- `ret` with no immediate, caller pops the arguments
 TextWin_SetVisible	0x004E7830	cdecl	c3 at 0x004E783C -- `ret` with no immediate, caller pops the arguments
+AnimCam_Create	0x00528760	cdecl	c3 at 0x00528849 -- `ret` with no immediate, cdecl; the body pops no argument
+AnimCam_ReadSelectKeys	0x00529AE0	cdecl	c3 at 0x00529C1C -- `ret` with no immediate, cdecl; the body pops no argument
+D3DTex_GetTMUs	0x0050BB80	cdecl	c3 at 0x0050BB9C -- `ret` with no immediate, cdecl; the body pops no argument
+File_Init	0x004B1200	cdecl	c3 at 0x004B1251 -- `ret` with no immediate, cdecl; the body pops no argument
+Model_Init	0x004CEEB0	cdecl	c3 at 0x004CEF27 -- `ret` with no immediate, cdecl; the body pops no argument
+PointLightObj_GetInfo	0x005313F0	cdecl	c3 at 0x00531468 -- `ret` with no immediate, cdecl; the body pops no argument
+RigidDynCubeObj_GetEvent1	0x004C56E0	cdecl	c3 at 0x004C56E5 -- `ret` with no immediate, cdecl; the body pops no argument
+RigidDynCubeObj_GetEvent2	0x004C56F0	cdecl	c3 at 0x004C56F5 -- `ret` with no immediate, cdecl; the body pops no argument
+RigidDynCubeObj_GetEvent3	0x004C5700	cdecl	c3 at 0x004C5705 -- `ret` with no immediate, cdecl; the body pops no argument
+ScreenGrab_ParamsChanged	0x004EE600	cdecl	c3 at 0x004EE674 -- `ret` with no immediate, cdecl; the body pops no argument
+SectorObject_GetType	0x004DEE80	cdecl	c3 at 0x004DEE86 -- `ret` with no immediate, cdecl; the body pops no argument
+SplinePathNode_GetInfo	0x005199D0	cdecl	c3 at 0x00519A46 -- `ret` with no immediate, cdecl; the body pops no argument
+SpotLightObj_GetInfo	0x00531480	cdecl	c3 at 0x005314EF -- `ret` with no immediate, cdecl; the body pops no argument
+Train_ReadInputHandler	0x0042B2F0	cdecl	c3 at 0x0042B4FA -- `ret` with no immediate, cdecl; the body pops no argument
+WeaponType_Close	0x00414810	cdecl	c3 at 0x004148E9 -- `ret` with no immediate, cdecl; the body pops no argument
+WeaponType_GetInitEvent	0x00413B10	cdecl	c3 at 0x00413B15 -- `ret` with no immediate, cdecl; the body pops no argument
+WeaponType_GetSizeEvent2	0x00413B30	cdecl	c3 at 0x00413B35 -- `ret` with no immediate, cdecl; the body pops no argument
+Weapon_GetFireEvent	0x00413B20	cdecl	c3 at 0x00413B25 -- `ret` with no immediate, cdecl; the body pops no argument
+Weapon_GetTypeEvent	0x00413B50	cdecl	c3 at 0x00413B55 -- `ret` with no immediate, cdecl; the body pops no argument
+Weapon_GetUnusedPointsEvent	0x00413B60	cdecl	c3 at 0x00413B65 -- `ret` with no immediate, cdecl; the body pops no argument
