@@ -1,0 +1,153 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AlarmControl_Create-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5486860,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5490304,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5507452,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5539478,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 5562597,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 5563236,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "20100002"
+     },
+     {
+      "addr": 11102980,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6c91d073a64876aeaf31e4e6b46c84c0ff62de5d73ede22f734c5446a639b077",
+   "inputs": {
+    "args": [
+     33554448,
+     33558560
+    ],
+    "mem": [
+     {
+      "addr": 5486860,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5490304,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5507452,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5539478,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 5562597,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 5563236,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11102980,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AlarmControl_Create:0",
+    "test_node": "tests/native/test_AlarmControl_Create.py::test_AlarmControl_Create"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0982a8124aba64b9e4d49ca8a2bebc99a4a60d4e3c9563551135bffde7fe7eea",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:58:43Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c6aeab667c19b3b5bcbebf90783cf96b65e69d682b392ad9ee7253d513afe3a6",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "36746bea75160f41a35aa64ced7279783b20cb4a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4458560,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "world",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void AlarmControl_Create(AlarmControl * alarmControl, void * dataPtr)",
+  "source": "src/world/AlarmControl_Create.c",
+  "symbol": "AlarmControl_Create"
+ }
+}

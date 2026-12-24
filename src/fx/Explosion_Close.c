@@ -17,14 +17,12 @@
 
 void Explosion_Close(void)
 {
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
+  rt_native_method_enter(0x00480FA0u, "Explosion_Close", 0u);
 
   TaskType_Free((uint16_t)(globalData_005c115c));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005c1156) & 0xFFFFULL)))));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005c1168) & 0xFFFFULL)))));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c1154) & 0xFFFFULL)))));
+  TaskType_Free(globalData_005c1156);
+  TaskType_Free(globalData_005c1168);
+  TaskType_Free(globalData_005c1154);
   return;
 
 }

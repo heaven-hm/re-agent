@@ -17,18 +17,19 @@
 
 void LevelTimer_Delete(LevelTimer * levelTimer)
 {
-  int32_t timeValue = (int32_t)igi_guest_addr((const void *)(levelTimer));
+  rt_native_method_enter(0x0051BDB0u, "LevelTimer_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(levelTimer)));
+  int32_t timeValue = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((levelTimer)))));
   int32_t deactivateEvent;
 
-  deactivateEvent = Task_GetId((Task *)(uintptr_t)(timeValue));
+  deactivateEvent = Task_GetId(((Task *)igi_ptr((uintptr_t)((timeValue)))));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(timeValue + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(timeValue + 0x1c)])(timeValue);
+    if (igi_guest_code_pointer(0x00a96ae0u + ((deactivateEvent * 0x180 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((timeValue + 0x1c))))) * 4u)) != 0u) {
+      { GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + ((deactivateEvent * 0x180 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((timeValue + 0x1c))))) * 4u)); uint32_t arguments[1] = { timeValue }; (void)igi_call_guest(handler, 1u, arguments); }
     }
   }
-  VarString_Free((VarString *)(uintptr_t)(timeValue + 0x6c));
-  VarString_Free((VarString *)(uintptr_t)(timeValue + 0xbc));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((timeValue + 0x6c)))));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((timeValue + 0xbc)))));
   return;
 
 }

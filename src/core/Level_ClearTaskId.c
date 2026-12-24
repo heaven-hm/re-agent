@@ -17,8 +17,9 @@
 
 void Level_ClearTaskId(int intValue)
 {
+  rt_native_method_enter(0x004F10E0u, "Level_ClearTaskId", 1u, (uint64_t)(uint32_t)(intValue));
   int32_t itemId = (int32_t)(intValue);
-  TaskRef_Remove((Task **)(uintptr_t)((&globalData_00a71890)[itemId]));
+  TaskRef_Remove(((Task **)igi_ptr((uintptr_t)(((&globalData_00a71890)[itemId])))));
   (&globalData_00a71890)[itemId] = 0;
   return;
 

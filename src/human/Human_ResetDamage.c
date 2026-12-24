@@ -17,6 +17,7 @@
 
 void Human_ResetDamage(Human * human2)
 {
+  rt_native_method_enter(0x00489E30u, "Human_ResetDamage", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   uint32_t * zone;
   int32_t intValue2;

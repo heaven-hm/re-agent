@@ -127,6 +127,24 @@
    "rule": "body fix after analyzer tail-jump entry recovery",
    "measured": "activated by this body fix only: 2098 -> 2100 active with no native removed, measured from a configure of this branch at f55dc6895",
    "test": "tests/native/test_Script_FreeSymbols.py"
+  },
+  "QvmAsm_RegisterOps": {
+   "address": "0x004C0900",
+   "rule": "body fix: igi_guest_function() for callback registration",
+   "measured": "activated by this body fix only: 2165 -> 2168 active with no native removed, measured from a configure of this branch at cc05b780c",
+   "test": "tests/native/test_QvmAsm_RegisterOps.py"
+  },
+  "QvmDis_RegisterOps": {
+   "address": "0x004C10E0",
+   "rule": "body fix: igi_guest_function() for callback registration",
+   "measured": "activated by this body fix only: 2165 -> 2168 active with no native removed, measured from a configure of this branch at cc05b780c",
+   "test": "tests/native/test_QvmDis_RegisterOps.py"
+  },
+  "TerrDraw_Init": {
+   "address": "0x00516600",
+   "rule": "body fix: igi_guest_function() for callback registration",
+   "measured": "activated by this body fix only: 2165 -> 2168 active with no native removed, measured from a configure of this branch at cc05b780c",
+   "test": "tests/native/test_TerrDraw_Init.py"
   }
  },
  "rule_changes": [
