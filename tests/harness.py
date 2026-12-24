@@ -107,7 +107,8 @@ class NativeNotActive(AssertionError):
 # comparison, a memory comparison, the fingerprint set, or the watchdog. A
 # failure carrying none of them did not compare anything.
 COMPARISON_MARKERS = ("eax src=", "x86=", "memory @", "differs", "WATCHDOG_TRIPPED",
-                      "callee_saved_clobbered", "ftop(", "fcw(")
+                      "callee_saved_clobbered", "ftop(", "fcw(",
+                      "src vs recompiled", "DiffResult(status='DIFFERENT'")
 
 
 def classify_failure(failure_text: str) -> str:

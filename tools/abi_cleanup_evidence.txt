@@ -147,6 +147,8 @@ SlideBar_Shutdown	0x004201B0	cdecl	c3 at 0x004201D4 -- bare `ret`, the void(void
 StatusMessage_Close	0x00485950	cdecl	c3 at 0x0048596B -- bare `ret`, the void(void) body pops nothing; StatusMessage_Close
 TextBox_Shutdown	0x0041B260	cdecl	c3 at 0x0041B284 -- bare `ret`, the void(void) body pops nothing; TextBox_Shutdown
 ToggleBox_Shutdown	0x0041E660	cdecl	c3 at 0x0041E684 -- bare `ret`, the void(void) body pops nothing; ToggleBox_Shutdown
+AppContext_SetCountry	0x0048F300	cdecl	c3 at 0x0048F328 -- plain ret, no immediate: the caller pops the single argument
+StatusScreen_GetActionSprites	0x004871B0	cdecl	c3 at 0x004871B5 -- `ret` with no immediate, caller pops the arguments
 SplinePathGuide_Close	0x0051B3A0	cdecl	c3 at 0x0051B3F5 -- bare `ret`, the void(void) body pops nothing; SplinePathGuide_Close
 Game_Close	0x004166C0	cdecl	c3 at 0x004167C7 -- bare `ret`, the void(void) body pops nothing; Game_Close
 LevelScript_Shutdown	0x0052CA00	cdecl	c3 at 0x0052CA2E -- bare `ret`, the void(void) body pops nothing; LevelScript_Shutdown
