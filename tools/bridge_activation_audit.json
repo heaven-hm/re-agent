@@ -306,6 +306,19 @@
     "uses_float_double_after": 35,
     "conclusion": "activates nothing on this tree: the 35 uses-float-double rejections are unchanged, so no rejected body carried the word only in a comment or string. The rule now scans the comment- and string-stripped body, so a body that only documents a float or double is not refused for it (PROJ-17 reported three forced re-runs before the word was removed from the prose); test_a_comment_naming_a_float_is_not_using_one pins it and two cases pin that a float or double in code is still refused."
    }
+  },
+  {
+   "rule": "diagnostic entry hook on the native wrapper (rt_diag_entry for DIAG_HOOKS addresses)",
+   "branch": "fix/live-gate-diagnostics",
+   "activating": false,
+   "measured_with": "two configure-time bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01 at 88e8ed5eb, base and head: the active set is the meta rows of build/gen/src_dispatch.c",
+   "measurement": {
+    "commit": "88e8ed5eb",
+    "active_before": 2301,
+    "active_after": 2301,
+    "delta": 0,
+    "conclusion": "activates nothing: the rule only adds rt_diag_entry(c, addr, esp) inside the wrapper of an address that is already active and already listed in DIAG_HOOKS, so the dispatch set is identical; the diagnostic events simply also fire when the body runs as C11 (tests/test_player_diagnostics.py::test_active_diag_hooked_natives_emit_the_same_entry_diagnostic guards the emission)."
+   }
   }
  ]
 }

@@ -23,12 +23,21 @@ void BandFilter_FillSolid(BandFilter * bandFilter)
   int32_t intValue2;
   int32_t * ptrVal3;
   int32_t localVar_8;
+  __typeof__(ROUND(0.0)) scaled;
 
-  localVar_8 = (int32_t)(int64_t)ROUND(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((task + 100))))) * -255.0);
+  /* An out-of-range x87 integer conversion produces 0x8000000000000000; its low
+     word is zero here, which matches the zeroed palette entry retail leaves. */
+  scaled = (__typeof__(ROUND(0.0)))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((task + 100))))) * -255.0;
+  localVar_8 = (!(scaled == scaled) || scaled < -9223372036854775808.0 || scaled >= 9223372036854775808.0)
+      ? (int32_t)(int64_t)0x8000000000000000ULL : (int32_t)(int64_t)ROUND(scaled);
   entryOffset = localVar_8 * 0x100;
-  localVar_8 = (int32_t)(int64_t)ROUND(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x68))))) * -255.0);
+  scaled = (__typeof__(ROUND(0.0)))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x68))))) * -255.0;
+  localVar_8 = (!(scaled == scaled) || scaled < -9223372036854775808.0 || scaled >= 9223372036854775808.0)
+      ? (int32_t)(int64_t)0x8000000000000000ULL : (int32_t)(int64_t)ROUND(scaled);
   entryOffset = entryOffset + localVar_8;
-  localVar_8 = (int32_t)(int64_t)ROUND(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x6c))))) * 255.0);
+  scaled = (__typeof__(ROUND(0.0)))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x6c))))) * 255.0;
+  localVar_8 = (!(scaled == scaled) || scaled < -9223372036854775808.0 || scaled >= 9223372036854775808.0)
+      ? (int32_t)(int64_t)0x8000000000000000ULL : (int32_t)(int64_t)ROUND(scaled);
   uint32_t * palette = &globalData_00935c10;
   for (intValue2 = 0; intValue2 != 0x100; intValue2 = intValue2 + 1) {
     palette[intValue2] = localVar_8 + entryOffset * -0x100;

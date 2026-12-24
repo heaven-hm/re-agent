@@ -1,0 +1,101 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ExplodeObject_HitHandler_accumulates_hit_and_clears_at_threshold-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534736,
+      "bytes": "00"
+     },
+     {
+      "addr": 11534824,
+      "bytes": "00000040"
+     },
+     {
+      "addr": 11534828,
+      "bytes": "00000040"
+     },
+     {
+      "addr": 11534836,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11535364,
+      "bytes": "0000803f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7014ddd7c90b8cd043dfd1f58f9732c7f437625c6183ae5be21fb80ae16e7de3",
+   "inputs": {
+    "args": [
+     11534336,
+     11535360
+    ],
+    "mem": [
+     {
+      "addr": 11534736,
+      "bytes": "00"
+     },
+     {
+      "addr": 11534824,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11534828,
+      "bytes": "00000040"
+     },
+     {
+      "addr": 11535364,
+      "bytes": "0000803f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ExplodeObject_HitHandler:0",
+    "test_node": "tests/native/test_ExplodeObject_HitHandler.py::test_ExplodeObject_HitHandler_accumulates_hit_and_clears_at_threshold"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "854c25c1a0f4bc2ae359c1b73ca93f355c630c5f8cfb5eca96f35f4f3ff6d6a4",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T09:40:49Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "f89c55c358e2028619c7df5e033926635da1492270c8d666904ba95559352b96",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@af2b2b71e"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4726368,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "fx",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void ExplodeObject_HitHandler(ExplodeObject * explodeObject, HitArg * hitArg)",
+  "source": "src/fx/ExplodeObject_HitHandler.c",
+  "symbol": "ExplodeObject_HitHandler"
+ }
+}
