@@ -586,3 +586,4 @@ Qvm_CallHandler	0x004BD3F0	cdecl	c3 (`ret`) at 004BD42C -- cdecl return with no 
 Water_PostDraw	0x00518AB0	cdecl	c3 at 0x00518AE0 and 0x00518AF0 -- `ret` with no immediate, cdecl
 Water_PushLevel	0x00518B00	cdecl	c3 at 0x00518B34 -- `ret` with no immediate, cdecl
 Water_PopLevel	0x00518B40	cdecl	c3 at 0x00518B70 and 0x00518B80 -- `ret` with no immediate, cdecl
+AIGraph_Shutdown	0x00509650	cdecl	c3 at 0x0050969A -- `ret` with no immediate, caller pops the arguments
