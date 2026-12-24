@@ -141215,7 +141215,26 @@
     "status": "oracle_verified",
     "verified_cases": 4
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the lexer pointer and a non-zero line value at lexer+0xc; the body returns line+1.",
+    "limitations": [
+     "Single non-zero line value."
+    ],
+    "notes": "",
+    "observables": [
+     "return value",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_Lexer_Line.py::test_Lexer_Line_lexer_line_fixture",
+    "test_result": ""
+   },
    "module": "script",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -141459,7 +141478,26 @@
     "status": "oracle_verified",
     "verified_cases": 4
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the lexer pointer and a non-zero line value at lexer+0xc; the body returns that line.",
+    "limitations": [
+     "Single non-zero line value."
+    ],
+    "notes": "",
+    "observables": [
+     "return value",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_Lexer_TextLine.py::test_Lexer_TextLine_lexer_textline_fixture",
+    "test_result": ""
+   },
    "module": "script",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -163254,7 +163292,26 @@
     "status": "oracle_verified",
     "verified_cases": 2
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a GuestModelLod, its GuestMesh, and a non-zero animation index; the body reads the animation frame at index 2.",
+    "limitations": [
+     "Single non-zero animation index."
+    ],
+    "notes": "",
+    "observables": [
+     "return value",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_ModelLod_GetTexAnimFrames.py::test_ModelLod_GetTexAnimFrames_modellod_gettexanimframes_fixture",
+    "test_result": ""
+   },
    "module": "render",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -163623,7 +163680,26 @@
     "status": "oracle_verified",
     "verified_cases": 2
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a GuestModelLod and mesh with a non-zero animation index; the body writes the frame at index 2+1 dword offset.",
+    "limitations": [
+     "Single non-zero animation index."
+    ],
+    "notes": "",
+    "observables": [
+     "animation table dword at index 2",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_ModelLod_SetTexAnimFrame.py::test_ModelLod_SetTexAnimFrame_modellod_settexanimframe_fixture",
+    "test_result": ""
+   },
    "module": "render",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -168738,7 +168814,26 @@
     "status": "oracle_verified",
     "verified_cases": 4
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a source dword, a destination pointer slot, and a non-zero destination value; the body copies one dword through the pointer.",
+    "limitations": [
+     "Only one non-zero copy is swept."
+    ],
+    "notes": "",
+    "observables": [
+     "destination dword at OUT",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_Param32_Copy.py::test_Param32_Copy_param32_copy_fixture",
+    "test_result": ""
+   },
    "module": "script",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -168860,7 +168955,26 @@
     "status": "oracle_verified",
     "verified_cases": 4
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a source pointer slot and a non-zero destination dword; the body pastes one dword through the source pointer.",
+    "limitations": [
+     "Only one non-zero paste is swept."
+    ],
+    "notes": "",
+    "observables": [
+     "destination dword at OUT",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_Param32_Paste.py::test_Param32_Paste_param32_paste_fixture",
+    "test_result": ""
+   },
    "module": "script",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -168984,7 +169098,26 @@
     "status": "oracle_verified",
     "verified_cases": 4
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a non-zero byte source, a destination pointer slot, and a zero destination buffer; the body copies one byte through the pointer.",
+    "limitations": [
+     "Only one non-zero byte copy is swept."
+    ],
+    "notes": "",
+    "observables": [
+     "destination dword at OUT",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_ParamBool8_Copy.py::test_ParamBool8_Copy_parambool8_copy_fixture",
+    "test_result": ""
+   },
    "module": "script",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -169357,7 +169490,26 @@
     "status": "oracle_verified",
     "verified_cases": 6
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a source pointer slot and a zero destination byte; the body pastes one byte through the source pointer.",
+    "limitations": [
+     "Only one non-zero byte paste is swept."
+    ],
+    "notes": "",
+    "observables": [
+     "destination byte at DST",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_ParamBool8_Paste.py::test_ParamBool8_Paste_parambool8_paste_fixture",
+    "test_result": ""
+   },
    "module": "script",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -171123,7 +171275,26 @@
     "status": "oracle_verified",
     "verified_cases": 6
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a non-zero 16-bit source, a destination pointer slot, and a non-zero destination buffer; the body copies one 16-bit value through the pointer.",
+    "limitations": [
+     "Only one non-zero copy is swept."
+    ],
+    "notes": "",
+    "observables": [
+     "destination dword at OUT",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_ParamInt16_Copy.py::test_ParamInt16_Copy_paramint16_copy_fixture",
+    "test_result": ""
+   },
    "module": "script",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -171496,7 +171667,26 @@
     "status": "oracle_verified",
     "verified_cases": 7
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a source pointer slot and a non-zero destination dword; the body pastes one 16-bit value through the source pointer.",
+    "limitations": [
+     "Only one non-zero paste is swept."
+    ],
+    "notes": "",
+    "observables": [
+     "destination dword at DST",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_ParamInt16_Paste.py::test_ParamInt16_Paste_paramint16_paste_fixture",
+    "test_result": ""
+   },
    "module": "script",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -258274,7 +258464,26 @@
     "status": "oracle_verified",
     "verified_cases": 6
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a VarString with non-null text, non-null expanded string, and a non-null expression so the body takes the true branch.",
+    "limitations": [
+     "Only the true branch with populated fields is swept."
+    ],
+    "notes": "",
+    "observables": [
+     "return value",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_VarString_HasExpr.py::test_VarString_HasExpr_varstring_hasexpr_fixture",
+    "test_result": ""
+   },
    "module": "varstring",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -282458,7 +282667,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "7c7abbe3c",
+    "review_commit": "c2d956db5",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_Body_Reset.py::test_Body_Reset_clears_the_eighteen_words",
     "source_inspected": true,
@@ -282578,7 +282787,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "7c7abbe3c",
+    "review_commit": "c2d956db5",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_SoundDefSound_Reset.py::test_SoundDefSound_Reset_writes_the_default_fields",
     "source_inspected": true,
@@ -282698,7 +282907,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "7c7abbe3c",
+    "review_commit": "c2d956db5",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_SoundDefTriggerOnce_Reset.py::test_SoundDefTriggerOnce_Reset_writes_the_default_fields",
     "source_inspected": true,
@@ -282818,7 +283027,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "7c7abbe3c",
+    "review_commit": "c2d956db5",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_Human_LockInput.py::test_Human_LockInput_clears_two_word_arrays_and_sets_the_lock_flag",
     "source_inspected": true,
@@ -282938,7 +283147,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "7c7abbe3c",
+    "review_commit": "c2d956db5",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_StateMachine_Init.py::test_StateMachine_Init_writes_the_header_and_clears_the_tail",
     "source_inspected": true,
@@ -283058,7 +283267,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "7c7abbe3c",
+    "review_commit": "c2d956db5",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_HumanView_SetCamera.py::test_HumanView_SetCamera_copies_the_position_and_rotation",
     "source_inspected": true,
