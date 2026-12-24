@@ -139,6 +139,21 @@
     "unnamed_unparsed_records_after": 0,
     "conclusion": "activates nothing: the two unparsed files (Error_Show, Warning_Show -- variadic, so a parameter is literally '...') stay rejected, but their records now name the function and the reason instead of leaving an anonymous entry. The same run proved the accounting: 5724 source files = 1708 dispatched + 4016 rejected, 0 with no recorded reason."
    }
+  },
+  {
+   "rule": "guest code-pointer model: GuestCodePointer accepted as a uint32 guest scalar, CodePointer matched as a whole word, igi_guest_function(\"Name\") literal validated against symbols/symbols.tsv",
+   "branch": "swarm2700/indirect-call-adapter",
+   "activating": false,
+   "measured_with": "bridge run over the US retail executable at this branch with the changed bodies, active set read from build/gen/src_dispatch.c (g_src_active_total) and build/gen/active_src_files.txt; the 27 newly active natives are exactly the 27 source files rewritten in this change, so the rule change itself activates no file that the previous bridge refused",
+   "measurement": {
+    "active_before": 1713,
+    "active_after": 1740,
+    "delta": 27,
+    "changed_source_files": 27,
+    "conclusion": "the three bridge rules are acceptance of an explicit model: (1) the bad-token scan matches CodePointer as a whole word so the accepted GuestCodePointer type does not trip it, (2) GuestCodePointer is canonicalised to uint32_t for the safe-scalar check, and (3) a new rejection (unknown-guest-function) refuses an igi_guest_function literal that is not a recovered symbol. No previously rejected body spells GuestCodePointer or igi_guest_function, so the rule change activates zero files on its own; all 27 activations come from the rewritten bodies in src/."
+   },
+   "records": {},
+   "rejected_by_this_rule": []
   }
  ]
 }

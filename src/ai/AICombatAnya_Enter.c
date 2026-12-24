@@ -17,11 +17,12 @@
 
 void AICombatAnya_Enter(HumanAI * humanAI, AIAction * aiAction)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(aiAction));
-  *(CodePointer **)(valueA + 0x18) = Named_Combat;
-  *(CodePointer **)(valueA + 0x1c) = AICombatAnya_Enter;
-  *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e50)) = 0;
+  rt_native_method_enter(0x0048AC90u, "AICombatAnya_Enter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiAction)));
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((aiAction)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x18)))) = igi_guest_function("Named_Combat");
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x1c)))) = igi_guest_function("AICombatAnya_Enter");
+  *((uint32_t *)igi_ptr((uintptr_t)(aiState + 0x3e50))) = 0;
   return;
 
 }

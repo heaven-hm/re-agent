@@ -624,6 +624,17 @@ uint32_t igi_call_guest_last_kind(void)
     return g_igi_call_kind;
 }
 
+uint32_t igi_guest_function(const char *function_name)
+{
+    uint32_t address = src_symbol_address(function_name);
+    if (address == 0u) {
+        rt_log_force(RT_CAT_CORE, RT_LOG_ERROR,
+                     "igi_guest_function: no recovered symbol named %s; returning 0",
+                     function_name ? function_name : "(null)");
+    }
+    return address;
+}
+
 uint32_t igi_call_guest(uint32_t guest_address, uint32_t argument_count,
                         const uint32_t *argument_words)
 {

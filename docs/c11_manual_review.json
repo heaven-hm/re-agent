@@ -1625,6 +1625,519 @@
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-23"
   },
+  "AICombat_EnterFollow": {
+   "test_node": "tests/native/test_AICombat_EnterFollow.py::test_AICombat_EnterFollow",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048C850: 0048C850: 8b442408 mov eax, dword ptr [esp + 8]; 0048C854: c7401860c84800 mov dword ptr [eax + 0x18], 0x48c860; 0048C85B: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AICombat_EnterFollow through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048C860.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048C860 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048C860; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AICombat_EnterLookForTarget": {
+   "test_node": "tests/native/test_AICombat_EnterLookForTarget.py::test_AICombat_EnterLookForTarget",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048CAA0: 0048CAA0: 8b442408 mov eax, dword ptr [esp + 8]; 0048CAA4: c74018b0ca4800 mov dword ptr [eax + 0x18], 0x48cab0; 0048CAAB: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AICombat_EnterLookForTarget through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048CAB0.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048CAB0 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048CAB0; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AICombat_EnterReposition": {
+   "test_node": "tests/native/test_AICombat_EnterReposition.py::test_AICombat_EnterReposition",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048C750: 0048C750: 8b442408 mov eax, dword ptr [esp + 8]; 0048C754: c7401860c74800 mov dword ptr [eax + 0x18], 0x48c760; 0048C75B: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AICombat_EnterReposition through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048C760.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048C760 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048C760; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AIDead_Start": {
+   "test_node": "tests/native/test_AIDead_Start.py::test_AIDead_Start",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048AB70: 0048AB70: 8b442408 mov eax, dword ptr [esp + 8]; 0048AB74: c7401880ab4800 mov dword ptr [eax + 0x18], 0x48ab80; 0048AB7B: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIDead_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048AB80.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048AB80 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048AB80; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AIIdle_Start": {
+   "test_node": "tests/native/test_AIIdle_Start.py::test_AIIdle_Start",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048E510: 0048E510: 8b442408 mov eax, dword ptr [esp + 8]; 0048E514: c7401820e54800 mov dword ptr [eax + 0x18], 0x48e520; 0048E51B: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIIdle_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048E520.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048E520 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048E520; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AIPlaySound_Start": {
+   "test_node": "tests/native/test_AIPlaySound_Start.py::test_AIPlaySound_Start",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048DF70: 0048DF70: 8b442408 mov eax, dword ptr [esp + 8]; 0048DF74: c7401880df4800 mov dword ptr [eax + 0x18], 0x48df80; 0048DF7B: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIPlaySound_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048DF80.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048DF80 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048DF80; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AIRunToNode_Start": {
+   "test_node": "tests/native/test_AIRunToNode_Start.py::test_AIRunToNode_Start",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048EC40: 0048EC40: 8b442408 mov eax, dword ptr [esp + 8]; 0048EC44: c7401850ec4800 mov dword ptr [eax + 0x18], 0x48ec50; 0048EC4B: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIRunToNode_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048EC50.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048EC50 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048EC50; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AIWalkToNode_Start": {
+   "test_node": "tests/native/test_AIWalkToNode_Start.py::test_AIWalkToNode_Start",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048EBE0: 0048EBE0: 8b442408 mov eax, dword ptr [esp + 8]; 0048EBE4: c74018f0eb4800 mov dword ptr [eax + 0x18], 0x48ebf0; 0048EBEB: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIWalkToNode_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048EBF0.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048EBF0 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048EBF0; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AICombatAnya_Enter": {
+   "test_node": "tests/native/test_AICombatAnya_Enter.py::test_AICombatAnya_Enter",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048AC90: 0048AC90: 8b442408 mov eax, dword ptr [esp + 8]; 0048AC94: c74018c0ac4800 mov dword ptr [eax + 0x18], 0x48acc0; 0048AC9B: c7401c90ac4800 mov dword ptr [eax + 0x1c], 0x48ac90; 0048ACA2: 8b442404 mov eax, dword ptr [esp + 4]; 0048ACA6: c780503e000000000000 mov dword ptr [eax + 0x3e50], 0; 0048ACB0: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AICombatAnya_Enter through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048ACC0, action+0x1C = 0x0048AC90, state+0x3E50 = 0x00000000.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048ACC0, action+0x1C = 0x0048AC90, state+0x3E50 = 0x00000000 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048ACC0, action+0x1C = 0x0048AC90, state+0x3E50 = 0x00000000; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AICombat_EnterKneel": {
+   "test_node": "tests/native/test_AICombat_EnterKneel.py::test_AICombat_EnterKneel",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048C250: 0048C250: 8b442404 mov eax, dword ptr [esp + 4]; 0048C254: c780503e000000000000 mov dword ptr [eax + 0x3e50], 0; 0048C25E: 8b442408 mov eax, dword ptr [esp + 8]; 0048C262: c7401880c24800 mov dword ptr [eax + 0x18], 0x48c280; 0048C269: c7401c50c24800 mov dword ptr [eax + 0x1c], 0x48c250; 0048C270: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AICombat_EnterKneel through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048C280, action+0x1C = 0x0048C250, state+0x3E50 = 0x00000000.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048C280, action+0x1C = 0x0048C250, state+0x3E50 = 0x00000000 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048C280, action+0x1C = 0x0048C250, state+0x3E50 = 0x00000000; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AICombat_EnterStand": {
+   "test_node": "tests/native/test_AICombat_EnterStand.py::test_AICombat_EnterStand",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048BBD0: 0048BBD0: 8b442408 mov eax, dword ptr [esp + 8]; 0048BBD4: c7401800bc4800 mov dword ptr [eax + 0x18], 0x48bc00; 0048BBDB: c7401cd0bb4800 mov dword ptr [eax + 0x1c], 0x48bbd0; 0048BBE2: 8b442404 mov eax, dword ptr [esp + 4]; 0048BBE6: c780503e000000000000 mov dword ptr [eax + 0x3e50], 0; 0048BBF0: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AICombat_EnterStand through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048BC00, action+0x1C = 0x0048BBD0, state+0x3E50 = 0x00000000.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048BC00, action+0x1C = 0x0048BBD0, state+0x3E50 = 0x00000000 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048BC00, action+0x1C = 0x0048BBD0, state+0x3E50 = 0x00000000; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AISetCombat_Start": {
+   "test_node": "tests/native/test_AISetCombat_Start.py::test_AISetCombat_Start",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048E540: 0048E540: 8b442408 mov eax, dword ptr [esp + 8]; 0048E544: c7401860e54800 mov dword ptr [eax + 0x18], 0x48e560; 0048E54B: c74020f0e54800 mov dword ptr [eax + 0x20], 0x48e5f0; 0048E552: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AISetCombat_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048E560, action+0x20 = 0x0048E5F0.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048E560, action+0x20 = 0x0048E5F0 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048E560, action+0x20 = 0x0048E5F0; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AIFallFlat_Start": {
+   "test_node": "tests/native/test_AIFallFlat_Start.py::test_AIFallFlat_Start",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048EB40: 0048EB40: 8b442408 mov eax, dword ptr [esp + 8]; 0048EB44: c7401860eb4800 mov dword ptr [eax + 0x18], 0x48eb60; 0048EB4B: 8b4028 mov eax, dword ptr [eax + 0x28]; 0048EB4E: c7400cffffffff mov dword ptr [eax + 0xc], 0xffffffff; 0048EB55: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIFallFlat_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048EB60, pool+0xC = 0xFFFFFFFF.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048EB60, pool+0xC = 0xFFFFFFFF against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048EB60, pool+0xC = 0xFFFFFFFF; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AIFireAtNode_Start": {
+   "test_node": "tests/native/test_AIFireAtNode_Start.py::test_AIFireAtNode_Start",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048ECA0: 0048ECA0: 8b4c2408 mov ecx, dword ptr [esp + 8]; 0048ECA4: 8b4128 mov eax, dword ptr [ecx + 0x28]; 0048ECA7: c74118c0ec4800 mov dword ptr [ecx + 0x18], 0x48ecc0; 0048ECAE: c6401900 mov byte ptr [eax + 0x19], 0; 0048ECB2: c74014ffffffff mov dword ptr [eax + 0x14], 0xffffffff; 0048ECB9: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIFireAtNode_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048ECC0, pool+0x19 = 0x00000000, pool+0x14 = 0xFFFFFFFF.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048ECC0, pool+0x19 = 0x00000000, pool+0x14 = 0xFFFFFFFF against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048ECC0, pool+0x19 = 0x00000000, pool+0x14 = 0xFFFFFFFF; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AIFireAtTask_Start": {
+   "test_node": "tests/native/test_AIFireAtTask_Start.py::test_AIFireAtTask_Start",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048EDE0: 0048EDE0: 8b4c2408 mov ecx, dword ptr [esp + 8]; 0048EDE4: 8b4128 mov eax, dword ptr [ecx + 0x28]; 0048EDE7: c7411800ee4800 mov dword ptr [ecx + 0x18], 0x48ee00; 0048EDEE: c6401900 mov byte ptr [eax + 0x19], 0; 0048EDF2: c74014ffffffff mov dword ptr [eax + 0x14], 0xffffffff; 0048EDF9: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIFireAtTask_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048EE00, pool+0x19 = 0x00000000, pool+0x14 = 0xFFFFFFFF.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048EE00, pool+0x19 = 0x00000000, pool+0x14 = 0xFFFFFFFF against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048EE00, pool+0x19 = 0x00000000, pool+0x14 = 0xFFFFFFFF; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AILookAtEvent_Start": {
+   "test_node": "tests/native/test_AILookAtEvent_Start.py::test_AILookAtEvent_Start",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048E080: 0048E080: 8b442408 mov eax, dword ptr [esp + 8]; 0048E084: c74018a0e04800 mov dword ptr [eax + 0x18], 0x48e0a0; 0048E08B: 8b4028 mov eax, dword ptr [eax + 0x28]; 0048E08E: c74024ffffffff mov dword ptr [eax + 0x24], 0xffffffff; 0048E095: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AILookAtEvent_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048E0A0, pool+0x24 = 0xFFFFFFFF.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048E0A0, pool+0x24 = 0xFFFFFFFF against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048E0A0, pool+0x24 = 0xFFFFFFFF; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AIPlayAnim_Start": {
+   "test_node": "tests/native/test_AIPlayAnim_Start.py::test_AIPlayAnim_Start",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048DEA0: 0048DEA0: 8b442408 mov eax, dword ptr [esp + 8]; 0048DEA4: c74018c0de4800 mov dword ptr [eax + 0x18], 0x48dec0; 0048DEAB: 8b4028 mov eax, dword ptr [eax + 0x28]; 0048DEAE: c6400c00 mov byte ptr [eax + 0xc], 0; 0048DEB2: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIPlayAnim_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048DEC0, pool+0xC = 0x00000000.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048DEC0, pool+0xC = 0x00000000 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048DEC0, pool+0xC = 0x00000000; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AIStunned_Start": {
+   "test_node": "tests/native/test_AIStunned_Start.py::test_AIStunned_Start",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048E130: 0048E130: 8b442408 mov eax, dword ptr [esp + 8]; 0048E134: c7401850e14800 mov dword ptr [eax + 0x18], 0x48e150; 0048E13B: 8b4028 mov eax, dword ptr [eax + 0x28]; 0048E13E: c7400cffffffff mov dword ptr [eax + 0xc], 0xffffffff; 0048E145: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIStunned_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048E150, pool+0xC = 0xFFFFFFFF.",
+   "observables": [
+    "the watched store(s) action+0x18 = 0x0048E150, pool+0xC = 0xFFFFFFFF against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) action+0x18 = 0x0048E150, pool+0xC = 0xFFFFFFFF; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "HumanPlayer_WeaponIdleEnter": {
+   "test_node": "tests/native/test_HumanPlayer_WeaponIdleEnter.py::test_HumanPlayer_WeaponIdleEnter",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0040E9B0: 0040E9B0: 8b442404 mov eax, dword ptr [esp + 4]; 0040E9B4: c74014c0e94000 mov dword ptr [eax + 0x14], 0x40e9c0; 0040E9BB: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls HumanPlayer_WeaponIdleEnter through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts state+0x14 = 0x0040E9C0.",
+   "observables": [
+    "the watched store(s) state+0x14 = 0x0040E9C0 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) state+0x14 = 0x0040E9C0; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "HumanPlayer_WeaponReloadEnter": {
+   "test_node": "tests/native/test_HumanPlayer_WeaponReloadEnter.py::test_HumanPlayer_WeaponReloadEnter",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0040F170: 0040F170: 8b442404 mov eax, dword ptr [esp + 4]; 0040F174: c7401480f14000 mov dword ptr [eax + 0x14], 0x40f180; 0040F17B: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls HumanPlayer_WeaponReloadEnter through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts state+0x14 = 0x0040F180.",
+   "observables": [
+    "the watched store(s) state+0x14 = 0x0040F180 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) state+0x14 = 0x0040F180; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "HumanPlayer_WeaponMeleeEnter": {
+   "test_node": "tests/native/test_HumanPlayer_WeaponMeleeEnter.py::test_HumanPlayer_WeaponMeleeEnter",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0040FA60: 0040FA60: 8b442408 mov eax, dword ptr [esp + 8]; 0040FA64: 8b4c2404 mov ecx, dword ptr [esp + 4]; 0040FA68: c780e804000000000000 mov dword ptr [eax + 0x4e8], 0; 0040FA72: c7411480fa4000 mov dword ptr [ecx + 0x14], 0x40fa80; 0040FA79: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls HumanPlayer_WeaponMeleeEnter through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts state+0x14 = 0x0040FA80, human+0x4E8 = 0x00000000.",
+   "observables": [
+    "the watched store(s) state+0x14 = 0x0040FA80, human+0x4E8 = 0x00000000 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) state+0x14 = 0x0040FA80, human+0x4E8 = 0x00000000; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "HumanPlayer_WeaponPlaceEnter": {
+   "test_node": "tests/native/test_HumanPlayer_WeaponPlaceEnter.py::test_HumanPlayer_WeaponPlaceEnter",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0040F930: 0040F930: 8b442408 mov eax, dword ptr [esp + 8]; 0040F934: 8b4c2404 mov ecx, dword ptr [esp + 4]; 0040F938: c680d104000001 mov byte ptr [eax + 0x4d1], 1; 0040F93F: c7411450f94000 mov dword ptr [ecx + 0x14], 0x40f950; 0040F946: c3 ret.",
+   "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls HumanPlayer_WeaponPlaceEnter through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts state+0x14 = 0x0040F950, human+0x4D1 = 0x00000001.",
+   "observables": [
+    "the watched store(s) state+0x14 = 0x0040F950, human+0x4D1 = 0x00000001 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass"
+   ],
+   "side_effects": "Stores the recovered handler guest address(es) state+0x14 = 0x0040F950, human+0x4D1 = 0x00000001; no other effect.",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv.",
+   "limitations": [
+    "The handler stored is not itself executed by this function; its execution is exercised by the call-side tests in the same batch."
+   ],
+   "notes": "The body replaces the decompiler's host-pointer CodePointer store with a 4-byte guest store of igi_guest_function(\"Name\").",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AIAction_SetStep": {
+   "test_node": "tests/native/test_AIAction_SetStep.py::test_AIAction_SetStep",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048AE70: 0048AE70: 8b442408 mov eax, dword ptr [esp + 8]; 0048AE74: 8b4c2410 mov ecx, dword ptr [esp + 0x10]; 0048AE78: 894824 mov dword ptr [eax + 0x24], ecx; 0048AE7B: 8b4c240c mov ecx, dword ptr [esp + 0xc]; 0048AE7F: 85c9 test ecx, ecx; 0048AE81: 740b je 0x48ae8e; 0048AE83: 8b542404 mov edx, dword ptr [esp + 4]; 0048AE87: 50 push eax; 0048AE88: 52 push edx; 0048AE89: ffd1 call ecx; 0048AE8B: 83c408 add esp, 8; 0048AE8E: c3 ret.",
+   "fixture_provenance": "Two cases. (1) handler = 0: asserts the step store and that eax is the AIAction address (retail leaves eax holding it on that path). (2) handler = AppContext_SetActiveCallback (0x0048F180), a real active native that stores its two parameters into 0x005C8C18/0x005C8C1C and returns the first: asserts the recorded arguments are the AI state and the AIAction, in that order, and that the return equals the recorded first argument. The handler is called through igi_call_guest, never a C function pointer.",
+   "observables": [
+    "the step store at AIAction+0x24, the return value (the AIAction address on the no-handler path; the handler's eax on the handler path), and the two arguments recorded by the real active handler AppContext_SetActiveCallback at 0x005C8C18/0x005C8C1C"
+   ],
+   "side_effects": "stores the step at AIAction+0x24 and, when the handler address is non-zero, calls it cdecl with (AI state, AIAction) through igi_call_guest.",
+   "test_result": "2 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.",
+   "limitations": [
+    "Strict-native refusal of an unregistered guest target is covered by tests/test_igi_call_guest.py, not by a case in this fixture."
+   ],
+   "notes": "The body replaces the decompiler's indirect call with igi_guest_code_pointer() + igi_call_guest(), which reports whether a registered native or the guest ran it.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Reader_Refill": {
+   "test_node": "tests/native/test_Reader_Refill.py::test_Reader_Refill",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BF1E0: 004BF1E0: 8b442404 mov eax, dword ptr [esp + 4]; 004BF1E4: 50 push eax; 004BF1E5: ff5018 call dword ptr [eax + 0x18]; 004BF1E8: 83c404 add esp, 4; 004BF1EB: c3 ret.",
+   "fixture_provenance": "Seeds the 0x40-byte Reader with 0x3C and a handler guest pointer at Reader+0x18 = TaskRef_Hash (0x004EE960); asserts the returned eax equals Reader % 0xFB (TaskRef_Hash's own return), which proves the call happened with the Reader address as its single argument.",
+   "observables": [
+    "the returned eax (the handler's return value), and the watched 0x40-byte Reader buffer unchanged except the seeded handler slot"
+   ],
+   "side_effects": "reads the 32-bit handler pointer at Reader+0x18 and calls it cdecl with the Reader address; returns the handler's eax.",
+   "test_result": "1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.",
+   "limitations": [
+    "Strict-native refusal of an unregistered guest target is covered by tests/test_igi_call_guest.py, not by a case in this fixture."
+   ],
+   "notes": "The body replaces the decompiler's indirect call with igi_guest_code_pointer() + igi_call_guest(), which reports whether a registered native or the guest ran it.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Texture_EndList": {
+   "test_node": "tests/native/test_Texture_EndList.py::test_Texture_EndList",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B25F0: 004B25F0: a1a46f5400 mov eax, dword ptr [0x546fa4]; 004B25F5: 8b0485844ea900 mov eax, dword ptr [eax*4 + 0xa94e84]; 004B25FC: 85c0 test eax, eax; 004B25FE: 7405 je 0x4b2605; 004B2600: 6a00 push 0; 004B2602: ffd0 call eax; 004B2604: 59 pop ecx; 004B2605: c3 ret.",
+   "fixture_provenance": "Two cases. (1) index global 0x00546FA4 = 5, handler-table slot 0x00A94E98 = AppContext_SetActive (0x0048F140): the handler stores sign-extended 0 into the watched 0x005C8BFC, proving the one-argument call. (2) index 7, slot 0: the handler is never called and the sentinel 0xA5A5A5A5 survives. The table index uses a 4-byte stride, matching `mov eax,[eax*4+0xA94E84]`.",
+   "observables": [
+    "the flag global 0x005C8BFC after the call (the sign-extended byte stored by the real active handler with argument 0) and the watched global slot"
+   ],
+   "side_effects": "reads the 32-bit handler pointer from the 0x00A94E84 table at index globalData_00546fa4 (4-byte stride) and, when non-zero, calls it cdecl with argument 0 through igi_call_guest.",
+   "test_result": "2 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.",
+   "limitations": [
+    "Strict-native refusal of an unregistered guest target is covered by tests/test_igi_call_guest.py, not by a case in this fixture."
+   ],
+   "notes": "The body replaces the decompiler's indirect call with igi_guest_code_pointer() + igi_call_guest(), which reports whether a registered native or the guest ran it.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "QCube_RunCallbacks": {
+   "test_node": "tests/native/test_QCube_RunCallbacks.py::test_QCube_RunCallbacks",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D14A0: 004D14A0: 56 push esi; 004D14A1: 8b742408 mov esi, dword ptr [esp + 8]; 004D14A5: 85f6 test esi, esi; 004D14A7: 7413 je 0x4d14bc; 004D14A9: 57 push edi; 004D14AA: 8b7c2410 mov edi, dword ptr [esp + 0x10]; 004D14AE: 57 push edi; 004D14AF: ff5604 call dword ptr [esi + 4]; 004D14B2: 8b36 mov esi, dword ptr [esi]; 004D14B4: 83c404 add esp, 4; 004D14B7: 85f6 test esi, esi; 004D14B9: 75f3 jne 0x4d14ae; 004D14BB: 5f pop edi; 004D14BC: 5e pop esi; 004D14BD: c3 ret.",
+   "fixture_provenance": "Two cases. (1) a two-node list whose callbacks are the real active native AppContext_SetActive (0x0048F140) and whose dataPtr is 0x80: the handler stores 0xFFFFFF80 into 0x005C8BFC, proving the call and its one argument; (2) a null list calls nothing and the sentinel survives.",
+   "observables": [
+    "the flag global 0x005C8BFC (the callbacks' store of the sign-extended argument 0x80) and the watched global slots"
+   ],
+   "side_effects": "walks the callback list (next at +0, handler guest pointer at +4) calling each handler cdecl with dataPtr through igi_call_guest.",
+   "test_result": "2 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.",
+   "limitations": [
+    "Strict-native refusal of an unregistered guest target is covered by tests/test_igi_call_guest.py, not by a case in this fixture."
+   ],
+   "notes": "The body replaces the decompiler's indirect call with igi_guest_code_pointer() + igi_call_guest(), which reports whether a registered native or the guest ran it.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Display_RunCallbacks": {
+   "test_node": "tests/native/test_Display_RunCallbacks.py::test_Display_RunCallbacks",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00491CA0: 00491CA0: 56 push esi; 00491CA1: 8b742408 mov esi, dword ptr [esp + 8]; 00491CA5: 85f6 test esi, esi; 00491CA7: 7409 je 0x491cb2; 00491CA9: ff5604 call dword ptr [esi + 4]; 00491CAC: 8b36 mov esi, dword ptr [esi]; 00491CAE: 85f6 test esi, esi; 00491CB0: 75f7 jne 0x491ca9; 00491CB2: 5e pop esi; 00491CB3: c3 ret.",
+   "fixture_provenance": "Two cases. (1) a one-node list whose callback is the real active native Display_ClearCallbacks (0x00491860): its own zero-store to the watched 0x00BCADEC proves the no-argument call ran; (2) a null list calls nothing and the sentinel survives.",
+   "observables": [
+    "the witness global 0x00BCADEC (zeroed by the real active zero-argument callback Display_ClearCallbacks) and the watched slot"
+   ],
+   "side_effects": "walks the callback list (next at +0, handler guest pointer at +4) calling each handler with zero arguments through igi_call_guest.",
+   "test_result": "2 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee.",
+   "limitations": [
+    "Strict-native refusal of an unregistered guest target is covered by tests/test_igi_call_guest.py, not by a case in this fixture."
+   ],
+   "notes": "The body replaces the decompiler's indirect call with igi_guest_code_pointer() + igi_call_guest(), which reports whether a registered native or the guest ran it.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
   "AIDetector_RemoveSlot": {
    "test_node": "tests/native/test_AIDetector_RemoveSlot.py::test_AIDetector_RemoveSlot_drops_ref_clears_flag_and_unlinks and ::test_AIDetector_RemoveSlot_zero_task_ref_still_unlinks",
    "oracle_provenance": "US retail 0x004894E0: push esi; mov esi,[esp+8]; mov eax,[esi+8]; push eax; call 0x00401B20; push esi; mov byte [esi+0x2a],0; call 0x004AF960; add esp,8; pop esi; ret. The slot pointer is read from +8 (not its address), the byte at +0x2a is cleared, and the node itself is unlinked with List_Remove.",
