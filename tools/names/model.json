@@ -1,0 +1,215 @@
+{
+  "module": "model",
+  "functions": {
+    "Model_SetDir": {
+      "address": "004CFBD0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "direction",
+          "type": "char *",
+          "name": "path_cursor"
+        },
+        {
+          "index": 1,
+          "original": "charValue1",
+          "type": "char",
+          "name": "path_char"
+        },
+        {
+          "index": 2,
+          "original": "uintValue2",
+          "type": "uint32_t",
+          "name": "path_length"
+        },
+        {
+          "index": 3,
+          "original": "uintValue3",
+          "type": "uint32_t",
+          "name": "dword_count"
+        },
+        {
+          "index": 4,
+          "original": "charPtr4",
+          "type": "char *",
+          "name": "path_source"
+        },
+        {
+          "index": 5,
+          "original": "charPtr5",
+          "type": "char *",
+          "name": "path_target"
+        }
+      ],
+      "body_digest": "6758254a4b24faefd76f8bf18073cf0a50299cadbb330ab391564c7ac41fb7c3"
+    },
+    "Model_SetAnimDir": {
+      "address": "004CFC00",
+      "locals": [
+        {
+          "index": 0,
+          "original": "direction",
+          "type": "char *",
+          "name": "path_cursor"
+        },
+        {
+          "index": 1,
+          "original": "charValue1",
+          "type": "char",
+          "name": "path_char"
+        },
+        {
+          "index": 2,
+          "original": "uintValue2",
+          "type": "uint32_t",
+          "name": "path_length"
+        },
+        {
+          "index": 3,
+          "original": "uintValue3",
+          "type": "uint32_t",
+          "name": "dword_count"
+        },
+        {
+          "index": 4,
+          "original": "charPtr4",
+          "type": "char *",
+          "name": "path_source"
+        },
+        {
+          "index": 5,
+          "original": "charPtr5",
+          "type": "char *",
+          "name": "path_target"
+        }
+      ],
+      "body_digest": "afc9396c0029e0bec935d0b9348153d04721db3d08e8d2271a6f0eecf65b4964"
+    },
+    "Model_GetPoint": {
+      "address": "00414E20",
+      "locals": [
+        {
+          "index": 3,
+          "original": "charValue1",
+          "type": "char",
+          "name": "type_matches"
+        }
+      ],
+      "body_digest": "1465f1d39ecf3a6ae0677a6ec1fdfc8c4ab701e50a59b6499d0d5d9e0dfe49f7",
+      "parameters": [
+        {
+          "index": 2,
+          "original": "intValue",
+          "type": "int",
+          "name": "vertex_index"
+        }
+      ]
+    },
+    "Model_GetLocalPoint": {
+      "address": "00414ED0",
+      "locals": [
+        {
+          "index": 3,
+          "original": "charValue1",
+          "type": "char",
+          "name": "type_matches"
+        }
+      ],
+      "body_digest": "688f000721d73bf863e6354238bb324a15b5d75a157848a77481115f877206ac",
+      "parameters": [
+        {
+          "index": 2,
+          "original": "intValue",
+          "type": "int",
+          "name": "vertex_index"
+        }
+      ]
+    },
+    "Model_GetBonePoint": {
+      "address": "00414F40",
+      "locals": [
+        {
+          "index": 3,
+          "original": "name",
+          "type": "uint32_t",
+          "name": "bone_name"
+        },
+        {
+          "index": 4,
+          "original": "charValue1",
+          "type": "char",
+          "name": "type_matches"
+        },
+        {
+          "index": 6,
+          "original": "find",
+          "type": "uint32_t *",
+          "name": "model_file"
+        },
+        {
+          "index": 7,
+          "original": "vertexCount",
+          "type": "int32_t",
+          "name": "vertex_count"
+        }
+      ],
+      "body_digest": "0b1fc903a3042f435ce4c7dea2d59b87bafe68d7d2f2ac6bdbe469773824f6a5",
+      "parameters": [
+        {
+          "index": 2,
+          "original": "intValue",
+          "type": "int",
+          "name": "vertex_index"
+        },
+        {
+          "index": 3,
+          "original": "text",
+          "type": "const char *",
+          "name": "bone_name_in"
+        }
+      ]
+    },
+    "Model_Init": {
+      "address": "004CEEB0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "word_count"
+        },
+        {
+          "index": 1,
+          "original": "uintPtr2",
+          "type": "uint32_t *",
+          "name": "model_word_cursor"
+        }
+      ],
+      "body_digest": "05df0a912baefdeeb98ddae26123ba8fba282bb529a233715edcbdc4f17f767b"
+    },
+    "Model_Shutdown": {
+      "address": "004CEF40",
+      "locals": [
+        {
+          "index": 0,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "next_file"
+        },
+        {
+          "index": 1,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "current_file"
+        },
+        {
+          "index": 2,
+          "original": "intValue3",
+          "type": "int32_t",
+          "name": "following_file"
+        }
+      ],
+      "body_digest": "3e5c4b07e3c22ef097f5a712ad522285f8b76c6dd1f0d9c84180073e4e1344e5"
+    }
+  }
+}

@@ -3,7 +3,7 @@
  *
  * Name      : Iff_ParseList
  * Module    : iff
- * Signature : IffNode * Iff_ParseList(unsigned char * bytePtr, int intValue, IffNode * iffNode)
+ * Signature : IffNode * Iff_ParseList(unsigned char * bytePtr, int blob_size, IffNode * iffNode)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "iff.h"
 
-IffNode * Iff_ParseList(unsigned char * bytePtr, int intValue, IffNode * iffNode)
+IffNode * Iff_ParseList(unsigned char * bytePtr, int blob_size, IffNode * iffNode)
 {
-  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(bytePtr));
-  int32_t size = (int32_t)(intValue);
-  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(iffNode));
-  int32_t intValue1;
-  int32_t intValue2;
-  uint32_t * alloc;
-  uint32_t uintValue4;
-  uint32_t uintValue5;
-  uint32_t * uintPtr6;
-  uint32_t * localVar_4;
+  uint32_t * blob = (uint32_t *)igi_ptr((uintptr_t)(bytePtr));
+  int32_t size_limit = (int32_t)(blob_size);
+  uint32_t parent_node = (uint32_t)igi_guest_addr((const void *)(iffNode));
+  int32_t data_offset;
+  int32_t chunk_tag;
+  uint32_t * node;
+  uint32_t chunk_size;
+  uint32_t offset;
+  uint32_t * link_slot;
+  uint32_t * first_node;
 
-  uintValue5 = 0;
-  localVar_4 = (uint32_t *)0x0;
-  uintPtr6 = data;
-  while ((int32_t)uintValue5 < size) {
-    intValue2 = Iff_ReadLong(uintValue5 + (int32_t)data);
-    if (localVar_4 == (uint32_t *)0x0) {
-      alloc = (uint32_t *)Mem_Alloc(0x20,4);
-      localVar_4 = alloc;
+  offset = 0;
+  first_node = (uint32_t *)0x0;
+  link_slot = blob;
+  while ((int32_t)offset < size_limit) {
+    chunk_tag = Iff_ReadLong(offset + (int32_t)blob);
+    if (first_node == (uint32_t *)0x0) {
+      node = (uint32_t *)Mem_Alloc(0x20,4);
+      first_node = node;
     }
     else {
-      alloc = (uint32_t *)Mem_Alloc(0x20,4);
-      *uintPtr6 = alloc;
+      node = (uint32_t *)Mem_Alloc(0x20,4);
+      *link_slot = node;
     }
-    *alloc = 0;
-    alloc[2] = 0;
-    alloc[4] = intValue2;
-    alloc[5] = 0;
-    uintValue4 = Iff_ReadLong(uintValue5 + 4 + (int32_t)data);
-    alloc[6] = uintValue4;
-    intValue1 = uintValue5 + 8 + (int32_t)data;
-    alloc[7] = intValue1;
-    alloc[1] = parent;
-    alloc[3] = 0;
-    if (intValue2 == 0x464f524d) {
-      uintValue4 = Iff_ReadLong(intValue1);
-      alloc[5] = uintValue4;
-      uintValue4 = ((uint32_t * (*)())Iff_ParseList)(uintValue5 + 0xc + (int32_t)data,alloc[6] + -4,alloc);
-      alloc[2] = uintValue4;
+    *node = 0;
+    node[2] = 0;
+    node[4] = chunk_tag;
+    node[5] = 0;
+    chunk_size = Iff_ReadLong(offset + 4 + (int32_t)blob);
+    node[6] = chunk_size;
+    data_offset = offset + 8 + (int32_t)blob;
+    node[7] = data_offset;
+    node[1] = parent_node;
+    node[3] = 0;
+    if (chunk_tag == 0x464f524d) {
+      chunk_size = Iff_ReadLong(data_offset);
+      node[5] = chunk_size;
+      chunk_size = ((uint32_t * (*)())Iff_ParseList)(offset + 0xc + (int32_t)blob,node[6] + -4,node);
+      node[2] = chunk_size;
     }
-    uintValue5 = uintValue5 + 8 + alloc[6];
-    uintPtr6 = alloc;
-    if ((uintValue5 & 1) != 0) {
-      uintValue5 = uintValue5 + 1;
+    offset = offset + 8 + node[6];
+    link_slot = node;
+    if ((offset & 1) != 0) {
+      offset = offset + 1;
     }
   }
-  return (IffNode *)(localVar_4);
+  return (IffNode *)(first_node);
 
 }

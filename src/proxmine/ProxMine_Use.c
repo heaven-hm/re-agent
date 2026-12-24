@@ -17,26 +17,26 @@
 
 void ProxMine_Use(Gun * gun, WeaponUseMsg * msg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
-  char * message = (char *)igi_ptr((uintptr_t)(msg));
+  int32_t mine_object = (int32_t)igi_guest_addr((const void *)(gun));
+  char * use_message = (char *)igi_ptr((uintptr_t)(msg));
   float * floatPtr1;
   float * floatPtr2;
   float * floatPtr3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  bool byteValue7;
-  bool byteValue8;
-  bool byteValue9;
-  char charValue10;
+  float scratch_float;
+  float offset_z;
+  float world_scale;
+  bool is_human;
+  bool is_passenger;
+  bool is_breakable;
+  char type_matches;
   int16_t type;
   uint32_t event7;
-  int32_t intValue13;
+  int32_t word_count;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
-  uint32_t * uintPtr14;
-  uint32_t * uintPtr15;
+  uint32_t * source_word;
+  uint32_t * target_word;
   double * doublePtr16;
   float stackFloat_e8;
   int32_t stackInt_e4;
@@ -59,75 +59,75 @@ void ProxMine_Use(Gun * gun, WeaponUseMsg * msg)
   double stackDouble_30;
   uint8_t stackBytes_28 [40];
 
-  stackInt_d4 = *(int32_t *)(group + 0x128);
+  stackInt_d4 = *(int32_t *)(mine_object + 0x128);
   lStack_d0 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(lStack_d0), 4)) << 32) | ((uint64_t)(*(uint32_t *)(uintptr_t)(int64_t)((stackInt_d4 + 0x6e4))) & 0xFFFFFFFFULL)));
-  if (*(uint32_t **)(message + 4) != (uint32_t *)0x0) {
-    uintPtr14 = *(uint32_t **)(message + 4);
-    uintPtr15 = (uint32_t *)(group + 0x150);
-    for (intValue13 = 6; intValue13 != 0; intValue13 = intValue13 + -1) {
-      *uintPtr15 = *uintPtr14;
-      uintPtr14 = uintPtr14 + 1;
-      uintPtr15 = uintPtr15 + 1;
+  if (*(uint32_t **)(use_message + 4) != (uint32_t *)0x0) {
+    source_word = *(uint32_t **)(use_message + 4);
+    target_word = (uint32_t *)(mine_object + 0x150);
+    for (word_count = 6; word_count != 0; word_count = word_count + -1) {
+      *target_word = *source_word;
+      source_word = source_word + 1;
+      target_word = target_word + 1;
     }
   }
-  if (*(int32_t *)(message + 8) == 0) {
-    *(uint32_t *)(group + 0x168) = *(uint32_t *)(group + 0x74);
-    *(uint32_t *)(group + 0x16c) = *(uint32_t *)(group + 0x80);
-    *(uint32_t *)(group + 0x170) = *(uint32_t *)(group + 0x8c);
+  if (*(int32_t *)(use_message + 8) == 0) {
+    *(uint32_t *)(mine_object + 0x168) = *(uint32_t *)(mine_object + 0x74);
+    *(uint32_t *)(mine_object + 0x16c) = *(uint32_t *)(mine_object + 0x80);
+    *(uint32_t *)(mine_object + 0x170) = *(uint32_t *)(mine_object + 0x8c);
   }
   else {
-    *(uint32_t *)(group + 0x168) = *(uint32_t *)(*(int32_t *)(message + 8) + 4);
-    *(uint32_t *)(group + 0x16c) = *(uint32_t *)(*(int32_t *)(message + 8) + 0x10);
-    *(uint32_t *)(group + 0x170) = *(uint32_t *)(*(int32_t *)(message + 8) + 0x1c);
+    *(uint32_t *)(mine_object + 0x168) = *(uint32_t *)(*(int32_t *)(use_message + 8) + 4);
+    *(uint32_t *)(mine_object + 0x16c) = *(uint32_t *)(*(int32_t *)(use_message + 8) + 0x10);
+    *(uint32_t *)(mine_object + 0x170) = *(uint32_t *)(*(int32_t *)(use_message + 8) + 0x1c);
   }
-  if ((*message == '\0') || (*(char *)(group + 0x134) != '\0')) goto label_004758dd;
-  floatValue6 = *(float *)(stackInt_d4 + 0x650) * 4096.0;
-  floatValue4 = *(float *)(group + 0x16c);
-  floatValue5 = *(float *)(group + 0x170);
-  stackFloat_e8 = floatValue6 * *(float *)(group + 0x168);
-  stackUint_e0 = *(uint32_t *)(group + 0x14);
-  uintPtr14 = (uint32_t *)(group + 0x150);
+  if ((*use_message == '\0') || (*(char *)(mine_object + 0x134) != '\0')) goto label_004758dd;
+  world_scale = *(float *)(stackInt_d4 + 0x650) * 4096.0;
+  scratch_float = *(float *)(mine_object + 0x16c);
+  offset_z = *(float *)(mine_object + 0x170);
+  stackFloat_e8 = world_scale * *(float *)(mine_object + 0x168);
+  stackUint_e0 = *(uint32_t *)(mine_object + 0x14);
+  source_word = (uint32_t *)(mine_object + 0x150);
   doublePtr16 = &stackDouble_58;
-  for (intValue13 = 6; intValue13 != 0; intValue13 = intValue13 + -1) {
-    *(uint32_t *)doublePtr16 = *uintPtr14;
-    uintPtr14 = uintPtr14 + 1;
+  for (word_count = 6; word_count != 0; word_count = word_count + -1) {
+    *(uint32_t *)doublePtr16 = *source_word;
+    source_word = source_word + 1;
     doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
   }
   stackDouble_40 = (double)(stackFloat_e8 + (float)stackDouble_58);
-  stackInt_e4 = group;
+  stackInt_e4 = mine_object;
   stackUint_dc = 0;
   stackUint_d8 = 0x3f800000;
-  stackDouble_38 = (double)(floatValue6 * floatValue4 + (float)stackDouble_50);
-  stackDouble_30 = (double)(floatValue6 * floatValue5 + (float)stackDouble_48);
+  stackDouble_38 = (double)(world_scale * scratch_float + (float)stackDouble_50);
+  stackDouble_30 = (double)(world_scale * offset_z + (float)stackDouble_48);
   event7 = Game_GetEvent7(&stackFloat_e8,0xffffffff);
   event7 = Game_GetWorld(aiStack_c8,&stackDouble_58,&stackDouble_40,1,event7);
   Coll_Lines(event7);
   if (stackInt_70 == 0) goto label_004758dd;
   if (aiStack_c8[0] == 0) {
 label_00475751:
-    byteValue7 = false;
+    is_human = false;
   }
   else {
     event7 = Human_GetType();
-    charValue10 = TaskType_IsA
+    type_matches = TaskType_IsA
                        ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(*(uint16_t *)(aiStack_c8[0] + 0x1c)) & 0xFFFFULL)))), (uint16_t)(event7));
-    if (charValue10 == '\0') goto label_00475751;
-    byteValue7 = true;
+    if (type_matches == '\0') goto label_00475751;
+    is_human = true;
   }
   if ((aiStack_c8[0] == 0) || (*(int32_t *)(aiStack_c8[0] + 0x14) == 0)) {
 label_00475787:
-    byteValue8 = false;
+    is_passenger = false;
   }
   else {
     event7 = Human_GetType();
-    charValue10 = TaskType_IsA
+    type_matches = TaskType_IsA
                        ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(aiStack_c8[0] + 0x14) + 0x1c)) & 0xFFFFULL)))), (uint16_t)(event7));
-    if (charValue10 == '\0') goto label_00475787;
-    byteValue8 = true;
+    if (type_matches == '\0') goto label_00475787;
+    is_passenger = true;
   }
   if (aiStack_c8[0] == 0) {
 label_004757d1:
-    byteValue9 = false;
+    is_breakable = false;
   }
   else {
     type = Glass_GetType();
@@ -135,19 +135,19 @@ label_004757d1:
       type = Door_GetType();
       if (*(int16_t *)(aiStack_c8[0] + 0x1c) != type) {
         event7 = Vehicle_GetType();
-        charValue10 = TaskType_IsA
+        type_matches = TaskType_IsA
                            ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(aiStack_c8[0] + 0x1c)) & 0xFFFFULL)))), (uint16_t)(event7));
-        if (charValue10 == '\0') goto label_004757d1;
+        if (type_matches == '\0') goto label_004757d1;
       }
     }
-    byteValue9 = true;
+    is_breakable = true;
   }
-  if (((!byteValue7) && (!byteValue8)) && (!byteValue9)) {
+  if (((!is_human) && (!is_passenger)) && (!is_breakable)) {
     if (((stackFloat_90 != 0.0) || (stackFloat_8c != 0.0)) || (stackFloat_88 != 0.0)) {
-      floatValue4 = 1.0 / SQRT(stackFloat_88 * stackFloat_88 + stackFloat_8c * stackFloat_8c + stackFloat_90 * stackFloat_90);
-      stackFloat_90 = stackFloat_90 * floatValue4;
-      stackFloat_8c = stackFloat_8c * floatValue4;
-      stackFloat_88 = stackFloat_88 * floatValue4;
+      scratch_float = 1.0 / SQRT(stackFloat_88 * stackFloat_88 + stackFloat_8c * stackFloat_8c + stackFloat_90 * stackFloat_90);
+      stackFloat_90 = stackFloat_90 * scratch_float;
+      stackFloat_8c = stackFloat_8c * scratch_float;
+      stackFloat_88 = stackFloat_88 * scratch_float;
     }
     Matrix_SetYAxis((float *)(uintptr_t)(stackBytes_28), (const Vec3f *)(uintptr_t)(&stackFloat_90));
     floatPtr1 = (float *)lStack_d0 + 3;
@@ -155,15 +155,15 @@ label_004757d1:
     floatPtr3 = (float *)lStack_d0 + 1;
     lStack_d0 = (int64_t)ROUND(*(float *)lStack_d0 * 30.0);
     event7 = Level_GetDynamic(stackBytes_c0,stackBytes_28,stackInt_d4 + 0x61c,(float *)lStack_d0,*floatPtr3,
-                                 *floatPtr2,*floatPtr1,message[0x18]);
+                                 *floatPtr2,*floatPtr1,use_message[0x18]);
     Mine_New(event7);
-    if (0 < *(int32_t *)(group + 0x144)) {
-      *(int32_t *)(group + 0x144) = *(int32_t *)(group + 0x144) + -1;
+    if (0 < *(int32_t *)(mine_object + 0x144)) {
+      *(int32_t *)(mine_object + 0x144) = *(int32_t *)(mine_object + 0x144) + -1;
     }
-    message[1] = '\x01';
+    use_message[1] = '\x01';
   }
 label_004758dd:
-  *(char *)(group + 0x134) = *message;
+  *(char *)(mine_object + 0x134) = *use_message;
   return;
 
 }

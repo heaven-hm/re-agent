@@ -17,107 +17,107 @@
 
 void DiscardTerrain_Changed(DiscardTerrain * discardTerrain, const char * text)
 {
-  int32_t deltaTime = (int32_t)igi_guest_addr((const void *)(discardTerrain));
-  char * arg = (char *)igi_ptr((uintptr_t)(text));
-  double * doublePtr1;
-  double doubleValue2;
-  int32_t intValue3;
-  int32_t * ptrVal4;
-  double doubleValue5;
-  double doubleValue6;
-  double doubleValue7;
-  float floatValue8;
-  int32_t intValue9;
-  uint32_t changedEvent;
-  int32_t intValue11;
-  int32_t intValue12;
-  uint32_t * uintPtr13;
-  uint32_t uintValue14;
-  uint32_t uintValue15;
-  double * doublePtr16;
-  uint32_t * uintPtr17;
-  double * doublePtr18;
-  double * doublePtr19;
-  uint32_t stackUint_10;
+  int32_t terrain_object = (int32_t)igi_guest_addr((const void *)(discardTerrain));
+  char * field_name = (char *)igi_ptr((uintptr_t)(text));
+  double * position;
+  double position_x;
+  int32_t cube_object;
+  int32_t * child_task;
+  double cell_size;
+  double position_z;
+  double position_y;
+  float lod_scale;
+  int32_t word_count;
+  uint32_t scratch_value;
+  int32_t cells_per_axis;
+  int32_t cell_span;
+  uint32_t * source_word;
+  uint32_t min_corner_x;
+  uint32_t min_corner_y;
+  double * max_corner;
+  uint32_t * next_task;
+  double * min_corner;
+  double * position_target;
+  uint32_t rounded_coord;
 
-  intValue3 = *(int32_t *)(deltaTime + 0x68);
-  doublePtr1 = (double *)(deltaTime + 0x138);
-  intValue11 = 0x40000000 >> ((uint8_t)*(uint32_t *)(deltaTime + 0x150) & 0x1f);
-  uintPtr13 = (uint32_t *)(deltaTime + 0xf0);
-  doublePtr18 = doublePtr1;
-  for (intValue9 = 6; intValue9 != 0; intValue9 = intValue9 + -1) {
-    *(uint32_t *)doublePtr18 = *uintPtr13;
-    uintPtr13 = uintPtr13 + 1;
-    doublePtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr18 + 4));
+  cube_object = *(int32_t *)(terrain_object + 0x68);
+  position = (double *)(terrain_object + 0x138);
+  cells_per_axis = 0x40000000 >> ((uint8_t)*(uint32_t *)(terrain_object + 0x150) & 0x1f);
+  source_word = (uint32_t *)(terrain_object + 0xf0);
+  min_corner = position;
+  for (word_count = 6; word_count != 0; word_count = word_count + -1) {
+    *(uint32_t *)min_corner = *source_word;
+    source_word = source_word + 1;
+    min_corner = (double *)(uintptr_t)(int64_t)(((int32_t)min_corner + 4));
   }
-  *doublePtr1 = (double)*(int32_t *)(intValue3 + 0xde0) + *doublePtr1;
-  intValue12 = intValue11 * 2;
-  changedEvent = intValue11 * -2;
-  *(double *)(deltaTime + 0x140) = (double)*(int32_t *)(intValue3 + 0xde4) + *(double *)(deltaTime + 0x140);
-  doublePtr18 = (double *)(deltaTime + 0x108);
-  *(double *)(deltaTime + 0x148) = (double)*(int32_t *)(intValue3 + 0xde8) + *(double *)(deltaTime + 0x148);
-  stackUint_10 = (uint32_t)(int64_t)ROUND(*doublePtr1);
-  uintValue14 = stackUint_10 & changedEvent;
-  *doublePtr18 = (double)(int32_t)uintValue14;
-  stackUint_10 = (uint32_t)(int64_t)ROUND(*(double *)(deltaTime + 0x140));
-  uintValue15 = stackUint_10 & changedEvent;
-  *(double *)(deltaTime + 0x110) = (double)(int32_t)uintValue15;
-  stackUint_10 = (uint32_t)(int64_t)ROUND(*(double *)(deltaTime + 0x148));
-  *(double *)(deltaTime + 0x118) = (double)(int32_t)(stackUint_10 & changedEvent);
-  doubleValue5 = (double)intValue12;
-  doublePtr16 = doublePtr18;
-  doublePtr19 = doublePtr1;
-  for (intValue9 = 6; intValue9 != 0; intValue9 = intValue9 + -1) {
-    *(uint32_t *)doublePtr19 = *(uint32_t *)doublePtr16;
-    doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
-    doublePtr19 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr19 + 4));
+  *position = (double)*(int32_t *)(cube_object + 0xde0) + *position;
+  cell_span = cells_per_axis * 2;
+  scratch_value = cells_per_axis * -2;
+  *(double *)(terrain_object + 0x140) = (double)*(int32_t *)(cube_object + 0xde4) + *(double *)(terrain_object + 0x140);
+  min_corner = (double *)(terrain_object + 0x108);
+  *(double *)(terrain_object + 0x148) = (double)*(int32_t *)(cube_object + 0xde8) + *(double *)(terrain_object + 0x148);
+  rounded_coord = (uint32_t)(int64_t)ROUND(*position);
+  min_corner_x = rounded_coord & scratch_value;
+  *min_corner = (double)(int32_t)min_corner_x;
+  rounded_coord = (uint32_t)(int64_t)ROUND(*(double *)(terrain_object + 0x140));
+  min_corner_y = rounded_coord & scratch_value;
+  *(double *)(terrain_object + 0x110) = (double)(int32_t)min_corner_y;
+  rounded_coord = (uint32_t)(int64_t)ROUND(*(double *)(terrain_object + 0x148));
+  *(double *)(terrain_object + 0x118) = (double)(int32_t)(rounded_coord & scratch_value);
+  cell_size = (double)cell_span;
+  max_corner = min_corner;
+  position_target = position;
+  for (word_count = 6; word_count != 0; word_count = word_count + -1) {
+    *(uint32_t *)position_target = *(uint32_t *)max_corner;
+    max_corner = (double *)(uintptr_t)(int64_t)(((int32_t)max_corner + 4));
+    position_target = (double *)(uintptr_t)(int64_t)(((int32_t)position_target + 4));
   }
-  *(double *)(deltaTime + 0x120) = (double)(int32_t)uintValue14 + doubleValue5;
-  *(double *)(deltaTime + 0x128) = (double)(int32_t)uintValue15 + doubleValue5;
-  *(double *)(deltaTime + 0x130) = (double)(int32_t)(stackUint_10 & changedEvent) + doubleValue5;
-  doubleValue5 = doubleValue5 * 0.5;
-  doubleValue2 = *doublePtr1;
-  *doublePtr1 = doubleValue5 + doubleValue2;
-  doubleValue7 = doubleValue5 + *(double *)(deltaTime + 0x140);
-  *(double *)(deltaTime + 0x140) = doubleValue7;
-  doubleValue6 = doubleValue5 + *(double *)(deltaTime + 0x148);
-  *(double *)(deltaTime + 0x148) = doubleValue6;
-  *doublePtr1 = (doubleValue5 + doubleValue2) - (double)*(int32_t *)(intValue3 + 0xde0);
-  *(double *)(deltaTime + 0x140) = doubleValue7 - (double)*(int32_t *)(intValue3 + 0xde4);
-  doublePtr16 = (double *)(deltaTime + 0x120);
-  *(double *)(deltaTime + 0x148) = doubleValue6 - (double)*(int32_t *)(intValue3 + 0xde8);
-  *doublePtr18 = *doublePtr18 - (double)*(int32_t *)(intValue3 + 0xde0);
-  *(double *)(deltaTime + 0x110) = *(double *)(deltaTime + 0x110) - (double)*(int32_t *)(intValue3 + 0xde4);
-  *(double *)(deltaTime + 0x118) = *(double *)(deltaTime + 0x118) - (double)*(int32_t *)(intValue3 + 0xde8);
-  *doublePtr16 = *doublePtr16 - (double)*(int32_t *)(intValue3 + 0xde0);
-  *(double *)(deltaTime + 0x128) = *(double *)(deltaTime + 0x128) - (double)*(int32_t *)(intValue3 + 0xde4);
-  *(double *)(deltaTime + 0x130) = *(double *)(deltaTime + 0x130) - (double)*(int32_t *)(intValue3 + 0xde8);
-  floatValue8 = (float)intValue12 * 0.00011625745;
-  *(float *)(deltaTime + 0x98) = floatValue8;
-  *(float *)(deltaTime + 0x9c) = floatValue8;
-  *(float *)(deltaTime + 0xa0) = floatValue8;
-  DynCube_MoveBox((Terrain *)(uintptr_t)(intValue3), (DynCubeObj *)(uintptr_t)(deltaTime), (const Vec3d *)(uintptr_t)(doublePtr1), (const Vec3d *)(uintptr_t)(doublePtr18), (const Vec3d *)(uintptr_t)(doublePtr16));
-  if ((((arg == (char *)0x0) || (*arg == '\0')) &&
-      (uintPtr17 = *(uint32_t **)(deltaTime + 8), *uintPtr17 != 0)) && (uintPtr17 != (uint32_t *)0x0)) {
+  *(double *)(terrain_object + 0x120) = (double)(int32_t)min_corner_x + cell_size;
+  *(double *)(terrain_object + 0x128) = (double)(int32_t)min_corner_y + cell_size;
+  *(double *)(terrain_object + 0x130) = (double)(int32_t)(rounded_coord & scratch_value) + cell_size;
+  cell_size = cell_size * 0.5;
+  position_x = *position;
+  *position = cell_size + position_x;
+  position_y = cell_size + *(double *)(terrain_object + 0x140);
+  *(double *)(terrain_object + 0x140) = position_y;
+  position_z = cell_size + *(double *)(terrain_object + 0x148);
+  *(double *)(terrain_object + 0x148) = position_z;
+  *position = (cell_size + position_x) - (double)*(int32_t *)(cube_object + 0xde0);
+  *(double *)(terrain_object + 0x140) = position_y - (double)*(int32_t *)(cube_object + 0xde4);
+  max_corner = (double *)(terrain_object + 0x120);
+  *(double *)(terrain_object + 0x148) = position_z - (double)*(int32_t *)(cube_object + 0xde8);
+  *min_corner = *min_corner - (double)*(int32_t *)(cube_object + 0xde0);
+  *(double *)(terrain_object + 0x110) = *(double *)(terrain_object + 0x110) - (double)*(int32_t *)(cube_object + 0xde4);
+  *(double *)(terrain_object + 0x118) = *(double *)(terrain_object + 0x118) - (double)*(int32_t *)(cube_object + 0xde8);
+  *max_corner = *max_corner - (double)*(int32_t *)(cube_object + 0xde0);
+  *(double *)(terrain_object + 0x128) = *(double *)(terrain_object + 0x128) - (double)*(int32_t *)(cube_object + 0xde4);
+  *(double *)(terrain_object + 0x130) = *(double *)(terrain_object + 0x130) - (double)*(int32_t *)(cube_object + 0xde8);
+  lod_scale = (float)cell_span * 0.00011625745;
+  *(float *)(terrain_object + 0x98) = lod_scale;
+  *(float *)(terrain_object + 0x9c) = lod_scale;
+  *(float *)(terrain_object + 0xa0) = lod_scale;
+  DynCube_MoveBox((Terrain *)(uintptr_t)(cube_object), (DynCubeObj *)(uintptr_t)(terrain_object), (const Vec3d *)(uintptr_t)(position), (const Vec3d *)(uintptr_t)(min_corner), (const Vec3d *)(uintptr_t)(max_corner));
+  if ((((field_name == (char *)0x0) || (*field_name == '\0')) &&
+      (next_task = *(uint32_t **)(terrain_object + 8), *next_task != 0)) && (next_task != (uint32_t *)0x0)) {
     do {
-      ptrVal4 = (int32_t *)*uintPtr17;
-      if (ptrVal4 == (int32_t *)0x0) {
-        changedEvent = 0;
+      child_task = (int32_t *)*next_task;
+      if (child_task == (int32_t *)0x0) {
+        scratch_value = 0;
       }
       else {
-        changedEvent = -(uint32_t)(*ptrVal4 != 0) & (uint32_t)ptrVal4;
+        scratch_value = -(uint32_t)(*child_task != 0) & (uint32_t)child_task;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = changedEvent;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = scratch_value;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      changedEvent = Param_GetChangedEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr17[7]] != (CodePointer *)0x0
+      scratch_value = Param_GetChangedEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(scratch_value & 0xff) * 0x180 + (uint32_t)(uint16_t)next_task[7]] != (CodePointer *)0x0
          ) {
-        (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr17[7]])
-                  (uintPtr17,arg);
+        (*(CodePointer *)(&globalData_00a96ae0)[(scratch_value & 0xff) * 0x180 + (uint32_t)(uint16_t)next_task[7]])
+                  (next_task,field_name);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uintPtr17 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uintPtr17 != (uint32_t *)0x0);
+      next_task = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (next_task != (uint32_t *)0x0);
   }
   return;
 

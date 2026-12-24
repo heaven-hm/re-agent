@@ -1,0 +1,148 @@
+{
+ "cases": [
+  {
+   "case_id": "test_function_matches_retail_x86[script/ParamBool8_Copy-1]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12734464,
+      "bytes": "5aaaaaaaaa"
+     },
+     {
+      "addr": 12734720,
+      "bytes": "0052c200"
+     },
+     {
+      "addr": 12734976,
+      "bytes": "5a111111"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d5e891341a24cba847f928c71f63959fd4de1615afacf4507cdfc84f7d1b66b7",
+   "inputs": {
+    "args": [
+     12734464,
+     12734720
+    ],
+    "mem": [
+     {
+      "addr": 12734464,
+      "bytes": "5aaaaaaaaa"
+     },
+     {
+      "addr": 12734720,
+      "bytes": "0052c200"
+     },
+     {
+      "addr": 12734976,
+      "bytes": "11111111"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamBool8_Copy:0",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamBool8_Copy-1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_function_matches_retail_x86[script/ParamBool8_Copy-2]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12734464,
+      "bytes": "5aaaaaaaaa"
+     },
+     {
+      "addr": 12734720,
+      "bytes": "0052c200"
+     },
+     {
+      "addr": 12734976,
+      "bytes": "5a111111"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d5e891341a24cba847f928c71f63959fd4de1615afacf4507cdfc84f7d1b66b7",
+   "inputs": {
+    "args": [
+     12734464,
+     12734720
+    ],
+    "mem": [
+     {
+      "addr": 12734464,
+      "bytes": "5aaaaaaaaa"
+     },
+     {
+      "addr": 12734720,
+      "bytes": "0052c200"
+     },
+     {
+      "addr": 12734976,
+      "bytes": "11111111"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamBool8_Copy:1",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/ParamBool8_Copy-2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "30a894c1e13d0568394103ec35d7835f18292ff41afedcb738d96da41d59eb0d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T00:26:44Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@10e1ba932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5178720,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "script",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void ParamBool8_Copy(char * field, char ** dst)",
+  "source": "src/script/ParamBool8_Copy.c",
+  "symbol": "ParamBool8_Copy"
+ }
+}

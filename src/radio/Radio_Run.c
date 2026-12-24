@@ -17,68 +17,68 @@
 
 void Radio_Run(Radio * radio)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(radio));
-  char charValue1;
-  int32_t * ptrVal2;
-  char expr;
+  int32_t radio_object = (int32_t)igi_guest_addr((const void *)(radio));
+  char was_playing;
+  int32_t * sound_ref;
+  char has_expression;
   uint32_t type;
-  uint32_t random;
-  int32_t intValue6;
-  int32_t intValue7;
-  long double floatValue8;
-  uint8_t stackUint_8;
+  uint32_t random_seed;
+  int32_t sound_selection;
+  int32_t replay_frames;
+  long double expression_value;
+  uint8_t rounded_volume;
 
-  charValue1 = *(char *)(result + 0x240);
+  was_playing = *(char *)(radio_object + 0x240);
   type = ExplodeObject_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(result);
-  if (*(char *)(result + 400) == '\0') {
-    expr = VarString_HasExpr((VarString *)(uintptr_t)(result + 0x244));
-    if (expr != '\0') {
-      floatValue8 = (long double)VarString_EvalReal((VarString *)(uintptr_t)(result + 0x244), (Task *)(uintptr_t)(result));
-      stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue8);
-      *(uint8_t *)(result + 0x240) = stackUint_8;
+  (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(radio_object);
+  if (*(char *)(radio_object + 400) == '\0') {
+    has_expression = VarString_HasExpr((VarString *)(uintptr_t)(radio_object + 0x244));
+    if (has_expression != '\0') {
+      expression_value = (long double)VarString_EvalReal((VarString *)(uintptr_t)(radio_object + 0x244), (Task *)(uintptr_t)(radio_object));
+      rounded_volume = (uint8_t)(int64_t)ROUND(expression_value);
+      *(uint8_t *)(radio_object + 0x240) = rounded_volume;
     }
   }
   else {
-    *(uint8_t *)(result + 0x240) = 0;
+    *(uint8_t *)(radio_object + 0x240) = 0;
   }
-  ptrVal2 = *(int32_t **)(result + 0x238);
-  if (*(char *)(result + 0x240) == '\0') {
-    if (ptrVal2 != (int32_t *)0x0) {
-      if (*ptrVal2 != 0) {
-        Sound_Stop(*ptrVal2);
+  sound_ref = *(int32_t **)(radio_object + 0x238);
+  if (*(char *)(radio_object + 0x240) == '\0') {
+    if (sound_ref != (int32_t *)0x0) {
+      if (*sound_ref != 0) {
+        Sound_Stop(*sound_ref);
       }
-      TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(result + 0x238)));
-      *(uint32_t *)(result + 0x238) = 0;
+      TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(radio_object + 0x238)));
+      *(uint32_t *)(radio_object + 0x238) = 0;
     }
-    if ((charValue1 != '\0') && (intValue6 = Sound_Play(result,result + 0x2d4), intValue6 != 0)) {
-      Sound_SetPos((Task *)(uintptr_t)(intValue6), (Vec3d *)(uintptr_t)(result + 0x20));
+    if ((was_playing != '\0') && (sound_selection = Sound_Play(radio_object,radio_object + 0x2d4), sound_selection != 0)) {
+      Sound_SetPos((Task *)(uintptr_t)(sound_selection), (Vec3d *)(uintptr_t)(radio_object + 0x20));
     }
   }
   else {
-    if (ptrVal2 != (int32_t *)0x0) {
-      if (*ptrVal2 != 0) {
+    if (sound_ref != (int32_t *)0x0) {
+      if (*sound_ref != 0) {
         return;
       }
-      if (ptrVal2 != (int32_t *)0x0) {
-        TaskRef_Remove((Task **)(uintptr_t)(ptrVal2));
-        *(uint32_t *)(result + 0x238) = 0;
+      if (sound_ref != (int32_t *)0x0) {
+        TaskRef_Remove((Task **)(uintptr_t)(sound_ref));
+        *(uint32_t *)(radio_object + 0x238) = 0;
       }
     }
-    if (*(int32_t *)(result + 0x23c) != 0) {
-      *(int32_t *)(result + 0x23c) = *(int32_t *)(result + 0x23c) + -1;
+    if (*(int32_t *)(radio_object + 0x23c) != 0) {
+      *(int32_t *)(radio_object + 0x23c) = *(int32_t *)(radio_object + 0x23c) + -1;
       return;
     }
-    random = Game_GetRandom();
-    intValue6 = Random_Int(random);
-    intValue6 = Sound_Play(result,intValue6 * 0x10 + 0x294 + result);
-    random = Game_GetRandom();
-    intValue7 = Random_Int(random);
-    *(int32_t *)(result + 0x23c) = intValue7 + 0x96;
-    if (intValue6 != 0) {
-      random = TaskRef_Add((Task *)(uintptr_t)(intValue6));
-      *(uint32_t *)(result + 0x238) = random;
-      Sound_SetPos((Task *)(uintptr_t)(intValue6), (Vec3d *)(uintptr_t)(result + 0x20));
+    random_seed = Game_GetRandom();
+    sound_selection = Random_Int(random_seed);
+    sound_selection = Sound_Play(radio_object,sound_selection * 0x10 + 0x294 + radio_object);
+    random_seed = Game_GetRandom();
+    replay_frames = Random_Int(random_seed);
+    *(int32_t *)(radio_object + 0x23c) = replay_frames + 0x96;
+    if (sound_selection != 0) {
+      random_seed = TaskRef_Add((Task *)(uintptr_t)(sound_selection));
+      *(uint32_t *)(radio_object + 0x238) = random_seed;
+      Sound_SetPos((Task *)(uintptr_t)(sound_selection), (Vec3d *)(uintptr_t)(radio_object + 0x20));
       return;
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : Iff_FindForm
  * Module    : iff
- * Signature : IffNode * Iff_FindForm(IffNode * iffNode, int intValue)
+ * Signature : IffNode * Iff_FindForm(IffNode * iffNode, int wanted_type)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "iff.h"
 
-IffNode * Iff_FindForm(IffNode * iffNode, int intValue)
+IffNode * Iff_FindForm(IffNode * iffNode, int wanted_type)
 {
-  uint32_t * num = (uint32_t *)igi_ptr((uintptr_t)(iffNode));
-  int32_t type = (int32_t)(intValue);
-  uint32_t * uintPtr1;
+  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(iffNode));
+  int32_t form_type = (int32_t)(wanted_type);
+  uint32_t * found_form;
 
   do {
-    if (num == (uint32_t *)0x0) {
+    if (node == (uint32_t *)0x0) {
       return (IffNode *)((uint32_t *)0x0);
     }
-    if (num[4] == 0x464f524d) {
-      if (num[5] == type) {
-        return (IffNode *)(num);
+    if (node[4] == 0x464f524d) {
+      if (node[5] == form_type) {
+        return (IffNode *)(node);
       }
-      if ((num[2] != 0) &&
-         (uintPtr1 = (uint32_t *)((uint32_t * (*)())Iff_FindForm)(num[2],type), uintPtr1 != (uint32_t *)0x0)) {
-        return (IffNode *)(uintPtr1);
+      if ((node[2] != 0) &&
+         (found_form = (uint32_t *)((uint32_t * (*)())Iff_FindForm)(node[2],form_type), found_form != (uint32_t *)0x0)) {
+        return (IffNode *)(found_form);
       }
     }
-    else if (num[5] == type) {
-      return (IffNode *)(num);
+    else if (node[5] == form_type) {
+      return (IffNode *)(node);
     }
-    num = ((uint32_t *)igi_ptr((uintptr_t)(*num)));
+    node = ((uint32_t *)igi_ptr((uintptr_t)(*node)));
   } while( true );
 
 }
