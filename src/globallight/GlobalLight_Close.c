@@ -17,13 +17,12 @@
 
 void GlobalLight_Close(void)
 {
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
+  rt_native_method_enter(0x00528420u, "GlobalLight_Close", 0u);
 
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a83f44));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a84088));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a84374) & 0xFFFFULL)))));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a8408c) & 0xFFFFULL)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a83f44)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a84088)))));
+  TaskType_Free(globalData_00a84374);
+  TaskType_Free(globalData_00a8408c);
   return;
 
 }
