@@ -9408,6 +9408,46 @@
    "test_node": "tests/native/test_Lexer_IsNumber.py (10 cases: digits, letters, $4, 0x1f, aX, ax, aQ, $f/$g/$F/$G, ':' and '/')",
    "test_result": "2 of 2 mutants killed, each reconfigured and rebuilt so the bridge wrote its dispatch table from the mutated body, and each verified on disk afterwards: digit-range-widen: KILLED (test_rc=1, DIFFERENT=1, KeyError=0, dispatch_rows=9, rejected=False, mutation_survived_on_disk=True); hex-X-guard: KILLED (test_rc=1, DIFFERENT=1, KeyError=0, dispatch_rows=9, rejected=False, mutation_survived_on_disk=True)"
   },
+  "Lexer_Line": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the lexer pointer and a non-zero line value at lexer+0xc; the body returns line+1.",
+   "limitations": [
+    "Single non-zero line value."
+   ],
+   "notes": "",
+   "observables": [
+    "return value",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Lexer_Line.py::test_Lexer_Line_lexer_line_fixture",
+   "test_result": ""
+  },
+  "Lexer_TextLine": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the lexer pointer and a non-zero line value at lexer+0xc; the body returns that line.",
+   "limitations": [
+    "Single non-zero line value."
+   ],
+   "notes": "",
+   "observables": [
+    "return value",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Lexer_TextLine.py::test_Lexer_TextLine_lexer_textline_fixture",
+   "test_result": ""
+  },
   "LightObj_Pop": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_LightObj_Pop.py seeds the light stack cursor 0x00B03F90 and limit 0x00B03DF0 with three pairs (equal, cursor above limit, both zero) and asserts the cursor decrements and the limit decrements only when the two were equal.",
@@ -10905,6 +10945,46 @@
    "test_node": "tests/native/test_ModelLod_Find.py::test_ModelLod_Find_first_node",
    "test_result": "passed at b44274d10: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
+  "ModelLod_GetTexAnimFrames": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a GuestModelLod, its GuestMesh, and a non-zero animation index; the body reads the animation frame at index 2.",
+   "limitations": [
+    "Single non-zero animation index."
+   ],
+   "notes": "",
+   "observables": [
+    "return value",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ModelLod_GetTexAnimFrames.py::test_ModelLod_GetTexAnimFrames_modellod_gettexanimframes_fixture",
+   "test_result": ""
+  },
+  "ModelLod_SetTexAnimFrame": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a GuestModelLod and mesh with a non-zero animation index; the body writes the frame at index 2+1 dword offset.",
+   "limitations": [
+    "Single non-zero animation index."
+   ],
+   "notes": "",
+   "observables": [
+    "animation table dword at index 2",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ModelLod_SetTexAnimFrame.py::test_ModelLod_SetTexAnimFrame_modellod_settexanimframe_fixture",
+   "test_result": ""
+  },
   "ModelViewBox_Activate": {
    "accepted": true,
    "fixture_provenance": "Retail sets the activation byte at object+0x54 (Activate) or clears it (Deactivate) and builds the task name with Task_GetName plus the isOn script text with Game_DataSymbolLoad on a 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40). The fixture seeds a zeroed ModelViewBox and the task type name Task_GetName reads, and compares both the activating and the already-set path through Harness.check against the Unicorn oracle; the recorded golden vector holds the same cases.",
@@ -11247,6 +11327,66 @@
    "test_node": "tests/native/test_Origo_Shutdown.py::test_Origo_Shutdown",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "Param32_Copy": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a source dword, a destination pointer slot, and a non-zero destination value; the body copies one dword through the pointer.",
+   "limitations": [
+    "Only one non-zero copy is swept."
+   ],
+   "notes": "",
+   "observables": [
+    "destination dword at OUT",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Param32_Copy.py::test_Param32_Copy_param32_copy_fixture",
+   "test_result": ""
+  },
+  "Param32_Paste": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a source pointer slot and a non-zero destination dword; the body pastes one dword through the source pointer.",
+   "limitations": [
+    "Only one non-zero paste is swept."
+   ],
+   "notes": "",
+   "observables": [
+    "destination dword at OUT",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Param32_Paste.py::test_Param32_Paste_param32_paste_fixture",
+   "test_result": ""
+  },
+  "ParamBool8_Copy": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a non-zero byte source, a destination pointer slot, and a zero destination buffer; the body copies one byte through the pointer.",
+   "limitations": [
+    "Only one non-zero byte copy is swept."
+   ],
+   "notes": "",
+   "observables": [
+    "destination dword at OUT",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ParamBool8_Copy.py::test_ParamBool8_Copy_parambool8_copy_fixture",
+   "test_result": ""
+  },
   "ParamBool8_Format": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_ParamBool8_Format.py seeds a byte value at 0x00B00000 (0x00, 0x01, 0x7F, 0x80, 0xFF), ParamText at 0x00B01000 and symbol name at 0x00B02000, including empty and short names.",
@@ -11267,6 +11407,26 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ParamBool8_Format.py::test_ParamBool8_Format_boundary_bytes",
    "test_result": "passed at 7bf8ede81: 7 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
+  "ParamBool8_Paste": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a source pointer slot and a zero destination byte; the body pastes one byte through the source pointer.",
+   "limitations": [
+    "Only one non-zero byte paste is swept."
+   ],
+   "notes": "",
+   "observables": [
+    "destination byte at DST",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ParamBool8_Paste.py::test_ParamBool8_Paste_parambool8_paste_fixture",
+   "test_result": ""
   },
   "ParamEnum_Free": {
    "accepted": true,
@@ -11384,6 +11544,26 @@
    "test_node": "tests/native/test_ParamExpression_Parse.py::test_ParamExpression_Parse_passes_the_string_and_length_to_the_argument_parser",
    "test_result": ""
   },
+  "ParamInt16_Copy": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a non-zero 16-bit source, a destination pointer slot, and a non-zero destination buffer; the body copies one 16-bit value through the pointer.",
+   "limitations": [
+    "Only one non-zero copy is swept."
+   ],
+   "notes": "",
+   "observables": [
+    "destination dword at OUT",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ParamInt16_Copy.py::test_ParamInt16_Copy_paramint16_copy_fixture",
+   "test_result": ""
+  },
   "ParamInt16_Format": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_ParamInt16_Format.py seeds a word value at 0x00B00000 (0x0000, 0x0001, 0x7FFF, 0x8000, 0xFFFF), ParamText at 0x00B01000 and symbol name at 0x00B02000.",
@@ -11404,6 +11584,26 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ParamInt16_Format.py::test_ParamInt16_Format_boundary_words",
    "test_result": "passed at 7bf8ede81: 8 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
+  "ParamInt16_Paste": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a source pointer slot and a non-zero destination dword; the body pastes one 16-bit value through the source pointer.",
+   "limitations": [
+    "Only one non-zero paste is swept."
+   ],
+   "notes": "",
+   "observables": [
+    "destination dword at DST",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ParamInt16_Paste.py::test_ParamInt16_Paste_paramint16_paste_fixture",
+   "test_result": ""
   },
   "ParamInt32_Format": {
    "accepted": true,
@@ -17112,6 +17312,26 @@
    "source_inspected": true,
    "test_node": "tests/native/test_VarString_Free.py::test_VarString_Free_clears_an_empty_string",
    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation."
+  },
+  "VarString_HasExpr": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a VarString with non-null text, non-null expanded string, and a non-null expression so the body takes the true branch.",
+   "limitations": [
+    "Only the true branch with populated fields is swept."
+   ],
+   "notes": "",
+   "observables": [
+    "return value",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_VarString_HasExpr.py::test_VarString_HasExpr_varstring_hasexpr_fixture",
+   "test_result": ""
   },
   "Vec2_Normalize": {
    "accepted": true,
