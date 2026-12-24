@@ -684,3 +684,4 @@ BoneObj_SetFrameRate	0x004D2D30	cdecl	c3 at 0x004D2D40 -- `ret` with no immediat
 SkyDome_Init	0x0052D360	cdecl	c3 at 0x0052D36B -- plain `ret`, caller pops
 ParamEnum_Init	0x004F1CD0	cdecl	c3 at 0x004F1CE2 -- plain `ret`, caller pops
 LocalDevice_Register	0x005098B0	cdecl	c3 at 0x005098C2 -- plain `ret`, caller pops
+Vec3_RayPlane	0x004B2C70	cdecl	c3 at 0x004B2CF8 -- `ret` with no immediate, cdecl
