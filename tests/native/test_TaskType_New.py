@@ -39,17 +39,20 @@ def test_TaskType_New(h) -> None:
         (0, 2, 0),
         (0, GARBAGE_HIGH | BUILTIN_PARENT, 0),
         (0, GARBAGE_HIGH | 2, 0),
+        (1, 2, 0),
     )
     for used_entries, parent, pool_count in cases:
         parent_index = parent & 0xFFFF
-        mem = {ENTRY_TABLE: b"".join(_entry(1 if i < used_entries else 0, 0x20000000) for i in range(8))}
+        mem = {ENTRY_TABLE: b"".join(_entry(1 if i < used_entries else 0, 0x20000000) for i in range(8)),
+               HANDLER_TABLE: b"\xA5" * (4 * HANDLER_STRIDE * 4)}
         if parent_index != BUILTIN_PARENT:
             mem[ENTRY_TABLE + parent_index * ENTRY_STRIDE + 0x2C] = struct.pack("<I", 0x20000000)
         res = h.check(
             "TaskType_New",
             [NAME_INDEX, SIZE, parent, pool_count],
             mem=mem,
-            watch={ENTRY_TABLE: 8 * ENTRY_STRIDE},
+            watch={ENTRY_TABLE: 8 * ENTRY_STRIDE,
+                   HANDLER_TABLE: 4 * HANDLER_STRIDE * 4},
         )
         assert (res.eax & 0xFFFF) == used_entries, (
             f"used={used_entries} parent={parent:#x}: eax={res.eax:#x}"
