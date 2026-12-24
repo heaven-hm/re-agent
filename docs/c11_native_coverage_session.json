@@ -42,10 +42,8 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 1713,
-  "measured_head": "5a7d3e40a",
-  "measured_at": "2026-12-23",
-  "binary_sha256": "2cbcdea9f15b5a8fec8e574869136368ea4985c394bcadf0523154957f85595c",
-  "source": "build/gen/src_dispatch.c at 5a7d3e40a, from-scratch build of the live strict gate run; the session above measured 1710 at 4c50cfcc7, and three natives activated since"
+  "active": 1727,
+  "measured_head": "a0e99b637",
+  "note": "re-measured after the body-extra-out batch 1 activated 14 natives (g_src_active_total at that head)"
  }
 }
