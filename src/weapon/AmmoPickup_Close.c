@@ -17,11 +17,11 @@
 
 void AmmoPickup_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x0046DB10u, "AmmoPickup_Close", 0u);
 
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005be304));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_005be304)))));
   TaskEvent_Free(globalData_0053fe28);
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be300) & 0xFFFFULL)))));
+  TaskType_Free(globalData_005be300);
   return;
 
 }
