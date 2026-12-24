@@ -727,3 +727,4 @@ Gun_Reset	0x004785F0	cdecl	c3 at 0x00478638 -- bare `ret`, the one gun pointer i
 GunShot_AddBullet	0x0047B190	cdecl	c3 at 0x0047B25B -- `ret` with no immediate, cdecl
 BoneObj_InitAnimInst	0x004D4F60	cdecl	c3 at 0x004D504F -- `ret` with no immediate, cdecl
 Qvm_OpPushF	0x004BE9A0	cdecl	c3 at 0x004BE9C4 -- `ret` with no immediate, cdecl
+SoundSysMicrophone_Run	0x004EBCD0	cdecl	c3 (`ret`) at 004EBDA1 -- cdecl return with no immediate; the callee pops no arguments

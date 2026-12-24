@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "ffa6d5b986eb90b04ef8eb9d4ee61471afebeb84",
-  "branch": "swarm2700/indirect-call-batch12",
-  "describe": "ffa6d5b98 Activate SoundDefGroup_Run (batch 12)",
-  "base": "ccb9df2480a31a0bb9693455854efbc92734c50e",
-  "develop": "217f59722ac8ba49adf17cdf7c7fb430111c45db"
+  "head": "cf14be573b4a9f3794572016932c27d462b24672",
+  "branch": "swarm2700/indirect-call-batch13",
+  "describe": "cf14be573 Activate SoundSysMicrophone_Run",
+  "base": "e2d1b9f45c59c54f9eae388cdf9f93e1727849f0",
+  "develop": "7ad2e8bc4ad8f84f264fbc736893b1474d4be8b0"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2419,
-  "manifest_entries": 304,
-  "manifest_unique_names": 304,
-  "manifest_unique_addresses": 304,
+  "active_natives": 2441,
+  "manifest_entries": 311,
+  "manifest_unique_names": 311,
+  "manifest_unique_addresses": 311,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2421,
+  "native_test_files": 2436,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2579,
-  "test_modules_reaching_oracle": 2396
+  "test_modules_total": 2594,
+  "test_modules_reaching_oracle": 2411
  },
  "suite": null,
  "verified_manifest": {
@@ -3317,7 +3317,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_Mesh3D_GetVertex.py",
     "retail_oracle_test": "tests/native/test_Mesh3D_GetVertex.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -3328,7 +3328,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_Mesh3D_GetWorldVertex.py",
     "retail_oracle_test": "tests/native/test_Mesh3D_GetWorldVertex.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -3339,7 +3339,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_Line2_Intersect.py",
     "retail_oracle_test": "tests/native/test_Line2_Intersect.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -3350,7 +3350,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_Matrix_SetScale.py",
     "retail_oracle_test": "tests/native/test_Matrix_SetScale.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -3361,7 +3361,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_Qvm_PushFloat.py",
     "retail_oracle_test": "tests/native/test_Qvm_PushFloat.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -3372,12 +3372,89 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_Config_GetActivePlayerProfileIndex.py",
     "retail_oracle_test": "tests/native/test_Config_GetActivePlayerProfileIndex.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Particle2D_GetLight",
+    "addr": "0x004FD4E0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/fx/Particle2D_GetLight.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Particle2D_GetLight.py",
+    "retail_oracle_test": "tests/native/test_Particle2D_GetLight.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Water_TestPoints",
+    "addr": "0x00518E50",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/fx/Water_TestPoints.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Water_TestPoints.py",
+    "retail_oracle_test": "tests/native/test_Water_TestPoints.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "DiscardTerrain_CollQuery",
+    "addr": "0x0052BF00",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/discardterrain/DiscardTerrain_CollQuery.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_DiscardTerrain_CollQuery.py",
+    "retail_oracle_test": "tests/native/test_DiscardTerrain_CollQuery.py",
     "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Anim_SetSpeed",
+    "addr": "0x004D6580",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/anim/Anim_SetSpeed.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Anim_SetSpeed.py",
+    "retail_oracle_test": "tests/native/test_Anim_SetSpeed.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "GunShot_AddBullet",
+    "addr": "0x0047B190",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/weapon/GunShot_AddBullet.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_GunShot_AddBullet.py",
+    "retail_oracle_test": "tests/native/test_GunShot_AddBullet.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "BoneObj_InitAnimInst",
+    "addr": "0x004D4F60",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/anim/BoneObj_InitAnimInst.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_BoneObj_InitAnimInst.py",
+    "retail_oracle_test": "tests/native/test_BoneObj_InitAnimInst.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Qvm_OpPushF",
+    "addr": "0x004BE9A0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/qtask/Qvm_OpPushF.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Qvm_OpPushF.py",
+    "retail_oracle_test": "tests/native/test_Qvm_OpPushF.py",
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 304,
-  "with_dedicated_file": 300,
+  "with_retail_oracle_test": 311,
+  "with_dedicated_file": 307,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -3682,7 +3759,14 @@
    "Line2_Intersect",
    "Matrix_SetScale",
    "Qvm_PushFloat",
-   "Config_GetActivePlayerProfileIndex"
+   "Config_GetActivePlayerProfileIndex",
+   "Particle2D_GetLight",
+   "Water_TestPoints",
+   "DiscardTerrain_CollQuery",
+   "Anim_SetSpeed",
+   "GunShot_AddBullet",
+   "BoneObj_InitAnimInst",
+   "Qvm_OpPushF"
   ]
  },
  "targets": {
@@ -13621,9 +13705,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2419,
+  "active_natives": 2441,
   "with_passing_retail_comparison": 1,
-  "without_passing_retail_comparison": 2418,
+  "without_passing_retail_comparison": 2440,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -13653,6 +13737,7 @@
    "AIDetection_GetEvent0",
    "AIDetection_GetEvent1",
    "AIDetection_GetEvent2",
+   "AIDetection_Init",
    "AIDetection_Remove",
    "AIDetection_Shutdown",
    "AIDetector_RemoveSlot",
@@ -13789,6 +13874,7 @@
    "Anim_GetLengthTicks",
    "Anim_GetPosKey",
    "Anim_GetPosKeyCount",
+   "Anim_SetSpeed",
    "AppContext_Close",
    "AppContext_GetCmdLine",
    "AppContext_GetCompileScripts",
@@ -13848,6 +13934,7 @@
    "AsciiBox_Shutdown",
    "Asm_AddArgCountFixup",
    "Asm_AddLabelRef",
+   "Asm_FindLabel",
    "Asm_NextToken",
    "BackgroundFX_Create",
    "BackgroundFX_DrawShape",
@@ -13867,6 +13954,7 @@
    "BinocularOverlay_Delete",
    "BinocularOverlay_DrawHandler",
    "BinocularOverlay_SetDir",
+   "BinocularOverlay_SetPos",
    "Binocular_Close",
    "Binocular_StopSound",
    "BitStream_WriteBit",
@@ -13900,6 +13988,7 @@
    "BoneObj_GetEvents",
    "BoneObj_GetRoot",
    "BoneObj_Init",
+   "BoneObj_InitAnimInst",
    "BoneObj_InitFade",
    "BoneObj_NewAnimSource",
    "BoneObj_ParentOrientationCB",
@@ -14073,6 +14162,7 @@
    "Config_AddDisplayMode",
    "Config_GetAction",
    "Config_GetActionCount",
+   "Config_GetActivePlayerProfileIndex",
    "Config_GetDefaultKeys",
    "Config_GetDifficultyName",
    "Config_GetGraphicOptions",
@@ -14542,6 +14632,7 @@
    "GunPickup_GetEvent",
    "GunPickup_GetParams",
    "GunShotEffect_Close",
+   "GunShot_AddBullet",
    "GunShot_Close",
    "GunShot_GetEvent",
    "GunShot_Release",
@@ -14562,6 +14653,7 @@
    "Gun_GetType",
    "Gun_GetTypeHandler",
    "Gun_RemoveFromWorldHandler",
+   "Gun_Reset",
    "Gunx2_Close",
    "Gunx2_Destroy",
    "HandiCamFilter_Delete",
@@ -14691,10 +14783,13 @@
    "HumanTaskViewReset",
    "HumanViewCam",
    "HumanView_ApplyRot",
+   "HumanView_ClearAngles",
    "HumanView_ClearCamOverride",
    "HumanView_ClearWeaponAngles",
    "HumanView_Free",
+   "HumanView_GetEye",
    "HumanView_GetForward",
+   "HumanView_GetMatrix",
    "HumanView_JoinWorldHandler",
    "HumanView_LeaveWorldHandler",
    "HumanView_LockPitch",
@@ -14862,6 +14957,7 @@
    "Lightmap_GetDir",
    "Lightmap_UploadObject",
    "Lightmaps_Free",
+   "Line2_Intersect",
    "LineFilter_DrawPrim",
    "LineFilter_New",
    "LineFilter_SetLevel",
@@ -14908,6 +15004,7 @@
    "Main_ParseUSACB",
    "Main_ParseWinInputCB",
    "Main_ParseWindowCB",
+   "Matrix_SetScale",
    "Medipack_Close",
    "Mem_ClearMode",
    "Mem_Free",
@@ -15005,6 +15102,8 @@
    "Mesh3D_GetEvent3",
    "Mesh3D_GetEvent5",
    "Mesh3D_GetExcludeMethod",
+   "Mesh3D_GetVertex",
+   "Mesh3D_GetWorldVertex",
    "Mesh3D_SetLodScale",
    "Mesh3D_Shutdown",
    "MeshBatch_Add",
@@ -15195,6 +15294,7 @@
    "Particle2D_Delete",
    "Particle2D_GetCenter",
    "Particle2D_GetCollideEvent",
+   "Particle2D_GetLight",
    "Particle2D_Remove",
    "Particle2D_SetAutoDelete",
    "Particle2D_SetLevel",
@@ -15325,11 +15425,13 @@
    "Qvm_OpPush0",
    "Qvm_OpPush1",
    "Qvm_OpPushB",
+   "Qvm_OpPushF",
    "Qvm_OpPushM",
    "Qvm_OpPushS",
    "Qvm_OpPushW",
    "Qvm_Pop",
    "Qvm_PushAddress",
+   "Qvm_PushFloat",
    "Qvm_PushInt",
    "Qvm_PushSymbol",
    "Qvm_RestoreStack",
@@ -15474,6 +15576,7 @@
    "SectorObject_Delete",
    "SectorObject_GetType",
    "SectorObject_MatchLightmaps",
+   "SectorObject_SetMatrix",
    "SectorObject_SetModel",
    "SectorObject_Slot10",
    "SectorObject_Slot8",
@@ -15585,6 +15688,7 @@
    "SoundDefGroup_GetName",
    "SoundDefGroup_GetType",
    "SoundDefGroup_Info",
+   "SoundDefGroup_Run",
    "SoundDefGroup_SetPos",
    "SoundDefGroup_Shutdown",
    "SoundDefGroup_Stop",
@@ -15739,6 +15843,7 @@
    "SubLevel_Create",
    "SubLevel_GetParams",
    "SubLevel_Load",
+   "SubLevel_Run",
    "Switch_AddSymbols",
    "Switch_Close",
    "Switch_Destroy",
@@ -15990,6 +16095,7 @@
    "Water_PostDraw",
    "Water_PushLevel",
    "Water_SetTint",
+   "Water_TestPoints",
    "WeaponAmmoPickup",
    "WeaponConfigContainer_GetParams",
    "WeaponConfig_Clear",
@@ -17152,16 +17258,220 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/config/Config_GetActivePlayerProfileIndex.json",
+   "path": "tests/golden/ai/AIFunction_GetScriptIntegerValue.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "785a8ef93 x87 int-conversion: rewrite Config_GetActivePlayerProfileIndex onto the ScriptValue layout"
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
   },
   {
-   "path": "tests/native/test_Config_GetActivePlayerProfileIndex.py",
+   "path": "tests/golden/anim/SplinePath_CollectNodes.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "9dabedfcb Pointer-width batch 6: per-level guest translation in six guest-read/store-width bodies"
+  },
+  {
+   "path": "tests/golden/config/Config_GameOptionsInputGetBloodEnabled.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/golden/config/Config_GetNumberOfPlayerProfiles.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/golden/config/Config_GraphicOptionsGetDevice.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/golden/config/Config_GraphicOptionsGetTransparency.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/golden/config/Config_IsContentControlPasswordEnabled.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/golden/config/Config_PlayerGetActiveMission.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/golden/config/Config_SoundOptionsGetMusic.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/golden/config/Config_SoundOptionsGetReverseStereo.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/golden/config/Config_SoundOptionsGetSoundsEffects.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/golden/config/Config_SoundOptionsGetSpeech.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/golden/core/LevelFlow_LevelFailed.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/golden/human/HumanCamera_FindHuman.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "9dabedfcb Pointer-width batch 6: per-level guest translation in six guest-read/store-width bodies"
+  },
+  {
+   "path": "tests/golden/human/HumanCamera_NextHuman.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "9dabedfcb Pointer-width batch 6: per-level guest translation in six guest-read/store-width bodies"
+  },
+  {
+   "path": "tests/golden/human/HumanCamera_PrevHuman.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "9dabedfcb Pointer-width batch 6: per-level guest translation in six guest-read/store-width bodies"
+  },
+  {
+   "path": "tests/golden/render/Dirlight_Create.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "9dabedfcb Pointer-width batch 6: per-level guest translation in six guest-read/store-width bodies"
+  },
+  {
+   "path": "tests/golden/script/Parse_Keyword.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "9dabedfcb Pointer-width batch 6: per-level guest translation in six guest-read/store-width bodies"
+  },
+  {
+   "path": "tests/native/test_AIFunction_GetScriptIntegerValue.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "785a8ef93 x87 int-conversion: rewrite Config_GetActivePlayerProfileIndex onto the ScriptValue layout"
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/native/test_Config_GetNumberOfPlayerProfiles.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/native/test_Config_GraphicOptionsGetDevice.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/native/test_Config_GraphicOptionsGetTransparency.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/native/test_Config_IsContentControlPasswordEnabled.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/native/test_Config_PlayerGetActiveMission.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/native/test_Config_SoundOptionsGetMusic.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/native/test_Config_SoundOptionsGetReverseStereo.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/native/test_Config_SoundOptionsGetSoundsEffects.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/native/test_Config_SoundOptionsGetSpeech.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/native/test_Dirlight_Create.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "9dabedfcb Pointer-width batch 6: per-level guest translation in six guest-read/store-width bodies"
+  },
+  {
+   "path": "tests/native/test_HumanCamera_FindHuman.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "9dabedfcb Pointer-width batch 6: per-level guest translation in six guest-read/store-width bodies"
+  },
+  {
+   "path": "tests/native/test_HumanCamera_NextHuman.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "9dabedfcb Pointer-width batch 6: per-level guest translation in six guest-read/store-width bodies"
+  },
+  {
+   "path": "tests/native/test_HumanCamera_PrevHuman.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "9dabedfcb Pointer-width batch 6: per-level guest translation in six guest-read/store-width bodies"
+  },
+  {
+   "path": "tests/native/test_LevelFlow_LevelFailed.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "f6bc1ca8e x87 int conversion: the remaining twelve ScriptValue getters"
+  },
+  {
+   "path": "tests/native/test_Parse_Keyword.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "9dabedfcb Pointer-width batch 6: per-level guest translation in six guest-read/store-width bodies"
+  },
+  {
+   "path": "tests/native/test_SplinePath_CollectNodes.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "9dabedfcb Pointer-width batch 6: per-level guest translation in six guest-read/store-width bodies"
   }
  ]
 }
