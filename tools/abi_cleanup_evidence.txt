@@ -523,3 +523,27 @@ StatusScreen_Close	0x00487130	cdecl	c3 at 0x0048715C -- bare `ret`, the void(voi
 ComputerStartup_Close	0x00466E10	cdecl	c3 at 0x00466E37 -- bare `ret`, the void(void) body pops nothing; ComputerStartup_Close
 Water_Close	0x00519650	cdecl	c3 at 0x00519681 -- bare `ret`, the void(void) body pops nothing; Water_Close
 PolyList_Close	0x0049B260	cdecl	c3 at 0x0049B2C4 -- bare `ret`, the void(void) body pops nothing; PolyList_Close
+Anim_GetLengthTicks	0x004D7040	cdecl	c3 at 0x004D7065 -- `ret` with no immediate, cdecl
+BackgroundFX_Run	0x00419800	cdecl	c3 at 0x00419810 -- `ret` with no immediate, cdecl
+BandFilter_FillSolid	0x004A26C0	cdecl	c3 at 0x004A2715 -- `ret` with no immediate, cdecl
+BandFilter_FillStripes	0x004A2600	cdecl	c3 at 0x004A26BB -- `ret` with no immediate, cdecl
+BoneObj_UpdateAnimDirection	0x004D6550	cdecl	c3 at 0x004D656C -- `ret` with no immediate, cdecl
+ComputerMenu_Create	0x0046ABE0	cdecl	c3 at 0x0046AC26 -- `ret` with no immediate, cdecl
+CubeModifier_GetInfo	0x0052B630	cdecl	c3 at 0x0052B696 -- `ret` with no immediate, cdecl
+ExplodeMagicObj_Hit	0x0043C2B0	cdecl	c3 at 0x0043C2C7 -- `ret` with no immediate, cdecl
+GlobalLight_Create	0x005280E0	cdecl	c3 at 0x00528156 -- `ret` with no immediate, cdecl
+HumanPlayer_CheckDeath	0x00408420	cdecl	c3 at 0x0040845A -- `ret` with no immediate, cdecl
+HumanPlayer_UpdateBodyInput	0x004105C0	cdecl	c3 at 0x004106FB -- `ret` with no immediate, cdecl
+HumanPlayer_UpdateWeaponInput	0x00410700	cdecl	c3 at 0x0041083F -- `ret` with no immediate, cdecl
+Human_ApplyGravity	0x00463770	cdecl	c3 at 0x004637B0 -- `ret` with no immediate, cdecl
+Human_GetMatrix	0x00463140	cdecl	c3 at 0x00463147 -- `ret` with no immediate, cdecl
+LODSettings_Changed	0x004EDAA0	cdecl	c3 at 0x004EDB16 -- `ret` with no immediate, cdecl
+LevelFlow_GetTicksLeft	0x004894B0	cdecl	c3 at 0x004894DD -- `ret` with no immediate, cdecl
+Missile_SteerKeyboard	0x00428A00	cdecl	c3 at 0x00428A51 -- `ret` with no immediate, cdecl
+NodeGrid_GetSize	0x00453040	cdecl	c3 at 0x00453096 -- `ret` with no immediate, cdecl
+OffscreenBuffer_SetTarget	0x00498410	cdecl	c3 at 0x00498455 -- `ret` with no immediate, cdecl
+SoundSysMicrophone_GetPos	0x004EBDE0	cdecl	c3 at 0x004EBDE7 -- `ret` with no immediate, cdecl
+SoldierRPG_UpdateInput	0x00456CF0	cdecl	c3 at 0x00456E32 -- `ret` with no immediate, cdecl
+Viewport_GetRect	0x004E8200	cdecl	c3 at 0x004E8207 -- `ret` with no immediate, cdecl
+AIAction_MoveToEvent	0x0044D7D0	cdecl	c3 at 0x0044D85E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_MoveToEvent(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIEvent_GetPos	0x0044D850	cdecl	c3 at 0x0044D86E -- bare `ret`, the one Vec3d* argument is popped by the caller (void AIEvent_GetPos(Vec3d * vec3D))

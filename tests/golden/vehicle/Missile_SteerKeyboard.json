@@ -1,0 +1,99 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Missile_SteerKeyboard_converts_keyboard_bits_to_floats-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11536176,
+      "bytes": "000000000000803f00000000000080bf"
+     },
+     {
+      "addr": 12750122,
+      "bytes": "00"
+     },
+     {
+      "addr": 12750125,
+      "bytes": "80"
+     },
+     {
+      "addr": 12750127,
+      "bytes": "00"
+     },
+     {
+      "addr": 12750130,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b9ccf5fa9a7312f33c6a074c304d42290713346a294ad404731e68feeac3bcca",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 12750122,
+      "bytes": "00"
+     },
+     {
+      "addr": 12750125,
+      "bytes": "80"
+     },
+     {
+      "addr": 12750127,
+      "bytes": "00"
+     },
+     {
+      "addr": 12750130,
+      "bytes": "80"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Missile_SteerKeyboard:0",
+    "test_node": "tests/native/test_Missile_SteerKeyboard.py::test_Missile_SteerKeyboard_converts_keyboard_bits_to_floats"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "b12feb9acad8c11e2ccd0ec6c937406ba2a572bec9e95710f0230ad67dfddd63",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:06:02Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b6d015aa1157ef2d97d8b9947485a67501ca421cbdc8f19ce552462c4aa51379",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@29dff1958"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4360704,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "vehicle",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Missile_SteerKeyboard(Missile * missile)",
+  "source": "src/vehicle/Missile_SteerKeyboard.c",
+  "symbol": "Missile_SteerKeyboard"
+ }
+}
