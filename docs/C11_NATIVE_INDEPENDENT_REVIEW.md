@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 715 |
-| - oracle bucket | 715 |
+| VERIFIED (total) | 717 |
+| - oracle bucket | 717 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 715 |
+| VERIFIED | 717 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8656,6 +8656,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Mesh3D_GetBoneWorldVertex` @ `0x004D0930`
+
+- Source: `src/render/Mesh3D_GetBoneWorldVertex.c`
+- Test: `tests/native/test_Mesh3D_GetBoneWorldVertex.py::test_Mesh3D_GetBoneWorldVertex_clears_six_dwords`
+- Oracle provenance: The handler loads the out pointer from [esp+4], zeroes six dwords of it (offsets 0, 8, 0x10, 4, 0xc, 0x14) and returns with eax holding that pointer. 004d0930 mov eax, dword ptr [esp + 4]; 004d0934 xor ecx, ecx; 004d0936 mov dword ptr [eax], ecx; 004d0938 mov dword ptr [eax + 8], ecx; 004d093b mov dword ptr [eax + 0x10], ecx; 004d093e mov dword ptr [eax + 4], ecx; 004d0941 mov dword ptr [eax + 0xc], ecx; 004d0944 mov dword ptr [eax + 0x14], ecx; 004d0947 ret
+- Fixture provenance: tests/native/test_Mesh3D_GetBoneWorldVertex.py pre-fills a 0x18-byte out block at 0x00B13000 with 0xFF plus four guard bytes above it with 0xA5, calls with the block address, watches 0x1c bytes and asserts the six zeroed dwords, the untouched guard and eax (the bridge accepts the function because retail's eax is the out pointer, which the body now returns).
+- Observables compared: eax (the out pointer) versus retail, the 0x18 zeroed bytes and the four guard bytes above the block versus retail
+- Side effects: no calls; the only writes are the six dwords of the out block
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One out block is swept; the aliasing case is not exercised.
+- Notes: 
+
+### `QscGen_Init` @ `0x004BC920`
+
+- Source: `src/script/QscGen_Init.c`
+- Test: `tests/native/test_QscGen_Init.py::test_QscGen_Init_clears_the_six_generator_globals`
+- Oracle provenance: The handler clears the six script-generator globals 0x00A442C4, 0x00A442C0, 0x00A442B8, 0x00A442B4, 0x00A442BC and 0x00A442CC with a single zeroed register. 004bc920 xor eax, eax; 004bc922 mov dword ptr [0xa442c4], eax; 004bc927 mov dword ptr [0xa442c0], eax; 004bc92c mov dword ptr [0xa442b8], eax; 004bc931 mov dword ptr [0xa442b4], eax; 004bc936 mov dword ptr [0xa442bc], eax; 004bc93b mov dword ptr [0xa442cc], eax; 004bc940 ret
+- Fixture provenance: tests/native/test_QscGen_Init.py pre-fills the six globals with 0xFFFFFFFF, calls with no arguments, watches all six and asserts each is zero. Retail's straight-line clear has no branch, so a CFG gate cannot derive FAIL from it and the row in tools/gate_fail_differential_evidence.txt carries the differential evidence.
+- Observables compared: eax and ecx (zero) versus retail, the six cleared globals versus retail
+- Side effects: no calls; the only writes are the six globals
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: No caller reads the globals back in this fixture.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8758,7 +8782,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2118 retail-evidenced functions; only the entries
+1. Manually inspect the 2120 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
