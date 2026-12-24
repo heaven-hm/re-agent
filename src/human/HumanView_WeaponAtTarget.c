@@ -17,24 +17,15 @@
 
 char HumanView_WeaponAtTarget(HumanView * humanView)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(humanView));
-  float floatValue1;
-  float floatValue2;
-  uint16_t uintValue3;
+  rt_native_method_enter(0x004647D0u, "HumanView_WeaponAtTarget", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanView)));
+  uint32_t * view = (uint32_t *)igi_ptr((uintptr_t)humanView);
 
-  floatValue1 = *(float *)(vector + 0x1cc);
-  floatValue2 = *(float *)(vector + 0x1d0);
-  uintValue3 = (uint16_t)(floatValue1 < floatValue2) << 8 | (uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue2)) << 10 |
-          (uint16_t)(floatValue1 == floatValue2) << 0xe;
-  if ((floatValue1 == floatValue2) != 0) {
-    floatValue1 = *(float *)(vector + 0x1d8);
-    floatValue2 = *(float *)(vector + 0x1dc);
-    uintValue3 = (uint16_t)(floatValue1 < floatValue2) << 8 | (uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue2)) << 10 |
-            (uint16_t)(floatValue1 == floatValue2) << 0xe;
-    if ((floatValue1 == floatValue2) != 0) {
-      return (char)(((uint16_t)(((uint64_t)((char)(uintValue3 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL))));
-    }
+  if (!igi_x87_equal(igi_bits_float(view[0x1cc / 4]), igi_bits_float(view[0x1d0 / 4]))) {
+    return 0;
   }
-  return (char)(uintValue3);
+  if (!igi_x87_equal(igi_bits_float(view[0x1d8 / 4]), igi_bits_float(view[0x1dc / 4]))) {
+    return 0;
+  }
+  return 1;
 
 }
