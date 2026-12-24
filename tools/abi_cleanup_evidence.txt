@@ -631,3 +631,5 @@ LightmapInfo_Shutdown	0x00526860	cdecl	c3 at 0x005268D7 -- bare `ret`, the void(
 SoundDefGroup_Info	0x004EB620	cdecl	c3 (`ret`) at 004EB665 -- cdecl return with no immediate; the callee pops no arguments
 Joystick_Acquire	0x00509CC0	cdecl	c3 (`ret`) at 00509CE5 -- cdecl return with no immediate; the callee pops no arguments
 BoneObj_ReleaseBlendNodeData	0x004D36E0	cdecl	c3 (`ret`) at 004D370F -- cdecl return with no immediate; the callee pops no arguments
+Viewport_Shutdown	0x004E80D0	cdecl	c3 at 0x004E80F0 -- `ret` with no immediate, cdecl (void Viewport_Shutdown(void))
+HumanCamera_Close	0x00484CF0	cdecl	c3 at 0x00484D1F -- `ret` with no immediate, cdecl (void HumanCamera_Close(void))

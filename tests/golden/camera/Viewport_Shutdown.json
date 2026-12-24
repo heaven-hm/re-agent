@@ -1,0 +1,283 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Viewport_Shutdown-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5560716,
+      "bytes": "0000"
+     },
+     {
+      "addr": 10873956,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493124,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493125,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bf47d6c2e939f0921b0c63d3ae363dcd82bcc4629723296abd0b1ae76ae45899",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5560716,
+      "bytes": "0000"
+     },
+     {
+      "addr": 10873956,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493124,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493125,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Viewport_Shutdown:0",
+    "test_node": "tests/native/test_Viewport_Shutdown.py::test_Viewport_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Viewport_Shutdown-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5560716,
+      "bytes": "0100"
+     },
+     {
+      "addr": 10873956,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493172,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493173,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5973537dc23ac2b7f85f77e505013d8470e66024fefddd2406a8127a6493439c",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5560716,
+      "bytes": "0100"
+     },
+     {
+      "addr": 10873956,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493172,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493173,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Viewport_Shutdown:1",
+    "test_node": "tests/native/test_Viewport_Shutdown.py::test_Viewport_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Viewport_Shutdown-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5560716,
+      "bytes": "0900"
+     },
+     {
+      "addr": 10873956,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493556,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493557,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b87f0e2935daa1f35861cce850e85745e51d86872479dadbc6ba2dca59d4b823",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5560716,
+      "bytes": "0900"
+     },
+     {
+      "addr": 10873956,
+      "bytes": "01"
+     },
+     {
+      "addr": 11493556,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493557,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Viewport_Shutdown:2",
+    "test_node": "tests/native/test_Viewport_Shutdown.py::test_Viewport_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Viewport_Shutdown-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5560716,
+      "bytes": "1000"
+     },
+     {
+      "addr": 10873956,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493892,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493893,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7321521f01825705d6ba40ec6dc66bc30cffcbd5613c08646e30ab678c365d67",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5560716,
+      "bytes": "1000"
+     },
+     {
+      "addr": 10873956,
+      "bytes": "ff"
+     },
+     {
+      "addr": 11493892,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493893,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Viewport_Shutdown:3",
+    "test_node": "tests/native/test_Viewport_Shutdown.py::test_Viewport_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "d49ea236639967c7aa3e47653b3f7c961dd3cfb853888e42acae64d7393f8444",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T15:40:53Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "249d9a4cd2253dba727298578780210c36c85e882f416f0f7e68844a0895e756",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@cee2c2cfd"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5144784,
+  "arg_is_ptr": [],
+  "module": "camera",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Viewport_Shutdown(void)",
+  "source": "src/camera/Viewport_Shutdown.c",
+  "symbol": "Viewport_Shutdown"
+ }
+}
