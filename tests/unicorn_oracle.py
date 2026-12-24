@@ -9,8 +9,8 @@ from pathlib import Path
 from typing import Callable
 
 import pefile
-from unicorn import (UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_MEM_UNMAPPED, UC_MEM_FETCH_UNMAPPED,
-                     UC_MODE_32, Uc, UcError)
+from unicorn import (UC_ARCH_X86, UC_HOOK_BLOCK, UC_HOOK_CODE, UC_HOOK_MEM_UNMAPPED,
+                     UC_MEM_FETCH_UNMAPPED, UC_MODE_32, Uc, UcError)
 from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_EDI,
                                UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
                                UC_X86_REG_FPCW, UC_X86_REG_FPSW)
@@ -206,7 +206,8 @@ class UnicornOracle:
             ret_mask: int = 0xFFFFFFFF,
             fakes: dict[int, tuple[int, int, int]] | None = None,
             pages_out: dict[int, bytes] | None = None,
-            import_stubs: dict[int, ImportStub] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
+            import_stubs: dict[int, ImportStub] | None = None,
+            blocks_out: set[int] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
         """Run the retail function and return its result and post-call buffers.
 
         ``pages_out`` (optional) receives every page the oracle mapped around the
@@ -220,8 +221,12 @@ class UnicornOracle:
         ``IMPORT_STUBS`` table on globally for experiments). An import that is not
         in the selected table is not stubbed: the run faults as it always did and
         the result names the import that was missing.
+
+        ``blocks_out`` (optional) receives every basic-block address the retail
+        execution started, for measuring test coverage against the retail CFG.
         """
-        res = self._run_impl(addr, args, buffers, ret_mask, fakes, pages_out, import_stubs)
+        res = self._run_impl(addr, args, buffers, ret_mask, fakes, pages_out, import_stubs,
+                             blocks_out)
         try:
             from tests import coverage_registry
             coverage_registry.record_oracle_addr(addr, res[0].status, res[0].detail)
@@ -233,7 +238,8 @@ class UnicornOracle:
                   ret_mask: int = 0xFFFFFFFF,
                   fakes: dict[int, tuple[int, int, int]] | None = None,
                   pages_out: dict[int, bytes] | None = None,
-                  import_stubs: dict[int, ImportStub] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
+                  import_stubs: dict[int, ImportStub] | None = None,
+                  blocks_out: set[int] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
         """fakes: {callee_addr: (nargs, pop_bytes, return_value)}; each call is logged
         and skipped, mirroring igi1's FAKE command."""
         fakes = fakes or {}
@@ -359,6 +365,8 @@ class UnicornOracle:
         # Calls through the IAT jump to an address read from it; the value is an
         # unresolved thunk RVA string, so execution lands outside the image.
         uc.hook_add(UC_HOOK_CODE, on_code)
+        if blocks_out is not None:
+            uc.hook_add(UC_HOOK_BLOCK, lambda u, address, size, ud: blocks_out.add(address))
 
         # Same x87 entry state as the igi1 side (runtime/src/difftest.c calls
         # rt_fninit): the hardware reset control word 0x037F and a clear status
