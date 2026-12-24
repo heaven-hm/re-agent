@@ -381,3 +381,5 @@ StatusMessage_Activate	0x00485770	cdecl	c3 at 0x00485867 -- plain ret, caller cl
 Switch_AddSymbols	0x00445860	cdecl	c3 at 0x0044597C -- plain ret, caller cleans the 1 argument(s)
 ToggleBox_Activate	0x0041E5A0	cdecl	c3 at 0x0041E5F9 -- plain ret, caller cleans the 1 argument(s)
 Wire_Activate	0x0043F700	cdecl	c3 at 0x0043F77E -- plain ret, caller cleans the 1 argument(s)
+ModelViewBox_Activate	0x00422FC0	cdecl	c3 at 0x00422FFD -- plain ret, caller cleans the 1 argument(s)
+ModelViewBox_Deactivate	0x00423000	cdecl	c3 at 0x00423042 -- plain ret, caller cleans the 1 argument(s)

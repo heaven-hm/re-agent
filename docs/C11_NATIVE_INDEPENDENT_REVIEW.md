@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 448 |
-| - oracle bucket | 448 |
+| VERIFIED (total) | 450 |
+| - oracle bucket | 450 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 448 |
+| VERIFIED | 450 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -5452,6 +5452,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
 - Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
 
+### `ModelViewBox_Activate` @ `0x00422FC0`
+
+- Source: `src/modelviewbox/ModelViewBox_Activate.c`
+- Test: `tests/native/test_ModelViewBox_Activate.py::test_ModelViewBox_Activate_sets_flag`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00422FC0: mov eax, dword ptr [esp + 4]; sub esp, 0xc0; mov cl, byte ptr [eax + 0x54]; test cl, cl; jne 0x422ff7; mov byte ptr [eax + 0x54], 1; push eax; lea eax, [esp + 4]; push eax; call 0x4f1270; lea ecx, [esp + 8]; lea edx, [esp + 0x48]; push ecx; push 0x53b68c; push edx; call 0x4a53b3; add esp, 0x14; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x54 (Activate) or clears it (Deactivate) and builds the task name with Task_GetName plus the isOn script text with Game_DataSymbolLoad on a 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40). The fixture seeds a zeroed ModelViewBox and the task type name Task_GetName reads, and compares both the activating and the already-set path through Harness.check against the Unicorn oracle; the recorded golden vector holds the same cases.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 4 differential case(s) passing against the Unicorn retail oracle (2 per native: activating and already-set paths).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `ModelViewBox_Deactivate` @ `0x00423000`
+
+- Source: `src/modelviewbox/ModelViewBox_Deactivate.c`
+- Test: `tests/native/test_ModelViewBox_Deactivate.py::test_ModelViewBox_Deactivate_clears_flag`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00423000: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x54]; test al, al; je 0x42303b; lea eax, [esp + 4]; push esi; push eax; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53b68c; push edx; call 0x4a53b3; add esp, 0x14; mov byte ptr [esi + 0x54], 0; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x54 (Activate) or clears it (Deactivate) and builds the task name with Task_GetName plus the isOn script text with Game_DataSymbolLoad on a 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40). The fixture seeds a zeroed ModelViewBox and the task type name Task_GetName reads, and compares both the activating and the already-set path through Harness.check against the Unicorn oracle; the recorded golden vector holds the same cases.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 4 differential case(s) passing against the Unicorn retail oracle (2 per native: activating and already-set paths).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -5554,7 +5578,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1851 retail-evidenced functions; only the entries
+1. Manually inspect the 1853 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
