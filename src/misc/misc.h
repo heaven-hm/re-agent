@@ -14,7 +14,7 @@ extern "C" {
 #endif
 
 void Adpcm_Decode(const unsigned char * src, short * dst, int intValue, AdpcmState * adpcmState);
-uint32_t Adpcm_Init();
+uint32_t Adpcm_Init(uint16_t * state, uint16_t channels);
 void AeroPart_Init(AeroPart * aeroPart, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7);
 void Alias_Clear(void);
 void Alias_Remove(const char *name);

@@ -15216,6 +15216,29 @@
    "notes": "The decompiler extraOutVar was the high half of the word read from 0x540990; retail emits mov cx (16-bit) and TaskType_Free takes a uint16_t. The list walk reads only guest memory, so the pointer was rewritten as a guest address walk.",
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 bucket slice"
+  },
+  "Adpcm_Init": {
+   "reviewer": "Particle-1 (Capy narrow-stack-param lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "05cb65656",
+   "reviewed_at": "2026-12-24",
+   "test_node": "tests/native/test_Adpcm_Init.py::test_Adpcm_Init_clears_the_state_and_stores_the_channels_word",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The handler stores the 16-bit channels argument at state[0], zeroes state[1..4] and the byte at state+0xa, and leaves eax holding the state pointer. 00496420 mov eax, dword ptr [esp + 4]; 00496424 mov cx, word ptr [esp + 8]; 00496429 mov word ptr [eax], cx; 0049642c xor ecx, ecx; 0049642e mov word ptr [eax + 6], cx; 00496432 mov word ptr [eax + 2], cx; 00496436 mov word ptr [eax + 8], cx; 0049643a mov word ptr [eax + 4], cx; 0049643e mov byte ptr [eax + 0xa], cl; 00496441 ret",
+   "fixture_provenance": "tests/native/test_Adpcm_Init.py seeds 16 incrementing bytes at 0x00B12000 and runs four channels seeds (0x1234, 0x0000, 0xABCD and 0xFFFF1234 so the upper half of the argument slot is garbage). It watches the whole 0x10-byte state and asserts the stored word, the five zeroed fields and the untouched tail bytes. Retail 0x00496424 reads the argument with `mov cx, word ptr [esp + 8]`.",
+   "observables": [
+    "eax (the state pointer) versus retail",
+    "the channels word and the five cleared fields inside the 0x10-byte state versus retail"
+   ],
+   "side_effects": [
+    "no calls; the only writes are the six fields of the state block"
+   ],
+   "test_result": "4 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "Four channels seeds are swept; the state block is a synthetic 0x10-byte region."
+   ],
+   "notes": "",
+   "accepted": true
   }
  },
  "reviewed_at": "2026-12-23",
