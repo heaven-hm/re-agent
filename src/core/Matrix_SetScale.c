@@ -15,15 +15,21 @@
  */
 #include "core.h"
 
-void Matrix_SetScale(Matrix * matrix2, float floatValue, float floatValue2, float floatValue3)
+void Matrix_SetScale(Matrix * matrix2, uint32_t scale_x_bits, uint32_t scale_y_bits, uint32_t scale_z_bits)
 {
+  rt_native_method_enter(0x004B3C20u, "Matrix_SetScale", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(matrix2)), (uint64_t)(uint32_t)(scale_x_bits), (uint64_t)(uint32_t)(scale_y_bits), (uint64_t)(uint32_t)(scale_z_bits));
+  rt_native_method_enter(0x004B3C20u, "Matrix_SetScale", 4u,
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((matrix2))))),
+                         (uint64_t)(uint32_t)(scale_x_bits),
+                         (uint64_t)(uint32_t)(scale_y_bits),
+                         (uint64_t)(uint32_t)(scale_z_bits));
   uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(matrix2));
-  uint32_t scaleX = (uint32_t)(floatValue);
-  uint32_t scaleY = (uint32_t)(floatValue2);
-  uint32_t size = (uint32_t)(floatValue3);
-  matrix[4] = scaleY;
-  *matrix = scaleX;
-  matrix[8] = size;
+  /* Retail loads the X scale onto the x87 stack (`fld dword ptr [esp+8]`) and stores it with
+     `fstp dword ptr [eax]`; the Y and Z scales and the eight zeroed off-diagonal dwords are
+     plain integer moves. */
+  matrix[0] = igi_float_bits(igi_bits_float(scale_x_bits));
+  matrix[4] = scale_y_bits;
+  matrix[8] = scale_z_bits;
   matrix[1] = 0;
   matrix[2] = 0;
   matrix[3] = 0;
@@ -32,5 +38,4 @@ void Matrix_SetScale(Matrix * matrix2, float floatValue, float floatValue2, floa
   matrix[7] = 0;
   matrix[9] = 0;
   return;
-
 }

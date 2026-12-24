@@ -681,6 +681,8 @@ TerrainMesh_Init	0x0050FAC0	cdecl	call 0x004B0E70 at 0x0050FAC5 then jmp 0x00516
 TransContext_SetUnk5C	0x00497E60	cdecl	c3 at 0x00497E6B -- `ret` with no immediate, cdecl (void TransContext_SetUnk5C(TransContext * ctx, uint32_t value_bits))
 LineFilter_SetLevel	0x004A4FF0	cdecl	c3 at 0x004A4FFB -- `ret` with no immediate, cdecl (void LineFilter_SetLevel(LineFilter * lineFilter, uint32_t level_bits))
 BoneObj_SetFrameRate	0x004D2D30	cdecl	c3 at 0x004D2D40 -- `ret` with no immediate, cdecl (void BoneObj_SetFrameRate(uint32_t rate_bits))
+Matrix_SetScale	0x004B3C20	cdecl	c3 at 0x004B3C4F -- `ret` with no immediate, cdecl (void Matrix_SetScale(Matrix * matrix2, uint32_t scale_x_bits, uint32_t scale_y_bits, uint32_t scale_z_bits))
+Qvm_PushFloat	0x004BDA30	cdecl	c3 at 0x004BDA59 -- `ret` with no immediate, cdecl (void Qvm_PushFloat(Qvm * qvm, uint32_t value_bits))
 SkyDome_Init	0x0052D360	cdecl	c3 at 0x0052D36B -- plain `ret`, caller pops
 ParamEnum_Init	0x004F1CD0	cdecl	c3 at 0x004F1CE2 -- plain `ret`, caller pops
 LocalDevice_Register	0x005098B0	cdecl	c3 at 0x005098C2 -- plain `ret`, caller pops
@@ -707,5 +709,4 @@ Dynamic_Run	0x004F0660	cdecl	c3 (`ret`) at 004F06D0 -- cdecl return with no imme
 Controller_Update	0x00507EC0	cdecl	c3 (`ret`) at 00507F0D -- cdecl return with no immediate; the callee pops no arguments
 Mesh3D_GetVertex	0x004D0970	cdecl	c3 at 0x004D09D2 -- `ret` with no immediate, cdecl
 Mesh3D_GetWorldVertex	0x004D0A50	cdecl	c3 at 0x004D0B24 -- `ret` with no immediate, cdecl
-Line2_Intersect	0x005251D0	cdecl	c3 at 0x00525202 -- `ret` with no immediate, cdecl
-Config_GetActivePlayerProfileIndex	0x00405010	cdecl	c3 at 0x00405046 -- `ret` with no immediate, cdecl (ScriptValue * Config_GetActivePlayerProfileIndex(ScriptValue * scriptValue))
+Line2_Intersect	0x005251D0	cdecl	c3 at 0x00525202 -- `ret` with no immediate, cdeclConfig_GetActivePlayerProfileIndex	0x00405010	cdecl	c3 at 0x00405046 -- `ret` with no immediate, cdecl (ScriptValue * Config_GetActivePlayerProfileIndex(ScriptValue * scriptValue))
