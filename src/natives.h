@@ -3030,7 +3030,7 @@ void Matrix_SetEuler(Matrix * matrix2, float floatValue, float floatValue2, floa
 void Matrix_SetRotX(Matrix * matrix2, float floatValue);
 void Matrix_SetRotY(Matrix * matrix2, float floatValue);
 void Matrix_SetRotZ(Matrix * matrix2, float floatValue);
-void Matrix_SetScale(Matrix * matrix2, float floatValue, float floatValue2, float floatValue3);
+void Matrix_SetScale(Matrix * matrix2, uint32_t scale_x_bits, uint32_t scale_y_bits, uint32_t scale_z_bits);
 void Matrix_SetYAxis(float * floatPtr, const Vec3f * dir);
 void Medipack_Close(void);
 void Medipack_Config(void * dataPtr, ConfigArg * configArg);
@@ -3868,7 +3868,7 @@ int Qvm_PopString(Qvm * qvm, char ** text, int * len, int intValue);
 int Qvm_PopSymbol(Qvm * qvm, ScriptSymbol ** scriptSymbolPtr);
 uint32_t Qvm_ProcessRigidObject();
 void Qvm_PushAddress(Qvm * qvm, int value);
-void Qvm_PushFloat(Qvm * qvm, float floatValue);
+void Qvm_PushFloat(Qvm * qvm, uint32_t value_bits);
 void Qvm_PushInt(Qvm * qvm, int value);
 void Qvm_PushString(Qvm * qvm, const char * text2, int intValue);
 void Qvm_PushSymbol(Qvm * qvm, ScriptSymbol * symbol);
