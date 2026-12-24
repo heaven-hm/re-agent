@@ -1215,6 +1215,7 @@ def main() -> int:
     funcs, _ = an.run(entry_seeds=sym_by_addr.keys())
     funcs = {e: f for e, f in funcs.items() if not f.bad}
     abi_model = abi_analysis.AbiModel(funcs, an)
+
     caller_reads_eax = build_caller_reads_eax_set(funcs, an)
     inferred_void_addrs: set[int] = set()
     reserved = load_reserved_addresses()
@@ -1625,6 +1626,22 @@ def main() -> int:
             callee_unsafe[name] = f"non-stack-abi:{r_stack}"
             continue
 
+    # A tail-call-exit row is evidence about one body: the symbol must be the
+    # function at that address, and a row no body consults is stale.
+    for tail_address, tail_row in sorted(abi_model.tail_call_exit_register.items()):
+        named = sym_by_addr.get(tail_address)
+        if named is None or named["name"] != tail_row["symbol"]:
+            raise SystemExit(
+                f"{tail_row['where']}: the row names symbol {tail_row['symbol']!r} but"
+                f" symbols/symbols.tsv has {(named or {}).get('name')!r} at 0x{tail_address:08X}"
+            )
+    stale_tail_rows = sorted(set(abi_model.tail_call_exit_register) - abi_model.tail_call_exit_used)
+    if stale_tail_rows:
+        raise SystemExit(
+            abi_analysis.TAIL_CALL_EXIT_REGISTER + ": the register no longer describes this tree:"
+            " no body was decided at a tail-call exit for "
+            + ", ".join(f"0x{a:08X}" for a in stale_tail_rows)
+        )
     def body_takes_func_ptr(body: str) -> str | None:
         return takes_function_pointer(body, set(parsed_by_name) | set(sym_by_name))
 
