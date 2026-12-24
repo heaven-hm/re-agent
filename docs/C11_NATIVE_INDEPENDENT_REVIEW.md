@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 702 |
-| - oracle bucket | 702 |
+| VERIFIED (total) | 703 |
+| - oracle bucket | 703 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 702 |
+| VERIFIED | 703 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8500,6 +8500,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The empty-stream early-exit branch is swept; literal-copy and back-reference paths are not exercised.
 - Notes: 
 
+### `AIGraph_Shutdown` @ `0x00509650`
+
+- Source: `src/ai/AIGraph_Shutdown.c`
+- Test: `tests/native/test_AIGraph_Shutdown.py::test_AIGraph_Shutdown_sweep`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00509650: NodeCriteria_Unregister over the 0x00A7B2D0/0x00A7B2D4/0x00A7B2D8 criteria bits, QTaskList_Free on the list pointer at 0x00A7B2CC, TaskEvent_Free on the byte at 0x0054E83E when it is not the 0xFF sentinel (`cmp al,0xff` at 0x00509684), and TaskType_Free with the 16-bit id at 0x0054E83C (`mov dx, word ptr [0x54e83c]` at 0x0050968C, so the register's upper half is stale, not an argument).
+- Fixture provenance: the fixture seeds a real Mem block behind the list pointer (mem_block + link_mem_blocks), a task-type table entry with used=1 and pooled=0 for the swept id and the event-table slot for the swept byte, then sweeps the type id through 0, 1, 0x7FFF and 0xFFFE and the event byte through the 0xFF sentinel, a live slot 0x05 and slot 0x00, comparing the entry, the event used byte, the two globals and the freed block against retail.
+- Observables compared: eax and the freed task-type entry used byte against retail, the event slot used byte: the 0xFF sentinel must skip TaskEvent_Free while a live slot is cleared, the Mem allocator list and the 0x00A7B2CC/0x0054E83E globals against retail
+- Side effects: N, o, d, e, C, r, i, t, e, r, i, a, _, U, n, r, e, g, i, s, t, e, r, ,,  , Q, T, a, s, k, L, i, s, t, _, F, r, e, e, ,,  , T, a, s, k, E, v, e, n, t, _, F, r, e, e,  , a, n, d,  , T, a, s, k, T, y, p, e, _, F, r, e, e,  , r, u, n,  , f, o, r,  , r, e, a, l,  , o, n,  , b, o, t, h,  , s, i, d, e, s, ;,  , t, h, e,  , f, i, x, t, u, r, e,  , s, e, e, d, s,  , t, h, e,  , s, t, a, t, e,  , e, a, c, h,  , o, f,  , t, h, e, m,  , r, e, a, d, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on every sweep case); a golden vector recorded from the same case rides with the activation.
+- Limitations: The 32 task-registry records at 0x0057D844 and the nine script slots at 0x0058A9F4 are seeded zero so the TaskRef_Remove and Script_Free branches are not exercised.; The shared callees run on both sides; this record verifies the caller's own arguments and branches, not the callees.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The body no longer carries the decompiler's uninitialised high half into the TaskType_Free argument, and the event byte is compared against its 0xFF sentinel instead of -1.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8602,7 +8614,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2105 retail-evidenced functions; only the entries
+1. Manually inspect the 2106 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
