@@ -357,3 +357,8 @@ HumanAI_GetEvent3Slot	0x00450CC0	cdecl	c3 at 0x00450CD8 -- `ret` with no immedia
 HumanAI_GetEventSlot	0x00450C80	cdecl	c3 at 0x00450C98 -- `ret` with no immediate, caller pops the arguments
 Human_GetEvent0	0x00460BF0	cdecl	c3 at 0x00460C08 -- `ret` with no immediate, caller pops the arguments
 Human_GetEvent1	0x00460C10	cdecl	c3 at 0x00460C28 -- `ret` with no immediate, caller pops the arguments
+Mesh3D_SetLodScale	0x004D0EE0	cdecl	c3 at 0x004D0EE9 -- `ret` with no immediate, so the caller pops the one argument slot; the declaration `void Mesh3D_SetLodScale(uint32_t scale_bits)` is cdecl
+Music_SetSfxVolume	0x00495F30	cdecl	c3 at 0x00495F39 -- `ret` with no immediate, so the caller pops the one argument slot; the declaration `void Music_SetSfxVolume(uint32_t volume_bits)` is cdecl
+ComputerMap_SetNoise	0x0046A080	cdecl	c3 at 0x0046A092 -- `ret` with no immediate, so the caller pops the three argument slots; the declaration `void ComputerMap_SetNoise(ComputerMap * computerMap, uint32_t noise_level_bits, int32_t noise_time)` is cdecl
+BoneObj_InitFade	0x004D5FD0	cdecl	c3 at 0x004D5FEF -- `ret` with no immediate, so the caller pops the three argument slots; the declaration `void BoneObj_InitFade(Fade * fade, uint32_t duration_bits, int32_t result_value)` is cdecl
+BandFilter_SetFont	0x004A28B0	cdecl	c3 at 0x004A28E0 -- `ret` with no immediate, so the caller pops the five argument slots; the declaration `void BandFilter_SetFont(const char * text, uint32_t value_a, uint32_t value_b, uint32_t count_value, uint32_t distance_value)` is cdecl
