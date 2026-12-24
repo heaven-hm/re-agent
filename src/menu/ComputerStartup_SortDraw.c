@@ -17,10 +17,11 @@
 
 void ComputerStartup_SortDraw(SortDraw * sortDraw)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(sortDraw));
-  if (((*(uint8_t *)(*(int32_t *)(data + 0xc) + 0x70) & 1) != 0) &&
-     ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_005bdc54]) != (CodePointer *)0x0)) {
-    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_005bdc54]))(*(int32_t *)(data + 0xc));
+  rt_native_method_enter(0x00466C60u, "ComputerStartup_SortDraw", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sortDraw)));
+  int32_t data = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sortDraw)))));
+  if (((*((uint8_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((data + 0xc)))) + 0x70)))) & 1) != 0) &&
+     (igi_guest_code_pointer(0x00a94e84u + ((globalData_005bdc54) * 4u)) != 0u)) {
+    { GuestCodePointer handler = igi_guest_code_pointer(0x00a94e84u + ((globalData_005bdc54) * 4u)); { uint32_t arguments[1] = { *((int32_t *)igi_ptr((uintptr_t)((data + 0xc)))) }; (void)igi_call_guest(handler, 1u, arguments); } }
   }
   return;
 

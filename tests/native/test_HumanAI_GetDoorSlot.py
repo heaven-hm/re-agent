@@ -15,3 +15,10 @@ def test_HumanAI_GetDoorSlot_returns_the_stored_slot(h) -> None:
         result = h.check("HumanAI_GetDoorSlot", mem={GLOBAL: bytes([slot])}, watch={GLOBAL: 1})
         assert result.eax == slot, f"eax must be the stored slot {slot}, got {result.eax}"
         assert h.emu.read(GLOBAL, 1) == bytes([slot]), "the slot must be left untouched"
+
+
+def test_HumanAI_GetDoorSlot_allocates_a_slot_when_the_byte_is_free(h) -> None:
+    result = h.check("HumanAI_GetDoorSlot", mem={GLOBAL: b"\xff"}, watch={GLOBAL: 1})
+    allocated = h.emu.read(GLOBAL, 1)
+    assert allocated != b"\xff", "retail allocates through TaskEvent_Alloc when the slot is 0xFF"
+    assert result.eax == allocated[0], "eax must be the freshly allocated slot"

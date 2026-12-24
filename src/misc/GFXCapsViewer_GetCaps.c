@@ -17,12 +17,13 @@
 
 void GFXCapsViewer_GetCaps(Task * task2, void ** dataPtr)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(task2));
+  rt_native_method_enter(0x005196F0u, "GFXCapsViewer_GetCaps", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   int32_t gFXCapsMethod;
 
   gFXCapsMethod = Display_GetGFXCapsMethod();
-  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[gFXCapsMethod]))(&globalData_00a81028);
+  { GuestCodePointer handler = igi_guest_code_pointer(0x00a94e84u + ((gFXCapsMethod) * 4u)); { uint32_t arguments[1] = { &globalData_00a81028 }; (void)igi_call_guest(handler, 1u, arguments); } }
   *out = &globalData_00a81028;
   return;
 
