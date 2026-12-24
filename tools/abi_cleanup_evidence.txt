@@ -727,3 +727,9 @@ Gun_Reset	0x004785F0	cdecl	c3 at 0x00478638 -- bare `ret`, the one gun pointer i
 GunShot_AddBullet	0x0047B190	cdecl	c3 at 0x0047B25B -- `ret` with no immediate, cdecl
 BoneObj_InitAnimInst	0x004D4F60	cdecl	c3 at 0x004D504F -- `ret` with no immediate, cdecl
 Qvm_OpPushF	0x004BE9A0	cdecl	c3 at 0x004BE9C4 -- `ret` with no immediate, cdecl
+Body_Reset	0x004EC660	cdecl	c3 at 0x004EC69C -- bare `ret`, the one body pointer is popped by the caller (void Body_Reset(Body * body))
+SoundDefSound_Reset	0x004E8780	cdecl	c3 at 0x004E883A -- bare `ret`, the one sound definition pointer is popped by the caller (void SoundDefSound_Reset(SoundDefSound * soundDefSound))
+SoundDefTriggerOnce_Reset	0x004E99D0	cdecl	c3 at 0x004E9A96 -- bare `ret`, the one sound definition pointer is popped by the caller (void SoundDefTriggerOnce_Reset(SoundDefTriggerOnce * soundDefTriggerOnce))
+Human_LockInput	0x004635B0	cdecl	c3 at 0x004635D9 -- bare `ret`, the one human pointer is popped by the caller (void Human_LockInput(Human * human2))
+StateMachine_Init	0x004EC190	cdecl	c3 at 0x004EC1DF -- bare `ret`, six argument dwords are popped by the caller (uint32_t StateMachine_Init(uint32_t * stateMachine, uint32_t input, int32_t states, int32_t state, uint32_t comboCount, uint32_t combos))
+HumanView_SetCamera	0x004658D0	cdecl	c3 at 0x00465901 -- bare `ret`, three pointer arguments are popped by the caller (void HumanView_SetCamera(HumanView * humanView, const double * pos, const Matrix * rot))
