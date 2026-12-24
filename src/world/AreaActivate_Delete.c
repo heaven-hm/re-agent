@@ -17,17 +17,18 @@
 
 void AreaActivate_Delete(AreaActivate * areaActivate)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(areaActivate));
+  rt_native_method_enter(0x00504970u, "AreaActivate_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(areaActivate)));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((areaActivate)))));
   int32_t deactivateEvent;
 
-  deactivateEvent = Task_GetId((Task *)(uintptr_t)(valueA));
+  deactivateEvent = Task_GetId(((Task *)igi_ptr((uintptr_t)((valueA)))));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(valueA + 0x1c)])(valueA);
+    { GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + ((deactivateEvent * 0x180 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((valueA + 0x1c))))) * 4u)); uint32_t arguments[1] = { valueA }; (void)igi_call_guest(handler, 1u, arguments); }
   }
-  if (*(int32_t *)(valueA + 0xb0) != 0) {
-    Mem_Free((void *)(uintptr_t)(*(int32_t *)(valueA + 0xb0)));
-    *(uint32_t *)(valueA + 0xb0) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((valueA + 0xb0)))) != 0) {
+    Mem_Free(((void *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((valueA + 0xb0)))))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0xb0)))) = 0;
   }
   return;
 

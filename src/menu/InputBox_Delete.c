@@ -17,18 +17,19 @@
 
 void InputBox_Delete(InputBox * inputBox)
 {
-  int32_t indexB = (int32_t)igi_guest_addr((const void *)(inputBox));
+  rt_native_method_enter(0x0041D330u, "InputBox_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(inputBox)));
+  int32_t indexB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((inputBox)))));
   int32_t deactivateEvent;
 
-  if (*(int32_t *)(indexB + 0x19c) != 0) {
-    Text_Free((Text *)(uintptr_t)(*(int32_t *)(indexB + 0x19c)));
-    *(uint32_t *)(indexB + 0x19c) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((indexB + 0x19c)))) != 0) {
+    Text_Free(((Text *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((indexB + 0x19c)))))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((indexB + 0x19c)))) = 0;
   }
-  VarString_Free((VarString *)(uintptr_t)(indexB + 0xa4));
-  VarString_Free((VarString *)(uintptr_t)(indexB + 0xf4));
-  VarString_Free((VarString *)(uintptr_t)(indexB + 0x144));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((indexB + 0xa4)))));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((indexB + 0xf4)))));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((indexB + 0x144)))));
   deactivateEvent = Level_GetDeactivateEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(indexB + 0x1c)])(indexB);
+  { GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + ((deactivateEvent * 0x180 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((indexB + 0x1c))))) * 4u)); uint32_t arguments[1] = { indexB }; (void)igi_call_guest(handler, 1u, arguments); }
   return;
 
 }
