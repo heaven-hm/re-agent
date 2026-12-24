@@ -22,8 +22,6 @@ void DiscardTerrain_GetInfo(DiscardTerrain * discardTerrain, ObjInfo * objInfo)
   uint32_t * obj_info = (uint32_t *)igi_ptr((uintptr_t)(objInfo));
   uint32_t lod_index;
   int32_t word_count;
-  uint32_t * source_word;
-  uint32_t * target_word;
 
   for (word_count = 0; word_count != 6; word_count = word_count + 1) {
     obj_info[word_count] = *((uint32_t *)igi_ptr((uintptr_t)((terrain_object + 0xf0 + word_count * 4))));
