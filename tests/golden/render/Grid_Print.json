@@ -1,0 +1,155 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Grid_Print_writes_glyphs_through_the_font_table_and_updates_the_row-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 33554452,
+      "bytes": "0800"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "20020002"
+     },
+     {
+      "addr": 33554460,
+      "bytes": "f0040002"
+     },
+     {
+      "addr": 33554976,
+      "bytes": "0000000000000000a004000270020002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554984,
+      "bytes": "a0040002"
+     },
+     {
+      "addr": 33554988,
+      "bytes": "70020002"
+     },
+     {
+      "addr": 33555056,
+      "bytes": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+     },
+     {
+      "addr": 33555584,
+      "bytes": "414200"
+     },
+     {
+      "addr": 33555616,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33555696,
+      "bytes": "00000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c1cf25c544ca42f72415cedf03a024e519e28409ce0e3ba96b1e51577fa68611",
+   "inputs": {
+    "args": [
+     33554448,
+     33555584,
+     2,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 33554452,
+      "bytes": "0800"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "20020002"
+     },
+     {
+      "addr": 33554460,
+      "bytes": "f0040002"
+     },
+     {
+      "addr": 33554976,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554984,
+      "bytes": "a0040002"
+     },
+     {
+      "addr": 33554988,
+      "bytes": "70020002"
+     },
+     {
+      "addr": 33555056,
+      "bytes": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+     },
+     {
+      "addr": 33555584,
+      "bytes": "414200"
+     },
+     {
+      "addr": 33555616,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33555696,
+      "bytes": "00000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Grid_Print:0",
+    "test_node": "tests/native/test_Grid_Print.py::test_Grid_Print_writes_glyphs_through_the_font_table_and_updates_the_row"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "72365d8668d422b45f26737c7b8d9f2c7f2bc1afae6b639f6a96c9320611bc1d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T07:24:22Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "5c31c7f2da403573597fbe2b27e9c92da447e9782274bc4c56e652750285a213",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d488c1b22"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4945904,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "render",
+  "nargs": 4,
+  "ret_mask": 0,
+  "signature": "void Grid_Print(Grid * grid, const char * text2, int intValue, int intValue2)",
+  "source": "src/render/Grid_Print.c",
+  "symbol": "Grid_Print"
+ }
+}
