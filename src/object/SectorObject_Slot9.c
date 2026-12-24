@@ -14,34 +14,35 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "object.h"
-
 void SectorObject_Slot9(SectorObject * sectorObject, void * dataPtr)
 {
-  int32_t sectorObj = (int32_t)igi_guest_addr((const void *)(sectorObject));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  int32_t * ptrVal1;
-  uint32_t * uintPtr2;
-  uint32_t uintValue3;
-
-  (**(CodePointer **)(&globalData_00a9a0e0 + (globalData_00548694 & 0xffff) * 4))(sectorObj,arg);
-  if (((*(int32_t *)(sectorObj + 0x148) != 0) &&
-      (uintPtr2 = *(uint32_t **)(*(int32_t *)(sectorObj + 0x148) + 8), *uintPtr2 != 0)) && (uintPtr2 != (uint32_t *)0x0)
-     ) {
-    do {
-      ptrVal1 = (int32_t *)*uintPtr2;
-      if (ptrVal1 == (int32_t *)0x0) {
-        uintValue3 = 0;
+  rt_native_method_enter(0x004DE2D0u, "SectorObject_Slot9", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sectorObject)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t sector_object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(sectorObject))));
+  uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(dataPtr))));
+  uint32_t type = globalData_00548694 & 0xffffu;
+  GuestCodePointer handler = igi_guest_code_pointer(0x00A9A0E0u + type * 4u);
+  uint32_t arguments[2] = { sector_object, argument };
+  (void)igi_call_guest(handler, 2u, arguments);
+  uint32_t node_list = *(uint32_t *)igi_ptr((uintptr_t)(sector_object + 0x148u));
+  if (node_list != 0) {
+    uint32_t node = *(uint32_t *)igi_ptr((uintptr_t)(node_list + 8u));
+    if (node != 0 && *(uint32_t *)igi_ptr((uintptr_t)node) != 0) {
+      while (node != 0) {
+        uint32_t next_node = *(uint32_t *)igi_ptr((uintptr_t)node);
+        uint32_t value = 0;
+        if (next_node != 0 && *(uint32_t *)igi_ptr((uintptr_t)next_node) != 0)
+          value = next_node;
+        uint32_t depth = globalData_00afa7e0;
+        *(uint32_t *)igi_ptr((uintptr_t)(0x00AFA6E0u + depth * 4u)) = value;
+        globalData_00afa7e0 = depth + 1u;
+        uint32_t event_type = (uint16_t)*(uint32_t *)igi_ptr((uintptr_t)(node + 0x1cu));
+        GuestCodePointer child_handler = igi_guest_code_pointer(0x00A9A0E0u + event_type * 4u);
+        uint32_t child_arguments[2] = { node, argument };
+        (void)igi_call_guest(child_handler, 2u, child_arguments);
+        globalData_00afa7e0 = globalData_00afa7e0 - 1u;
+        node = value;
       }
-      else {
-        uintValue3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
-      }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue3;
-      globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      (**(CodePointer **)(&globalData_00a9a0e0 + (uint32_t)(uint16_t)uintPtr2[7] * 4))(uintPtr2,arg);
-      globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uintPtr2 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uintPtr2 != (uint32_t *)0x0);
+    }
   }
   return;
-
 }

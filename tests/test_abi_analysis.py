@@ -118,6 +118,37 @@ class TestAbiAnalysis(unittest.TestCase):
         self.assertFalse(ok)
         self.assertEqual(reason, "tail-call")
 
+    # ---- tail-call exits ---------------------------------------------------
+    def tail_exit_model(self):
+        """call 0x1005; jmp 0x100A (the last instruction) with 0x100A a bare ret."""
+        caller = self.make_fn("e800000000e900000000", 0x1000, tail_calls={0x1005})
+        target = self.make_fn("c3", 0x100A)
+        return abi.AbiModel({0x1000: caller, 0x100A: target}, self.an)
+
+    def test_unregistered_tail_call_exit_is_refused(self) -> None:
+        ok, reason, ev = self.tail_exit_model().stack_abi(0x1000)
+        self.assertFalse(ok)
+        self.assertEqual(reason, "tail-call")
+        self.assertIn("tail_call_exit_natives.txt", ev["detail"])
+
+    def test_registered_tail_call_exit_is_accepted(self) -> None:
+        model = self.tail_exit_model()
+        model.tail_call_exit_register[0x1000] = {
+            "address": 0x1000, "symbol": "Probe", "retail_form": "probe", "differential": "probe",
+            "where": "test",
+        }
+        ok, reason, _ = model.stack_abi(0x1000)
+        self.assertTrue(ok, reason)
+        self.assertIn(0x1000, model.tail_call_exit_used)
+
+    def test_tail_call_exit_register_rows_are_well_formed(self) -> None:
+        rows = abi.load_tail_call_exit_register()
+        for address, row in rows.items():
+            self.assertEqual(row["address"], address)
+            self.assertTrue(row["symbol"])
+            self.assertTrue(row["retail_form"])
+            self.assertTrue(row["differential"])
+
     # ---- x87 ---------------------------------------------------------------
     def test_x87_unprefixed_and_prefixed(self) -> None:
         # fld1 (d9 e8) with no prefix, operand-size (66), rep (f3), and cs (2e)
