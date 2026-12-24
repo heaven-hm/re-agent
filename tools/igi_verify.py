@@ -37,6 +37,7 @@ overridden by a command-line option.
 from __future__ import annotations
 
 import argparse
+import configparser
 import datetime as _dt
 import importlib
 import json
@@ -3204,9 +3205,28 @@ _KUNA_ALLOWED_EVIDENCE = {_KUNA_STATIC, _KUNA_INCONCLUSIVE, _KUNA_NOT_ANALYSED}
 _KUNA_FORBIDDEN_PROMOTION = {"VERIFIED_DIFFERENTIAL", "VERIFIED_RUNTIME"}
 
 
+def default_live_seconds(root: Path) -> int:
+    """Seconds per level that leave the scripted input room to run after the settle.
+
+    scripts/config.ini holds the input settle delay (18 s today: lldb start plus the
+    level load) and the scripted plan. scripts/live_levels_check.py warns when
+    --seconds <= settle + 10, and PROJ-7's release run at 20 s delivered only 9 of 37
+    actions in both modes, so the gate asks for settle + 20 unless --live-seconds says
+    otherwise.
+    """
+    settle = 18.0
+    config = root / "scripts" / "config.ini"
+    if config.is_file():
+        settings = configparser.ConfigParser(inline_comment_prefixes=("#", ";"), interpolation=None)
+        settings.read(config)
+        if settings.has_option("input", "settle"):
+            settle = settings.getfloat("input", "settle")
+    return int(settle) + 20
+
+
 def check_live_hybrid(root: Path, exe: str | None, igi1: str | None, exe_ok: bool,
                       igi1_ok: bool, report_dir: Path, levels: str = "1",
-                      seconds: int = 20, timeout: int = 600):
+                      seconds: int | None = None, timeout: int = 900):
     """Boot the built igi1 in hybrid mode and require the session to reach gameplay.
 
     The static checks cannot see a tree that compiles and passes every ledger check
@@ -3217,6 +3237,8 @@ def check_live_hybrid(root: Path, exe: str | None, igi1: str | None, exe_ok: boo
     hybrid mode. A missing executable, binary, game data or report is FAIL, never a
     skip: the leg exists to be run where IGI.EXE lives.
     """
+    if seconds is None:
+        seconds = default_live_seconds(root)
     script = root / "scripts" / "live_levels_check.py"
     harness = root / "scripts" / "igi_live_run_testing.py"
     title = "Live hybrid boot: every checked level reaches gameplay"
@@ -3870,7 +3892,7 @@ def skip_verdict(counts: dict[str, int], causes: list[tuple[str, int]] | None = 
     return counts["unrecorded"] == 0, sentence
 
 
-def run_pytest(root: Path, targets: list[str], report_dir: Path, extra_args=None, timeout=3600):
+def run_pytest(root: Path, targets: list[str], report_dir: Path, extra_args=None, timeout=7200):
     report_dir.mkdir(parents=True, exist_ok=True)
     junit_path = report_dir / "junit.xml"
     log_path = report_dir / "pytest_output.log"
@@ -3910,13 +3932,14 @@ def read_json_ledgers(root: Path):
 
 
 def check_differential(root: Path, exe_ok: bool, igi1_ok: bool,
-                       explicit_targets: list[str] | None, report_dir: Path):
+                       explicit_targets: list[str] | None, report_dir: Path,
+                       timeout: int = 7200):
     """Run the real differential suite, or report BLOCKED with the exact input."""
     if explicit_targets:
         # Hermmetic / selected run: execute exactly these pytest targets (real
         # subprocess) regardless of exe preflight.  Used by the gate self-tests
         # and focused re-runs; the gate still fails closed on any failure.
-        parsed = run_pytest(root, explicit_targets, report_dir)
+        parsed = run_pytest(root, explicit_targets, report_dir, timeout=timeout)
         return _differential_status_from_parsed(parsed, live=True,
                                                 targets=explicit_targets, root=root)
 
@@ -3939,7 +3962,7 @@ def check_differential(root: Path, exe_ok: bool, igi1_ok: bool,
         )
 
     # Full default regression: the project's own test command.
-    parsed = run_pytest(root, ["tests"], report_dir)
+    parsed = run_pytest(root, ["tests"], report_dir, timeout=timeout)
     return _differential_status_from_parsed(parsed, live=True, targets=["tests"], root=root)
 
 
@@ -4135,7 +4158,8 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
              report_path: Path | None, kuna_export_dir: str | None = None,
              scope: str = "all", base_ref: str | None = None,
              tools_root: Path | None = None,
-             live_levels: str = "1", live_seconds: int = 20):
+             live_levels: str = "1", live_seconds: int | None = None,
+             pytest_timeout: int = 7200):
     root = root.resolve()
     report_dir = (report_path.parent if report_path else root / "build" / "reports")
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -4189,7 +4213,8 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         exe_ok = exe_check["status"] == PASS
         igi1_ok = igi1_check["status"] == PASS
         checks.append(check_generated_sources(root, exe, tools_root))
-        diff_check = check_differential(root, exe_ok, igi1_ok, pytest_targets, report_dir)
+        diff_check = check_differential(root, exe_ok, igi1_ok, pytest_targets, report_dir,
+                                        timeout=pytest_timeout)
         evidence_check = check_manifest_retail_evidence(root, rows, run_started)
         checks.extend([evidence_check, diff_check])
         checks.append(check_kuna_evidence(root, kuna_export_dir))
@@ -4313,8 +4338,13 @@ def main(argv=None) -> int:
     parser.add_argument("--live-levels", default="1",
                         help=("Levels the live-hybrid check boots (scripts/live_levels_check.py "
                               "syntax, e.g. 1 or 1,3,6); default: 1."))
-    parser.add_argument("--live-seconds", type=int, default=20,
-                        help="Gameplay seconds per level for the live-hybrid check; default: 20.")
+    parser.add_argument("--live-seconds", type=int, default=None,
+                        help=("Gameplay seconds per level for the live-hybrid check; default: the "
+                              "config's input settle plus 20 s, so the whole scripted plan is "
+                              "delivered."))
+    parser.add_argument("--pytest-timeout", type=int, default=7200,
+                        help=("Seconds the differential pytest leg may run before it reports "
+                              "BLOCKED; default 7200 (the quiet-box suite is about 2185 s)."))
     parser.add_argument("--kuna-export-dir", default=None,
                         help="Optional owner/local completed Kuna project export directory for raw artifact byte reverification; UNSUPPORTED depth when absent.")
     args = parser.parse_args(argv)
@@ -4331,6 +4361,7 @@ def main(argv=None) -> int:
             scope=args.scope, base_ref=args.base_ref,
             tools_root=Path(args.tools_root).resolve() if args.tools_root else None,
             live_levels=args.live_levels, live_seconds=args.live_seconds,
+            pytest_timeout=args.pytest_timeout,
         )
         return exit_code
     except SystemExit:
