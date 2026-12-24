@@ -1,0 +1,760 @@
+{
+ "cases": [
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "317df298a415bd5647f2024a393aff31554a7bddf4d1baa9007ee0cebe246fe0",
+   "inputs": {
+    "args": [
+     10485760,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:0",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0c7b0a36dc068fcf804ef125df81258fc7b45485e7b8c5b77ce90d84cdb4f575",
+   "inputs": {
+    "args": [
+     10485760,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:1",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5eb4b62579f9e4ffadb69c1296b0a793380f68ba54a2f585ecd639266da983f5",
+   "inputs": {
+    "args": [
+     10485760,
+     127
+    ],
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:2",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3a10963a7f22e32278c4ab6dab8dafdbf78a047acc9daa586855c8f2f88c3712",
+   "inputs": {
+    "args": [
+     10485760,
+     128
+    ],
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:3",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "edf6ef9fba6726c584becf728fe8d5bbaf07f815da9e6eb9d3c1ee37d0e3ea43",
+   "inputs": {
+    "args": [
+     10485760,
+     255
+    ],
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:4",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ebbba84e3227a1e4b621d7e35b0141e845a9dde7aaff935eede4180036cc4e80",
+   "inputs": {
+    "args": [
+     10485760,
+     256
+    ],
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:5",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "78"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "135d70993e963740224fcfaceed6caf81edc8032bb9790154e8354600405b464",
+   "inputs": {
+    "args": [
+     10485760,
+     305419896
+    ],
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:6",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-7",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "623b5aa9ce1ce75903c70ed8409a478ace1be4f31edb0e1cc4f994c86de46f32",
+   "inputs": {
+    "args": [
+     10485760,
+     4294967295
+    ],
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:7",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-8",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "887f58a6359e52bf06c7a03683f6e2b230188b0e6633d9d115efc4f49b86e0a3",
+   "inputs": {
+    "args": [
+     11534336,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:8",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-9",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "026e775ec8161fcea61b97d4372c07d44dda5bf3d6abf9fbe1da00e18861a973",
+   "inputs": {
+    "args": [
+     11534336,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:9",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-10",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7026cb28fc97aca2a64be31d5f3173420224a1a03531106e7558b1b770fcb306",
+   "inputs": {
+    "args": [
+     11534336,
+     127
+    ],
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:10",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-11",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2ab4ec5e9e663acbe8daec3db45ecf4b306a9f0a7eb0b02b4ff5bcc138ddb307",
+   "inputs": {
+    "args": [
+     11534336,
+     128
+    ],
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:11",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-12",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d1834d3312081c308bbc5611bc9282cd5bed0d3a67df8793ac59289274795523",
+   "inputs": {
+    "args": [
+     11534336,
+     255
+    ],
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:12",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-13",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "90ef421c1ecf3a31117be10696d54a3392cf3a104d98fa5e669b068e95642268",
+   "inputs": {
+    "args": [
+     11534336,
+     256
+    ],
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:13",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-14",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "78"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6f26141de6d8ba2fc6f84acfc95fe7b3b05d7c7283e783bd47c295bc5a87e1fe",
+   "inputs": {
+    "args": [
+     11534336,
+     305419896
+    ],
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:14",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object-15",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "16b75e2f02511a9ec975f6ddaa892ec808da2f6fb329766d2dc147556ec243cb",
+   "inputs": {
+    "args": [
+     11534336,
+     4294967295
+    ],
+    "mem": [
+     {
+      "addr": 11534656,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:15",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CarDoor_SetOpen_leaves_the_neighbouring_bytes_alone-16",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "34bbccdd"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b4dba5a22fca49bfe479ea5f2b1c3331316580dd89797795625d711be273003f",
+   "inputs": {
+    "args": [
+     10485760,
+     4660
+    ],
+    "mem": [
+     {
+      "addr": 10486080,
+      "bytes": "aabbccdd"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CarDoor_SetOpen:16",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_leaves_the_neighbouring_bytes_alone"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a673897cb0e52fbead23e9a8d2795bf2821ca7171ead1dd1b6e8e515acff1174",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:25:51Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "af7b292925f1fef2434fb462f3f38ef2e9fe214a1652bde22b7a759219267de7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@aab573625"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4353408,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "vehicle",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void CarDoor_SetOpen(int32_t car_door, uint8_t open)",
+  "source": "src/vehicle/CarDoor_SetOpen.c",
+  "symbol": "CarDoor_SetOpen"
+ }
+}
