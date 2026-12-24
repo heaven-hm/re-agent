@@ -17,12 +17,12 @@
 
 void StatusScreen_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x00487130u, "StatusScreen_Close", 0u);
 
   TaskEvent_Free(globalData_00540b5c);
   globalData_00540b5c = 0xff;
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL)))));
-  Alias_Remove((const char *)(uintptr_t)(string_STATUSSCREEN_00540d04));
+  TaskType_Free(globalData_005c8a74);
+  Alias_Remove(((const char *)igi_ptr((uintptr_t)((string_STATUSSCREEN_00540d04)))));
   return;
 
 }

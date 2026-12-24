@@ -1,0 +1,59 @@
+{
+ "name": "x87-float-batch2b",
+ "rows": [
+  {
+   "function": "HumanPlayer_CheckDeath",
+   "va": "0x00408420",
+   "module": "human",
+   "case": "health_above_threshold_no_change",
+   "code": "import struct\np = 0x00B00000\nmem = {p + 0x254: struct.pack(\"<I\", 0x3F800000), p + 0x258: struct.pack(\"<I\", 0x40000000)}\nres = h.check(\"HumanPlayer_CheckDeath\", args=[p], mem=mem, watch={p + 0xcf5: 1, p + 0x2f4: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00408420, executed in the Unicorn oracle.",
+    "fixture_provenance": "Current health 2.0f above threshold 1.0f, so the death branch is skipped.",
+    "observables": [
+     "the dead flag at human+0xcf5",
+     "the flag word at human+0x2f4"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_CheckDeath",
+   "va": "0x00408420",
+   "module": "human",
+   "case": "health_below_threshold_player_hit",
+   "code": "import struct\np, base = 0x00B00000, 0x00B01000\nmem = {p + 0x254: struct.pack(\"<I\", 0x40000000), p + 0x258: struct.pack(\"<I\", 0x3F800000), 0x0057BABC: struct.pack(\"<I\", base), base + 0xe1: b\"\\x01\"}\nres = h.check(\"HumanPlayer_CheckDeath\", args=[p], mem=mem, watch={p + 0xcf5: 1, p + 0x2f4: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00408420, executed in the Unicorn oracle.",
+    "fixture_provenance": "Health 1.0f below threshold 2.0f and PlayerXPHit reads a seeded XP-hit byte of 1, so the hit path runs and no death is recorded.",
+    "observables": [
+     "the dead flag at human+0xcf5",
+     "the flag word at human+0x2f4"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_CheckDeath",
+   "va": "0x00408420",
+   "module": "human",
+   "case": "health_below_threshold_marks_dead",
+   "code": "import struct\np, base = 0x00B00000, 0x00B01000\nmem = {p + 0x254: struct.pack(\"<I\", 0x40000000), p + 0x258: struct.pack(\"<I\", 0x3F800000), 0x0057BABC: struct.pack(\"<I\", base), base + 0xe1: b\"\\x00\"}\nres = h.check(\"HumanPlayer_CheckDeath\", args=[p], mem=mem, watch={p + 0xcf5: 1, p + 0x2f4: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00408420, executed in the Unicorn oracle.",
+    "fixture_provenance": "Health 1.0f below threshold 2.0f and PlayerXPHit reads a zero XP-hit byte, so retail sets the dead byte at +0xcf5 and ORs 0x20000 into +0x2f4.",
+    "observables": [
+     "the dead flag at human+0xcf5",
+     "the flag word at human+0x2f4"
+    ]
+   }
+  }
+ ]
+}
