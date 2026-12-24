@@ -3204,6 +3204,119 @@ _KUNA_ALLOWED_EVIDENCE = {_KUNA_STATIC, _KUNA_INCONCLUSIVE, _KUNA_NOT_ANALYSED}
 _KUNA_FORBIDDEN_PROMOTION = {"VERIFIED_DIFFERENTIAL", "VERIFIED_RUNTIME"}
 
 
+def check_live_hybrid(root: Path, exe: str | None, igi1: str | None, exe_ok: bool,
+                      igi1_ok: bool, report_dir: Path, levels: str = "1",
+                      seconds: int = 20, timeout: int = 600):
+    """Boot the built igi1 in hybrid mode and require the session to reach gameplay.
+
+    The static checks cannot see a tree that compiles and passes every ledger check
+    but dies in the hybrid boot: TaskType_New (2026-12-24) passed the static gate and
+    crashed every level before the loading screen. This leg drives the built binary
+    through scripts/live_levels_check.py (which wraps scripts/igi_live_run_testing.py)
+    for the requested levels and passes only when every level reached gameplay in
+    hybrid mode. A missing executable, binary, game data or report is FAIL, never a
+    skip: the leg exists to be run where IGI.EXE lives.
+    """
+    script = root / "scripts" / "live_levels_check.py"
+    harness = root / "scripts" / "igi_live_run_testing.py"
+    title = "Live hybrid boot: every checked level reaches gameplay"
+    missing = []
+    if not exe_ok or not exe:
+        missing.append("verified retail IGI.EXE")
+    if not igi1_ok or not igi1:
+        missing.append("built igi1 (C11 host)")
+    if not script.is_file():
+        missing.append("scripts/live_levels_check.py")
+    if not harness.is_file():
+        missing.append("scripts/igi_live_run_testing.py")
+    if missing:
+        return make_check(
+            "live-hybrid", title, FAIL,
+            detail="live-hybrid leg did not run; required input unavailable: " + ", ".join(missing),
+            needed_input=(
+                "Run the live scope where the retail game lives: provide IGI_EXE and a built "
+                "build/igi1 (cmake -DIGI_EXE=<exe> && cmake --build), with scripts/config.ini "
+                "pointing at the game data. This leg fails closed rather than skipping."
+            ),
+            evidence={"exe_ok": exe_ok, "igi1_ok": igi1_ok, "script": str(script),
+                      "harness": str(harness)},
+        )
+
+    out_dir = report_dir / "live-hybrid"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    report_path = out_dir / "live-levels-report.json"
+    if report_path.exists():
+        report_path.unlink()
+    game_dir = Path(exe).resolve().parent
+    cmd = [
+        sys.executable, str(script),
+        "--levels", str(levels),
+        "--seconds", str(seconds),
+        "--binary", str(igi1),
+        "--game-dir", str(game_dir),
+        "--out-dir", str(out_dir),
+        "--label", "igi-verify-live-hybrid",
+    ]
+    log_path = out_dir / "live-hybrid.log"
+    try:
+        proc = subprocess.run(cmd, cwd=str(root), capture_output=True, text=True,
+                              timeout=timeout, env=dict(os.environ))
+        rc = proc.returncode
+        output = (proc.stdout or "") + "\n" + (proc.stderr or "")
+    except subprocess.TimeoutExpired as exc:
+        rc = -1
+        output = f"live-hybrid timed out after {timeout}s: {exc}"
+    log_path.write_text(output[-200000:], errors="replace")
+
+    report = None
+    if report_path.is_file():
+        try:
+            report = json.loads(report_path.read_text())
+        except json.JSONDecodeError:
+            report = None
+    rows = (report or {}).get("levels") or []
+    verdicts = [
+        {"level": row.get("level"), "verdict": row.get("verdict"), "reason": row.get("reason"),
+         "gameplay_started": (row.get("hybrid") or {}).get("gameplay_started"),
+         "status": (row.get("hybrid") or {}).get("status")}
+        for row in rows
+    ]
+    evidence = {
+        "levels": str(levels),
+        "seconds": seconds,
+        "command": cmd,
+        "rc": rc,
+        "log": str(log_path),
+        "report": str(report_path) if report_path.is_file() else None,
+        "verdicts": verdicts,
+        "output_tail": output.strip().splitlines()[-15:],
+    }
+    if rc == -1:
+        return make_check("live-hybrid", title, FAIL,
+                          detail=f"live-hybrid timed out after {timeout}s (log {log_path})",
+                          evidence=evidence)
+    if not rows:
+        return make_check("live-hybrid", title, FAIL,
+                          detail=("live-hybrid produced no per-level report (rc="
+                                  f"{rc}); see {log_path}"),
+                          evidence=evidence)
+    failed = [row for row in verdicts if row["verdict"] != "PASS"]
+    if rc != 0 or failed:
+        first = failed[0] if failed else verdicts[0]
+        return make_check(
+            "live-hybrid", title, FAIL,
+            detail=(f"live-hybrid did not reach gameplay on level {first['level']}: "
+                    f"{first['verdict']} - {first['reason']} (rc={rc}, log {log_path})"),
+            evidence=evidence,
+        )
+    return make_check(
+        "live-hybrid", title, PASS,
+        detail=(f"live-hybrid reached gameplay on level(s) {levels} "
+                f"({seconds}s each, report {report_path})"),
+        evidence=evidence,
+    )
+
+
 def check_kuna_evidence(root: Path, export_dir: str | None = None):
     """Validate the committed Kuna static-evidence index (tools/kuna_evidence.json).
 
@@ -4017,7 +4130,8 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
              manifest_paths: list[Path] | None, pytest_targets: list[str] | None,
              report_path: Path | None, kuna_export_dir: str | None = None,
              scope: str = "all", base_ref: str | None = None,
-             tools_root: Path | None = None):
+             tools_root: Path | None = None,
+             live_levels: str = "1", live_seconds: int = 20):
     root = root.resolve()
     report_dir = (report_path.parent if report_path else root / "build" / "reports")
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -4071,6 +4185,8 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         evidence_check = check_manifest_retail_evidence(root, rows, run_started)
         checks.extend([evidence_check, diff_check])
         checks.append(check_kuna_evidence(root, kuna_export_dir))
+        checks.append(check_live_hybrid(root, exe, igi1, exe_ok, igi1_ok, report_dir,
+                                      levels=live_levels, seconds=live_seconds))
 
     specialists = specialist_status(root)
 
@@ -4186,6 +4302,11 @@ def main(argv=None) -> int:
                               "verify_sources.py). The required job passes the base branch's tree so a "
                               "pull request cannot replace the tool that judges it."))
     parser.add_argument("--report", default=None, help="Write the JSON evidence report to this path.")
+    parser.add_argument("--live-levels", default="1",
+                        help=("Levels the live-hybrid check boots (scripts/live_levels_check.py "
+                              "syntax, e.g. 1 or 1,3,6); default: 1."))
+    parser.add_argument("--live-seconds", type=int, default=20,
+                        help="Gameplay seconds per level for the live-hybrid check; default: 20.")
     parser.add_argument("--kuna-export-dir", default=None,
                         help="Optional owner/local completed Kuna project export directory for raw artifact byte reverification; UNSUPPORTED depth when absent.")
     args = parser.parse_args(argv)
@@ -4201,6 +4322,7 @@ def main(argv=None) -> int:
             report_path=report_path, kuna_export_dir=args.kuna_export_dir,
             scope=args.scope, base_ref=args.base_ref,
             tools_root=Path(args.tools_root).resolve() if args.tools_root else None,
+            live_levels=args.live_levels, live_seconds=args.live_seconds,
         )
         return exit_code
     except SystemExit:
