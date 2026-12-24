@@ -1,0 +1,180 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Human_ActivateHandler_activates_an_inactive_human-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538166,
+      "bytes": "05"
+     },
+     {
+      "addr": 5539352,
+      "bytes": "0a00"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "eeffc000"
+     },
+     {
+      "addr": 11110664,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "356b601e7e5b278fd9c2c065fcb80cf67414aa92294172f30638dbbdcb8168fc",
+   "inputs": {
+    "args": [
+     33554448,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5538166,
+      "bytes": "05"
+     },
+     {
+      "addr": 5539352,
+      "bytes": "0a00"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110664,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_ActivateHandler:0",
+    "test_node": "tests/native/test_Human_ActivateHandler.py::test_Human_ActivateHandler_activates_an_inactive_human"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Human_ActivateHandler_skips_an_already_active_human-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538166,
+      "bytes": "05"
+     },
+     {
+      "addr": 5539352,
+      "bytes": "0a00"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110664,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "356b601e7e5b278fd9c2c065fcb80cf67414aa92294172f30638dbbdcb8168fc",
+   "inputs": {
+    "args": [
+     33554448,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5538166,
+      "bytes": "05"
+     },
+     {
+      "addr": 5539352,
+      "bytes": "0a00"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110664,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_ActivateHandler:1",
+    "test_node": "tests/native/test_Human_ActivateHandler.py::test_Human_ActivateHandler_skips_an_already_active_human"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "11a4f9d78ac7e3093a7997e693be83ea2e8914f74feea3dd9c4b5f036569c605",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:02Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4589904,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Human_ActivateHandler(Human * human2, void * dataPtr)",
+  "source": "src/human/Human_ActivateHandler.c",
+  "symbol": "Human_ActivateHandler"
+ }
+}

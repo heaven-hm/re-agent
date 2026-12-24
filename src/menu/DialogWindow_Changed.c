@@ -17,14 +17,15 @@
 
 void DialogWindow_Changed(DialogWindow * dialogWindow, void * dataPtr)
 {
-  uint32_t dwordValue = (uint32_t)igi_guest_addr((const void *)(dialogWindow));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t changedEvent;
-  uint32_t type;
-
-  changedEvent = Param_GetChangedEvent();
-  type = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(dwordValue,arg);
+  rt_native_method_enter(0x00419C50u, "DialogWindow_Changed", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dialogWindow)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t window = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dialogWindow)))));
+  uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t changedEvent = (uint32_t)Param_GetChangedEvent();
+  uint32_t type = (uint32_t)MenuWindow_GetType();
+  uint32_t slotAddress = 0x00A96AE0u +
+      ((changedEvent & 0xFFu) * 0x180u + (type & 0xFFFFu)) * 4u;
+  GuestCodePointer handler = igi_guest_code_pointer(slotAddress);
+  uint32_t arguments[2] = { window, argument };
+  (void)igi_call_guest(handler, 2u, arguments);
   return;
-
 }

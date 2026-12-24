@@ -1,0 +1,97 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TypeWriterBox_Create-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5486860,
+      "bytes": "0c00"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "eeffc000"
+     },
+     {
+      "addr": 11102992,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "67f7edd80d3e8c933783b851df05677d05c88aa9e0ab3d1e1e989ab55eba40b1",
+   "inputs": {
+    "args": [
+     33554448,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5486860,
+      "bytes": "0c00"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11102992,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TypeWriterBox_Create:0",
+    "test_node": "tests/native/test_TypeWriterBox_Create.py::test_TypeWriterBox_Create"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "03f93ceb936788aa9a17dfd28e34dbd79a5ed5277b0c1575426492ab7ad985ca",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:03Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4301680,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "menu",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void TypeWriterBox_Create(TypeWriterBox * typeWriterBox, void * dataPtr)",
+  "source": "src/menu/TypeWriterBox_Create.c",
+  "symbol": "TypeWriterBox_Create"
+ }
+}

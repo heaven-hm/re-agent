@@ -1,0 +1,17 @@
+"""Dedicated differential test for AIGraph_GetEvent (US retail VA 0x0054E83E).
+
+Retail returns the event slot stored in the byte at 0x0054E83E (`mov al, byte [0x0054E83E]; ret`),
+allocating it through TaskEvent_Alloc only when the slot is still 0xFF. The recovered body
+returned zero on every path; it now returns the stored slot, which is what retail leaves in
+AL. The fixture seeds the slot and compares eax and the slot against the oracle.
+"""
+from __future__ import annotations
+
+GLOBAL = 0x0054E83E
+
+
+def test_AIGraph_GetEvent_returns_the_stored_slot(h) -> None:
+    for slot in (0, 5, 0x7F):
+        result = h.check("AIGraph_GetEvent", mem={GLOBAL: bytes([slot])}, watch={GLOBAL: 1})
+        assert result.eax == slot, f"eax must be the stored slot {slot}, got {result.eax}"
+        assert h.emu.read(GLOBAL, 1) == bytes([slot]), "the slot must be left untouched"

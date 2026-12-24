@@ -17,12 +17,15 @@
 
 void StationaryGun_Event14(StatGun * statGun, int * intPtr)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(statGun));
+  rt_native_method_enter(0x00474F30u, "StationaryGun_Event14", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(statGun)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((statGun)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
-  out[2] = 0;
-  out[1] = 0;
-  *out = 0;
-  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(object + 0x1c) * 4))(object);
+  out[2] = 0u;
+  out[1] = 0u;
+  out[0] = 0u;
+  GuestCodePointer handler = igi_guest_code_pointer(
+      0x00A970E0u + (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(object + 0x1c)) * 4u);
+  uint32_t arguments[1] = { object };
+  (void)igi_call_guest(handler, 1u, arguments);
   return;
-
 }

@@ -177,15 +177,9 @@
           "original": "intValue1",
           "type": "int32_t",
           "name": "word_count"
-        },
-        {
-          "index": 1,
-          "original": "uintPtr2",
-          "type": "uint32_t *",
-          "name": "model_word_cursor"
         }
       ],
-      "body_digest": "05df0a912baefdeeb98ddae26123ba8fba282bb529a233715edcbdc4f17f767b"
+      "body_digest": "c666acba29d5c014bb16e0138b40d9af74a03fd9263939461c6710f6550bab37"
     },
     "Model_Shutdown": {
       "address": "004CEF40",

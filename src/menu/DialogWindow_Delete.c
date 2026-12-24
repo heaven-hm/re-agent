@@ -17,11 +17,13 @@
 
 void DialogWindow_Delete(DialogWindow * dialogWindow)
 {
-  int32_t dwordValue = (int32_t)igi_guest_addr((const void *)(dialogWindow));
-  int32_t deactivateEvent;
-
-  deactivateEvent = Level_GetDeactivateEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(dwordValue + 0x1c)])(dwordValue);
+  rt_native_method_enter(0x00419C20u, "DialogWindow_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dialogWindow)));
+  uint32_t window = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dialogWindow)))));
+  uint32_t deactivateEvent = (uint32_t)Level_GetDeactivateEvent();
+  uint32_t slotAddress = 0x00A96AE0u +
+      (deactivateEvent * 0x180u + (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(window + 0x1c))) * 4u;
+  GuestCodePointer handler = igi_guest_code_pointer(slotAddress);
+  uint32_t arguments[1] = { window };
+  (void)igi_call_guest(handler, 1u, arguments);
   return;
-
 }

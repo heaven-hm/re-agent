@@ -17,19 +17,14 @@
 
 void SpotLightObj_GetInfo(SpotLightObj * spotLightObj, LightInfo * lightInfo)
 {
-  int32_t length = (int32_t)igi_guest_addr((const void *)(spotLightObj));
+  rt_native_method_enter(0x00531480u, "SpotLightObj_GetInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(spotLightObj)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(lightInfo)));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((spotLightObj)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(lightInfo));
   char * charPtr1;
   int32_t intValue2;
-  uint32_t * uintPtr3;
-  uint32_t * uintPtr4;
 
-  uintPtr3 = (uint32_t *)(length + 0x20);
-  uintPtr4 = out;
-  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr4 = *uintPtr3;
-    uintPtr3 = uintPtr3 + 1;
-    uintPtr4 = uintPtr4 + 1;
+  for (intValue2 = 0; intValue2 < 6; intValue2 = intValue2 + 1) {
+    out[intValue2] = *(uint32_t *)igi_ptr((uintptr_t)(length + 0x20 + intValue2 * 4));
   }
   out[6] = 0;
   out[7] = 0;
@@ -44,12 +39,12 @@ void SpotLightObj_GetInfo(SpotLightObj * spotLightObj, LightInfo * lightInfo)
   out[0x10] = 0;
   out[0x11] = 0x3f800000;
   out[0x12] = 0;
-  out[0x13] = *(uint32_t *)(length + 0x74);
-  charPtr1 = (char *)out[0x14];
+  out[0x13] = *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74))));
+  charPtr1 = ((char *)igi_ptr((uintptr_t)(out[0x14])));
   if (charPtr1 != (char *)0x0) {
-    *(uint32_t *)charPtr1 = igi_subpiece32((const void *)&(string_Spotlight_0054f83c), 0);
-    *(uint32_t *)(charPtr1 + 4) = igi_subpiece32((const void *)&(string_Spotlight_0054f83c), 4);
-    *(uint16_t *)(charPtr1 + 8) = igi_subpiece16((const void *)&(string_Spotlight_0054f83c), 8);
+    *((uint32_t *)igi_ptr((uintptr_t)(charPtr1))) = *(((uint32_t *)igi_ptr((uintptr_t)((g_mem + 0x0054F83Cu)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((charPtr1 + 4)))) = *(((uint32_t *)igi_ptr((uintptr_t)((g_mem + 0x0054F840u)))));
+    *((uint16_t *)igi_ptr((uintptr_t)((charPtr1 + 8)))) = *(((uint16_t *)igi_ptr((uintptr_t)((g_mem + 0x0054F844u)))));
   }
   return;
 

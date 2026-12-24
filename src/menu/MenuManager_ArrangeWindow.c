@@ -17,14 +17,16 @@
 
 void MenuManager_ArrangeWindow(MenuManager * menuManager, Task * task)
 {
-  uint32_t minimap = (uint32_t)igi_guest_addr((const void *)(menuManager));
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(task));
-  int32_t arrangeEvent;
+  rt_native_method_enter(0x00417660u, "MenuManager_ArrangeWindow", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)));
+  uint32_t window = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task)))));
 
-  if (weight != 0) {
-    arrangeEvent = MenuWindow_GetArrangeEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[arrangeEvent * 0x180 + (uint32_t)*(uint16_t *)(weight + 0x1c)])(weight);
+  if (window != 0u) {
+    uint32_t arrangeEvent = (uint32_t)MenuWindow_GetArrangeEvent();
+    uint32_t slotAddress = 0x00A96AE0u +
+        (arrangeEvent * 0x180u + (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(window + 0x1c))) * 4u;
+    GuestCodePointer handler = igi_guest_code_pointer(slotAddress);
+    uint32_t arguments[1] = { window };
+    (void)igi_call_guest(handler, 1u, arguments);
   }
   return;
-
 }
