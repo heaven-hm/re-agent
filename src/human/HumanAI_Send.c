@@ -14,16 +14,15 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "human.h"
-
 void HumanAI_Send(Task * task2, AIMessage * aiMessage)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
-  uint32_t matrix = (uint32_t)igi_guest_addr((const void *)(aiMessage));
-  uint32_t eventSlot;
-
-  eventSlot = HumanAI_GetEventSlot();
-  (*(CodePointer *)(&globalData_00a96ae0)[(eventSlot & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])
-            (task,matrix);
+  rt_native_method_enter(0x00450D50u, "HumanAI_Send", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiMessage)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
+  uint32_t matrix = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((aiMessage)))));
+  uint32_t eventSlot = HumanAI_GetEventSlot();
+  uint32_t type = (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((task + 0x1c))));
+  GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + ((eventSlot & 0xff) * 0x180 + type) * 4u);
+  uint32_t arguments[2] = { (uint32_t)task, matrix };
+  (void)igi_call_guest(handler, 2u, arguments);
   return;
-
 }

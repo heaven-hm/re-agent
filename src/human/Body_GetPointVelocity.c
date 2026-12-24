@@ -17,32 +17,23 @@
 
 void Body_GetPointVelocity(float * floatPtr, Body * body, const float * floatPtr2)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(body));
-  float * param = (float *)igi_ptr((uintptr_t)(floatPtr2));
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
+  rt_native_method_enter(0x004ECF80u, "Body_GetPointVelocity", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(body)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)floatPtr);
+  uint8_t * object = (uint8_t *)igi_ptr((uintptr_t)body);
+  uint32_t * point = (uint32_t *)igi_ptr((uintptr_t)floatPtr2);
+  __typeof__(1.0) px = igi_bits_float(point[0]);
+  __typeof__(1.0) py = igi_bits_float(point[1]);
+  __typeof__(1.0) pz = igi_bits_float(point[2]);
+  __typeof__(1.0) m0 = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x48)))));
+  __typeof__(1.0) m1 = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x4c)))));
+  __typeof__(1.0) m2 = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x50)))));
+  __typeof__(1.0) x = pz * m1 - m2 * py;
+  __typeof__(1.0) y = -(pz * m0 - m2 * px);
+  __typeof__(1.0) z = m0 * py - px * m1;
 
-  floatValue1 = param[2];
-  floatValue2 = *(float *)(valueB + 0x48);
-  floatValue3 = *(float *)(valueB + 0x50);
-  floatValue4 = *param;
-  floatValue5 = *(float *)(valueB + 0x48);
-  floatValue6 = param[1];
-  floatValue7 = *param;
-  floatValue8 = *(float *)(valueB + 0x4c);
-  *out = param[2] * *(float *)(valueB + 0x4c) - *(float *)(valueB + 0x50) * param[1];
-  out[1] = -(floatValue1 * floatValue2 - floatValue3 * floatValue4);
-  out[2] = floatValue5 * floatValue6 - floatValue7 * floatValue8;
-  *out = *(float *)(valueB + 0x18) + *out;
-  out[1] = *(float *)(valueB + 0x1c) + out[1];
-  out[2] = *(float *)(valueB + 0x20) + out[2];
+  out[0] = igi_float_bits((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x18))))) + x);
+  out[1] = igi_float_bits((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x1c))))) + y);
+  out[2] = igi_float_bits((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x20))))) + z);
   return;
 
 }
