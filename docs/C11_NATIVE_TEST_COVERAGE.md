@@ -61,24 +61,24 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | surface | VERIFIED |
 |---|---:|
 | this page | 10 |
-| review ledger records (`functions[]`, 1924 entries) | 521 |
-| review ledger `summary` block | 521 |
+| review ledger records (`functions[]`, 1930 entries) | 527 |
+| review ledger `summary` block | 527 |
 =======
-| review ledger records (`functions[]`, 1924 entries) | 521 |
-| review ledger `summary` block | 521 |
+| review ledger records (`functions[]`, 1930 entries) | 527 |
+| review ledger `summary` block | 527 |
 =======
-| review ledger records (`functions[]`, 1924 entries) | 521 |
-| review ledger `summary` block | 521 |
+| review ledger records (`functions[]`, 1930 entries) | 527 |
+| review ledger `summary` block | 527 |
 =======
-| review ledger records (`functions[]`, 1924 entries) | 521 |
-| review ledger `summary` block | 521 |
+| review ledger records (`functions[]`, 1930 entries) | 527 |
+| review ledger `summary` block | 527 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 1924 entries) | 521 |
-| review ledger `summary` block | 521 |
+| review ledger records (`functions[]`, 1930 entries) | 527 |
+| review ledger `summary` block | 527 |
 =======
-| review ledger records (`functions[]`, 1924 entries) | 521 |
-| review ledger `summary` block | 521 |
+| review ledger records (`functions[]`, 1930 entries) | 527 |
+| review ledger `summary` block | 527 |
 >>>>>>> origin/develop
 >>>>>>> origin/develop
 | this page, as last committed | 10 |

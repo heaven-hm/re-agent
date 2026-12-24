@@ -454,3 +454,9 @@ GunParts_Close	0x00477BC0	cdecl	c3 at 0x00477BE9 -- bare `ret`, the void(void) b
 SplineObjSegment_Shutdown	0x004E43B0	cdecl	c3 at 0x004E43C9 -- bare `ret`, the void(void) body pops nothing; SplineObjSegment_Shutdown
 GunShot_Close	0x0047C4A0	cdecl	c3 at 0x0047C4BB -- bare `ret`, the void(void) body pops nothing; GunShot_Close
 TagItem_Shutdown	0x004FEB80	cdecl	c3 at 0x004FEC08 -- bare `ret`, the void(void) body pops nothing; TagItem_Shutdown
+Screen_Shutdown	0x004E7500	cdecl	c3 at 0x004E752C -- bare `ret`, the void(void) body pops nothing; Screen_Shutdown
+StatusScreen_Close	0x00487130	cdecl	c3 at 0x0048715C -- bare `ret`, the void(void) body pops nothing; StatusScreen_Close
+ComputerStartup_Close	0x00466E10	cdecl	c3 at 0x00466E37 -- bare `ret`, the void(void) body pops nothing; ComputerStartup_Close
+Water_Close	0x00519650	cdecl	c3 at 0x00519681 -- bare `ret`, the void(void) body pops nothing; Water_Close
+PolyList_Close	0x0049B260	cdecl	c3 at 0x0049B2C4 -- bare `ret`, the void(void) body pops nothing; PolyList_Close
+Lensflare_Shutdown	0x00520FF0	cdecl	c3 at 0x0052102F -- bare `ret`, the void(void) body pops nothing; Lensflare_Shutdown
