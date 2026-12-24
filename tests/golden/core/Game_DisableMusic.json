@@ -1,0 +1,71 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Game_DisableMusic-0",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749440,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6cb2715e2355176f185c4555c0f6c96c7a66c00712feda432b01156c88bf3881",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5749440,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_DisableMusic:0",
+    "test_node": "tests/native/test_Game_DisableMusic.py::test_Game_DisableMusic"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "ea6d7c3eba8361b1f9a12f7a7f9d7032e4812312646a6371f8cd24b5114ca4d3",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:05:06Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c198811260d26e5cccb30adee4cbb24d4aa7534a790fc63459ee3936261e4218",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@6fc8efe21"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4282976,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "core",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/Game_DisableMusic.c",
+  "symbol": "Game_DisableMusic"
+ }
+}
