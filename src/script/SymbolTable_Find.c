@@ -17,53 +17,32 @@
 
 char SymbolTable_Find(SymbolTable * symbolTable, Symbol ** symbolPtr, const char * text)
 {
-  int32_t * table = (int32_t *)igi_ptr((uintptr_t)(symbolTable));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(symbolPtr));
-  uint8_t * name = (uint8_t *)igi_ptr((uintptr_t)(text));
-  uint8_t byteValue1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
-  int32_t intValue4;
-  uint8_t * bytePtr5;
-  uint8_t * bytePtr6;
-  bool byteValue7;
+  rt_native_method_enter(0x004C04B0u, "SymbolTable_Find", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(symbolTable)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(symbolPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  uint32_t table_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((symbolTable)))));
+  uint32_t out_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((symbolPtr)))));
+  const char * search_name = (const char *)igi_ptr((uintptr_t)(text));
+  uint32_t bucket_count = *((uint32_t *)igi_ptr((uintptr_t)(table_address + 4)));
+  int32_t hash = SymbolTable_Hash(((void *)igi_ptr((uintptr_t)(search_name))), bucket_count);
+  uint32_t buckets_address = *((uint32_t *)igi_ptr((uintptr_t)(table_address)));
+  uint32_t node_address = *((uint32_t *)igi_ptr((uintptr_t)(buckets_address + (uint32_t)(hash * 0xc))));
+  uint32_t next_address = *((uint32_t *)igi_ptr((uintptr_t)(node_address)));
 
-  intValue4 = SymbolTable_Hash((const char *)(uintptr_t)(name), (unsigned int)(table[1]));
-  /* The bucket slot holds a 32-bit guest address: read it as a dword and translate it.
-     Reading it as a pointer-sized value would both take 8 bytes and leave a guest
-     address in a host pointer (the bucket list head at (*table + hash*0xc), 0x004C04B5). */
-  uintPtr2 = (uint32_t *)igi_ptr((uintptr_t)(*(uint32_t *)igi_ptr((uintptr_t)((*table + intValue4 * 0xc)))));
-  uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
-  do {
-    if (uintPtr3 == (uint32_t *)0x0) {
-      *out = 0;
-      return (char)(0);
+  while (next_address != 0) {
+    uint32_t node_name_address = *((uint32_t *)igi_ptr((uintptr_t)(node_address + 8)));
+    const char * node_name = (const char *)igi_ptr((uintptr_t)(node_name_address));
+    const char * probe = search_name;
+    const char * candidate = node_name;
+    while (*probe == *candidate && *probe != '\0') {
+      probe = probe + 1;
+      candidate = candidate + 1;
     }
-    bytePtr6 = ((uint8_t *)igi_ptr((uintptr_t)(uintPtr2[2])));
-    bytePtr5 = name;
-    do {
-      byteValue1 = *bytePtr5;
-      byteValue7 = byteValue1 < *bytePtr6;
-      if (byteValue1 != *bytePtr6) {
-label_004c0501:
-        intValue4 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
-        goto label_004c0506;
-      }
-      if (byteValue1 == 0) break;
-      byteValue1 = bytePtr5[1];
-      byteValue7 = byteValue1 < bytePtr6[1];
-      if (byteValue1 != bytePtr6[1]) goto label_004c0501;
-      bytePtr5 = bytePtr5 + 2;
-      bytePtr6 = bytePtr6 + 2;
-    } while (byteValue1 != 0);
-    intValue4 = 0;
-label_004c0506:
-    if (intValue4 == 0) {
-      *out = uintPtr2;
-      return (char)(1);
+    if (*probe == *candidate) {
+      *((uint32_t *)igi_ptr((uintptr_t)(out_address))) = node_address;
+      return 1;
     }
-    uintPtr2 = uintPtr3;
-    uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr3)));
-  } while( true );
-
+    node_address = next_address;
+    next_address = *((uint32_t *)igi_ptr((uintptr_t)(node_address)));
+  }
+  *((uint32_t *)igi_ptr((uintptr_t)(out_address))) = 0;
+  return 0;
 }

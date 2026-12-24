@@ -96,60 +96,24 @@
       "locals": [
         {
           "index": 0,
-          "original": "parent",
-          "type": "int32_t",
-          "name": "tag_object"
+          "original": "task_address",
+          "type": "uint32_t",
+          "name": "task_address"
         },
         {
           "index": 1,
-          "original": "name",
-          "type": "uint8_t *",
-          "name": "wanted_name"
+          "original": "search_name",
+          "type": "const char *",
+          "name": "search_name"
         },
         {
           "index": 2,
-          "original": "byteValue1",
-          "type": "uint8_t",
-          "name": "name_byte"
-        },
-        {
-          "index": 3,
-          "original": "ptrVal2",
-          "type": "int32_t *",
-          "name": "child"
-        },
-        {
-          "index": 4,
-          "original": "charValue3",
-          "type": "char",
-          "name": "is_tag_item"
-        },
-        {
-          "index": 5,
-          "original": "bytePtr4",
-          "type": "uint8_t *",
-          "name": "child_name"
-        },
-        {
-          "index": 6,
-          "original": "intValue5",
-          "type": "int32_t",
-          "name": "compare_result"
-        },
-        {
-          "index": 7,
-          "original": "bytePtr6",
-          "type": "uint8_t *",
-          "name": "name_cursor"
-        },
-        {
-          "index": 8,
-          "original": "byteValue7",
-          "type": "bool",
-          "name": "byte_less"
+          "original": "node_address",
+          "type": "uint32_t",
+          "name": "node_address"
         }
       ],
-      "body_digest": "9fd4266415b09fa04005a3602abc85bc8eb6ef80d4e5cba97aeabf84039c5c0a"
+      "body_digest": "93346d56ec143db8b2633862636c6b33103a85789d10c3e1beb3225f0c872975"
     },
     "TagItem_OnChanged": {
       "address": "004FEA60",
