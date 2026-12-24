@@ -32,3 +32,17 @@ Grid_Height	0x004B7C20	cdecl	c3 at 0x004B7C39 -- `ret` with no immediate; the de
 List_AddTail	0x004AF8F0	cdecl	c3 at 0x004AF90B -- `ret` with no immediate; the declaration has two parameters
 List_InsertBefore	0x004AF990	cdecl	c3 at 0x004AF9A8 -- `ret` with no immediate; the declaration has two parameters
 List_AddHead	0x004AF910	cdecl	c3 at 0x004AF926 -- `ret` with no immediate; the declaration has two parameters
+Human_GetClimbObject	0x004636E0	cdecl	c3 at 0x004636F2 -- `ret` with no immediate; the declaration has one parameter
+HumanAI_AllocParam	0x00451030	cdecl	c3 at 0x0045104E -- `ret` with no immediate; the declaration has one parameter
+Gun_GetShotSourceHandler	0x0047A940	cdecl	c3 at 0x0047A95A -- `ret` with no immediate; the declaration has two parameters
+Sound_ListPush	0x00495620	cdecl	c3 at 0x0049563E -- `ret` with no immediate; the declaration has two parameters
+List_RemHead	0x004AF930	cdecl	c3 at 0x004AF954 -- `ret` with no immediate; the declaration has one parameter
+Qvm_OpBlk	0x004BE980	cdecl	c3 at 0x004BE996 -- `ret` with no immediate; the declaration has one parameter
+PatrolRoute_Next	0x00453730	cdecl	c3 at 0x0045375A -- `ret` with no immediate; the declaration has one parameter
+AnimCam_LoadState	0x0052A1F0	cdecl	c3 at 0x0052A20B -- `ret` with no immediate; the declaration has two parameters
+AnimCam_SaveState	0x0052A1D0	cdecl	c3 at 0x0052A1EB -- `ret` with no immediate; the declaration has two parameters
+D3DTex_MipLevels	0x0050B4C0	cdecl	c3 at 0x0050B4EA -- `ret` with no immediate; the declaration has two parameters
+LightSource_Add	0x005268E0	cdecl	c3 at 0x00526919 -- `ret` with no immediate; the declaration has one parameter
+TaskRef_Add	0x00401AE0	cdecl	c3 at 0x00401B1C -- `ret` with no immediate; the declaration has one parameter
+TaskType_ResetAll	0x004011B0	cdecl	c3 at 0x004011C6 -- `ret` with no immediate; the declaration has no parameters
+ParamEnum_Setup	0x004F1D60	cdecl	c3 at 0x004F1D79 -- `ret` with no immediate; the declaration has two parameters
