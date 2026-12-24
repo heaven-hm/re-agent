@@ -14,33 +14,31 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "misc.h"
-
 void Dynamic_Run(Task * task2)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
-  int32_t * ptrVal1;
-  uint32_t uintValue2;
-  uint32_t * uintPtr3;
-
-  if (((globalData_00a758bd == '\0') && (uintPtr3 = *(uint32_t **)(task + 8), *uintPtr3 != 0)) &&
-     (uintPtr3 != (uint32_t *)0x0)) {
-    do {
-      ptrVal1 = (int32_t *)*uintPtr3;
-      if (ptrVal1 == (int32_t *)0x0) {
-        uintValue2 = 0;
+  rt_native_method_enter(0x004F0660u, "Dynamic_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
+  if (globalData_00a758bd != 0) return;
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(task2))));
+  uint32_t current = *(uint32_t *)igi_ptr((uintptr_t)(object + 8u));
+  if (current != 0 && *(uint32_t *)igi_ptr((uintptr_t)current) != 0) {
+    while (current != 0) {
+      uint32_t child = *(uint32_t *)igi_ptr((uintptr_t)current);
+      uint32_t value = 0;
+      if (child != 0 && *(uint32_t *)igi_ptr((uintptr_t)child) != 0)
+        value = child;
+      uint32_t depth = globalData_00afa7e0;
+      *(uint32_t *)igi_ptr((uintptr_t)(0x00AFA6E0u + depth * 4u)) = value;
+      globalData_00afa7e0 = depth + 1u;
+      uint32_t event_type = (uint16_t)*(uint32_t *)igi_ptr((uintptr_t)(current + 0x1cu));
+      GuestCodePointer handler = igi_guest_code_pointer(0x00A970E0u + event_type * 4u);
+      if (handler != 0) {
+        uint32_t arguments[1] = { current };
+        (void)igi_call_guest(handler, 1u, arguments);
       }
-      else {
-        uintValue2 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
-      }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue2;
-      globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr3[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr3[7] * 4))(uintPtr3);
-      }
-      uintPtr3 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
-      globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (uintPtr3 != (uint32_t *)0x0);
+      uint32_t next = *(uint32_t *)igi_ptr((uintptr_t)(0x00AFA6DCu + globalData_00afa7e0 * 4u));
+      globalData_00afa7e0 = globalData_00afa7e0 - 1u;
+      current = next;
+    }
   }
   return;
-
 }

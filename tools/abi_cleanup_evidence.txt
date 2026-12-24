@@ -712,6 +712,7 @@ Mesh3D_GetWorldVertex	0x004D0A50	cdecl	c3 at 0x004D0B24 -- `ret` with no immedia
 Line2_Intersect	0x005251D0	cdecl	c3 at 0x00525202 -- `ret` with no immediate, cdecl
 AIDetection_Init	0x00489560	cdecl	c3 at 0x004895C7 -- bare `ret`, no arguments (void AIDetection_Init(void))
 Config_GetActivePlayerProfileIndex	0x00405010	cdecl	c3 at 0x00405046 -- `ret` with no immediate, cdecl (ScriptValue * Config_GetActivePlayerProfileIndex(ScriptValue * scriptValue))
+SoundDefGroup_Run	0x004EB3D0	cdecl	c3 (`ret`) at 004EB455 -- cdecl return with no immediate; the callee pops no arguments
 Human_GetEyePos	0x00465820	cdecl	c3 at 0x00465875 -- `ret` with no immediate, cdecl
 HumanAI_GetTargetPos	0x00451380	cdecl	c3 at 0x004513d0 -- `ret` with no immediate, cdecl
 HumanPlayer_ZiplineUpdate	0x0040DEF0	cdecl	c3 at 0x0040DF61 -- `ret` with no immediate, cdecl

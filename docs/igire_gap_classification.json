@@ -4,7 +4,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 246,
+  "without_dedicated_test_file": 238,
   "classes": {
    "PARTIALLY_TESTED": 1100,
    "NO_TEST": 2
@@ -688,7 +688,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "retail_oracle_tests": "tests/native/test_BoneObj_DeleteBlendNode.py"
   },
   {
    "name": "BoneObj_DeleteBlendNodeBranch",
@@ -702,7 +702,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "retail_oracle_tests": "tests/native/test_BoneObj_FadeFreeCB.py"
   },
   {
    "name": "BoneObj_Free",
@@ -723,14 +723,14 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "retail_oracle_tests": "tests/native/test_BoneObj_FreeFade.py"
   },
   {
    "name": "BoneObj_FreeOrientation",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "retail_oracle_tests": "tests/native/test_BoneObj_FreeOrientation.py"
   },
   {
    "name": "BoneObj_FreeSkeleton",
@@ -4566,14 +4566,14 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_render.py"
+   "retail_oracle_tests": "tests/native/test_ModelLod_LoadTexAnimState.py"
   },
   {
    "name": "ModelLod_SaveTexAnimState",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_render.py"
+   "retail_oracle_tests": "tests/native/test_ModelLod_SaveTexAnimState.py"
   },
   {
    "name": "ModelLod_SetTexAnimFrame",
@@ -5915,9 +5915,9 @@
   {
    "name": "SectorObject_Create",
    "classification": "PARTIALLY_TESTED",
-   "ledger_status": null,
+   "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_object.py"
+   "retail_oracle_tests": "tests/native/test_SectorObject_Create.py"
   },
   {
    "name": "SectorObject_Delete",

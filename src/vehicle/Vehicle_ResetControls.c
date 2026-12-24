@@ -17,16 +17,17 @@
 
 void Vehicle_ResetControls(Vehicle * vehicle)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(vehicle));
-  *(uint32_t *)(vector + 0x724) = 0;
-  *(uint32_t *)(vector + 0x728) = 0;
-  *(uint32_t *)(vector + 0x72c) = 0;
-  *(uint32_t *)(vector + 0x720) = 0;
-  *(uint32_t *)(vector + 0x734) = 0;
-  *(uint32_t *)(vector + 0x738) = 0;
-  *(uint32_t *)(vector + 0x73c) = 0;
-  *(uint32_t *)(vector + 0x730) = 0;
-  *(uint8_t *)(vector + 0x744) = 0;
+  rt_native_method_enter(0x004F4600u, "Vehicle_ResetControls", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vehicle)));
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vehicle)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x724)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x728)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x72c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x720)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x734)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x738)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x73c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0x730)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((vector + 0x744)))) = 0;
   return;
 
 }
