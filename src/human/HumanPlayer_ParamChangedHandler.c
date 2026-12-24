@@ -17,14 +17,15 @@
 
 void HumanPlayer_ParamChangedHandler(HumanPlayer * humanPlayer, void * dataPtr)
 {
-  uint32_t human = (uint32_t)igi_guest_addr((const void *)(humanPlayer));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t changedEvent;
-  uint32_t type;
-
-  changedEvent = Param_GetChangedEvent();
-  type = Human_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(human,arg);
+  rt_native_method_enter(0x004108C0u, "HumanPlayer_ParamChangedHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayer)))));
+  uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t changedEvent = (uint32_t)Param_GetChangedEvent();
+  uint32_t type = (uint32_t)Human_GetType();
+  uint32_t slotAddress = 0x00A96AE0u +
+      ((changedEvent & 0xFFu) * 0x180u + (type & 0xFFFFu)) * 4u;
+  GuestCodePointer handler = igi_guest_code_pointer(slotAddress);
+  uint32_t arguments[2] = { human, argument };
+  (void)igi_call_guest(handler, 2u, arguments);
   return;
-
 }

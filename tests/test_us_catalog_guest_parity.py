@@ -120,6 +120,20 @@ NARROW_PARAM_NAMES = [
     "NodeGrid_Stamp",
 ]
 
+# Event-slot getters: each returns the byte stored in one task-event slot global and
+# allocates the slot only when it still holds 0xFF, so the parity case seeds a live slot.
+EVENT_SLOT_GETTERS = [
+    ("AIGraph_GetEvent", 0x0054E83E),
+    ("ComputerObject_GetEvent0", 0x0053F582),
+    ("ComputerObject_GetEvent1", 0x0053F583),
+    ("ComputerObject_GetEvent2", 0x0053F584),
+    ("HumanAI_GetDoorSlot", 0x0053C923),
+    ("HumanAI_GetEvent3Slot", 0x0053C924),
+    ("HumanAI_GetEventSlot", 0x0053C922),
+    ("Human_GetEvent0", 0x0053F314),
+    ("Human_GetEvent1", 0x0053F315),
+]
+
 EVIDENCE_BATCH_NAMES = [
     "Car_InitWheels",
     "Direct3DRender_UnloadModel",
@@ -143,6 +157,7 @@ GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
     | set(NARROW_PARAM_NAMES)
     | set(EVIDENCE_BATCH_NAMES)
+    | {name for name, _ in EVENT_SLOT_GETTERS}
     | {name for name, _ in COPY_PASTE}
     | {
         "ParamString_Paste",
@@ -375,6 +390,12 @@ def test_status_screen_get_action_sprites_guest_parity(emu: Emu) -> None:
     _assert_guest_identical(emu, "StatusScreen_GetActionSprites", [])
 
 
+@pytest.mark.parametrize("name, slot_global", EVENT_SLOT_GETTERS)
+def test_event_slot_getter_guest_parity(emu: Emu, name: str, slot_global: int) -> None:
+    emu.reset()
+    emu.write(slot_global, b"\x05")
+    _assert_guest_identical(emu, name, [])
+
 def test_Car_InitWheels_guest_parity(emu: Emu) -> None:
     emu.reset()
     car = emu.alloc(0x800)
@@ -388,7 +409,6 @@ def test_Car_InitWheels_guest_parity(emu: Emu) -> None:
     emu.write(data + 0x130, b"\x01\x00")
     _assert_guest_identical(emu, "Car_InitWheels", [car])
 
-
 def test_Direct3DRender_UnloadModel_guest_parity(emu: Emu) -> None:
     emu.reset()
     arg = emu.alloc(4)
@@ -398,8 +418,6 @@ def test_Direct3DRender_UnloadModel_guest_parity(emu: Emu) -> None:
     emu.u32(mesh + 0x20, 0)
     emu.u32(mesh + 0x24, data)
     _assert_guest_identical(emu, "Direct3DRender_UnloadModel", [arg])
-
-
 
 def test_Grid_LoadCharMap_guest_parity(emu: Emu) -> None:
     from tests.fixtures.res_sprite import build_font_sprite
@@ -412,7 +430,6 @@ def test_Grid_LoadCharMap_guest_parity(emu: Emu) -> None:
         emu.write(data + 0x24 + i * 0x10, bytes([65 + i]))
     _assert_guest_identical(emu, "Grid_LoadCharMap", [data, fx["sprite"]])
 
-
 def test_Human_ResetDamage_guest_parity(emu: Emu) -> None:
     emu.reset()
     obj = emu.alloc(0x400)
@@ -422,13 +439,10 @@ def test_Human_ResetDamage_guest_parity(emu: Emu) -> None:
         emu.u32(zones + i * 0x20 + 8, 0x100 + i)
     _assert_guest_identical(emu, "Human_ResetDamage", [obj])
 
-
-
 def test_Level_Clear_guest_parity(emu: Emu) -> None:
     emu.reset()
     emu.u32(0x00A758A4, 0)
     _assert_guest_identical(emu, "Level_Clear", [])
-
 
 def test_Level_ClearTaskId_guest_parity(emu: Emu) -> None:
     emu.reset()
@@ -442,7 +456,6 @@ def test_Level_ClearTaskId_guest_parity(emu: Emu) -> None:
     emu.u32(0x00567C40, 1); emu.u32(0x00567C48, 0x10); emu.u32(0x00567C4C, map_base)
     _assert_guest_identical(emu, "Level_ClearTaskId", [3])
 
-
 def test_Level_SetTaskId_guest_parity(emu: Emu) -> None:
     emu.reset()
     slot = 0x00A71890 + 3 * 4
@@ -455,14 +468,12 @@ def test_Level_SetTaskId_guest_parity(emu: Emu) -> None:
     emu.u32(0x00567C40, 0); emu.u32(0x00567C48, 0x10); emu.u32(0x00567C4C, map_base)
     _assert_guest_identical(emu, "Level_SetTaskId", [3, task])
 
-
 def test_Lightmaps_Free_guest_parity(emu: Emu) -> None:
     from tests.fixtures.res_sprite import mem_block, link_mem_blocks
     emu.reset()
     base, user = mem_block(emu, 0x80)
     link_mem_blocks(emu, [base])
     _assert_guest_identical(emu, "Lightmaps_Free", [user])
-
 
 def test_Qvm_OpPushS_guest_parity(emu: Emu) -> None:
     from tests.fixtures.qvm import qvm_with_stack
@@ -473,7 +484,6 @@ def test_Qvm_OpPushS_guest_parity(emu: Emu) -> None:
     emu.write(code, bytes(blob)); emu.u32(qvm, code)
     _assert_guest_identical(emu, "Qvm_OpPushS", [qvm])
 
-
 def test_Scene_QueueClipWindow_guest_parity(emu: Emu) -> None:
     emu.reset()
     prim = emu.alloc(0x40); emu.write(prim, bytes(range(0x40)))
@@ -481,11 +491,9 @@ def test_Scene_QueueClipWindow_guest_parity(emu: Emu) -> None:
     q = emu.alloc(0x40); emu.u32(0x00BCABE4, q)
     _assert_guest_identical(emu, "Scene_QueueClipWindow", [prim, 1])
 
-
 def test_Sound_StopAll_guest_parity(emu: Emu) -> None:
     emu.reset(); emu.u32(0x00A5E5F4, 0)
     _assert_guest_identical(emu, "Sound_StopAll", [])
-
 
 def test_Train_SaveState_guest_parity(emu: Emu) -> None:
     emu.reset()
@@ -495,14 +503,12 @@ def test_Train_SaveState_guest_parity(emu: Emu) -> None:
     emu.u32(msg, out1); emu.u32(msg + 8, out2)
     _assert_guest_identical(emu, "Train_SaveState", [train, msg])
 
-
 def test_TransContext_Queue_guest_parity(emu: Emu) -> None:
     emu.reset()
     ctx = emu.alloc(0x100); emu.write(ctx, bytes(range(0x100)))
     arena = emu.alloc(0x2000); emu.u32(0x006E5B98, arena)
     q = emu.alloc(0x40); emu.u32(0x00BCABE4, q); emu.u32(0x00BCABE0, 1)
     _assert_guest_identical(emu, "TransContext_Queue", [ctx])
-
 
 def test_VarString_AddRef_guest_parity(emu: Emu) -> None:
     emu.reset()
@@ -513,13 +519,11 @@ def test_VarString_AddRef_guest_parity(emu: Emu) -> None:
     emu.u32(0x00567C48, 0x10); emu.u32(0x00567C4C, (map_region - data) & 0xFFFFFFFF)
     _assert_guest_identical(emu, "VarString_AddRef", [vec, task])
 
-
 def test_VarString_CheckRefs_guest_parity(emu: Emu) -> None:
     emu.reset()
     vec = emu.alloc(0x80); data = emu.alloc(0x10)
     emu.u32(vec + 0x4c, 1); emu.u32(vec + 0x0c, data); emu.u32(data, 0x00B01000)
     _assert_guest_identical(emu, "VarString_CheckRefs", [vec])
-
 
 def test_VirModel_InitAllLods_guest_parity(emu: Emu) -> None:
     emu.reset()

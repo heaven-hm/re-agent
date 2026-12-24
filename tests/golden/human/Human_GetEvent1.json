@@ -1,0 +1,147 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Human_GetEvent1_returns_the_stored_slot-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5501717,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "10f6658c3c0920e0e211862280eaec29360a4c62550e04fc9e32df8c1ff1ca6b",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5501717,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_GetEvent1:0",
+    "test_node": "tests/native/test_Human_GetEvent1.py::test_Human_GetEvent1_returns_the_stored_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Human_GetEvent1_returns_the_stored_slot-1",
+   "expected": {
+    "eax": 5,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5501717,
+      "bytes": "05"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ab2cd6e3466324e89553f2681cbc34e7af4bd68a32a28f334d716fdf14ca61cf",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5501717,
+      "bytes": "05"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_GetEvent1:1",
+    "test_node": "tests/native/test_Human_GetEvent1.py::test_Human_GetEvent1_returns_the_stored_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Human_GetEvent1_returns_the_stored_slot-2",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5501717,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ce39ea91407b70b0bea41d49f1a6af37a7ebfcb9ba25c37875f71d5ce4017ee0",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5501717,
+      "bytes": "7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_GetEvent1:2",
+    "test_node": "tests/native/test_Human_GetEvent1.py::test_Human_GetEvent1_returns_the_stored_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "08ff8ad046a4e9e674fe91f3d000f252087d3b953d5573c22c2b75cd80b056c4",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T03:28:24Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b48d3d512956da9a4c86db8aada09e1dc12e2ac704df795004ec3af30c807179",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@6db990ec1"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4590608,
+  "arg_is_ptr": [],
+  "module": "human",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/human/Human_GetEvent1.c",
+  "symbol": "Human_GetEvent1"
+ }
+}
