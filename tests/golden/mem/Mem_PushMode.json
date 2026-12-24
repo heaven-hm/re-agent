@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Mem_PushMode_saves_the_mode_byte_and_returns_the_new_index-0",
+   "expected": {
+    "eax": 4,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708268,
+      "bytes": "11"
+     },
+     {
+      "addr": 9708285,
+      "bytes": "22"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "04000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a7dd60e365a2a27ac0830b82a9fb3e2af1ad5a4e3423b9975106d8996c0a70ec",
+   "inputs": {
+    "args": [
+     34
+    ],
+    "mem": [
+     {
+      "addr": 9708285,
+      "bytes": "11"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "05000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mem_PushMode:0",
+    "test_node": "tests/native/test_Mem_PushMode.py::test_Mem_PushMode_saves_the_mode_byte_and_returns_the_new_index"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "9363d307de85c97804c2b822a5c8eb618cd8570f8d4fceb7e4fbb4c206c1f081",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T10:24:00Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "fd7e7fca4875b393f9ec6f9f98a0e521a8442bbe4963f8306e0816ddf292a50b",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@1e2c81a2f"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4918624,
+  "arg_is_ptr": [],
+  "module": "mem",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/mem/Mem_PushMode.c",
+  "symbol": "Mem_PushMode"
+ }
+}
