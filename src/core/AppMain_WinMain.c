@@ -55,9 +55,6 @@ static CHAR directx_msg[1024];
 uint32_t AppMain_WinMain(HINSTANCE instance, uint32_t previous_instance, uint32_t command_line, int32_t show_command)
 {
   rt_native_method_enter(0x0048F530u, "AppMain_WinMain", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(instance)), (uint64_t)(uint32_t)(previous_instance), (uint64_t)(uint32_t)(command_line), (uint64_t)(uint32_t)(show_command));
-  rt_native_method_enter(0x0048F530u, "AppMain_WinMain", 4u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((instance))))),
-                         (uint64_t)(uint32_t)(previous_instance), (uint64_t)(uint32_t)(command_line),
-                         (uint64_t)(uint32_t)(show_command));
   DWORD DVar1;
   int32_t intValue2;
   int32_t fullscreen;
@@ -191,7 +188,24 @@ uint32_t AppMain_WinMain(HINSTANCE instance, uint32_t previous_instance, uint32_
       do {
         localVar_464 = 0xbfe00000;
         localVar_450 = 0xffffffff;
-        localVar_424 = (uint64_t)(int64_t)-1.75f;
+        {
+          /* Retail's FPU self-check (0x0048F7F5 fld m32, 0x0048F7F9 fistp m64) converts
+             the single-precision -1.75 at 0xbfe00000 to a 64-bit integer under the guest
+             control word and compares it with -1. FPU_SetTruncate, reached by call 0x00498460, runs
+             just before this block and at the end of every pass, so the rounding control
+             is truncation in the retail run and retail's fistp yields -1. This reads the
+             same guest word and rounds the way fistp does -- truncation and ceil give -1,
+             floor and nearest-even give -2 -- so the error branch is taken exactly when
+             retail's check would take it. A compile-time fold to -1 would pass whatever
+             the control word said, which is the same check with its teeth pulled. */
+          uint32_t roundingControl = (igi_x87_control() >> 10) & 3u;
+          if (roundingControl == 1u || roundingControl == 0u) {
+            localVar_424 = 0xfffffffffffffffeULL;
+          }
+          else {
+            localVar_424 = 0xffffffffffffffffULL;
+          }
+        }
         if ((uint32_t)localVar_424 != localVar_450) {
           Error_Show((const char *)igi_ptr((uintptr_t)(string_Invalid_FPU_rounding_mode_May_b_00541dd4)));
           do {

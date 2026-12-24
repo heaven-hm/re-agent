@@ -325,3 +325,16 @@ def test_the_generated_dispatch_reads_four_arguments_and_pops_sixteen_bytes() ->
     assert len(cdecl_thunk) == 2
     assert "(uint64_t)(esp + 4u)" in cdecl_thunk[1].split("\n}", 1)[0]
 
+
+def test_the_entry_body_fires_one_entry_hook_per_call() -> None:
+    # Two hooks counted the startup twice in the native-method trace.
+    body = (ROOT / "src" / "core" / "AppMain_WinMain.c").read_text()
+    assert body.count("rt_native_method_enter(0x0048F530u") == 1
+
+
+def test_the_fpu_self_check_reads_the_guest_control_word() -> None:
+    # Retail's fld/fistp pair converts -1.75 under whatever the control word says; folding
+    # it to a compile-time -1 is a check that can never fail. The body must read the word.
+    body = (ROOT / "src" / "core" / "AppMain_WinMain.c").read_text()
+    assert "igi_x87_control()" in body
+    assert "(uint64_t)(int64_t)-1.75f" not in body
