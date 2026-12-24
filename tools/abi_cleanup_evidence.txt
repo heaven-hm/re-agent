@@ -617,3 +617,14 @@ ScriptInit	0x004F0E50	cdecl	c3 at 0x004F0E80 -- bare `ret`, the four arguments a
 HumanAI_Send	0x00450D50	cdecl	c3 (`ret`) at 00450D7E -- cdecl return with no immediate; the callee pops no arguments
 GunCasing_DrawHandler	0x00478510	cdecl	c3 (`ret`) at 00478539 -- cdecl return with no immediate; the callee pops no arguments
 AlarmLightReflector_Draw	0x00439EC0	cdecl	c3 (`ret`) at 00439F07 -- cdecl return with no immediate; the callee pops no arguments
+TransContext_ProjectView	0x00498000	cdecl	c3 at 0x00498039 -- `ret` with no immediate, cdecl
+Car_ApplyWheelDrop	0x0042EC30	cdecl	c3 at 0x0042EC90 -- `ret` with no immediate, cdecl
+Body_GetPointVelocity	0x004ECF80	cdecl	c3 at 0x004ECFF9 -- `ret` with no immediate, cdecl
+TerrainLightMap_SetDrawInfo	0x004F8EF0	cdecl	c3 at 0x004F8FA0 -- `ret` with no immediate, cdecl
+Sprite3D_Shutdown	0x00531F40	cdecl	c3 at 0x00531F59 -- bare `ret`, the void(void) body pops nothing; Sprite3D_Shutdown
+BulletHole_Close	0x0047E6B0	cdecl	c3 at 0x0047E6E6 -- bare `ret`, the void(void) body pops nothing; BulletHole_Close
+Dirlight_Close	0x00527480	cdecl	c3 at 0x005274BD -- bare `ret`, the void(void) body pops nothing; Dirlight_Close
+EditCamera_Shutdown	0x005085E0	cdecl	c3 at 0x00508605 -- bare `ret`, the void(void) body pops nothing; EditCamera_Shutdown
+LightObj_Shutdown	0x005314F0	cdecl	c3 at 0x00531532 -- bare `ret`, the void(void) body pops nothing; LightObj_Shutdown
+WeaponConfig_Shutdown	0x00407D00	cdecl	c3 at 0x00407D53 -- bare `ret`, the void(void) body pops nothing; WeaponConfig_Shutdown
+LightmapInfo_Shutdown	0x00526860	cdecl	c3 at 0x005268D7 -- bare `ret`, the void(void) body pops nothing; LightmapInfo_Shutdown
