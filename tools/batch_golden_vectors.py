@@ -236,14 +236,16 @@ def test_file_text(root: Path, name: str, module: str, va: int, rows: list[dict]
 
 def write_test_files(root: Path, grouped: dict[str, list[dict]], manifest_name: str) -> tuple[dict[str, Path], dict[str, str]]:
     written: dict[str, Path] = {}
-    kept_existing: dict[str, str] = {}  # kept for callers that report replaced hand-written files
+    previous: dict[str, str] = {}
     for name, rows in grouped.items():
         path = root / NATIVE_TEST_DIR / f"test_{name}.py"
+        if path.is_file():
+            previous[name] = path.read_text(errors="replace")
         text = test_file_text(root, name, rows[0]["module"], int(str(rows[0]["va"]), 16), rows, manifest_name)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
         written[name] = path
-    return written, kept_existing
+    return written, previous
 
 
 # --------------------------------------------------------------------------- #
@@ -361,8 +363,8 @@ def _manual_entry(row: dict, name: str, node: str, exe: Path, va: int) -> dict |
     disassembly = supplied.get("oracle_provenance") or _disassembly(exe, va)
     return {
         "test_node": node,
-        "source_inspected": bool(supplied.get("source_inspected", True)),
-        "retail_disassembly_inspected": bool(supplied.get("retail_disassembly_inspected", bool(disassembly))),
+        "source_inspected": bool(supplied.get("source_inspected", False)),
+        "retail_disassembly_inspected": bool(supplied.get("retail_disassembly_inspected", False)),
         "oracle_provenance": disassembly or "",
         "fixture_provenance": supplied.get("fixture_provenance") or
         f"manifest fixture row {row['case']} seeds every input the retail instruction reads",
@@ -502,7 +504,7 @@ def main(argv=None) -> int:
         if name in held_in_batch:
             held_restore_initial.append(name)
 
-    test_files, kept_existing = write_test_files(root, to_write, batch_name) if to_write else ({}, {})
+    test_files, previous_tests = write_test_files(root, to_write, batch_name) if to_write else ({}, {})
     run = {"seconds": 0.0, "cases": {}, "recorded_nothing": {}, "returncode": None}
     ordered_paths = [test_files[name] for name in to_write]
     if ordered_paths:
@@ -559,7 +561,10 @@ def main(argv=None) -> int:
             # A blocked function must not leave a differential test or an unvalidated vector behind;
             # a released hold goes back.
             test_path = root / NATIVE_TEST_DIR / f"test_{name}.py"
-            if name not in kept_existing and test_path.is_file() and GENERATED_MARKER in test_path.read_text():
+            if name in previous_tests:
+                test_path.parent.mkdir(parents=True, exist_ok=True)
+                test_path.write_text(previous_tests[name])
+            elif test_path.is_file() and GENERATED_MARKER in test_path.read_text():
                 test_path.unlink()
             if name in held_in_batch:
                 held_restore.append(name)
@@ -579,6 +584,10 @@ def main(argv=None) -> int:
                       "held: the batch fixture did not produce a retail comparison")
             current_holds[name] = reason
         write_holds(root, current_holds)
+        # The build was made while those holds were released; regenerate so the dispatch table and
+        # binary no longer contain a native whose hold is back.
+        if not args.no_build:
+            rebuild_bridge(root, exe, gen_dir, build_dir)
 
     record_statuses: dict[str, str] = {}
     if completed and not args.no_records:

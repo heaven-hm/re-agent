@@ -16,7 +16,9 @@
      "the gone flag at object+0x2a",
      "the list links rewritten by List_Remove",
      "the task reference count decremented by TaskRef_Remove"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x004894E0"
   },
@@ -34,7 +36,9 @@
     "observables": [
      "the task reference count decremented by the guarded TaskRef_Remove",
      "the action object unchanged"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x0048E230"
   },
@@ -52,7 +56,9 @@
     "observables": [
      "the task reference count decremented by the guarded TaskRef_Remove",
      "the null second slot left untouched"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x0048E5F0"
   },
@@ -71,7 +77,9 @@
      "the cleared flag at object+8",
      "the task reference count",
      "the list links rewritten by List_Remove"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x004511D0"
   },
@@ -89,7 +97,9 @@
     "observables": [
      "the task reference count",
      "the VarString fields at ambient+0x1bc"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x0044C700"
   },
@@ -106,7 +116,9 @@
     ],
     "observables": [
      "eax returned by the existence check"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x004B5B60"
   },
@@ -124,7 +136,9 @@
     "observables": [
      "the task reference count",
      "the human block unchanged"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x0045EFD0"
   },
@@ -141,7 +155,9 @@
     ],
     "observables": [
      "the return status and the human block unchanged"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x0045D360"
   },
@@ -159,7 +175,9 @@
     "observables": [
      "the list tail pointer",
      "the item node links at item+0x54"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x0046B940"
   },
@@ -177,7 +195,9 @@
     "observables": [
      "the task reference count",
      "the cleared word at map+0x90"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x0046A0A0"
   },
@@ -195,7 +215,9 @@
     "observables": [
      "the tracking global at 0x005BDD98",
      "the map block unchanged"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x0046AA80"
   },
@@ -212,7 +234,9 @@
     ],
     "observables": [
      "the dish block after the call"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x00448CF0"
   },
@@ -229,7 +253,9 @@
     ],
     "observables": [
      "the object block after the call"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x00438DA0"
   },
@@ -246,7 +272,9 @@
     ],
     "observables": [
      "the lens block after the call"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x00442070"
   },
@@ -263,7 +291,9 @@
     ],
     "observables": [
      "eax returned by the parser"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x004B9CA0"
   },
@@ -280,7 +310,9 @@
     ],
     "observables": [
      "eax returned by the statement parser"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x004BF580"
   },
@@ -298,7 +330,9 @@
     "observables": [
      "the out-parameter word",
      "eax returned by the lookup"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x004C0620"
   },
@@ -316,7 +350,9 @@
     "observables": [
      "the task reference count",
      "the manager block"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x0051C0A0"
   },
@@ -334,7 +370,9 @@
     "observables": [
      "the written dump buffer fields",
      "the trailing car bytes at +0x70..+0x75 of the dump"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x0042FB10"
   },
@@ -351,7 +389,9 @@
     ],
     "observables": [
      "the heli block fields written by Vehicle_LoadState"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x00432F20"
   },
@@ -368,7 +408,9 @@
     ],
     "observables": [
      "the dump buffer and the trailing serialized heli fields"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x00432F40"
   },
@@ -386,7 +428,9 @@
     "observables": [
      "the dump buffer written by Vehicle_SaveState",
      "the trailing plane bytes at dump+0x70..+0x74"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x00434DA0"
   },
@@ -403,7 +447,9 @@
     ],
     "observables": [
      "the gun block fields at +0xf4, +0xf8, +0x100, +0x128 and +0x12c"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x004789C0"
   },
@@ -421,7 +467,9 @@
     "observables": [
      "the alarm block unchanged",
      "the status byte"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x0043A5F0"
   },
@@ -438,7 +486,9 @@
     ],
     "observables": [
      "eax (the handler pointer) vs retail"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x00460070"
   },
@@ -456,7 +506,9 @@
     "observables": [
      "eax vs retail",
      "the climb slot at human+0x7b4"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x004636A0"
   },
@@ -473,7 +525,9 @@
     ],
     "observables": [
      "the parameter block unchanged"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x004F1D80"
   },
@@ -490,7 +544,9 @@
     ],
     "observables": [
      "eax (the dead byte forwarded from Human_IsDead)"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x00451330"
   },
@@ -508,7 +564,9 @@
     "observables": [
      "eax (the method index)",
      "the first method record (name pointer and used flag)"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x004978D0"
   },
@@ -526,7 +584,9 @@
     "observables": [
      "eax (the forwarded frame height)",
      "the sprite and frame buffers"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x004B70F0"
   },
@@ -544,7 +604,9 @@
     "observables": [
      "eax (the found node pointer)",
      "the list bucket and node buffers"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x00496450"
   },
@@ -561,7 +623,9 @@
     ],
     "observables": [
      "the 0x2a dwords copied into the camera at +0x100"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x0052A1F0"
   },
@@ -578,7 +642,9 @@
     ],
     "observables": [
      "the 0x2a dwords written into the destination buffer"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x0052A1D0"
   },
@@ -595,7 +661,9 @@
     ],
     "observables": [
      "the 6+10 copied words and the header/status fields in the ObjInfo"
-    ]
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
    },
    "va": "0x004D9480"
   }
