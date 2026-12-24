@@ -226,7 +226,7 @@ void AddAmmo_GetParams(void * taskPtr, void ** outParams);
 void AddAmmo_Init(void);
 void AddAmmo_Run(AddAmmo * taskPtr);
 void Adpcm_Decode(const unsigned char * src, short * dst, int intValue, AdpcmState * adpcmState);
-uint32_t Adpcm_Init();
+uint32_t Adpcm_Init(uint16_t * state, uint16_t channels);
 void AeroPart_Init(AeroPart * aeroPart, float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7);
 void Afterburner_Close(void);
 void Afterburner_Create(Part * part, MagicCreateArg * magicCreateArg);
