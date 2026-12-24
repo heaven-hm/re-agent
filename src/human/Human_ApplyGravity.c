@@ -17,10 +17,11 @@
 
 void Human_ApplyGravity(Human * human2)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
-  *(float *)(human + 0x664) = *(float *)(human + 0x664) * 0.99;
-  *(float *)(human + 0x668) = *(float *)(human + 0x668) * 0.99;
-  *(float *)(human + 0x66c) = (*(float *)(human + 0x66c) - 84.74169) * 0.99;
+  rt_native_method_enter(0x00463770u, "Human_ApplyGravity", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x664)))) = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x664))))) * igi_bits_float(0x3f7d70a4u));
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x668)))) = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x668))))) * igi_bits_float(0x3f7d70a4u));
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x66c)))) = igi_float_bits((igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x66c))))) - igi_bits_float(0x42a97bbfu)) * igi_bits_float(0x3f7d70a4u));
   return;
 
 }

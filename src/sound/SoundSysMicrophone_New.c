@@ -17,6 +17,7 @@
 
 uint32_t SoundSysMicrophone_New(uint32_t parent, uint32_t unknownValue)
 {
+  rt_native_method_enter(0x004EBBA0u, "SoundSysMicrophone_New", 2u, (uint64_t)(uint32_t)(parent), (uint64_t)(uint32_t)(unknownValue));
   int32_t intValue1;
 
   intValue1 = Task_New(parent,globalData_0054db68,0);
@@ -33,5 +34,5 @@ uint32_t SoundSysMicrophone_New(uint32_t parent, uint32_t unknownValue)
     *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x44)))) = 0;
     *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x60)))) = unknownValue;
   }
-  return 0;
+  return (uint32_t)intValue1;
 }

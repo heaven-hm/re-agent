@@ -1,0 +1,3995 @@
+{
+ "aggregate": {
+  "mean_minimum": 0.064609,
+  "natives_at_1_0": 4,
+  "rows": 90,
+  "score_mean": {
+   "argument_matrix": 0.384115,
+   "cfg_blocks": 0.66797,
+   "fault_parity": 0.077778,
+   "return_values": 0.95
+  }
+ },
+ "committed_sha256": "64350ac4fc7fdf13ed327b8613ef70950f138cfaf888ebc135152fcba66e8e96",
+ "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+ "floor": {
+  "mean_minimum": 0.064609
+ },
+ "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+ "r2": {
+  "tool": "radare2",
+  "version": "6.2.0 +0 abi:132 @ darwin-arm_64"
+ },
+ "rows": [
+  {
+   "address": "0x0044D420",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "2": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 14
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 2
+    },
+    "sweep": {
+     "fault": 20,
+     "ok": 11,
+     "timeout": 0,
+     "unsupported": 1
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "ai",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 1.0,
+    "fault_parity": 0.0,
+    "return_values": 0.5
+   },
+   "symbol": "AIAction_Activate"
+  },
+  {
+   "address": "0x0044D260",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "2": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 13
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 2
+    },
+    "sweep": {
+     "fault": 18,
+     "ok": 13,
+     "timeout": 0,
+     "unsupported": 1
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "ai",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 1.0,
+    "fault_parity": 0.0,
+    "return_values": 0.5
+   },
+   "symbol": "AIAction_Dead"
+  },
+  {
+   "address": "0x0044DA80",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "2": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 13
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 2
+    },
+    "sweep": {
+     "fault": 17,
+     "ok": 13,
+     "timeout": 0,
+     "unsupported": 2
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "ai",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 1.0,
+    "fault_parity": 0.0,
+    "return_values": 0.5
+   },
+   "symbol": "AIAction_Idle"
+  },
+  {
+   "address": "0x0044D0E0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "2": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 14
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 2
+    },
+    "sweep": {
+     "fault": 16,
+     "ok": 15,
+     "timeout": 0,
+     "unsupported": 1
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "ai",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 1.0,
+    "fault_parity": 0.0,
+    "return_values": 0.5
+   },
+   "symbol": "AIAction_Patrol"
+  },
+  {
+   "address": "0x0044D6E0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "2": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 15
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 2
+    },
+    "sweep": {
+     "fault": 17,
+     "ok": 13,
+     "timeout": 0,
+     "unsupported": 2
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "ai",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 1.0,
+    "fault_parity": 0.0,
+    "return_values": 0.5
+   },
+   "symbol": "AIAction_PlayAnimation"
+  },
+  {
+   "address": "0x0044D750",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "2": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 14
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 2
+    },
+    "sweep": {
+     "fault": 18,
+     "ok": 8,
+     "timeout": 0,
+     "unsupported": 6
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "ai",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 1.0,
+    "fault_parity": 0.0,
+    "return_values": 0.5
+   },
+   "symbol": "AIAction_PlaySound"
+  },
+  {
+   "address": "0x0044D510",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "2": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 10
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 2
+    },
+    "sweep": {
+     "fault": 15,
+     "ok": 14,
+     "timeout": 0,
+     "unsupported": 3
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "ai",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 1.0,
+    "fault_parity": 0.0,
+    "return_values": 0.5
+   },
+   "symbol": "AIAction_RunToNode"
+  },
+  {
+   "address": "0x0044D4A0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "2": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 12
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 17,
+     "ok": 10,
+     "timeout": 0,
+     "unsupported": 5
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "ai",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 1.0,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "AIAction_WalkToNode"
+  },
+  {
+   "address": "0x0043A710",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "world",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "AlarmLight_Activate"
+  },
+  {
+   "address": "0x004F3BA0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 19,
+     "ok": 13,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "anim",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "AnimTask_RegisterSymbols"
+  },
+  {
+   "address": "0x00504530",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 11,
+     "ok": 21,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "world",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "AreaActivate_Activate"
+  },
+  {
+   "address": "0x004A28B0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "-1": false,
+      "0": true,
+      "1": true,
+      "max": true,
+      "min": false,
+      "typical": true
+     },
+     "2": {
+      "-1": false,
+      "0": true,
+      "1": false,
+      "max": false,
+      "min": true,
+      "typical": true
+     },
+     "3": {
+      "-1": true,
+      "0": true,
+      "1": false,
+      "max": false,
+      "min": false,
+      "typical": true
+     },
+     "4": {
+      "-1": false,
+      "0": true,
+      "1": false,
+      "max": false,
+      "min": false,
+      "typical": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 0
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 0,
+     "ok": 32,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.481481,
+   "module": "fx",
+   "scores": {
+    "argument_matrix": 0.481481,
+    "cfg_blocks": 1.0,
+    "fault_parity": 1.0,
+    "return_values": 1.0
+   },
+   "symbol": "BandFilter_SetFont"
+  },
+  {
+   "address": "0x004D5FD0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "-1": true,
+      "0": true,
+      "1": true,
+      "max": false,
+      "min": false,
+      "typical": true
+     },
+     "2": {
+      "-1": false,
+      "0": true,
+      "1": true,
+      "max": true,
+      "min": false,
+      "typical": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 9
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 8,
+     "ok": 24,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "anim",
+   "scores": {
+    "argument_matrix": 0.6,
+    "cfg_blocks": 1.0,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "BoneObj_InitFade"
+  },
+  {
+   "address": "0x004449C0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 17,
+     "ok": 15,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "world",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Cabinet_AddSymbols"
+  },
+  {
+   "address": "0x0042FCE0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 14,
+     "ok": 18,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "vehicle",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Car_RegisterSymbols"
+  },
+  {
+   "address": "0x0046A080",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "-1": true,
+      "0": true,
+      "1": true,
+      "max": false,
+      "min": false,
+      "typical": true
+     },
+     "2": {
+      "-1": false,
+      "0": true,
+      "1": true,
+      "max": true,
+      "min": false,
+      "typical": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 9
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 7,
+     "ok": 25,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "menu",
+   "scores": {
+    "argument_matrix": 0.6,
+    "cfg_blocks": 1.0,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "ComputerMap_SetNoise"
+  },
+  {
+   "address": "0x00487920",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 15,
+     "ok": 17,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "sound",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "ConditionalContainer_Activate"
+  },
+  {
+   "address": "0x004253C0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 14,
+     "ok": 18,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "sound",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "ConditionalSound_Activate"
+  },
+  {
+   "address": "0x00423CB0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 15,
+     "ok": 17,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "menu",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "ControlsMenu_Activate"
+  },
+  {
+   "address": "0x004F4FB0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 16,
+     "ok": 16,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "cutscene",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "CutScene_RegisterVarsHandler"
+  },
+  {
+   "address": "0x0052D610",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "-1": false,
+      "0": false,
+      "1": false,
+      "max": false,
+      "min": false,
+      "typical": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 16
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 21,
+     "ok": 5,
+     "timeout": 0,
+     "unsupported": 6
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "datetime",
+   "scores": {
+    "argument_matrix": 0.222222,
+    "cfg_blocks": 1.0,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "DateTime_FormatMs"
+  },
+  {
+   "address": "0x00447A90",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "world",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Door_AddSymbols"
+  },
+  {
+   "address": "0x00488AD0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 11,
+     "ok": 21,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "editvariable",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "EditVariable_Activate"
+  },
+  {
+   "address": "0x00481F90",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 9,
+     "ok": 23,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "fx",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "ExplodeObject_RegisterVarsHandler"
+  },
+  {
+   "address": "0x00512BA0",
+   "detail": {
+    "argument_matrix": {},
+    "cfg": {
+     "covered": 5,
+     "total": 5
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 0
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 0,
+     "ok": 32,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 1.0,
+   "module": "fx",
+   "scores": {
+    "argument_matrix": 1.0,
+    "cfg_blocks": 1.0,
+    "fault_parity": 1.0,
+    "return_values": 1.0
+   },
+   "symbol": "Glow_QueueAll"
+  },
+  {
+   "address": "0x00488430",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 16,
+     "ok": 16,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "ai",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "GuardGenerator_Activate"
+  },
+  {
+   "address": "0x00450770",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 12,
+     "ok": 20,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "HumanAI_AddSymbols"
+  },
+  {
+   "address": "0x0040B410",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 15
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 10
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 18,
+     "ok": 14,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.4,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "HumanPlayer_RunBackLeftUpdate"
+  },
+  {
+   "address": "0x0040B5C0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 15
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 10
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 14,
+     "ok": 18,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.4,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "HumanPlayer_RunBackRightUpdate"
+  },
+  {
+   "address": "0x0040B240",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 7,
+     "total": 17
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 12
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.411765,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "HumanPlayer_RunBackUpdate"
+  },
+  {
+   "address": "0x0040AEF0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 15
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 7
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 14,
+     "ok": 18,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.4,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "HumanPlayer_RunForwardLeftUpdate"
+  },
+  {
+   "address": "0x0040B0A0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 15
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 9
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 12,
+     "ok": 20,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.4,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "HumanPlayer_RunForwardRightUpdate"
+  },
+  {
+   "address": "0x0040B760",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 7,
+     "total": 17
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 12
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.411765,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "HumanPlayer_RunLeftUpdate"
+  },
+  {
+   "address": "0x0040B920",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 7,
+     "total": 17
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 8
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 12,
+     "ok": 20,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.411765,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "HumanPlayer_RunRightUpdate"
+  },
+  {
+   "address": "0x0040DD00",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 7,
+     "total": 7
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 14
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 16,
+     "ok": 16,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 1.0,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "HumanPlayer_State41Update"
+  },
+  {
+   "address": "0x0040AA30",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 4,
+     "total": 5
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 9
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.8,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "HumanState_Update17"
+  },
+  {
+   "address": "0x0040AAC0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 4,
+     "total": 5
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 11
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.8,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "HumanState_Update18"
+  },
+  {
+   "address": "0x00460850",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 16,
+     "ok": 16,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Human_RegisterVarsHandler"
+  },
+  {
+   "address": "0x0041DB30",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "menu",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "InputBox_Activate"
+  },
+  {
+   "address": "0x0051BCC0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 11,
+     "ok": 21,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "core",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "LevelTimer_Register"
+  },
+  {
+   "address": "0x0041F1E0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "menu",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "ListBox_Activate"
+  },
+  {
+   "address": "0x004D0EE0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "-1": true,
+      "0": true,
+      "1": true,
+      "max": false,
+      "min": false,
+      "typical": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 0
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 0,
+     "ok": 32,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.666667,
+   "module": "render",
+   "scores": {
+    "argument_matrix": 0.666667,
+    "cfg_blocks": 1.0,
+    "fault_parity": 1.0,
+    "return_values": 1.0
+   },
+   "symbol": "Mesh3D_SetLodScale"
+  },
+  {
+   "address": "0x00495F30",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "-1": true,
+      "0": true,
+      "1": true,
+      "max": false,
+      "min": false,
+      "typical": true
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 0
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 0,
+     "ok": 32,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.666667,
+   "module": "sound",
+   "scores": {
+    "argument_matrix": 0.666667,
+    "cfg_blocks": 1.0,
+    "fault_parity": 1.0,
+    "return_values": 1.0
+   },
+   "symbol": "Music_SetSfxVolume"
+  },
+  {
+   "address": "0x004C0900",
+   "detail": {
+    "argument_matrix": {},
+    "cfg": {
+     "covered": 3,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 0
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 0,
+     "ok": 32,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 1.0,
+   "module": "qtask",
+   "scores": {
+    "argument_matrix": 1.0,
+    "cfg_blocks": 1.0,
+    "fault_parity": 1.0,
+    "return_values": 1.0
+   },
+   "symbol": "QvmAsm_RegisterOps"
+  },
+  {
+   "address": "0x004C10E0",
+   "detail": {
+    "argument_matrix": {},
+    "cfg": {
+     "covered": 3,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 0
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 0,
+     "ok": 32,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 1.0,
+   "module": "qtask",
+   "scores": {
+    "argument_matrix": 1.0,
+    "cfg_blocks": 1.0,
+    "fault_parity": 1.0,
+    "return_values": 1.0
+   },
+   "symbol": "QvmDis_RegisterOps"
+  },
+  {
+   "address": "0x00442890",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 14,
+     "ok": 18,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "scamera",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SCamera_AddSymbols"
+  },
+  {
+   "address": "0x004BAB80",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 1,
+     "total": 1
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 8
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 16,
+     "ok": 13,
+     "timeout": 0,
+     "unsupported": 3
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "script",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 1.0,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Script_FindSymbol"
+  },
+  {
+   "address": "0x004BAD40",
+   "detail": {
+    "argument_matrix": {},
+    "cfg": {
+     "covered": 5,
+     "total": 7
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 1
+    },
+    "return_values": {
+     "asserted": 0,
+     "distinct": 0
+    },
+    "sweep": {
+     "fault": 32,
+     "ok": 0,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "script",
+   "scores": {
+    "argument_matrix": 1.0,
+    "cfg_blocks": 0.714286,
+    "fault_parity": 0.0,
+    "return_values": 0.0
+   },
+   "symbol": "Script_FreeSymbols"
+  },
+  {
+   "address": "0x0041C5A0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 17,
+     "ok": 15,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "menu",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "ScrollListBox_Activate"
+  },
+  {
+   "address": "0x00454220",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 11
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 8
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 10,
+     "ok": 22,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.545455,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierFemale_AimUpdate"
+  },
+  {
+   "address": "0x00454410",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 9
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 10
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 11,
+     "ok": 21,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierFemale_LowerUpdate"
+  },
+  {
+   "address": "0x00454330",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 9
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 9
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 11,
+     "ok": 21,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierFemale_RaiseUpdate"
+  },
+  {
+   "address": "0x00453E50",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 7,
+     "total": 15
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 11
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.466667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierFemale_RunUpdate"
+  },
+  {
+   "address": "0x00453AE0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 8,
+     "total": 18
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 11
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 14,
+     "ok": 18,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.444444,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierFemale_StandUpdate"
+  },
+  {
+   "address": "0x00453CB0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 7,
+     "total": 15
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 7
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 10,
+     "ok": 22,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.466667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierFemale_WalkUpdate"
+  },
+  {
+   "address": "0x00457A00",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 9,
+     "total": 36
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 12
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.25,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierPistol_StandUpdate"
+  },
+  {
+   "address": "0x00458810",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 9
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 12
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 11,
+     "ok": 21,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierPistol_State11Update"
+  },
+  {
+   "address": "0x00458DD0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 9
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 9
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 11,
+     "ok": 21,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierPistol_State13Update"
+  },
+  {
+   "address": "0x00458950",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 9
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 11
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 18,
+     "ok": 14,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierPistol_State14Update"
+  },
+  {
+   "address": "0x00458A30",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 9
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 11
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierPistol_State15Update"
+  },
+  {
+   "address": "0x00458B10",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 9
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 13
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 14,
+     "ok": 18,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierPistol_State16Update"
+  },
+  {
+   "address": "0x00457FC0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 9,
+     "total": 25
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 11
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.36,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierPistol_State17Update"
+  },
+  {
+   "address": "0x00458BF0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 8,
+     "total": 19
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 11
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 12,
+     "ok": 20,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.421053,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierPistol_State19Update"
+  },
+  {
+   "address": "0x00457D30",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 9,
+     "total": 27
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 12
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 16,
+     "ok": 16,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.333333,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierPistol_State1Update"
+  },
+  {
+   "address": "0x00459040",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 9
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 7
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 8,
+     "ok": 24,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierPistol_State25Update"
+  },
+  {
+   "address": "0x004582C0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 11,
+     "total": 29
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 9
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 15,
+     "ok": 17,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.37931,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierPistol_State3Update"
+  },
+  {
+   "address": "0x004565A0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 9
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 13
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 14,
+     "ok": 18,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierRPG_AimFireRaiseUpdate"
+  },
+  {
+   "address": "0x004561A0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 4,
+     "total": 7
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 10
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 12,
+     "ok": 20,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.571429,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierRPG_AimLowerUpdate"
+  },
+  {
+   "address": "0x004560F0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 4,
+     "total": 7
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 8
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 11,
+     "ok": 21,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.571429,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierRPG_AimRaiseUpdate"
+  },
+  {
+   "address": "0x00456250",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 7,
+     "total": 13
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 15
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 15,
+     "ok": 17,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.538462,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierRPG_AimUpdate"
+  },
+  {
+   "address": "0x00456A10",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 4,
+     "total": 10
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 11
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 15,
+     "ok": 17,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.4,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierRPG_AnimUpdate"
+  },
+  {
+   "address": "0x00456010",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 9
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 13
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 15,
+     "ok": 17,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierRPG_RaiseUpdate"
+  },
+  {
+   "address": "0x00455D80",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 16
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 9
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 10,
+     "ok": 22,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.375,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierRPG_RunUpdate"
+  },
+  {
+   "address": "0x00455A40",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 19
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 12
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.315789,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierRPG_StandUpdate"
+  },
+  {
+   "address": "0x00455BE0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 16
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 9
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 14,
+     "ok": 18,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.375,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "SoldierRPG_WalkUpdate"
+  },
+  {
+   "address": "0x0045BF90",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 7,
+     "total": 13
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 12
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.538462,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Soldier_AimRun"
+  },
+  {
+   "address": "0x0045BDC0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 12
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 9
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 10,
+     "ok": 22,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.5,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Soldier_CrouchAimRun"
+  },
+  {
+   "address": "0x0045BB40",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 4,
+     "total": 7
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 12
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 13,
+     "ok": 19,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.571429,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Soldier_LowerRun"
+  },
+  {
+   "address": "0x0045BA80",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 4,
+     "total": 7
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 12
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 18,
+     "ok": 14,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.571429,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Soldier_RaiseRun"
+  },
+  {
+   "address": "0x0045BED0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 4,
+     "total": 7
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 11
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 14,
+     "ok": 18,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.571429,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Soldier_RiseAimRun"
+  },
+  {
+   "address": "0x0045B9C0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 4,
+     "total": 7
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 7
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 10,
+     "ok": 22,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.571429,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Soldier_StandUpRun"
+  },
+  {
+   "address": "0x0045B6E0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 11
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 11
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 16,
+     "ok": 16,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.545455,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Soldier_State10Update"
+  },
+  {
+   "address": "0x0045B820",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 6,
+     "total": 9
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 11
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 10,
+     "ok": 22,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Soldier_State12Update"
+  },
+  {
+   "address": "0x0045AD10",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 11,
+     "total": 29
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 8
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 7,
+     "ok": 25,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.37931,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Soldier_State2Update"
+  },
+  {
+   "address": "0x0045B900",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "cfg": {
+     "covered": 4,
+     "total": 7
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 6
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 9,
+     "ok": 23,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "human",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.571429,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Soldier_ToCrouchRun"
+  },
+  {
+   "address": "0x00485770",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 16,
+     "ok": 16,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "menu",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "StatusMessage_Activate"
+  },
+  {
+   "address": "0x00445860",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 17,
+     "ok": 15,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "world",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Switch_AddSymbols"
+  },
+  {
+   "address": "0x00516600",
+   "detail": {
+    "argument_matrix": {},
+    "cfg": {
+     "covered": 3,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 0
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 0,
+     "ok": 32,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 1.0,
+   "module": "misc",
+   "scores": {
+    "argument_matrix": 1.0,
+    "cfg_blocks": 1.0,
+    "fault_parity": 1.0,
+    "return_values": 1.0
+   },
+   "symbol": "TerrDraw_Init"
+  },
+  {
+   "address": "0x0041E5A0",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 14,
+     "ok": 18,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "menu",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "ToggleBox_Activate"
+  },
+  {
+   "address": "0x0043F700",
+   "detail": {
+    "argument_matrix": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "cfg": {
+     "covered": 2,
+     "total": 3
+    },
+    "fault_parity": {
+     "asserted": 0,
+     "faulting_inputs": 3
+    },
+    "return_values": {
+     "asserted": 1,
+     "distinct": 1
+    },
+    "sweep": {
+     "fault": 14,
+     "ok": 18,
+     "timeout": 0,
+     "unsupported": 0
+    }
+   },
+   "measurement_commit": "9079ddd656279befa4c06059921d0a3a2e6d04a8",
+   "minimum": 0.0,
+   "module": "render",
+   "scores": {
+    "argument_matrix": 0.333333,
+    "cfg_blocks": 0.666667,
+    "fault_parity": 0.0,
+    "return_values": 1.0
+   },
+   "symbol": "Wire_Activate"
+  }
+ ],
+ "schema": "igi-coverage-score-register/1",
+ "sweep": {
+  "model": "per-iteration Random(f'{symbol}:{seed}:{i}') mutates a committed case (or a synthetic zeroed template when there are none): scalar values come from boundaries, neighbouring mutations of the case value or random 32-bit values; pointer values are NULL, unaligned, a high invalid address or a mapped scratch buffer.",
+  "seed": "coverage-score/1",
+  "size": 32,
+  "source": "tests/native/test_<Symbol>.py cases"
+ }
+}

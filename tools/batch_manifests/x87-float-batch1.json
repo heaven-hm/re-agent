@@ -1,0 +1,158 @@
+{
+ "name": "x87-float-batch1",
+ "rows": [
+  {
+   "function": "Human_GetMatrix",
+   "va": "0x00463140",
+   "module": "human",
+   "case": "returns_matrix_pointer",
+   "code": "res = h.check(\"Human_GetMatrix\", args=[0x00B00000])\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00463140, executed in the Unicorn oracle.",
+    "fixture_provenance": "One guest Human pointer; retail body loads [esp+4], adds 0x78 and returns it.",
+    "observables": ["eax", "guest memory unchanged"]
+   }
+  },
+  {
+   "function": "SoundSysMicrophone_GetPos",
+   "va": "0x004EBDE0",
+   "module": "sound",
+   "case": "returns_position_pointer",
+   "code": "res = h.check(\"SoundSysMicrophone_GetPos\", args=[0x00B00000])\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EBDE0, executed in the Unicorn oracle.",
+    "fixture_provenance": "One guest Microphone pointer; retail body loads [esp+4], adds 0x48 and returns it.",
+    "observables": ["eax", "guest memory unchanged"]
+   }
+  },
+  {
+   "function": "Viewport_GetRect",
+   "va": "0x004E8200",
+   "module": "camera",
+   "case": "returns_rect_pointer",
+   "code": "res = h.check(\"Viewport_GetRect\", args=[0x00B00000])\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E8200, executed in the Unicorn oracle.",
+    "fixture_provenance": "One guest Viewport pointer; retail body loads [esp+4], adds 0x34 and returns it.",
+    "observables": ["eax", "guest memory unchanged"]
+   }
+  },
+  {
+   "function": "BackgroundFX_Run",
+   "va": "0x00419800",
+   "module": "fx",
+   "case": "adds_one_to_timer",
+   "code": "import struct\neffect = 0x00B00000\nres = h.check(\"BackgroundFX_Run\", args=[effect], mem={effect + 0x20: struct.pack(\"<I\", 0x3FC00000)}, watch={effect + 0x20: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00419800, executed in the Unicorn oracle.",
+    "fixture_provenance": "Timer float 1.5f (0x3FC00000) at object+0x20; retail fld/fadd 1.0f/fstp adds one.",
+    "limitations": ["Single normal float; the x87 80-bit intermediate rounds to the stored float for this exact sum."],
+    "observables": ["the dword at object+0x20 after the add"]
+   }
+  },
+  {
+   "function": "ExplodeMagicObj_Hit",
+   "va": "0x0043C2B0",
+   "module": "fx",
+   "case": "accumulates_hit_argument",
+   "code": "import struct\nobj, arg = 0x00B00000, 0x00B00200\nmem = {obj + 0x13c: struct.pack(\"<I\", 0x40200000), arg + 4: struct.pack(\"<I\", 0x3FA00000)}\nres = h.check(\"ExplodeMagicObj_Hit\", args=[obj, arg], mem=mem, watch={obj + 0x13c: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0043C2B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Object float 2.5f at +0x13c and hit-arg float 1.25f at +4; retail fld/fadd/fstp stores their sum.",
+    "limitations": ["Single normal float pair."],
+    "observables": ["the dword at object+0x13c after the add"]
+   }
+  },
+  {
+   "function": "BoneObj_UpdateAnimDirection",
+   "va": "0x004D6550",
+   "module": "anim",
+   "case": "negative_speed_sets_reverse_bit",
+   "code": "import struct\ninst = 0x00B00000\nmem = {inst + 0x28: struct.pack(\"<I\", 0xBF800000), inst + 8: struct.pack(\"<I\", 0)}\nres = h.check(\"BoneObj_UpdateAnimDirection\", args=[inst], mem=mem, watch={inst + 8: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D6550, executed in the Unicorn oracle.",
+    "fixture_provenance": "Speed float -1.0f at +0x28 and zero flag word at +8; retail fcomp 0.0 sets C0 for below and the body ORs bit 1.",
+    "observables": ["the flag word at inst+8"]
+   }
+  },
+  {
+   "function": "BoneObj_UpdateAnimDirection",
+   "va": "0x004D6550",
+   "module": "anim",
+   "case": "positive_speed_clears_reverse_bit",
+   "code": "import struct\ninst = 0x00B00000\nmem = {inst + 0x28: struct.pack(\"<I\", 0x3F800000), inst + 8: struct.pack(\"<I\", 0xFFFFFFFF)}\nres = h.check(\"BoneObj_UpdateAnimDirection\", args=[inst], mem=mem, watch={inst + 8: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D6550, executed in the Unicorn oracle.",
+    "fixture_provenance": "Speed float 1.0f at +0x28 and all-ones flag word at +8; retail clears bit 1.",
+    "observables": ["the flag word at inst+8"]
+   }
+  },
+  {
+   "function": "BoneObj_UpdateAnimDirection",
+   "va": "0x004D6550",
+   "module": "anim",
+   "case": "nan_speed_is_below_like_x87",
+   "code": "import struct\ninst = 0x00B00000\nmem = {inst + 0x28: struct.pack(\"<I\", 0x7FC00000), inst + 8: struct.pack(\"<I\", 0)}\nres = h.check(\"BoneObj_UpdateAnimDirection\", args=[inst], mem=mem, watch={inst + 8: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D6550, executed in the Unicorn oracle.",
+    "fixture_provenance": "Positive quiet NaN at +0x28; x87 fcomp sets C0=1 for unordered, so retail takes the same branch as a negative speed.",
+    "observables": ["the flag word at inst+8"]
+   }
+  },
+  {
+   "function": "OffscreenBuffer_SetTarget",
+   "va": "0x00498410",
+   "module": "render",
+   "case": "copies_target_and_converts_two_words",
+   "code": "import struct\nobj = 0x00B00000\nmem = {obj: struct.pack(\"<III\", 7, 9, 11)}\nres = h.check(\"OffscreenBuffer_SetTarget\", args=[obj], mem=mem, watch={0x00BCAAA0: 0x30})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498410, executed in the Unicorn oracle.",
+    "fixture_provenance": "Three target words (7, 9, 11) at the argument; retail copies them to 0x00BCAAA0/A4/A8, zeroes 0x00BCAAC0/C4 and fild/fstp-converts the first two into 0x00BCAAC8/CC.",
+    "observables": ["the offscreen target globals at 0x00BCAAA0..0x00BCAAD0"]
+   }
+  },
+  {
+   "function": "LevelFlow_GetTicksLeft",
+   "va": "0x004894B0",
+   "module": "core",
+   "case": "positive_ticks_after_elapsed",
+   "code": "import struct\nbase = 0x00B00000\nmem = {0x00BC2360: struct.pack(\"<I\", base), base + 0x74: struct.pack(\"<I\", 0x40000000), base + 0x68: struct.pack(\"<i\", 10)}\nres = h.check(\"LevelFlow_GetTicksLeft\", args=[], mem=mem)\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004894B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Global 0x00BC2360 points to a seeded record whose +0x74 float is 2.0f and +0x68 elapsed count is 10; retail multiplies by -30, rounds, negates and subtracts.",
+    "limitations": ["Single non-clamped value; the clamp branch is unexercised."],
+    "observables": ["eax"]
+   }
+  }
+ ]
+}

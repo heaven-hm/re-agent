@@ -159,7 +159,7 @@ GUEST_COMPARED_NAMES = (
     | set(NARROW_PARAM_NAMES)
     | set(EVIDENCE_BATCH_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
-    | {"DateTime_FormatMs"}
+    | {"DateTime_FormatMs", "TaskType_New", "TaskType_UpdateMasks"}
     | {name for name, _ in COPY_PASTE}
     | {
         "ParamString_Paste",
@@ -583,3 +583,15 @@ def test_param_q_task_note_copy_guest_parity(emu: Emu) -> None:
 
 def test_spline_obj_segment_delete_guest_parity(emu: Emu) -> None:
     pytest.skip("guest-side cube removal uses the inactive DynCube_Remove callee; the retail-oracle differential test supplies the verification evidence.")
+
+
+def test_task_type_new_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    emu.write(0x00AF5F05, b"\x00" * 0x30)
+    _assert_guest_identical(emu, "TaskType_New", [0x1234, 0x40, 0x181, 0])
+
+
+def test_task_type_update_masks_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    emu.write(0x00AF5F05, b"\x01" + b"\x00" * 0x2f)
+    _assert_guest_identical(emu, "TaskType_UpdateMasks", [])
