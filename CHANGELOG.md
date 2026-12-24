@@ -9,7 +9,28 @@ The version itself is single-sourced from [VERSION](VERSION); this file never
 restates it. Entries cite the pull request that landed the change. Verification
 claims are not made here — see the release notes and the ledgers named below.
 
-## [Unreleased] — planned as 0.2.1
+## [Unreleased] — planned as 0.3.1
+
+## [0.3.0] - 2026-12-24
+
+The swarm release: **2,238 active direct-native C11 functions** (1,713 at 0.2.0) and
+**590 `VERIFIED` review records** (67 at 0.2.0), each activation carrying its own retail
+record, golden vector and test. 46 pull requests landed after the `v0.2.0` tag.
+
+### Added
+
+- **x87 and ABI bodies activated in batches** — float, int-conversion and stack-frame
+  groups, each with vectors, tests and review records (#212, #220, #224, #218).
+- **Return-value, indirect-call and extra-out batches** bringing the body catalogue to
+  2,238 live natives (#229, #231, #232, #223).
+- **Catalog parity and gate hygiene**: coverage-score register, x87 helper
+  `verify_sources` support, and body-refusal reporting (#228, #226, #230, #233).
+
+### Notes
+
+- macOS arm64 only, hybrid execution mode. Strict native boot remains **not achieved**
+  (`AppMain_WinMain @ 0x0048F530`, refused at `abi`/`uses-x87`); the gate verdict and the
+  measured counts for this tag are quoted in the release notes, not here.
 
 ## [0.2.0] - 2026-12-23
 
