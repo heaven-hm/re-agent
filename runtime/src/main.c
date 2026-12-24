@@ -82,6 +82,18 @@ void igi_x87_set_control(uint32_t control)
     rt_current_ctx()->fcw = control & 0xFFFFu;
 }
 
+/* The guest status word, for recovered C11 natives that model an x87 instruction's
+ * exception and condition bits (declared to src/ in win32.h). */
+uint32_t igi_x87_status(void)
+{
+    return rt_current_ctx()->fsw;
+}
+
+void igi_x87_set_status(uint32_t status)
+{
+    rt_current_ctx()->fsw = status & 0xFFFFu;
+}
+
 /* ---- logging ------------------------------------------------------------ */
 
 static FILE *log_file;

@@ -199,12 +199,27 @@ uint32_t AppMain_WinMain(HINSTANCE instance, uint32_t previous_instance, uint32_
              retail's check would take it. A compile-time fold to -1 would pass whatever
              the control word said, which is the same check with its teeth pulled. */
           uint32_t roundingControl = (igi_x87_control() >> 10) & 3u;
+          uint32_t roundedUp = 0u;
           if (roundingControl == 1u || roundingControl == 0u) {
             localVar_424 = 0xfffffffffffffffeULL;
           }
           else {
             localVar_424 = 0xffffffffffffffffULL;
+            roundedUp = 1u;
           }
+          /* fistp of -1.75 is inexact, so it also leaves state in the guest status word:
+             the precision exception bit (PE, 0x20) is raised, C1 records the direction it
+             rounded (set when the result went up, toward zero here), and C0, C2 and C3 are
+             cleared. Retail code that reads the word afterwards through fnstsw sees those
+             bits, so the body writes them; leaving them untouched would report an exact
+             conversion. */
+          uint32_t statusWord = igi_x87_status();
+          statusWord &= ~0x4700u;   /* C0, C1, C2 and C3 */
+          statusWord |= 0x20u;      /* PE: the conversion lost the fraction */
+          if (roundedUp != 0u) {
+            statusWord |= 0x0200u;  /* C1: rounded toward zero */
+          }
+          igi_x87_set_status(statusWord);
         }
         if ((uint32_t)localVar_424 != localVar_450) {
           Error_Show((const char *)igi_ptr((uintptr_t)(string_Invalid_FPU_rounding_mode_May_b_00541dd4)));

@@ -30,6 +30,6 @@ blocking_evidence: the bridge's safety stage refuses the body with evidence gate
 cleared_when: AppContext_SetCountry passes the recovery-confidence gate so it appears in build/gen/src_dispatch.c; the boot must then advance past 0x0048F300 with c11_calls_measured greater than 1 and a frontier further into the entry chain
 
 measured_at: 2026-12-23
-measured_head: c321626d0
-measured_binary_sha256: fc237deefed2eabc1bfd5ee173cfbb951d3824137967a7db7d115c42cc40778f
+measured_head: 94a70b848
+measured_binary_sha256: d9a236f256387fd4a48425ce2f708a347e591dfa85d2fd7ff74d749e7d8cfacf
 measured_by: from-scratch build at 4fdbac1fc (rm -rf build build/gen, cmake -G Ninja -DCMAKE_BUILD_TYPE=Release), then two `IGI_EXEC_MODE=native IGI_HEADLESS=1 ./build/igi1` runs; re-confirmed after each develop merge -- f5ef967db (develop f6ee5d716) and a4983d0de (develop 3673aa409), 7f577cd72 (develop 2ff5598fc), c321626d0 (develop 10e1ba932, v0.2.0) -- and again after AppMain_WinMain's signature gained its fourth parameter and its __stdcall marker (ret 0x10), where two more runs print the same frontier and the rebuilt igi1 is 78836398...

@@ -338,3 +338,11 @@ def test_the_fpu_self_check_reads_the_guest_control_word() -> None:
     body = (ROOT / "src" / "core" / "AppMain_WinMain.c").read_text()
     assert "igi_x87_control()" in body
     assert "(uint64_t)(int64_t)-1.75f" not in body
+
+
+def test_the_fpu_self_check_models_the_status_word() -> None:
+    # fistp of -1.75 is inexact: PE (0x20) is raised and C1 (0x200) records the rounding
+    # direction. A body that only reads the control word would report an exact conversion.
+    body = (ROOT / "src" / "core" / "AppMain_WinMain.c").read_text()
+    assert "igi_x87_status()" in body and "igi_x87_set_status(statusWord)" in body
+    assert "0x20u" in body and "0x0200u" in body
