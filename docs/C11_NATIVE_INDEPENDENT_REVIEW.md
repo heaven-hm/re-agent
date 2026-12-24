@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 81 |
-| - oracle bucket | 81 |
+| VERIFIED (total) | 108 |
+| - oracle bucket | 108 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 81 |
+| VERIFIED | 108 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -880,13 +880,337 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The '0x1f' case reaches the digit branch first, so the lowercase-x clause is proven by 'ax'->0 and 'aX'->1 rather than by that case; the fixture says so in its own docstring.; The function reads token+0x14 as a 32-bit guest address; a token whose text pointer is null is not exercised, and retail would fault on it.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them; that is the #149/#156 contract, not a comparison that was made.; Mutation adequacy measured at this head per branch class rather than per function: 2/2 mutants killed. A mutant that survives says the fixture does not reach that branch, and the response was to add the case rather than to record a gap.
 - Notes: Read against the image rather than adopted from the lane's draft: the unconditional second-byte 'X' clause at 0x004C01BA is the part no intuitive fixture covers, and 'aX'/'ax'/'aQ' pin both sides of it. The two boundary cases exist because a mutant widening the digit range to 'first < ;' survived the eight original cases; they pin ':' (0x3A, the first byte retail excludes) and '/' (0x2F, below the strict lower bound), and the same mutant now fails the fixture.
 
+### `AICombat_EnterFollow` @ `0x0048C850`
+
+- Source: `src/ai/AICombat_EnterFollow.c`
+- Test: `tests/native/test_AICombat_EnterFollow.py::test_AICombat_EnterFollow`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048C850: 0048C850: 8b442408 mov eax, dword ptr [esp + 8]; 0048C854: c7401860c84800 mov dword ptr [eax + 0x18], 0x48c860; 0048C85B: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AICombat_EnterFollow through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048C860.
+- Observables compared: the watched store(s) action+0x18 = 0x0048C860 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048C860 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AICombat_EnterLookForTarget` @ `0x0048CAA0`
+
+- Source: `src/ai/AICombat_EnterLookForTarget.c`
+- Test: `tests/native/test_AICombat_EnterLookForTarget.py::test_AICombat_EnterLookForTarget`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048CAA0: 0048CAA0: 8b442408 mov eax, dword ptr [esp + 8]; 0048CAA4: c74018b0ca4800 mov dword ptr [eax + 0x18], 0x48cab0; 0048CAAB: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AICombat_EnterLookForTarget through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048CAB0.
+- Observables compared: the watched store(s) action+0x18 = 0x0048CAB0 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048CAB0 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AICombat_EnterReposition` @ `0x0048C750`
+
+- Source: `src/ai/AICombat_EnterReposition.c`
+- Test: `tests/native/test_AICombat_EnterReposition.py::test_AICombat_EnterReposition`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048C750: 0048C750: 8b442408 mov eax, dword ptr [esp + 8]; 0048C754: c7401860c74800 mov dword ptr [eax + 0x18], 0x48c760; 0048C75B: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AICombat_EnterReposition through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048C760.
+- Observables compared: the watched store(s) action+0x18 = 0x0048C760 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048C760 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AIDead_Start` @ `0x0048AB70`
+
+- Source: `src/ai/AIDead_Start.c`
+- Test: `tests/native/test_AIDead_Start.py::test_AIDead_Start`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048AB70: 0048AB70: 8b442408 mov eax, dword ptr [esp + 8]; 0048AB74: c7401880ab4800 mov dword ptr [eax + 0x18], 0x48ab80; 0048AB7B: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIDead_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048AB80.
+- Observables compared: the watched store(s) action+0x18 = 0x0048AB80 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048AB80 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AIIdle_Start` @ `0x0048E510`
+
+- Source: `src/ai/AIIdle_Start.c`
+- Test: `tests/native/test_AIIdle_Start.py::test_AIIdle_Start`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048E510: 0048E510: 8b442408 mov eax, dword ptr [esp + 8]; 0048E514: c7401820e54800 mov dword ptr [eax + 0x18], 0x48e520; 0048E51B: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIIdle_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048E520.
+- Observables compared: the watched store(s) action+0x18 = 0x0048E520 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048E520 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AIPlaySound_Start` @ `0x0048DF70`
+
+- Source: `src/ai/AIPlaySound_Start.c`
+- Test: `tests/native/test_AIPlaySound_Start.py::test_AIPlaySound_Start`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048DF70: 0048DF70: 8b442408 mov eax, dword ptr [esp + 8]; 0048DF74: c7401880df4800 mov dword ptr [eax + 0x18], 0x48df80; 0048DF7B: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIPlaySound_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048DF80.
+- Observables compared: the watched store(s) action+0x18 = 0x0048DF80 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048DF80 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AIRunToNode_Start` @ `0x0048EC40`
+
+- Source: `src/ai/AIRunToNode_Start.c`
+- Test: `tests/native/test_AIRunToNode_Start.py::test_AIRunToNode_Start`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048EC40: 0048EC40: 8b442408 mov eax, dword ptr [esp + 8]; 0048EC44: c7401850ec4800 mov dword ptr [eax + 0x18], 0x48ec50; 0048EC4B: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIRunToNode_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048EC50.
+- Observables compared: the watched store(s) action+0x18 = 0x0048EC50 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048EC50 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AIWalkToNode_Start` @ `0x0048EBE0`
+
+- Source: `src/ai/AIWalkToNode_Start.c`
+- Test: `tests/native/test_AIWalkToNode_Start.py::test_AIWalkToNode_Start`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048EBE0: 0048EBE0: 8b442408 mov eax, dword ptr [esp + 8]; 0048EBE4: c74018f0eb4800 mov dword ptr [eax + 0x18], 0x48ebf0; 0048EBEB: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIWalkToNode_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048EBF0.
+- Observables compared: the watched store(s) action+0x18 = 0x0048EBF0 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048EBF0 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AICombatAnya_Enter` @ `0x0048AC90`
+
+- Source: `src/ai/AICombatAnya_Enter.c`
+- Test: `tests/native/test_AICombatAnya_Enter.py::test_AICombatAnya_Enter`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048AC90: 0048AC90: 8b442408 mov eax, dword ptr [esp + 8]; 0048AC94: c74018c0ac4800 mov dword ptr [eax + 0x18], 0x48acc0; 0048AC9B: c7401c90ac4800 mov dword ptr [eax + 0x1c], 0x48ac90; 0048ACA2: 8b442404 mov eax, dword ptr [esp + 4]; 0048ACA6: c780503e000000000000 mov dword ptr [eax + 0x3e50], 0; 0048ACB0: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AICombatAnya_Enter through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048ACC0, action+0x1C = 0x0048AC90, state+0x3E50 = 0x00000000.
+- Observables compared: the watched store(s) action+0x18 = 0x0048ACC0, action+0x1C = 0x0048AC90, state+0x3E50 = 0x00000000 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048ACC0, action+0x1C = 0x0048AC90, state+0x3E50 = 0x00000000 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AICombat_EnterKneel` @ `0x0048C250`
+
+- Source: `src/ai/AICombat_EnterKneel.c`
+- Test: `tests/native/test_AICombat_EnterKneel.py::test_AICombat_EnterKneel`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048C250: 0048C250: 8b442404 mov eax, dword ptr [esp + 4]; 0048C254: c780503e000000000000 mov dword ptr [eax + 0x3e50], 0; 0048C25E: 8b442408 mov eax, dword ptr [esp + 8]; 0048C262: c7401880c24800 mov dword ptr [eax + 0x18], 0x48c280; 0048C269: c7401c50c24800 mov dword ptr [eax + 0x1c], 0x48c250; 0048C270: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AICombat_EnterKneel through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048C280, action+0x1C = 0x0048C250, state+0x3E50 = 0x00000000.
+- Observables compared: the watched store(s) action+0x18 = 0x0048C280, action+0x1C = 0x0048C250, state+0x3E50 = 0x00000000 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048C280, action+0x1C = 0x0048C250, state+0x3E50 = 0x00000000 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AICombat_EnterStand` @ `0x0048BBD0`
+
+- Source: `src/ai/AICombat_EnterStand.c`
+- Test: `tests/native/test_AICombat_EnterStand.py::test_AICombat_EnterStand`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048BBD0: 0048BBD0: 8b442408 mov eax, dword ptr [esp + 8]; 0048BBD4: c7401800bc4800 mov dword ptr [eax + 0x18], 0x48bc00; 0048BBDB: c7401cd0bb4800 mov dword ptr [eax + 0x1c], 0x48bbd0; 0048BBE2: 8b442404 mov eax, dword ptr [esp + 4]; 0048BBE6: c780503e000000000000 mov dword ptr [eax + 0x3e50], 0; 0048BBF0: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AICombat_EnterStand through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048BC00, action+0x1C = 0x0048BBD0, state+0x3E50 = 0x00000000.
+- Observables compared: the watched store(s) action+0x18 = 0x0048BC00, action+0x1C = 0x0048BBD0, state+0x3E50 = 0x00000000 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048BC00, action+0x1C = 0x0048BBD0, state+0x3E50 = 0x00000000 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AISetCombat_Start` @ `0x0048E540`
+
+- Source: `src/ai/AISetCombat_Start.c`
+- Test: `tests/native/test_AISetCombat_Start.py::test_AISetCombat_Start`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048E540: 0048E540: 8b442408 mov eax, dword ptr [esp + 8]; 0048E544: c7401860e54800 mov dword ptr [eax + 0x18], 0x48e560; 0048E54B: c74020f0e54800 mov dword ptr [eax + 0x20], 0x48e5f0; 0048E552: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AISetCombat_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048E560, action+0x20 = 0x0048E5F0.
+- Observables compared: the watched store(s) action+0x18 = 0x0048E560, action+0x20 = 0x0048E5F0 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048E560, action+0x20 = 0x0048E5F0 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AIFallFlat_Start` @ `0x0048EB40`
+
+- Source: `src/ai/AIFallFlat_Start.c`
+- Test: `tests/native/test_AIFallFlat_Start.py::test_AIFallFlat_Start`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048EB40: 0048EB40: 8b442408 mov eax, dword ptr [esp + 8]; 0048EB44: c7401860eb4800 mov dword ptr [eax + 0x18], 0x48eb60; 0048EB4B: 8b4028 mov eax, dword ptr [eax + 0x28]; 0048EB4E: c7400cffffffff mov dword ptr [eax + 0xc], 0xffffffff; 0048EB55: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIFallFlat_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048EB60, pool+0xC = 0xFFFFFFFF.
+- Observables compared: the watched store(s) action+0x18 = 0x0048EB60, pool+0xC = 0xFFFFFFFF against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048EB60, pool+0xC = 0xFFFFFFFF through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AIFireAtNode_Start` @ `0x0048ECA0`
+
+- Source: `src/ai/AIFireAtNode_Start.c`
+- Test: `tests/native/test_AIFireAtNode_Start.py::test_AIFireAtNode_Start`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048ECA0: 0048ECA0: 8b4c2408 mov ecx, dword ptr [esp + 8]; 0048ECA4: 8b4128 mov eax, dword ptr [ecx + 0x28]; 0048ECA7: c74118c0ec4800 mov dword ptr [ecx + 0x18], 0x48ecc0; 0048ECAE: c6401900 mov byte ptr [eax + 0x19], 0; 0048ECB2: c74014ffffffff mov dword ptr [eax + 0x14], 0xffffffff; 0048ECB9: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIFireAtNode_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048ECC0, pool+0x19 = 0x00000000, pool+0x14 = 0xFFFFFFFF.
+- Observables compared: the watched store(s) action+0x18 = 0x0048ECC0, pool+0x19 = 0x00000000, pool+0x14 = 0xFFFFFFFF against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048ECC0, pool+0x19 = 0x00000000, pool+0x14 = 0xFFFFFFFF through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AIFireAtTask_Start` @ `0x0048EDE0`
+
+- Source: `src/ai/AIFireAtTask_Start.c`
+- Test: `tests/native/test_AIFireAtTask_Start.py::test_AIFireAtTask_Start`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048EDE0: 0048EDE0: 8b4c2408 mov ecx, dword ptr [esp + 8]; 0048EDE4: 8b4128 mov eax, dword ptr [ecx + 0x28]; 0048EDE7: c7411800ee4800 mov dword ptr [ecx + 0x18], 0x48ee00; 0048EDEE: c6401900 mov byte ptr [eax + 0x19], 0; 0048EDF2: c74014ffffffff mov dword ptr [eax + 0x14], 0xffffffff; 0048EDF9: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIFireAtTask_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048EE00, pool+0x19 = 0x00000000, pool+0x14 = 0xFFFFFFFF.
+- Observables compared: the watched store(s) action+0x18 = 0x0048EE00, pool+0x19 = 0x00000000, pool+0x14 = 0xFFFFFFFF against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048EE00, pool+0x19 = 0x00000000, pool+0x14 = 0xFFFFFFFF through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AILookAtEvent_Start` @ `0x0048E080`
+
+- Source: `src/ai/AILookAtEvent_Start.c`
+- Test: `tests/native/test_AILookAtEvent_Start.py::test_AILookAtEvent_Start`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048E080: 0048E080: 8b442408 mov eax, dword ptr [esp + 8]; 0048E084: c74018a0e04800 mov dword ptr [eax + 0x18], 0x48e0a0; 0048E08B: 8b4028 mov eax, dword ptr [eax + 0x28]; 0048E08E: c74024ffffffff mov dword ptr [eax + 0x24], 0xffffffff; 0048E095: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AILookAtEvent_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048E0A0, pool+0x24 = 0xFFFFFFFF.
+- Observables compared: the watched store(s) action+0x18 = 0x0048E0A0, pool+0x24 = 0xFFFFFFFF against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048E0A0, pool+0x24 = 0xFFFFFFFF through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AIPlayAnim_Start` @ `0x0048DEA0`
+
+- Source: `src/ai/AIPlayAnim_Start.c`
+- Test: `tests/native/test_AIPlayAnim_Start.py::test_AIPlayAnim_Start`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048DEA0: 0048DEA0: 8b442408 mov eax, dword ptr [esp + 8]; 0048DEA4: c74018c0de4800 mov dword ptr [eax + 0x18], 0x48dec0; 0048DEAB: 8b4028 mov eax, dword ptr [eax + 0x28]; 0048DEAE: c6400c00 mov byte ptr [eax + 0xc], 0; 0048DEB2: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIPlayAnim_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048DEC0, pool+0xC = 0x00000000.
+- Observables compared: the watched store(s) action+0x18 = 0x0048DEC0, pool+0xC = 0x00000000 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048DEC0, pool+0xC = 0x00000000 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AIStunned_Start` @ `0x0048E130`
+
+- Source: `src/ai/AIStunned_Start.c`
+- Test: `tests/native/test_AIStunned_Start.py::test_AIStunned_Start`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048E130: 0048E130: 8b442408 mov eax, dword ptr [esp + 8]; 0048E134: c7401850e14800 mov dword ptr [eax + 0x18], 0x48e150; 0048E13B: 8b4028 mov eax, dword ptr [eax + 0x28]; 0048E13E: c7400cffffffff mov dword ptr [eax + 0xc], 0xffffffff; 0048E145: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIStunned_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048E150, pool+0xC = 0xFFFFFFFF.
+- Observables compared: the watched store(s) action+0x18 = 0x0048E150, pool+0xC = 0xFFFFFFFF against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) action+0x18 = 0x0048E150, pool+0xC = 0xFFFFFFFF through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `HumanPlayer_WeaponIdleEnter` @ `0x0040E9B0`
+
+- Source: `src/human/HumanPlayer_WeaponIdleEnter.c`
+- Test: `tests/native/test_HumanPlayer_WeaponIdleEnter.py::test_HumanPlayer_WeaponIdleEnter`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0040E9B0: 0040E9B0: 8b442404 mov eax, dword ptr [esp + 4]; 0040E9B4: c74014c0e94000 mov dword ptr [eax + 0x14], 0x40e9c0; 0040E9BB: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls HumanPlayer_WeaponIdleEnter through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts state+0x14 = 0x0040E9C0.
+- Observables compared: the watched store(s) state+0x14 = 0x0040E9C0 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) state+0x14 = 0x0040E9C0 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `HumanPlayer_WeaponReloadEnter` @ `0x0040F170`
+
+- Source: `src/human/HumanPlayer_WeaponReloadEnter.c`
+- Test: `tests/native/test_HumanPlayer_WeaponReloadEnter.py::test_HumanPlayer_WeaponReloadEnter`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0040F170: 0040F170: 8b442404 mov eax, dword ptr [esp + 4]; 0040F174: c7401480f14000 mov dword ptr [eax + 0x14], 0x40f180; 0040F17B: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls HumanPlayer_WeaponReloadEnter through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts state+0x14 = 0x0040F180.
+- Observables compared: the watched store(s) state+0x14 = 0x0040F180 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) state+0x14 = 0x0040F180 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `HumanPlayer_WeaponMeleeEnter` @ `0x0040FA60`
+
+- Source: `src/human/HumanPlayer_WeaponMeleeEnter.c`
+- Test: `tests/native/test_HumanPlayer_WeaponMeleeEnter.py::test_HumanPlayer_WeaponMeleeEnter`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0040FA60: 0040FA60: 8b442408 mov eax, dword ptr [esp + 8]; 0040FA64: 8b4c2404 mov ecx, dword ptr [esp + 4]; 0040FA68: c780e804000000000000 mov dword ptr [eax + 0x4e8], 0; 0040FA72: c7411480fa4000 mov dword ptr [ecx + 0x14], 0x40fa80; 0040FA79: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls HumanPlayer_WeaponMeleeEnter through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts state+0x14 = 0x0040FA80, human+0x4E8 = 0x00000000.
+- Observables compared: the watched store(s) state+0x14 = 0x0040FA80, human+0x4E8 = 0x00000000 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) state+0x14 = 0x0040FA80, human+0x4E8 = 0x00000000 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `HumanPlayer_WeaponPlaceEnter` @ `0x0040F930`
+
+- Source: `src/human/HumanPlayer_WeaponPlaceEnter.c`
+- Test: `tests/native/test_HumanPlayer_WeaponPlaceEnter.py::test_HumanPlayer_WeaponPlaceEnter`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0040F930: 0040F930: 8b442408 mov eax, dword ptr [esp + 8]; 0040F934: 8b4c2404 mov ecx, dword ptr [esp + 4]; 0040F938: c680d104000001 mov byte ptr [eax + 0x4d1], 1; 0040F93F: c7411450f94000 mov dword ptr [ecx + 0x14], 0x40f950; 0040F946: c3 ret.
+- Fixture provenance: Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls HumanPlayer_WeaponPlaceEnter through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts state+0x14 = 0x0040F950, human+0x4D1 = 0x00000001.
+- Observables compared: the watched store(s) state+0x14 = 0x0040F950, human+0x4D1 = 0x00000001 against the US retail x86 in the Unicorn oracle, over a buffer seeded with 0xA5 so a missing or misplaced store cannot pass
+- Side effects: Stores the recovered handler guest address(es) state+0x14 = 0x0040F950, human+0x4D1 = 0x00000001 through igi_guest_function() (32-bit retail addresses); no other memory effect.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AIAction_SetStep` @ `0x0048AE70`
+
+- Source: `src/ai/AIAction_SetStep.c`
+- Test: `tests/native/test_AIAction_SetStep.py::test_AIAction_SetStep`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048AE70: 0048AE70: 8b442408 mov eax, dword ptr [esp + 8]; 0048AE74: 8b4c2410 mov ecx, dword ptr [esp + 0x10]; 0048AE78: 894824 mov dword ptr [eax + 0x24], ecx; 0048AE7B: 8b4c240c mov ecx, dword ptr [esp + 0xc]; 0048AE7F: 85c9 test ecx, ecx; 0048AE81: 740b je 0x48ae8e; 0048AE83: 8b542404 mov edx, dword ptr [esp + 4]; 0048AE87: 50 push eax; 0048AE88: 52 push edx; 0048AE89: ffd1 call ecx; 0048AE8B: 83c408 add esp, 8; 0048AE8E: c3 ret.
+- Fixture provenance: Two cases. (1) handler = 0: asserts the step store and that eax is the AIAction address (retail leaves eax holding it on that path). (2) handler = AppContext_SetActiveCallback (0x0048F180), a real active native that stores its two parameters into 0x005C8C18/0x005C8C1C and returns the first: asserts the recorded arguments are the AI state and the AIAction, in that order, and that the return equals the recorded first argument. The handler is called through igi_call_guest, never a C function pointer.
+- Observables compared: the step store at AIAction+0x24, the return value (the AIAction address on the no-handler path; the handler's eax on the handler path), and the two arguments recorded by the real active handler AppContext_SetActiveCallback at 0x005C8C18/0x005C8C1C
+- Side effects: stores the step at AIAction+0x24 and, when the handler address is non-zero, calls it cdecl with (AI state, AIAction) through igi_call_guest.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Reader_Refill` @ `0x004BF1E0`
+
+- Source: `src/misc/Reader_Refill.c`
+- Test: `tests/native/test_Reader_Refill.py::test_Reader_Refill`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BF1E0: 004BF1E0: 8b442404 mov eax, dword ptr [esp + 4]; 004BF1E4: 50 push eax; 004BF1E5: ff5018 call dword ptr [eax + 0x18]; 004BF1E8: 83c404 add esp, 4; 004BF1EB: c3 ret.
+- Fixture provenance: Seeds the 0x40-byte Reader with 0x3C and a handler guest pointer at Reader+0x18 = TaskRef_Hash (0x004EE960); asserts the returned eax equals Reader % 0xFB (TaskRef_Hash's own return), which proves the call happened with the Reader address as its single argument.
+- Observables compared: the returned eax (the handler's return value), and the watched 0x40-byte Reader buffer unchanged except the seeded handler slot
+- Side effects: reads the 32-bit handler pointer at Reader+0x18 and calls it cdecl with the Reader address; returns the handler's eax.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Texture_EndList` @ `0x004B25F0`
+
+- Source: `src/render/Texture_EndList.c`
+- Test: `tests/native/test_Texture_EndList.py::test_Texture_EndList`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B25F0: 004B25F0: a1a46f5400 mov eax, dword ptr [0x546fa4]; 004B25F5: 8b0485844ea900 mov eax, dword ptr [eax*4 + 0xa94e84]; 004B25FC: 85c0 test eax, eax; 004B25FE: 7405 je 0x4b2605; 004B2600: 6a00 push 0; 004B2602: ffd0 call eax; 004B2604: 59 pop ecx; 004B2605: c3 ret.
+- Fixture provenance: Two cases. (1) index global 0x00546FA4 = 5, handler-table slot 0x00A94E98 = AppContext_SetActive (0x0048F140): the handler stores sign-extended 0 into the watched 0x005C8BFC, proving the one-argument call. (2) index 7, slot 0: the handler is never called and the sentinel 0xA5A5A5A5 survives. The table index uses a 4-byte stride, matching `mov eax,[eax*4+0xA94E84]`.
+- Observables compared: the flag global 0x005C8BFC after the call (the sign-extended byte stored by the real active handler with argument 0) and the watched global slot
+- Side effects: reads the 32-bit handler pointer from the 0x00A94E84 table at index globalData_00546fa4 (4-byte stride) and, when non-zero, calls it cdecl with argument 0 through igi_call_guest.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `QCube_RunCallbacks` @ `0x004D14A0`
+
+- Source: `src/object/QCube_RunCallbacks.c`
+- Test: `tests/native/test_QCube_RunCallbacks.py::test_QCube_RunCallbacks`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D14A0: 004D14A0: 56 push esi; 004D14A1: 8b742408 mov esi, dword ptr [esp + 8]; 004D14A5: 85f6 test esi, esi; 004D14A7: 7413 je 0x4d14bc; 004D14A9: 57 push edi; 004D14AA: 8b7c2410 mov edi, dword ptr [esp + 0x10]; 004D14AE: 57 push edi; 004D14AF: ff5604 call dword ptr [esi + 4]; 004D14B2: 8b36 mov esi, dword ptr [esi]; 004D14B4: 83c404 add esp, 4; 004D14B7: 85f6 test esi, esi; 004D14B9: 75f3 jne 0x4d14ae; 004D14BB: 5f pop edi; 004D14BC: 5e pop esi; 004D14BD: c3 ret.
+- Fixture provenance: Two cases. (1) a two-node list whose callbacks are the real active native AppContext_SetActive (0x0048F140) and whose dataPtr is 0x80: the handler stores 0xFFFFFF80 into 0x005C8BFC, proving the call and its one argument; (2) a null list calls nothing and the sentinel survives.
+- Observables compared: the flag global 0x005C8BFC (the callbacks' store of the sign-extended argument 0x80) and the watched global slots
+- Side effects: walks the callback list (next at +0, handler guest pointer at +4) calling each handler cdecl with dataPtr through igi_call_guest.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Display_RunCallbacks` @ `0x00491CA0`
+
+- Source: `src/display/Display_RunCallbacks.c`
+- Test: `tests/native/test_Display_RunCallbacks.py::test_Display_RunCallbacks`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00491CA0: 00491CA0: 56 push esi; 00491CA1: 8b742408 mov esi, dword ptr [esp + 8]; 00491CA5: 85f6 test esi, esi; 00491CA7: 7409 je 0x491cb2; 00491CA9: ff5604 call dword ptr [esi + 4]; 00491CAC: 8b36 mov esi, dword ptr [esi]; 00491CAE: 85f6 test esi, esi; 00491CB0: 75f7 jne 0x491ca9; 00491CB2: 5e pop esi; 00491CB3: c3 ret.
+- Fixture provenance: Two cases. (1) a one-node list whose callback is the real active native Display_ClearCallbacks (0x00491860): its own zero-store to the watched 0x00BCADEC proves the no-argument call ran; (2) a null list calls nothing and the sentinel survives.
+- Observables compared: the witness global 0x00BCADEC (zeroed by the real active zero-argument callback Display_ClearCallbacks) and the watched slot
+- Side effects: walks the callback list (next at +0, handler guest pointer at +4) calling each handler with zero arguments through igi_call_guest.
+- Test result: 
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ### `GraphNode_HasCriteria` @ `0x00509890`
 
 - Source: `src/graphnode/GraphNode_HasCriteria.c`
 - Test: `tests/native/test_GraphNode_HasCriteria.py::test_GraphNode_HasCriteria`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00509890: 8b 4c 24 04 mov ecx,[esp+4] (node); 8b 44 24 08 mov eax,[esp+8] (mask); 85 41 30 test dword [ecx+0x30],eax; 0f 95 c0 setne al; c3 ret. One dword read at node+0x30 and a non-destructive AND with the mask, normalised to 0/1 in EAX.
 - Fixture provenance: tests/native/test_GraphNode_HasCriteria.py seeds a 0x40-byte node at 0x00B00000 with the criteria word at +0x30 and sweeps seven criteria/mask pairs: overlapping, disjoint, both zero, all ones, the high bit, and mask zero against a full word.
-- Observables compared: eax (the 0/1 result) versus retail for every case, the seeded node, byte for byte, versus retail, eflags after the call
+- Observables compared: eax (the 0/1 result) versus retail for every case, the seeded node, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 7 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: A node whose criteria word lies at the edge of mapped memory is not swept; retail reads an unmapped page there and the oracle refuses.
@@ -898,7 +1222,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_Human_HideShadow.py::test_Human_HideShadow`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00464230: 8b 44 24 04 mov eax,[esp+4]; c7 80 e8 07 00 00 00 00 00 00 mov dword [eax+0x7e8],0; c3 ret. One dword store of zero at human+0x7e8.
 - Fixture provenance: tests/native/test_Human_HideShadow.py seeds a 0x800-byte human at 0x00B00000 with a sentinel at +0x7e8 (0xDEADBEEF, 1, 0xFFFFFFFF, 0) so the store has to replace non-zero values.
-- Observables compared: the whole 0x800-byte human region, byte for byte, versus retail, eax versus retail, eflags after the call
+- Observables compared: the whole 0x800-byte human region, byte for byte, versus retail, eax versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: one dword store of zero at human+0x7e8
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Only the four seeded sentinels are swept; nothing else in the human is touched.
@@ -910,7 +1234,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_Human_ShowShadow.py::test_Human_ShowShadow`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00464240: 8b 44 24 04 mov eax,[esp+4]; c7 80 e8 07 00 00 01 00 00 00 mov dword [eax+0x7e8],1; c3 ret. One dword store of one at human+0x7e8.
 - Fixture provenance: tests/native/test_Human_ShowShadow.py seeds a 0x800-byte human at 0x00B00000 with the word at +0x7e8 set to 0, 0xDEADBEEF, 0xFFFFFFFF and 2 so the store has to replace it.
-- Observables compared: the whole 0x800-byte human region, byte for byte, versus retail, eax versus retail, eflags after the call
+- Observables compared: the whole 0x800-byte human region, byte for byte, versus retail, eax versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: one dword store of one at human+0x7e8
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Only the four seeded values are swept; nothing else in the human is touched.
@@ -922,7 +1246,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_StatusScreen_ResetBlink.py::test_StatusScreen_ResetBlink`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004872b0: 8b 44 24 04 mov eax,[esp+4]; c7 80 e8 04 00 00 00 00 00 00 mov dword [eax+0x4e8],0; c3 ret. One dword store of zero at statusScreen+0x4e8.
 - Fixture provenance: tests/native/test_StatusScreen_ResetBlink.py seeds a 0x500-byte screen at 0x00B00000 with the word at +0x4e8 set to 0xDEADBEEF, 1, 0xFFFFFFFF and 0.
-- Observables compared: the whole 0x500-byte screen region, byte for byte, versus retail, eax versus retail, eflags after the call
+- Observables compared: the whole 0x500-byte screen region, byte for byte, versus retail, eax versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: one dword store of zero at statusScreen+0x4e8
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Only the four seeded sentinels are swept; nothing else in the screen is touched.
@@ -934,7 +1258,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_MenuManager_GetBackgroundFX.py::test_MenuManager_GetBackgroundFX`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00419040: 8b 44 24 04 mov eax,[esp+4]; 8b 80 e0 27 00 00 mov eax,[eax+0x27e0]; c3 ret. One dword read at menuManager+0x27e0 returned in EAX.
 - Fixture provenance: tests/native/test_MenuManager_GetBackgroundFX.py seeds a 0x2800-byte manager at 0x00B00000 with +0x27e0 set to 0, 0x00A12345, 0x00C0FFEE and 0xDEADBEEF and asserts the returned EAX equals it.
-- Observables compared: eax (the slot value) versus retail for every case, the seeded manager region, byte for byte, versus retail, eflags after the call
+- Observables compared: eax (the slot value) versus retail for every case, the seeded manager region, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Only the four seeded values are swept; the slot is returned untranslated by use, so an unmapped guest pointer there is not a separate behaviour.
@@ -946,7 +1270,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_Human_GetAttached.py::test_Human_GetAttached_non_null_slot`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00463740: 8b 4c 24 04 mov ecx,[esp+4]; 33 c0 xor eax,eax; 8b 89 b0 07 00 00 mov ecx,[ecx+0x7b0]; 85 c9 test ecx,ecx; 74 02 je +2; 8b 01 mov eax,[ecx]; c3 ret. The slot at human+0x7b0 is a guest pointer; a non-null slot yields the dword it points at, a null slot yields 0.
 - Fixture provenance: tests/native/test_Human_GetAttached.py seeds the human at 0x00B00000 and the pointed-at node at 0x00B01000, covering a null slot and slots pointing at 0x11223344, 1 and 0xFFFFFFFF.
-- Observables compared: eax (the pointed-at word or zero) versus retail for every case, the human and node regions, byte for byte, versus retail, eflags after the call
+- Observables compared: eax (the pointed-at word or zero) versus retail for every case, the human and node regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: A slot holding an unmapped guest address is not swept: retail reads it and the oracle refuses.
@@ -958,7 +1282,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_Human_GetGround.py::test_Human_GetGround_non_null_slot`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00463680: 8b 4c 24 04 mov ecx,[esp+4]; 33 c0 xor eax,eax; 8b 89 68 07 00 00 mov ecx,[ecx+0x768]; 85 c9 test ecx,ecx; 74 02 je +2; 8b 01 mov eax,[ecx]; c3 ret. The slot at human+0x768 is a guest pointer; a non-null slot yields the dword it points at, a null slot yields 0.
 - Fixture provenance: tests/native/test_Human_GetGround.py seeds the human at 0x00B00000 and the pointed-at node at 0x00B01000, covering a null slot and slots pointing at 0x11223344, 1 and 0xFFFFFFFF.
-- Observables compared: eax (the pointed-at word or zero) versus retail for every case, the human and node regions, byte for byte, versus retail, eflags after the call
+- Observables compared: eax (the pointed-at word or zero) versus retail for every case, the human and node regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: A slot holding an unmapped guest address is not swept: retail reads it and the oracle refuses.
@@ -970,7 +1294,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_HumanAI_GetTarget.py::test_HumanAI_GetTarget_walks_three_hops`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004513e0: 8b 44 24 04 mov eax,[esp+4]; 8b 88 a8 3a 00 00 mov ecx,[eax+0x3aa8]; 8b 51 0c mov edx,[ecx+0xc]; 8b 02 mov eax,[edx]; c3 ret. Three guest-pointer hops: aiState+0x3aa8 holds a list, list+0xc holds a node, and the node's first word is returned.
 - Fixture provenance: tests/native/test_HumanAI_GetTarget.py seeds the AI state at 0x00B00000 (0x3aac bytes), the list at 0x00B10000 with +0xc pointing at the node, and the node at 0x00B11000 holding 0x00C0FFEE, 1, 0xFFFFFFFF and 0.
-- Observables compared: eax (the target word) versus retail for every case, all three seeded regions, byte for byte, versus retail, eflags after the call
+- Observables compared: eax (the target word) versus retail for every case, all three seeded regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Each hop is a real guest address; a null intermediate is not swept because retail dereferences it unconditionally.
@@ -982,7 +1306,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_HumanAI_GetTopAction.py::test_HumanAI_GetTopAction_returns_list_when_populated`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450dc0: 8b 44 24 04 mov eax,[esp+4]; 8b 88 fc 08 00 00 mov ecx,[eax+0x8fc]; 8b 01 mov eax,[ecx]; f7 d8 neg eax; 1b c0 sbb eax,eax; 23 c1 and eax,ecx; c3 ret. neg/sbb turns the first word into an all-ones mask iff it is non-zero, so the list pointer is returned when the list is populated and zero when empty.
 - Fixture provenance: tests/native/test_HumanAI_GetTopAction.py seeds the AI state at 0x00B00000 (0x900 bytes) pointing at a 0x40-byte list at 0x00B10000, and calls once with the list's first word 0x00C0FFEE and once with 0.
-- Observables compared: eax (the list pointer or zero) versus retail for both cases, the AI state and list regions, byte for byte, versus retail, eflags after the call
+- Observables compared: eax (the list pointer or zero) versus retail for both cases, the AI state and list regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Only the list's first word is used as the non-zero discriminator; the rest of the list is not read by retail.
@@ -994,7 +1318,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_StatusMessageScreen_GetMessage.py::test_StatusMessageScreen_GetMessage_stride`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00485d00: the multiply chain on the index (3*index, <<3, -index, *5, *9, *4) is index*0x102c; 8b 54 81 20 mov edx,[ecx+eax*4+0x20] reads the slot guest pointer at base+0x20+index*0x102c, and 8b 02 mov eax,[edx]; c3 ret returns the pointed-at word.
 - Fixture provenance: tests/native/test_StatusMessageScreen_GetMessage.py seeds slots at index 0, 1 and 2 with targets 0x00B10000, 0x00B10100 and 0x00B10200, each holding a distinct message address, so the 0x102c stride and the slot offset are both exercised.
-- Observables compared: eax (the message address) versus retail for every index, the screen region and all target words, byte for byte, versus retail, eflags after the call
+- Observables compared: eax (the message address) versus retail for every index, the screen region and all target words, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: A zero slot pointer is not swept; retail dereferences it unconditionally.
@@ -1006,7 +1330,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_Grid_Height.py::test_Grid_Height_first_frame`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004b7c20: 56 push esi; 8b 74 24 08 mov esi,[esp+8]; 8b 46 08 mov eax,[esi+8]; 50 push eax; e8 d2 f0 ff ff call 0x004b6d00 (Sprite_Height); 0f bf 4e 06 movsx ecx,word [esi+6]; 83 c4 04 add esp,4; 0f af c1 imul eax,ecx; 5e pop esi; c3 ret. The sprite at grid+8 is measured by Sprite_Height and multiplied by the signed 16-bit height at grid+6.
 - Fixture provenance: tests/native/test_Grid_Height.py seeds a real sprite (frames pointer at +8, frame count at +0x14) and frame table so the real Sprite_Height native runs on the C11 side; two cases cover frame 0 (height 7 * 3) and frame 1 with a negative frame height (-2 * 5).
-- Observables compared: eax (the product) versus retail for both cases, grid, sprite and frame regions, byte for byte, versus retail, eflags after the call
+- Observables compared: eax (the product) versus retail for both cases, grid, sprite and frame regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: none: the body reads guest memory and calls Sprite_Height, which also reads only
 - Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Sprite_Height is a real callee here, not a fake; its own evidence is separate.
@@ -1018,7 +1342,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_List_AddTail.py::test_List_AddTail_two_node_list`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004af8f0: 8b 44 24 04 mov eax,[esp+4] (list); 8b 4c 24 08 mov ecx,[esp+8] (node); 8b 50 08 mov edx,[eax+8] (tail); 89 51 04 mov [ecx+4],edx; 8d 50 04 lea edx,[eax+4] (sentinel); 89 11 mov [ecx],edx; 8b 50 08 mov edx,[eax+8]; 89 0a mov [edx],ecx; 89 48 08 mov [eax+8],ecx; c3 ret. The new node is linked in front of the sentinel and the tail slot moves to it.
 - Fixture provenance: tests/native/test_List_AddTail.py seeds a 0x10-byte list at 0x00B00000 with the sentinel at list+4, covering the empty list (head 0, tail sentinel) and a two-node list whose tail is 0x00B01100; the new node is 0x00B01200.
-- Observables compared: eax and the whole list and node regions, byte for byte, versus retail, eflags after the call
+- Observables compared: eax and the whole list and node regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: four dword stores: node.next, node.prev, the previous tail's next pointer, and the list's tail slot
 - Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: No case reaches List_AddTail with a list whose tail slot holds zero, because retail dereferences it unconditionally.
@@ -1030,7 +1354,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_List_InsertBefore.py::test_List_InsertBefore_middle`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004af990: 8b 44 24 04 mov eax,[esp+4] (before); 8b 4c 24 08 mov ecx,[esp+8] (node); 8b 50 04 mov edx,[eax+4] (predecessor); 89 0a mov [edx],ecx; 8b 50 04 mov edx,[eax+4]; 89 51 04 mov [ecx+4],edx; 89 48 04 mov [eax+4],ecx; 89 01 mov [ecx],eax; c3 ret. The new node is spliced in front of the node through its +4 predecessor link.
 - Fixture provenance: tests/native/test_List_InsertBefore.py seeds a middle-of-chain case (before 0x00B01000, predecessor 0x00B01100, node 0x00B01200) and an at-tail case whose predecessor link points at the sentinel, asserting each rewritten link.
-- Observables compared: eax and the before, predecessor and node regions, byte for byte, versus retail, eflags after the call
+- Observables compared: eax and the before, predecessor and node regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: four dword stores rewriting predecessor.next, node.prev, before.prev and node.next
 - Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: No null predecessor is swept, because retail dereferences it unconditionally.
@@ -1042,7 +1366,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_List_AddHead.py::test_List_AddHead_one_node`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004af910: 8b 44 24 04 mov eax,[esp+4] (list); 8b 4c 24 08 mov ecx,[esp+8] (node); 8b 10 mov edx,[eax] (old head); 89 41 04 mov [ecx+4],eax; 89 11 mov [ecx],edx; 8b 10 mov edx,[eax]; 89 4a 04 mov [edx+4],ecx; 89 08 mov [eax],ecx; c3 ret. The new node becomes the list head; its prev is the list address and the old head's prev is updated.
 - Fixture provenance: tests/native/test_List_AddHead.py seeds a 4-byte head slot at 0x00B00000 over a one-node list (old head 0x00B01000) and a two-node list (old head followed by 0x00B01100).
-- Observables compared: eax and the list and node regions, byte for byte, versus retail, eflags after the call
+- Observables compared: eax and the list and node regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
 - Side effects: four dword stores: list[0], node.prev, node.next and the old head's prev
 - Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: A null old head is not swept, because retail dereferences it unconditionally.
@@ -1150,7 +1474,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1484 retail-evidenced functions; only the entries
+1. Manually inspect the 1511 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

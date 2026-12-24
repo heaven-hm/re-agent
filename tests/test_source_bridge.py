@@ -236,6 +236,83 @@ class TestSourceBodySafetyRules(unittest.TestCase):
 
 
 @unittest.skipIf(bridge is None, "gen_src_bridge dependencies (capstone) not installed")
+class TestGuestCodePointerModel(unittest.TestCase):
+    """`igi_guest_function("Name")` is the guest code-pointer constructor.
+
+    It returns a recovered function's 32-bit retail address and is called through
+    `igi_call_guest`. The literal must name a recovered symbol, so a typo cannot
+    silently store 0 in a callback slot; everything else about function-pointer use
+    stays refused.
+    """
+
+    ROW = {"gate": "PASS", "verification": "callgraph", "signature": "void f(int32_t task)"}
+    RET = "void"
+    PARAMS = [("int32_t", "task")]
+    SYMBOLS = {"AIIdle_Update", "HumanPlayer_WeaponIdleRun"}
+
+    def test_a_known_symbol_name_is_allowed(self) -> None:
+        body = (
+            '{\n  *(uint32_t *)(task + 0x18) = igi_guest_function("AIIdle_Update");\n'
+            "  return;\n}"
+        )
+        ok, got = bridge.src_body_is_safe(
+            self.ROW, self.RET, self.PARAMS, body, {}, known_symbols=self.SYMBOLS
+        )
+        self.assertTrue(ok, got)
+
+    def test_an_unknown_symbol_name_is_rejected(self) -> None:
+        body = '{\n  *(uint32_t *)(task + 0x18) = igi_guest_function("Not_A_Function");\n  return;\n}'
+        ev = {}
+        ok, got = bridge.src_body_is_safe(
+            self.ROW, self.RET, self.PARAMS, body, ev, known_symbols=self.SYMBOLS
+        )
+        self.assertFalse(ok, body)
+        self.assertEqual(got, "unknown-guest-function")
+        self.assertEqual(ev.get("expression"), "Not_A_Function")
+
+    def test_a_non_literal_argument_is_rejected(self) -> None:
+        body = (
+            '{\n  const char *name = "AIIdle_Update";\n'
+            "  *(uint32_t *)(task + 0x18) = igi_guest_function(name);\n  return;\n}"
+        )
+        ok, got = bridge.src_body_is_safe(
+            self.ROW, self.RET, self.PARAMS, body, {}, known_symbols=self.SYMBOLS
+        )
+        self.assertFalse(ok, body)
+        self.assertEqual(got, "unknown-guest-function")
+
+    def test_the_call_side_goes_through_igi_call_guest(self) -> None:
+        body = (
+            "{\n  uint32_t enter = igi_guest_code_pointer(task + 0x18);\n"
+            "  if (enter != 0u) {\n"
+            "    uint32_t arguments[2] = { (uint32_t)task, 0u };\n"
+            "    (void)igi_call_guest(enter, 2u, arguments);\n"
+            "  }\n"
+            "  return;\n}"
+        )
+        ok, got = bridge.src_body_is_safe(
+            self.ROW, self.RET, self.PARAMS, body, {}, known_symbols=self.SYMBOLS
+        )
+        self.assertTrue(ok, got)
+
+    def test_a_raw_indirect_call_is_still_rejected(self) -> None:
+        body = "{\n  (*enter)(task);\n  return;\n}"
+        ok, got = bridge.src_body_is_safe(
+            self.ROW, self.RET, self.PARAMS, body, {}, known_symbols=self.SYMBOLS
+        )
+        self.assertFalse(ok, body)
+        self.assertEqual(got, "indirect-call")
+
+    def test_the_code_pointer_type_is_still_rejected(self) -> None:
+        body = "{\n  CodePointer * enter;\n  return;\n}"
+        ok, got = bridge.src_body_is_safe(
+            self.ROW, self.RET, self.PARAMS, body, {}, known_symbols=self.SYMBOLS
+        )
+        self.assertFalse(ok, body)
+        self.assertEqual(got, "uses-CodePointer")
+
+
+@unittest.skipIf(bridge is None, "gen_src_bridge dependencies (capstone) not installed")
 class TestNarrowParamWaiver(unittest.TestCase):
     """The narrow-stack-param waiver requires a matching narrow C parameter."""
 

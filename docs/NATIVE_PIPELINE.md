@@ -141,15 +141,23 @@ host-side allocation.
 
 ### Function pointers and indirect calls
 
-The pipeline currently rejects C bodies that call through a function pointer
-(`indirect-call`) or take a function pointer value (`takes-func-ptr`).  Calls to
-inactive functions go through generated trampolines that execute the original
-guest code, so guest function-pointer tables (`CodePointer`) stay inside the
-guest for those callees.  A standalone native adapter must represent a guest
-function address explicitly (32-bit guest address + calling convention/arity
-adapter, distinct from a host function pointer).  Until that representation and
-its tests exist, functions with direct or indirect C function-pointer use stay
-rejected.
+A raw C function-pointer expression (`(*enter)(args)`, `CodePointer *`) is still
+rejected (`indirect-call`, `uses-CodePointer`), and so is taking a function's
+host address (`takes-func-ptr`).  A recovered body that calls through a guest
+code pointer uses the guest code-pointer model instead:
+
+| operation | adapter | meaning |
+| --- | --- | --- |
+| construct | `igi_guest_function("Name")` | the 32-bit retail address of a recovered function, resolved from `symbols/symbols.tsv`; the bridge rejects a literal that is not a recovered symbol (`unknown-guest-function`) |
+| read a slot | `igi_guest_code_pointer(slot)` | the 32-bit guest code pointer stored at a guest address (callback field or handler table) |
+| call | `igi_call_guest(address, argc, argv)` | dispatches the guest address and records `NATIVE`, `GUEST` or `REFUSED` (AGENTS.md section 13) |
+
+`GuestCodePointer` is the `uint32_t` address; it is never passed to a host call.
+A handler that is stored is a 4-byte store of the value `igi_guest_function()`
+returns, so the width and the address both match retail.  Calls to inactive
+functions still go through generated trampolines that execute the original guest
+code, so the guest function-pointer tables stay inside the guest for those
+callees.
 
 ### Stack-frame recovery
 

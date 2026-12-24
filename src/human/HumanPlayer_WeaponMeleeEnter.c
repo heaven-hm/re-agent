@@ -17,10 +17,11 @@
 
 void HumanPlayer_WeaponMeleeEnter(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
-  *(uint32_t *)(uintptr_t)(int64_t)((human + 0x4e8)) = 0;
-  *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponMeleeRun;
+  rt_native_method_enter(0x0040FA60u, "HumanPlayer_WeaponMeleeEnter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayerStateMachine)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)));
+  int32_t stateMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayerStateMachine)))));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayer)))));
+  *((uint32_t *)igi_ptr((uintptr_t)(human + 0x4e8))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0x14)))) = igi_guest_function("HumanPlayer_WeaponMeleeRun");
   return;
 
 }
