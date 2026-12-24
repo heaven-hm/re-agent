@@ -1,0 +1,405 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Mesh3D_SetLodScale_stores_the_raw_dword-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b685f19f110a70b7604d29aa344cc7fc4e1add1110dc9b932fbb7f5d07d90ac7",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mesh3D_SetLodScale:0",
+    "test_node": "tests/native/test_Mesh3D_SetLodScale.py::test_Mesh3D_SetLodScale_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mesh3D_SetLodScale_stores_the_raw_dword-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "77cf94f7bb3b3367886a4074d0986fd648d89c9f1494489c922bce9a44dfc5a3",
+   "inputs": {
+    "args": [
+     1
+    ],
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mesh3D_SetLodScale:1",
+    "test_node": "tests/native/test_Mesh3D_SetLodScale.py::test_Mesh3D_SetLodScale_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mesh3D_SetLodScale_stores_the_raw_dword-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "0000803f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "11dd1ed7de92dffa3c8ef4d8b7af33042f1a64def2416f34042c71b393c1c9a9",
+   "inputs": {
+    "args": [
+     1065353216
+    ],
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mesh3D_SetLodScale:2",
+    "test_node": "tests/native/test_Mesh3D_SetLodScale.py::test_Mesh3D_SetLodScale_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mesh3D_SetLodScale_stores_the_raw_dword-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "0000c03f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8278e4018c2215e768bb31fd85b3d2652692a98291bd4909f9352c91b38dbbd7",
+   "inputs": {
+    "args": [
+     1069547520
+    ],
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mesh3D_SetLodScale:3",
+    "test_node": "tests/native/test_Mesh3D_SetLodScale.py::test_Mesh3D_SetLodScale_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mesh3D_SetLodScale_stores_the_raw_dword-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "0000c841"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f0e7b95f1312e7a8cf0089b0b7728d0029222817d7adeb26516f3c009f29e788",
+   "inputs": {
+    "args": [
+     1103626240
+    ],
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mesh3D_SetLodScale:4",
+    "test_node": "tests/native/test_Mesh3D_SetLodScale.py::test_Mesh3D_SetLodScale_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mesh3D_SetLodScale_stores_the_raw_dword-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "000080bf"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "610a09d9085af7690fef07536f896b0af1489891a8bbef05dfc3b0a40d089425",
+   "inputs": {
+    "args": [
+     3212836864
+    ],
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mesh3D_SetLodScale:5",
+    "test_node": "tests/native/test_Mesh3D_SetLodScale.py::test_Mesh3D_SetLodScale_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mesh3D_SetLodScale_stores_the_raw_dword-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "ffff7f7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b3e1bdaaa9cfde32d4cc57de1885fcbb58bf7957b06564edd85fd81cd9553e0d",
+   "inputs": {
+    "args": [
+     2139095039
+    ],
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mesh3D_SetLodScale:6",
+    "test_node": "tests/native/test_Mesh3D_SetLodScale.py::test_Mesh3D_SetLodScale_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mesh3D_SetLodScale_stores_the_raw_dword-7",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "40ab71d65813b85d6c89182702966e550dfe159423f38d12e5734589d8471e91",
+   "inputs": {
+    "args": [
+     4294967295
+    ],
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mesh3D_SetLodScale:7",
+    "test_node": "tests/native/test_Mesh3D_SetLodScale.py::test_Mesh3D_SetLodScale_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mesh3D_SetLodScale_stores_the_float_bits_not_the_truncation-8",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "0000803f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "11dd1ed7de92dffa3c8ef4d8b7af33042f1a64def2416f34042c71b393c1c9a9",
+   "inputs": {
+    "args": [
+     1065353216
+    ],
+    "mem": [
+     {
+      "addr": 5538672,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mesh3D_SetLodScale:8",
+    "test_node": "tests/native/test_Mesh3D_SetLodScale.py::test_Mesh3D_SetLodScale_stores_the_float_bits_not_the_truncation"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7419f80c78f47a481575ca1c9367e594f53c279bc86d3a897dead4ab8e2995d4",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:11:27Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c635454488c662bfb34cb04c5a34bebc470f2917f79461e4bfc494c858d81939",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@0c26da865"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5050080,
+  "arg_is_ptr": [],
+  "module": "render",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Mesh3D_SetLodScale(uint32_t scale_bits)",
+  "source": "src/render/Mesh3D_SetLodScale.c",
+  "symbol": "Mesh3D_SetLodScale"
+ }
+}
