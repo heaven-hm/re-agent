@@ -155,7 +155,7 @@ EVIDENCE_BATCH_NAMES = [
 
 GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
-    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free', 'List_Remove', 'ModelLod_SaveTexAnimState', 'ModelLod_LoadTexAnimState', 'SoundInst_Push', 'SoundInst_Unlink', 'Voice_Unlink', 'Anim_Exists', 'MenuItemTask_AddToList', 'SoundList_Add', 'MenuExpr_Eval'}
+    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free', 'List_Remove', 'ModelLod_SaveTexAnimState', 'ModelLod_LoadTexAnimState', 'SoundInst_Push', 'SoundInst_Unlink', 'Voice_Unlink', 'MenuItemTask_AddToList', 'SoundList_Add', 'MenuExpr_Eval'}
     | set(NARROW_PARAM_NAMES)
     | set(EVIDENCE_BATCH_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
@@ -747,17 +747,6 @@ def test_voice_unlink_guest_parity(emu: Emu) -> None:
     node = emu.alloc(8); nxt = emu.alloc(8); prev = emu.alloc(8); head = emu.alloc(4)
     emu.u32(node, nxt); emu.u32(node + 4, prev); emu.u32(head, node)
     _assert_guest_identical(emu, "Voice_Unlink", [node, head])
-
-
-def test_anim_exists_guest_parity(emu: Emu) -> None:
-    emu.reset()
-    obj = emu.alloc(0x20); by_id = emu.alloc(0x20)
-    emu.u32(obj, 1); emu.u32(obj + 8, emu.alloc(0x20))
-    emu.u32(0x00A542FC, 4)
-    emu.u32(0x00A53918 + 4, by_id)
-    emu.u32(0x00A53918 + 0x24, 3)
-    emu.u32(by_id + 4, 0x00B30000)
-    _assert_guest_identical(emu, "Anim_Exists", [obj, 1, 1])
 
 
 def test_menu_item_task_add_to_list_guest_parity(emu: Emu) -> None:

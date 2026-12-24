@@ -136,7 +136,6 @@
 0x004E6290 SoundInst_Push src/sound/SoundInst_Push.c
 0x004E63B0 SoundInst_Unlink src/sound/SoundInst_Unlink.c
 0x004966B0 Voice_Unlink src/sound/Voice_Unlink.c
-0x004D74F0 Anim_Exists src/anim/Anim_Exists.c
 0x00504DC0 MenuItemTask_AddToList src/menu/MenuItemTask_AddToList.c
 0x00496250 SoundList_Add src/sound/SoundList_Add.c
 0x00419070 MenuExpr_Eval src/menu/MenuExpr_Eval.c
