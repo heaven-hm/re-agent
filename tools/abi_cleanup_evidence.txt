@@ -586,6 +586,10 @@ Qvm_CallHandler	0x004BD3F0	cdecl	c3 (`ret`) at 004BD42C -- cdecl return with no 
 Water_PostDraw	0x00518AB0	cdecl	c3 at 0x00518AE0 and 0x00518AF0 -- `ret` with no immediate, cdecl
 Water_PushLevel	0x00518B00	cdecl	c3 at 0x00518B34 -- `ret` with no immediate, cdecl
 Water_PopLevel	0x00518B40	cdecl	c3 at 0x00518B70 and 0x00518B80 -- `ret` with no immediate, cdecl
+Text_GetWidth	0x004B7DF0	cdecl	c3 at 0x004B7DFF -- `ret` with no immediate
+Text_GetHeight	0x004B7E00	cdecl	c3 at 0x004B7E0F -- `ret` with no immediate
+Text_Width	0x004B6E70	cdecl	c3 at 0x004B6E7D -- `ret` with no immediate
+Text_Height	0x004B6E80	cdecl	c3 at 0x004B6E8D -- `ret` with no immediate
 SplineObj_GetWaypointCount	0x00502130	cdecl	c3 at 0x00502145 -- plain ret, no immediate: the caller pops the single argument (int SplineObj_GetWaypointCount(int intValue))
 Gun_CollFilter	0x0047A8E0	cdecl	c3 at 0x0047A934 -- plain ret, caller cleans the two arguments (void Gun_CollFilter(Gun * gun, char * msg))
 Mem_PushMode	0x004B0D60	cdecl	c3 at 0x004B0D81 -- bare `ret`, the one-byte mode argument is popped by the caller (uint32_t Mem_PushMode(uint8_t mode))
@@ -594,6 +598,20 @@ HumanPlayer_FadeFlash	0x00411350	cdecl	c3 at 0x004113B1 -- `ret` with no immedia
 CarAI_GetPedals	0x00426260	cdecl	c3 at 0x004262DF -- `ret` with no immediate, cdecl
 BoneObj_FadeSelectCB	0x004D63B0	cdecl	c3 at 0x004D63D4 -- `ret` with no immediate, cdecl
 HumanView_WeaponAtTarget	0x004647D0	cdecl	c3 at 0x004647FC -- `ret` with no immediate, cdecl
+HumanTaskViewReset	0x004659E0	cdecl	c3 at 0x00465A0E -- `ret` with no immediate, cdecl
+SlideBar_GetPos	0x00420290	cdecl	c3 at 0x004202C7 -- `ret` with no immediate, cdecl
+SlideBar_SetPos	0x004202D0	cdecl	c3 at 0x004202F6 -- `ret` with no immediate, cdecl
+Particle2D_GetCenter	0x004FDCD0	cdecl	c3 at 0x004FDD26 -- `ret` with no immediate, cdecl
+Particle2D_Translate	0x004FE610	cdecl	c3 at 0x004FE64E -- `ret` with no immediate, cdecl
+PhysicsObj_IsResting	0x004FC7B0	cdecl	c3 at 0x004FC830 -- `ret` with no immediate, cdecl
+ComputerMap_LookAt	0x00469D00	cdecl	c3 at 0x00469D63 -- `ret` with no immediate, cdecl
+Direct3D_FreeVertexBuffers	0x00493A10	cdecl	c3 (`ret`) at 00493A5B -- cdecl return with no immediate; the callee pops no arguments
+D3DTex_EnumFormats	0x0050BBE0	cdecl	c3 (`ret`) at 0050BBFC -- cdecl return with no immediate; the callee pops no arguments
+PolyList_SetStagesCB	0x0049A5E0	cdecl	c3 (`ret`) at 0049A6D0 -- cdecl return with no immediate; the callee pops no arguments
+TypeWriterBox_Delete	0x0041A3C0	cdecl	c3 (`ret`) at 0041A407 -- cdecl return with no immediate; the callee pops no arguments
+D3DQVertex_SetBlendStates	0x0050E000	cdecl	c3 (`ret`) at 0050E037 -- cdecl return with no immediate; the callee pops no arguments
+Script_DeleteSymbol	0x004BAB30	cdecl	c3 at 0x004BAB6C -- plain ret, caller cleans the one argument
+SymbolTable_Remove	0x004C0460	cdecl	c3 at 0x004C0494 -- plain ret, caller cleans the two arguments
 Texture_Shutdown	0x004B2250	cdecl	c3 at 0x004B22E4 -- plain `ret`, caller pops (void, no arguments)
 World_Shutdown	0x004C5AA0	cdecl	c3 at 0x004C5B15 -- plain `ret`, caller pops (void, no arguments)
 QCube_Shutdown	0x004D1260	cdecl	c3 at 0x004D12BA -- plain `ret`, caller pops (void, no arguments)

@@ -1,0 +1,293 @@
+{
+ "cases": [
+  {
+   "case_id": "test_D3DQVertex_SetBlendStates_branches[8-expected0]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "80000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030f54800000000000000000000000000"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "08000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4d1f33217702927d94a875555a0cf60969e12f0fc07544d81afcd9ed609b2aa3",
+   "inputs": {
+    "args": [
+     33554608
+    ],
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "80000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030f54800000000000000000000000000"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "08000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "D3DQVertex_SetBlendStates:0",
+    "test_node": "tests/native/test_D3DQVertex_SetBlendStates.py::test_D3DQVertex_SetBlendStates_branches[8-expected0]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DQVertex_SetBlendStates_branches[16-expected1]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "80000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030f54800000000000000000000000000"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "10000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "95cac8f2e1bc2f816f6c62c05c93a76c6434893b39b5eb0f824b77a03f334a99",
+   "inputs": {
+    "args": [
+     33554608
+    ],
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "80000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030f54800000000000000000000000000"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "10000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "D3DQVertex_SetBlendStates:1",
+    "test_node": "tests/native/test_D3DQVertex_SetBlendStates.py::test_D3DQVertex_SetBlendStates_branches[16-expected1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DQVertex_SetBlendStates_branches[0-expected2]-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "80000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030f54800000000000000000000000000"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "00000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5c4e01a1d42951ee6cc55e7f43054572b39434a267bd3fdf9898918b2289f8b9",
+   "inputs": {
+    "args": [
+     33554608
+    ],
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "80000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030f54800000000000000000000000000"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "00000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "D3DQVertex_SetBlendStates:2",
+    "test_node": "tests/native/test_D3DQVertex_SetBlendStates.py::test_D3DQVertex_SetBlendStates_branches[0-expected2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DQVertex_SetBlendStates_branches[2147483648-expected3]-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "80000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030f54800000000000000000000000000"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "00000080000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "64b8d8a6638e419b8baf84c964f57b1788fe465c7703a4cd43d00f3b6a4fa07d",
+   "inputs": {
+    "args": [
+     33554608
+    ],
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "80000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030f54800000000000000000000000000"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "00000080000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "D3DQVertex_SetBlendStates:3",
+    "test_node": "tests/native/test_D3DQVertex_SetBlendStates.py::test_D3DQVertex_SetBlendStates_branches[2147483648-expected3]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "fae7bbc03940daa75f1c1471f514c5040e1f5c322080ffcd6be97dc0b64d6482",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T14:48:04Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "657c22191ae77e61ac91a033edb4b1e06a03d08f2a2a1fb8cc28eaffd0f5b2a4",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "86a956dd1b409c78feced43d44c90fe539e2a439"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5300224,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "core",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void D3DQVertex_SetBlendStates(StripState * stripState)",
+  "source": "src/core/D3DQVertex_SetBlendStates.c",
+  "symbol": "D3DQVertex_SetBlendStates"
+ }
+}

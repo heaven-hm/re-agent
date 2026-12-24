@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 664 |
-| - oracle bucket | 664 |
+| VERIFIED (total) | 682 |
+| - oracle bucket | 682 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 664 |
+| VERIFIED | 682 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -6211,14 +6211,14 @@ Oracle bucket (1441 retail-evidenced functions):
 ### `Script_FindSymbol` @ `0x004BAB80`
 
 - Source: `src/script/Script_FindSymbol.c`
-- Test: `tests/native/test_Script_FindSymbol.py::test_Script_FindSymbol_returns_the_looked_up_symbol`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BAB80: `mov eax, [esp+4]; mov ecx, [esp+8]; mov edx, [0xa43e88]; push eax; push ecx; push edx; call 0x4c0620; add esp, 0xc; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.
-- Fixture provenance: the fixture builds a one-bucket symbol table seeded through 0x00A43E88 whose entry matches the queried name, calls Script_FindSymbol(name, out) and compares the returned symbol pointer against the oracle.
-- Observables compared: eax (the looked-up symbol pointer from SymbolTable_Lookup) against retail, and the out slot the lookup wrote, the stack frame and callee-saved registers against retail
-- Side effects: T, h, e,  , c, a, l, l, e, e,  , a, t,  , 0, x, 0, 0, 4, C, 0, 6, 2, 0,  , p, e, r, f, o, r, m, s,  , t, h, e,  , w, r, i, t, e, ;,  , t, h, e,  , c, o, m, p, a, r, e, d,  , m, e, m, o, r, y,  , r, e, g, i, o, n,  , c, o, v, e, r, s,  , w, h, a, t,  , t, h, e,  , f, i, x, t, u, r, e,  , w, a, t, c, h, e, s, .
-- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
-- Limitations: The callee's own body runs on both sides; this record verifies the caller's return value, not the callee.
-- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero; retail returns the callee's eax.
+- Test: `tests/native/test_Script_FindSymbol.py::test_Script_FindSymbol_found`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x004BAB80 inspected against the C11 body.
+- Fixture provenance: The fixture seeds one symbol in a one-bucket table with Mem_Alloc nodes and compares a found name and a missing name through Emu.diff against the recompiled retail guest. Retail calls SymbolTable_Lookup(table, out, name) and returns its result (0x004BAB91 call, 0x004BAB99 ret): the symbol name pointer when found, 0 when the name is unknown.
+- Observables compared: eax (the symbol name pointer or 0) and the Symbol** out slot
+- Side effects: e, a, x,  , (, t, h, e,  , s, y, m, b, o, l,  , n, a, m, e,  , p, o, i, n, t, e, r,  , o, r,  , 0, ),  , a, n, d,  , t, h, e,  , S, y, m, b, o, l, *, *,  , o, u, t,  , s, l, o, t
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
 
 ### `DateTime_FormatMs` @ `0x0052D610`
 
@@ -8008,6 +8008,222 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Text_GetWidth` @ `0x004B7DF0`
+
+- Source: `src/menu/Text_GetWidth.c`
+- Test: `tests/native/test_Text_GetWidth.py::test_Text_GetWidth_widest_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7DF0: mov eax,[esp+4]; mov ecx,[eax]; push ecx; call Grid_Width; add esp,4; ret. The text's first word is the grid pointer and the call's result is returned.
+- Fixture provenance: tests/native/test_Text_GetWidth.py seeds a text at 0x00B00000 whose grid is at 0x00B01000 with three widths (5, 9, 4) at 0x00B02000 and an empty grid.
+- Observables compared: eax (the widest width of the grid) versus retail for every case, the text, grid and width-table regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The grid's frame count is a signed 16-bit field; only non-negative counts are swept.
+- Notes: The decompiled body discarded Grid_Width's result and returned 0; the body now returns it.
+
+### `Text_GetHeight` @ `0x004B7E00`
+
+- Source: `src/menu/Text_GetHeight.c`
+- Test: `tests/native/test_Text_GetHeight.py::test_Text_GetHeight_first_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7E00: mov eax,[esp+4]; mov ecx,[eax]; push ecx; call Grid_Height; add esp,4; ret. The text's first word is the grid pointer and Grid_Height's result is returned.
+- Fixture provenance: tests/native/test_Text_GetHeight.py seeds a text whose grid names a real sprite at 0x00B02000 and frame table at 0x00B03000, covering frame indices 0 and 1 and a negative grid height.
+- Observables compared: eax (the grid height) versus retail for every case, the text, grid, sprite and frame regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: One sprite layout is exercised: frames pointer at sprite+8 and frame count at sprite+0x14.
+- Notes: The decompiled body returned 0 instead of the callee's result.
+
+### `Text_Width` @ `0x004B6E70`
+
+- Source: `src/menu/Text_Width.c`
+- Test: `tests/native/test_Text_Width.py::test_Text_Width_widest_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B6E70: mov eax,[esp+4]; push eax; call Text_GetWidth; add esp,4; ret.
+- Fixture provenance: tests/native/test_Text_Width.py seeds a text whose grid carries three widths (4, 12, 7) and an empty grid.
+- Observables compared: eax (the forwarded width) versus retail for every case, the text, grid and width-table regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Forwarding only; the callee's own limits apply.
+- Notes: The decompiled body dropped the forwarded return value.
+
+### `Text_Height` @ `0x004B6E80`
+
+- Source: `src/menu/Text_Height.c`
+- Test: `tests/native/test_Text_Height.py::test_Text_Height_first_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B6E80: mov eax,[esp+4]; push eax; call Text_GetHeight; add esp,4; ret.
+- Fixture provenance: tests/native/test_Text_Height.py seeds a text whose grid names a real sprite and frame table, covering frame index 0 and a negative grid height.
+- Observables compared: eax (the forwarded height) versus retail for every case, the text, grid, sprite and frame regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Forwarding only; the callee's own limits apply.
+- Notes: The decompiled body dropped the forwarded return value.
+
+### `HumanTaskViewReset` @ `0x004659E0`
+
+- Source: `src/human/HumanTaskViewReset.c`
+- Test: `tests/native/test_HumanTaskViewReset.py::test_HumanTaskViewReset_sets_tangent_fields`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004659E0, executed in the Unicorn oracle.
+- Fixture provenance: A zeroed HumanView; retail computes tan(pi/4) and tan(pi/6) into +0x1e4 and +0x1e8 and clears +0x1ec.
+- Observables compared: the three written fields at view+0x1e4
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SlideBar_GetPos` @ `0x00420290`
+
+- Source: `src/menu/SlideBar_GetPos.c`
+- Test: `tests/native/test_SlideBar_GetPos.py::test_SlideBar_GetPos_rounds_scaled_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00420290, executed in the Unicorn oracle.
+- Fixture provenance: Count 4 and scale 0.25; retail computes round((4-1)*0.25+0.5) = 1.
+- Observables compared: eax, guest memory unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SlideBar_SetPos` @ `0x004202D0`
+
+- Source: `src/menu/SlideBar_SetPos.c`
+- Test: `tests/native/test_SlideBar_SetPos.py::test_SlideBar_SetPos_stores_scaled_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004202D0, executed in the Unicorn oracle.
+- Fixture provenance: Count 4, position 1; retail stores (1+0.5)/4 = 0.375 into the double field.
+- Observables compared: the stored scale at bar+0xa0
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Particle2D_GetCenter` @ `0x004FDCD0`
+
+- Source: `src/fx/Particle2D_GetCenter.c`
+- Test: `tests/native/test_Particle2D_GetCenter.py::test_Particle2D_GetCenter_averages_position_fields`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FDCD0, executed in the Unicorn oracle.
+- Fixture provenance: Two three-coordinate double positions; retail adds each pair and halves it into the output vector.
+- Observables compared: out[0..2]
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Particle2D_Translate` @ `0x004FE610`
+
+- Source: `src/fx/Particle2D_Translate.c`
+- Test: `tests/native/test_Particle2D_Translate.py::test_Particle2D_Translate_translates_each_particle`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FE610, executed in the Unicorn oracle.
+- Fixture provenance: Two particle records and a three-coordinate delta; retail adds the delta to every particle.
+- Observables compared: both particle positions
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `PhysicsObj_IsResting` @ `0x004FC7B0`
+
+- Source: `src/physics/PhysicsObj_IsResting.c`
+- Test: `tests/native/test_PhysicsObj_IsResting.py::test_PhysicsObj_IsResting_pending_flag_returns_zero`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FC7B0, executed in the Unicorn oracle.
+- Fixture provenance: Pressure 1 below 2 and speed squared 3 below 4; retail clears the flag and returns 1.
+- Observables compared: eax, obj+0x690
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerMap_LookAt` @ `0x00469D00`
+
+- Source: `src/menu/ComputerMap_LookAt.c`
+- Test: `tests/native/test_ComputerMap_LookAt.py::test_ComputerMap_LookAt_maps_and_offsets_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00469D00, executed in the Unicorn oracle.
+- Fixture provenance: Three map floats and a three-coordinate double point; retail scales the map and writes three globals.
+- Observables compared: the three globals at 0x005BDD78
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Direct3D_FreeVertexBuffers` @ `0x00493A10`
+
+- Source: `src/d3d/Direct3D_FreeVertexBuffers.c`
+- Test: `tests/native/test_Direct3D_FreeVertexBuffers.py::test_Direct3D_FreeVertexBuffers_frees_three_objects`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00493A10: 00493A10: mov eax, dword ptr [0xbcad00]; 00493A15: test eax, eax; 00493A17: je 0x493a29; 00493A19: mov ecx, dword ptr [eax]; 00493A1B: push eax; 00493A1C: call dword ptr [ecx + 8]; 00493A1F: mov dword ptr [0xbcad00], 0; 00493A29: mov eax, dword ptr [0xbcad80]; 00493A2E: test eax, eax; 00493A30: je 0x493a42; 00493A32: mov edx, dword ptr [eax]; 00493A34: push eax; 00493A35: call dword ptr [edx + 8]; 00493A38: mov dword ptr [0xbcad80], 0; 00493A42: mov eax, dword ptr [0xbcad90]; 00493A47: test eax, eax; 00493A49: je 0x493a5b; 00493A4B: mov ecx, dword ptr [eax]; 00493A4D: push eax; 00493A4E: call dword ptr [ecx + 8]; 00493A51: mov dword ptr [0xbcad90], 0; 00493A5B: ret.
+- Fixture provenance: Seeds the three vertex-buffer globals (0x00BCAD00/80/90) with objects whose vtable+8 points to the fake active entry point 0x0048F530; fake is a 1-arg pop-4 stdcall callee. A second case seeds all three globals zero.
+- Observables compared: each object receives one vtable+8 call in order and the globals are zeroed; the zero case makes no calls
+- Side effects: loads each non-zero global, reads its vtable, calls the +8 handler cdecl with the object through igi_call_guest, then zeroes the global.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `D3DTex_EnumFormats` @ `0x0050BBE0`
+
+- Source: `src/core/D3DTex_EnumFormats.c`
+- Test: `tests/native/test_D3DTex_EnumFormats.py::test_D3DTex_EnumFormats_calls_callback`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0050BBE0: 0050BBE0: mov eax, dword ptr [0x5ca114]; 0050BBE5: mov dword ptr [0xa7cebc], 0; 0050BBEF: push 0; 0050BBF1: push 0x50bc00; 0050BBF6: mov ecx, dword ptr [eax]; 0050BBF8: push eax; 0050BBF9: call dword ptr [ecx + 0x10]; 0050BBFC: ret.
+- Fixture provenance: Seeds 0x005CA114 with an object whose vtable+0x10 is the fake active 0x0048F530 (3-arg pop-12 stdcall) and seeds 0x00A7CEBC with 123.
+- Observables compared: the callback receives (renderer, 0x0050BC00, 0) and 0x00A7CEBC is zeroed
+- Side effects: reads the renderer singleton vtable, resolves vtable+0x10, and calls it with (renderer, D3DTex_AddFormat, 0) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `PolyList_SetStagesCB` @ `0x0049A5E0`
+
+- Source: `src/render/PolyList_SetStagesCB.c`
+- Test: `tests/native/test_PolyList_SetStagesCB.py::test_PolyList_SetStagesCB_calls_state_sequence`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0049A5E0: 0049A5E0: mov eax, dword ptr [0x5ca114]; 0049A5E5: push 2; 0049A5E7: push 0x11; 0049A5E9: push 0; 0049A5EB: mov ecx, dword ptr [eax]; 0049A5ED: push eax; 0049A5EE: call dword ptr [ecx + 0x94]; 0049A5F4: mov eax, dword ptr [0x5ca114]; 0049A5F9: push 2; 0049A5FB: push 0x10; 0049A5FD: push 0; 0049A5FF: mov edx, dword ptr [eax]; 0049A601: push eax; 0049A602: call dword ptr [edx + 0x94]; 0049A608: mov eax, dword ptr [0x5ca114]; 0049A60D: push 1; 0049A60F: push 0xc; 0049A611: push 0; 0049A613: mov ecx, dword ptr [eax]; 0049A615: push eax; 0049A616: call dword ptr [ecx + 0x94]; 0049A61C: mov eax, dword ptr [0x5ca114]; 0049A621: push 2; 0049A623: push 0x12; 0049A625: push 0; 0049A627: mov edx, dword ptr [eax]; 0049A629: push eax; 0049A62A: call dword ptr [edx + 0x94]; 0049A630: mov eax, dword ptr [0x5ca114]; 0049A635: push 0; 0049A637: push 0xb; 0049A639: push 0; 0049A63B: mov ecx, dword ptr [eax]; 0049A63D: push eax; 0049A63E: call dword ptr [ecx + 0x94]; 0049A644: mov eax, dword ptr [0x5ca114]; 0049A649: push 3; 0049A64B: push 4; 0049A64D: push 0; 0049A64F: mov edx, dword ptr [eax]; 0049A651: push eax; 0049A652: call dword ptr [edx + 0x94]; 0049A658: mov eax, dword ptr [0x5ca114]; 0049A65D: push 2; 0049A65F: push 5; 0049A661: push 0; 0049A663: mov ecx, dword ptr [eax]; 0049A665: push eax; 0049A666: call dword ptr [ecx + 0x94]; 0049A66C: mov eax, dword ptr [0x5ca114]; 0049A671: push 0; 0049A673: push 6; 0049A675: push 0; 0049A677: mov edx, dword ptr [eax]; 0049A679: push eax; 0049A67A: call dword ptr [edx + 0x94]; 0049A680: mov eax, dword ptr [0x5ca114]; 0049A685: push 4; 0049A687: push 1; 0049A689: push 0; 0049A68B: mov ecx, dword ptr [eax]; 0049A68D: push eax; 0049A68E: call dword ptr [ecx + 0x94]; 0049A694: mov eax, dword ptr [0x5ca114]; 0049A699: push 2; 0049A69B: push 2; 0049A69D: push 0; 0049A69F: mov edx, dword ptr [eax]; 0049A6A1: push eax; 0049A6A2: call dword ptr [edx + 0x94]; 0049A6A8: mov eax, dword ptr [0x5ca114]; 0049A6AD: push 0; 0049A6AF: push 3; 0049A6B1: push 0; 0049A6B3: mov ecx, dword ptr [eax]; 0049A6B5: push eax; 0049A6B6: call dword ptr [ecx + 0x94]; 0049A6BC: mov eax, dword ptr [0x5ca114]; 0049A6C1: push 1; 0049A6C3: push 1; 0049A6C5: mov edx, dword ptr [eax]; 0049A6C7: push 1; 0049A6C9: push eax; 0049A6CA: call dword ptr [edx + 0x94]; 0049A6D0: ret.
+- Fixture provenance: Seeds 0x005CA114 with an object whose vtable+0x94 is the fake active 0x0048F530 (4-arg pop-16 stdcall).
+- Observables compared: all twelve renderer state calls are recorded with the recovered (state, value) pairs in exact order
+- Side effects: reads the renderer singleton vtable and issues the twelve vtable+0x94 calls through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `TypeWriterBox_Delete` @ `0x0041A3C0`
+
+- Source: `src/menu/TypeWriterBox_Delete.c`
+- Test: `tests/native/test_TypeWriterBox_Delete.py::test_TypeWriterBox_Delete_calls_deactivate_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041A3C0: 0041A3C0: push ebx; 0041A3C1: mov ebx, dword ptr [esp + 8]; 0041A3C5: push esi; 0041A3C6: push edi; 0041A3C7: lea esi, [ebx + 0x78]; 0041A3CA: mov edi, 4; 0041A3CF: mov eax, dword ptr [esi]; 0041A3D1: test eax, eax; 0041A3D3: je 0x41a3de; 0041A3D5: push eax; 0041A3D6: call 0x4b6f30; 0041A3DB: add esp, 4; 0041A3DE: add esi, 4; 0041A3E1: dec edi; 0041A3E2: jne 0x41a3cf; 0041A3E4: call 0x4f1220; 0041A3E9: lea eax, [eax + eax*2]; 0041A3EC: xor ecx, ecx; 0041A3EE: mov cx, word ptr [ebx + 0x1c]; 0041A3F2: push ebx; 0041A3F3: shl eax, 7; 0041A3F6: add eax, ecx; 0041A3F8: mov eax, dword ptr [eax*4 + 0xa96ae0]; 0041A3FF: call eax; 0041A401: add esp, 4; 0041A404: pop edi; 0041A405: pop esi; 0041A406: pop ebx; 0041A407: ret.
+- Fixture provenance: Seeds the deactivate event global 0x0054DDAC with 2 and the type at object+0x1C with 3, writes the fake active 0x0048F530 (1-arg pop-4 stdcall) into table slot 0x00A96AE0+(2*0x180+3)*4, and leaves the four Text fields zero.
+- Observables compared: the deactivate handler receives the object pointer; the four null Text slots skip Text_Free
+- Side effects: frees any non-zero Text pointers at +0x78..+0x84, then calls the event/type-selected handler from 0x00A96AE0 with the object through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `D3DQVertex_SetBlendStates` @ `0x0050E000`
+
+- Source: `src/core/D3DQVertex_SetBlendStates.c`
+- Test: `tests/native/test_D3DQVertex_SetBlendStates.py::test_D3DQVertex_SetBlendStates_branches`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0050E000: 0050E000: mov eax, dword ptr [esp + 4]; 0050E004: mov eax, dword ptr [eax]; 0050E006: test al, 8; 0050E008: je 0x50e038; 0050E00A: mov eax, dword ptr [0x5ca114]; 0050E00F: push 1; 0050E011: push 0x1b; 0050E013: push eax; 0050E014: mov ecx, dword ptr [eax]; 0050E016: call dword ptr [ecx + 0x50]; 0050E019: mov eax, dword ptr [0x5ca114]; 0050E01E: push 5; 0050E020: push 0x13; 0050E022: push eax; 0050E023: mov edx, dword ptr [eax]; 0050E025: call dword ptr [edx + 0x50]; 0050E028: mov eax, dword ptr [0x5ca114]; 0050E02D: push 2; 0050E02F: push 0x14; 0050E031: push eax; 0050E032: mov ecx, dword ptr [eax]; 0050E034: call dword ptr [ecx + 0x50]; 0050E037: ret.
+- Fixture provenance: Seeds 0x005CA114 with an object whose vtable+0x50 is the fake active 0x0048F530 (3-arg pop-12 stdcall) and a strip-state word in one of flags 8, 0x10, 0, 0x80000000.
+- Observables compared: each flag branch records the three expected (state, value) pairs in order
+- Side effects: reads the strip-state flags and issues three vtable+0x50 calls per branch through igi_call_guest.
+- Test result: 4 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Script_DeleteSymbol` @ `0x004BAB30`
+
+- Source: `src/script/Script_DeleteSymbol.c`
+- Test: `tests/native/test_Script_DeleteSymbol.py::test_Script_DeleteSymbol_removes_the_symbol`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x004BAB30 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the task type name, a zero symbol reference head at 0x00A43E90 and one symbol table node allocated through Mem_Alloc (0x004B0C60) so the Mem_Free header is real, then compares the whole removal through Emu.diff against the recompiled retail guest. Retail looks the symbol up (Script_FindSymbol), removes it with the caller's name kept in esi (0x004BAB45 push esi, SymbolTable_Remove at 0x004BAB48-0x004BAB4F), clears its references (Script_ClearRefs 0x004BAB59) and frees the symbol block (Mem_Free 0x004BAB63).
+- Observables compared: the symbol table bucket head, the freed node block and eax
+- Side effects: t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , h, e, a, d, ,,  , t, h, e,  , f, r, e, e, d,  , n, o, d, e,  , b, l, o, c, k,  , a, n, d,  , e, a, x
+- Test result: 1 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `SymbolTable_Remove` @ `0x004C0460`
+
+- Source: `src/script/SymbolTable_Remove.c`
+- Test: `tests/native/test_SymbolTable_Remove.py::test_SymbolTable_Remove_removes_the_node`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x004C0460 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the ref head and one symbol whose node is a real Mem_Alloc block, then compares the removal through Emu.diff against the recompiled retail guest. Retail looks the name up (SymbolTable_Find with the out-address in its own text argument slot, 0x004C0469 lea eax,[esp+0xc]), unlinks the node (List_Remove 0x004C0481) and frees it (Mem_Free 0x004C048B).
+- Observables compared: the bucket list links, the freed node block and eax
+- Side effects: t, h, e,  , b, u, c, k, e, t,  , l, i, s, t,  , l, i, n, k, s, ,,  , t, h, e,  , f, r, e, e, d,  , n, o, d, e,  , b, l, o, c, k,  , a, n, d,  , e, a, x
+- Test result: 1 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
 ### `Texture_Shutdown` @ `0x004B2250`
 
 - Source: `src/render/Texture_Shutdown.c`
@@ -8146,7 +8362,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2067 retail-evidenced functions; only the entries
+1. Manually inspect the 2085 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
