@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 778 |
-| - oracle bucket | 778 |
+| VERIFIED (total) | 781 |
+| - oracle bucket | 781 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 778 |
+| VERIFIED | 781 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9400,6 +9400,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Synthetic stacks; the qvm interpreter that consumes the pushed value is not exercised.
 - Notes: The decompiled body converted the float numerically; retail keeps it on ST(0) and stores the pattern with fstp.
 
+### `AIDetection_Init` @ `0x00489560`
+
+- Source: `src/ai/AIDetection_Init.c`
+- Test: `tests/native/test_AIDetection_Init.py::test_AIDetection_Init_seeds_the_detection_table`
+- Oracle provenance: The handler clears three detection counters, creates the 0xc0-byte detection QTask list at 0x005C8AC0, fills sixteen 0x01810181 sentinels from 0x005C8AC4 and allocates three events. 00489560 push edi; 00489561 push 0xc0; 00489566 mov dword ptr [0x5c8b0c], 0; 00489570 mov dword ptr [0x5c8b10], 0; 0048957a mov dword ptr [0x5c8b14], 0; 00489584 call 0x4c1800; 00489589 mov dword ptr [0x5c8ac0], eax; 0048958e mov ecx, 0x10; 00489593 mov eax, 0x1810181; 00489598 mov edi, 0x5c8ac4; 0048959d rep stosd dword ptr es:[edi], eax; 0048959f push 0; 004895a1 call 0x4017c0; 004895a6 push 0; 004895a8 mov byte ptr [0x54127c], al; 004895ad call 0x4017c0; 004895b2 push 0; 004895b4 mov byte ptr [0x54127d], al; 004895b9 call 0x4017c0
+- Fixture provenance: tests/native/test_AIDetection_Init.py pre-fills the sixteen sentinel words at 0x005C8AC4 with 0xA5, supplies the heap import stubs so the oracle's allocator answers, calls with no arguments and asserts the 0x01810181 sentinels.
+- Observables compared: the sixteen sentinel words at 0x005C8AC4 versus retail, every page the callees touch, compared by the harness's effect check
+- Side effects: QTaskList_New and TaskEvent_Alloc run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with default (zeroed) surrounding state.
+- Notes: 
+
+### `Config_GetActivePlayerProfileIndex` @ `0x00405010`
+
+- Source: `src/config/Config_GetActivePlayerProfileIndex.c`
+- Test: `tests/native/test_Config_GetActivePlayerProfileIndex.py::test_Config_GetActivePlayerProfileIndex_writes_the_script_value`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00405010: `mov eax,[0xBC2384]` and `fild dword [0xBC2384]` (0x00405019), the integer is written at esp+0, `fstp qword [esp+0x10]` (0x0040502d) writes the double at esp+8, `mov dword [esp+0x18], 0x567C74` (0x00405037) is the ScriptValue type pointer, then `rep movsd` copies six dwords from esp+0 to the out pointer loaded from [esp+0x20], and `ret` at 0x00405046 returns with eax = that out pointer. Dwords 1 and 5 of the struct are never written by retail.
+- Fixture provenance: tests/native/test_Config_GetActivePlayerProfileIndex.py::test_Config_GetActivePlayerProfileIndex_writes_the_script_value seeds the active-profile-index global 0x00BC2384 and a 24-byte out buffer filled with 0xA5 sentinels, then calls with the buffer address for six values (0, 5, -1, 123456789, 0x7FFFFFFF, -0x80000000) and watches the whole struct. Both implementations run over the same guest memory and nothing is faked.
+- Observables compared: the 24-byte ScriptValue returned through the out pointer versus retail (index, the two untouched dwords as the oracle leaves them, the double bit pattern, the type pointer 0x00567C74), eax (the returned out pointer) versus retail, the six values cover zero, both signs and both int32 extremes so the int-to-double conversion is compared bit for bit
+- Side effects: writes only the 24-byte out struct; no callee is invoked
+- Test result: passes at the submitted head: six values green in tests/native/test_Config_GetActivePlayerProfileIndex.py; the symbol passes in tests/test_x87_native_batch.py through its tools/x87_verified_functions.txt row. Mutating the high double dword to 0 turned the test red while the native stayed active (present in build/gen/src_dispatch.c), then the restored body passed again.
+- Limitations: Retail leaves dwords 1 and 5 of the struct untouched; the oracle's stack is zero there, so the body writes 0 and the comparison pins that. A caller that expects different garbage in those dwords is not modelled.
+- Notes: First member of the ScriptValue getter family: the rewritten body drops the local array (blocked as local-stack-array) and the raw uintptr_t/global-address forms (host-width-type, untyped-global-arith), produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, and returns the out pointer retail returns instead of the NULL the decompiler emitted (unrecorded-ret-mask-shrink).
+
+### `SoundDefGroup_Run` @ `0x004EB3D0`
+
+- Source: `src/sound/SoundDefGroup_Run.c`
+- Test: `tests/native/test_SoundDefGroup_Run.py::test_SoundDefGroup_Run_calls_the_list_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004EB3D0: 4eb3d0: 57                           	push	edi; 4eb3d1: 8b 7c 24 08                  	mov	edi, dword ptr [esp + 0x8]; 4eb3d5: 8b 4f 08                     	mov	ecx, dword ptr [edi + 0x8]; 4eb3d8: 83 39 00                     	cmp	dword ptr [ecx], 0x0; 4eb3db: 74 5b                        	je	0x4eb438 <.text+0xea438>; 4eb3dd: 85 c9                        	test	ecx, ecx; 4eb3df: 74 57                        	je	0x4eb438 <.text+0xea438>; 4eb3e1: 8b 15 e0 a7 af 00            	mov	edx, dword ptr [0xafa7e0]; 4eb3e7: 56                           	push	esi; 4eb3e8: 8b 31                        	mov	esi, dword ptr [ecx]; 4eb3ea: 85 f6                        	test	esi, esi; 4eb3ec: 74 0a                        	je	0x4eb3f8 <.text+0xea3f8>; 4eb3ee: 8b 06                        	mov	eax, dword ptr [esi]; 4eb3f0: f7 d8                        	neg	eax; 4eb3f2: 1b c0                        	sbb	eax, eax; 4eb3f4: 23 c6                        	and	eax, esi; 4eb3f6: eb 02                        	jmp	0x4eb3fa <.text+0xea3fa>; 4eb3f8: 33 c0                        	xor	eax, eax; 4eb3fa: 89 04 95 e0 a6 af 00         	mov	dword ptr [4*edx + 0xafa6e0], eax; 4eb401: 42                           	inc	edx; 4eb402: 33 c0                        	xor	eax, eax; 4eb404: 89 15 e0 a7 af 00            	mov	dword ptr [0xafa7e0], edx; 4eb40a: 66 8b 41 1c                  	mov	ax, word ptr [ecx + 0x1c]; 4eb40e: 8b 04 85 e0 70 a9 00         	mov	eax, dword ptr [4*eax + 0xa970e0]; 4eb415: 85 c0                        	test	eax, eax; 4eb417: 74 0c                        	je	0x4eb425 <.text+0xea425>; 4eb419: 51                           	push	ecx; 4eb41a: ff d0                        	call	eax; 4eb41c: 8b 15 e0 a7 af 00            	mov	edx, dword ptr [0xafa7e0]; 4eb422: 83 c4 04                     	add	esp, 0x4; 4eb425: 8b 0c 95 dc a6 af 00         	mov	ecx, dword ptr [4*edx + 0xafa6dc]; 4eb42c: 4a                           	dec	edx; 4eb42d: 85 c9                        	test	ecx, ecx; 4eb42f: 89 15 e0 a7 af 00            	mov	dword ptr [0xafa7e0], edx; 4eb435: 75 b1                        	jne	0x4eb3e8 <.text+0xea3e8>; 4eb437: 5e                           	pop	esi; 4eb438: 8b 47 08                     	mov	eax, dword ptr [edi + 0x8]; 4eb43b: 83 38 00                     	cmp	dword ptr [eax], 0x0; 4eb43e: 74 04                        	je	0x4eb444 <.text+0xea444>; 4eb440: 85 c0                        	test	eax, eax; 4eb442: 75 10                        	jne	0x4eb454 <.text+0xea454>; 4eb444: 8a 47 20                     	mov	al, byte ptr [edi + 0x20]; 4eb447: 84 c0                        	test	al, al; 4eb449: 75 09                        	jne	0x4eb454 <.text+0xea454>; 4eb44b: 57                           	push	edi; 4eb44c: e8 9f 61 f1 ff               	call	0x4015f0 <.text+0x5f0>; 4eb451: 83 c4 04                     	add	esp, 0x4; 4eb454: 5f                           	pop	edi; 4eb455: c3                           	ret; 4eb456: 90                           	nop; 4eb457: 90                           	nop; 4eb458: 90                           	nop; 4eb459: 90                           	nop; 4eb45a: 90                           	nop; 4eb45b: 90                           	nop; 4eb45c: 90                           	nop; 4eb45d: 90                           	nop; 4eb45e: 90                           	nop; 4eb45f: 90                           	nop.
+- Fixture provenance: Seeds a sound group whose +8 points to a list-head cell with event index 7 and a terminal node, plus the 0x00A970E0 handler table slot and the +0x20 keep-alive flag. Cases cover a populated list and an empty list.
+- Observables compared: the list handler receives the list-head pointer; the empty-list case makes no handler call.
+- Side effects: walks the group+8 list while recording the 0x00AFA6E0 depth stack, invokes the 16-bit event handler through igi_guest_code_pointer/igi_call_guest, and clears the depth on exit.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ### `Anim_SetSpeed` @ `0x004D6580`
 
 - Source: `src/anim/Anim_SetSpeed.c`
@@ -9514,7 +9550,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2181 retail-evidenced functions; only the entries
+1. Manually inspect the 2184 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
