@@ -129,10 +129,16 @@ def test_matrix_matches_independent_capstone_enumeration(matrix) -> None:
     so it is not counted.
     """
     from analyze import Analyzer
+    from gen import _symbol_entry_seeds
     from tests.emu import find_retail_exe
 
+    _matrix_module()
     an = Analyzer(str(find_retail_exe()))
-    funcs, _ = an.run()
+    # The generator seeds the Analyzer with the recovered symbol table so a
+    # function only reachable through a stored pointer still has a body; the
+    # independent count must use the same entry set or it measures a smaller
+    # program than the matrix does.
+    funcs, _ = an.run(entry_seeds=_symbol_entry_seeds())
     count = waits = 0
     for fn in funcs.values():
         if fn.bad:
