@@ -547,3 +547,11 @@ SoldierRPG_UpdateInput	0x00456CF0	cdecl	c3 at 0x00456E32 -- `ret` with no immedi
 Viewport_GetRect	0x004E8200	cdecl	c3 at 0x004E8207 -- `ret` with no immediate, cdecl
 AIAction_MoveToEvent	0x0044D7D0	cdecl	c3 at 0x0044D85E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_MoveToEvent(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
 AIEvent_GetPos	0x0044D850	cdecl	c3 at 0x0044D86E -- bare `ret`, the one Vec3d* argument is popped by the caller (void AIEvent_GetPos(Vec3d * vec3D))
+HumanView_GetForward	0x004658A0	cdecl	c3 at 0x004658C2 -- `ret` with no immediate, cdecl
+SoundDefGraph_SetVolume	0x004EABD0	cdecl	c3 at 0x004EAC08 -- `ret` with no immediate, cdecl
+SoundDefSound_SetVolume	0x004E8B20	cdecl	c3 at 0x004E8B58 -- `ret` with no immediate, cdecl
+TransparencyList_Compare	0x005320D0	cdecl	c3 at 0x005320E6 -- `ret` with no immediate, cdecl
+SCameraLens_Hit	0x004422B0	cdecl	c3 at 0x004422EB -- `ret` with no immediate, cdecl
+ExplodeObject_HitHandler	0x00481E60	cdecl	c3 at 0x00481E98 -- `ret` with no immediate, cdecl
+Water_GetInfo	0x00519220	cdecl	c3 at 0x00519285 -- `ret` with no immediate, cdecl
+HumanPlayer_FadeHitFlash	0x00411300	cdecl	c3 at 0x00411341 -- `ret` with no immediate, cdecl
