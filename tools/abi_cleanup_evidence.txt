@@ -588,3 +588,10 @@ Water_PushLevel	0x00518B00	cdecl	c3 at 0x00518B34 -- `ret` with no immediate, cd
 Water_PopLevel	0x00518B40	cdecl	c3 at 0x00518B70 and 0x00518B80 -- `ret` with no immediate, cdecl
 SplineObj_GetWaypointCount	0x00502130	cdecl	c3 at 0x00502145 -- plain ret, no immediate: the caller pops the single argument (int SplineObj_GetWaypointCount(int intValue))
 Gun_CollFilter	0x0047A8E0	cdecl	c3 at 0x0047A934 -- plain ret, caller cleans the two arguments (void Gun_CollFilter(Gun * gun, char * msg))
+Sprite3D_Shutdown	0x00531F40	cdecl	c3 at 0x00531F59 -- bare `ret`, the void(void) body pops nothing; Sprite3D_Shutdown
+BulletHole_Close	0x0047E6B0	cdecl	c3 at 0x0047E6E6 -- bare `ret`, the void(void) body pops nothing; BulletHole_Close
+Dirlight_Close	0x00527480	cdecl	c3 at 0x005274BD -- bare `ret`, the void(void) body pops nothing; Dirlight_Close
+EditCamera_Shutdown	0x005085E0	cdecl	c3 at 0x00508605 -- bare `ret`, the void(void) body pops nothing; EditCamera_Shutdown
+LightObj_Shutdown	0x005314F0	cdecl	c3 at 0x00531532 -- bare `ret`, the void(void) body pops nothing; LightObj_Shutdown
+WeaponConfig_Shutdown	0x00407D00	cdecl	c3 at 0x00407D53 -- bare `ret`, the void(void) body pops nothing; WeaponConfig_Shutdown
+LightmapInfo_Shutdown	0x00526860	cdecl	c3 at 0x005268D7 -- bare `ret`, the void(void) body pops nothing; LightmapInfo_Shutdown
