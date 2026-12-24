@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 415 |
-| - oracle bucket | 415 |
+| VERIFIED (total) | 417 |
+| - oracle bucket | 417 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 415 |
+| VERIFIED | 417 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -5032,6 +5032,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Neighbours are sentinels.
 - Notes: igi_subpiece8 +2 rewritten to the guest byte read.
 
+### `TaskType_UpdateMasks` @ `0x004014B0`
+
+- Source: `src/qtask/TaskType_UpdateMasks.c`
+- Test: `tests/native/test_TaskType_UpdateMasks.py::test_TaskType_UpdateMasks`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004014B0: 0x004014B0: push esi; push edi; xor edi,edi; mov esi,0x00AF5F08; loop: mov al,[esi-3]; test al,al; je skip; push edi; call 0x004014E0 (TaskType_GetMask); add esp,4; mov [esi],ax; skip: add esi,0x30; inc edi; cmp esi,0x00AFA708; jl loop; pop edi; pop esi; ret -- walks the 768 type entries in 0x30-byte steps and rewrites the handler mask of every used entry
+- Fixture provenance: tests/native/test_TaskType_UpdateMasks.py seeds the walk region with used bytes at entries 0 and 1, a 16-slot handler table (two live slots), and the handler rows TaskType_GetMask reads; it compares the whole 0x4800-byte walk window and every other touched byte against US retail.
+- Observables compared: the 0x4800-byte walk window at 0x00AF5F08 byte for byte versus retail, the masks TaskType_GetMask produces, written through the entry pointer
+- Side effects: R, e, w, r, i, t, e, s,  , t, h, e,  , 1, 6, -, b, i, t,  , h, a, n, d, l, e, r,  , m, a, s, k,  , a, t,  , [, 0, x, 0, 0, A, F, 5, F, 0, 8,  , +,  , e, n, t, r, y, *, 0, x, 3, 0, ],  , f, o, r,  , e, v, e, r, y,  , u, s, e, d,  , t, y, p, e,  , e, n, t, r, y, .
+- Test result: dedicated case green against the retail oracle in this worktree; mutation round reddened the case while the native stayed active; the golden vector was recorded at this head
+- Limitations: The fixture seeds used entries at indices 0 and 1 in 0x30-byte steps; entries beyond that are unused in the sweep.
+- Notes: Callee-chain activation: TaskType_New has 240 inactive dependents and TaskType_UpdateMasks is its callee.
+
+### `TaskType_New` @ `0x00401900`
+
+- Source: `src/qtask/TaskType_New.c`
+- Test: `tests/native/test_TaskType_New.py::test_TaskType_New`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00401900: 0x00401900: push ebp; xor ebp,ebp; mov eax,0xAF5F05; loop over the 0x30-byte type table for the first unused entry; fill size at 0xAF5EE4+entry, name at 0xAF5EE0+entry, parent word at 0xAF5EE8+entry, mask at 0xAF5F0C+entry (0x20000000 for the builtin parent 0x181, else copied from the parent row), optionally Pool_Init; for a non-builtin parent copy 0xFE handler rows at 0x600 bytes each; call TaskType_UpdateMasks (0x004014B0); 0x004019E5: mov ax,bp; pop ...; ret -- the return value is the 16-bit entry index in ax
+- Fixture provenance: tests/native/test_TaskType_New.py seeds the type table at 0x00AF5EE0 with N used entries and calls TaskType_New(name, size, parent, pool_count) for a free first entry, a free second entry and an inherited parent; it compares eax and the whole 8-entry table window against US retail.
+- Observables compared: eax (the 16-bit entry index) versus retail, the type table window 0x00AF5EE0..+0x180 byte for byte versus retail, the handler rows copied for an inherited parent
+- Side effects: F, i, l, l, s,  , t, h, e,  , f, i, r, s, t,  , f, r, e, e,  , t, y, p, e,  , e, n, t, r, y, ,,  , m, a, y,  , P, o, o, l, _, I, n, i, t,  , i, t, s,  , p, o, o, l, ,,  , c, o, p, i, e, s,  , h, a, n, d, l, e, r,  , r, o, w, s,  , f, o, r,  , a,  , n, o, n, -, b, u, i, l, t, i, n,  , p, a, r, e, n, t, ,,  , r, e, w, r, i, t, e, s,  , m, a, s, k, s,  , t, h, r, o, u, g, h,  , T, a, s, k, T, y, p, e, _, U, p, d, a, t, e, M, a, s, k, s,  , a, n, d,  , r, e, t, u, r, n, s,  , t, h, e,  , e, n, t, r, y,  , i, n, d, e, x, .
+- Test result: dedicated case green against the retail oracle in this worktree; mutation round reddened the case while the native stayed active; the golden vector was recorded at this head
+- Limitations: The pool_count path calls Pool_Init and HeapAlloc, which the oracle does not stub; it is not swept here.; The error path (table full) calls Error_Show and hangs in retail and is not seeded.
+- Notes: Callee-chain activation: TaskType_New has 240 inactive dependents and TaskType_UpdateMasks is its callee.
+
 ### `Light_Open` @ `0x004DA880`
 
 - Source: `src/light/Light_Open.c`
@@ -5158,7 +5182,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1818 retail-evidenced functions; only the entries
+1. Manually inspect the 1820 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
