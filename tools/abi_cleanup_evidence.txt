@@ -614,4 +614,7 @@ Script_DeleteSymbol	0x004BAB30	cdecl	c3 at 0x004BAB6C -- plain ret, caller clean
 SymbolTable_Remove	0x004C0460	cdecl	c3 at 0x004C0494 -- plain ret, caller cleans the two arguments
 Grid_Set	0x004B76F0	cdecl	c3 at 0x004B770B -- bare `ret`, the four handler arguments are popped by the caller (void Grid_Set(Grid * grid, int intValue, int intValue2, uint8_t intValue3))
 ScriptInit	0x004F0E50	cdecl	c3 at 0x004F0E80 -- bare `ret`, the four arguments are popped by the caller (uint32_t ScriptInit(uint32_t file, uint8_t taskNewEnabled, uint32_t line, uint8_t insertHead))
+HumanAI_Send	0x00450D50	cdecl	c3 (`ret`) at 00450D7E -- cdecl return with no immediate; the callee pops no arguments
+GunCasing_DrawHandler	0x00478510	cdecl	c3 (`ret`) at 00478539 -- cdecl return with no immediate; the callee pops no arguments
+AlarmLightReflector_Draw	0x00439EC0	cdecl	c3 (`ret`) at 00439F07 -- cdecl return with no immediate; the callee pops no arguments
 Lzss_Decompress	0x00530740	cdecl	c3 at 0x005307FA -- `ret` with no immediate, caller pops the arguments
