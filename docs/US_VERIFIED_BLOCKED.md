@@ -4126,11 +4126,15 @@ Members (1):
 - **Status:** BLOCKED — the source bridge refuses the body at `implicit-int-to-ptr-assign`
   (local `bytePtr5 = name`), so no differential run of the C11 body is possible yet.
 - **Source:** `src/script/SymbolTable_Find.c`.
-- **Change in this branch:** the bucket slot at `(*table + hash*0xc)` holds a 32-bit guest
-  address. The body read it through `*((uint32_t **)igi_ptr(...))` — a pointer-sized read that
-  left a guest address in a host pointer — and now reads a dword and translates it
-  (`igi_ptr(*(uint32_t *)igi_ptr(...))`). Pinned by `tests/native/test_SymbolTable_Find.py`.
-- **Unblock condition:** the `bytePtr5 = name` implicit int-to-pointer assignment is written as a
-  translated pointer (or the rule's cast form), after which the removal chain can be compared
-  end to end through `tests/symbol_table_fixtures.py`.
-
+- **Why:** the source bridge rejects this function at the `implicit-int-to-ptr-assign` stage,
+  so it has no active native hook and its C11 body cannot be compared. The change in this branch
+  is the bucket-slot read: `(*table + hash*0xc)` holds a 32-bit guest address, and the body now
+  reads a dword and translates it (`igi_ptr(*(uint32_t *)igi_ptr(...))`) instead of a
+  pointer-sized read that left a guest address in a host pointer.
+  `tests/native/test_SymbolTable_Find.py` pins the corrected line.
+- **Repro:** `python3 -c "import json; print([r for r in json.load(open('build/gen/src_native_rejections.json'))['records'] if r['function'] == 'SymbolTable_Find'])"`
+- **Phase:** BLOCKED at `implicit-int-to-ptr-assign`
+- **Reviewed-by:** Particle-1 (AI agent, Capy) — lane review, 2026-12-24. Not active, so no
+  differential can exist; the corrected read is instruction-justified (`0x004C04B5` reads the
+  bucket word) and pinned by the tripwire test.
+- **Stage:** implicit-int-to-ptr-assign
