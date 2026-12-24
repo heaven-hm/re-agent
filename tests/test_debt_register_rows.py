@@ -50,3 +50,42 @@ def test_a_test_id_row_without_a_cause_is_still_a_problem(tmp_path: Path) -> Non
     _rows, problems = igi_verify.read_test_id_skip_rows(root)
 
     assert problems and "no measured cause" in problems[0]
+
+
+def test_a_test_id_row_with_a_cause_records_that_skip(tmp_path: Path) -> None:
+    """The row is load-bearing: it is what moves a skip from unrecorded to recorded.
+
+    The case this was added for -- `test_every_cited_head_resolves_and_is_reachable[notes]` -- skips
+    because the notes field cites no heads, which is honest and measured. Its id names no native, so
+    only a test-id row can carry that cause. Two directions are asserted here, because the row is
+    load-bearing in one and stale in the other:
+
+    - with the row, the skip is `recorded`;
+    - without it, the same skip is `unrecorded` -- which is what the release gate blocked on.
+
+    If the notes ever cite a head the case stops skipping, `test_id_register_problems` then reports
+    the row as naming a case the run does not skip, and the gate FAILS by design until it is removed.
+    """
+    from tools import igi_verify
+
+    test_id = ("tests.test_manual_evidence_citations::"
+               "test_every_cited_head_resolves_and_is_reachable[notes]")
+    row = (f"test:{test_id}\tskipped\tthe case is skipped in the suite and no native symbol can name it"
+           "\tno heads are cited in notes\n")
+    skipped = [{"test": test_id, "reason": "no heads are cited in notes"}]
+
+    with_row = _register(tmp_path, row)
+    buckets = igi_verify.classify_skips(with_row, skipped)
+    assert len(buckets["recorded"]) == 1 and not buckets["unrecorded"], buckets
+
+    without_row = _register(tmp_path / "bare", "")
+    buckets = igi_verify.classify_skips(without_row, skipped)
+    assert len(buckets["unrecorded"]) == 1 and not buckets["recorded"], buckets
+
+    # And the row is refused once the case is no longer skipped. The gate hands this function the
+    # run's skipped cases only, so a case that starts passing leaves the list and its row becomes a
+    # typo-shaped claim: that is the fail-closed direction the tag depends on.
+    assert igi_verify.test_id_register_problems(with_row, skipped) == []
+    problems = igi_verify.test_id_register_problems(
+        with_row, [{"test": "tests.other_module::test_something", "reason": "unrelated skip"}])
+    assert problems and "no skipped case with that id" in problems[0]

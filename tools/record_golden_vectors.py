@@ -342,22 +342,89 @@ def report(root: Path) -> int:
         print(f"  INVALID {problem.symbol}: {problem.detail}")
     register = root / gv.DEBT_REGISTER
     register.parent.mkdir(parents=True, exist_ok=True)
-    existing = gv.read_debt_register(root)[1] if hasattr(gv, "read_debt_register") else {}
-    lines = [
-        "# Natives still without a retail golden vector.",
-        "#",
-        "# One `Symbol address reason` line per active native. Written by",
-        "# tools/record_golden_vectors.py --report, never hand-edited. The count",
-        "# may only fall: a native that loses its vector fails the gate.",
-    ]
-    for sym in missing:
-        addr = _address_of(root, sym) or 0
-        measured = recorded_nothing.get(sym, {}).get("reason")
-        reason = measured or existing.get(sym) or "no recording session has run for this native"
-        lines.append(f"{sym} 0x{addr:08X} {reason}")
-    register.write_text("\n".join(lines) + "\n")
-    print(f"debt register:             {register.relative_to(root)} ({len(missing)} entries)")
+    kept, written = write_debt_register(root, missing, recorded_nothing)
+    print(f"debt register:             {register.relative_to(root)} ({written} missing, {kept} preserved)")
     return 1 if invalid else 0
+
+
+def write_debt_register(root: Path, missing: list[str],
+                        recorded_nothing: dict | None = None) -> tuple[int, int]:
+    """Refresh the `missing` rows of the debt register and touch nothing else.
+
+    The register is not owned by this tool. It carries three kinds of row -- `missing` (no vector
+    recorded yet, this tool's own backlog), `skipped` (the fixture cannot compare against retail,
+    with a measured cause) and `test:<id>` (the same for a test id that names no native) -- plus a
+    comment header and `ceiling_*` lines that may only fall. Reading it with the two-column reader
+    and writing it back from the active set, as this tool used to, drops every skipped and test row
+    and strips their causes: on 2026-12-23 that would have turned 1,402 recorded skips back into
+    unrecorded ones on the release gate's own evidence file. So this function rewrites only the rows
+    it owns and returns (rows preserved verbatim, missing rows written).
+
+    A `missing` row whose native now has a vector is dropped -- that is the ratchet -- while a
+    `skipped` or `test:` row is never dropped by a refresh, because this tool has no measurement
+    that could retire it.
+    """
+    register = root / gv.DEBT_REGISTER
+    recorded_nothing = recorded_nothing or {}
+    header: list[str] = []
+    foreign_rows: list[str] = []
+    prior_missing: dict[str, str] = {}
+    skipped_symbols: set[str] = set()
+    if register.is_file():
+        for raw in register.read_text().splitlines():
+            line = raw.strip()
+            if not line:
+                continue
+            if line.startswith("#") or line.startswith("ceiling_"):
+                header.append(raw.rstrip("\n"))
+                continue
+            columns = [item.strip() for item in raw.split("\t")]
+            symbol = columns[0]
+            if symbol.startswith("test:"):
+                # A test-id row names a skipped case rather than a native: `id<TAB>skipped<TAB>
+                # reason<TAB>cause`. This tool has no measurement that could retire one, so it is
+                # always preserved verbatim.
+                foreign_rows.append(raw)
+                continue
+            debt_class = columns[2] if len(columns) >= 4 and columns[2] in gv.DEBT_CLASSES else "missing"
+            if debt_class == "missing":
+                prior_missing[symbol] = columns[3] if len(columns) >= 4 else (
+                    columns[2] if len(columns) >= 3 else "")
+            else:
+                foreign_rows.append(raw)
+                if debt_class == "skipped":
+                    skipped_symbols.add(symbol)
+    if not header:
+        header = [
+            "# Natives still without a retail golden vector.",
+            "#",
+            "# A `missing` row is the recorder's backlog; a `skipped` row is a fixture that cannot",
+            "# compare against retail, with its measured cause. Refreshed by",
+            "# tools/record_golden_vectors.py --report, which rewrites only the rows it owns.",
+        ]
+    lines = list(header)
+    lines.extend(foreign_rows)
+    written = 0
+    for symbol in missing:
+        if symbol.startswith("test:"):
+            # A test id is a skipped case, not a backlog native: it has no address and no vector,
+            # so a `missing` row for it is a category error that would also shadow its skip row.
+            continue
+        if symbol in skipped_symbols:
+            # The reader keys rows by symbol, so a `missing` row written beside a preserved
+            # `skipped` row silently becomes the row -- the skip loses its class and cause and
+            # the differential leg blocks on it again. The skipped cause is the stronger fact:
+            # the fixture cannot compare, which is why no vector was recorded.
+            continue
+        address = _address_of(root, symbol) or 0
+        measured = recorded_nothing.get(symbol, {}).get("reason")
+        reason = measured or prior_missing.get(symbol) or "no recording session has run for this native"
+        if isinstance(reason, str) and "\t" in reason:
+            reason = reason.replace("\t", " ")
+        lines.append(f"{symbol}\t0x{address:08X}\tmissing\t{reason}")
+        written += 1
+    register.write_text("\n".join(lines) + "\n")
+    return len(foreign_rows), written
 
 
 def _address_of(root: Path, symbol: str) -> int | None:
