@@ -3,7 +3,7 @@
  *
  * Name      : Sound_SetUnusedByte
  * Module    : sound
- * Signature : uint32_t Sound_SetUnusedByte(uint32_t value)
+ * Signature : void Sound_SetUnusedByte(uint8_t value)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t Sound_SetUnusedByte(uint32_t value)
+void Sound_SetUnusedByte(uint8_t value)
 {
+  rt_native_method_enter(0x004E6060u, "Sound_SetUnusedByte", 1u, (uint64_t)(uint32_t)(value));
   globalData_00a5e608 = value;
-  return 0;
+  return;
 }

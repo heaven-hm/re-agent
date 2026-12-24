@@ -14,3 +14,10 @@
 0x0048F1E0 AppContext_SetDebugText src/core/AppContext_SetDebugText.c  # movsx eax, byte [esp+4]; mov [0x5C8BF4], eax; ret
 0x0048F240 AppContext_SetLightmapsUsed src/core/AppContext_SetLightmapsUsed.c  # movsx eax, byte [esp+4]; mov [0x5C8BE4], eax; ret
 0x0048F260 AppContext_SetTerrainLightmapsUsed src/core/AppContext_SetTerrainLightmapsUsed.c  # movsx eax, byte [esp+4]; mov [0x5C8BE8], eax; ret
+0x004E7340 Sound_SetSilent src/sound/Sound_SetSilent.c  # mov al, byte [esp+4]; mov [0x00A5E60B], al; ret
+0x004E6060 Sound_SetUnusedByte src/sound/Sound_SetUnusedByte.c  # mov al, byte [esp+4]; mov [0x00A5E608], al; ret
+0x00499F90 Rain_SetFalling src/fx/Rain_SetFalling.c  # mov al, byte [esp+8]; mov [ecx+0x56AC], al; ret
+0x004FE5D0 Particle2D_SetAutoDelete src/fx/Particle2D_SetAutoDelete.c  # mov al, byte [esp+8]; mov [ecx+0xFD], al; ret
+0x00426D80 CarDoor_SetOpen src/vehicle/CarDoor_SetOpen.c  # mov al, byte [esp+8]; mov [ecx+0x140], al; ret
+0x00447D60 Door_SetPicked src/world/Door_SetPicked.c  # mov al, byte [esp+8]; mov [ecx+0x19D], al; ret
+0x00503D50 SimpointObjContainer_SetAutoDelete src/misc/SimpointObjContainer_SetAutoDelete.c  # mov al, byte [esp+8]; mov [ecx+0x60], al; ret
