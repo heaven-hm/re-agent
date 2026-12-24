@@ -590,3 +590,6 @@ Text_GetWidth	0x004B7DF0	cdecl	c3 at 0x004B7DFF -- `ret` with no immediate
 Text_GetHeight	0x004B7E00	cdecl	c3 at 0x004B7E0F -- `ret` with no immediate
 Text_Width	0x004B6E70	cdecl	c3 at 0x004B6E7D -- `ret` with no immediate
 Text_Height	0x004B6E80	cdecl	c3 at 0x004B6E8D -- `ret` with no immediate
+SplineObj_GetWaypointCount	0x00502130	cdecl	c3 at 0x00502145 -- plain ret, no immediate: the caller pops the single argument (int SplineObj_GetWaypointCount(int intValue))
+Gun_CollFilter	0x0047A8E0	cdecl	c3 at 0x0047A934 -- plain ret, caller cleans the two arguments (void Gun_CollFilter(Gun * gun, char * msg))
+Mem_PushMode	0x004B0D60	cdecl	c3 at 0x004B0D81 -- bare `ret`, the one-byte mode argument is popped by the caller (uint32_t Mem_PushMode(uint8_t mode))
