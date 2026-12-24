@@ -138,6 +138,7 @@ GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
     | set(NARROW_PARAM_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
+    | {"DateTime_FormatMs"}
     | {name for name, _ in COPY_PASTE}
     | {
         "ParamString_Paste",
@@ -375,3 +376,12 @@ def test_event_slot_getter_guest_parity(emu: Emu, name: str, slot_global: int) -
     emu.reset()
     emu.write(slot_global, b"\x05")
     _assert_guest_identical(emu, name, [])
+
+
+def test_date_time_format_ms_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    date_time = emu.alloc(0x40)
+    text = emu.alloc(0x80)
+    emu.write(date_time, struct.pack("<8I", 2024, 12, 24, 9, 30, 15, 250, 0))
+    emu.write(text, bytes(0x80))
+    _assert_guest_identical(emu, "DateTime_FormatMs", [date_time, text])

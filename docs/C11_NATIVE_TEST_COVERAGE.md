@@ -63,15 +63,15 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | this page | 10 |
 <<<<<<< HEAD
 <<<<<<< HEAD
-| review ledger records (`functions[]`, 1935 entries) | 532 |
-| review ledger `summary` block | 532 |
+| review ledger records (`functions[]`, 1939 entries) | 536 |
+| review ledger `summary` block | 536 |
 =======
-| review ledger records (`functions[]`, 1935 entries) | 532 |
-| review ledger `summary` block | 532 |
+| review ledger records (`functions[]`, 1939 entries) | 536 |
+| review ledger `summary` block | 536 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 1935 entries) | 532 |
-| review ledger `summary` block | 532 |
+| review ledger records (`functions[]`, 1939 entries) | 536 |
+| review ledger `summary` block | 536 |
 >>>>>>> origin/develop
 | this page, as last committed | 10 |
 | the page published on `origin/develop` | 15 |

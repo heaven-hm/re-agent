@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 532 |
-| - oracle bucket | 532 |
+| VERIFIED (total) | 536 |
+| - oracle bucket | 536 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 532 |
+| VERIFIED | 536 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -6184,6 +6184,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Glow_QueueAll` @ `0x00512BA0`
+
+- Source: `src/fx/Glow_QueueAll.c`
+- Test: `tests/native/test_Glow_QueueAll.py::test_Glow_QueueAll_queues_one_frame; tests/native/test_Glow_QueueAll.py::test_Glow_QueueAll_queues_two_frames_with_a_0x1c_stride; tests/native/test_Glow_QueueAll.py::test_Glow_QueueAll_clears_the_counter_when_empty`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00512BA0: mov eax,[0x00A800EC]; test eax,eax; jle 0x512C16; mov esi,0x00AFA844; push 0x28; call 0x00497800 (Frame_Alloc); mov ecx,[0x00A7DC60]; mov [eax+4],ecx; mov edx,[esi-4]; mov [eax+0xc],edx; ... mov edx,[esi+0x14]; mov [eax+0x24],edx; push 0; call 0x004978B0 (RenderQueue_Add); inc edi; add esi,0x1c; cmp edi,eax; jl; mov dword [0x00A800EC],0; ret. Both epilogues clear the counter.
+- Fixture provenance: tests/native/test_Glow_QueueAll.py seeds the counter 0x00A800EC, the shared context word 0x00A7DC60, two 0x1c-stride table records at 0x00AFA840, the frame arena cursor 0x006E5B98 and peak 0x006E5BA0, the queue pointer 0x00BCABE4 and queue head 0x00BC0000, and watches the frame arena, the queue head and the globals for count 0, 1 and 2.
+- Observables compared: frame record at the arena 0x00684118 versus retail, render queue head 0x00BC0000 and frame link versus retail, counter 0x00A800EC, arena cursor 0x006E5B98, peak 0x006E5BA0 versus retail
+- Side effects: c, a, l, l, s,  , F, r, a, m, e, _, A, l, l, o, c,  , o, n, c, e,  , p, e, r,  , g, l, o, w,  , e, n, t, r, y,  , a, n, d,  , R, e, n, d, e, r, Q, u, e, u, e, _, A, d, d,  , o, n,  , q, u, e, u, e,  , 0, ;,  , w, r, i, t, e, s,  , a,  , 0, x, 2, 8, -, b, y, t, e,  , f, r, a, m, e,  , p, e, r,  , e, n, t, r, y, ,,  , t, h, e,  , q, u, e, u, e,  , h, e, a, d,  , l, i, n, k,  , a, n, d,  , t, h, e,  , a, r, e, n, a,  , c, u, r, s, o, r, /, p, e, a, k, ;,  , c, l, e, a, r, s,  , 0, x, 0, 0, A, 8, 0, 0, E, C
+- Test result: 3 cases pass; oracle_verified (diff_identical=3, oracle_ok=3) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: table stride 0x1c -> 0x20 (mem@0068414C src=00003001 retail=00003000) and the first record store moved to frame offset 8.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; The table walk reproduces the retail loop: count 0 clears the counter without touching the table.
+- Notes: Body fix for analyzer entry recovery: the decompiled body walked the table with a host pointer local over &globalData_00afa844 and wrote the frame through an int32 alloc; rewritten with the igi_ptr guest-pointer adapter and the 0x1c stride.
+
+### `Script_FreeSymbols` @ `0x004BAD40`
+
+- Source: `src/script/Script_FreeSymbols.c`
+- Test: `tests/native/test_Script_FreeSymbols.py::test_Script_FreeSymbols_releases_the_chain_head`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BAD40: mov eax,[0x00A43E88]; test eax,eax; je 0x4BAD5C; push eax; call 0x004C03C0 (SymbolTable_Destroy); mov dword [0x00A43E88],0; mov eax,[0x00A43EA0]; mov esi,[eax]; test esi,esi; je 0x4BAD79; loop: push eax; call 0x004BADA0 (Script_FreeRefBlock); mov eax,esi; mov esi,[esi]; test esi,esi; jne loop; mov eax,[0x00A43E8C]; test eax,eax; je ret; push eax; push 0x00547714; call 0x004AF810 (Warning_Show); ret.
+- Fixture provenance: tests/native/test_Script_FreeSymbols.py builds two Mem_Alloc-shaped blocks with tests/fixtures/res_sprite.mem_block inside setup; the head block's first dword links to the second (terminating) block, the block header points at the first block base, and only crt_free (0x004A6A50) is faked on both sides so the real Script_FreeRefBlock -> List_Remove -> Mem_Free chain runs.
+- Observables compared: head block 0x00A43EA0 list links and fields versus retail, next block fields and the unlinked link cell versus retail, Mem count 0x00942300 versus retail
+- Side effects: c, a, l, l, s,  , S, c, r, i, p, t, _, F, r, e, e, R, e, f, B, l, o, c, k,  , o, n,  , t, h, e,  , c, h, a, i, n,  , h, e, a, d, ,,  , w, h, i, c, h,  , u, n, l, i, n, k, s,  , t, h, e,  , b, l, o, c, k,  , f, r, o, m,  , t, h, e,  , a, l, l, o, c, a, t, o, r,  , l, i, s, t,  , a, n, d,  , r, e, l, e, a, s, e, s,  , i, t,  , t, h, r, o, u, g, h,  , M, e, m, _, F, r, e, e,  , (, d, e, c, r, e, m, e, n, t, i, n, g,  , t, h, e,  , M, e, m,  , c, o, u, n, t, ), ;,  , l, e, a, v, e, s,  , t, h, e,  , t, e, r, m, i, n, a, t, i, n, g,  , b, l, o, c, k,  , a, l, l, o, c, a, t, e, d, ;,  , o, n, l, y,  , w, a, r, n, s,  , w, h, e, n,  , t, h, e,  , r, e, f, e, r, e, n, c, e,  , c, o, u, n, t,  , i, s,  , n, o, n, -, z, e, r, o
+- Test result: 1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the free call removed and the walk starting at the head's successor instead of the head (both as memory comparison failures against retail).
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; crt_free (0x004A6A50) is an import stub faked on both sides; the allocator list updates are real.
+- Notes: Body fix for analyzer entry recovery: the generated body passed the address of the 0x00A43EA0 global instead of the head block it holds, and did not dereference it; rewritten to read the head block and walk the chain through igi_ptr.
+
+### `Script_FindSymbol` @ `0x004BAB80`
+
+- Source: `src/script/Script_FindSymbol.c`
+- Test: `tests/native/test_Script_FindSymbol.py::test_Script_FindSymbol_returns_the_looked_up_symbol`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BAB80: `mov eax, [esp+4]; mov ecx, [esp+8]; mov edx, [0xa43e88]; push eax; push ecx; push edx; call 0x4c0620; add esp, 0xc; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.
+- Fixture provenance: the fixture builds a one-bucket symbol table seeded through 0x00A43E88 whose entry matches the queried name, calls Script_FindSymbol(name, out) and compares the returned symbol pointer against the oracle.
+- Observables compared: eax (the looked-up symbol pointer from SymbolTable_Lookup) against retail, and the out slot the lookup wrote, the stack frame and callee-saved registers against retail
+- Side effects: T, h, e,  , c, a, l, l, e, e,  , a, t,  , 0, x, 0, 0, 4, C, 0, 6, 2, 0,  , p, e, r, f, o, r, m, s,  , t, h, e,  , w, r, i, t, e, ;,  , t, h, e,  , c, o, m, p, a, r, e, d,  , m, e, m, o, r, y,  , r, e, g, i, o, n,  , c, o, v, e, r, s,  , w, h, a, t,  , t, h, e,  , f, i, x, t, u, r, e,  , w, a, t, c, h, e, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: The callee's own body runs on both sides; this record verifies the caller's return value, not the callee.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero; retail returns the callee's eax.
+
+### `DateTime_FormatMs` @ `0x0052D610`
+
+- Source: `src/datetime/DateTime_FormatMs.c`
+- Test: `tests/native/test_DateTime_FormatMs.py::test_DateTime_FormatMs_returns_the_formatted_length`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0052D610: `mov eax, [esp+4]; mov edx, [esp+8]; mov ecx, [eax+0x18]; push ecx; push 0x54f754; push edx; call 0x4a53b3; add esp, 0xc; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.
+- Fixture provenance: the fixture allocates a date-time struct (2024-12-24 09:30:15.250) and a 0x80-byte text buffer, calls DateTime_FormatMs(date_time, text) and compares eax and the written text against the oracle.
+- Observables compared: eax (the formatted length from 0x004A53B3) against retail, and the text buffer the callee wrote, the stack frame and callee-saved registers against retail
+- Side effects: T, h, e,  , c, a, l, l, e, e,  , a, t,  , 0, x, 0, 0, 4, A, 5, 3, B, 3,  , p, e, r, f, o, r, m, s,  , t, h, e,  , w, r, i, t, e, ;,  , t, h, e,  , c, o, m, p, a, r, e, d,  , m, e, m, o, r, y,  , r, e, g, i, o, n,  , c, o, v, e, r, s,  , w, h, a, t,  , t, h, e,  , f, i, x, t, u, r, e,  , w, a, t, c, h, e, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: The callee's own body runs on both sides; this record verifies the caller's return value, not the callee.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero; retail returns the callee's eax.
+
 ### `AIGraph_Delete` @ `0x00509610`
 
 - Source: `src/ai/AIGraph_Delete.c`
@@ -6562,7 +6610,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1935 retail-evidenced functions; only the entries
+1. Manually inspect the 1939 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

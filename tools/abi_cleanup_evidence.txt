@@ -465,3 +465,7 @@ Smoke_Delete	0x00437D50	cdecl	c3 (`ret`) at 00437D96 -- cdecl return with no imm
 SmoothQTask_Delete	0x0051F2E0	cdecl	c3 (`ret`) at 0051F326 -- cdecl return with no immediate; the callee pops no arguments
 StatusMessage_Delete	0x004856D0	cdecl	c3 (`ret`) at 00485730 -- cdecl return with no immediate; the callee pops no arguments
 Voice_Stop	0x00496E40	cdecl	c3 (`ret`) at 00496E56 -- cdecl return with no immediate; the callee pops no arguments
+Glow_QueueAll	0x00512BA0	cdecl	c3 at 0x00512C15 and 0x00512C21 -- plain `ret`, caller pops (void, no arguments)
+Script_FreeSymbols	0x004BAD40	cdecl	c3 at 0x004BAD91 -- plain `ret`, caller pops (void, no arguments)
+DateTime_FormatMs	0x0052D610	cdecl	c3 at 0x0052D62A -- `ret` with no immediate, caller pops the arguments
+Script_FindSymbol	0x004BAB80	cdecl	c3 at 0x004BAB99 -- `ret` with no immediate, caller pops the arguments

@@ -17,24 +17,25 @@
 
 void Script_FreeSymbols(void)
 {
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
+  rt_native_method_enter(0x004BAD40u, "Script_FreeSymbols", 0u);
+  uint32_t node;
+  uint32_t next;
 
   if (globalData_00a43e88 != 0) {
-    SymbolTable_Destroy((SymbolTable *)(uintptr_t)(globalData_00a43e88));
+    SymbolTable_Destroy(((SymbolTable *)igi_ptr((uintptr_t)((globalData_00a43e88)))));
     globalData_00a43e88 = 0;
   }
-  uintPtr3 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a43ea0));
-  uintPtr2 = globalData_00a43ea0;
-  while (uintPtr1 = uintPtr3, uintPtr1 != (uint32_t *)0x0) {
-    Script_FreeRefBlock((Node *)(uintptr_t)(uintPtr2));
-    uintPtr2 = uintPtr1;
-    uintPtr3 = (uint32_t *)*uintPtr1;
+  /* Retail reads the head node from 0x00A43EA0, then walks by the node's first
+   * dword; a node whose successor is null is not released, so the last node of
+   * the chain survives the call. */
+  node = globalData_00a43ea0;
+  next = *(uint32_t *)igi_ptr((uintptr_t)node);
+  while (next != 0) {
+    Script_FreeRefBlock(((Node *)igi_ptr((uintptr_t)(node))));
+    node = next;
+    next = *(uint32_t *)igi_ptr((uintptr_t)node);
   }
   if (globalData_00a43e8c != 0) {
-    Warning_Show((const char *)(uintptr_t)(string_d_script_symbol_references_not_d_00547714), globalData_00a43e8c);
+    Warning_Show(((const char *)igi_ptr((uintptr_t)((string_d_script_symbol_references_not_d_00547714)))), globalData_00a43e8c);
   }
-  return;
-
 }
