@@ -17,23 +17,39 @@
 
 int Vec3_RayPlane(float * floatPtr, const float * floatPtr2, const float * dir, const float * floatPtr3)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
-  float * param = (float *)igi_ptr((uintptr_t)(floatPtr2));
-  float * direction = (float *)igi_ptr((uintptr_t)(dir));
-  float * normal = (float *)igi_ptr((uintptr_t)(floatPtr3));
-  float floatValue1;
-
-  floatValue1 = normal[2] * direction[2] + *direction * *normal + direction[1] * normal[1];
-  if ((floatValue1 <= 1e-05) && (-1e-05 <= floatValue1)) {
-    *out = 0.0;
-    out[1] = 0.0;
-    out[2] = 0.0;
-    return (int)(0);
+  rt_native_method_enter(0x004B2C70u, "Vec3_RayPlane", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dir)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr3)));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)floatPtr);
+  uint8_t * param = (uint8_t *)igi_ptr((uintptr_t)floatPtr2);
+  uint8_t * direction = (uint8_t *)igi_ptr((uintptr_t)dir);
+  uint8_t * normal = (uint8_t *)igi_ptr((uintptr_t)floatPtr3);
+  __typeof__(1.0) denom =
+      (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(normal + 8))) *
+      (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(direction + 8))) +
+      (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)direction)) *
+      (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)normal)) +
+      (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(direction + 4))) *
+      (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(normal + 4)));
+  if (denom <= 1e-05 && -1e-05 <= denom) {
+    *(uint32_t *)igi_ptr((uintptr_t)out) = 0;
+    *(uint32_t *)igi_ptr((uintptr_t)(out + 4)) = 0;
+    *(uint32_t *)igi_ptr((uintptr_t)(out + 8)) = 0;
+    return 0;
   }
-  floatValue1 = (param[1] * normal[1] + *param * *normal + param[2] * normal[2]) / floatValue1;
-  *out = *param - floatValue1 * *direction;
-  out[1] = param[1] - floatValue1 * direction[1];
-  out[2] = param[2] - floatValue1 * direction[2];
-  return (int)(1);
-
+  __typeof__(1.0) t =
+      ((__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(param + 4))) *
+       (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(normal + 4))) +
+       (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)param)) *
+       (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)normal)) +
+       (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(param + 8))) *
+       (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(normal + 8)))) / denom;
+  *(uint32_t *)igi_ptr((uintptr_t)out) = igi_float_bits(
+      (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)param)) -
+      t * (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)direction)));
+  *(uint32_t *)igi_ptr((uintptr_t)(out + 4)) = igi_float_bits(
+      (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(param + 4))) -
+      t * (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(direction + 4))));
+  *(uint32_t *)igi_ptr((uintptr_t)(out + 8)) = igi_float_bits(
+      (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(param + 8))) -
+      t * (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(direction + 8))));
+  return 1;
 }

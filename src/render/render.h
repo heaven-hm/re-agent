@@ -242,7 +242,7 @@ void TransContext_RegisterModeCB(const int * intPtr);
 void TransContext_ScaleSize(float * floatPtr, const float * floatPtr2, float floatValue);
 void TransContext_Select(TransContext * ctx);
 void TransContext_SetAutoNear(int intValue);
-void TransContext_SetUnk5C(TransContext * ctx, float floatValue);
+void TransContext_SetUnk5C(TransContext * ctx, uint32_t value_bits);
 void TransContext_Shutdown(void);
 void Wire_Activate(Wire * wire);
 void Wire_Close(void);

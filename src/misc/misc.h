@@ -159,7 +159,7 @@ void LineFilter_Draw(LineFilter * lineFilter);
 void LineFilter_DrawPrim(FilterPrim * filterPrim);
 uint32_t LineFilter_New();
 void LineFilter_Render(LineFilter * lineFilter);
-void LineFilter_SetLevel(LineFilter * lineFilter, float floatValue);
+void LineFilter_SetLevel(LineFilter * lineFilter, uint32_t level_bits);
 void LoadingScreen_Delete(LoadingScreen * loadingScreen);
 LoadingScreen * LoadingScreen_New(int intValue);
 void LoadingScreen_Step(LoadingScreen * loadingScreen, int intValue);

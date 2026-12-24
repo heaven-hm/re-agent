@@ -172,6 +172,27 @@
    "rule": "tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` and is accepted as a call-plus-return",
    "measured": "activated by this rule change only: 2308 -> 2311 active and 30 -> 28 tail-call rejections, one standalone bridge run each way on IGI.EXE at adfa484be",
    "test": "tests/native/test_QCube_Shutdown.py"
+  },
+  "SkyDome_Init": {
+   "address": "0x0052D360",
+   "reason": "takes-func-ptr",
+   "rule": "body fix: igi_guest_function(\"Name\") for the callback argument",
+   "measured": "activated by this body fix only: 2376 -> 2379 active with no native removed, standalone bridge run on IGI.EXE at 27416bf03",
+   "test": "tests/native/test_SkyDome_Init.py"
+  },
+  "ParamEnum_Init": {
+   "address": "0x004F1CD0",
+   "reason": "takes-func-ptr",
+   "rule": "body fix: igi_guest_function(\"Name\") for the callback argument",
+   "measured": "activated by this body fix only: 2376 -> 2379 active with no native removed, standalone bridge run on IGI.EXE at 27416bf03",
+   "test": "tests/native/test_ParamEnum_Init.py"
+  },
+  "LocalDevice_Register": {
+   "address": "0x005098B0",
+   "reason": "takes-func-ptr",
+   "rule": "body fix: igi_guest_function(\"Name\") for the callback argument",
+   "measured": "activated by this body fix only: 2376 -> 2379 active with no native removed, standalone bridge run on IGI.EXE at 27416bf03",
+   "test": "tests/native/test_LocalDevice_Register.py"
   }
  },
  "rule_changes": [

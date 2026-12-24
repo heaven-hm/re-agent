@@ -17,17 +17,16 @@
 
 void Binocular_StopSound(Binocular * binocular)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(binocular));
-  int32_t intValue1;
-
-  if (*(int32_t **)(valueB + 0x1c4) != (int32_t *)0x0) {
-    intValue1 = **(int32_t **)(valueB + 0x1c4);
-    if (intValue1 != 0) {
-      Sound_Stop(intValue1);
-    }
-    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(valueB + 0x1c4)));
-    *(uint32_t *)(valueB + 0x1c4) = 0;
+  rt_native_method_enter(0x00470800u, "Binocular_StopSound", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(binocular)));
+  uint32_t binocular_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(binocular)));
+  uint32_t sound_task = *(uint32_t *)igi_ptr((uintptr_t)(binocular_address + 0x1c4u));
+  if (sound_task == 0) {
+    return;
   }
-  return;
-
+  uint32_t sound_handle = *(uint32_t *)igi_ptr((uintptr_t)(sound_task));
+  if (sound_handle != 0) {
+    Sound_Stop(sound_handle);
+  }
+  TaskRef_Remove((Task **)igi_ptr((uintptr_t)(sound_task)));
+  *(uint32_t *)igi_ptr((uintptr_t)(binocular_address + 0x1c4u)) = 0;
 }

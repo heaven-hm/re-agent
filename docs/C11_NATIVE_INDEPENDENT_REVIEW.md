@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 753 |
-| - oracle bucket | 753 |
+| VERIFIED (total) | 767 |
+| - oracle bucket | 767 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 753 |
+| VERIFIED | 767 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -6004,18 +6004,6 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
-### `QCube_Shutdown` @ `0x004D1260`
-
-- Source: `src/object/QCube_Shutdown.c`
-- Test: `tests/native/test_QCube_Shutdown.py::test_QCube_Shutdown_unmaps_frees_and_releases_the_qcube_buffer`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D1260 over the same seeded image; retail unmaps 0xF and 0x10, frees 0xF..0x12 and the two byte globals, calls Mem_Free on the pointer at 0x00B16C98 (HeapFree stubbed, 1 = success) and clears that global.
-- Fixture provenance: tests/native/test_QCube_Shutdown.py seeds the task-type table at 0x00A969E0, the 0x54F930 event table with 0x01 used bytes, the two byte globals at 0x00548440 with 0x22/0x23 and fabricates a Mem_Free block for the pointer global 0x00B16C98 (block word at 0x00B16C9C, two-node list at 0x00B16CB0) in the same global page; HeapFree is stubbed for both sides.
-- Observables compared: the mask and slot bytes for slots 0xF and 0x10, the freed events 0xF..0x12 and the two slot globals, the cleared pointer global 0x00B16C98 and the unlinked Mem_Free list neighbours
-- Side effects: u, n, m, a, p, s,  , t, w, o,  , t, a, s, k, -, e, v, e, n, t,  , s, l, o, t, s, ,,  , f, r, e, e, s,  , s, i, x, ,,  , r, e, l, e, a, s, e, s,  , t, h, e,  , Q, C, u, b, e,  , b, u, f, f, e, r,  , t, h, r, o, u, g, h,  , M, e, m, _, F, r, e, e,  , (, c, r, t, _, f, r, e, e,  , -, >,  , H, e, a, p, F, r, e, e, ),  , a, n, d,  , z, e, r, o, e, s,  , t, h, e,  , b, u, f, f, e, r,  , g, l, o, b, a, l
-- Test result: 1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the buffer global not cleared and one free index changed.
-- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
-- Notes: Activated by the tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` and was refused at abi tail-call; the caller was then refused as unsafe-callee-abi.
-
 ### `QObj_Close` @ `0x004D9790`
 
 - Source: `src/misc/QObj_Close.c`
@@ -8296,18 +8284,6 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
-### `Texture_Shutdown` @ `0x004B2250`
-
-- Source: `src/render/Texture_Shutdown.c`
-- Test: `tests/native/test_Texture_Shutdown.py::test_Texture_Shutdown_frees_the_twelve_method_slots`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B2250 over the same seeded image; retail calls D3DTex_Unregister and then RenderMode_DeleteMethod for each of the twelve globals 0x00546F98..0x00546FBC, 0x00546FA8..0x00546FB0, 0x00546F90..0x00546F9C.
-- Fixture provenance: tests/native/test_Texture_Shutdown.py seeds the twelve method-index globals at 0x00546F90..0x00546FBC with 1..12, a 0x208-byte method table at 0x00A94A80 with 0xFF, and a fabricated D3DTex pool block at 0x00A7C1A0 whose Mem_Free header and list neighbours live in the same global page, so a skipped free, a wrong slot or a missing unlink is visible.
-- Observables compared: the used byte of each of the twelve 8-byte method slots at 0x00A94A80, the D3DTex pool word 0x00A7C128 and the unlinked list neighbours
-- Side effects: u, n, r, e, g, i, s, t, e, r, s,  , t, h, e,  , D, 3, D, T, e, x,  , p, o, o, l,  , t, h, r, o, u, g, h,  , D, 3, D, T, e, x, _, U, n, r, e, g, i, s, t, e, r,  , (, D, 3, D, T, e, x, _, S, h, u, t, d, o, w, n,  , -, >,  , P, o, o, l, _, F, r, e, e,  , -, >,  , M, e, m, _, F, r, e, e, ,,  , D, e, b, u, g, _, L, o, g, ),  , a, n, d,  , m, a, r, k, s,  , t, w, e, l, v, e,  , r, e, n, d, e, r, -, m, o, d, e,  , m, e, t, h, o, d,  , s, l, o, t, s,  , f, r, e, e
-- Test result: 1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the last free dropped and one slot read twice.
-- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
-- Notes: Activated by the tail-call-exit register: D3DTex_Unregister ends in `jmp 0x4C1780` and was refused at abi tail-call; its exit is now an accepted call-plus-return, which unblocks this caller too.
-
 ### `Tga_WriteHeader` @ `0x004EE8E0`
 
 - Source: `src/core/Tga_WriteHeader.c`
@@ -8776,18 +8752,6 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
 
-### `World_Shutdown` @ `0x004C5AA0`
-
-- Source: `src/world/World_Shutdown.c`
-- Test: `tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004C5AA0 over the same seeded image; retail unmaps slots 4, 5, 8, 9, 10, 0xB, 0xD and frees 8..0xD plus the two byte globals 0x00548176/0x00548177.
-- Fixture provenance: tests/native/test_World_Shutdown.py seeds the task-type table at 0x00A969E0 with zeros (so an unmap writes 0xFF into the mask byte at 0x0054FF24 and the slot byte), the 0x54F930 event table with 0x01 used bytes, and the two slot globals at 0x00548176 with 0x20/0x21.
-- Observables compared: the mask bytes at 0x0054FF24 and the slot bytes of 0x00A969E0 unmapped by the seven TaskEvent_UnmapSlot calls, the used byte of every freed event in the 0x0054F930 table
-- Side effects: u, n, m, a, p, s,  , s, e, v, e, n,  , t, a, s, k, -, e, v, e, n, t,  , s, l, o, t, s,  , d, i, r, e, c, t, l, y,  , a, n, d,  , f, o, u, r, t, e, e, n,  , t, h, r, o, u, g, h,  , T, a, s, k, E, v, e, n, t, _, F, r, e, e,  , (, w, h, i, c, h,  , a, l, s, o,  , r, e, t, u, r, n, s,  , 3, *, i, n, d, e, x, )
-- Test result: 1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed.
-- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
-- Notes: Activated by the tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` (TaskType_UpdateMasks) and was refused at abi tail-call; the caller was then refused as unsafe-callee-abi.
-
 ### `StatusMessageScreen_RemoveLine` @ `0x00485D20`
 
 - Source: `src/menu/StatusMessageScreen_RemoveLine.c`
@@ -9040,6 +9004,210 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: A chain that ends at a node with a zero first word rather than a zero next pointer is not seeded separately.
 - Notes: Each guest pointer level is translated through igi_ptr; the path argument's guest address is recovered with igi_guest_addr before the offset arithmetic.
 
+### `TransContext_SetUnk5C` @ `0x00497E60`
+
+- Source: `src/render/TransContext_SetUnk5C.c`
+- Test: `tests/native/test_TransContext_SetUnk5C.py::test_TransContext_SetUnk5C`
+- Oracle provenance: US retail 0x00497E60: `fld dword ptr [esp+8]` / `mov eax, dword ptr [esp+4]` / `fstp dword ptr [eax+0x5c]` / `ret`. The float argument is loaded onto the x87 stack and stored back as a 32-bit float, so the bit pattern is copied unchanged.
+- Fixture provenance: Five cases pass the context pointer 0x00B00000 and bit patterns 0x3F800000, 0xBF000000, 0x7FC00000, 0x00000000 and 0x7F800001; sentinel dwords at +0x58 and +0x60 and 0xFFFFFFFF at +0x5c are seeded so a wrong offset or a numeric (non-bit) conversion shows.
+- Observables compared: dword at ctx+0x5c equals the argument bit pattern, sentinel dwords at +0x58 and +0x60 untouched, eax/esp/x87 top and control word versus retail
+- Side effects: s, t, o, r, e, s,  , t, h, e,  , 3, 2, -, b, i, t,  , f, l, o, a, t,  , p, a, t, t, e, r, n,  , a, t,  , c, t, x, +, 0, x, 5, c
+- Test result: 5 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: A synthetic 0x80-byte context; no caller-side effect is exercised.
+- Notes: The decompiled body cast the float to uint32_t numerically; retail is an x87 copy (fld m32 / fstp m32), so the parameter is now uint32_t value_bits and stored unchanged.
+
+### `LineFilter_SetLevel` @ `0x004A4FF0`
+
+- Source: `src/misc/LineFilter_SetLevel.c`
+- Test: `tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel`
+- Oracle provenance: US retail 0x004A4FF0: `fld dword ptr [esp+8]` / `mov eax, dword ptr [esp+4]` / `fstp dword ptr [eax+0x30]` / `ret`.
+- Fixture provenance: Five cases pass the task pointer 0x00B00000 and bit patterns 0x3F800000, 0xBF000000, 0x7FC00000, 0x00000000 and 0x7F800001; sentinel dwords at +0x2c and +0x34 and 0xFFFFFFFF at +0x30 are seeded.
+- Observables compared: dword at task+0x30 equals the argument bit pattern, sentinel dwords at +0x2c and +0x34 untouched, eax/esp/x87 top and control word versus retail
+- Side effects: s, t, o, r, e, s,  , t, h, e,  , 3, 2, -, b, i, t,  , f, l, o, a, t,  , p, a, t, t, e, r, n,  , a, t,  , t, a, s, k, +, 0, x, 3, 0
+- Test result: 5 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: A synthetic 0x40-byte task block; no caller-side effect is exercised.
+- Notes: Same x87 copy shape as TransContext_SetUnk5C; the parameter is uint32_t level_bits stored unchanged.
+
+### `BoneObj_SetFrameRate` @ `0x004D2D30`
+
+- Source: `src/anim/BoneObj_SetFrameRate.c`
+- Test: `tests/native/test_BoneObj_SetFrameRate.py::test_BoneObj_SetFrameRate`
+- Oracle provenance: US retail 0x004D2D30: `fld dword ptr [0x534b14]` (4800.0) / `fdiv dword ptr [esp+4]` / `fstp dword ptr [0xa54658]` / `ret`.
+- Fixture provenance: Six cases pass frame-rate bit patterns 0x41700000 (15), 0x45960000 (4800), 0x41200000 (10), 0xBF800000 (-1), 0x00000000 (0) and 0x7FC00000 (NaN) into the global 0x00A54658, which is seeded with 0x11223344 first.
+- Observables compared: global dword at 0x00A54658 equals retail after the divide, x87 top and control word versus retail
+- Side effects: w, r, i, t, e, s,  , 4, 8, 0, 0, ., 0,  , /,  , r, a, t, e,  , i, n, t, o,  , 0, x, 0, 0, A, 5, 4, 6, 5, 8
+- Test result: 6 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: The 4800.0 constant at 0x534b14 is read from the image; the divide is done in IEEE double then rounded to float.
+- Notes: The decompiled body used a double division with a float parameter; retail is fld/fdiv/fstp on 32-bit floats, so the parameter is uint32_t rate_bits and the body divides through igi_bits_float/igi_float_bits.
+
+### `QCube_Shutdown` @ `0x004D1260`
+
+- Source: `src/object/QCube_Shutdown.c`
+- Test: `tests/native/test_QCube_Shutdown.py::test_QCube_Shutdown_unmaps_frees_and_releases_the_qcube_buffer`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D1260 over the same seeded image; retail unmaps 0xF and 0x10, frees 0xF..0x12 and the two byte globals, calls Mem_Free on the pointer at 0x00B16C98 (HeapFree stubbed, 1 = success) and clears that global.
+- Fixture provenance: tests/native/test_QCube_Shutdown.py seeds the task-type table at 0x00A969E0, the 0x54F930 event table with 0x01 used bytes, the two byte globals at 0x00548440 with 0x22/0x23 and fabricates a Mem_Free block for the pointer global 0x00B16C98 (block word at 0x00B16C9C, two-node list at 0x00B16CB0) in the same global page; HeapFree is stubbed for both sides.
+- Observables compared: the mask and slot bytes for slots 0xF and 0x10, the freed events 0xF..0x12 and the two slot globals, the cleared pointer global 0x00B16C98 and the unlinked Mem_Free list neighbours
+- Side effects: u, n, m, a, p, s,  , t, w, o,  , t, a, s, k, -, e, v, e, n, t,  , s, l, o, t, s, ,,  , f, r, e, e, s,  , s, i, x, ,,  , r, e, l, e, a, s, e, s,  , t, h, e,  , Q, C, u, b, e,  , b, u, f, f, e, r,  , t, h, r, o, u, g, h,  , M, e, m, _, F, r, e, e,  , (, c, r, t, _, f, r, e, e,  , -, >,  , H, e, a, p, F, r, e, e, ),  , a, n, d,  , z, e, r, o, e, s,  , t, h, e,  , b, u, f, f, e, r,  , g, l, o, b, a, l
+- Test result: 1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the buffer global not cleared and one free index changed.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Activated by the tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` and was refused at abi tail-call; the caller was then refused as unsafe-callee-abi.
+
+### `Texture_Shutdown` @ `0x004B2250`
+
+- Source: `src/render/Texture_Shutdown.c`
+- Test: `tests/native/test_Texture_Shutdown.py::test_Texture_Shutdown_frees_the_twelve_method_slots`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B2250 over the same seeded image; retail calls D3DTex_Unregister and then RenderMode_DeleteMethod for each of the twelve globals 0x00546F98..0x00546FBC, 0x00546FA8..0x00546FB0, 0x00546F90..0x00546F9C.
+- Fixture provenance: tests/native/test_Texture_Shutdown.py seeds the twelve method-index globals at 0x00546F90..0x00546FBC with 1..12, a 0x208-byte method table at 0x00A94A80 with 0xFF, and a fabricated D3DTex pool block at 0x00A7C1A0 whose Mem_Free header and list neighbours live in the same global page, so a skipped free, a wrong slot or a missing unlink is visible.
+- Observables compared: the used byte of each of the twelve 8-byte method slots at 0x00A94A80, the D3DTex pool word 0x00A7C128 and the unlinked list neighbours
+- Side effects: u, n, r, e, g, i, s, t, e, r, s,  , t, h, e,  , D, 3, D, T, e, x,  , p, o, o, l,  , t, h, r, o, u, g, h,  , D, 3, D, T, e, x, _, U, n, r, e, g, i, s, t, e, r,  , (, D, 3, D, T, e, x, _, S, h, u, t, d, o, w, n,  , -, >,  , P, o, o, l, _, F, r, e, e,  , -, >,  , M, e, m, _, F, r, e, e, ,,  , D, e, b, u, g, _, L, o, g, ),  , a, n, d,  , m, a, r, k, s,  , t, w, e, l, v, e,  , r, e, n, d, e, r, -, m, o, d, e,  , m, e, t, h, o, d,  , s, l, o, t, s,  , f, r, e, e
+- Test result: 1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the last free dropped and one slot read twice.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Activated by the tail-call-exit register: D3DTex_Unregister ends in `jmp 0x4C1780` and was refused at abi tail-call; its exit is now an accepted call-plus-return, which unblocks this caller too.
+
+### `World_Shutdown` @ `0x004C5AA0`
+
+- Source: `src/world/World_Shutdown.c`
+- Test: `tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004C5AA0 over the same seeded image; retail unmaps slots 4, 5, 8, 9, 10, 0xB, 0xD and frees 8..0xD plus the two byte globals 0x00548176/0x00548177.
+- Fixture provenance: tests/native/test_World_Shutdown.py seeds the task-type table at 0x00A969E0 with zeros (so an unmap writes 0xFF into the mask byte at 0x0054FF24 and the slot byte), the 0x54F930 event table with 0x01 used bytes, and the two slot globals at 0x00548176 with 0x20/0x21.
+- Observables compared: the mask bytes at 0x0054FF24 and the slot bytes of 0x00A969E0 unmapped by the seven TaskEvent_UnmapSlot calls, the used byte of every freed event in the 0x0054F930 table
+- Side effects: u, n, m, a, p, s,  , s, e, v, e, n,  , t, a, s, k, -, e, v, e, n, t,  , s, l, o, t, s,  , d, i, r, e, c, t, l, y,  , a, n, d,  , f, o, u, r, t, e, e, n,  , t, h, r, o, u, g, h,  , T, a, s, k, E, v, e, n, t, _, F, r, e, e,  , (, w, h, i, c, h,  , a, l, s, o,  , r, e, t, u, r, n, s,  , 3, *, i, n, d, e, x, )
+- Test result: 1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Activated by the tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` (TaskType_UpdateMasks) and was refused at abi tail-call; the caller was then refused as unsafe-callee-abi.
+
+### `SkyDome_Init` @ `0x0052D360`
+
+- Source: `src/fx/SkyDome_Init.c`
+- Test: `tests/native/test_SkyDome_Init.py::test_SkyDome_Init`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0052D360; retail pushes the guest address of SkyDome_Restore to Direct3D_AddRestoreCallback and returns at 0x0x0052D36B (c3).
+- Fixture provenance: tests/native/test_SkyDome_Init.py runs the body through h.check with the seeded guest memory it writes (the SkyDome restore callback slot) and watches that region; the fixture passes the state the callee needs.
+- Observables compared: the SkyDome restore callback slot after the call versus retail
+- Side effects: c, a, l, l, s,  , D, i, r, e, c, t, 3, D, _, A, d, d, R, e, s, t, o, r, e, C, a, l, l, b, a, c, k,  , w, i, t, h,  , t, h, e,  , g, u, e, s, t,  , a, d, d, r, e, s, s,  , o, f,  , S, k, y, D, o, m, e, _, R, e, s, t, o, r, e
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c.
+- Limitations: The recovered signature is void, so eax is not compared where retail returns no value.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare handler name SkyDome_Restore was replaced by igi_guest_function("SkyDome_Restore") as the 32-bit guest address retail pushes to Direct3D_AddRestoreCallback.
+
+### `ParamEnum_Init` @ `0x004F1CD0`
+
+- Source: `src/script/ParamEnum_Init.c`
+- Test: `tests/native/test_ParamEnum_Init.py::test_ParamEnum_Init`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F1CD0; retail pushes the guest address of ParamEnum_ForEachConstant to ParamEnum_Setup and returns at 0x0x004F1CE2 (c3).
+- Fixture provenance: tests/native/test_ParamEnum_Init.py runs the body through h.check with the seeded guest memory it writes (the ParamEnum header at the argument pointer) and watches that region; the fixture passes the state the callee needs.
+- Observables compared: the ParamEnum header at the argument pointer after the call versus retail
+- Side effects: c, a, l, l, s,  , P, a, r, a, m, E, n, u, m, _, S, e, t, u, p,  , w, i, t, h,  , t, h, e,  , g, u, e, s, t,  , a, d, d, r, e, s, s,  , o, f,  , P, a, r, a, m, E, n, u, m, _, F, o, r, E, a, c, h, C, o, n, s, t, a, n, t
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c.
+- Limitations: The recovered signature is void, so eax is not compared where retail returns no value.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare handler name ParamEnum_ForEachConstant was replaced by igi_guest_function("ParamEnum_ForEachConstant") as the 32-bit guest address retail pushes to ParamEnum_Setup.
+
+### `LocalDevice_Register` @ `0x005098B0`
+
+- Source: `src/localdevice/LocalDevice_Register.c`
+- Test: `tests/native/test_LocalDevice_Register.py::test_LocalDevice_Register`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005098B0; retail pushes the guest address of LocalDevice_Init to Device_Register and returns at 0x0x005098C2 (c3).
+- Fixture provenance: tests/native/test_LocalDevice_Register.py runs the body through h.check with the seeded guest memory it writes (the device table entry) and watches that region; the fixture passes the state the callee needs.
+- Observables compared: the device table entry after the call versus retail
+- Side effects: c, a, l, l, s,  , D, e, v, i, c, e, _, R, e, g, i, s, t, e, r,  , w, i, t, h,  , t, h, e,  , g, u, e, s, t,  , a, d, d, r, e, s, s,  , o, f,  , L, o, c, a, l, D, e, v, i, c, e, _, I, n, i, t
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c.
+- Limitations: The recovered signature is void, so eax is not compared where retail returns no value.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare handler name LocalDevice_Init was replaced by igi_guest_function("LocalDevice_Init") as the 32-bit guest address retail pushes to Device_Register.
+
+### `Vec3_RayPlane` @ `0x004B2C70`
+
+- Source: `src/core/Vec3_RayPlane.c`
+- Test: `tests/native/test_Vec3_RayPlane.py::test_Vec3_RayPlane_intersects_ray_with_plane`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2C70, executed in the Unicorn oracle.
+- Fixture provenance: A ray from z=3 travelling down hits the z=0 plane.
+- Observables compared: out x, y, z and eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `MenuText_Shutdown` @ `0x004213E0`
+
+- Source: `src/menu/MenuText_Shutdown.c`
+- Test: `tests/native/test_MenuText_Shutdown.py::test_MenuText_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004213E0. The decompiled argument carried the Ghidra extraOutVar pseudo local (the high half of the register the decompiler could not name) under an enclosing (uint16_t) cast; retail loads the word directly (mov cx, word ptr ...), so the cast discards the high half and the argument is the 16-bit task-type global.
+- Fixture provenance: tests/native/test_MenuText_Shutdown.py seeds a harness-registered one-bucket symbol table holding TEXT_BLACK, TEXT_WHITE, TEXT_GREEN and TEXT_ORANGE, a Mem block behind the task list global, the task-type entry and sweeps boundary type ids.
+- Observables compared: the watched global windows, the task-type entry and the seeded symbol-table state byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: Script_UnregisterSymbol removes each named symbol from the seeded table and frees its node; TaskType_Free clears the entry; TaskEvent_Free clears the slot; the differential compares the result
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: While building this fixture the bucket sentinel link was found wrong: a removed node's prev link must name the slot that points at it, otherwise List_Remove leaves the bucket head on the freed node and the next lookup loops. Fixed in tests/symbol_table_fixtures.py.
+
+### `SoundSys_Shutdown` @ `0x004E63E0`
+
+- Source: `src/sound/SoundSys_Shutdown.c`
+- Test: `tests/native/test_SoundSys_Shutdown.py::test_SoundSys_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E63E0. The decompiled argument carried the Ghidra extraOutVar pseudo local (the high half of the register the decompiler could not name) under an enclosing (uint16_t) cast; retail loads the word directly (mov cx, word ptr ...), so the cast discards the high half and the argument is the 16-bit task-type global.
+- Fixture provenance: tests/native/test_SoundSys_Shutdown.py seeds a harness-registered one-bucket symbol table holding DefineGroup, DefineSound, DefineGraph and DefineTriggerOnce, Mem blocks behind both task lists and the sound buffer, three task-type entries and eleven task-event slots, and sweeps boundary type ids.
+- Observables compared: the watched global windows, the task-type entry and the seeded symbol-table state byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: Script_UnregisterSymbol removes each named symbol from the seeded table and frees its node; TaskType_Free clears the entry; TaskEvent_Free clears the slot; the differential compares the result
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: While building this fixture the bucket sentinel link was found wrong: a removed node's prev link must name the slot that points at it, otherwise List_Remove leaves the bucket head on the freed node and the next lookup loops. Fixed in tests/symbol_table_fixtures.py.
+
+### `RainObj_MoveDrops` @ `0x004F70B0`
+
+- Source: `src/fx/RainObj_MoveDrops.c`
+- Test: `tests/native/test_RainObj_MoveDrops.py::test_RainObj_MoveDrops_advances_two_drop_positions`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F70B0, executed in the Unicorn oracle.
+- Fixture provenance: Two drop pointers with positions and velocities, rain kill threshold 100.0f; retail advances both positions and keeps the drops above the threshold.
+- Observables compared: d1[0..5], d2[0..5]
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Light_Remove` @ `0x004DAAF0`
+
+- Source: `src/light/Light_Remove.c`
+- Test: `tests/native/test_Light_Remove.py::test_Light_Remove_swaps_last_light`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DAAF0: read the light's index from the map at 0xB041F4 keyed by the light address, decrement the count at 0xB041E8, and when the removed light is not the last one swap the last entry into the freed slot through the slot table at 0xB041E4, the stride at 0xB041F0 and the base at 0xB041E0.
+- Fixture provenance: tests/native/test_Light_Remove.py seeds the light map, slot table and entry data for a two-light table where light index 0 is removed (swap path) and a one-light table where it is already the last entry.
+- Observables compared: eax versus retail for the swap and last-entry cases, the count global, the slot table, the index map entries and the swapped index map entry, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: decrements the light count global at 0xB041E8, rewrites the slot table and index map entries for the swapped light
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Only two lights are seeded; a table of three or more is not swept.
+- Notes: The body replaces the decompiler's host-width casts with explicit igi_ptr translation at every level.
+
+### `Binocular_StopSound` @ `0x00470800`
+
+- Source: `src/camera/Binocular_StopSound.c`
+- Test: `tests/native/test_Binocular_StopSound.py::test_Binocular_StopSound_clears_task_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00470800: take the sound task pointer at binocular+0x1C4; when present, stop its sound if the task's first word is non-zero, call TaskRef_Remove on the task pointer, and clear the slot.
+- Fixture provenance: tests/native/test_Binocular_StopSound.py seeds a binocular with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded so the reference swap runs on both sides.
+- Observables compared: eax versus retail for the no-task and task-present cases, the binocular object, the task node and the TaskRef registry count, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: clears the sound task slot at binocular+0x1C4, decrements the TaskRef registry count and rewrites its index map through TaskRef_Remove
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher, whose table is not part of this fixture.
+- Notes: TaskRef_Remove is an active native and runs on our side from the fixture's seeded registry.
+
+### `Heli_StopSound` @ `0x00431A80`
+
+- Source: `src/vehicle/Heli_StopSound.c`
+- Test: `tests/native/test_Heli_StopSound.py::test_Heli_StopSound_clears_sound_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00431A80: take the sound task pointer at heli+0x74C; when present, stop its sound if the task's first word is non-zero, call TaskRef_Remove and clear the slot.
+- Fixture provenance: tests/native/test_Heli_StopSound.py seeds a heli with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded.
+- Observables compared: eax versus retail for the no-task and task-present cases, the heli object, the task node and the TaskRef registry count, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: clears the sound task slot at heli+0x74C, decrements the TaskRef registry count and rewrites its index map through TaskRef_Remove
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher.
+- Notes: The body translates heli+0x74C and the task pointer explicitly through igi_ptr.
+
+### `Plane_StopSound` @ `0x00433760`
+
+- Source: `src/vehicle/Plane_StopSound.c`
+- Test: `tests/native/test_Plane_StopSound.py::test_Plane_StopSound_keeps_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00433760: take the sound task pointer at plane+0x834; when present, stop its sound if the task's first word is non-zero and call TaskRef_Remove, leaving the slot populated.
+- Fixture provenance: tests/native/test_Plane_StopSound.py seeds a plane with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded.
+- Observables compared: eax versus retail for the no-task and task-present cases, the plane object, the task node and the TaskRef registry count, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: decrements the TaskRef registry count and rewrites its index map through TaskRef_Remove, leaves the sound task slot at plane+0x834 unchanged, unlike the binocular and heli bodies
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher.
+- Notes: The body translates plane+0x834 and the task pointer explicitly through igi_ptr.
+
 ### `HumanCamera_FindHuman` @ `0x00482880`
 
 - Source: `src/human/HumanCamera_FindHuman.c`
@@ -9214,7 +9382,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2156 retail-evidenced functions; only the entries
+1. Manually inspect the 2170 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

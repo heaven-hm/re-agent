@@ -17,16 +17,15 @@
 
 void Plane_StopSound(Plane * plane)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(plane));
-  int32_t intValue1;
-
-  if (*(int32_t **)(param + 0x834) != (int32_t *)0x0) {
-    intValue1 = **(int32_t **)(param + 0x834);
-    if (intValue1 != 0) {
-      Sound_Stop(intValue1);
-    }
-    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(param + 0x834)));
+  rt_native_method_enter(0x00433760u, "Plane_StopSound", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(plane)));
+  uint32_t plane_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(plane)));
+  uint32_t sound_task = *(uint32_t *)igi_ptr((uintptr_t)(plane_address + 0x834u));
+  if (sound_task == 0) {
+    return;
   }
-  return;
-
+  uint32_t sound_handle = *(uint32_t *)igi_ptr((uintptr_t)(sound_task));
+  if (sound_handle != 0) {
+    Sound_Stop(sound_handle);
+  }
+  TaskRef_Remove((Task **)igi_ptr((uintptr_t)(sound_task)));
 }

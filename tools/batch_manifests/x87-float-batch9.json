@@ -1,0 +1,22 @@
+{
+ "name": "x87-float-batch9",
+ "rows": [
+  {
+   "function": "Vec3_RayPlane",
+   "va": "0x004B2C70",
+   "module": "core",
+   "case": "intersects_ray_with_plane",
+   "code": "import struct\nout, origin, direction, normal = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\nmem = {origin: struct.pack(\"<fff\", 1.0, 2.0, 3.0), direction: struct.pack(\"<fff\", 0.0, 0.0, -1.0), normal: struct.pack(\"<fff\", 0.0, 0.0, 1.0)}\nres = h.check(\"Vec3_RayPlane\", args=[out, origin, direction, normal], mem=mem, watch={out: 12})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2C70, executed in the Unicorn oracle.",
+    "fixture_provenance": "A ray from z=3 travelling down hits the z=0 plane.",
+    "observables": [
+     "out x, y, z and eax"
+    ]
+   }
+  }
+ ]
+}
