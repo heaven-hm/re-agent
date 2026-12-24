@@ -17,7 +17,8 @@
 
 void TerrainMesh_Init(void)
 {
-  _globalData_00a7da10 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_TerrainMesh_RenderAll_0054eba7 + 1));
+  rt_native_method_enter(0x0050FAC0u, "TerrainMesh_Init", 0u);
+  _globalData_00a7da10 = RenderMode_CreateMethod(((const char *)igi_ptr((uintptr_t)((string_TerrainMesh_RenderAll_0054eba7 + 1)))));
   TerrDraw_Init();
   return;
 

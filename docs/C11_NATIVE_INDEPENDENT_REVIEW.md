@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 743 |
-| - oracle bucket | 743 |
+| VERIFIED (total) | 749 |
+| - oracle bucket | 749 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 743 |
+| VERIFIED | 749 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8968,6 +8968,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The handler pointers are compared as guest state, not by calling them.
 - Notes: 
 
+### `Vec2_Normalize` @ `0x004B2900`
+
+- Source: `src/core/Vec2_Normalize.c`
+- Test: `tests/native/test_Vec2_Normalize.py::test_Vec2_Normalize_normalizes_3_4_vector`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2900, executed in the Unicorn oracle.
+- Fixture provenance: A 3-4 float vector scaled by the reciprocal of its x87-computed length.
+- Observables compared: vector x and y
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Vec2d_Normalize` @ `0x004B29A0`
+
+- Source: `src/core/Vec2d_Normalize.c`
+- Test: `tests/native/test_Vec2d_Normalize.py::test_Vec2d_Normalize_normalizes_2_4_3_2_double_vector`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B29A0, executed in the Unicorn oracle.
+- Fixture provenance: A 2.4-3.2 double vector (length 4) scaled by the reciprocal of its x87-computed length.
+- Observables compared: vector x and y
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Vec3d_Normalize` @ `0x004B3100`
+
+- Source: `src/core/Vec3d_Normalize.c`
+- Test: `tests/native/test_Vec3d_Normalize.py::test_Vec3d_Normalize_normalizes_2_3_6_vector`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3100, executed in the Unicorn oracle.
+- Fixture provenance: A 2-3-6 double vector scaled by the reciprocal of its x87-computed length.
+- Observables compared: vector x, y and z
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `TerrainMesh_Init` @ `0x0050FAC0`
+
+- Source: `src/render/TerrainMesh_Init.c`
+- Test: `tests/native/test_TerrainMesh_Init.py::test_TerrainMesh_Init_registers_the_render_method`
+- Oracle provenance: The handler pushes the TerrainMesh_RenderAll string (0x0054EBA8), calls RenderMode_CreateMethod, stores the returned method word at 0x00A7DA10 and tail-jumps into TerrDraw_Init. 0050fac0 push 0x54eba8; 0050fac5 call 0x4b0e70; 0050faca add esp, 4; 0050facd mov dword ptr [0xa7da10], eax; 0050fad2 jmp 0x516600
+- Fixture provenance: tests/native/test_TerrainMesh_Init.py seeds the method slot 0x00A7DA10 with 0xFFFFFFFF, calls with no arguments and watches the slot; the row in tools/gate_fail_differential_evidence.txt carries the retail bytes.
+- Observables compared: the method word stored at 0x00A7DA10 versus retail, every page the two callees touch, compared by the harness's effect check
+- Side effects: RenderMode_CreateMethod registers the method and TerrDraw_Init initialises the terrain draw state; both run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with default (zeroed) surrounding state.
+- Notes: 
+
+### `Anim_GetPosKeyCount` @ `0x004D7020`
+
+- Source: `src/anim/Anim_GetPosKeyCount.c`
+- Test: `tests/native/test_Anim_GetPosKeyCount.py::test_Anim_GetPosKeyCount_non_zero_indices`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D7020: mov eax,[esp+4]; mov edx,[esp+8]; lea eax,[eax+eax*4]; mov ecx,[eax*8+0xa538f4]; mov eax,[ecx+edx*4]; mov ecx,[eax+8]; mov eax,[ecx]; ret. The skeleton table at 0x00A538F4 has stride 0x28, the track table is indexed by the second argument times 4, the key list pointer sits at track+8 and the count is the key list's first word.
+- Fixture provenance: tests/native/test_Anim_GetPosKeyCount.py seeds skeleton table slot 0 and 1 (0x00A538F4 and 0x00A5391C) pointing at a skeleton at 0x00B00000, a track at 0x00B01000, and a key list at 0x00B02000 holding counts 7 (indices 1,1) and 3 (indices 0,0).
+- Observables compared: eax (the key count word of the key list) versus retail for both index pairs, the skeleton table slot, skeleton, track and key list regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Only two index pairs are seeded; a key list with a zero count is not exercised separately.
+- Notes: Each guest pointer level is translated through igi_ptr: a nested read that passed a 32-bit guest address as a host pointer faulted the C11 side before this rewrite.
+
+### `PatrolPath_CountCommands` @ `0x004536E0`
+
+- Source: `src/patrolpath/PatrolPath_CountCommands.c`
+- Test: `tests/native/test_PatrolPath_CountCommands.py::test_PatrolPath_CountCommands_two_commands`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004536E0: mov eax,[esp+4]; mov eax,[eax+8]; mov ecx,[eax]; if the first word is zero return 0; otherwise walk next=[node] counting each node until a zero next pointer or a zero first word, returning the count.
+- Fixture provenance: tests/native/test_PatrolPath_CountCommands.py seeds a path at 0x00B00000 whose command pointer at +8 leads to chains of one (0x00B01000), two (0x00B01000 -> 0x00B02000) and three nodes (0x00B01000 -> 0x00B02000 -> 0x00B03000), the empty path seeding a node whose first word is zero.
+- Observables compared: eax (the number of commands in the chain) versus retail for the empty, single and two-command cases, the path and every command node region, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: A chain that ends at a node with a zero first word rather than a zero next pointer is not seeded separately.
+- Notes: Each guest pointer level is translated through igi_ptr; the path argument's guest address is recovered with igi_guest_addr before the offset arithmetic.
+
 ### `MenuText_Shutdown` @ `0x004213E0`
 
 - Source: `src/menu/MenuText_Shutdown.c`
@@ -9094,7 +9166,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2146 retail-evidenced functions; only the entries
+1. Manually inspect the 2152 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
