@@ -1,0 +1,97 @@
+{
+ "cases": [
+  {
+   "case_id": "test_MenuItemTask_SendPointer-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5564170,
+      "bytes": "03"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 11107620,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "699bcb6bc778c3211b5a37f1356a05f48e966f3a9656f93fa47d81182e819d03",
+   "inputs": {
+    "args": [
+     33554448,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 5564170,
+      "bytes": "03"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11107620,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MenuItemTask_SendPointer:0",
+    "test_node": "tests/native/test_MenuItemTask_SendPointer.py::test_MenuItemTask_SendPointer"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0eb74a7585f2d072a78c697db8c9668fe4c35c4c1032e3c466d6fb22a0569a1e",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:00Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5264848,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "menu",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void MenuItemTask_SendPointer(MenuItemTask * menuItemTask, int * pos)",
+  "source": "src/menu/MenuItemTask_SendPointer.c",
+  "symbol": "MenuItemTask_SendPointer"
+ }
+}

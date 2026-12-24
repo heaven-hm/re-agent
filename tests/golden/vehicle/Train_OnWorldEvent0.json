@@ -1,0 +1,105 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Train_OnWorldEvent0-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538166,
+      "bytes": "04"
+     },
+     {
+      "addr": 5562880,
+      "bytes": "0800"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "eeffc000"
+     },
+     {
+      "addr": 11109120,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d71229b1efb3cb65d61672e781fd31f131fd609fcc627763178163eeb20fc971",
+   "inputs": {
+    "args": [
+     33554448,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5538166,
+      "bytes": "04"
+     },
+     {
+      "addr": 5562880,
+      "bytes": "0800"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11109120,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Train_OnWorldEvent0:0",
+    "test_node": "tests/native/test_Train_OnWorldEvent0.py::test_Train_OnWorldEvent0"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3504a5fabb866854708eac05b827419c3bc0c3549390b480876de36bda4a7c67",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:02Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4373344,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "vehicle",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Train_OnWorldEvent0(Train * train, void * dataPtr)",
+  "source": "src/vehicle/Train_OnWorldEvent0.c",
+  "symbol": "Train_OnWorldEvent0"
+ }
+}

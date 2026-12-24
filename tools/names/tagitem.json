@@ -156,18 +156,26 @@
       "locals": [
         {
           "index": 0,
-          "original": "task",
-          "type": "int32_t",
-          "name": "tag_object"
+          "original": "tag",
+          "type": "uint32_t",
+          "name": "tag"
         },
         {
           "index": 1,
-          "original": "intValue1",
-          "type": "int32_t",
-          "name": "changed_object"
+          "original": "changedObject",
+          "type": "uint32_t",
+          "name": "changedObject"
         }
       ],
-      "body_digest": "f97fe420214225b2d1a6e7dc50edb658df684b4d877829f9356168df48d39e52"
+      "body_digest": "9e6825a249466ec7db421d773821fca916f97f97d803b41d82c0d2168083f4ca",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "tagItem",
+          "type": "TagItem *",
+          "name": "tagItem"
+        }
+      ]
     }
   }
 }
