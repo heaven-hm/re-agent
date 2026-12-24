@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import os
+import re
 import struct
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -67,6 +69,30 @@ def _buffer(emu: Emu, size: int = 0x1000) -> int:
 
 def _wait(emu: Emu, text: str, timeout: float = 1.5) -> str:
     return emu.wait_stderr(lambda s: text in s, timeout=timeout)
+
+
+def test_active_diag_hooked_natives_emit_the_same_entry_diagnostic() -> None:
+    """A diag-hooked function that runs as a C11 native must emit its entry events too.
+
+    The generated guest body calls rt_diag_entry(); the generated C11 wrapper must call it
+    as well, or the diagnostics vanish the moment the function is activated.
+    """
+    dispatch = ROOT / "build" / "gen" / "src_dispatch.c"
+    if not dispatch.is_file():
+        pytest.skip("build/gen/src_dispatch.c is missing; build igi1 before this test")
+    sys.path.insert(0, str(ROOT / "tools" / "recomp"))
+    try:
+        from gen import DIAG_HOOKS
+    except ModuleNotFoundError:
+        pytest.skip("tools/recomp/gen.py dependencies (capstone) not installed")
+    text = dispatch.read_text()
+    wrappers = {int(m.group(1), 16): m.group(0)
+                for m in re.finditer(r"int rt_src_([0-9A-F]{8})\(Ctx \*c.*?\n\}", text, re.S)}
+    active_hooked = sorted(set(wrappers) & DIAG_HOOKS)
+    assert active_hooked, "no diag-hooked native is active; the guard would prove nothing"
+    missing = [f"0x{address:08X}" for address in active_hooked
+               if "rt_diag_entry(" not in wrappers[address]]
+    assert not missing, f"active natives missing the entry diagnostic: {', '.join(missing)}"
 
 
 def test_all_five_keys_parse_and_defaults_are_off(tmp_path: Path) -> None:
