@@ -713,6 +713,17 @@ Line2_Intersect	0x005251D0	cdecl	c3 at 0x00525202 -- `ret` with no immediate, cd
 AIDetection_Init	0x00489560	cdecl	c3 at 0x004895C7 -- bare `ret`, no arguments (void AIDetection_Init(void))
 Config_GetActivePlayerProfileIndex	0x00405010	cdecl	c3 at 0x00405046 -- `ret` with no immediate, cdecl (ScriptValue * Config_GetActivePlayerProfileIndex(ScriptValue * scriptValue))
 SoundDefGroup_Run	0x004EB3D0	cdecl	c3 (`ret`) at 004EB455 -- cdecl return with no immediate; the callee pops no arguments
+Particle2D_GetLight	0x004FD4E0	cdecl	c3 at 0x004FD5CC -- `ret` with no immediate, cdecl
+Water_TestPoints	0x00518E50	cdecl	c3 at 0x00518EE1 -- `ret` with no immediate, cdecl
+DiscardTerrain_CollQuery	0x0052BF00	cdecl	c3 at 0x0052BFD9 -- `ret` with no immediate, cdecl
+Asm_FindLabel	0x004BAFA0	cdecl	c3 at 0x004BAFC7 -- bare `ret`, the two arguments are popped by the caller (AsmLabel * Asm_FindLabel(QvmAsm * qvmAsm, const char * text))
+Anim_SetSpeed	0x004D6580	cdecl	c3 at 0x004D65A5 -- `ret` with no immediate, cdecl (void Anim_SetSpeed(BoneObj * boneObj, int intValue, uint32_t speed_bits))
+HumanView_ClearAngles	0x00464720	cdecl	c3 at 0x0046474A -- bare `ret`, the one view pointer is popped by the caller (void HumanView_ClearAngles(HumanView * humanView))
+HumanView_GetEye	0x00465800	cdecl	c3 at 0x00465819 -- bare `ret`, both pointer arguments are popped by the caller (void HumanView_GetEye(double * doublePtr, HumanView * humanView))
+HumanView_GetMatrix	0x00465880	cdecl	c3 at 0x00465899 -- bare `ret`, both pointer arguments are popped by the caller (void HumanView_GetMatrix(Matrix * matrix, HumanView * humanView))
+BinocularOverlay_SetPos	0x00472630	cdecl	c3 at 0x00472646 -- bare `ret`, both pointer arguments are popped by the caller (void BinocularOverlay_SetPos(BinocularOverlay * binocularOverlay, const Vec3d * pos))
+SectorObject_SetMatrix	0x004E0810	cdecl	c3 at 0x004E0826 -- bare `ret`, both pointer arguments are popped by the caller (void SectorObject_SetMatrix(SectorObject * sectorObject, const Matrix * matrix2))
+Gun_Reset	0x004785F0	cdecl	c3 at 0x00478638 -- bare `ret`, the one gun pointer is popped by the caller (void Gun_Reset(Gun * gun))
 Human_GetEyePos	0x00465820	cdecl	c3 at 0x00465875 -- `ret` with no immediate, cdecl
 HumanAI_GetTargetPos	0x00451380	cdecl	c3 at 0x004513d0 -- `ret` with no immediate, cdecl
 HumanPlayer_ZiplineUpdate	0x0040DEF0	cdecl	c3 at 0x0040DF61 -- `ret` with no immediate, cdecl

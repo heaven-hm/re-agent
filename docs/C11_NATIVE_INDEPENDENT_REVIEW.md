@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 786 |
-| - oracle bucket | 786 |
+| VERIFIED (total) | 797 |
+| - oracle bucket | 797 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 786 |
+| VERIFIED | 797 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9300,9 +9300,9 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: Seeds a sub-level whose +8 points to a list-head cell; the cell +0x1c carries event index 7 and its first dword points to a terminal node. A handler-table entry at 0x00A970E0+7*4 is faked, with zero-slot and no-list cases.
 - Observables compared: the list handler receives the list-head pointer, the event slot is looked up by its 16-bit index, and no handler call occurs for a zero slot or empty list.
 - Side effects: reads the sub-level+8 list head, pushes it into the 0x00AFA6E0 stack, looks up the 0x00A970E0 event table by the node +0x1C index, calls the handler through igi_guest_code_pointer/igi_call_guest, then restores the depth.
-- Test result: 3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Test result: 3 differential cases IDENTICAL against retail at this head; the body dispatches from build/gen/src_dispatch.c. Two mutations (the handler argument changed to the sub-level pointer, and the node event-index offset 0x1C changed to 0x20) each turned the dedicated test red with the native still active.
 - Limitations: Recorded from the dedicated differential fixture on this head.
-- Notes: 
+- Notes: The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest(). Guest addresses are carried as uint32_t throughout: the body no longer casts (uint32_t *)(uintptr_t), which the bridge refused as host-width-type and which left the hook present while the native stayed out of the dispatch table.
 
 ### `Level_Run` @ `0x004F0580`
 
@@ -9434,6 +9434,138 @@ Oracle bucket (1441 retail-evidenced functions):
 - Side effects: walks the group+8 list while recording the 0x00AFA6E0 depth stack, invokes the 16-bit event handler through igi_guest_code_pointer/igi_call_guest, and clears the depth on exit.
 - Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
 - Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Particle2D_GetLight` @ `0x004FD4E0`
+
+- Source: `src/fx/Particle2D_GetLight.c`
+- Test: `tests/native/test_Particle2D_GetLight.py::test_Particle2D_GetLight_sums_particle_light`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FD4E0, executed in the Unicorn oracle.
+- Fixture provenance: One seeded light entry, base colour, and a 0.5 scale.
+- Observables compared: out rgb
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Water_TestPoints` @ `0x00518E50`
+
+- Source: `src/fx/Water_TestPoints.c`
+- Test: `tests/native/test_Water_TestPoints.py::test_Water_TestPoints_Marks_points_inside_water_bounds`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00518E50, executed in the Unicorn oracle.
+- Fixture provenance: One point inside the seeded water bounds and one outside; the result array starts sentinel.
+- Observables compared: results array
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `DiscardTerrain_CollQuery` @ `0x0052BF00`
+
+- Source: `src/discardterrain/DiscardTerrain_CollQuery.c`
+- Test: `tests/native/test_DiscardTerrain_CollQuery.py::test_DiscardTerrain_CollQuery_clears_inside_query_flags`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052BF00, executed in the Unicorn oracle.
+- Fixture provenance: One query point inside the seeded bounding box.
+- Observables compared: query flag
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Asm_FindLabel` @ `0x004BAFA0`
+
+- Source: `src/asm/Asm_FindLabel.c`
+- Test: `tests/native/test_Asm_FindLabel.py::test_Asm_FindLabel_returns_null_when_the_name_is_missing`
+- Oracle provenance: The handler looks the name up in the assembler's symbol table through SymbolTable_Lookup and converts the found entry back to a pointer. 004bafa0 push ecx; 004bafa1 mov eax, dword ptr [esp + 0xc]; 004bafa5 mov edx, dword ptr [esp + 8]; 004bafa9 push eax; 004bafaa lea ecx, [esp + 4]; 004bafae mov eax, dword ptr [edx + 0x1c]; 004bafb1 push ecx; 004bafb2 push eax; 004bafb3 mov dword ptr [esp + 0xc], 0; 004bafbb call 0x4c0620; 004bafc0 mov eax, dword ptr [esp + 0xc]; 004bafc4 add esp, 0x10; 004bafc7 ret
+- Fixture provenance: tests/native/test_Asm_FindLabel.py seeds a QvmAsm block at 0x00B18000 whose +0x1c word points at a one-bucket symbol table (0x00B18100) with a single empty node (0x00B18300), passes the name string at 0x00B18400 and asserts the missing-label path returns 0.
+- Observables compared: eax (the found label pointer, 0 when the name is missing) versus retail, the seeded symbol table, bucket and node versus retail
+- Side effects: SymbolTable_Lookup writes its out-word into a guest scratch word for both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with default (zeroed) surrounding state.
+- Notes: 
+
+### `Anim_SetSpeed` @ `0x004D6580`
+
+- Source: `src/anim/Anim_SetSpeed.c`
+- Test: `tests/native/test_Anim_SetSpeed.py::test_Anim_SetSpeed`
+- Oracle provenance: US retail 0x004D6580: `mov eax,[esp+8]` / `mov ecx,[esp+4]` / push both / call 0x4d6460 (Anim_GetInst) / `fld dword ptr [0xa54658]` / `fmul dword ptr [esp+0x14]` / push eax / `fstp dword ptr [eax+0x28]` / call 0x4d6550 (BoneObj_UpdateAnimDirection) / add esp,0xc / ret.
+- Fixture provenance: Three cases over tracks 0, 1 and 2 seed the bone object at 0x00B00000 with its track table at 0x00B10000 (flags 0x00020000, node pointer at +0x80), the node/holder/inst chain, the 4800.0 frame-rate scale at 0x00A54658 and speeds 1.0, 2.0 and -1.0; inst+8 and inst+0x28 are watched.
+- Observables compared: inst+0x28 = 4800.0 * speed as 32-bit float, inst+8 bit 2 toggled by BoneObj_UpdateAnimDirection, eax/esp/x87 top and control word versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , s, c, a, l, e, d,  , s, p, e, e, d,  , i, n, t, o,  , t, h, e,  , a, n, i, m, a, t, i, o, n,  , i, n, s, t, a, n, c, e,  , a, n, d,  , r, e, f, r, e, s, h, e, s,  , i, t, s,  , d, i, r, e, c, t, i, o, n,  , f, l, a, g
+- Test result: 3 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: The track table and instance chain are synthetic; Anim_GetInst is exercised on the seeded path only.
+- Notes: The decompiled body multiplied a double by the float argument; retail multiplies the 32-bit globals through the x87 stack, so the parameter is uint32_t speed_bits and the body uses igi_bits_float/igi_float_bits.
+
+### `HumanView_ClearAngles` @ `0x00464720`
+
+- Source: `src/human/HumanView_ClearAngles.c`
+- Test: `tests/native/test_HumanView_ClearAngles.py::test_HumanView_ClearAngles_zeroes_the_six_angle_words`
+- Oracle provenance: The body 00464720 mov eax, dword ptr [esp + 4]; 00464724 xor ecx, ecx; 00464726 mov dword ptr [eax + 0x120], ecx; 0046472c mov dword ptr [eax + 0x124], ecx; 00464732 mov dword ptr [eax + 0x128], ecx; 00464738 mov dword ptr [eax + 0x12c], ecx; 0046473e mov dword ptr [eax + 0x130], ecx; 00464744 mov dword ptr [eax + 0x134], ecx; 0046474a ret
+- Fixture provenance: tests/native/test_HumanView_ClearAngles.py seeds a 0x180-byte view with a byte pattern and watches the whole region; the six angle words at +0x120..+0x134 start non-zero and retail clears them.
+- Observables compared: the six angle words at view+0x120..+0x134 versus retail, every other byte of the watched 0x180-byte view versus retail
+- Side effects: writes six zero dwords into the view struct
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
+- Notes: 
+
+### `HumanView_GetEye` @ `0x00465800`
+
+- Source: `src/human/HumanView_GetEye.c`
+- Test: `tests/native/test_HumanView_GetEye.py::test_HumanView_GetEye_copies_the_six_word_eye_vector`
+- Oracle provenance: The body 00465800 mov eax, dword ptr [esp + 8]; 00465804 push esi; 00465805 push edi; 00465806 mov edi, dword ptr [esp + 0xc]; 0046580a lea esi, [eax + 0xe0]; 00465810 mov ecx, 6; 00465815 rep movsd dword ptr es:[edi], dword ptr [esi]; 00465817 pop edi; 00465818 pop esi; 00465819 ret
+- Fixture provenance: tests/native/test_HumanView_GetEye.py seeds a 0x180-byte view with a byte pattern and a 24-byte output buffer filled with 0xFF, and watches the output buffer.
+- Observables compared: the 24-byte output buffer versus retail
+- Side effects: writes six dwords into the caller's output buffer
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
+- Notes: 
+
+### `HumanView_GetMatrix` @ `0x00465880`
+
+- Source: `src/human/HumanView_GetMatrix.c`
+- Test: `tests/native/test_HumanView_GetMatrix.py::test_HumanView_GetMatrix_copies_the_ten_word_matrix`
+- Oracle provenance: The body 00465880 mov eax, dword ptr [esp + 8]; 00465884 push esi; 00465885 push edi; 00465886 mov edi, dword ptr [esp + 0xc]; 0046588a lea esi, [eax + 0xf8]; 00465890 mov ecx, 0xa; 00465895 rep movsd dword ptr es:[edi], dword ptr [esi]; 00465897 pop edi; 00465898 pop esi; 00465899 ret
+- Fixture provenance: tests/native/test_HumanView_GetMatrix.py seeds a 0x180-byte view with a byte pattern and a 40-byte output buffer filled with 0xFF, and watches the output buffer.
+- Observables compared: the 40-byte output matrix versus retail
+- Side effects: writes ten dwords into the caller's output matrix
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
+- Notes: 
+
+### `BinocularOverlay_SetPos` @ `0x00472630`
+
+- Source: `src/camera/BinocularOverlay_SetPos.c`
+- Test: `tests/native/test_BinocularOverlay_SetPos.py::test_BinocularOverlay_SetPos_copies_the_six_word_position`
+- Oracle provenance: The body 00472630 mov eax, dword ptr [esp + 4]; 00472634 push esi; 00472635 mov esi, dword ptr [esp + 0xc]; 00472639 push edi; 0047263a lea edi, [eax + 0x60]; 0047263d mov ecx, 6; 00472642 rep movsd dword ptr es:[edi], dword ptr [esi]; 00472644 pop edi; 00472645 pop esi; 00472646 ret
+- Fixture provenance: tests/native/test_BinocularOverlay_SetPos.py seeds a 0x100-byte overlay and a 24-byte position, and watches the overlay region around the +0x60 target.
+- Observables compared: the overlay position words at +0x60..+0x74 versus retail, every other byte of the watched 0x100-byte overlay versus retail
+- Side effects: writes six dwords into the overlay struct
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
+- Notes: 
+
+### `SectorObject_SetMatrix` @ `0x004E0810`
+
+- Source: `src/object/SectorObject_SetMatrix.c`
+- Test: `tests/native/test_SectorObject_SetMatrix.py::test_SectorObject_SetMatrix_copies_the_ten_word_matrix`
+- Oracle provenance: The body 004e0810 mov eax, dword ptr [esp + 4]; 004e0814 push esi; 004e0815 mov esi, dword ptr [esp + 0xc]; 004e0819 push edi; 004e081a lea edi, [eax + 0x70]; 004e081d mov ecx, 0xa; 004e0822 rep movsd dword ptr es:[edi], dword ptr [esi]; 004e0824 pop edi; 004e0825 pop esi; 004e0826 ret
+- Fixture provenance: tests/native/test_SectorObject_SetMatrix.py seeds a 0x100-byte sector object and a 40-byte matrix, and watches the sector object region around the +0x70 target.
+- Observables compared: the sector object matrix words at +0x70..+0x94 versus retail, every other byte of the watched 0x100-byte sector object versus retail
+- Side effects: writes ten dwords into the sector object struct
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
+- Notes: 
+
+### `Gun_Reset` @ `0x004785F0`
+
+- Source: `src/weapon/Gun_Reset.c`
+- Test: `tests/native/test_Gun_Reset.py::test_Gun_Reset_clears_the_flag_bytes_and_dwords`
+- Oracle provenance: The body 004785f0 mov eax, dword ptr [esp + 4]; 004785f4 xor ecx, ecx; 004785f6 mov byte ptr [eax + 0xf0], cl; 004785fc mov byte ptr [eax + 0x134], cl; 00478602 mov dword ptr [eax + 0x13c], ecx; 00478608 mov dword ptr [eax + 0x140], ecx; 0047860e mov dword ptr [eax + 0x148], ecx; 00478614 mov dword ptr [eax + 0x1a4], ecx; 0047861a mov dword ptr [eax + 0x1a8], ecx; 00478620 mov dword ptr [eax + 0x19c], ecx; 00478626 mov dword ptr [eax + 0x1a0], ecx; 0047862c mov dword ptr [eax + 0x198], ecx; 00478632 mov dword ptr [eax + 0x1ac], ecx; 00478638 ret
+- Fixture provenance: tests/native/test_Gun_Reset.py seeds a 0x200-byte gun with 0xFF and watches the whole region; the two flag bytes and nine dwords start non-zero and retail clears them.
+- Observables compared: the two flag bytes at +0xf0 and +0x134 and the nine cleared dwords versus retail, every other byte of the watched 0x200-byte gun versus retail
+- Side effects: writes two zero bytes and nine zero dwords into the gun struct
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
 - Notes: 
 
 ### `Human_GetEyePos` @ `0x00465820`
@@ -9610,7 +9742,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2189 retail-evidenced functions; only the entries
+1. Manually inspect the 2200 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
