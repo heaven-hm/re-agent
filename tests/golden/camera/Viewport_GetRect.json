@@ -1,0 +1,61 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Viewport_GetRect_returns_rect_pointer-0",
+   "expected": {
+    "eax": 11534388,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "64f9e7fd7abef7e13b4c88532102f35c3ee1c2ccdd3bdc9b8fff9b8f76d2bf0d",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Viewport_GetRect:0",
+    "test_node": "tests/native/test_Viewport_GetRect.py::test_Viewport_GetRect_returns_rect_pointer"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5041b6b2122700755eec3b3997c1d4644ec11421c20edb4a3aaa967e4e030c6a",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T04:27:29Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "70f77c24c680cb8a4435ed82f93190905fd5d7124140771cd864668fa44f9da2",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@4c252b83e"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5145088,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "camera",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/camera/Viewport_GetRect.c",
+  "symbol": "Viewport_GetRect"
+ }
+}

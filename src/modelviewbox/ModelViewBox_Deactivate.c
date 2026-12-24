@@ -15,17 +15,22 @@
  */
 #include "modelviewbox.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 void ModelViewBox_Deactivate(ModelViewBox * modelViewBox)
 {
-  int32_t moveValue = (int32_t)igi_guest_addr((const void *)(modelViewBox));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
-
-  if (*(char *)(moveValue + 0x54) != '\0') {
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(moveValue));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
-    *(uint8_t *)(moveValue + 0x54) = 0;
+  rt_native_method_enter(0x00423000u, "ModelViewBox_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(modelViewBox)));
+  int32_t moveValue = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((modelViewBox)))));
+  uint32_t frame = src_guest_stack_alloc(0xc0u);
+  char * task_name = (char *)igi_ptr((uintptr_t)(frame + 0u));
+  char * symbol_name = (char *)igi_ptr((uintptr_t)(frame + 0x40u));
+  if (*((char *)igi_ptr((uintptr_t)((moveValue + 0x54)))) != '\0') {
+    Task_GetName(((char *)igi_ptr((uintptr_t)((task_name)))), ((Task *)igi_ptr((uintptr_t)((moveValue)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isOn_0053b68c,task_name);
+    *((uint8_t *)igi_ptr((uintptr_t)((moveValue + 0x54)))) = 0;
   }
+  src_guest_stack_free(0xc0u);
   return;
 
 }

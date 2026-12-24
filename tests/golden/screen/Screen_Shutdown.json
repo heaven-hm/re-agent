@@ -1,0 +1,397 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Screen_Shutdown-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "ff000000"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 10872344,
+      "bytes": "0000"
+     },
+     {
+      "addr": 10873446,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "ca6bc6b143f103213c615460504db06930708b4ff47b840d7c5395b2ac317688",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 5568822,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 10872344,
+      "bytes": "0000"
+     },
+     {
+      "addr": 10873446,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Screen_Shutdown:0",
+    "test_node": "tests/native/test_Screen_Shutdown.py::test_Screen_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Screen_Shutdown-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "ff000000"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 10872344,
+      "bytes": "0100"
+     },
+     {
+      "addr": 10873446,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "c1207be4f2a82df3d7f9ac8b9189e6ce331d1013f1e0cf033c5c4614f35b18bd",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 5568828,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 10872344,
+      "bytes": "0100"
+     },
+     {
+      "addr": 10873446,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Screen_Shutdown:1",
+    "test_node": "tests/native/test_Screen_Shutdown.py::test_Screen_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Screen_Shutdown-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "ff000000"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 10872344,
+      "bytes": "0200"
+     },
+     {
+      "addr": 10873446,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "dd359ca52c7b9ab879237c86e4a2bbcaeed11f65e4067b42b3c7c767919d48d6",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 5568834,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 10872344,
+      "bytes": "0200"
+     },
+     {
+      "addr": 10873446,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Screen_Shutdown:2",
+    "test_node": "tests/native/test_Screen_Shutdown.py::test_Screen_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Screen_Shutdown-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "ff000000"
+     },
+     {
+      "addr": 5568816,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 10872344,
+      "bytes": "ff7f"
+     },
+     {
+      "addr": 10873446,
+      "bytes": "00"
+     },
+     {
+      "addr": 13065904,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "fc060f60d1392e086cb243dd6444fc4f0c63cb07f56f161780ae257482ce9a01",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5568816,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 10872344,
+      "bytes": "ff7f"
+     },
+     {
+      "addr": 10873446,
+      "bytes": "00"
+     },
+     {
+      "addr": 13065904,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Screen_Shutdown:3",
+    "test_node": "tests/native/test_Screen_Shutdown.py::test_Screen_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Screen_Shutdown-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "ff000000"
+     },
+     {
+      "addr": 5570346,
+      "bytes": "2222005a5a5a"
+     },
+     {
+      "addr": 10872344,
+      "bytes": "feff"
+     },
+     {
+      "addr": 10873446,
+      "bytes": "00"
+     },
+     {
+      "addr": 14638720,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "48628cfb783e84cc0918d26cbf8c0e73e57ccca883954b6ca43d31cf01f348b6",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "ff000000"
+     },
+     {
+      "addr": 5570346,
+      "bytes": "2222015a5a5a"
+     },
+     {
+      "addr": 10872344,
+      "bytes": "feff"
+     },
+     {
+      "addr": 10873446,
+      "bytes": "00"
+     },
+     {
+      "addr": 14638720,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Screen_Shutdown:4",
+    "test_node": "tests/native/test_Screen_Shutdown.py::test_Screen_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "f67e9cb6c789b0f519cf01031c55a2684c31b3daf60b481f265f366ee1a95e5d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T06:15:29Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "fb01e1ed0b215d7cbe994cd7592c413e3208ab2f34c8465718259bafc78e19c1",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@a8c913c2a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5141760,
+  "arg_is_ptr": [],
+  "module": "screen",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Screen_Shutdown(void)",
+  "source": "src/screen/Screen_Shutdown.c",
+  "symbol": "Screen_Shutdown"
+ }
+}

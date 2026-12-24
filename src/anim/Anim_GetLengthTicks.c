@@ -17,11 +17,15 @@
 
 int Anim_GetLengthTicks(int intValue, int intValue2)
 {
+  rt_native_method_enter(0x004D7040u, "Anim_GetLengthTicks", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
   int32_t skel = (int32_t)(intValue);
   int32_t itemId = (int32_t)(intValue2);
   uint32_t localVar_8;
 
-  localVar_8 = (uint32_t)(int64_t)ROUND(**(float **)((&globalData_00a538f4)[skel * 10] + itemId * 4));
+  uint32_t * animTable = &globalData_00a538f4;
+  uint32_t table = animTable[skel * 10];
+  uint32_t floatAddress = *((uint32_t *)igi_ptr((uintptr_t)((table + itemId * 4))));
+  localVar_8 = (uint32_t)(int64_t)ROUND(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((floatAddress))))));
   return (int)(localVar_8);
 
 }

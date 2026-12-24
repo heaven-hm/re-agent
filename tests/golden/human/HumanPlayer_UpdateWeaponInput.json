@@ -1,0 +1,117 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanPlayer_UpdateWeaponInput_builds_flags_from_weapon_state-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534344,
+      "bytes": "22800800"
+     },
+     {
+      "addr": 11535288,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11535328,
+      "bytes": "000080bf"
+     },
+     {
+      "addr": 11535364,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11535984,
+      "bytes": "0008b000"
+     },
+     {
+      "addr": 11536108,
+      "bytes": "0006b000"
+     },
+     {
+      "addr": 11536388,
+      "bytes": "00000100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "37147ff6f282349dbd9991a8daa23b02ac92a214b7fa1bb8dd09c04a9e5d252e",
+   "inputs": {
+    "args": [
+     11534336,
+     11534848
+    ],
+    "mem": [
+     {
+      "addr": 11535288,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11535328,
+      "bytes": "000080bf"
+     },
+     {
+      "addr": 11535364,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11535984,
+      "bytes": "0008b000"
+     },
+     {
+      "addr": 11536108,
+      "bytes": "0006b000"
+     },
+     {
+      "addr": 11536388,
+      "bytes": "00000100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanPlayer_UpdateWeaponInput:0",
+    "test_node": "tests/native/test_HumanPlayer_UpdateWeaponInput.py::test_HumanPlayer_UpdateWeaponInput_builds_flags_from_weapon_state"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7e544895e015ef502a00804c29d9460a8943c0713250e9aba45a667d20bc2f51",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:06:03Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b6d015aa1157ef2d97d8b9947485a67501ca421cbdc8f19ce552462c4aa51379",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@29dff1958"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4261632,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void HumanPlayer_UpdateWeaponInput(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)",
+  "source": "src/human/HumanPlayer_UpdateWeaponInput.c",
+  "symbol": "HumanPlayer_UpdateWeaponInput"
+ }
+}
