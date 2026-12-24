@@ -17,6 +17,7 @@
 
 void BinocularOverlay_DrawHandler(BinocularOverlay * binocularOverlay)
 {
+  rt_native_method_enter(0x00472400u, "BinocularOverlay_DrawHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(binocularOverlay)));
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((binocularOverlay)))));
   int32_t intValue1;
   uint32_t * uintPtr2;

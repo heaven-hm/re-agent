@@ -17,6 +17,7 @@
 
 void ParamExpression_Parse(char ** text, ParamCursor * paramCursor)
 {
+  rt_native_method_enter(0x004F0460u, "ParamExpression_Parse", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramCursor)));
   uint32_t * field = (uint32_t *)igi_ptr((uintptr_t)(text));
   int32_t * count = (int32_t *)igi_ptr((uintptr_t)(paramCursor));
   char charValue1;
