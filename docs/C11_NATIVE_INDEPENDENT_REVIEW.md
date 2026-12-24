@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 553 |
-| - oracle bucket | 553 |
+| VERIFIED (total) | 552 |
+| - oracle bucket | 552 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 553 |
+| VERIFIED | 552 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -6652,18 +6652,6 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
 
-### `Lensflare_Shutdown` @ `0x00520FF0`
-
-- Source: `src/camera/Lensflare_Shutdown_00520FF0.c`
-- Test: `tests/native/test_Lensflare_Shutdown_00520FF0.py::test_Lensflare_Shutdown_00520FF0`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00520FF0: 520ff0: mov eax, dword ptr [0xa83898]; 520ff5: push eax; 520ff6: call 0x4f1a40; 520ffb: mov ecx, dword ptr [0xa83970]; 521001: push ecx; 521002: call 0x4c1830; 521007: mov edx, dword ptr [0xa8389c]; 52100d: push edx; 52100e: call 0x4c1830; 521013: mov ax, word ptr [0xa83968]; 521019: push eax; 52101a: call 0x401a20; 52101f: mov cx, word ptr [0xa83894]; 521026: push ecx; 521027: call 0x401a20; 52102c: add esp, 0x14; 52102f: ret . The disassembly loads the freed task type with a 16-bit mov into the low half of a register and pushes it; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
-- Fixture provenance: tests/native/test_Lensflare_Shutdown_00520FF0.py seeds a real Mem block behind each task list, a small parameter-type index, the task-type table entry (pooled=0, used=1) for each id, then sweeps boundary ids against US retail through igi1 DIFF + Unicorn.
-- Observables compared: the watched windows — the seeded globals, the callee state each one names and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
-- Side effects: each callee marks its slot free and the freed Mem blocks leave the allocator list
-- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
-- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
-- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
-
 ### `PolyList_Close` @ `0x0049B260`
 
 - Source: `src/render/PolyList_Close.c`
@@ -6814,7 +6802,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1956 retail-evidenced functions; only the entries
+1. Manually inspect the 1955 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

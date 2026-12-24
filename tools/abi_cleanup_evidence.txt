@@ -485,4 +485,3 @@ StatusScreen_Close	0x00487130	cdecl	c3 at 0x0048715C -- bare `ret`, the void(voi
 ComputerStartup_Close	0x00466E10	cdecl	c3 at 0x00466E37 -- bare `ret`, the void(void) body pops nothing; ComputerStartup_Close
 Water_Close	0x00519650	cdecl	c3 at 0x00519681 -- bare `ret`, the void(void) body pops nothing; Water_Close
 PolyList_Close	0x0049B260	cdecl	c3 at 0x0049B2C4 -- bare `ret`, the void(void) body pops nothing; PolyList_Close
-Lensflare_Shutdown	0x00520FF0	cdecl	c3 at 0x0052102F -- bare `ret`, the void(void) body pops nothing; Lensflare_Shutdown

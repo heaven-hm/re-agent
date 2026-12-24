@@ -12238,31 +12238,6 @@
    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
    "reviewed_at": "2026-12-24"
   },
-  "Lensflare_Shutdown": {
-   "test_node": "tests/native/test_Lensflare_Shutdown_00520FF0.py::test_Lensflare_Shutdown_00520FF0",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00520FF0: 520ff0: mov eax, dword ptr [0xa83898]; 520ff5: push eax; 520ff6: call 0x4f1a40; 520ffb: mov ecx, dword ptr [0xa83970]; 521001: push ecx; 521002: call 0x4c1830; 521007: mov edx, dword ptr [0xa8389c]; 52100d: push edx; 52100e: call 0x4c1830; 521013: mov ax, word ptr [0xa83968]; 521019: push eax; 52101a: call 0x401a20; 52101f: mov cx, word ptr [0xa83894]; 521026: push ecx; 521027: call 0x401a20; 52102c: add esp, 0x14; 52102f: ret . The disassembly loads the freed task type with a 16-bit mov into the low half of a register and pushes it; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
-   "fixture_provenance": "tests/native/test_Lensflare_Shutdown_00520FF0.py seeds a real Mem block behind each task list, a small parameter-type index, the task-type table entry (pooled=0, used=1) for each id, then sweeps boundary ids against US retail through igi1 DIFF + Unicorn.",
-   "observables": [
-    "the watched windows \u2014 the seeded globals, the callee state each one names and the freed Mem block \u2014 byte for byte versus retail",
-    "the faked crt_free call log versus retail",
-    "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
-    "eflags after the call (not compared by the harness)"
-   ],
-   "side_effects": [
-    "each callee marks its slot free and the freed Mem blocks leave the allocator list"
-   ],
-   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
-   "limitations": [
-    "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
-    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
-   ],
-   "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
-   "reviewed_at": "2026-12-24"
-  },
   "PolyList_Close": {
    "test_node": "tests/native/test_PolyList_Close.py::test_PolyList_Close",
    "source_inspected": true,

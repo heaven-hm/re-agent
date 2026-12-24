@@ -61,39 +61,39 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | surface | VERIFIED |
 |---|---:|
 | this page | 10 |
-| review ledger records (`functions[]`, 1956 entries) | 553 |
-| review ledger `summary` block | 553 |
+| review ledger records (`functions[]`, 1955 entries) | 552 |
+| review ledger `summary` block | 552 |
 =======
-| review ledger records (`functions[]`, 1956 entries) | 553 |
-| review ledger `summary` block | 553 |
+| review ledger records (`functions[]`, 1955 entries) | 552 |
+| review ledger `summary` block | 552 |
 =======
-| review ledger records (`functions[]`, 1956 entries) | 553 |
-| review ledger `summary` block | 553 |
+| review ledger records (`functions[]`, 1955 entries) | 552 |
+| review ledger `summary` block | 552 |
 =======
-| review ledger records (`functions[]`, 1956 entries) | 553 |
-| review ledger `summary` block | 553 |
+| review ledger records (`functions[]`, 1955 entries) | 552 |
+| review ledger `summary` block | 552 |
 =======
-| review ledger records (`functions[]`, 1956 entries) | 553 |
-| review ledger `summary` block | 553 |
+| review ledger records (`functions[]`, 1955 entries) | 552 |
+| review ledger `summary` block | 552 |
 =======
-| review ledger records (`functions[]`, 1956 entries) | 553 |
-| review ledger `summary` block | 553 |
+| review ledger records (`functions[]`, 1955 entries) | 552 |
+| review ledger `summary` block | 552 |
 =======
-| review ledger records (`functions[]`, 1956 entries) | 553 |
-| review ledger `summary` block | 553 |
+| review ledger records (`functions[]`, 1955 entries) | 552 |
+| review ledger `summary` block | 552 |
 =======
-| review ledger records (`functions[]`, 1956 entries) | 553 |
-| review ledger `summary` block | 553 |
+| review ledger records (`functions[]`, 1955 entries) | 552 |
+| review ledger `summary` block | 552 |
 =======
-| review ledger records (`functions[]`, 1956 entries) | 553 |
-| review ledger `summary` block | 553 |
+| review ledger records (`functions[]`, 1955 entries) | 552 |
+| review ledger `summary` block | 552 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 1956 entries) | 553 |
-| review ledger `summary` block | 553 |
+| review ledger records (`functions[]`, 1955 entries) | 552 |
+| review ledger `summary` block | 552 |
 =======
-| review ledger records (`functions[]`, 1956 entries) | 553 |
-| review ledger `summary` block | 553 |
+| review ledger records (`functions[]`, 1955 entries) | 552 |
+| review ledger `summary` block | 552 |
 >>>>>>> origin/develop
 >>>>>>> origin/develop
 >>>>>>> origin/develop
