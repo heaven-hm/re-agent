@@ -17,15 +17,15 @@
 
 void TagItem_OnChanged(TagItem * tagItem)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(tagItem));
-  int32_t intValue1;
+  int32_t tag_object = (int32_t)igi_guest_addr((const void *)(tagItem));
+  int32_t changed_object;
 
-  intValue1 = *(int32_t *)(task + 0x14);
-  if (intValue1 != 0) {
-    if ((CodePointer *)(&globalData_00a96ae0)[(_globalData_00a7a4f4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)] !=
+  changed_object = *(int32_t *)(tag_object + 0x14);
+  if (changed_object != 0) {
+    if ((CodePointer *)(&globalData_00a96ae0)[(_globalData_00a7a4f4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(changed_object + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_00a7a4f4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
-                (intValue1,task);
+      (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_00a7a4f4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(changed_object + 0x1c)])
+                (changed_object,tag_object);
     }
   }
   return;

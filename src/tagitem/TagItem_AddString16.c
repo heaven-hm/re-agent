@@ -17,63 +17,63 @@
 
 TagItem * TagItem_AddString16(Task * task, const char * text, const char * text2)
 {
-  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(task));
+  uint32_t parent_task = (uint32_t)igi_guest_addr((const void *)(task));
   char * name = (char *)igi_ptr((uintptr_t)(text));
   char * value = (char *)igi_ptr((uintptr_t)(text2));
-  char charValue1;
-  int32_t intValue2;
-  uint32_t uintValue3;
-  uint32_t uintValue4;
-  char * charPtr5;
-  char * charPtr6;
+  char string_char;
+  int32_t tag_task;
+  uint32_t string_length;
+  uint32_t dword_count;
+  char * string_source;
+  char * string_target;
 
-  intValue2 = Task_New(parent,globalData_00a7a4fe,0);
-  uintValue3 = 0xffffffff;
-  charPtr5 = name;
+  tag_task = Task_New(parent_task,globalData_00a7a4fe,0);
+  string_length = 0xffffffff;
+  string_source = name;
   do {
-    charPtr6 = charPtr5;
-    if (uintValue3 == 0) break;
-    uintValue3 = uintValue3 - 1;
-    charPtr6 = charPtr5 + 1;
-    charValue1 = *charPtr5;
-    charPtr5 = charPtr6;
-  } while (charValue1 != '\0');
-  uintValue3 = ~uintValue3;
-  charPtr5 = charPtr6 - uintValue3;
-  charPtr6 = (char *)(intValue2 + 0x20);
-  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
-    *(uint32_t *)charPtr6 = *(uint32_t *)charPtr5;
-    charPtr5 = charPtr5 + 4;
-    charPtr6 = charPtr6 + 4;
+    string_target = string_source;
+    if (string_length == 0) break;
+    string_length = string_length - 1;
+    string_target = string_source + 1;
+    string_char = *string_source;
+    string_source = string_target;
+  } while (string_char != '\0');
+  string_length = ~string_length;
+  string_source = string_target - string_length;
+  string_target = (char *)(tag_task + 0x20);
+  for (dword_count = string_length >> 2; dword_count != 0; dword_count = dword_count - 1) {
+    *(uint32_t *)string_target = *(uint32_t *)string_source;
+    string_source = string_source + 4;
+    string_target = string_target + 4;
   }
-  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *charPtr6 = *charPtr5;
-    charPtr5 = charPtr5 + 1;
-    charPtr6 = charPtr6 + 1;
+  for (string_length = string_length & 3; string_length != 0; string_length = string_length - 1) {
+    *string_target = *string_source;
+    string_source = string_source + 1;
+    string_target = string_target + 1;
   }
-  uintValue3 = 0xffffffff;
+  string_length = 0xffffffff;
   do {
-    charPtr5 = value;
-    if (uintValue3 == 0) break;
-    uintValue3 = uintValue3 - 1;
-    charPtr5 = value + 1;
-    charValue1 = *value;
-    value = charPtr5;
-  } while (charValue1 != '\0');
-  uintValue3 = ~uintValue3;
-  charPtr5 = charPtr5 - uintValue3;
-  charPtr6 = (char *)(intValue2 + 0x124);
-  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
-    *(uint32_t *)charPtr6 = *(uint32_t *)charPtr5;
-    charPtr5 = charPtr5 + 4;
-    charPtr6 = charPtr6 + 4;
+    string_source = value;
+    if (string_length == 0) break;
+    string_length = string_length - 1;
+    string_source = value + 1;
+    string_char = *value;
+    value = string_source;
+  } while (string_char != '\0');
+  string_length = ~string_length;
+  string_source = string_source - string_length;
+  string_target = (char *)(tag_task + 0x124);
+  for (dword_count = string_length >> 2; dword_count != 0; dword_count = dword_count - 1) {
+    *(uint32_t *)string_target = *(uint32_t *)string_source;
+    string_source = string_source + 4;
+    string_target = string_target + 4;
   }
-  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *charPtr6 = *charPtr5;
-    charPtr5 = charPtr5 + 1;
-    charPtr6 = charPtr6 + 1;
+  for (string_length = string_length & 3; string_length != 0; string_length = string_length - 1) {
+    *string_target = *string_source;
+    string_source = string_source + 1;
+    string_target = string_target + 1;
   }
-  Debug_Log(intValue2,name);
-  return (TagItem *)igi_guest_ptr((uint32_t)(intValue2));
+  Debug_Log(tag_task,name);
+  return (TagItem *)igi_guest_ptr((uint32_t)(tag_task));
 
 }

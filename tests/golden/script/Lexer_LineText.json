@@ -1,0 +1,161 @@
+{
+ "cases": [
+  {
+   "case_id": "test_function_matches_retail_x86[script/Lexer_LineText-1]-0",
+   "expected": {
+    "eax": 12665344,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12664832,
+      "bytes": "0041c100"
+     },
+     {
+      "addr": 12665088,
+      "bytes": "000000000042c1001042c100"
+     },
+     {
+      "addr": 12665344,
+      "bytes": "746865206c696e6500"
+     },
+     {
+      "addr": 12665360,
+      "bytes": "6f7468657200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2c07716a848fbb3d520db767c45cf99d7561f443b3ef66bd4533cccf7016f890",
+   "inputs": {
+    "args": [
+     12664832
+    ],
+    "mem": [
+     {
+      "addr": 12664832,
+      "bytes": "0041c100"
+     },
+     {
+      "addr": 12665088,
+      "bytes": "000000000042c1001042c100"
+     },
+     {
+      "addr": 12665344,
+      "bytes": "746865206c696e6500"
+     },
+     {
+      "addr": 12665360,
+      "bytes": "6f7468657200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_LineText:0",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Lexer_LineText-1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_function_matches_retail_x86[script/Lexer_LineText-2]-1",
+   "expected": {
+    "eax": 12665344,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12664832,
+      "bytes": "0041c100"
+     },
+     {
+      "addr": 12665088,
+      "bytes": "000000000042c1001042c100"
+     },
+     {
+      "addr": 12665344,
+      "bytes": "746865206c696e6500"
+     },
+     {
+      "addr": 12665360,
+      "bytes": "6f7468657200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2c07716a848fbb3d520db767c45cf99d7561f443b3ef66bd4533cccf7016f890",
+   "inputs": {
+    "args": [
+     12664832
+    ],
+    "mem": [
+     {
+      "addr": 12664832,
+      "bytes": "0041c100"
+     },
+     {
+      "addr": 12665088,
+      "bytes": "000000000042c1001042c100"
+     },
+     {
+      "addr": 12665344,
+      "bytes": "746865206c696e6500"
+     },
+     {
+      "addr": 12665360,
+      "bytes": "6f7468657200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_LineText:1",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Lexer_LineText-2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "bbdd31bfd4cb9e7be41fd5de531489b79096f956f9c8df5a58f272cbd88cfd54",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T00:26:38Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@10e1ba932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4981312,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "script",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/Lexer_LineText.c",
+  "symbol": "Lexer_LineText"
+ }
+}

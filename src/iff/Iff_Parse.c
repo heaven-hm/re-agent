@@ -18,14 +18,14 @@
 IffNode * Iff_Parse(unsigned char * bytePtr)
 {
   rt_native_method_enter(0x00517A00u, "Iff_Parse", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(bytePtr)));
-  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bytePtr)))));
-  int32_t intValue1;
-  uint32_t uintValue2;
+  uint32_t blob_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bytePtr)))));
+  int32_t first_tag;
+  uint32_t root_node;
 
-  intValue1 = Iff_ReadLong(((void *)igi_ptr((uintptr_t)(data))));
-  if (intValue1 == 0x464f524d) {
-    uintValue2 = Iff_ParseList(((unsigned char *)igi_ptr((uintptr_t)((data)))), (int)(1), ((IffNode *)igi_ptr((uintptr_t)((0)))));
-    return ((IffNode *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(uintValue2)))));
+  first_tag = Iff_ReadLong(((void *)igi_ptr((uintptr_t)(blob_address))));
+  if (first_tag == 0x464f524d) {
+    root_node = Iff_ParseList(((unsigned char *)igi_ptr((uintptr_t)((blob_address)))), (int)(1), ((IffNode *)igi_ptr((uintptr_t)((0)))));
+    return ((IffNode *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(root_node)))));
   }
   return ((IffNode *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 

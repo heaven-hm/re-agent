@@ -1,0 +1,156 @@
+{
+ "cases": [
+  {
+   "case_id": "test_function_matches_retail_x86[object/SectorObject_MatchLightmaps-1]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 13052672,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222"
+     },
+     {
+      "addr": 13052780,
+      "bytes": "22222222"
+     },
+     {
+      "addr": 13052928,
+      "bytes": "002dc70001000000"
+     },
+     {
+      "addr": 13053184,
+      "bytes": "1111111122222222"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2d440335267f2a9b024b9cb0efb3accdce92edf44e1f3157fbf7d2504f05e86f",
+   "inputs": {
+    "args": [
+     13052672,
+     13052928
+    ],
+    "mem": [
+     {
+      "addr": 13052672,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222"
+     },
+     {
+      "addr": 13052928,
+      "bytes": "002dc70000000000"
+     },
+     {
+      "addr": 13053184,
+      "bytes": "1111111122222222"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SectorObject_MatchLightmaps:0",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[object/SectorObject_MatchLightmaps-1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_function_matches_retail_x86[object/SectorObject_MatchLightmaps-2]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 13052672,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222"
+     },
+     {
+      "addr": 13052780,
+      "bytes": "22222222"
+     },
+     {
+      "addr": 13052928,
+      "bytes": "002dc70001000000"
+     },
+     {
+      "addr": 13053184,
+      "bytes": "1111111122222222"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2d440335267f2a9b024b9cb0efb3accdce92edf44e1f3157fbf7d2504f05e86f",
+   "inputs": {
+    "args": [
+     13052672,
+     13052928
+    ],
+    "mem": [
+     {
+      "addr": 13052672,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222"
+     },
+     {
+      "addr": 13052928,
+      "bytes": "002dc70000000000"
+     },
+     {
+      "addr": 13053184,
+      "bytes": "1111111122222222"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SectorObject_MatchLightmaps:1",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[object/SectorObject_MatchLightmaps-2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "989c06513297176c3033460d6b0b6f470adbf2f5c6241394ff6a693ae56e96c4",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T00:26:40Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@10e1ba932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5095168,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "object",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void SectorObject_MatchLightmaps(SectorObject * sectorObject, int * intPtr)",
+  "source": "src/object/SectorObject_MatchLightmaps.c",
+  "symbol": "SectorObject_MatchLightmaps"
+ }
+}

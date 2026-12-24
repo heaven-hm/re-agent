@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_New
  * Module    : discardterrain
- * Signature : DiscardTerrain * DiscardTerrain_New(void * dataPtr, const Vec3d * pos, int intValue)
+ * Signature : DiscardTerrain * DiscardTerrain_New(void * dataPtr, const Vec3d * pos, int lod_shift)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "discardterrain.h"
 
-DiscardTerrain * DiscardTerrain_New(void * dataPtr, const Vec3d * pos, int intValue)
+DiscardTerrain * DiscardTerrain_New(void * dataPtr, const Vec3d * pos, int lod_shift)
 {
   uint32_t parent = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
-  uint32_t shift = (uint32_t)(intValue);
+  uint32_t shift = (uint32_t)(lod_shift);
   char mode;
   uint16_t extraOutVar;
-  int32_t intValue2;
+  int32_t terrain_task;
   uint32_t changedEvent;
-  int32_t intValue4;
+  int32_t word_count;
   uint16_t extraOutVar00;
-  uint32_t * uintPtr5;
+  uint32_t * target_word;
 
   mode = Mem_GetMode();
   if (mode == '\0') {
     Mem_SetDefaultMode();
-    intValue2 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),0);
+    terrain_task = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),0);
     Mem_ClearMode();
   }
   else {
-    intValue2 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),0);
+    terrain_task = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),0);
   }
-  *(uint32_t *)(intValue2 + 0x150) = shift;
-  uintPtr5 = (uint32_t *)(intValue2 + 0xf0);
-  for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
-    *uintPtr5 = *position;
+  *(uint32_t *)(terrain_task + 0x150) = shift;
+  target_word = (uint32_t *)(terrain_task + 0xf0);
+  for (word_count = 6; word_count != 0; word_count = word_count + -1) {
+    *target_word = *position;
     position = position + 1;
-    uintPtr5 = uintPtr5 + 1;
+    target_word = target_word + 1;
   }
   changedEvent = Param_GetChangedEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue2 + 0x1c)] !=
+  if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(terrain_task + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue2 + 0x1c)])(intValue2,0);
+    (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(terrain_task + 0x1c)])(terrain_task,0);
   }
-  return (DiscardTerrain *)igi_guest_ptr((uint32_t)(intValue2));
+  return (DiscardTerrain *)igi_guest_ptr((uint32_t)(terrain_task));
 
 }
