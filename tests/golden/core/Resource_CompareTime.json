@@ -1,0 +1,183 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Resource_CompareTime_returns_the_comparison[less]-0",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0100000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "24b5fb9a965bb0c84ae72a9f979420c9b3acd5a4659f128511a165dcec2f710b",
+   "inputs": {
+    "args": [
+     11534336,
+     11534592
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0100000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Resource_CompareTime:0",
+    "test_node": "tests/native/test_Resource_CompareTime.py::test_Resource_CompareTime_returns_the_comparison[less]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Resource_CompareTime_returns_the_comparison[equal]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0001000000020000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0001000000020000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7c00fae27f26cf3f4c6b729b102443c8aa979a8841ef031bef633fd81925472c",
+   "inputs": {
+    "args": [
+     11534336,
+     11534592
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0001000000020000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0001000000020000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Resource_CompareTime:1",
+    "test_node": "tests/native/test_Resource_CompareTime.py::test_Resource_CompareTime_returns_the_comparison[equal]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Resource_CompareTime_returns_the_comparison[greater]-2",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "ffffffff0000d001"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "000000000000d001"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "25fc6ed7bcf91bec93b92580ec841415ff1235056cab2454c0e485e0c3ce0b9b",
+   "inputs": {
+    "args": [
+     11534336,
+     11534592
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "ffffffff0000d001"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "000000000000d001"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Resource_CompareTime:2",
+    "test_node": "tests/native/test_Resource_CompareTime.py::test_Resource_CompareTime_returns_the_comparison[greater]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "f7f781357bedd51f89653c5408b32b40b8c4d4e4b7fbb48be75a0579095a87ce",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T17:36:24Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "1aeba0ae1e272308e9893f86690dfc2157c14bd2fd99c9f0fca11b9f66e210eb",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@c157c3763"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4940944,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "core",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/Resource_CompareTime.c",
+  "symbol": "Resource_CompareTime"
+ }
+}
