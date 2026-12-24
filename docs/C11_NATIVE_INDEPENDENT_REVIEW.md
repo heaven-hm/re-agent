@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 780 |
-| - oracle bucket | 780 |
+| VERIFIED (total) | 783 |
+| - oracle bucket | 783 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 780 |
+| VERIFIED | 783 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9436,6 +9436,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Particle2D_GetLight` @ `0x004FD4E0`
+
+- Source: `src/fx/Particle2D_GetLight.c`
+- Test: `tests/native/test_Particle2D_GetLight.py::test_Particle2D_GetLight_sums_particle_light`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FD4E0, executed in the Unicorn oracle.
+- Fixture provenance: One seeded light entry, base colour, and a 0.5 scale.
+- Observables compared: out rgb
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Water_TestPoints` @ `0x00518E50`
+
+- Source: `src/fx/Water_TestPoints.c`
+- Test: `tests/native/test_Water_TestPoints.py::test_Water_TestPoints_Marks_points_inside_water_bounds`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00518E50, executed in the Unicorn oracle.
+- Fixture provenance: One point inside the seeded water bounds and one outside; the result array starts sentinel.
+- Observables compared: results array
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `DiscardTerrain_CollQuery` @ `0x0052BF00`
+
+- Source: `src/discardterrain/DiscardTerrain_CollQuery.c`
+- Test: `tests/native/test_DiscardTerrain_CollQuery.py::test_DiscardTerrain_CollQuery_clears_inside_query_flags`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052BF00, executed in the Unicorn oracle.
+- Fixture provenance: One query point inside the seeded bounding box.
+- Observables compared: query flag
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9538,7 +9574,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2183 retail-evidenced functions; only the entries
+1. Manually inspect the 2186 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
