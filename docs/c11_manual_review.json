@@ -7056,6 +7056,825 @@
    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
    "reviewed_at": "2026-12-24"
   },
+  "AIFunction_SetAlarmAccess": {
+   "test_node": "tests/native/test_AIFunction_SetAlarmAccess.py::test_AIFunction_SetAlarmAccess",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044E330: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov ecx, dword ptr [0x5bda58]; lea esi, [esp + 0x10]; add esp, 8; mov dword ptr [esp + 8], 1; mov dword ptr [ecx + 0x3acc], eax; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; mov edi, eax; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores it as the HumanAI alarm-access  word at human+0x3acc, then copies the six-word ScriptValue to the out pointer. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "AIFunction_SetAlarmControlID": {
+   "test_node": "tests/native/test_AIFunction_SetAlarmControlID.py::test_AIFunction_SetAlarmControlID",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044E2D0: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov ecx, dword ptr [0x5bda58]; lea esi, [esp + 0x10]; add esp, 8; mov dword ptr [esp + 8], 1; mov dword ptr [ecx + 0x3ac4], eax; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; mov edi, eax; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores it at human+0x3ac4. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "AIFunction_SetAlarmTriggerID": {
+   "test_node": "tests/native/test_AIFunction_SetAlarmTriggerID.py::test_AIFunction_SetAlarmTriggerID",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044E270: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov ecx, dword ptr [0x5bda58]; lea esi, [esp + 0x10]; add esp, 8; mov dword ptr [esp + 8], 1; mov dword ptr [ecx + 0x3ac0], eax; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; mov edi, eax; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores it at human+0x3ac0. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "AIFunction_SetDeathAnimation": {
+   "test_node": "tests/native/test_AIFunction_SetDeathAnimation.py::test_AIFunction_SetDeathAnimation",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044E210: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov ecx, dword ptr [0x5bda58]; lea esi, [esp + 0x10]; add esp, 8; mov dword ptr [esp + 8], 1; mov dword ptr [ecx + 0x3ad0], eax; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; mov edi, eax; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores it at human+0x3ad0. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "AIFunction_SetEventPriority": {
+   "test_node": "tests/native/test_AIFunction_SetEventPriority.py::test_AIFunction_SetEventPriority",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044E0C0: mov eax, dword ptr [esp + 0xc]; sub esp, 0x18; push ebx; push esi; push edi; push 0; push eax; call 0x4b8a20; mov ecx, dword ptr [0x5bda58]; add esp, 8; mov edx, 1; mov bl, byte ptr [ecx + eax + 0x8e4]; test bl, bl; jne 0x44e110; mov byte ptr [ecx + eax + 0x8e4], dl; mov ecx, dword ptr [0x5bda58]; mov esi, dword ptr [ecx + 0x8dc]; mov dword ptr [ecx + esi*4 + 0x81c], eax; mov eax, dword ptr [0x5bda58]; inc dword ptr [eax + 0x8dc]; mov eax, dword ptr [esp + 0x28]; mov ecx, 6; lea esi, [esp + 0xc]; mov edi, eax; mov dword ptr [esp + 0xc], edx; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0x3ff00000; mov dword ptr [esp + 0x1c], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; pop ebx; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail checks the per-index priority flag byte at human+0x8e4+index; when it is  unset it sets it, appends the index to the table at human+0x81c (count at  human+0x8dc) and reads the table back. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "AIFunction_SetGunnerID": {
+   "test_node": "tests/native/test_AIFunction_SetGunnerID.py::test_AIFunction_SetGunnerID",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044E390: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov ecx, dword ptr [0x5bda58]; lea esi, [esp + 0x10]; add esp, 8; mov dword ptr [esp + 8], 1; mov dword ptr [ecx + 0x3ac8], eax; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; mov edi, eax; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores it at human+0x3ac8. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "AIFunction_SetInstantDeath": {
+   "test_node": "tests/native/test_AIFunction_SetInstantDeath.py::test_AIFunction_SetInstantDeath",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044E1B0: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov edx, dword ptr [0x5bda58]; add esp, 8; test al, al; mov eax, dword ptr [esp + 0x24]; lea esi, [esp + 8]; sete cl; mov byte ptr [edx + 0x3abd], cl; mov ecx, 6; mov edi, eax; mov dword ptr [esp + 8], 1; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail stores the inverted instant-death flag byte at human+0x3abd  (argument 0 sets the flag to 1, any other value clears it). The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "2 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "AIFunction_SetInvulnerability": {
+   "test_node": "tests/native/test_AIFunction_SetInvulnerability.py::test_AIFunction_SetInvulnerability",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044E150: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov ecx, dword ptr [0x5bda58]; lea esi, [esp + 0x10]; add esp, 8; mov dword ptr [esp + 8], 1; mov byte ptr [ecx + 0x3abc], al; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; mov edi, eax; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores the byte at human+0x3abc. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "AIFunction_SetScriptIntegerValue": {
+   "test_node": "tests/native/test_AIFunction_SetScriptIntegerValue.py::test_AIFunction_SetScriptIntegerValue",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044E6D0: sub esp, 0x18; push esi; mov esi, dword ptr [esp + 0x28]; push edi; push 0; push esi; call 0x4b8a20; push 1; push esi; mov edi, eax; call 0x4b8a20; mov ecx, dword ptr [0x5bda58]; lea esi, [esp + 0x18]; add esp, 0x10; mov dword ptr [esp + 8], 1; mov dword ptr [ecx + edi*4 + 0x3ad4], eax; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; mov edi, eax; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads the slot index (argument 0) and the value (argument 1) and stores  the value at human+0x3ad4+index*4. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "Config_GraphicOptionsSetPerformanceFlags": {
+   "test_node": "tests/native/test_Config_GraphicOptionsSetPerformanceFlags.py::test_Config_GraphicOptionsSetPerformanceFlags",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404F00: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; add esp, 8; mov esi, eax; call 0x404590; mov dword ptr [eax + 0xc], esi; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; lea esi, [esp + 8]; mov edi, eax; mov dword ptr [esp + 8], 1; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores it at graphicOptions+0xc. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "Config_GraphicOptionsSetResolution": {
+   "test_node": "tests/native/test_Config_GraphicOptionsSetResolution.py::test_Config_GraphicOptionsSetResolution",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404510: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov esi, eax; add esp, 8; mov edi, esi; sar edi, 0x1a; and edi, 0x3f; call 0x404590; mov dword ptr [eax + 8], edi; mov edi, esi; sar edi, 0xd; and edi, 0x1fff; call 0x404590; mov dword ptr [eax], edi; and esi, 0x1fff; call 0x404590; mov dword ptr [eax + 4], esi; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; lea esi, [esp + 8]; mov edi, eax; mov dword ptr [esp + 8], 0; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail splits the packed resolution word into the three fields at  graphicOptions+8, +0 and +4. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "Config_GraphicOptionsSetTransparency": {
+   "test_node": "tests/native/test_Config_GraphicOptionsSetTransparency.py::test_Config_GraphicOptionsSetTransparency",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404960: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push ebx; push esi; push edi; push 0; push eax; call 0x4b8a20; add esp, 8; mov ebx, eax; call 0x404590; mov byte ptr [eax + 0x10], bl; mov eax, dword ptr [esp + 0x28]; mov ecx, 6; lea esi, [esp + 0xc]; mov edi, eax; mov dword ptr [esp + 0xc], 0; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0; mov dword ptr [esp + 0x1c], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; pop ebx; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores the byte at graphicOptions+0x10. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "Config_SetActivePlayerProfileIndex": {
+   "test_node": "tests/native/test_Config_SetActivePlayerProfileIndex.py::test_Config_SetActivePlayerProfileIndex",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00405050: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov dword ptr [0xbc2384], eax; mov eax, dword ptr [esp + 0x2c]; mov ecx, 6; lea esi, [esp + 0x10]; mov edi, eax; add esp, 8; mov dword ptr [esp + 8], 1; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail stores script argument 0 into the active profile index at 0x00bc2384. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "Config_SetContentControlPassword": {
+   "test_node": "tests/native/test_Config_SetContentControlPassword.py::test_Config_SetContentControlPassword",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00403C10: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0x20; push 0xbc79c8; push 0; push eax; call 0x4b8a80; mov eax, dword ptr [esp + 0x34]; mov ecx, 6; lea esi, [esp + 0x18]; mov edi, eax; add esp, 0x10; mov dword ptr [esp + 8], 0; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail copies script argument 0 (a string) into the password buffer at  0x00bc79c8. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "Config_SoundOptionsSetMusic": {
+   "test_node": "tests/native/test_Config_SoundOptionsSetMusic.py::test_Config_SoundOptionsSetMusic",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404B90: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push ebx; push esi; push edi; push 0; push eax; call 0x4b8a20; add esp, 8; mov ebx, eax; call 0x404a70; mov byte ptr [eax + 0xd], bl; mov eax, dword ptr [esp + 0x28]; mov ecx, 6; lea esi, [esp + 0xc]; mov edi, eax; mov dword ptr [esp + 0xc], 0; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0; mov dword ptr [esp + 0x1c], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; pop ebx; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores the byte at soundOptions+0xd. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "Config_SoundOptionsSetReverseStereo": {
+   "test_node": "tests/native/test_Config_SoundOptionsSetReverseStereo.py::test_Config_SoundOptionsSetReverseStereo",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404E50: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push ebx; push esi; push edi; push 0; push eax; call 0x4b8a20; add esp, 8; mov ebx, eax; call 0x404a70; mov byte ptr [eax + 0xf], bl; mov eax, dword ptr [esp + 0x28]; mov ecx, 6; lea esi, [esp + 0xc]; mov edi, eax; mov dword ptr [esp + 0xc], 0; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0; mov dword ptr [esp + 0x1c], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; pop ebx; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores the byte at soundOptions+0xf. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "Config_SoundOptionsSetSoundsEffects": {
+   "test_node": "tests/native/test_Config_SoundOptionsSetSoundsEffects.py::test_Config_SoundOptionsSetSoundsEffects",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404A10: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push ebx; push esi; push edi; push 0; push eax; call 0x4b8a20; add esp, 8; mov ebx, eax; call 0x404a70; mov byte ptr [eax + 0xc], bl; mov eax, dword ptr [esp + 0x28]; mov ecx, 6; lea esi, [esp + 0xc]; mov edi, eax; mov dword ptr [esp + 0xc], 0; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0; mov dword ptr [esp + 0x1c], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; pop ebx; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores the byte at soundOptions+0xc. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "Config_SoundOptionsSetSpeech": {
+   "test_node": "tests/native/test_Config_SoundOptionsSetSpeech.py::test_Config_SoundOptionsSetSpeech",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404CF0: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push ebx; push esi; push edi; push 0; push eax; call 0x4b8a20; add esp, 8; mov ebx, eax; call 0x404a70; mov byte ptr [eax + 0xe], bl; mov eax, dword ptr [esp + 0x28]; mov ecx, 6; lea esi, [esp + 0xc]; mov edi, eax; mov dword ptr [esp + 0xc], 0; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0; mov dword ptr [esp + 0x1c], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; pop ebx; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores the byte at soundOptions+0xe. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "CreateTerrainTileMap": {
+   "test_node": "tests/native/test_CreateTerrainTileMap.py::test_CreateTerrainTileMap",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C6760: sub esp, 0x18; push ebx; mov ebx, dword ptr [esp + 0x28]; push ebp; push esi; push edi; push 0; push ebx; call 0x4b8a20; add esp, 8; xor esi, esi; shl eax, 6; lea ebp, [eax + 0xc30080]; lea edi, [esi + 1]; push edi; push ebx; call 0x4b8a20; mov byte ptr [esi + ebp], al; mov esi, edi; add esp, 8; cmp esi, 0x40; jl 0x4c6781; mov eax, dword ptr [esp + 0x2c]; mov ecx, 6; lea esi, [esp + 0x10]; mov edi, eax; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x18], 0; mov dword ptr [esp + 0x1c], 0; mov dword ptr [esp + 0x20], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; pop ebp; pop ebx; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads the tile-map index (argument 0) and then 0x40 bytes (arguments  1..0x40) into the map rows at 0x00c30080 + index*0x40. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "GOActiveMission": {
+   "test_node": "tests/native/test_GOActiveMission.py::test_GOActiveMission",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00403750: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov edx, dword ptr [0xbc2380]; add esp, 8; lea esi, [esp + 8]; mov dword ptr [esp + 8], 0; lea ecx, [edx + edx*2]; mov dword ptr [esp + 0x10], 0; shl ecx, 3; sub ecx, edx; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0x567c74; lea ecx, [ecx + ecx*2]; lea ecx, [ecx + ecx*4]; mov dword ptr [ecx*4 + 0xbc2384], eax; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; mov edi, eax; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores it as the dword at the active-player  profile table entry 0x00bc2384 + profile*0x564. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "GOGameDiff": {
+   "test_node": "tests/native/test_GOGameDiff.py::test_GOGameDiff",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00403AC0: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov edx, dword ptr [0xbc2380]; add esp, 8; lea esi, [esp + 8]; mov dword ptr [esp + 8], 0; lea ecx, [edx + edx*2]; mov dword ptr [esp + 0x10], 0; shl ecx, 3; sub ecx, edx; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0x567c74; lea ecx, [ecx + ecx*2]; lea ecx, [ecx + ecx*4]; mov dword ptr [ecx*4 + 0xbc1e24], eax; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; mov edi, eax; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores it at 0x00bc1e24 + profile*0x564. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "GOGfxDevice": {
+   "test_node": "tests/native/test_GOGfxDevice.py::test_GOGfxDevice",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404010: sub esp, 0x18; mov ecx, dword ptr [0xbc2380]; mov edx, dword ptr [esp + 0x24]; push esi; push edi; lea eax, [ecx + ecx*2]; push 0x100; shl eax, 3; sub eax, ecx; lea eax, [eax + eax*2]; lea eax, [eax + eax*4]; lea ecx, [eax*4 + 0xbc1e43]; push ecx; push 0; push edx; call 0x4b8a80; mov eax, dword ptr [esp + 0x34]; mov ecx, 6; lea esi, [esp + 0x18]; mov edi, eax; add esp, 0x10; mov dword ptr [esp + 8], 0; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail copies script argument 0 (a string) into the device-name buffer at  0x00bc1e43 + profile*0x564. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "GOGfxDisp": {
+   "test_node": "tests/native/test_GOGfxDisp.py::test_GOGfxDisp",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00403950: sub esp, 0x18; push esi; mov esi, dword ptr [esp + 0x28]; push edi; push 0; push esi; call 0x4b8a20; mov edx, dword ptr [0xbc2380]; push 1; push esi; lea ecx, [edx + edx*2]; shl ecx, 3; sub ecx, edx; lea ecx, [ecx + ecx*2]; lea ecx, [ecx + ecx*4]; mov dword ptr [ecx*4 + 0xbc1e30], eax; call 0x4b8a20; mov edx, dword ptr [0xbc2380]; push 2; push esi; lea ecx, [edx + edx*2]; shl ecx, 3; sub ecx, edx; lea ecx, [ecx + ecx*2]; lea edx, [ecx + ecx*4]; mov dword ptr [edx*4 + 0xbc1e34], eax; call 0x4b8a20; mov edx, dword ptr [0xbc2380]; add esp, 0x18; lea esi, [esp + 8]; mov dword ptr [esp + 8], 0; lea ecx, [edx + edx*2]; mov dword ptr [esp + 0x10], 0; shl ecx, 3; sub ecx, edx; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0x567c74; lea ecx, [ecx + ecx*2]; lea ecx, [ecx + ecx*4]; mov dword ptr [ecx*4 + 0xbc1e38], eax; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; mov edi, eax; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads three integer script arguments and stores them as the display  width/height/depth words at 0x00bc1e30/34/38 + profile*0x564. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "GOGfxPerformance": {
+   "test_node": "tests/native/test_GOGfxPerformance.py::test_GOGfxPerformance",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004040F0: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov edx, dword ptr [0xbc2380]; add esp, 8; lea esi, [esp + 8]; mov dword ptr [esp + 8], 0; lea ecx, [edx + edx*2]; mov dword ptr [esp + 0x10], 0; shl ecx, 3; sub ecx, edx; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0x567c74; lea ecx, [ecx + ecx*2]; lea ecx, [ecx + ecx*4]; mov dword ptr [ecx*4 + 0xbc1e3c], eax; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; mov edi, eax; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores it at 0x00bc1e3c + profile*0x564. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "GOInMouInv": {
+   "test_node": "tests/native/test_GOInMouInv.py::test_GOInMouInv",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00403870: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov edx, dword ptr [0xbc2380]; add esp, 8; lea esi, [esp + 8]; mov dword ptr [esp + 8], 0; lea ecx, [edx + edx*2]; mov dword ptr [esp + 0x10], 0; shl ecx, 3; sub ecx, edx; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0x567c74; lea ecx, [ecx + ecx*2]; lea ecx, [ecx + ecx*4]; mov dword ptr [ecx*4 + 0xbc235c], eax; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; mov edi, eax; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores it at 0x00bc235c + profile*0x564. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "GOInRemap": {
+   "test_node": "tests/native/test_GOInRemap.py::test_GOInRemap",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004037C0: sub esp, 0x18; mov eax, dword ptr [0xbc2380]; push ebx; push esi; mov ebx, dword ptr [esp + 0x2c]; lea ecx, [eax + eax*2]; push edi; shl ecx, 3; sub ecx, eax; imul eax, eax, 0x73; lea ecx, [ecx + ecx*2]; push 0; push ebx; lea ecx, [ecx + ecx*4]; mov edx, dword ptr [ecx*4 + 0xbc2358]; lea esi, [ecx*4 + 0xbc2358]; lea eax, [eax + edx - 0x73]; lea eax, [eax + eax*2]; lea edi, [eax*4 + 0xbc25bc]; call 0x4b8a20; push 1; push ebx; mov dword ptr [edi], eax; call 0x4b8a20; push 2; push ebx; mov dword ptr [edi + 4], eax; call 0x4b8a20; and eax, 0x3fffffff; add esp, 0x18; mov dword ptr [edi + 8], eax; mov eax, dword ptr [esi]; inc eax; mov ecx, 6; mov dword ptr [esi], eax; mov eax, dword ptr [esp + 0x28]; lea esi, [esp + 0xc]; mov edi, eax; mov dword ptr [esp + 0xc], 0; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0; mov dword ptr [esp + 0x1c], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; pop ebx; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads the profile key count, derives the key index, stores the two byte  fields and the masked dword of the remap entry, and bumps the counter. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "GOIsBlood": {
+   "test_node": "tests/native/test_GOIsBlood.py::test_GOIsBlood",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00403DF0: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov edx, dword ptr [0xbc2380]; add esp, 8; lea esi, [esp + 8]; mov dword ptr [esp + 8], 0; lea ecx, [edx + edx*2]; mov dword ptr [esp + 0x10], 0; shl ecx, 3; sub ecx, edx; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0x567c74; lea ecx, [ecx + ecx*2]; lea ecx, [ecx + ecx*4]; mov byte ptr [ecx*4 + 0xbc1e2c], al; mov eax, dword ptr [esp + 0x24]; mov ecx, 6; mov edi, eax; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and stores it as the byte at 0x00bc1e2c +  profile*0x564. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "GOPlayer": {
+   "test_node": "tests/native/test_GOPlayer.py::test_GOPlayer",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004036B0: sub esp, 0x18; mov ecx, dword ptr [0xbc2380]; push esi; inc ecx; xor esi, esi; push edi; mov dword ptr [0xbc2380], ecx; lea eax, [ecx + ecx*2]; shl eax, 3; sub eax, ecx; lea eax, [eax + eax*2]; lea eax, [eax + eax*4]; mov dword ptr [eax*4 + 0xbc2358], esi; call 0x417090; mov edx, dword ptr [0xbc2380]; push 0x20; lea ecx, [edx + edx*2]; shl ecx, 3; sub ecx, edx; lea ecx, [ecx + ecx*2]; lea ecx, [ecx + ecx*4]; mov dword ptr [ecx*4 + 0xbc2384], eax; mov ecx, dword ptr [0xbc2380]; lea eax, [ecx + ecx*2]; shl eax, 3; sub eax, ecx; mov ecx, dword ptr [esp + 0x30]; lea eax, [eax + eax*2]; lea edx, [eax + eax*4]; lea eax, [edx*4 + 0xbc2364]; push eax; push esi; push ecx; call 0x4b8a80; mov eax, dword ptr [esp + 0x34]; mov dword ptr [esp + 0x18], esi; mov dword ptr [esp + 0x20], esi; mov dword ptr [esp + 0x24], esi; mov ecx, 6; lea esi, [esp + 0x18]; mov edi, eax; add esp, 0x10; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail bumps the profile counter, clears the new profile entry, stores the  first mission id and copies script argument 0 (the player name) into the  profile name buffer. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "GOStart": {
+   "test_node": "tests/native/test_GOStart.py::test_GOStart",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00403660: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; xor esi, esi; push edi; push esi; push eax; mov dword ptr [0xbc2380], esi; call 0x4b8a20; mov dword ptr [0xbc2384], eax; mov eax, dword ptr [esp + 0x2c]; mov dword ptr [esp + 0x10], esi; mov dword ptr [esp + 0x18], esi; mov dword ptr [esp + 0x1c], esi; mov ecx, 6; lea esi, [esp + 0x10]; mov edi, eax; add esp, 8; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail clears the profile counter at 0x00bc2380 and stores script argument 0 at  0x00bc2384. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "GameMaterial_SetActive": {
+   "test_node": "tests/native/test_GameMaterial_SetActive.py::test_GameMaterial_SetActive",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00407DE0: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov dword ptr [0x53851c], eax; mov eax, dword ptr [esp + 0x2c]; mov ecx, 6; lea esi, [esp + 0x10]; mov edi, eax; add esp, 8; mov dword ptr [esp + 8], 1; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail stores script argument 0 into the active material handle at 0x0053851c. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "Game_CutsceneDelete": {
+   "test_node": "tests/native/test_Game_CutsceneDelete.py::test_Game_CutsceneDelete",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00415AB0: mov eax, dword ptr [0x57bab0]; sub esp, 0x18; cmp dword ptr [eax], 0; je 0x415ad3; mov eax, dword ptr [eax + 8]; push eax; call 0x4015f0; mov eax, dword ptr [0x57bab0]; add esp, 4; cmp dword ptr [eax], 0; jne 0x415abd; mov eax, dword ptr [esp + 0x1c]; push esi; push edi; mov ecx, 6; lea esi, [esp + 8]; mov edi, eax; mov dword ptr [esp + 8], 1; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail walks the active cutscene task list at globalData_0057bab0 and deletes  each task until the list head is null. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "Game_SetMission": {
+   "test_node": "tests/native/test_Game_SetMission.py::test_Game_SetMission",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00415890: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov dword ptr [0x539560], eax; mov eax, dword ptr [esp + 0x2c]; mov ecx, 6; lea esi, [esp + 0x10]; mov edi, eax; add esp, 8; mov dword ptr [esp + 8], 1; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail stores script argument 0 into the current mission handle at 0x00539560. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "MenuManager_ActivatePopupScreen": {
+   "test_node": "tests/native/test_MenuManager_ActivatePopupScreen.py::test_MenuManager_ActivatePopupScreen",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00417900: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; mov ecx, dword ptr [esp + 0x30]; lea esi, [esp + 0x10]; add esp, 8; mov dword ptr [esp + 8], 1; mov dword ptr [ecx + 0x24], eax; mov eax, dword ptr [esp + 0x24]; mov dword ptr [ecx + 0x28], 0xe; mov ecx, 6; mov edi, eax; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail stores script argument 0 at menu+0x24 and the command code 0xe at  menu+0x28. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "MenuManager_PopScreen": {
+   "test_node": "tests/native/test_MenuManager_PopScreen.py::test_MenuManager_PopScreen",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00417710: mov eax, dword ptr [esp + 0xc]; sub esp, 0x18; push esi; push edi; push 0; push eax; call 0x4b8a20; mov esi, dword ptr [esp + 0x30]; add esp, 8; test eax, eax; je 0x417735; push esi; call 0x417520; add esp, 4; mov eax, dword ptr [esi + 0x27e8]; mov dword ptr [esp + 0x10], 0; dec eax; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esi + 0x27e8], eax; mov dword ptr [esp + 0x18], 0x567c74; mov ecx, dword ptr [esi + eax*4 + 0x27ec]; mov eax, 1; mov dword ptr [esi + 0x20], ecx; mov ecx, 6; mov dword ptr [esi + 0x2c], eax; mov dword ptr [esp + 8], eax; mov eax, dword ptr [esp + 0x24]; mov dword ptr [esi + 0x28], ecx; lea esi, [esp + 8]; mov edi, eax; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail pops the screen stack (depth menu+0x27e8, restoring menu+0x20 from the  stack, command field 1 at menu+0x2c); argument 0 = 0 skips the language reapply. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "MenuManager_PushScreen": {
+   "test_node": "tests/native/test_MenuManager_PushScreen.py::test_MenuManager_PushScreen",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00417690: sub esp, 0x18; push esi; mov esi, dword ptr [esp + 0x24]; mov edx, dword ptr [esp + 0x28]; push edi; mov eax, dword ptr [esi + 0x27e8]; mov ecx, dword ptr [esi + 0x20]; push 0; push edx; mov dword ptr [esi + eax*4 + 0x27ec], ecx; mov ecx, dword ptr [esi + 0x27e8]; inc ecx; mov dword ptr [esi + 0x27e8], ecx; call 0x4b8a20; mov dword ptr [esi + 0x20], eax; mov eax, dword ptr [esp + 0x2c]; mov ecx, 6; mov dword ptr [esi + 0x2c], 0; mov dword ptr [esi + 0x28], ecx; lea esi, [esp + 0x10]; mov edi, eax; add esp, 8; mov dword ptr [esp + 8], 1; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail pushes the current screen onto the stack (depth at menu+0x27e8, entries  at menu+0x27ec), stores script argument 0 at menu+0x20 and the command fields. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "MenuManager_RequestScreen": {
+   "test_node": "tests/native/test_MenuManager_RequestScreen.py::test_MenuManager_RequestScreen",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004174A0: sub esp, 0x18; push esi; push edi; mov edi, dword ptr [esp + 0x2c]; push 1; push edi; call 0x4b8a20; mov esi, dword ptr [esp + 0x30]; add esp, 8; test eax, eax; je 0x4174c5; push esi; call 0x417520; add esp, 4; push 0; push edi; call 0x4b8a20; mov dword ptr [esi + 0x20], eax; mov eax, dword ptr [esp + 0x2c]; mov ecx, 6; mov dword ptr [esi + 0x2c], 0; mov dword ptr [esi + 0x28], ecx; lea esi, [esp + 0x10]; mov edi, eax; add esp, 8; mov dword ptr [esp + 8], 1; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail stores script argument 0 at menu+0x20 and the command fields 0 and 6;  argument 1 = 0 skips the language reapply. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "MenuManager_SetEnabled": {
+   "test_node": "tests/native/test_MenuManager_SetEnabled.py::test_MenuManager_SetEnabled",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004179B0: mov eax, dword ptr [esp + 0xc]; sub esp, 0x18; push 0; push eax; call 0x4b8a20; add esp, 8; cmp eax, 1; jne 0x4179d4; mov ecx, dword ptr [esp + 0x20]; mov dword ptr [ecx + 0x28], 0x11; jmp 0x4179df; mov edx, dword ptr [esp + 0x20]; mov dword ptr [edx + 0x28], 0x10; mov eax, dword ptr [esp + 0x1c]; push esi; push edi; mov ecx, 6; lea esi, [esp + 8]; mov edi, eax; mov dword ptr [esp + 8], 1; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail stores command code 0x11 when script argument 0 is 1 and 0x10 otherwise  at menu+0x28. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "2 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "MenuManager_SetLanguage": {
+   "test_node": "tests/native/test_MenuManager_SetLanguage.py::test_MenuManager_SetLanguage",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00417810: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; mov esi, dword ptr [esp + 0x24]; push edi; push 0; push eax; mov dword ptr [esi + 0x28], 6; mov dword ptr [esi + 0x2c], 4; call 0x4b8a20; mov dword ptr [esi + 0x27e4], eax; mov eax, dword ptr [esp + 0x2c]; mov ecx, 6; lea esi, [esp + 0x10]; mov edi, eax; add esp, 8; mov dword ptr [esp + 8], 1; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0x3ff00000; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail sets the command fields at menu+0x28 (6) and menu+0x2c (4) and stores  script argument 0 at menu+0x27e4. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
+  "Script_SetWarningLevelCmd": {
+   "test_node": "tests/native/test_Script_SetWarningLevelCmd.py::test_Script_SetWarningLevelCmd",
+   "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-24",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B8C60: sub esp, 0x18; mov eax, dword ptr [esp + 0x24]; push esi; push edi; push 0; push eax; call 0x4b8a20; push eax; call 0x4b8970; mov eax, dword ptr [esp + 0x30]; mov ecx, 6; lea esi, [esp + 0x14]; mov edi, eax; add esp, 0xc; mov dword ptr [esp + 8], 0; mov dword ptr [esp + 0x10], 0; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0x567c74; rep movsd dword ptr es:[edi], dword ptr [esi]; pop edi; pop esi; add esp, 0x18; ret.",
+   "fixture_provenance": "Retail reads script argument 0 and passes it to Script_SetWarningLevel, which  stores it at 0x00a96598. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
+   "observables": [
+    "the six dwords copied to out (including the two frame words retail leaves unwritten), the written guest state, and eax (retail leaves the out pointer)"
+   ],
+   "side_effects": "eax (the out pointer), the six-word copy to out and the guest state named above",
+   "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head.",
+   "limitations": [
+    "A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.",
+    "EFLAGS are not compared by the harness; the body has no flag-dependent observable.",
+    "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
+   ],
+   "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+   "accepted": true
+  },
   "AIGraph_GetEvent": {
    "test_node": "tests/native/test_AIGraph_GetEvent.py::test_AIGraph_GetEvent_returns_the_stored_slot",
    "source_inspected": true,
