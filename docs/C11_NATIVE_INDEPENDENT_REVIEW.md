@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 832 |
-| - oracle bucket | 832 |
+| VERIFIED (total) | 836 |
+| - oracle bucket | 836 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 832 |
+| VERIFIED | 836 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10060,6 +10060,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Command types outside 2, 3 and 6 are only covered by the type 4 node, which records nothing.
 - Notes: PatrolPathCommand_GetType is an active native and runs on our side from the fixture's seeded command nodes.
 
+### `VUMeter_Init` @ `0x004712E0`
+
+- Source: `src/misc/VUMeter_Init.c`
+- Test: `tests/native/test_VUMeter_Init.py::test_VUMeter_Init`
+- Oracle provenance: US retail 0x004712E0: zeroes the five leading dwords of the meter, reads the period dword from [esp+8] and the decay dword from [esp+0xc] and stores them at +0x10 and +8.
+- Fixture provenance: Three cases pass period 4/0/0xffff and decay bit patterns 0x3F800000/0x00000000/0xBF000000 over a 0x40-byte meter pre-filled with 0xA5; the first five dwords are watched and asserted.
+- Observables compared: leading five dwords cleared, decay bits at +8, period at +0x10
+- Side effects: i, n, i, t, i, a, l, i, s, e, s,  , t, h, e,  , V, U,  , m, e, t, e, r,  , f, i, e, l, d, s
+- Test result: 3 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: The meter is a synthetic 0x40-byte block.
+- Notes: The float parameter is uint32_t decay_bits (the value is stored as dwords); gate-fail row cleared through tools/gate_fail_differential_evidence.txt.
+
+### `GunShot_SetMuzzlePos` @ `0x0047B270`
+
+- Source: `src/weapon/GunShot_SetMuzzlePos.c`
+- Test: `tests/native/test_GunShot_SetMuzzlePos.py::test_GunShot_SetMuzzlePos`
+- Oracle provenance: US retail 0x0047B270: mov eax,[esp+4] / push esi / mov esi,[esp+0xc] / push edi / lea edi,[eax+0x78] / mov ecx,6 / rep movsd / pop edi / pop esi / ret.
+- Fixture provenance: Two cases pass gunShot 0x00B00000 (target block pre-filled with 0xA5) and a 24-byte position vector with distinct dwords; the 24 bytes at gunShot+0x78 are watched and asserted.
+- Observables compared: six dwords copied from the vector to gunShot+0x78
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , m, u, z, z, l, e,  , p, o, s, i, t, i, o, n,  , i, n, t, o,  , t, h, e,  , g, u, n,  , s, h, o, t,  , o, b, j, e, c, t
+- Test result: 2 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: The vector is a synthetic 24-byte block.
+- Notes: Gate-fail row cleared through tools/gate_fail_differential_evidence.txt.
+
+### `Regex_InitClasses` @ `0x004AFF90`
+
+- Source: `src/script/Regex_InitClasses.c`
+- Test: `tests/native/test_Regex_InitClasses.py::test_Regex_InitClasses`
+- Oracle provenance: US retail 0x004AFF90: push edi / mov edi,[esp+8] / mov ecx,0x40 / mov eax,0x1010101 / rep stosd / mov eax,[esp+0xc] / pop edi / mov dword ptr [eax],1 / ret.
+- Fixture provenance: One case passes the class table 0x00B00000 pre-filled with 0xFF and the out count 0x00B01000 at 0xA5; the whole 0x100-byte table and the count are watched and asserted.
+- Observables compared: 0x40 dwords of 0x01010101 written to the table, out count becomes 1
+- Side effects: i, n, i, t, i, a, l, i, s, e, s,  , t, h, e,  , r, e, g, e, x,  , c, h, a, r, a, c, t, e, r, -, c, l, a, s, s,  , t, a, b, l, e,  , a, n, d,  , i, t, s,  , c, o, u, n, t
+- Test result: 1 dedicated case passed against the retail oracle; golden vector recorded.
+- Limitations: One table position and one out pointer only.
+- Notes: Gate-fail row cleared through tools/gate_fail_differential_evidence.txt.
+
+### `Light_GetActive` @ `0x004DAA20`
+
+- Source: `src/light/Light_GetActive.c`
+- Test: `tests/native/test_Light_GetActive.py::test_Light_GetActive`
+- Oracle provenance: US retail 0x004DAA20: mov eax,[0xb041d0] / mov ecx,[0xb03df0] / lea eax,[eax*4+0xb01a00] / mov esi,0xb04200 / mov edi,eax / rep movsd / add edx,ecx / mov [0xb041d0],edx / mov edx,[esp+8] / mov [edx],ecx / ret; eax is left pointing at the first slot copied.
+- Fixture provenance: Three cases over pending/active counts 0/0, 3/2 and 1/0 seed the count globals, the pending array 0x00B04200, a pre-filled active array at 0x00B01A00 and the out pointer 0x00B05000; counters, copied slots and eax are asserted.
+- Observables compared: pending lights copied to active + count*4, active count at 0x00B041D0 incremented, out count written, eax = first copied slot address
+- Side effects: a, p, p, e, n, d, s,  , p, e, n, d, i, n, g,  , l, i, g, h, t, s,  , t, o,  , t, h, e,  , a, c, t, i, v, e,  , l, i, s, t,  , a, n, d,  , b, u, m, p, s,  , t, h, e,  , a, c, t, i, v, e,  , c, o, u, n, t
+- Test result: 3 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: The pending array is seeded with dummy dwords; no real Light objects are involved.
+- Notes: The decompiled body returned a literal 0; retail leaves eax from `lea eax,[eax*4+0xb01a00]`, so the body now returns that base address. Gate-fail row cleared through tools/gate_fail_differential_evidence.txt.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10162,7 +10210,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2235 retail-evidenced functions; only the entries
+1. Manually inspect the 2239 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

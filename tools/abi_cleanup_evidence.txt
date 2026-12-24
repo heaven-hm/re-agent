@@ -794,4 +794,7 @@ SlideBar_SetRange	0x00420240	cdecl	c3 at 0x00420284 -- `ret` with no immediate, 
 GlobalLightKeyframe_Delete	0x00528400	cdecl	c3 at 0x00528411 -- `ret` with no immediate, caller pops the arguments
 TransparencyList_Start	0x00532100	cdecl	c3 at 0x00532137 -- `ret` with no immediate, caller pops the arguments
 TextureModifier_Collect	0x00505F20	cdecl	c3 at 0x00505F58 -- `ret` with no immediate, caller pops the arguments
-
+Regex_InitClasses	0x004AFF90	cdecl	c3 at 0x004AFFAC -- `ret` with no immediate, cdecl (void Regex_InitClasses(char * text, int * intPtr))
+GunShot_SetMuzzlePos	0x0047B270	cdecl	c3 at 0x0047B286 -- `ret` with no immediate, cdecl (void GunShot_SetMuzzlePos(GunShot * gunShot, Vec3d * vec3D))
+Light_GetActive	0x004DAA20	cdecl	c3 at 0x004DAA59 -- `ret` with no immediate, cdecl (uint32_t Light_GetActive(int32_t * count))
+VUMeter_Init	0x004712E0	cdecl	c3 at 0x00471304 -- `ret` with no immediate, cdecl (void VUMeter_Init(VUMeter * vuMeter, int intValue, uint32_t decay_bits))
