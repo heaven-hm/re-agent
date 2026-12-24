@@ -4823,6 +4823,26 @@
    "accepted": true,
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
+  },
+  "StatusScreen_GetActionSprites": {
+   "test_node": "tests/native/test_StatusScreen_GetActionSprites.py::test_StatusScreen_GetActionSprites_returns_the_table_address",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004871B0: 004871B0: b84c8a5c00 mov eax, 0x5c8a4c | 004871B5: c3 ret.",
+   "fixture_provenance": "tests/native/test_StatusScreen_GetActionSprites.py seeds the first dword of the table at 0x005C8A4C with 0x11223344, watches the four bytes, and compares eax and the watched table against the oracle; the test asserts eax is the table address and the table is untouched.",
+   "observables": [
+    "eax (the table address 0x005C8A4C) against retail",
+    "the watched 4-byte table entry after the call, byte for byte against retail"
+   ],
+   "side_effects": "None: the function reads no state and writes nothing.",
+   "test_result": "One dedicated differential case passes against the retail oracle (h.check IDENTICAL); golden vector recorded for the same case.",
+   "limitations": [
+    "The function is a constant-address return, so the whole body is one instruction plus the ret; there is no branch or second path to sweep."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24): the manual entry names the lane that read the retail bytes and the body, not an AGENTS.md section 11 independent review.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
   }
  }
 }

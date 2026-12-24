@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 213,
+  "VERIFIED": 214,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 213,
-  "VERIFIED_oracle_bucket": 213,
+  "VERIFIED_total": 214,
+  "VERIFIED_oracle_bucket": 214,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 1869
+  "total_records": 1870
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -204145,6 +204145,127 @@
      "The sweep covers a one-hop and a two-hop chain ending at a null link; a cyclic tree is not compared."
     ],
     "notes": "Narrow signed word read `movsx eax, word [esp+8]` recorded in tools/narrow_param_verified.txt.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "StatusScreen_GetActionSprites",
+   "address": "0x004871B0",
+   "module": "menu",
+   "source": "src/menu/StatusScreen_GetActionSprites.c",
+   "signature": "const char ** StatusScreen_GetActionSprites(void)",
+   "return_type": "const char **",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_StatusScreen_GetActionSprites.py::test_StatusScreen_GetActionSprites_returns_the_table_address",
+    "tests/test_us_catalog_guest_parity.py::test_status_screen_get_action_sprites_guest_parity"
+   ],
+   "test_files": [
+    "tests/native/test_StatusScreen_GetActionSprites.py",
+    "tests/test_us_catalog_guest_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_StatusScreen_GetActionSprites.py::test_StatusScreen_GetActionSprites_returns_the_table_address": "handwritten",
+    "tests/test_us_catalog_guest_parity.py::test_status_screen_get_action_sprites_guest_parity": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_StatusScreen_GetActionSprites.py"
+    ],
+    "watch": [
+     "tests/native/test_StatusScreen_GetActionSprites.py"
+    ],
+    "direct_check": [
+     "tests/native/test_StatusScreen_GetActionSprites.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_StatusScreen_GetActionSprites.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004871B0: StatusScreen_GetActionSprites"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/StatusScreen_GetActionSprites.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 2 files (2 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "af12cf711",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_StatusScreen_GetActionSprites.py::test_StatusScreen_GetActionSprites_returns_the_table_address",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004871B0: 004871B0: b84c8a5c00 mov eax, 0x5c8a4c | 004871B5: c3 ret.",
+    "fixture_provenance": "tests/native/test_StatusScreen_GetActionSprites.py seeds the first dword of the table at 0x005C8A4C with 0x11223344, watches the four bytes, and compares eax and the watched table against the oracle; the test asserts eax is the table address and the table is untouched.",
+    "observables": [
+     "eax (the table address 0x005C8A4C) against retail",
+     "the watched 4-byte table entry after the call, byte for byte against retail"
+    ],
+    "side_effects": "None: the function reads no state and writes nothing.",
+    "test_result": "One dedicated differential case passes against the retail oracle (h.check IDENTICAL); golden vector recorded for the same case.",
+    "limitations": [
+     "The function is a constant-address return, so the whole body is one instruction plus the ret; there is no branch or second path to sweep."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24): the manual entry names the lane that read the retail bytes and the body, not an AGENTS.md section 11 independent review.",
     "accepted": true
    },
    "status": "VERIFIED"
