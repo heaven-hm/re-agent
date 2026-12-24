@@ -17,14 +17,15 @@
 
 void AIFireAtNode_Start(HumanAI * humanAI, AIAction * aiAction)
 {
-  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(humanAI));
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(aiAction));
+  rt_native_method_enter(0x0048ECA0u, "AIFireAtNode_Start", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiAction)));
+  uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((aiAction)))));
   int32_t intValue1;
 
-  intValue1 = *(int32_t *)(valueA + 0x28);
-  *(CodePointer **)(valueA + 0x18) = AIFireAtNode_Update;
-  *(uint8_t *)(intValue1 + 0x19) = 0;
-  *(uint32_t *)(intValue1 + 0x14) = 0xffffffff;
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28))));
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x18)))) = igi_guest_function("AIFireAtNode_Update");
+  *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x19)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x14)))) = 0xffffffff;
   return;
 
 }

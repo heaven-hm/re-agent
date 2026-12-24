@@ -17,9 +17,12 @@
 
 void Display_RunCallbacks(DisplayCallback * displayCallback)
 {
-  uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(displayCallback));
-  for (; list != (uint32_t *)0x0; list = (uint32_t *)*list) {
-    (*(CodePointer *)list[1])();
+  rt_native_method_enter(0x00491CA0u, "Display_RunCallbacks", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(displayCallback)));
+  uint32_t node = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((displayCallback)))));
+  /* retail walks the list: `call dword ptr [esi + 4]` with no arguments, then `esi = [esi]` */
+  for (; node != 0u; node = *(uint32_t *)igi_ptr((uintptr_t)(node))) {
+    GuestCodePointer callback = igi_guest_code_pointer(node + 4u);
+    (void)igi_call_guest(callback, 0u, NULL);
   }
   return;
 
