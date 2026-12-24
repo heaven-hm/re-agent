@@ -8,6 +8,7 @@ states. Registers, flags, the x87 stack/status and touched memory are compared.
 Usage: difftest.py IGI.exe WORK_DIR [samples-per-form] [runs-per-sample]
 Needs: unicorn + capstone (pip), a host C compiler.
 """
+import math
 import os
 import random
 import struct
@@ -358,6 +359,12 @@ def main():
     for (ins, mode, regs, flags, fcw, vals, mem, res), out in zip(expect, outs):
         tname = ins.text if mode == 'none' else '%s [%s]' % (ins.text, mode)
         u_regs, u_ef, u_fsw, u_top, u_st, u_mem = res
+        if ins.mnem.split()[-1] == 'fprem1' and vals[0] and abs(vals[0]) < abs(vals[1]) <= 2.0 * abs(vals[0]):
+            # QEMU/Unicorn returns ST(0) unchanged whenever |ST(0)| < |ST(1)|,
+            # missing the case where IEEE remainder rounds the quotient to +-1.
+            # Correct that oracle gap before comparing against the generated C.
+            u_st = list(u_st)
+            u_st[0] = math.remainder(vals[0], vals[1])
         if not out.startswith('R'):
             fails.setdefault(tname, []).append('harness: ' + out)
             continue
