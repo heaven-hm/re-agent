@@ -21,23 +21,23 @@
         {
           "index": 0,
           "original": "list",
-          "type": "int32_t *",
-          "name": "list_ptr"
+          "type": "int32_t",
+          "name": "list_address"
         },
         {
           "index": 1,
           "original": "node",
-          "type": "int32_t *",
-          "name": "node_ptr"
+          "type": "int32_t",
+          "name": "node_address"
         },
         {
           "index": 2,
-          "original": "intValue1",
-          "type": "int32_t",
-          "name": "first_node"
+          "original": "head",
+          "type": "uint32_t",
+          "name": "head"
         }
       ],
-      "body_digest": "c8cd194819ce69abb90bc6373a157b96d4568b5dbd92c329c60237690cb7d385"
+      "body_digest": "52ca9579b33767549f2bb756fa54f6fe70266a31fb5af52d8c48f0affad17994"
     },
     "List_AddTail": {
       "address": "004AF8F0",
@@ -65,11 +65,17 @@
         {
           "index": 1,
           "original": "node",
-          "type": "int32_t *",
-          "name": "node_ptr"
+          "type": "int32_t",
+          "name": "node_address"
+        },
+        {
+          "index": 2,
+          "original": "previous_tail",
+          "type": "uint32_t",
+          "name": "previous_tail"
         }
       ],
-      "body_digest": "56c9431cad9bfc7f3f7328b5a8dea63757b871052ceb6601b29fe85f816bac55"
+      "body_digest": "420942a3210f8f1b0811b204ceedabf796db8d32a15b9660a727185f45ce5331"
     },
     "List_Count": {
       "address": "004AF9B0",
@@ -128,36 +134,30 @@
       "locals": [
         {
           "index": 0,
-          "original": "list",
-          "type": "uint32_t *",
-          "name": "list_ptr"
+          "original": "list_address",
+          "type": "int32_t",
+          "name": "list_address"
         },
         {
           "index": 1,
-          "original": "num",
+          "original": "wanted_index",
           "type": "int32_t",
-          "name": "target_index"
+          "name": "wanted_index"
         },
         {
           "index": 2,
-          "original": "uintPtr1",
-          "type": "uint32_t *",
-          "name": "previous_node"
-        },
-        {
-          "index": 3,
-          "original": "uintPtr2",
-          "type": "uint32_t *",
+          "original": "current_node",
+          "type": "uint32_t",
           "name": "current_node"
         },
         {
-          "index": 4,
-          "original": "intValue3",
-          "type": "int32_t",
-          "name": "current_index"
+          "index": 3,
+          "original": "next_node",
+          "type": "uint32_t",
+          "name": "next_node"
         }
       ],
-      "body_digest": "244af35c27fe9b5344ee40c33a36e0cd646ba5a27e50353b0a4e8954d7938ad6"
+      "body_digest": "ae78e8a83e25e78ada2b00cb5378af7b5cb7c8a1e1539aca587115201e0d2638"
     },
     "List_InsertBefore": {
       "address": "004AF990",
@@ -185,11 +185,17 @@
         {
           "index": 1,
           "original": "node",
-          "type": "int32_t *",
-          "name": "node_ptr"
+          "type": "int32_t",
+          "name": "node_address"
+        },
+        {
+          "index": 2,
+          "original": "previous",
+          "type": "uint32_t",
+          "name": "previous"
         }
       ],
-      "body_digest": "447e2fbbe94f7bd5377342925e0199eed0461257422a9b94f8a8ff542a66a958"
+      "body_digest": "23c451d3f2282f513b9b28c661da651d55c4b7d5d3007646461cd172992b6810"
     },
     "List_RemHead": {
       "address": "004AF930",
@@ -205,23 +211,17 @@
         {
           "index": 0,
           "original": "list",
-          "type": "int32_t *",
-          "name": "list_ptr"
+          "type": "int32_t",
+          "name": "list_address"
         },
         {
           "index": 1,
-          "original": "ptrVal1",
-          "type": "int32_t *",
+          "original": "first_node",
+          "type": "uint32_t",
           "name": "first_node"
-        },
-        {
-          "index": 2,
-          "original": "intValue2",
-          "type": "int32_t",
-          "name": "next_node"
         }
       ],
-      "body_digest": "3a1031cf675be8041798b4af52eba40b36dc81f95477bb4f866bdfdbe0e72268"
+      "body_digest": "e4b5629cd3cef7f2c126916d6f420a709a61a6e2d3cb6b3dcfa01ed9d49ad5d1"
     },
     "List_Remove": {
       "address": "004AF960",

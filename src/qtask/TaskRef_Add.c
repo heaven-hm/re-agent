@@ -17,14 +17,18 @@
 
 Task ** TaskRef_Add(Task * task2)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
-  int32_t * ptrVal1;
-
-  ptrVal1 = (int32_t *)(*(int32_t *)(globalData_00567c3c + globalData_00567c40 * 4) * globalData_00567c48 + globalData_00567c38);
-  *(int32_t *)igi_ptr((uintptr_t)(globalData_00567c4c + (intptr_t)ptrVal1)) = globalData_00567c40;
-  globalData_00567c40 = globalData_00567c40 + 1;
-  *ptrVal1 = task;
-  *(int32_t *)(task + 0x18) = *(int32_t *)(task + 0x18) + 1;
-  return (Task **)igi_guest_ptr((uint32_t)(0));
-
+  rt_native_method_enter(0x00401AE0u, "TaskRef_Add", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
+  uint32_t index = *((uint32_t *)igi_ptr((uintptr_t)(0x00567C40)));
+  uint32_t address_table = *((uint32_t *)igi_ptr((uintptr_t)(0x00567C3C)));
+  uint32_t base = *((uint32_t *)igi_ptr((uintptr_t)(0x00567C38)));
+  uint32_t stride = *((uint32_t *)igi_ptr((uintptr_t)(0x00567C48)));
+  uint32_t index_table = *((uint32_t *)igi_ptr((uintptr_t)(0x00567C4C)));
+  uint32_t slot = *((uint32_t *)igi_ptr((uintptr_t)(address_table + index * 4))) * stride + base;
+  *((uint32_t *)igi_ptr((uintptr_t)(index_table + slot))) = index;
+  *((uint32_t *)igi_ptr((uintptr_t)(0x00567C40))) = index + 1;
+  *((uint32_t *)igi_ptr((uintptr_t)(slot))) = (uint32_t)task;
+  *((uint32_t *)igi_ptr((uintptr_t)(task + 0x18))) =
+      *((uint32_t *)igi_ptr((uintptr_t)(task + 0x18))) + 1;
+  return ((Task **)igi_ptr((uintptr_t)(igi_guest_ptr(slot))));
 }

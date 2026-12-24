@@ -17,19 +17,18 @@
 
 void Offscreen_Clear(void)
 {
-  uint32_t dword_count;
-  int32_t residual_bytes;
-  uint32_t * write_cursor;
-
-  write_cursor = globalData_00bcaaa8;
-  for (dword_count = globalData_00bcaaa4 * globalData_00bcaaa0 & 0x3fffffff; dword_count != 0; dword_count = dword_count - 1) {
-    *write_cursor = 0;
-    write_cursor = write_cursor + 1;
-  }
-  for (residual_bytes = 0; residual_bytes != 0; residual_bytes = residual_bytes + -1) {
-    *((uint8_t *)igi_ptr((uintptr_t)(write_cursor))) = 0;
-    write_cursor = (uint32_t *)((int32_t)write_cursor + 1);
+  rt_native_method_enter(0x00498260u, "Offscreen_Clear", 0u);
+  int32_t row_address = (int32_t)0x00BCAAA4;
+  int32_t column_address = (int32_t)0x00BCAAA0;
+  int32_t buffer_address = (int32_t)0x00BCAAA8;
+  uint32_t row_count = *((uint32_t *)igi_ptr((uintptr_t)(row_address)));
+  uint32_t column_count = *((uint32_t *)igi_ptr((uintptr_t)(column_address)));
+  uint32_t dword_count = row_count * column_count;
+  uint32_t write_address = *((uint32_t *)igi_ptr((uintptr_t)(buffer_address)));
+  while (dword_count != 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)(write_address))) = 0;
+    write_address += 4;
+    dword_count -= 1;
   }
   return;
-
 }
