@@ -640,3 +640,4 @@ PhysicsObjType_GetSize	0x004EE1B0	cdecl	c3 at 0x004EE1F4 -- `ret` with no immedi
 StationaryGun_Clamp	0x004748B0	cdecl	c3 at 0x0047493e -- `ret` with no immediate, cdecl
 Offscreen_ClipWindow	0x00498140	cdecl	c3 at 0x0049822B -- `ret` with no immediate, cdecl
 Resource_CompareTime	0x004B6490	cdecl	c3 at 0x004B64A2 -- `ret` with no immediate, cdecl (int Resource_CompareTime(const int * intPtr, const int * intPtr2)); the callee File_CompareTime is called and returns
+File_CompareTime	0x005098F0	cdecl	c3 at 0x00509900 -- `ret` with no immediate, cdecl (LONG File_CompareTime(const FILETIME * filetime, const FILETIME * filetime2))
