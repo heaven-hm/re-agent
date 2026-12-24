@@ -1,0 +1,172 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Device_Register_marks_the_initialised_device_present-0",
+   "expected": {
+    "eax": 17,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9713416,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 9715796,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bba69a719006034e332627f9a5bc04e308bcbd2b857446c61c889751c6e665e5",
+   "inputs": {
+    "args": [
+     268,
+     5171552
+    ],
+    "mem": [
+     {
+      "addr": 9713416,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 9715796,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Device_Register:0",
+    "test_node": "tests/native/test_Device_Register.py::test_Device_Register_marks_the_initialised_device_present"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Device_Register_marks_a_second_device_index-1",
+   "expected": {
+    "eax": 25,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9713416,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 9716916,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "71fbbdee9c065d79c7f38c2aa9798d4d3ef124148caca46fd1ab53e8f0665265",
+   "inputs": {
+    "args": [
+     527,
+     5171552
+    ],
+    "mem": [
+     {
+      "addr": 9713416,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 9716916,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Device_Register:1",
+    "test_node": "tests/native/test_Device_Register.py::test_Device_Register_marks_a_second_device_index"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Device_Register_skips_a_zero_index-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9713416,
+      "bytes": "a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "17132c28c37f196dd8f8f08d63a6b72d7e09174cd6f5399b718bacc2dea0ce68",
+   "inputs": {
+    "args": [
+     0,
+     5171552
+    ],
+    "mem": [
+     {
+      "addr": 9713416,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Device_Register:2",
+    "test_node": "tests/native/test_Device_Register.py::test_Device_Register_skips_a_zero_index"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "507c0f262c157313d8347a32969434cdc2164a5c8a90a593ce82a9deadc8a5d0",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:01Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4922256,
+  "arg_is_ptr": [],
+  "module": "device",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/device/Device_Register.c",
+  "symbol": "Device_Register"
+ }
+}

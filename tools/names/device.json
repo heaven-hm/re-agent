@@ -60,26 +60,32 @@
       "parameters": [
         {
           "index": 0,
-          "original": "param1",
+          "original": "device_type",
           "type": "uint32_t",
           "name": "device_type"
         },
         {
           "index": 1,
-          "original": "param2",
-          "type": "CodePointer *",
+          "original": "register_callback",
+          "type": "GuestCodePointer",
           "name": "register_callback"
         }
       ],
       "locals": [
         {
           "index": 0,
-          "original": "intValue1",
-          "type": "int32_t",
+          "original": "arguments",
+          "type": "uint32_t",
+          "name": "arguments"
+        },
+        {
+          "index": 1,
+          "original": "device_index",
+          "type": "uint32_t",
           "name": "device_index"
         }
       ],
-      "body_digest": "773ab13134f64c24006632f4a600d112cea3f48ef1b0987db775c0fd21019165"
+      "body_digest": "bbf9b5f29ac9648d3b7ac8d816d199b51bca25ef4dddbda1385b0ce0d9f4d7a0"
     },
     "Device_SetClose": {
       "address": "004B1C40",

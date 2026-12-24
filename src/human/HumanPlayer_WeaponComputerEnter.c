@@ -17,17 +17,21 @@
 
 void HumanPlayer_WeaponComputerEnter(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
-  CodePointer * charPtr1;
+  rt_native_method_enter(0x0040FDA0u, "HumanPlayer_WeaponComputerEnter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayerStateMachine)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)));
+  uint32_t stateMachine = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayerStateMachine)))));
+  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayer)))));
+  uint32_t inner = human + 0x2ECu;
 
-  *(uint32_t *)(human + 0x2f8) = *(uint32_t *)(human + 0x2fc);
-  *(uint32_t *)(human + 0x2fc) = 0x2d;
-  charPtr1 = *(CodePointer **)(*(int32_t *)(human + 0x2f0) + 0xb4);
-  *(CodePointer **)(human + 0x300) = charPtr1;
-  (*charPtr1)(human + 0x2ec,human);
-  *(uint8_t *)(human + 0x4d0) = 0;
-  *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponComputerRun;
+  *(uint32_t *)igi_ptr((uintptr_t)(inner + 0xCu)) =
+      *(uint32_t *)igi_ptr((uintptr_t)(human + 0x2FCu));
+  *(uint32_t *)igi_ptr((uintptr_t)(inner + 0x10u)) = 0x2Du;
+  uint32_t owner = *(uint32_t *)igi_ptr((uintptr_t)(human + 0x2F0u));
+  GuestCodePointer handler = igi_guest_code_pointer(owner + 0xB4u);
+  *(uint32_t *)igi_ptr((uintptr_t)(inner + 0x14u)) = (uint32_t)handler;
+  uint32_t arguments[2] = { inner, human };
+  (void)igi_call_guest(handler, 2u, arguments);
+  *(uint8_t *)igi_ptr((uintptr_t)(human + 0x4D0u)) = 0u;
+  *(uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x14u)) =
+      igi_guest_function("HumanPlayer_WeaponComputerRun");
   return;
-
 }

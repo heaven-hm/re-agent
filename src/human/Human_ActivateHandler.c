@@ -17,17 +17,19 @@
 
 void Human_ActivateHandler(Human * human2, void * dataPtr)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t event0;
-  uint32_t type;
+  rt_native_method_enter(0x00460950u, "Human_ActivateHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
+  uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
 
-  if (*(char *)(human + 0xcf6) == '\0') {
-    *(uint8_t *)(human + 0xcf6) = 1;
-    event0 = World_GetEvent0();
-    type = BoneDynCubeObj_GetType();
-    (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (type & 0xffff)])(human,arg);
+  if (*(char *)igi_ptr((uintptr_t)(human + 0xCF6u)) == '\0') {
+    *(uint8_t *)igi_ptr((uintptr_t)(human + 0xCF6u)) = 1u;
+    uint32_t event0 = (uint32_t)World_GetEvent0();
+    uint32_t type = (uint32_t)BoneDynCubeObj_GetType();
+    uint32_t slotAddress = 0x00A96AE0u +
+        ((event0 & 0xFFu) * 0x180u + (type & 0xFFFFu)) * 4u;
+    GuestCodePointer handler = igi_guest_code_pointer(slotAddress);
+    uint32_t arguments[2] = { human, argument };
+    (void)igi_call_guest(handler, 2u, arguments);
   }
   return;
-
 }

@@ -17,14 +17,14 @@
 
 void PlaceExplosiveTBA_Create(PlaceExplosive * placeExplosive, void * dataPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(placeExplosive));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t type;
-
-  type = GenericTBA_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(task,arg);
-  *(uint32_t *)(task + 0x2a8) = 0x3f400000;
-  *(uint32_t *)(task + 0x2ac) = 0xffffffff;
+  rt_native_method_enter(0x004389A0u, "PlaceExplosiveTBA_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(placeExplosive)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((placeExplosive)))));
+  uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t type = (uint32_t)GenericTBA_GetType();
+  GuestCodePointer handler = igi_guest_code_pointer(0x00A96AE0u + (type & 0xFFFFu) * 4u);
+  uint32_t arguments[2] = { task, argument };
+  (void)igi_call_guest(handler, 2u, arguments);
+  *(uint32_t *)igi_ptr((uintptr_t)(task + 0x2A8u)) = 0x3F400000u;
+  *(uint32_t *)igi_ptr((uintptr_t)(task + 0x2ACu)) = 0xFFFFFFFFu;
   return;
-
 }

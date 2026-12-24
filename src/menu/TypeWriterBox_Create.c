@@ -17,21 +17,21 @@
 
 void TypeWriterBox_Create(TypeWriterBox * typeWriterBox, void * dataPtr)
 {
-  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(typeWriterBox));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t type;
-
-  type = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(typewriter,arg);
-  *(uint32_t *)(typewriter + 0x28) = 100;
-  *(uint32_t *)(typewriter + 0x2c) = 100;
-  *(uint32_t *)(typewriter + 0x3c) = 1;
-  *(uint32_t *)(typewriter + 0x40) = 1;
-  *(uint32_t *)(typewriter + 0x78) = 0;
-  *(uint32_t *)(typewriter + 0x7c) = 0;
-  *(uint32_t *)(typewriter + 0x80) = 0;
-  *(uint32_t *)(typewriter + 0x84) = 0;
-  *(uint32_t *)(typewriter + 0x54) = 0;
+  rt_native_method_enter(0x0041A370u, "TypeWriterBox_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(typeWriterBox)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t typewriter = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((typeWriterBox)))));
+  uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t type = (uint32_t)MenuWindow_GetType();
+  GuestCodePointer handler = igi_guest_code_pointer(0x00A96AE0u + (type & 0xFFFFu) * 4u);
+  uint32_t arguments[2] = { typewriter, argument };
+  (void)igi_call_guest(handler, 2u, arguments);
+  *(uint32_t *)igi_ptr((uintptr_t)(typewriter + 0x28u)) = 100u;
+  *(uint32_t *)igi_ptr((uintptr_t)(typewriter + 0x2Cu)) = 100u;
+  *(uint32_t *)igi_ptr((uintptr_t)(typewriter + 0x3Cu)) = 1u;
+  *(uint32_t *)igi_ptr((uintptr_t)(typewriter + 0x40u)) = 1u;
+  *(uint32_t *)igi_ptr((uintptr_t)(typewriter + 0x78u)) = 0u;
+  *(uint32_t *)igi_ptr((uintptr_t)(typewriter + 0x7Cu)) = 0u;
+  *(uint32_t *)igi_ptr((uintptr_t)(typewriter + 0x80u)) = 0u;
+  *(uint32_t *)igi_ptr((uintptr_t)(typewriter + 0x84u)) = 0u;
+  *(uint32_t *)igi_ptr((uintptr_t)(typewriter + 0x54u)) = 0u;
   return;
-
 }

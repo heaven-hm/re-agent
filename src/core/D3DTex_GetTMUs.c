@@ -17,9 +17,10 @@
 
 void D3DTex_GetTMUs(int * intPtr)
 {
+  rt_native_method_enter(0x0050BB80u, "D3DTex_GetTMUs", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
-  if (igi_subpiece16((const void *)&(globalData_00bcacb8), 2) < (uint16_t)globalData_00bcacb8) {
-    *out = (uint32_t)igi_subpiece16((const void *)&(globalData_00bcacb8), 2);
+  if (*(((uint16_t *)igi_ptr((uintptr_t)((g_mem + 0x00BCACBAu))))) < (uint16_t)globalData_00bcacb8) {
+    *out = (uint32_t)*(((uint16_t *)igi_ptr((uintptr_t)((g_mem + 0x00BCACBAu)))));
     return;
   }
   *out = globalData_00bcacb8 & 0xffff;

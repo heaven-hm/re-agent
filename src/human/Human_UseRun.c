@@ -17,17 +17,19 @@
 
 void Human_UseRun(HumanSM * humanStateMachine, Human * human2)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanStateMachine));
-  uint32_t human = (uint32_t)igi_guest_addr((const void *)(human2));
-  CodePointer * charPtr1;
+  rt_native_method_enter(0x0045CA80u, "Human_UseRun", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanStateMachine)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
+  uint32_t stateMachine = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanStateMachine)))));
+  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
 
-  if ((*(uint8_t *)(stateMachine + 8) & 1) != 0) {
-    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
-    *(uint32_t *)(stateMachine + 0x10) = 0;
-    charPtr1 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
-    *(CodePointer **)(stateMachine + 0x14) = charPtr1;
-    (*charPtr1)(stateMachine,human);
+  if ((*(uint8_t *)igi_ptr((uintptr_t)(stateMachine + 8u)) & 1u) != 0u) {
+    *(uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0xCu)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10u));
+    *(uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10u)) = 0u;
+    uint32_t table = *(uint32_t *)igi_ptr((uintptr_t)(stateMachine + 4u));
+    GuestCodePointer handler = igi_guest_code_pointer(table);
+    *(uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x14u)) = (uint32_t)handler;
+    uint32_t arguments[2] = { stateMachine, human };
+    (void)igi_call_guest(handler, 2u, arguments);
   }
   return;
-
 }

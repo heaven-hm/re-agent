@@ -1,0 +1,219 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Light_Pop_equal_pops_the_stack_pointer-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11550192,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 11550608,
+      "bytes": "04000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4530a5f4602ce9110fd43f1a4860061d871ee8618aa93ddab5a1a43b1e1f38b3",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 11550192,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 11550608,
+      "bytes": "05000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Light_Pop:0",
+    "test_node": "tests/native/test_Light_Pop.py::test_Light_Pop_equal_pops_the_stack_pointer"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Light_Pop_unequal_leaves_the_stack_pointer-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11550192,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 11550608,
+      "bytes": "02000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a003d68bb6620de308a42ea04dd1fb8f68d894a0ddae71418445b48db23fb7f1",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 11550192,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 11550608,
+      "bytes": "03000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Light_Pop:1",
+    "test_node": "tests/native/test_Light_Pop.py::test_Light_Pop_unequal_leaves_the_stack_pointer"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Light_Pop_zero_wraps_32_bits-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11550192,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 11550608,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e5474f6a0831592489edbbb0d5cd4da517841da6ae74425b6643683bb4fa2e3b",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 11550192,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11550608,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Light_Pop:2",
+    "test_node": "tests/native/test_Light_Pop.py::test_Light_Pop_zero_wraps_32_bits"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Light_Pop_high_bit-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11550192,
+      "bytes": "01000080"
+     },
+     {
+      "addr": 11550608,
+      "bytes": "ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1d3820a0735c95638d884c881a820767cab6d3aa1c2f0433c2bbdf04d78c3161",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 11550192,
+      "bytes": "01000080"
+     },
+     {
+      "addr": 11550608,
+      "bytes": "00000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Light_Pop:3",
+    "test_node": "tests/native/test_Light_Pop.py::test_Light_Pop_high_bit"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "8656a27780619ecd166b6c69b3e5834fba717aa51aa167ba313ea3cab18f9ceb",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:23:20Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "baff8d3f83e6a0f21eeec15c68f5ece90bfab350fb028946b25e0b34a9ee689a",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@6fc8efe21"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5089792,
+  "arg_is_ptr": [],
+  "module": "light",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Light_Pop(void)",
+  "source": "src/light/Light_Pop.c",
+  "symbol": "Light_Pop"
+ }
+}
