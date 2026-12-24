@@ -1,0 +1,16 @@
+{
+  "total_source_files": 5724,
+  "parsed_source_files": 5722,
+  "source_files_with_verified_binary_address": 5722,
+  "eligible_source_functions": 2232,
+  "active_native_functions": 2104,
+  "registered_native_hooks": 2104,
+  "catalog_only_functions": 3620,
+  "rejected_source_files": 3620,
+  "generated_trampolines": 214,
+  "runtime_invoked_functions": null,
+  "notes": [
+    "Source-file counts are not gameplay coverage.",
+    "runtime_invoked_functions is null at build time; see runtime report."
+  ]
+}
