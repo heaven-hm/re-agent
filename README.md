@@ -115,14 +115,14 @@ Decompilers and disassemblers used while recovering and checking `IGI.EXE`:
 
 | Independent review | Records | Share of active |
 | :----------------- | ------: | --------------: |
-| VERIFIED | **402** | 20.0% |
+| VERIFIED | **424** | 21.1% |
 | ENTRY_POINT_BLOCKED | **1** | 0.0% |
 | INSUFFICIENT_EVIDENCE | **1,402** | 69.9% |
 | BLOCKED | **0** | 0.0% |
 | REVIEW_FAILED | **0** | 0.0% |
 | NOT_REVIEWED | **0** | 0.0% |
 
-*Counts read from the dispatch totals re-measured at `0a1634eeb` and the review ledger's records; commit `150ec27e8`, 2026-12-24. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
+*Counts read from the dispatch totals re-measured at `0a1634eeb` and the review ledger's records; commit `a12850612`, 2026-12-24. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
 
 <!-- status-table:end -->
 

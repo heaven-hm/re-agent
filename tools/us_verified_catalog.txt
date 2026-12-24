@@ -76,6 +76,8 @@
 0x00452B80 NodeGrid_Stamp src/nodegrid/NodeGrid_Stamp.c
 0x004512A0 AITarget_Remove src/ai/AITarget_Remove.c
 0x004871B0 StatusScreen_GetActionSprites src/menu/StatusScreen_GetActionSprites.c
+0x00401900 TaskType_New src/qtask/TaskType_New.c
+0x004014B0 TaskType_UpdateMasks src/qtask/TaskType_UpdateMasks.c
 0x005096A0 AIGraph_GetEvent src/ai/AIGraph_GetEvent.c
 0x00467D90 ComputerObject_GetEvent0 src/menu/ComputerObject_GetEvent0.c
 0x00467DB0 ComputerObject_GetEvent1 src/menu/ComputerObject_GetEvent1.c

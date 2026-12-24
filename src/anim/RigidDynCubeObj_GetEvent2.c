@@ -17,5 +17,6 @@
 
 uint8_t RigidDynCubeObj_GetEvent2(void)
 {
-  return igi_subpiece8((const void *)&(globalData_00547f3c), 2);
+  rt_native_method_enter(0x004C56F0u, "RigidDynCubeObj_GetEvent2", 0u);
+  return *(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x00547F3Eu)))));
 }

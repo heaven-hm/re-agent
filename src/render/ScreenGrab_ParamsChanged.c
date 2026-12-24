@@ -17,29 +17,30 @@
 
 void ScreenGrab_ParamsChanged(ScreenGrab * screenGrab)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(screenGrab));
+  rt_native_method_enter(0x004EE600u, "ScreenGrab_ParamsChanged", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(screenGrab)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((screenGrab)))));
   char * alloc;
 
-  if (*(int32_t *)(group + 0x20) == 0) {
-    alloc = (char *)Mem_Alloc(0xb,4);
-    *(char **)(group + 0x20) = alloc;
-    *(uint32_t *)alloc = igi_subpiece32((const void *)&(string_LOCAL_grab_0054dccc), 0);
-    *(uint32_t *)(alloc + 4) = igi_subpiece32((const void *)&(string_LOCAL_grab_0054dccc), 4);
-    *(uint16_t *)(alloc + 8) = igi_subpiece16((const void *)&(string_LOCAL_grab_0054dccc), 8);
+  if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x20)))) == 0) {
+    alloc = ((char *)igi_ptr((uintptr_t)(Mem_Alloc(0xb,4))));
+    *(uint32_t *)igi_ptr((uintptr_t)(group + 0x20)) = igi_guest_addr(alloc);
+    *((uint32_t *)igi_ptr((uintptr_t)(alloc))) = *(((uint32_t *)igi_ptr((uintptr_t)((g_mem + 0x0054DCCCu)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((alloc + 4)))) = *(((uint32_t *)igi_ptr((uintptr_t)((g_mem + 0x0054DCD0u)))));
+    *((uint16_t *)igi_ptr((uintptr_t)((alloc + 8)))) = *(((uint16_t *)igi_ptr((uintptr_t)((g_mem + 0x0054DCD4u)))));
     alloc[10] = string_LOCAL_grab_0054dccc[10];
   }
-  if (*(char *)(group + 0x24) != '\0') {
-    if (*(char *)(group + 0x25) == '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((group + 0x24)))) != '\0') {
+    if (*((char *)igi_ptr((uintptr_t)((group + 0x25)))) == '\0') {
       globalData_0054dcbc = 100000;
       globalData_00a70c5b = 1;
     }
-    if (*(char *)(group + 0x24) != '\0') {
-      *(uint8_t *)(group + 0x25) = *(uint8_t *)(group + 0x24);
+    if (*((char *)igi_ptr((uintptr_t)((group + 0x24)))) != '\0') {
+      *((uint8_t *)igi_ptr((uintptr_t)((group + 0x25)))) = *((uint8_t *)igi_ptr((uintptr_t)((group + 0x24))));
       return;
     }
   }
   globalData_00a70c5b = 0;
-  *(uint8_t *)(group + 0x25) = *(uint8_t *)(group + 0x24);
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x25)))) = *((uint8_t *)igi_ptr((uintptr_t)((group + 0x24))));
   return;
 
 }
