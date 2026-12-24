@@ -22,20 +22,22 @@ STORE_SIZE = 0x240
 
 
 def test_BoneObj_AllocAnimInst(h) -> None:
-    table = h.alloc(struct.pack("<8I", *TABLE_ENTRIES))
-    store = h.alloc(bytes(STORE_SIZE))
+    table = h.alloc(8 * 4)
+    store = h.alloc(STORE_SIZE)
     for index in (0, 3, 5):
         slot = TABLE_ENTRIES[index] * STRIDE + BASE
         res = h.check(
             "BoneObj_AllocAnimInst",
             mem={
+                table: struct.pack("<8I", *TABLE_ENTRIES),
+                store: bytes(STORE_SIZE),
                 INDEX_GLOBAL: struct.pack("<I", index),
                 TABLE_GLOBAL: struct.pack("<I", table),
                 STRIDE_GLOBAL: struct.pack("<I", STRIDE),
                 BASE_GLOBAL: struct.pack("<I", BASE),
                 STORE_GLOBAL: struct.pack("<I", store),
             },
-            watch={INDEX_GLOBAL: 4},
+            watch={INDEX_GLOBAL: 4, store: STORE_SIZE},
         )
         assert res.eax == slot, f"index={index}: eax={res.eax:#x} want {slot:#x}"
         stored = struct.unpack("<I", h.emu.read(store + slot, 4))[0]

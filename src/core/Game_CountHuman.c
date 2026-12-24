@@ -17,6 +17,7 @@
 
 int Game_CountHuman(void)
 {
+  rt_native_method_enter(0x00416FC0u, "Game_CountHuman", 0u);
   int32_t previous_count;
 
   previous_count = *((int32_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe4))));

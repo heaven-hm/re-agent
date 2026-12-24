@@ -17,6 +17,7 @@
 
 Fade * BoneObj_AllocFade(void)
 {
+  rt_native_method_enter(0x004D5F90u, "BoneObj_AllocFade", 0u);
   int32_t entry_index;
   int32_t slot_address;
 

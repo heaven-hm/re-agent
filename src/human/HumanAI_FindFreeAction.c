@@ -17,6 +17,7 @@
 
 AIAction * HumanAI_FindFreeAction(HumanAI * humanAI)
 {
+  rt_native_method_enter(0x00450DE0u, "HumanAI_FindFreeAction", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
   int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
   int32_t intValue1;
 

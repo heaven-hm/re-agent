@@ -24,13 +24,15 @@ def _filled_block() -> bytes:
 
 
 def test_HumanAI_FindFreeAction(h) -> None:
+    human_ai = h.alloc(BLOCK_SIZE)
     for slot_index in (0, 7, ACTION_SLOTS - 1):
-        block = bytearray(_filled_block())
-        free_at = ACTION_BASE_OFFSET + slot_index * ACTION_STRIDE + FREE_MARKER_OFFSET
-        blob = bytearray(block)
-        blob[free_at] = 0
-        human_ai = h.alloc(bytes(blob))
-        res = h.check("HumanAI_FindFreeAction", args=[human_ai])
+        blob = bytearray(_filled_block())
+        blob[ACTION_BASE_OFFSET + slot_index * ACTION_STRIDE + FREE_MARKER_OFFSET] = 0
+        res = h.check(
+            "HumanAI_FindFreeAction",
+            args=[human_ai],
+            mem={human_ai: bytes(blob)},
+        )
         expected = human_ai + ACTION_BASE_OFFSET + slot_index * ACTION_STRIDE
         assert res.eax == expected, (
             f"slot={slot_index}: eax={res.eax:#x} want {expected:#x}"

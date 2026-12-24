@@ -24,16 +24,26 @@ def _node(link: int = 0, flags: int = 0) -> bytes:
 
 
 def test_BoneObj_FindBlendParent(h) -> None:
-    flagged = h.alloc(_node(flags=BLEND_FLAG))
-    flagged_with_child = h.alloc(_node(link=flagged, flags=BLEND_FLAG))
-    leaf = h.alloc(_node(link=flagged_with_child))
-    root = h.alloc(_node(link=leaf))
+    flagged = h.alloc(NODE_SIZE)
+    flagged_with_child = h.alloc(NODE_SIZE)
+    leaf = h.alloc(NODE_SIZE)
+    root = h.alloc(NODE_SIZE)
+    lone = h.alloc(NODE_SIZE)
 
+    seed = {
+        flagged: _node(),
+        flagged_with_child: _node(link=flagged, flags=BLEND_FLAG),
+        leaf: _node(link=flagged_with_child),
+        root: _node(link=leaf),
+        lone: _node(link=0),
+    }
     cases = (
-        (h.alloc(_node(link=0)), 0),
+        (lone, 0),
         (root, flagged_with_child),
-        (h.alloc(_node(link=leaf)), flagged_with_child),
+        (h.alloc(NODE_SIZE), flagged_with_child),
     )
+    broken = cases[2][0]
+    seed[broken] = _node(link=leaf)
     for bone, expected in cases:
-        res = h.check("BoneObj_FindBlendParent", args=[bone])
+        res = h.check("BoneObj_FindBlendParent", args=[bone], mem=seed)
         assert res.eax == expected, f"bone={bone:#x}: eax={res.eax:#x} want {expected:#x}"
