@@ -17,17 +17,16 @@
 
 void Gun_Close(void)
 {
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
+  rt_native_method_enter(0x0047AA40u, "Gun_Close", 0u);
 
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_005be3c0));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_005be3c0)))));
   TaskEvent_Free(globalData_005407bc);
   TaskEvent_Free(globalData_005407bb);
   TaskEvent_Free(globalData_005407ba);
   TaskEvent_Free(globalData_005407b9);
   TaskEvent_Free(globalData_005407b8);
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3c4) & 0xFFFFULL)))));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL)))));
+  TaskType_Free(globalData_005be3c4);
+  TaskType_Free(globalData_005be3c6);
   return;
 
 }
