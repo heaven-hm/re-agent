@@ -815,6 +815,28 @@
    "test_node": "tests/native/test_AIGraph_GetEvent.py::test_AIGraph_GetEvent_returns_the_stored_slot",
    "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases."
   },
+  "AIGraph_Shutdown": {
+   "accepted": true,
+   "fixture_provenance": "the fixture seeds a real Mem block behind the list pointer (mem_block + link_mem_blocks), a task-type table entry with used=1 and pooled=0 for the swept id and the event-table slot for the swept byte, then sweeps the type id through 0, 1, 0x7FFF and 0xFFFE and the event byte through the 0xFF sentinel, a live slot 0x05 and slot 0x00, comparing the entry, the event used byte, the two globals and the freed block against retail.",
+   "limitations": [
+    "The 32 task-registry records at 0x0057D844 and the nine script slots at 0x0058A9F4 are seeded zero so the TaskRef_Remove and Script_Free branches are not exercised.",
+    "The shared callees run on both sides; this record verifies the caller's own arguments and branches, not the callees."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The body no longer carries the decompiler's uninitialised high half into the TaskType_Free argument, and the event byte is compared against its 0xFF sentinel instead of -1.",
+   "observables": [
+    "eax and the freed task-type entry used byte against retail",
+    "the event slot used byte: the 0xFF sentinel must skip TaskEvent_Free while a live slot is cleared",
+    "the Mem allocator list and the 0x00A7B2CC/0x0054E83E globals against retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00509650: NodeCriteria_Unregister over the 0x00A7B2D0/0x00A7B2D4/0x00A7B2D8 criteria bits, QTaskList_Free on the list pointer at 0x00A7B2CC, TaskEvent_Free on the byte at 0x0054E83E when it is not the 0xFF sentinel (`cmp al,0xff` at 0x00509684), and TaskType_Free with the 16-bit id at 0x0054E83C (`mov dx, word ptr [0x54e83c]` at 0x0050968C, so the register's upper half is stale, not an argument).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "side_effects": "NodeCriteria_Unregister, QTaskList_Free, TaskEvent_Free and TaskType_Free run for real on both sides; the fixture seeds the state each of them reads.",
+   "source_inspected": true,
+   "test_node": "tests/native/test_AIGraph_Shutdown.py::test_AIGraph_Shutdown_sweep",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on every sweep case); a golden vector recorded from the same case rides with the activation."
+  },
   "AIIdle_Start": {
    "accepted": true,
    "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIIdle_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048E520.",
@@ -3726,6 +3748,27 @@
    "test_node": "tests/native/test_D3DQVertex_SetBlendStates.py::test_D3DQVertex_SetBlendStates_branches",
    "test_result": "4 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
+  "D3DQVertex_SetTextureStates": {
+   "accepted": true,
+   "fixture_provenance": "Seeds renderer global 0x005CA114 with a vtable whose +0x94 and +0x8C slots are distinct fake hooks (4-arg pop-16 and 3-arg pop-12), and feeds a strip state with flags and an optional texture pointer at +4.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "the complete call sequence through vtable+0x94 and vtable+0x8C records the exact renderer arguments, including the null-texture path and the final texture-state value read from texture+0x20."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0050DE00: 50de00: 56                           \tpush\tesi; 50de01: 8b 74 24 08                  \tmov\tesi, dword ptr [esp + 0x8]; 50de05: 8b 46 04                     \tmov\teax, dword ptr [esi + 0x4]; 50de08: 85 c0                        \ttest\teax, eax; 50de0a: 0f 84 42 01 00 00            \tje\t0x50df52 <.text+0x10cf52>; 50de10: f7 06 00 00 00 01            \ttest\tdword ptr [esi], 0x1000000; 50de16: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50de1b: 8b 08                        \tmov\tecx, dword ptr [eax]; 50de1d: 74 18                        \tje\t0x50de37 <.text+0x10ce37>; 50de1f: 6a 02                        \tpush\t0x2; 50de21: 6a 11                        \tpush\t0x11; 50de23: 6a 00                        \tpush\t0x0; 50de25: 50                           \tpush\teax; 50de26: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50de2c: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50de31: 6a 02                        \tpush\t0x2; 50de33: 8b 10                        \tmov\tedx, dword ptr [eax]; 50de35: eb 16                        \tjmp\t0x50de4d <.text+0x10ce4d>; 50de37: 6a 01                        \tpush\t0x1; 50de39: 6a 11                        \tpush\t0x11; 50de3b: 6a 00                        \tpush\t0x0; 50de3d: 50                           \tpush\teax; 50de3e: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50de44: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50de49: 6a 01                        \tpush\t0x1; 50de4b: 8b 10                        \tmov\tedx, dword ptr [eax]; 50de4d: 6a 10                        \tpush\t0x10; 50de4f: 6a 00                        \tpush\t0x0; 50de51: 50                           \tpush\teax; 50de52: ff 92 94 00 00 00            \tcall\tdword ptr [edx + 0x94]; 50de58: f7 06 00 00 40 00            \ttest\tdword ptr [esi], 0x400000; 50de5e: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50de63: 74 11                        \tje\t0x50de76 <.text+0x10ce76>; 50de65: 8b 08                        \tmov\tecx, dword ptr [eax]; 50de67: 6a 01                        \tpush\t0x1; 50de69: 6a 0c                        \tpush\t0xc; 50de6b: 6a 00                        \tpush\t0x0; 50de6d: 50                           \tpush\teax; 50de6e: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50de74: eb 0f                        \tjmp\t0x50de85 <.text+0x10ce85>; 50de76: 8b 10                        \tmov\tedx, dword ptr [eax]; 50de78: 6a 03                        \tpush\t0x3; 50de7a: 6a 0c                        \tpush\t0xc; 50de7c: 6a 00                        \tpush\t0x0; 50de7e: 50                           \tpush\teax; 50de7f: ff 92 94 00 00 00            \tcall\tdword ptr [edx + 0x94]; 50de85: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50de8a: 6a 01                        \tpush\t0x1; 50de8c: 6a 12                        \tpush\t0x12; 50de8e: 6a 00                        \tpush\t0x0; 50de90: 8b 08                        \tmov\tecx, dword ptr [eax]; 50de92: 50                           \tpush\teax; 50de93: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50de99: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50de9e: 6a 00                        \tpush\t0x0; 50dea0: 6a 0b                        \tpush\t0xb; 50dea2: 6a 00                        \tpush\t0x0; 50dea4: 8b 10                        \tmov\tedx, dword ptr [eax]; 50dea6: 50                           \tpush\teax; 50dea7: ff 92 94 00 00 00            \tcall\tdword ptr [edx + 0x94]; 50dead: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50deb2: 6a 04                        \tpush\t0x4; 50deb4: 6a 04                        \tpush\t0x4; 50deb6: 6a 00                        \tpush\t0x0; 50deb8: 8b 08                        \tmov\tecx, dword ptr [eax]; 50deba: 50                           \tpush\teax; 50debb: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50dec1: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50dec6: 6a 02                        \tpush\t0x2; 50dec8: 6a 05                        \tpush\t0x5; 50deca: 6a 00                        \tpush\t0x0; 50decc: 8b 10                        \tmov\tedx, dword ptr [eax]; 50dece: 50                           \tpush\teax; 50decf: ff 92 94 00 00 00            \tcall\tdword ptr [edx + 0x94]; 50ded5: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50deda: 6a 00                        \tpush\t0x0; 50dedc: 6a 06                        \tpush\t0x6; 50dede: 6a 00                        \tpush\t0x0; 50dee0: 8b 08                        \tmov\tecx, dword ptr [eax]; 50dee2: 50                           \tpush\teax; 50dee3: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50dee9: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50deee: 6a 04                        \tpush\t0x4; 50def0: 6a 01                        \tpush\t0x1; 50def2: 6a 00                        \tpush\t0x0; 50def4: 8b 10                        \tmov\tedx, dword ptr [eax]; 50def6: 50                           \tpush\teax; 50def7: ff 92 94 00 00 00            \tcall\tdword ptr [edx + 0x94]; 50defd: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50df02: 6a 02                        \tpush\t0x2; 50df04: 6a 02                        \tpush\t0x2; 50df06: 6a 00                        \tpush\t0x0; 50df08: 8b 08                        \tmov\tecx, dword ptr [eax]; 50df0a: 50                           \tpush\teax; 50df0b: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50df11: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50df16: 6a 00                        \tpush\t0x0; 50df18: 6a 03                        \tpush\t0x3; 50df1a: 6a 00                        \tpush\t0x0; 50df1c: 8b 10                        \tmov\tedx, dword ptr [eax]; 50df1e: 50                           \tpush\teax; 50df1f: ff 92 94 00 00 00            \tcall\tdword ptr [edx + 0x94]; 50df25: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50df2a: 6a 01                        \tpush\t0x1; 50df2c: 6a 01                        \tpush\t0x1; 50df2e: 6a 01                   .",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "issues the seven initial state calls, then the flag-dependent texture-mode calls, the shared state calls, and the final 3-arg call with state-derived arguments through igi_call_guest."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_D3DQVertex_SetTextureStates.py::test_D3DQVertex_SetTextureStates_without_texture",
+   "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+  },
   "D3DTex_EnumFormats": {
    "accepted": true,
    "fixture_provenance": "Seeds 0x005CA114 with an object whose vtable+0x10 is the fake active 0x0048F530 (3-arg pop-12 stdcall) and seeds 0x00A7CEBC with 123.",
@@ -3937,6 +3980,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_DialogWindow_Shutdown.py::test_DialogWindow_Shutdown",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "Direct3DRender_DeinitModels": {
+   "accepted": true,
+   "fixture_provenance": "Seeds global count 0x0072350C and contiguous model pointers at 0x007AC0A0 in 0x24-byte entries; sets each object vtable+8 to the fake 1-arg pop-4 hook, with cases for three models and an empty count.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "each object is passed in order to the vtable+8 handler, each table entry is cleared, and the count global is reset to zero; the empty case makes no call."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0049C800: 49c800: a1 0c 35 72 00               \tmov\teax, dword ptr [0x72350c]; 49c805: 57                           \tpush\tedi; 49c806: 33 ff                        \txor\tedi, edi; 49c808: 85 c0                        \ttest\teax, eax; 49c80a: 7e 2e                        \tjle\t0x49c83a <.text+0x9b83a>; 49c80c: 56                           \tpush\tesi; 49c80d: be a0 c0 7a 00               \tmov\tesi, 0x7ac0a0; 49c812: 8b 06                        \tmov\teax, dword ptr [esi]; 49c814: 50                           \tpush\teax; 49c815: 8b 08                        \tmov\tecx, dword ptr [eax]; 49c817: ff 51 08                     \tcall\tdword ptr [ecx + 0x8]; 49c81a: a1 0c 35 72 00               \tmov\teax, dword ptr [0x72350c]; 49c81f: c7 06 00 00 00 00            \tmov\tdword ptr [esi], 0x0; 49c825: 47                           \tinc\tedi; 49c826: 83 c6 24                     \tadd\tesi, 0x24; 49c829: 3b f8                        \tcmp\tedi, eax; 49c82b: 7c e5                        \tjl\t0x49c812 <.text+0x9b812>; 49c82d: 5e                           \tpop\tesi; 49c82e: c7 05 0c 35 72 00 00 00 00 00\tmov\tdword ptr [0x72350c], 0x0; 49c838: 5f                           \tpop\tedi; 49c839: c3                           \tret; 49c83a: c7 05 0c 35 72 00 00 00 00 00\tmov\tdword ptr [0x72350c], 0x0; 49c844: 5f                           \tpop\tedi; 49c845: c3                           \tret; 49c846: 90                           \tnop; 49c847: 90                           \tnop; 49c848: 90                           \tnop; 49c849: 90                           \tnop; 49c84a: 90                           \tnop; 49c84b: 90                           \tnop; 49c84c: 90                           \tnop; 49c84d: 90                           \tnop; 49c84e: 90                           \tnop; 49c84f: 90                           \tnop.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "loads each model pointer from the stride-0x24 table, calls its vtable+8 release handler through igi_guest_code_pointer and igi_call_guest, zeroes the entry, and clears the global count."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Direct3DRender_DeinitModels.py::test_Direct3DRender_DeinitModels_releases_each_model",
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
   "Direct3DRender_UnloadModel": {
    "accepted": true,
@@ -14095,6 +14159,28 @@
    "test_node": "tests/native/test_TaskRef_Add.py::test_TaskRef_Add_allocates_and_counts",
    "test_result": "passed at 6fc8efe21: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
+  "TaskType_Find": {
+   "accepted": true,
+   "fixture_provenance": "the fixture seeds entry zero's name pointer at 0x00AF5EE0 and its flag byte at 0x00AF5F05 so the scan compares a real name.",
+   "limitations": [
+    "The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+   "observables": [
+    "eax (the matched index) against retail",
+    "the stack frame and callee-saved registers against retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00401A70, which walk the task-type table from 0x00AF5F05 in 0x30-byte strides; for each entry whose flag byte at +0x25 is set, compare TaskType_GetName(index) with the queried text and return the index. The bridge refused the recovered body at implicit-int-to-ptr-assign; the pointer local assignment now goes through the explicit guest-pointer adapter, igi_ptr((uintptr_t)(...)), which leaves the addressing unchanged.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "side_effects": [
+    "The body walks guest memory the fixture seeded; the compared region covers every byte it writes."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_TaskType_Find.py::test_TaskType_Find_returns_the_matching_index",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation."
+  },
   "TaskType_IsA": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_TaskType_IsA.py Seeds 0x30-byte type-graph nodes at 0x00AF5EE8 covering the direct match, a one-hop chain to the base and a chain ending at the 0x0181 sentinel; each compares the table and eax with the oracle.",
@@ -14865,6 +14951,28 @@
    "test_node": "tests/native/test_VarString_CheckRefs.py::test_VarString_CheckRefs_keeps_the_object_when_every_reference_is_live",
    "test_result": ""
   },
+  "VarString_Free": {
+   "accepted": true,
+   "fixture_provenance": "the fixture gives the VarString an empty entry list (count at +0x4C is zero) and cleared text and expression slots so both sides walk the same path.",
+   "limitations": [
+    "The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+   "observables": [
+    "eax and the string's cleared slots against retail",
+    "the stack frame and callee-saved registers against retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1340, which release the TaskRef entries a VarString owns, then its text buffer and expression, clearing each pointer. The bridge refused the recovered body at implicit-int-to-ptr-assign; the pointer local assignment now goes through the explicit guest-pointer adapter, igi_ptr((uintptr_t)(...)), which leaves the addressing unchanged.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "side_effects": [
+    "The body walks guest memory the fixture seeded; the compared region covers every byte it writes."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_VarString_Free.py::test_VarString_Free_clears_an_empty_string",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation."
+  },
   "Vec3d_Equal": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Vec3d_Equal.py packs two 3-double vectors into one allocated buffer and points the second argument at +24; cases cover equality, per-component differences, signed zero, NaN and infinities. tests/test_x87_native_batch.py repeats selected cases with separately allocated vectors.",
@@ -15330,92 +15438,6 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Wire_Close.py::test_Wire_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
-  },
-  "TaskType_Find": {
-   "test_node": "tests/native/test_TaskType_Find.py::test_TaskType_Find_returns_the_matching_index",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00401A70, which walk the task-type table from 0x00AF5F05 in 0x30-byte strides; for each entry whose flag byte at +0x25 is set, compare TaskType_GetName(index) with the queried text and return the index. The bridge refused the recovered body at implicit-int-to-ptr-assign; the pointer local assignment now goes through the explicit guest-pointer adapter, igi_ptr((uintptr_t)(...)), which leaves the addressing unchanged.",
-   "fixture_provenance": "the fixture seeds entry zero's name pointer at 0x00AF5EE0 and its flag byte at 0x00AF5F05 so the scan compares a real name.",
-   "observables": [
-    "eax (the matched index) against retail",
-    "the stack frame and callee-saved registers against retail"
-   ],
-   "side_effects": [
-    "The body walks guest memory the fixture seeded; the compared region covers every byte it writes."
-   ],
-   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
-   "limitations": [
-    "The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body."
-   ],
-   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-   "reviewed_at": "2026-12-24"
-  },
-  "VarString_Free": {
-   "test_node": "tests/native/test_VarString_Free.py::test_VarString_Free_clears_an_empty_string",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1340, which release the TaskRef entries a VarString owns, then its text buffer and expression, clearing each pointer. The bridge refused the recovered body at implicit-int-to-ptr-assign; the pointer local assignment now goes through the explicit guest-pointer adapter, igi_ptr((uintptr_t)(...)), which leaves the addressing unchanged.",
-   "fixture_provenance": "the fixture gives the VarString an empty entry list (count at +0x4C is zero) and cleared text and expression slots so both sides walk the same path.",
-   "observables": [
-    "eax and the string's cleared slots against retail",
-    "the stack frame and callee-saved registers against retail"
-   ],
-   "side_effects": [
-    "The body walks guest memory the fixture seeded; the compared region covers every byte it writes."
-   ],
-   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
-   "limitations": [
-    "The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body."
-   ],
-   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-   "reviewed_at": "2026-12-24"
-  },
-  "D3DQVertex_SetTextureStates": {
-   "test_node": "tests/native/test_D3DQVertex_SetTextureStates.py::test_D3DQVertex_SetTextureStates_without_texture",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0050DE00: 50de00: 56                           \tpush\tesi; 50de01: 8b 74 24 08                  \tmov\tesi, dword ptr [esp + 0x8]; 50de05: 8b 46 04                     \tmov\teax, dword ptr [esi + 0x4]; 50de08: 85 c0                        \ttest\teax, eax; 50de0a: 0f 84 42 01 00 00            \tje\t0x50df52 <.text+0x10cf52>; 50de10: f7 06 00 00 00 01            \ttest\tdword ptr [esi], 0x1000000; 50de16: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50de1b: 8b 08                        \tmov\tecx, dword ptr [eax]; 50de1d: 74 18                        \tje\t0x50de37 <.text+0x10ce37>; 50de1f: 6a 02                        \tpush\t0x2; 50de21: 6a 11                        \tpush\t0x11; 50de23: 6a 00                        \tpush\t0x0; 50de25: 50                           \tpush\teax; 50de26: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50de2c: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50de31: 6a 02                        \tpush\t0x2; 50de33: 8b 10                        \tmov\tedx, dword ptr [eax]; 50de35: eb 16                        \tjmp\t0x50de4d <.text+0x10ce4d>; 50de37: 6a 01                        \tpush\t0x1; 50de39: 6a 11                        \tpush\t0x11; 50de3b: 6a 00                        \tpush\t0x0; 50de3d: 50                           \tpush\teax; 50de3e: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50de44: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50de49: 6a 01                        \tpush\t0x1; 50de4b: 8b 10                        \tmov\tedx, dword ptr [eax]; 50de4d: 6a 10                        \tpush\t0x10; 50de4f: 6a 00                        \tpush\t0x0; 50de51: 50                           \tpush\teax; 50de52: ff 92 94 00 00 00            \tcall\tdword ptr [edx + 0x94]; 50de58: f7 06 00 00 40 00            \ttest\tdword ptr [esi], 0x400000; 50de5e: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50de63: 74 11                        \tje\t0x50de76 <.text+0x10ce76>; 50de65: 8b 08                        \tmov\tecx, dword ptr [eax]; 50de67: 6a 01                        \tpush\t0x1; 50de69: 6a 0c                        \tpush\t0xc; 50de6b: 6a 00                        \tpush\t0x0; 50de6d: 50                           \tpush\teax; 50de6e: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50de74: eb 0f                        \tjmp\t0x50de85 <.text+0x10ce85>; 50de76: 8b 10                        \tmov\tedx, dword ptr [eax]; 50de78: 6a 03                        \tpush\t0x3; 50de7a: 6a 0c                        \tpush\t0xc; 50de7c: 6a 00                        \tpush\t0x0; 50de7e: 50                           \tpush\teax; 50de7f: ff 92 94 00 00 00            \tcall\tdword ptr [edx + 0x94]; 50de85: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50de8a: 6a 01                        \tpush\t0x1; 50de8c: 6a 12                        \tpush\t0x12; 50de8e: 6a 00                        \tpush\t0x0; 50de90: 8b 08                        \tmov\tecx, dword ptr [eax]; 50de92: 50                           \tpush\teax; 50de93: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50de99: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50de9e: 6a 00                        \tpush\t0x0; 50dea0: 6a 0b                        \tpush\t0xb; 50dea2: 6a 00                        \tpush\t0x0; 50dea4: 8b 10                        \tmov\tedx, dword ptr [eax]; 50dea6: 50                           \tpush\teax; 50dea7: ff 92 94 00 00 00            \tcall\tdword ptr [edx + 0x94]; 50dead: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50deb2: 6a 04                        \tpush\t0x4; 50deb4: 6a 04                        \tpush\t0x4; 50deb6: 6a 00                        \tpush\t0x0; 50deb8: 8b 08                        \tmov\tecx, dword ptr [eax]; 50deba: 50                           \tpush\teax; 50debb: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50dec1: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50dec6: 6a 02                        \tpush\t0x2; 50dec8: 6a 05                        \tpush\t0x5; 50deca: 6a 00                        \tpush\t0x0; 50decc: 8b 10                        \tmov\tedx, dword ptr [eax]; 50dece: 50                           \tpush\teax; 50decf: ff 92 94 00 00 00            \tcall\tdword ptr [edx + 0x94]; 50ded5: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50deda: 6a 00                        \tpush\t0x0; 50dedc: 6a 06                        \tpush\t0x6; 50dede: 6a 00                        \tpush\t0x0; 50dee0: 8b 08                        \tmov\tecx, dword ptr [eax]; 50dee2: 50                           \tpush\teax; 50dee3: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50dee9: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50deee: 6a 04                        \tpush\t0x4; 50def0: 6a 01                        \tpush\t0x1; 50def2: 6a 00                        \tpush\t0x0; 50def4: 8b 10                        \tmov\tedx, dword ptr [eax]; 50def6: 50                           \tpush\teax; 50def7: ff 92 94 00 00 00            \tcall\tdword ptr [edx + 0x94]; 50defd: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50df02: 6a 02                        \tpush\t0x2; 50df04: 6a 02                        \tpush\t0x2; 50df06: 6a 00                        \tpush\t0x0; 50df08: 8b 08                        \tmov\tecx, dword ptr [eax]; 50df0a: 50                           \tpush\teax; 50df0b: ff 91 94 00 00 00            \tcall\tdword ptr [ecx + 0x94]; 50df11: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50df16: 6a 00                        \tpush\t0x0; 50df18: 6a 03                        \tpush\t0x3; 50df1a: 6a 00                        \tpush\t0x0; 50df1c: 8b 10                        \tmov\tedx, dword ptr [eax]; 50df1e: 50                           \tpush\teax; 50df1f: ff 92 94 00 00 00            \tcall\tdword ptr [edx + 0x94]; 50df25: a1 14 a1 5c 00               \tmov\teax, dword ptr [0x5ca114]; 50df2a: 6a 01                        \tpush\t0x1; 50df2c: 6a 01                        \tpush\t0x1; 50df2e: 6a 01                   .",
-   "fixture_provenance": "Seeds renderer global 0x005CA114 with a vtable whose +0x94 and +0x8C slots are distinct fake hooks (4-arg pop-16 and 3-arg pop-12), and feeds a strip state with flags and an optional texture pointer at +4.",
-   "observables": [
-    "the complete call sequence through vtable+0x94 and vtable+0x8C records the exact renderer arguments, including the null-texture path and the final texture-state value read from texture+0x20."
-   ],
-   "side_effects": [
-    "issues the seven initial state calls, then the flag-dependent texture-mode calls, the shared state calls, and the final 3-arg call with state-derived arguments through igi_call_guest."
-   ],
-   "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24"
-  },
-  "Direct3DRender_DeinitModels": {
-   "test_node": "tests/native/test_Direct3DRender_DeinitModels.py::test_Direct3DRender_DeinitModels_releases_each_model",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0049C800: 49c800: a1 0c 35 72 00               \tmov\teax, dword ptr [0x72350c]; 49c805: 57                           \tpush\tedi; 49c806: 33 ff                        \txor\tedi, edi; 49c808: 85 c0                        \ttest\teax, eax; 49c80a: 7e 2e                        \tjle\t0x49c83a <.text+0x9b83a>; 49c80c: 56                           \tpush\tesi; 49c80d: be a0 c0 7a 00               \tmov\tesi, 0x7ac0a0; 49c812: 8b 06                        \tmov\teax, dword ptr [esi]; 49c814: 50                           \tpush\teax; 49c815: 8b 08                        \tmov\tecx, dword ptr [eax]; 49c817: ff 51 08                     \tcall\tdword ptr [ecx + 0x8]; 49c81a: a1 0c 35 72 00               \tmov\teax, dword ptr [0x72350c]; 49c81f: c7 06 00 00 00 00            \tmov\tdword ptr [esi], 0x0; 49c825: 47                           \tinc\tedi; 49c826: 83 c6 24                     \tadd\tesi, 0x24; 49c829: 3b f8                        \tcmp\tedi, eax; 49c82b: 7c e5                        \tjl\t0x49c812 <.text+0x9b812>; 49c82d: 5e                           \tpop\tesi; 49c82e: c7 05 0c 35 72 00 00 00 00 00\tmov\tdword ptr [0x72350c], 0x0; 49c838: 5f                           \tpop\tedi; 49c839: c3                           \tret; 49c83a: c7 05 0c 35 72 00 00 00 00 00\tmov\tdword ptr [0x72350c], 0x0; 49c844: 5f                           \tpop\tedi; 49c845: c3                           \tret; 49c846: 90                           \tnop; 49c847: 90                           \tnop; 49c848: 90                           \tnop; 49c849: 90                           \tnop; 49c84a: 90                           \tnop; 49c84b: 90                           \tnop; 49c84c: 90                           \tnop; 49c84d: 90                           \tnop; 49c84e: 90                           \tnop; 49c84f: 90                           \tnop.",
-   "fixture_provenance": "Seeds global count 0x0072350C and contiguous model pointers at 0x007AC0A0 in 0x24-byte entries; sets each object vtable+8 to the fake 1-arg pop-4 hook, with cases for three models and an empty count.",
-   "observables": [
-    "each object is passed in order to the vtable+8 handler, each table entry is cleared, and the count global is reset to zero; the empty case makes no call."
-   ],
-   "side_effects": [
-    "loads each model pointer from the stride-0x24 table, calls its vtable+8 release handler through igi_guest_code_pointer and igi_call_guest, zeroes the entry, and clears the global count."
-   ],
-   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24"
   },
   "Anim_GetPosKeyCount": {
    "test_node": "tests/native/test_Anim_GetPosKeyCount.py::test_Anim_GetPosKeyCount_non_zero_indices",

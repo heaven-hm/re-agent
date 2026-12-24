@@ -643,5 +643,6 @@ TaskType_Find	0x00401A70	cdecl	c3 at 0x00401AD8 -- `ret` with no immediate, call
 VarString_Free	0x004F1340	cdecl	c3 at 0x004F13C9 -- `ret` with no immediate, caller pops the arguments
 D3DQVertex_SetTextureStates	0x0050DE00	cdecl	c3 (`ret`) at 0050E0C7 -- cdecl return with no immediate; the callee pops no arguments
 Direct3DRender_DeinitModels	0x0049C800	cdecl	c3 (`ret`) at 0049C839 and 0049C845 -- cdecl return with no immediate; the callee pops no arguments
+AIGraph_Shutdown	0x00509650	cdecl	c3 at 0x0050969A -- `ret` with no immediate, caller pops the arguments
 Anim_GetPosKeyCount	0x004D7020	cdecl	c3 at 0x004D703A -- `ret` with no immediate, cdecl
 PatrolPath_CountCommands	0x004536E0	cdecl	c3 at 0x00453705 -- `ret` with no immediate, cdecl
