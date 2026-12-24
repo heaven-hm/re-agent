@@ -42,8 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 1727,
-  "measured_head": "a0e99b637",
-  "note": "re-measured after the body-extra-out batch 1 activated 14 natives (g_src_active_total at that head)"
+  "active": 1728,
+  "measured_head": "80b4c901b",
+  "measured_at": "2026-12-24",
+  "source": "build/gen/src_dispatch.c from a configure of this branch head after merging develop 56133d0fe (1714 there + the 14 this batch activates)"
  }
 }
