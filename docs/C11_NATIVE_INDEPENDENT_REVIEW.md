@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 826 |
-| - oracle bucket | 826 |
+| VERIFIED (total) | 835 |
+| - oracle bucket | 835 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 826 |
+| VERIFIED | 835 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9916,6 +9916,114 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
 - Notes: Body fix for the takes-func-ptr bucket: the bare callback name TransContext_DrawPrim was replaced by (uint32_t)igi_guest_function("TransContext_DrawPrim"), the 32-bit guest address retail pushes as the third argument of RenderMode_SetMethod.
 
+### `TaskEvent_UnmapSlot` @ `0x00401D50`
+
+- Source: `src/qtask/TaskEvent_UnmapSlot.c`
+- Test: `tests/native/test_TaskEvent_UnmapSlot.py::test_TaskEvent_UnmapSlot`
+- Oracle provenance: US retail 0x00401D50: `mov eax,[esp+4]` / `and eax,0xff` / `movsx ecx, byte ptr [eax+0xa969e0]` / `lea eax,[eax+0xa969e0]` / `mov byte ptr [ecx+0x54ff24],0xff` / `mov byte ptr [eax],0xff` / `jmp 0x4014b0` (tail call to TaskType_UpdateMasks).
+- Fixture provenance: Three cases pass slots 0, 5 and 0xff with the slot byte seeded to signed event ids 0, 7 and 0x7f in the table at 0x00A969E0 and the mask byte at 0x0054FF24+id pre-cleared; slot byte and mask byte are watched.
+- Observables compared: slot byte at 0x00A969E0+slot becomes 0xff, mask byte at 0x0054FF24+id becomes 0xff, TaskType_UpdateMasks side effects, eax/esp versus retail
+- Side effects: m, a, r, k, s,  , t, h, e,  , s, l, o, t,  , a, n, d,  , i, t, s,  , e, v, e, n, t,  , m, a, s, k,  , a, s,  , u, n, u, s, e, d, ,,  , t, h, e, n,  , r, e, f, r, e, s, h, e, s,  , t, h, e,  , t, a, s, k, -, t, y, p, e,  , m, a, s, k, s
+- Test result: 3 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: A zeroed task-type table, so TaskType_UpdateMasks walks empty entries.; Negative (>= 0x80) event ids are not exercised.
+- Notes: Gate-fail row cleared through tools/gate_fail_differential_evidence.txt; the CFG gate cannot derive FAIL from a branchless body whose only control transfer is a tail call.
+
+### `D3DTex_Unregister` @ `0x00509920`
+
+- Source: `src/core/D3DTex_Unregister.c`
+- Test: `tests/native/test_D3DTex_Unregister.py::test_D3DTex_Unregister`
+- Oracle provenance: US retail 0x00509920: `call 0x50bd70` (D3DTex_Shutdown) then `jmp 0x4c1780` (Debug_Log, a tail call); the only bytes are e8 4b 24 00 00 / e9 56 7e fb ff.
+- Fixture provenance: One case seeds a real Mem_Alloc-shaped block (tests/fixtures/res_sprite.py mem_block + link_mem_blocks) behind the D3DTex pool head at 0x00A7C128; crt_free is faked on both sides and the pool head and free order are asserted.
+- Observables compared: pool head at 0x00A7C128 zeroed by D3DTex_Shutdown, crt_free argument (the Mem_Alloc base), allocator list restored, eax versus retail
+- Side effects: f, r, e, e, s,  , t, h, e,  , D, 3, D, T, e, x,  , p, o, o, l,  , a, n, d,  , l, o, g, s
+- Test result: 1 dedicated case passed against the retail oracle; golden vector recorded.
+- Limitations: A single pool configuration; the pooled branch of TaskType/Pool_Free is not exercised beyond this block.
+- Notes: Gate-fail row cleared through tools/gate_fail_differential_evidence.txt.
+
+### `Script_IntValue` @ `0x004B7EA0`
+
+- Source: `src/script/Script_IntValue.c`
+- Test: `tests/native/test_Script_IntValue.py::test_Script_IntValue_writes_the_script_value`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7EA0: `mov eax,[esp+0x20]; mov eax,[eax]` loads the dword the pointer argument names, `fild dword [esp+0x28]` (0x004B7EBC) and `fstp qword [esp+0x10]` (0x004B7ECE) convert it, `mov dword [esp+0x18],0x567c74` (0x004B7EC4) is the ScriptValue type pointer, `rep movsd` copies six dwords from [esp+8] to the out pointer and `ret` at 0x004B7ED9 returns it.
+- Fixture provenance: tests/native/test_Script_IntValue.py seeds the source dword with 0, 5, -1, 123456789 and both int32 extremes and compares the whole 24-byte ScriptValue.
+- Observables compared: the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74, eax (the returned out pointer) versus retail
+- Side effects: writes only the 24-byte out struct through the caller's out pointer
+- Test result: passes at the submitted head: 6 differential case(s) IDENTICAL against retail in tests/native/test_Script_IntValue.py.
+- Limitations: Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that.
+- Notes: Script_*Value constructor of the 24-byte ScriptValue family: rewritten onto the out struct (no local array), int-to-double through a union of __typeof__(1.0) and uint64_t, returns the out pointer, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row. Its gate=FAIL label is replaced by the row in tools/gate_fail_differential_evidence.txt citing the differential test.
+
+### `Script_Bool8Value` @ `0x004B7F00`
+
+- Source: `src/script/Script_Bool8Value.c`
+- Test: `tests/native/test_Script_Bool8Value.py::test_Script_Bool8Value_writes_the_script_value`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7F00: `movsx eax,byte ptr [eax]` (0x004B7F0E) sign-extends the byte the pointer argument names, `fild dword [esp+0x28]` (0x004B7F19), `fstp qword [esp+0x10]` (0x004B7F2F), type pointer 0x567c74 at [esp+0x18] (0x004B7F27), `rep movsd` six dwords from [esp+8], `ret` at 0x004B7F3A.
+- Fixture provenance: tests/native/test_Script_Bool8Value.py seeds the source byte with 0, 1, 0x7F, 0x80 and 0xFF (both signs) and compares the whole 24-byte ScriptValue.
+- Observables compared: the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74, eax (the returned out pointer) versus retail
+- Side effects: writes only the 24-byte out struct through the caller's out pointer
+- Test result: passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Script_Bool8Value.py.
+- Limitations: Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that.
+- Notes: Script_*Value constructor of the 24-byte ScriptValue family: rewritten onto the out struct (no local array), int-to-double through a union of __typeof__(1.0) and uint64_t, returns the out pointer, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row. Its gate=FAIL label is replaced by the row in tools/gate_fail_differential_evidence.txt citing the differential test.
+
+### `Script_Int16Value` @ `0x004B7F60`
+
+- Source: `src/script/Script_Int16Value.c`
+- Test: `tests/native/test_Script_Int16Value.py::test_Script_Int16Value_writes_the_script_value`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7F60: `movsx eax,word ptr [eax]` (0x004B7F6E) sign-extends the word the pointer argument names, `fild dword [esp+0x28]` (0x004B7F79), `fstp qword [esp+0x10]` (0x004B7F8F), type pointer 0x567c74 at [esp+0x18] (0x004B7F87), `rep movsd` six dwords from [esp+8], `ret` at 0x004B7F9A.
+- Fixture provenance: tests/native/test_Script_Int16Value.py seeds the source word with 0, 1, 0x7FFF, 0x8000 and 0xFFFF (both signs) and compares the whole 24-byte ScriptValue.
+- Observables compared: the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74, eax (the returned out pointer) versus retail
+- Side effects: writes only the 24-byte out struct through the caller's out pointer
+- Test result: passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Script_Int16Value.py.
+- Limitations: Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that.
+- Notes: Script_*Value constructor of the 24-byte ScriptValue family: rewritten onto the out struct (no local array), int-to-double through a union of __typeof__(1.0) and uint64_t, returns the out pointer, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row. Its gate=FAIL label is replaced by the row in tools/gate_fail_differential_evidence.txt citing the differential test.
+
+### `Script_ConstantValue` @ `0x004B8830`
+
+- Source: `src/script/Script_ConstantValue.c`
+- Test: `tests/native/test_Script_ConstantValue.py::test_Script_ConstantValue_writes_the_script_value`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B8830: `fild dword [esp+0x24]` (0x004B8838) converts the integer argument, `mov dword [esp+4],eax` stores it in the struct, `fstp qword [esp+0x10]` (0x004B884A), type pointer 0x567c74 at [esp+0x18] (0x004B8854), `rep movsd` six dwords from [esp+8], `ret` at 0x004B8863.
+- Fixture provenance: tests/native/test_Script_ConstantValue.py calls with the integer argument set to 0, 5, -1, 123456789 and both int32 extremes and compares the whole 24-byte ScriptValue.
+- Observables compared: the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74, eax (the returned out pointer) versus retail
+- Side effects: writes only the 24-byte out struct through the caller's out pointer
+- Test result: passes at the submitted head: 6 differential case(s) IDENTICAL against retail in tests/native/test_Script_ConstantValue.py.
+- Limitations: Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that.
+- Notes: Script_*Value constructor of the 24-byte ScriptValue family: rewritten onto the out struct (no local array), int-to-double through a union of __typeof__(1.0) and uint64_t, returns the out pointer, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row. Its gate=FAIL label is replaced by the row in tools/gate_fail_differential_evidence.txt citing the differential test.
+
+### `ModelLod_SaveTexAnimState` @ `0x004D0E60`
+
+- Source: `src/render/ModelLod_SaveTexAnimState.c`
+- Test: `tests/native/test_ModelLod_SaveTexAnimState.py::test_ModelLod_SaveTexAnimState_writes_two_animation_frames`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a model with two animation entries at the 0x14 stride and watches the serialized output dwords.
+- Observables compared: two copied animation frame dwords, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Only two animation entries are exercised.
+- Notes: 
+
+### `ModelLod_LoadTexAnimState` @ `0x004D0EA0`
+
+- Source: `src/render/ModelLod_LoadTexAnimState.c`
+- Test: `tests/native/test_ModelLod_LoadTexAnimState.py::test_ModelLod_LoadTexAnimState_loads_two_animation_frames`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a model with two animation entries and two input frames; watches the animation table writes at the 0x14 stride.
+- Observables compared: two loaded animation frame dwords, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Only two animation entries are exercised.
+- Notes: 
+
+### `Human_DetectInfoHandler` @ `0x0045FE30`
+
+- Source: `src/human/Human_DetectInfoHandler.c`
+- Test: `tests/native/test_Human_DetectInfoHandler.py::test_Human_DetectInfoHandler_fills_detection_info_message`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148146f9679915a01) at 0x0045FE30, executed in the Unicorn oracle.
+- Fixture provenance: A human with seeded mask, eye height, state flags and origin, and a zeroed message destination.
+- Observables compared: message header fields, eye position doubles
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `Body_Reset` @ `0x004EC660`
 
 - Source: `src/human/Body_Reset.c`
@@ -10090,7 +10198,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2229 retail-evidenced functions; only the entries
+1. Manually inspect the 2238 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

@@ -1,0 +1,285 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Script_Int16Value_writes_the_script_value-0",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "00000000000000000000000000000000747c560000000000"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "0000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b10c128c1524d107472ce78f2ebf4c786c754ec260abcd98f6d1134b75b866af",
+   "inputs": {
+    "args": [
+     11599872,
+     11600128
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "0000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_Int16Value:0",
+    "test_node": "tests/native/test_Script_Int16Value.py::test_Script_Int16Value_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_Int16Value_writes_the_script_value-1",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "0100000000000000000000000000f03f747c560000000000"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "0100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "260c69da2edd2547b4a685afbf0c43cf620f30d654518f3ada64391925df0b08",
+   "inputs": {
+    "args": [
+     11599872,
+     11600128
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "0100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_Int16Value:1",
+    "test_node": "tests/native/test_Script_Int16Value.py::test_Script_Int16Value_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_Int16Value_writes_the_script_value-2",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "ff7f00000000000000000000c0ffdf40747c560000000000"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "ff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1ca84642db6e5dd3aecb6255263302b0cad8acb23e7029efae7e6cbad44bff6b",
+   "inputs": {
+    "args": [
+     11599872,
+     11600128
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "ff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_Int16Value:2",
+    "test_node": "tests/native/test_Script_Int16Value.py::test_Script_Int16Value_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_Int16Value_writes_the_script_value-3",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "0080ffff00000000000000000000e0c0747c560000000000"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "0080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3dfa8d48aaa5fde61cb93d8106bdbc44a10c6842a1ef9eceac288e7d222afc82",
+   "inputs": {
+    "args": [
+     11599872,
+     11600128
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "0080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_Int16Value:3",
+    "test_node": "tests/native/test_Script_Int16Value.py::test_Script_Int16Value_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_Int16Value_writes_the_script_value-4",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "ffffffff00000000000000000000f0bf747c560000000000"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "ffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dd2eea15a9707edd5c9563c984ff46d72eed157556aaafc187d008a496314520",
+   "inputs": {
+    "args": [
+     11599872,
+     11600128
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "ffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_Int16Value:4",
+    "test_node": "tests/native/test_Script_Int16Value.py::test_Script_Int16Value_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "967f18d43088843458ee1a8e615fb90b7117953b6bd2acb5a21605575524c2d7",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T22:54:51Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "8a01928e6211bfecb8bba9c848ee8e4fa81e6b30222263794c16057b269df9f5",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@1f061f71e"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4947808,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "script",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/Script_Int16Value.c",
+  "symbol": "Script_Int16Value"
+ }
+}
