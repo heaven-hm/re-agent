@@ -17,20 +17,16 @@
 
 int Lexer_IsInteger(Token * token)
 {
-  int32_t tok = (int32_t)igi_guest_addr((const void *)(token));
-  char charValue1;
-  char * charPtr2;
-
-  charPtr2 = *((char **)igi_ptr((uintptr_t)((tok + 0x14))));
-  charValue1 = *charPtr2;
-  while( true ) {
-    if (charValue1 == '\0') {
-      return (int)(1);
+  rt_native_method_enter(0x004C01D0u, "Lexer_IsInteger", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(token)));
+  int32_t token_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((token)))));
+  uint32_t text_address = *((uint32_t *)igi_ptr((uintptr_t)((token_address + 0x14))));
+  int8_t character = *((int8_t *)igi_ptr((uintptr_t)(text_address)));
+  while (character != 0) {
+    if (character == '.' || character == 'e' || character == 'E') {
+      return 0;
     }
-    if (((charValue1 == '.') || (charValue1 == 'e')) || (charValue1 == 'E')) break;
-    charValue1 = charPtr2[1];
-    charPtr2 = charPtr2 + 1;
+    text_address += 1;
+    character = *((int8_t *)igi_ptr((uintptr_t)(text_address)));
   }
-  return (int)(0);
-
+  return 1;
 }
