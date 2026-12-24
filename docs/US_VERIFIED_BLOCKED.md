@@ -4120,3 +4120,21 @@ Members (1):
 - **Why:** Process entry point (WinMain). Reached only by the loader at process start, so no fixture can call it in isolation and no differential of its C11 body against the retail x86 exists; its two x87 instructions are proven only in instruction scope, and its 185-instruction setup path is transcribed but not compared.
 - **Unblock:** AppContext_SetActive (0x0048F140) given a native implementation that models the guest code pointer at 0x005C8C18 and its context at 0x005C8C1C, then the setup path compared region by region and the mode=native boot re-run. The earlier Game_DataSymbolLoad fault is cleared and is no longer the frontier.
 - **Register:** `tools/entry_point_natives.txt`.
+
+## SymbolTable_Find — 0x004C04B0 — BLOCKED
+
+- **Status:** BLOCKED — the source bridge refuses the body at `implicit-int-to-ptr-assign`
+  (local `bytePtr5 = name`), so no differential run of the C11 body is possible yet.
+- **Source:** `src/script/SymbolTable_Find.c`.
+- **Why:** the source bridge rejects this function at the `implicit-int-to-ptr-assign` stage,
+  so it has no active native hook and its C11 body cannot be compared. The change in this branch
+  is the bucket-slot read: `(*table + hash*0xc)` holds a 32-bit guest address, and the body now
+  reads a dword and translates it (`igi_ptr(*(uint32_t *)igi_ptr(...))`) instead of a
+  pointer-sized read that left a guest address in a host pointer.
+  `tests/native/test_SymbolTable_Find.py` pins the corrected line.
+- **Repro:** `python3 -c "import json; print([r for r in json.load(open('build/gen/src_native_rejections.json'))['records'] if r['function'] == 'SymbolTable_Find'])"`
+- **Phase:** BLOCKED at `implicit-int-to-ptr-assign`
+- **Reviewed-by:** Particle-1 (AI agent, Capy) — lane review, 2026-12-24. Not active, so no
+  differential can exist; the corrected read is instruction-justified (`0x004C04B5` reads the
+  bucket word) and pinned by the tripwire test.
+- **Stage:** implicit-int-to-ptr-assign
