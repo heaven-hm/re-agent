@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 704 |
-| - oracle bucket | 704 |
+| VERIFIED (total) | 710 |
+| - oracle bucket | 710 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 704 |
+| VERIFIED | 710 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8500,6 +8500,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The empty-stream early-exit branch is swept; literal-copy and back-reference paths are not exercised.
 - Notes: 
 
+### `AIStationaryGun_Clamp` @ `0x0046F9D0`
+
+- Source: `src/ai/AIStationaryGun_Clamp.c`
+- Test: `tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_pitch_to_upper_limit`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.
+- Fixture provenance: Pitch 10.0 above the 5.0 upper limit with yaw 0 inside the hinge range; retail clamps pitch to 5.0 and leaves yaw.
+- Observables compared: group+0x1bc, group+0x1c0
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `PhysicsObjType_GetSize` @ `0x004EE1B0`
+
+- Source: `src/physics/PhysicsObjType_GetSize.c`
+- Test: `tests/native/test_PhysicsObjType_GetSize.py::test_PhysicsObjType_GetSize_returns_size_pointer_when_initialised`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EE1B0, executed in the Unicorn oracle.
+- Fixture provenance: All three size floats are non-zero so the calc path is skipped; retail returns the address of the size vector.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `StationaryGun_Clamp` @ `0x004748B0`
+
+- Source: `src/world/StationaryGun_Clamp.c`
+- Test: `tests/native/test_StationaryGun_Clamp.py::test_StationaryGun_Clamp_clamps_pitch_and_yaw`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004748B0, executed in the Unicorn oracle.
+- Fixture provenance: Upper/lower 30 degrees and hinge 10 degrees; retail clamps pitch into the lower limit and leaves yaw at zero.
+- Observables compared: gun+0x1f8, gun+0x1fc
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Offscreen_ClipWindow` @ `0x00498140`
+
+- Source: `src/offscreen/Offscreen_ClipWindow.c`
+- Test: `tests/native/test_Offscreen_ClipWindow.py::test_Offscreen_ClipWindow_clips_to_integer_window_limits`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498140, executed in the Unicorn oracle.
+- Fixture provenance: Scaled window (10,20) within limit (50,100) and integer backing size (100,200); retail writes min/scaled width and height into the four clip globals.
+- Observables compared: globals 0xBCAAC0..0xBCAACC
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `TaskType_Find` @ `0x00401A70`
+
+- Source: `src/qtask/TaskType_Find.c`
+- Test: `tests/native/test_TaskType_Find.py::test_TaskType_Find_returns_the_matching_index`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00401A70, which walk the task-type table from 0x00AF5F05 in 0x30-byte strides; for each entry whose flag byte at +0x25 is set, compare TaskType_GetName(index) with the queried text and return the index. The bridge refused the recovered body at implicit-int-to-ptr-assign; the pointer local assignment now goes through the explicit guest-pointer adapter, igi_ptr((uintptr_t)(...)), which leaves the addressing unchanged.
+- Fixture provenance: the fixture seeds entry zero's name pointer at 0x00AF5EE0 and its flag byte at 0x00AF5F05 so the scan compares a real name.
+- Observables compared: eax (the matched index) against retail, the stack frame and callee-saved registers against retail
+- Side effects: The body walks guest memory the fixture seeded; the compared region covers every byte it writes.
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24).
+
+### `VarString_Free` @ `0x004F1340`
+
+- Source: `src/varstring/VarString_Free.c`
+- Test: `tests/native/test_VarString_Free.py::test_VarString_Free_clears_an_empty_string`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F1340, which release the TaskRef entries a VarString owns, then its text buffer and expression, clearing each pointer. The bridge refused the recovered body at implicit-int-to-ptr-assign; the pointer local assignment now goes through the explicit guest-pointer adapter, igi_ptr((uintptr_t)(...)), which leaves the addressing unchanged.
+- Fixture provenance: the fixture gives the VarString an empty entry list (count at +0x4C is zero) and cleared text and expression slots so both sides walk the same path.
+- Observables compared: eax and the string's cleared slots against retail, the stack frame and callee-saved registers against retail
+- Side effects: The body walks guest memory the fixture seeded; the compared region covers every byte it writes.
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24).
+
 ### `D3DQVertex_SetTextureStates` @ `0x0050DE00`
 
 - Source: `src/core/D3DQVertex_SetTextureStates.c`
@@ -8626,7 +8698,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2107 retail-evidenced functions; only the entries
+1. Manually inspect the 2113 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

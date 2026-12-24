@@ -599,3 +599,18 @@ def test_task_type_update_masks_guest_parity(emu: Emu) -> None:
     emu.reset()
     emu.write(0x00AF5F05, b"\x01" + b"\x00" * 0x2f)
     _assert_guest_identical(emu, "TaskType_UpdateMasks", [])
+
+
+def test_task_type_find_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    name = emu.alloc(b"TestType\0")
+    emu.write(0x00AF5EE0, struct.pack("<I", name))
+    emu.write(0x00AF5F05, b"\x01")
+    _assert_guest_identical(emu, "TaskType_Find", [name])
+
+
+def test_var_string_free_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    vector = emu.alloc(bytes(0x80))
+    emu.write(vector, bytes(0x80))
+    _assert_guest_identical(emu, "VarString_Free", [vector])
