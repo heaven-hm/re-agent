@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 695 |
-| - oracle bucket | 695 |
+| VERIFIED (total) | 697 |
+| - oracle bucket | 697 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 695 |
+| VERIFIED | 697 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8416,6 +8416,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The body dropped the Ghidra extraOutVar pseudo local, whose high half was never derivable from the body.
 
+### `ControlsMenu_Shutdown` @ `0x00423F90`
+
+- Source: `src/menu/ControlsMenu_Shutdown.c`
+- Test: `tests/native/test_ControlsMenu_Shutdown.py::test_ControlsMenu_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00423F90. The decompiled argument carried the Ghidra extraOutVar pseudo local (the high half of the register the decompiler could not name) under an enclosing (uint16_t) cast; retail loads the word directly (mov cx, word ptr ...), so the cast discards the high half and the argument is the 16-bit task-type global.
+- Fixture provenance: tests/native/test_ControlsMenu_Shutdown.py seeds a real symbol table (real Mem_Alloc nodes from tests.symbol_table_fixtures) holding ControlsMenu_ConvertFloatFromOffset and ControlsMenu_ConvertOffsetFromFloat, the task-type entry and its 16-bit id global, and sweeps boundary type ids.
+- Observables compared: the watched global windows, the task-type entry and the seeded symbol-table state byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: Script_UnregisterSymbol removes each named symbol from the seeded table and frees its node; TaskType_Free clears the entry; TaskEvent_Free clears the slot; the differential compares the result
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: While building this fixture the bucket sentinel link was found wrong: a removed node's prev link must name the slot that points at it, otherwise List_Remove leaves the bucket head on the freed node and the next lookup loops. Fixed in tests/symbol_table_fixtures.py.
+
+### `MenuWindow_Shutdown` @ `0x00424790`
+
+- Source: `src/menu/MenuWindow_Shutdown.c`
+- Test: `tests/native/test_MenuWindow_Shutdown.py::test_MenuWindow_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00424790. The decompiled argument carried the Ghidra extraOutVar pseudo local (the high half of the register the decompiler could not name) under an enclosing (uint16_t) cast; retail loads the word directly (mov cx, word ptr ...), so the cast discards the high half and the argument is the 16-bit task-type global.
+- Fixture provenance: tests/native/test_MenuWindow_Shutdown.py seeds a real symbol table holding the nine LINEUPMODE_* names, the task-type entry and the six task-event slots, and sweeps boundary type ids.
+- Observables compared: the watched global windows, the task-type entry and the seeded symbol-table state byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: Script_UnregisterSymbol removes each named symbol from the seeded table and frees its node; TaskType_Free clears the entry; TaskEvent_Free clears the slot; the differential compares the result
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: While building this fixture the bucket sentinel link was found wrong: a removed node's prev link must name the slot that points at it, otherwise List_Remove leaves the bucket head on the freed node and the next lookup loops. Fixed in tests/symbol_table_fixtures.py.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8518,7 +8542,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2098 retail-evidenced functions; only the entries
+1. Manually inspect the 2100 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

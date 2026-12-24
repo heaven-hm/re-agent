@@ -628,3 +628,5 @@ EditCamera_Shutdown	0x005085E0	cdecl	c3 at 0x00508605 -- bare `ret`, the void(vo
 LightObj_Shutdown	0x005314F0	cdecl	c3 at 0x00531532 -- bare `ret`, the void(void) body pops nothing; LightObj_Shutdown
 WeaponConfig_Shutdown	0x00407D00	cdecl	c3 at 0x00407D53 -- bare `ret`, the void(void) body pops nothing; WeaponConfig_Shutdown
 LightmapInfo_Shutdown	0x00526860	cdecl	c3 at 0x005268D7 -- bare `ret`, the void(void) body pops nothing; LightmapInfo_Shutdown
+ControlsMenu_Shutdown	0x00423F90	cdecl	c3 at 0x00423FBC -- bare `ret`, the void(void) body pops nothing; ControlsMenu_Shutdown
+MenuWindow_Shutdown	0x00424790	cdecl	c3 at 0x00424848 -- bare `ret`, the void(void) body pops nothing; MenuWindow_Shutdown
