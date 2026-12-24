@@ -1,0 +1,285 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Script_Bool8Value_writes_the_script_value-0",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "00000000000000000000000000000000747c560000000000"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ab6afaedc66d04d20152e8003c949db3c3c8a2d02461ed9ad59abe3ed3252442",
+   "inputs": {
+    "args": [
+     11599872,
+     11600128
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_Bool8Value:0",
+    "test_node": "tests/native/test_Script_Bool8Value.py::test_Script_Bool8Value_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_Bool8Value_writes_the_script_value-1",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "0100000000000000000000000000f03f747c560000000000"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "59df5a3e77d7e1c6d1320395fae3ab9858472e51c71598df01d3a8fce9fb22cc",
+   "inputs": {
+    "args": [
+     11599872,
+     11600128
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_Bool8Value:1",
+    "test_node": "tests/native/test_Script_Bool8Value.py::test_Script_Bool8Value_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_Bool8Value_writes_the_script_value-2",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "7f000000000000000000000000c05f40747c560000000000"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6b17e91c0b1cc57794027a9910615fa0cebd5ea9b4455ed306fea338cb11c8d7",
+   "inputs": {
+    "args": [
+     11599872,
+     11600128
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_Bool8Value:2",
+    "test_node": "tests/native/test_Script_Bool8Value.py::test_Script_Bool8Value_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_Bool8Value_writes_the_script_value-3",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "80ffffff0000000000000000000060c0747c560000000000"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "de022f75e5a7200f47dad76f9b104aaa1dc58c92706adc5d6a42b3f0506f4cbc",
+   "inputs": {
+    "args": [
+     11599872,
+     11600128
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "80"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_Bool8Value:3",
+    "test_node": "tests/native/test_Script_Bool8Value.py::test_Script_Bool8Value_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_Bool8Value_writes_the_script_value-4",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "ffffffff00000000000000000000f0bf747c560000000000"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3e0246d5ef677b261fb643a5f1bac032e0f21578653360b0c87a60391fd48383",
+   "inputs": {
+    "args": [
+     11599872,
+     11600128
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_Bool8Value:4",
+    "test_node": "tests/native/test_Script_Bool8Value.py::test_Script_Bool8Value_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "cb28f371b1aa37be3e6a017613de904ac6941ff72f7f9b85c3ebaf0710796352",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T22:54:50Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "8a01928e6211bfecb8bba9c848ee8e4fa81e6b30222263794c16057b269df9f5",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@1f061f71e"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4947712,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "script",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/Script_Bool8Value.c",
+  "symbol": "Script_Bool8Value"
+ }
+}
