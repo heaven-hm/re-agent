@@ -15,20 +15,25 @@
  */
 #include "world.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 void AlarmLight_Activate(AlarmLight * alarmLight)
 {
-  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(alarmLight));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
-
-  if (*(char *)(alphaAngle + 0x1a2) == '\0') {
-    *(uint8_t *)(alphaAngle + 0x1a2) = 1;
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(alphaAngle));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(alphaAngle + 0x1a0));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isDestroyed_0053c2c0,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(alphaAngle + 0x1a1));
+  rt_native_method_enter(0x0043A710u, "AlarmLight_Activate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(alarmLight)));
+  int32_t alphaAngle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((alarmLight)))));
+  uint32_t frame = src_guest_stack_alloc(0xc0u);
+  char * task_name = (char *)igi_ptr((uintptr_t)(frame + 0u));
+  char * symbol_name = (char *)igi_ptr((uintptr_t)(frame + 0x40u));
+  if (*((char *)igi_ptr((uintptr_t)((alphaAngle + 0x1a2)))) == '\0') {
+    *((uint8_t *)igi_ptr((uintptr_t)((alphaAngle + 0x1a2)))) = 1;
+    Task_GetName(((char *)igi_ptr((uintptr_t)((task_name)))), ((Task *)igi_ptr((uintptr_t)((alphaAngle)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isOn_0053b68c,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((alphaAngle + 0x1a0)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isDestroyed_0053c2c0,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((alphaAngle + 0x1a1)))));
   }
+  src_guest_stack_free(0xc0u);
   return;
 
 }
