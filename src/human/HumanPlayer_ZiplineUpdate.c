@@ -17,21 +17,26 @@
 
 void HumanPlayer_ZiplineUpdate(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  uint32_t stateMachine = (uint32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
-  float * floatPtr1;
-  float floatValue2;
+  rt_native_method_enter(0x0040DEF0u, "HumanPlayer_ZiplineUpdate", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayerStateMachine)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)));
+  uint8_t * human = (uint8_t *)igi_ptr((uintptr_t)humanPlayer);
+  __typeof__(1.0) speed;
+  __typeof__(1.0) previous;
 
-  Human_GetClimbObject((Human *)(uintptr_t)(human));
-  floatPtr1 = (float *)(human + 0x664);
-  floatValue2 = *(float *)(human + 0xdb0) * 0.99 + -*(float *)(human + 0xdac) * 88.30976;
-  *floatPtr1 = *(float *)(human + 0xda4);
-  *(float *)(human + 0xdb0) = floatValue2;
-  *(uint32_t *)(human + 0x668) = *(uint32_t *)(human + 0xda8);
-  *(uint32_t *)(human + 0x66c) = *(uint32_t *)(human + 0xdac);
-  *floatPtr1 = floatValue2 * *floatPtr1;
-  *(float *)(human + 0x668) = floatValue2 * *(float *)(human + 0x668);
-  *(float *)(human + 0x66c) = floatValue2 * *(float *)(human + 0x66c);
+  Human_GetClimbObject(((Human *)igi_ptr((uintptr_t)(humanPlayer))));
+  previous = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0xdb0))));
+  speed = -((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0xdac)))) *
+      (__typeof__(1.0))igi_bits_float(0x42b09e99u)) +
+      previous * (__typeof__(1.0))igi_bits_float(0x3f7d70a4u);
+  *((uint32_t *)igi_ptr((uintptr_t)(human + 0x664))) = *((uint32_t *)igi_ptr((uintptr_t)(human + 0xda4)));
+  *((uint32_t *)igi_ptr((uintptr_t)(human + 0x668))) = *((uint32_t *)igi_ptr((uintptr_t)(human + 0xda8)));
+  *((uint32_t *)igi_ptr((uintptr_t)(human + 0x66c))) = *((uint32_t *)igi_ptr((uintptr_t)(human + 0xdac)));
+  *((uint32_t *)igi_ptr((uintptr_t)(human + 0xdb0))) = igi_float_bits(speed);
+  *((uint32_t *)igi_ptr((uintptr_t)(human + 0x664))) = igi_float_bits(speed *
+      (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x664)))));
+  *((uint32_t *)igi_ptr((uintptr_t)(human + 0x668))) = igi_float_bits(speed *
+      (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x668)))));
+  *((uint32_t *)igi_ptr((uintptr_t)(human + 0x66c))) = igi_float_bits(speed *
+      (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x66c)))));
   return;
 
 }
