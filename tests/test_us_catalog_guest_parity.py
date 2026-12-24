@@ -155,7 +155,7 @@ EVIDENCE_BATCH_NAMES = [
 
 GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
-    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'ParamExpression_Parse', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete'}
+    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ParamExpression_Parse', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete'}
     | set(NARROW_PARAM_NAMES)
     | set(EVIDENCE_BATCH_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
@@ -583,6 +583,10 @@ def test_param_q_task_note_copy_guest_parity(emu: Emu) -> None:
 
 def test_spline_obj_segment_delete_guest_parity(emu: Emu) -> None:
     pytest.skip("guest-side cube removal uses the inactive DynCube_Remove callee; the retail-oracle differential test supplies the verification evidence.")
+
+
+def test_lzss_decompress_guest_parity(emu: Emu) -> None:
+    pytest.skip("guest-side decompression allocates through HeapAlloc; the retail-oracle differential test supplies the verification evidence.")
 
 
 def test_task_type_new_guest_parity(emu: Emu) -> None:
