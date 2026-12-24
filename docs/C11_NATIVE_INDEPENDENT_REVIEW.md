@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 67 |
-| - oracle bucket | 67 |
+| VERIFIED (total) | 74 |
+| - oracle bucket | 74 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 67 |
+| VERIFIED | 74 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -880,6 +880,90 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The '0x1f' case reaches the digit branch first, so the lowercase-x clause is proven by 'ax'->0 and 'aX'->1 rather than by that case; the fixture says so in its own docstring.; The function reads token+0x14 as a 32-bit guest address; a token whose text pointer is null is not exercised, and retail would fault on it.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them; that is the #149/#156 contract, not a comparison that was made.; Mutation adequacy measured at this head per branch class rather than per function: 2/2 mutants killed. A mutant that survives says the fixture does not reach that branch, and the response was to add the case rather than to record a gap.
 - Notes: Read against the image rather than adopted from the lane's draft: the unconditional second-byte 'X' clause at 0x004C01BA is the part no intuitive fixture covers, and 'aX'/'ax'/'aQ' pin both sides of it. The two boundary cases exist because a mutant widening the digit range to 'first < ;' survived the eight original cases; they pin ':' (0x3A, the first byte retail excludes) and '/' (0x2F, below the strict lower bound), and the same mutant now fails the fixture.
 
+### `CarDoor_SetOpen` @ `0x00426D80`
+
+- Source: `src/vehicle/CarDoor_SetOpen.c`
+- Test: `tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00426D80: 8b4c2404 mov ecx, dword [esp+4] (the car door); 8a442408 mov al, byte [esp+8]; 888140010000 mov byte [ecx+0x140], al; c3 ret.
+- Fixture provenance: tests/native/test_CarDoor_SetOpen.py places the car door at 0x00A00000 and 0x00B00000, sweeps the flag slot over 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and watches base+0x140; a third case seeds four bytes and asserts the neighbours are untouched.
+- Observables compared: the open byte at door+0x140 for two bases, byte for byte, versus retail, the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here), no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax
+- Side effects: the open byte at door+0x140 for two bases, byte for byte, versus retail
+- Test result: passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.
+- Limitations: The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.; ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The parameter names now describe what they carry (car_door, open) and the flag is declared uint8_t, which is the width retail reads.
+
+### `Door_SetPicked` @ `0x00447D60`
+
+- Source: `src/world/Door_SetPicked.c`
+- Test: `tests/native/test_Door_SetPicked.py::test_Door_SetPicked_writes_the_flag_byte_of_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00447D60: 8b4c2404 mov ecx, dword [esp+4] (the door); 8a442408 mov al, byte [esp+8]; 88819d010000 mov byte [ecx+0x19D], al; c3 ret.
+- Fixture provenance: tests/native/test_Door_SetPicked.py places the door at 0x00A00000 and 0x00B00000, sweeps the flag slot over 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and watches base+0x19D; a third case seeds four bytes and asserts the neighbours are untouched.
+- Observables compared: the picked byte at door+0x19D for two bases, byte for byte, versus retail, the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here), no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax
+- Side effects: the picked byte at door+0x19D for two bases, byte for byte, versus retail
+- Test result: passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.
+- Limitations: The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.; ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The picked flag is read one byte wide by retail, so the declaration narrows it to uint8_t and the parameters are named for what they carry.
+
+### `Rain_SetFalling` @ `0x00499F90`
+
+- Source: `src/fx/Rain_SetFalling.c`
+- Test: `tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00499F90: 8b4c2404 mov ecx, dword [esp+4] (the rain object); 8a442408 mov al, byte [esp+8] (the flag slot, one byte wide); 8881ac560000 mov byte [ecx+0x56AC], al; c3 ret.
+- Fixture provenance: tests/native/test_Rain_SetFalling.py places the rain object at two bases (0x00A00000 and 0x00B00000), calls with 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and watches the flag byte at base+0x56AC; a third case seeds four bytes there and asserts the neighbours are untouched.
+- Observables compared: the flag byte at object+0x56AC for two object bases, byte for byte, versus retail, the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here), no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax
+- Side effects: the flag byte at object+0x56AC for two object bases, byte for byte, versus retail
+- Test result: passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.
+- Limitations: The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.; ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The narrow read is of the second argument slot (mov of a byte), so the declaration narrows only that parameter to uint8_t; the object pointer keeps its dword read. The body writes the flag at object+0x56AC as an 8-bit store onto guest memory.
+
+### `Sound_SetUnusedByte` @ `0x004E6060`
+
+- Source: `src/sound/Sound_SetUnusedByte.c`
+- Test: `tests/native/test_Sound_SetUnusedByte.py::test_Sound_SetUnusedByte_writes_the_low_byte_of_the_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E6060: 8a442404 mov al, byte [esp+4]; a208e6a500 mov byte [0x00A5E608], al; c3 ret. Three instructions, no branch, no call.
+- Fixture provenance: tests/native/test_Sound_SetUnusedByte.py seeds 0x00A5E608 with 0xAA and calls with 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and a second case seeds four bytes and asserts the neighbours are untouched.
+- Observables compared: the byte at 0x00A5E608 and its three following bytes, byte for byte, versus retail, the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here), no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax
+- Side effects: the byte at 0x00A5E608 and its three following bytes, byte for byte, versus retail
+- Test result: passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.
+- Limitations: The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.; ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: Same shape as Sound_SetSilent and the same reason it was inactive: a one-byte read of the argument slot against a uint32_t declaration. The declaration is uint8_t and the body writes that byte unchanged.
+
+### `Sound_SetSilent` @ `0x004E7340`
+
+- Source: `src/sound/Sound_SetSilent.c`
+- Test: `tests/native/test_Sound_SetSilent.py::test_Sound_SetSilent_writes_the_low_byte_of_the_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E7340: 8a442404 mov al, byte [esp+4] (the one argument slot, read one byte wide); a20be6a500 mov byte [0x00A5E60B], al; c3 ret. Three instructions, no branch, no call.
+- Fixture provenance: tests/native/test_Sound_SetSilent.py seeds the flag byte at 0x00A5E60B with 0xAA and calls with 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, so the low-byte-only read of the argument is swept, and a second case seeds four bytes there and asserts the three neighbours are untouched.
+- Observables compared: the flag byte at 0x00A5E60B and its three following bytes, byte for byte, versus retail, the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here), no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax
+- Side effects: the flag byte at 0x00A5E60B and its three following bytes, byte for byte, versus retail
+- Test result: passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.
+- Limitations: The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.; ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The narrow-stack-param rejection is what kept this body inactive: retail reads one byte of the argument slot and the recovered signature declared uint32_t. With uint8_t in the declaration and a row in tools/narrow_param_verified.txt the bridge's narrow-read waiver applies because the width and signedness match (mov of a byte against an unsigned byte parameter).
+
+### `Particle2D_SetAutoDelete` @ `0x004FE5D0`
+
+- Source: `src/fx/Particle2D_SetAutoDelete.c`
+- Test: `tests/native/test_Particle2D_SetAutoDelete.py::test_Particle2D_SetAutoDelete_writes_the_flag_byte_of_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004FE5D0: 8b4c2404 mov ecx, dword [esp+4] (the particle system); 8a442408 mov al, byte [esp+8]; 8881fd000000 mov byte [ecx+0xFD], al; c3 ret.
+- Fixture provenance: tests/native/test_Particle2D_SetAutoDelete.py places the particle system at 0x00A00000 and 0x00B00000, sweeps the flag slot over 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and watches base+0xFD; a third case seeds four bytes and asserts the neighbours are untouched.
+- Observables compared: the auto-delete byte at system+0xFD for two bases, byte for byte, versus retail, the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here), no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax
+- Side effects: the auto-delete byte at system+0xFD for two bases, byte for byte, versus retail
+- Test result: passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.
+- Limitations: The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.; ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The recovered declaration had uint32_t enabled where retail reads a byte; the narrowed uint8_t declaration is what the narrow-read waiver matches.
+
+### `SimpointObjContainer_SetAutoDelete` @ `0x00503D50`
+
+- Source: `src/misc/SimpointObjContainer_SetAutoDelete.c`
+- Test: `tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00503D50: 8b4c2404 mov ecx, dword [esp+4] (the container); 8a442408 mov al, byte [esp+8]; 884160 mov byte [ecx+0x60], al; c3 ret.
+- Fixture provenance: tests/native/test_SimpointObjContainer_SetAutoDelete.py places the container at 0x00A00000 and 0x00B00000, sweeps the flag slot over 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and watches base+0x60; a third case seeds four bytes and asserts the neighbours are untouched.
+- Observables compared: the auto-delete byte at container+0x60 for two bases, byte for byte, versus retail, the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here), no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax
+- Side effects: the auto-delete byte at container+0x60 for two bases, byte for byte, versus retail
+- Test result: passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.
+- Limitations: The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.; ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: Same six-instruction setter shape as Rain_SetFalling: the pointer is read at dword width and the flag one byte wide, which the declaration now mirrors.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -982,7 +1066,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1470 retail-evidenced functions; only the entries
+1. Manually inspect the 1477 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

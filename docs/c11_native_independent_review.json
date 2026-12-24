@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 67,
+  "VERIFIED": 74,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 67,
-  "VERIFIED_oracle_bucket": 67,
+  "VERIFIED_total": 74,
+  "VERIFIED_oracle_bucket": 74,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 1723
+  "total_records": 1730
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -186574,6 +186574,874 @@
      "Mutation adequacy measured at this head per branch class rather than per function: 2/2 mutants killed. A mutant that survives says the fixture does not reach that branch, and the response was to add the case rather than to record a gap."
     ],
     "notes": "Read against the image rather than adopted from the lane's draft: the unconditional second-byte 'X' clause at 0x004C01BA is the part no intuitive fixture covers, and 'aX'/'ax'/'aQ' pin both sides of it. The two boundary cases exist because a mutant widening the digit range to 'first < ;' survived the eight original cases; they pin ':' (0x3A, the first byte retail excludes) and '/' (0x2F, below the strict lower bound), and the same mutant now fails the fixture.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "CarDoor_SetOpen",
+   "address": "0x00426D80",
+   "module": "vehicle",
+   "source": "src/vehicle/CarDoor_SetOpen.c",
+   "signature": "void CarDoor_SetOpen(int32_t car_door, uint8_t open)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_leaves_the_neighbouring_bytes_alone",
+    "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object"
+   ],
+   "test_files": [
+    "tests/native/test_CarDoor_SetOpen.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_leaves_the_neighbouring_bytes_alone": "handwritten",
+    "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_CarDoor_SetOpen.py"
+    ],
+    "watch": [
+     "tests/native/test_CarDoor_SetOpen.py"
+    ],
+    "direct_check": [
+     "tests/native/test_CarDoor_SetOpen.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_CarDoor_SetOpen.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 17,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 17,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 17
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00426D80: CarDoor_SetOpen"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/vehicle/CarDoor_SetOpen.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 17"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 17"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "aab573625",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00426D80: 8b4c2404 mov ecx, dword [esp+4] (the car door); 8a442408 mov al, byte [esp+8]; 888140010000 mov byte [ecx+0x140], al; c3 ret.",
+    "fixture_provenance": "tests/native/test_CarDoor_SetOpen.py places the car door at 0x00A00000 and 0x00B00000, sweeps the flag slot over 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and watches base+0x140; a third case seeds four bytes and asserts the neighbours are untouched.",
+    "observables": [
+     "the open byte at door+0x140 for two bases, byte for byte, versus retail",
+     "the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here)",
+     "no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax"
+    ],
+    "side_effects": [
+     "the open byte at door+0x140 for two bases, byte for byte, versus retail"
+    ],
+    "test_result": "passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.",
+     "ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The parameter names now describe what they carry (car_door, open) and the flag is declared uint8_t, which is the width retail reads.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Door_SetPicked",
+   "address": "0x00447D60",
+   "module": "world",
+   "source": "src/world/Door_SetPicked.c",
+   "signature": "void Door_SetPicked(int32_t door, uint8_t picked)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Door_SetPicked.py::test_Door_SetPicked_leaves_the_neighbouring_bytes_alone",
+    "tests/native/test_Door_SetPicked.py::test_Door_SetPicked_writes_the_flag_byte_of_the_object"
+   ],
+   "test_files": [
+    "tests/native/test_Door_SetPicked.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Door_SetPicked.py::test_Door_SetPicked_leaves_the_neighbouring_bytes_alone": "handwritten",
+    "tests/native/test_Door_SetPicked.py::test_Door_SetPicked_writes_the_flag_byte_of_the_object": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Door_SetPicked.py"
+    ],
+    "watch": [
+     "tests/native/test_Door_SetPicked.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Door_SetPicked.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Door_SetPicked.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 17,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 17,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 17
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00447D60: Door_SetPicked"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/Door_SetPicked.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 17"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 17"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "aab573625",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Door_SetPicked.py::test_Door_SetPicked_writes_the_flag_byte_of_the_object",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00447D60: 8b4c2404 mov ecx, dword [esp+4] (the door); 8a442408 mov al, byte [esp+8]; 88819d010000 mov byte [ecx+0x19D], al; c3 ret.",
+    "fixture_provenance": "tests/native/test_Door_SetPicked.py places the door at 0x00A00000 and 0x00B00000, sweeps the flag slot over 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and watches base+0x19D; a third case seeds four bytes and asserts the neighbours are untouched.",
+    "observables": [
+     "the picked byte at door+0x19D for two bases, byte for byte, versus retail",
+     "the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here)",
+     "no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax"
+    ],
+    "side_effects": [
+     "the picked byte at door+0x19D for two bases, byte for byte, versus retail"
+    ],
+    "test_result": "passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.",
+     "ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The picked flag is read one byte wide by retail, so the declaration narrows it to uint8_t and the parameters are named for what they carry.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Rain_SetFalling",
+   "address": "0x00499F90",
+   "module": "fx",
+   "source": "src/fx/Rain_SetFalling.c",
+   "signature": "void Rain_SetFalling(int32_t result, uint8_t enabled)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_leaves_the_neighbouring_bytes_alone",
+    "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   ],
+   "test_files": [
+    "tests/native/test_Rain_SetFalling.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_leaves_the_neighbouring_bytes_alone": "handwritten",
+    "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Rain_SetFalling.py"
+    ],
+    "watch": [
+     "tests/native/test_Rain_SetFalling.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Rain_SetFalling.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Rain_SetFalling.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 17,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 17,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 17
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00499F90: Rain_SetFalling"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/Rain_SetFalling.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 17"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 17"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "aab573625",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00499F90: 8b4c2404 mov ecx, dword [esp+4] (the rain object); 8a442408 mov al, byte [esp+8] (the flag slot, one byte wide); 8881ac560000 mov byte [ecx+0x56AC], al; c3 ret.",
+    "fixture_provenance": "tests/native/test_Rain_SetFalling.py places the rain object at two bases (0x00A00000 and 0x00B00000), calls with 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and watches the flag byte at base+0x56AC; a third case seeds four bytes there and asserts the neighbours are untouched.",
+    "observables": [
+     "the flag byte at object+0x56AC for two object bases, byte for byte, versus retail",
+     "the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here)",
+     "no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax"
+    ],
+    "side_effects": [
+     "the flag byte at object+0x56AC for two object bases, byte for byte, versus retail"
+    ],
+    "test_result": "passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.",
+     "ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The narrow read is of the second argument slot (mov of a byte), so the declaration narrows only that parameter to uint8_t; the object pointer keeps its dword read. The body writes the flag at object+0x56AC as an 8-bit store onto guest memory.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Sound_SetUnusedByte",
+   "address": "0x004E6060",
+   "module": "sound",
+   "source": "src/sound/Sound_SetUnusedByte.c",
+   "signature": "void Sound_SetUnusedByte(uint8_t value)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Sound_SetUnusedByte.py::test_Sound_SetUnusedByte_leaves_the_neighbouring_bytes_alone",
+    "tests/native/test_Sound_SetUnusedByte.py::test_Sound_SetUnusedByte_writes_the_low_byte_of_the_slot"
+   ],
+   "test_files": [
+    "tests/native/test_Sound_SetUnusedByte.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Sound_SetUnusedByte.py::test_Sound_SetUnusedByte_leaves_the_neighbouring_bytes_alone": "handwritten",
+    "tests/native/test_Sound_SetUnusedByte.py::test_Sound_SetUnusedByte_writes_the_low_byte_of_the_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Sound_SetUnusedByte.py"
+    ],
+    "watch": [
+     "tests/native/test_Sound_SetUnusedByte.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Sound_SetUnusedByte.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Sound_SetUnusedByte.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 9,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 9,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 9
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E6060: Sound_SetUnusedByte"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/Sound_SetUnusedByte.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 9"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 9"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "aab573625",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Sound_SetUnusedByte.py::test_Sound_SetUnusedByte_writes_the_low_byte_of_the_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E6060: 8a442404 mov al, byte [esp+4]; a208e6a500 mov byte [0x00A5E608], al; c3 ret. Three instructions, no branch, no call.",
+    "fixture_provenance": "tests/native/test_Sound_SetUnusedByte.py seeds 0x00A5E608 with 0xAA and calls with 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and a second case seeds four bytes and asserts the neighbours are untouched.",
+    "observables": [
+     "the byte at 0x00A5E608 and its three following bytes, byte for byte, versus retail",
+     "the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here)",
+     "no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax"
+    ],
+    "side_effects": [
+     "the byte at 0x00A5E608 and its three following bytes, byte for byte, versus retail"
+    ],
+    "test_result": "passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.",
+     "ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "Same shape as Sound_SetSilent and the same reason it was inactive: a one-byte read of the argument slot against a uint32_t declaration. The declaration is uint8_t and the body writes that byte unchanged.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Sound_SetSilent",
+   "address": "0x004E7340",
+   "module": "sound",
+   "source": "src/sound/Sound_SetSilent.c",
+   "signature": "void Sound_SetSilent(uint8_t enabled)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Sound_SetSilent.py::test_Sound_SetSilent_leaves_the_neighbouring_bytes_alone",
+    "tests/native/test_Sound_SetSilent.py::test_Sound_SetSilent_writes_the_low_byte_of_the_slot"
+   ],
+   "test_files": [
+    "tests/native/test_Sound_SetSilent.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Sound_SetSilent.py::test_Sound_SetSilent_leaves_the_neighbouring_bytes_alone": "handwritten",
+    "tests/native/test_Sound_SetSilent.py::test_Sound_SetSilent_writes_the_low_byte_of_the_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Sound_SetSilent.py"
+    ],
+    "watch": [
+     "tests/native/test_Sound_SetSilent.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Sound_SetSilent.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Sound_SetSilent.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 9,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 9,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 9
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E7340: Sound_SetSilent"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/Sound_SetSilent.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 9"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 9"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "aab573625",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Sound_SetSilent.py::test_Sound_SetSilent_writes_the_low_byte_of_the_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E7340: 8a442404 mov al, byte [esp+4] (the one argument slot, read one byte wide); a20be6a500 mov byte [0x00A5E60B], al; c3 ret. Three instructions, no branch, no call.",
+    "fixture_provenance": "tests/native/test_Sound_SetSilent.py seeds the flag byte at 0x00A5E60B with 0xAA and calls with 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, so the low-byte-only read of the argument is swept, and a second case seeds four bytes there and asserts the three neighbours are untouched.",
+    "observables": [
+     "the flag byte at 0x00A5E60B and its three following bytes, byte for byte, versus retail",
+     "the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here)",
+     "no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax"
+    ],
+    "side_effects": [
+     "the flag byte at 0x00A5E60B and its three following bytes, byte for byte, versus retail"
+    ],
+    "test_result": "passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.",
+     "ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The narrow-stack-param rejection is what kept this body inactive: retail reads one byte of the argument slot and the recovered signature declared uint32_t. With uint8_t in the declaration and a row in tools/narrow_param_verified.txt the bridge's narrow-read waiver applies because the width and signedness match (mov of a byte against an unsigned byte parameter).",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Particle2D_SetAutoDelete",
+   "address": "0x004FE5D0",
+   "module": "fx",
+   "source": "src/fx/Particle2D_SetAutoDelete.c",
+   "signature": "void Particle2D_SetAutoDelete(int32_t particleSystem, uint8_t enabled)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Particle2D_SetAutoDelete.py::test_Particle2D_SetAutoDelete_leaves_the_neighbouring_bytes_alone",
+    "tests/native/test_Particle2D_SetAutoDelete.py::test_Particle2D_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   ],
+   "test_files": [
+    "tests/native/test_Particle2D_SetAutoDelete.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Particle2D_SetAutoDelete.py::test_Particle2D_SetAutoDelete_leaves_the_neighbouring_bytes_alone": "handwritten",
+    "tests/native/test_Particle2D_SetAutoDelete.py::test_Particle2D_SetAutoDelete_writes_the_flag_byte_of_the_object": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Particle2D_SetAutoDelete.py"
+    ],
+    "watch": [
+     "tests/native/test_Particle2D_SetAutoDelete.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Particle2D_SetAutoDelete.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Particle2D_SetAutoDelete.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 17,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 17,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 17
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004FE5D0: Particle2D_SetAutoDelete"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/Particle2D_SetAutoDelete.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 17"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 17"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "aab573625",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Particle2D_SetAutoDelete.py::test_Particle2D_SetAutoDelete_writes_the_flag_byte_of_the_object",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004FE5D0: 8b4c2404 mov ecx, dword [esp+4] (the particle system); 8a442408 mov al, byte [esp+8]; 8881fd000000 mov byte [ecx+0xFD], al; c3 ret.",
+    "fixture_provenance": "tests/native/test_Particle2D_SetAutoDelete.py places the particle system at 0x00A00000 and 0x00B00000, sweeps the flag slot over 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and watches base+0xFD; a third case seeds four bytes and asserts the neighbours are untouched.",
+    "observables": [
+     "the auto-delete byte at system+0xFD for two bases, byte for byte, versus retail",
+     "the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here)",
+     "no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax"
+    ],
+    "side_effects": [
+     "the auto-delete byte at system+0xFD for two bases, byte for byte, versus retail"
+    ],
+    "test_result": "passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.",
+     "ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The recovered declaration had uint32_t enabled where retail reads a byte; the narrowed uint8_t declaration is what the narrow-read waiver matches.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SimpointObjContainer_SetAutoDelete",
+   "address": "0x00503D50",
+   "module": "misc",
+   "source": "src/misc/SimpointObjContainer_SetAutoDelete.c",
+   "signature": "void SimpointObjContainer_SetAutoDelete(int32_t container, uint8_t enabled)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_leaves_the_neighbouring_bytes_alone",
+    "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   ],
+   "test_files": [
+    "tests/native/test_SimpointObjContainer_SetAutoDelete.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_leaves_the_neighbouring_bytes_alone": "handwritten",
+    "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SimpointObjContainer_SetAutoDelete.py"
+    ],
+    "watch": [
+     "tests/native/test_SimpointObjContainer_SetAutoDelete.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SimpointObjContainer_SetAutoDelete.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_SimpointObjContainer_SetAutoDelete.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 17,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 17,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 17
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00503D50: SimpointObjContainer_SetAutoDelete"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/SimpointObjContainer_SetAutoDelete.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 17"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 17"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "aab573625",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00503D50: 8b4c2404 mov ecx, dword [esp+4] (the container); 8a442408 mov al, byte [esp+8]; 884160 mov byte [ecx+0x60], al; c3 ret.",
+    "fixture_provenance": "tests/native/test_SimpointObjContainer_SetAutoDelete.py places the container at 0x00A00000 and 0x00B00000, sweeps the flag slot over 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and watches base+0x60; a third case seeds four bytes and asserts the neighbours are untouched.",
+    "observables": [
+     "the auto-delete byte at container+0x60 for two bases, byte for byte, versus retail",
+     "the bytes around the written field, byte for byte, versus retail (a wider store than retail's shows up here)",
+     "no return value is compared: the declaration is void because retail leaves eax as the caller left it apart from the byte it reads, and the bridge measured no caller that reads eax"
+    ],
+    "side_effects": [
+     "the auto-delete byte at container+0x60 for two bases, byte for byte, versus retail"
+    ],
+    "test_result": "passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The upper bits of eax after the call are the caller's in retail (the body reads the flag into AL); the void declaration states what retail's own callers observe, which the bridge's caller-read analysis measured as nothing.",
+     "ebp/ebx/edi/esi and esp_delta stay uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "Same six-instruction setter shape as Rain_SetFalling: the pointer is read at dword width and the flag one byte wide, which the declaration now mirrors.",
     "accepted": true
    },
    "status": "VERIFIED"

@@ -18,3 +18,10 @@
 # US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
 
 AppMain_WinMain	0x0048F530	stdcall:0x10	c2 10 00 at 0x0048F8DE -- `ret 0x10`, the callee pops four argument dwords; the body's three-parameter declaration does not describe this cleanup (open on #177)
+Sound_SetSilent	0x004E7340	cdecl	c3 at 0x004E7349 -- `ret` with no immediate, so the caller pops the one argument slot; the declaration `uint32_t Sound_SetSilent(uint8_t enabled)` is cdecl and reads the slot's low byte only
+Sound_SetUnusedByte	0x004E6060	cdecl	c3 at 0x004E6063 -- `ret` with no immediate, so the caller pops the one argument slot; the declaration `uint32_t Sound_SetUnusedByte(uint8_t value)` is cdecl
+Rain_SetFalling	0x00499F90	cdecl	c3 at 0x00499F9E -- `ret` with no immediate, so the caller pops both argument slots; the declaration `uint32_t Rain_SetFalling(int32_t result, uint8_t enabled)` is cdecl
+Particle2D_SetAutoDelete	0x004FE5D0	cdecl	c3 at 0x004FE5DE -- `ret` with no immediate, so the caller pops both argument slots; the declaration `uint32_t Particle2D_SetAutoDelete(int32_t particleSystem, uint8_t enabled)` is cdecl
+CarDoor_SetOpen	0x00426D80	cdecl	c3 at 0x00426D8E -- `ret` with no immediate, so the caller pops both argument slots; the declaration `uint32_t CarDoor_SetOpen(int32_t car_door, uint8_t open)` is cdecl
+Door_SetPicked	0x00447D60	cdecl	c3 at 0x00447D6E -- `ret` with no immediate, so the caller pops both argument slots; the declaration `uint32_t Door_SetPicked(int32_t door, uint8_t picked)` is cdecl
+SimpointObjContainer_SetAutoDelete	0x00503D50	cdecl	c3 at 0x00503D5B -- `ret` with no immediate, so the caller pops both argument slots; the declaration `uint32_t SimpointObjContainer_SetAutoDelete(int32_t container, uint8_t enabled)` is cdecl

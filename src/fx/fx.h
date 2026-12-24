@@ -141,7 +141,7 @@ int32_t Particle2D_New();
 void Particle2D_Open(void);
 void Particle2D_Remove(Particle2DTask * particle2DTask, int intValue);
 void Particle2D_Run(Particle2DTask * particle2DTask);
-uint32_t Particle2D_SetAutoDelete();
+void Particle2D_SetAutoDelete(int32_t particleSystem, uint8_t enabled);
 uint32_t Particle2D_SetLevel();
 void Particle2D_Translate(Particle2DTask * particle2DTask, const double * doublePtr);
 void ParticleSystem_Delete(ParticleSystem * particleSystem2);
@@ -197,7 +197,7 @@ Rain * Rain_New(void * dataPtr, char * text, int intValue, float floatValue, flo
 void Rain_Render(Rain * rain);
 void Rain_Restore(void);
 void Rain_SetAlpha(Rain * rain, float floatValue);
-uint32_t Rain_SetFalling();
+void Rain_SetFalling(int32_t result, uint8_t enabled);
 void Rain_UpdateGrid(Rain * rain);
 uint32_t Rain_Update_00499CF0();
 uint32_t SkyDome_Color(const float * floatPtr, const float * floatPtr2, const float * floatPtr3, const float * floatPtr4, float floatValue, float floatValue4);
