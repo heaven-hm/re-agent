@@ -52,6 +52,9 @@ EXTERNAL_CALLS = {
     # (runtime/src/main.c).
     "src_guest_stack_alloc", "src_guest_stack_free",
     "rt_native_method_enter",
+    # Guest code-pointer adapter: retail VA of a recovered function, and the
+    # call through a guest address (declared in src/igi.h, runtime/src/main.c).
+    "igi_guest_function", "igi_call_guest",
     # x87 pseudo-intrinsics and floating-point flags printed by Ghidra.
     "ABS", "CARRY4", "NAN", "ROUND", "SQRT", "f2xm1", "fcos", "fpatan",
     "fptan", "fscale", "fsin", "log2",

@@ -15,11 +15,17 @@
  */
 #include "ai.h"
 
-uint32_t AIAction_SetStep(uint32_t aiState, int32_t valueA, CodePointer * enter, uint32_t step)
+uint32_t AIAction_SetStep(uint32_t aiState, int32_t valueA, GuestCodePointer enter, uint32_t step)
 {
-  *(uint32_t *)(valueA + 0x24) = step;
-  if (enter != (CodePointer *)0x0) {
-    (*enter)(aiState,valueA);
+  rt_native_method_enter(0x0048AE70u, "AIAction_SetStep", 4u, (uint64_t)(uint32_t)(aiState), (uint64_t)(uint32_t)(valueA), (uint64_t)(uint32_t)(enter), (uint64_t)(uint32_t)(step));
+  /* retail leaves eax holding the action (the first instruction loads it), and the
+   * handler's own eax when one is called; there is no zeroing before the return. */
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x24)))) = step;
+  uint32_t result = (uint32_t)valueA;
+  if (enter != 0u) {
+    /* the handler is called through its 32-bit guest address, cdecl, two args */
+    uint32_t arguments[2] = { aiState, (uint32_t)valueA };
+    result = igi_call_guest(enter, 2u, arguments);
   }
-  return 0;
+  return result;
 }
