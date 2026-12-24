@@ -635,3 +635,5 @@ Viewport_Shutdown	0x004E80D0	cdecl	c3 at 0x004E80F0 -- `ret` with no immediate, 
 HumanCamera_Close	0x00484CF0	cdecl	c3 at 0x00484D1F -- `ret` with no immediate, cdecl (void HumanCamera_Close(void))
 Adpcm_Init	0x00496420	cdecl	c3 at 0x00496441 -- bare `ret`, the two arguments are popped by the caller (uint32_t Adpcm_Init(uint16_t * state, uint16_t channels))
 Lzss_Decompress	0x00530740	cdecl	c3 at 0x005307FA -- `ret` with no immediate, caller pops the arguments
+TaskType_Find	0x00401A70	cdecl	c3 at 0x00401AD8 -- `ret` with no immediate, caller pops the arguments
+VarString_Free	0x004F1340	cdecl	c3 at 0x004F13C9 -- `ret` with no immediate, caller pops the arguments

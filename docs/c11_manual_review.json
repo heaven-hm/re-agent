@@ -15260,6 +15260,50 @@
       "source_inspected": true,
       "test_node": "tests/native/test_Lzss_Decompress.py::test_Lzss_Decompress_empty_bitstream_writes_nothing_and_keeps_destination",
       "test_result": ""
+    },
+    "TaskType_Find": {
+      "test_node": "tests/native/test_TaskType_Find.py::test_TaskType_Find_returns_the_matching_index",
+      "source_inspected": true,
+      "retail_disassembly_inspected": true,
+      "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00401A70, which walk the task-type table from 0x00AF5F05 in 0x30-byte strides; for each entry whose flag byte at +0x25 is set, compare TaskType_GetName(index) with the queried text and return the index. The bridge refused the recovered body at implicit-int-to-ptr-assign; the pointer local assignment now goes through the explicit guest-pointer adapter, igi_ptr((uintptr_t)(...)), which leaves the addressing unchanged.",
+      "fixture_provenance": "the fixture seeds entry zero's name pointer at 0x00AF5EE0 and its flag byte at 0x00AF5F05 so the scan compares a real name.",
+      "observables": [
+        "eax (the matched index) against retail",
+        "the stack frame and callee-saved registers against retail"
+      ],
+      "side_effects": [
+        "The body walks guest memory the fixture seeded; the compared region covers every byte it writes."
+      ],
+      "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+      "limitations": [
+        "The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body."
+      ],
+      "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+      "accepted": true,
+      "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+      "reviewed_at": "2026-12-24"
+    },
+    "VarString_Free": {
+      "test_node": "tests/native/test_VarString_Free.py::test_VarString_Free_clears_an_empty_string",
+      "source_inspected": true,
+      "retail_disassembly_inspected": true,
+      "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1340, which release the TaskRef entries a VarString owns, then its text buffer and expression, clearing each pointer. The bridge refused the recovered body at implicit-int-to-ptr-assign; the pointer local assignment now goes through the explicit guest-pointer adapter, igi_ptr((uintptr_t)(...)), which leaves the addressing unchanged.",
+      "fixture_provenance": "the fixture gives the VarString an empty entry list (count at +0x4C is zero) and cleared text and expression slots so both sides walk the same path.",
+      "observables": [
+        "eax and the string's cleared slots against retail",
+        "the stack frame and callee-saved registers against retail"
+      ],
+      "side_effects": [
+        "The body walks guest memory the fixture seeded; the compared region covers every byte it writes."
+      ],
+      "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+      "limitations": [
+        "The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body."
+      ],
+      "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+      "accepted": true,
+      "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+      "reviewed_at": "2026-12-24"
     }
   },
   "reviewed_at": "2026-12-23",
