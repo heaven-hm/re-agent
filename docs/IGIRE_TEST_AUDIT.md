@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch11` at `e40a81f95` - e40a81f95 Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch11
-**Integration base:** `origin/develop` at `65a7863f6` (merge-base `408c8bbda`)
+**Branch:** branch `swarm2700/indirect-call-batch12` at `ffa6d5b98` - ffa6d5b98 Activate SoundDefGroup_Run (batch 12)
+**Integration base:** `origin/develop` at `217f59722` (merge-base `ccb9df248`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2408 | `build/gen/active_src_files.txt` |
-| Verified manifest entries | 298 (298 names, 298 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
+| Active C11 natives | 2419 | `build/gen/active_src_files.txt` |
+| Verified manifest entries | 304 (304 names, 304 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2413 | tree |
+| `tests/native/test_*.py` files | 2421 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2388 of 2571 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2396 of 2579 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -26,9 +26,9 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 1. **retail oracle test** - some test module feeds the name or its US address to `Harness.check`, `check_native_file`, or `UnicornOracle.run` (guests-only `Emu.diff` modules do not count);
 2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
-- Entries with a retail-oracle test: **298 / 298**
-- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **294 / 298**
-- Entries without any recorded passing retail comparison in the last session: **298** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
+- Entries with a retail-oracle test: **304 / 304**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **300 / 304**
+- Entries without any recorded passing retail comparison in the last session: **304** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **238 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2403 of 2408 active hooks have no passing retail comparison** in the last recorded session: 5 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2418 of 2419 active hooks have no passing retail comparison** in the last recorded session: 1 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,14 +62,12 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-4 test files exist on the integration base and are absent from this branch: **2** per-function native tests and **2** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+2 test files exist on the integration base and are absent from this branch: **1** per-function native tests and **1** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/menu/Text_GetRect.json` | test module | 6aa7e9c63 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-10-p2 |
-| `tests/golden/world/Door_FindNearest.json` | test module | 6aa7e9c63 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-10-p2 |
-| `tests/native/test_Door_FindNearest.py` | per-function test | fd85edc7d x87 batch 10: activate Door_FindNearest and Text_GetRect |
-| `tests/native/test_Text_GetRect.py` | per-function test | fd85edc7d x87 batch 10: activate Door_FindNearest and Text_GetRect |
+| `tests/golden/config/Config_GetActivePlayerProfileIndex.json` | test module | 785a8ef93 x87 int-conversion: rewrite Config_GetActivePlayerProfileIndex onto the ScriptValue layout |
+| `tests/native/test_Config_GetActivePlayerProfileIndex.py` | per-function test | 785a8ef93 x87 int-conversion: rewrite Config_GetActivePlayerProfileIndex onto the ScriptValue layout |
 
 ## Test modules in this tree
 
@@ -77,8 +75,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2413 | 2413 | 2286 |
-| **total** | **2571** | **2571** | **2388** |
+| `native` | 2421 | 2421 | 2294 |
+| **total** | **2579** | **2579** | **2396** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -168,6 +166,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AIDetection_GetEvent0.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_GetEvent1.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_GetEvent2.py` | 1 | 1 | yes |
+| `tests/native/test_AIDetection_Init.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_Remove.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetector_RemoveSlot.py` | 1 | 1 | yes |
 | `tests/native/test_AIEvent_GetCurrent.py` | 1 | 1 | yes |
@@ -560,6 +559,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Config_FixDisplayModes.py` | 1 | 1 | no |
 | `tests/native/test_Config_GetAction.py` | 1 | 16 | yes |
 | `tests/native/test_Config_GetActionCount.py` | 1 | 1 | yes |
+| `tests/native/test_Config_GetActivePlayerProfileIndex.py` | 1 | 1 | yes |
 | `tests/native/test_Config_GetDefaultKeys.py` | 1 | 1 | yes |
 | `tests/native/test_Config_GetDifficultyName.py` | 1 | 1 | yes |
 | `tests/native/test_Config_GetGraphicOptions.py` | 1 | 1 | yes |
@@ -1324,6 +1324,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Lightmap_GetResPath.py` | 1 | 1 | yes |
 | `tests/native/test_Lightmap_UploadObject.py` | 1 | 1 | yes |
 | `tests/native/test_Lightmaps_Free.py` | 1 | 1 | yes |
+| `tests/native/test_Line2_Intersect.py` | 1 | 1 | yes |
 | `tests/native/test_LineFilter_DrawPrim.py` | 2 | 2 | yes |
 | `tests/native/test_LineFilter_New.py` | 1 | 1 | yes |
 | `tests/native/test_LineFilter_SetLevel.py` | 1 | 1 | yes |
@@ -1373,6 +1374,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Main_ParseUSACB.py` | 1 | 1 | yes |
 | `tests/native/test_Main_ParseWinInputCB.py` | 1 | 1 | yes |
 | `tests/native/test_Main_ParseWindowCB.py` | 1 | 1 | yes |
+| `tests/native/test_Matrix_SetScale.py` | 1 | 1 | yes |
 | `tests/native/test_Medipack_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Mem_ClearMode.py` | 1 | 1 | yes |
 | `tests/native/test_Mem_GetMode.py` | 1 | 1 | yes |
@@ -1468,6 +1470,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Mesh3D_GetEvent3.py` | 1 | 1 | yes |
 | `tests/native/test_Mesh3D_GetEvent5.py` | 1 | 1 | yes |
 | `tests/native/test_Mesh3D_GetExcludeMethod.py` | 1 | 1 | yes |
+| `tests/native/test_Mesh3D_GetVertex.py` | 1 | 1 | yes |
+| `tests/native/test_Mesh3D_GetWorldVertex.py` | 1 | 1 | yes |
 | `tests/native/test_Mesh3D_SetLodScale.py` | 2 | 2 | yes |
 | `tests/native/test_Mesh3D_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_MeshBatch_Add.py` | 1 | 1 | yes |
@@ -1784,6 +1788,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Qvm_Pop.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_PopSymbol.py` | 1 | 1 | no |
 | `tests/native/test_Qvm_PushAddress.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_PushFloat.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_PushInt.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_PushString.py` | 1 | 1 | no |
 | `tests/native/test_Qvm_PushSymbol.py` | 1 | 1 | yes |
@@ -2025,6 +2030,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SoundDefGroup_GetName.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_Info.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGroup_Run.py` | 2 | 2 | yes |
 | `tests/native/test_SoundDefGroup_SetPos.py` | 1 | 3 | yes |
 | `tests/native/test_SoundDefGroup_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_Stop.py` | 1 | 1 | yes |
