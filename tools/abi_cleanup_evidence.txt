@@ -306,3 +306,5 @@ Light_Pop	0x004DAA00	cdecl	c3 at 0x004DAA1C -- plain `ret`, caller pops (void, n
 QObj_Close	0x004D9790	cdecl	c3 at 0x004D97D0 -- plain `ret`, caller pops (void, no arguments)
 Stream_Init	0x00495A60	cdecl	c3 at 0x00495A82 -- plain `ret`, caller pops (void, no arguments)
 VirModel_SaveCount	0x004CEF30	cdecl	c3 at 0x004CEF3A -- plain `ret`, caller pops (void, no arguments)
+Light_Open	0x004DA880	cdecl	c3 at 0x004DA893 -- plain `ret`, caller pops the four Pool_Init arguments
+CellMask_Init	0x004E55C0	cdecl	c3 at 0x004E55E6 -- plain `ret`, caller pops the four Pool_Init arguments

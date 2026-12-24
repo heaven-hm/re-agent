@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 358 |
-| - oracle bucket | 358 |
+| VERIFIED (total) | 360 |
+| - oracle bucket | 360 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 358 |
+| VERIFIED | 360 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -4372,6 +4372,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; The callees' pooled path is not exercised: every case sets pooled=0 so Pool_Free is not entered.
 - Notes: Activated by the analyzer entry recovery (the address was swallowed inside 0x005315B0's tail-jump chain).
 
+### `Light_Open` @ `0x004DA880`
+
+- Source: `src/light/Light_Open.c`
+- Test: `tests/native/test_Light_Open.py::test_Light_Open_initialises_the_light_pool`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DA880: 6a 04 push 4; 6a 03 push 3; 6a 28 push 0x28; 68 e0 41 b0 00 push 0x00B041E0; e8 70 62 fd ff call 0x004B0B00 (Pool_Init); 83 c4 10 add esp,0x10; c3 ret. The four pushed arguments are the pool VA, element size 0x28, count 3 and alignment 4.
+- Fixture provenance: tests/native/test_Light_Open.py::test_Light_Open_initialises_the_light_pool seeds the deterministic pool header words at 0x00B041E8..0x00B04200 and watches 0x18 bytes; the retail path's HeapAlloc is answered by tests.unicorn_oracle.HEAP_IMPORT_STUBS and the two heap-pointer words at 0x00B041E0/0x00B041E4 are normalised out because each side allocates from its own heap.
+- Observables compared: pool header words 0x00B041E8..0x00B04200 versus retail, the allocated element stride and size in the pool header, the pool_used counter and capacity words
+- Side effects: c, a, l, l, s,  , P, o, o, l, _, I, n, i, t,  , a, t,  , 0, x, 0, 0, 4, B, 0, B, 0, 0, ;,  , s, t, o, r, e, s,  , f, o, u, r,  , h, e, a, d, e, r,  , w, o, r, d, s,  , (, c, o, u, n, t,  , 3, ,,  , s, t, r, i, d, e,  , 0, x, 2, c, ,,  , s, i, z, e,  , 0, x, 2, 8, ),  , a, n, d,  , t, w, o,  , a, l, l, o, c, a, t, o, r,  , p, o, i, n, t, e, r, s,  , a, t,  , 0, x, 0, 0, B, 0, 4, 1, E, 0, ;,  , n, o,  , o, t, h, e, r,  , m, e, m, o, r, y
+- Test result: 1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: element size 0x28 -> 0x29 and count 3 -> 4, both as a DiffResult comparison on the pool header.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; The two heap-pointer words of the pool header come from each side's allocator and are normalised out; the deterministic header words are compared.
+- Notes: Body fix for analyzer entry recovery: the decompiled body passed the address of the globalData_00b041e0 host mirror, but retail pushes the guest VA 0x00B041E0 through Pool_Init; the body now passes it through the igi_ptr guest-pointer adapter (same shape as QCube_Reset).
+
+### `CellMask_Init` @ `0x004E55C0`
+
+- Source: `src/ai/CellMask_Init.c`
+- Test: `tests/native/test_CellMask_Init.py::test_CellMask_Init_allocates_the_first_event_and_opens_the_pool`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E55C0: e8 2b c3 f1 ff call 0x004018F0 (Task_GetRootType); 50 push eax; e8 f5 c1 f1 ff call 0x004017C0 (TaskEvent_Alloc); 6a 00 push 0; 68 e8 03 00 00 push 0x3e8; 6a 04 push 4; 68 e0 19 b0 00 push 0x00B019E0; a2 08 e4 a5 00 mov byte ptr [0x00A5E408],al; e8 1d b5 fc ff call 0x004B0B00 (Pool_Init); 83 c4 14 add esp,0x14; c3 ret.
+- Fixture provenance: tests/native/test_CellMask_Init.py seeds the root type 0x0054F928 = 3, a zeroed 254-slot task-event table at 0x0054F930 and the pool header words at 0x00B019E8, and watches the whole event table, the byte at 0x00A5E408 and the pool header. HeapAlloc is answered by HEAP_IMPORT_STUBS and the two heap-pointer words are normalised out.
+- Observables compared: event table 0x0054F930..0x0054FF20 versus retail (allocated slot marked used), the byte written at 0x00A5E408, pool header words 0x00B019E8..0x00B01A00 versus retail
+- Side effects: c, a, l, l, s,  , T, a, s, k, _, G, e, t, R, o, o, t, T, y, p, e, ,,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , a, n, d,  , P, o, o, l, _, I, n, i, t, ;,  , m, a, r, k, s,  , o, n, e,  , e, v, e, n, t,  , s, l, o, t,  , u, s, e, d,  , a, n, d,  , s, t, o, r, e, s,  , t, h, e,  , l, o, w,  , b, y, t, e,  , o, f,  , t, h, e,  , e, v, e, n, t,  , i, n, d, e, x,  , a, t,  , 0, x, 0, 0, A, 5, E, 4, 0, 8, ;,  , w, r, i, t, e, s,  , f, o, u, r,  , p, o, o, l,  , h, e, a, d, e, r,  , w, o, r, d, s,  , a, n, d,  , t, w, o,  , a, l, l, o, c, a, t, o, r,  , p, o, i, n, t, e, r, s,  , a, t,  , 0, x, 0, 0, B, 0, 1, 9, E, 0
+- Test result: 1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: pool count 1000 -> 999 and element size 4 -> 8, both as a DiffResult comparison on the pool header.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; The pool's two heap-pointer words come from each side's allocator and are normalised out.
+- Notes: Body fix for analyzer entry recovery: the decompiled body passed the address of the globalData_00b019e0 host mirror where retail pushes the guest VA 0x00B019E0; rewritten with the igi_ptr guest-pointer adapter.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -4474,7 +4498,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1761 retail-evidenced functions; only the entries
+1. Manually inspect the 1763 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
