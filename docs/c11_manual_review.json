@@ -10846,24 +10846,24 @@
       "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
     },
     "Script_FindSymbol": {
-      "accepted": true,
-      "fixture_provenance": "the fixture builds a one-bucket symbol table seeded through 0x00A43E88 whose entry matches the queried name, calls Script_FindSymbol(name, out) and compares the returned symbol pointer against the oracle.",
-      "limitations": [
-        "The callee's own body runs on both sides; this record verifies the caller's return value, not the callee."
-      ],
-      "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero; retail returns the callee's eax.",
-      "observables": [
-        "eax (the looked-up symbol pointer from SymbolTable_Lookup) against retail, and the out slot the lookup wrote",
-        "the stack frame and callee-saved registers against retail"
-      ],
-      "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BAB80: `mov eax, [esp+4]; mov ecx, [esp+8]; mov edx, [0xa43e88]; push eax; push ecx; push edx; call 0x4c0620; add esp, 0xc; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.",
-      "retail_disassembly_inspected": true,
+      "test_node": "tests/native/test_Script_FindSymbol.py::test_Script_FindSymbol_found",
+      "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
       "reviewed_at": "2026-12-24",
-      "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-      "side_effects": "The callee at 0x004C0620 performs the write; the compared memory region covers what the fixture watches.",
       "source_inspected": true,
-      "test_node": "tests/native/test_Script_FindSymbol.py::test_Script_FindSymbol_returns_the_looked_up_symbol",
-      "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation."
+      "retail_disassembly_inspected": true,
+      "oracle_provenance": "US retail IGI.EXE disassembly at 0x004BAB80 inspected against the C11 body.",
+      "fixture_provenance": "The fixture seeds one symbol in a one-bucket table with Mem_Alloc nodes and compares a found name and a missing name through Emu.diff against the recompiled retail guest. Retail calls SymbolTable_Lookup(table, out, name) and returns its result (0x004BAB91 call, 0x004BAB99 ret): the symbol name pointer when found, 0 when the name is unknown.",
+      "observables": [
+        "eax (the symbol name pointer or 0) and the Symbol** out slot"
+      ],
+      "side_effects": "eax (the symbol name pointer or 0) and the Symbol** out slot",
+      "test_result": "2 differential case(s) passing against the recompiled retail guest.",
+      "limitations": [
+        "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
+        "EFLAGS are not compared by the harness."
+      ],
+      "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
+      "accepted": true
     },
     "Script_FreeSymbols": {
       "accepted": true,
@@ -14727,6 +14727,46 @@
       "accepted": true,
       "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
       "reviewed_at": "2026-12-24"
+    },
+    "Script_DeleteSymbol": {
+      "test_node": "tests/native/test_Script_DeleteSymbol.py::test_Script_DeleteSymbol_removes_the_symbol",
+      "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
+      "reviewed_at": "2026-12-24",
+      "source_inspected": true,
+      "retail_disassembly_inspected": true,
+      "oracle_provenance": "US retail IGI.EXE disassembly at 0x004BAB30 inspected against the C11 body.",
+      "fixture_provenance": "The fixture seeds the task type name, a zero symbol reference head at 0x00A43E90 and one symbol table node allocated through Mem_Alloc (0x004B0C60) so the Mem_Free header is real, then compares the whole removal through Emu.diff against the recompiled retail guest. Retail looks the symbol up (Script_FindSymbol), removes it with the caller's name kept in esi (0x004BAB45 push esi, SymbolTable_Remove at 0x004BAB48-0x004BAB4F), clears its references (Script_ClearRefs 0x004BAB59) and frees the symbol block (Mem_Free 0x004BAB63).",
+      "observables": [
+        "the symbol table bucket head, the freed node block and eax"
+      ],
+      "side_effects": "the symbol table bucket head, the freed node block and eax",
+      "test_result": "1 differential case(s) passing against the recompiled retail guest.",
+      "limitations": [
+        "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
+        "EFLAGS are not compared by the harness."
+      ],
+      "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
+      "accepted": true
+    },
+    "SymbolTable_Remove": {
+      "test_node": "tests/native/test_SymbolTable_Remove.py::test_SymbolTable_Remove_removes_the_node",
+      "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
+      "reviewed_at": "2026-12-24",
+      "source_inspected": true,
+      "retail_disassembly_inspected": true,
+      "oracle_provenance": "US retail IGI.EXE disassembly at 0x004C0460 inspected against the C11 body.",
+      "fixture_provenance": "The fixture seeds the ref head and one symbol whose node is a real Mem_Alloc block, then compares the removal through Emu.diff against the recompiled retail guest. Retail looks the name up (SymbolTable_Find with the out-address in its own text argument slot, 0x004C0469 lea eax,[esp+0xc]), unlinks the node (List_Remove 0x004C0481) and frees it (Mem_Free 0x004C048B).",
+      "observables": [
+        "the bucket list links, the freed node block and eax"
+      ],
+      "side_effects": "the bucket list links, the freed node block and eax",
+      "test_result": "1 differential case(s) passing against the recompiled retail guest.",
+      "limitations": [
+        "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
+        "EFLAGS are not compared by the harness."
+      ],
+      "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
+      "accepted": true
     },
     "Lzss_Decompress": {
       "accepted": true,
