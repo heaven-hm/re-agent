@@ -2816,7 +2816,7 @@
    "observables": [
     "eax (the 0/1 result) versus retail for every case",
     "the seeded node, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "none: the body only reads guest memory"
@@ -2839,7 +2839,7 @@
    "observables": [
     "the whole 0x800-byte human region, byte for byte, versus retail",
     "eax versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "one dword store of zero at human+0x7e8"
@@ -2862,7 +2862,7 @@
    "observables": [
     "the whole 0x800-byte human region, byte for byte, versus retail",
     "eax versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "one dword store of one at human+0x7e8"
@@ -2885,7 +2885,7 @@
    "observables": [
     "the whole 0x500-byte screen region, byte for byte, versus retail",
     "eax versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "one dword store of zero at statusScreen+0x4e8"
@@ -2908,7 +2908,7 @@
    "observables": [
     "eax (the slot value) versus retail for every case",
     "the seeded manager region, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "none: the body only reads guest memory"
@@ -2931,7 +2931,7 @@
    "observables": [
     "eax (the pointed-at word or zero) versus retail for every case",
     "the human and node regions, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "none: the body only reads guest memory"
@@ -2954,7 +2954,7 @@
    "observables": [
     "eax (the pointed-at word or zero) versus retail for every case",
     "the human and node regions, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "none: the body only reads guest memory"
@@ -2977,7 +2977,7 @@
    "observables": [
     "eax (the target word) versus retail for every case",
     "all three seeded regions, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "none: the body only reads guest memory"
@@ -3000,7 +3000,7 @@
    "observables": [
     "eax (the list pointer or zero) versus retail for both cases",
     "the AI state and list regions, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "none: the body only reads guest memory"
@@ -3023,7 +3023,7 @@
    "observables": [
     "eax (the message address) versus retail for every index",
     "the screen region and all target words, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "none: the body only reads guest memory"
@@ -3046,7 +3046,7 @@
    "observables": [
     "eax (the product) versus retail for both cases",
     "grid, sprite and frame regions, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "none: the body reads guest memory and calls Sprite_Height, which also reads only"
@@ -3068,7 +3068,7 @@
    "fixture_provenance": "tests/native/test_List_AddTail.py seeds a 0x10-byte list at 0x00B00000 with the sentinel at list+4, covering the empty list (head 0, tail sentinel) and a two-node list whose tail is 0x00B01100; the new node is 0x00B01200.",
    "observables": [
     "eax and the whole list and node regions, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "four dword stores: node.next, node.prev, the previous tail's next pointer, and the list's tail slot"
@@ -3090,7 +3090,7 @@
    "fixture_provenance": "tests/native/test_List_InsertBefore.py seeds a middle-of-chain case (before 0x00B01000, predecessor 0x00B01100, node 0x00B01200) and an at-tail case whose predecessor link points at the sentinel, asserting each rewritten link.",
    "observables": [
     "eax and the before, predecessor and node regions, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "four dword stores rewriting predecessor.next, node.prev, before.prev and node.next"
@@ -3112,7 +3112,7 @@
    "fixture_provenance": "tests/native/test_List_AddHead.py seeds a 4-byte head slot at 0x00B00000 over a one-node list (old head 0x00B01000) and a two-node list (old head followed by 0x00B01100).",
    "observables": [
     "eax and the list and node regions, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
    "side_effects": [
     "four dword stores: list[0], node.prev, node.next and the old head's prev"
