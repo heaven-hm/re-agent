@@ -17,27 +17,33 @@
 
 void HumanAI_GetTargetPos(Vec3d * vec3D, HumanAI * humanAI)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(vec3D));
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
+  rt_native_method_enter(0x00451380u, "HumanAI_GetTargetPos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)vec3D);
+  uint8_t * aiState = (uint8_t *)igi_ptr((uintptr_t)humanAI);
+  uint32_t aiBlock;
+  uint32_t cubeList;
+  uint32_t cube;
+  uint32_t position;
   char crouching;
-  uint32_t * position;
-  int32_t intValue3;
-  uint32_t * uintPtr4;
+  int index;
+  union { __typeof__(1.0) value; uint64_t bits; } height;
 
-  position = (uint32_t *)DynCubeObj_GetPosition(**(uint32_t **)(*(int32_t *)(aiState + 0x3aa8) + 0xc))
-  ;
-  uintPtr4 = out;
-  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
-    *uintPtr4 = *position;
-    position = position + 1;
-    uintPtr4 = uintPtr4 + 1;
+  aiBlock = *((uint32_t *)igi_ptr((uintptr_t)(aiState + 0x3aa8)));
+  cubeList = *((uint32_t *)igi_ptr((uintptr_t)(aiBlock + 0x0c)));
+  cube = *((uint32_t *)igi_ptr((uintptr_t)cubeList));
+  position = (uint32_t)DynCubeObj_GetPosition((int32_t)cube);
+  for (index = 0; index < 6; index++) {
+    *((uint32_t *)igi_ptr((uintptr_t)(out + index * 4))) =
+        *((uint32_t *)igi_ptr((uintptr_t)(position + index * 4)));
   }
-  crouching = Human_IsCrouching((Human *)(uintptr_t)(**(uint32_t **)(*(int32_t *)(aiState + 0x3aa8) + 0xc)));
+  crouching = Human_IsCrouching(((Human *)igi_ptr((uintptr_t)(cube))));
+  height.bits = *((uint64_t *)igi_ptr((uintptr_t)(out + 0x10)));
   if (crouching == '\0') {
-    *(double *)(out + 4) = *(double *)(out + 4) + 2048.0;
-    return;
+    height.value = height.value + 2048.0;
+  } else {
+    height.value = height.value + 1024.0;
   }
-  *(double *)(out + 4) = *(double *)(out + 4) + 1024.0;
+  *((uint64_t *)igi_ptr((uintptr_t)(out + 0x10))) = height.bits;
   return;
 
 }

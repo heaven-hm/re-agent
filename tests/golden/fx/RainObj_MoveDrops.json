@@ -1,0 +1,185 @@
+{
+ "cases": [
+  {
+   "case_id": "test_RainObj_MoveDrops_drops_stay_above_limit-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11545420,
+      "bytes": "0000b1000001b100"
+     },
+     {
+      "addr": 11545724,
+      "bytes": "0000a041"
+     },
+     {
+      "addr": 11545768,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0000c03f00002040000060400000003f0000003f0000003f"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "0000c03f00002040000060400000003f0000003f0000003f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "76f8795b39ed57be1ff5ea86f3898a3b8539ca45892c941037787dab12d39299",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11545420,
+      "bytes": "0000b1000001b100"
+     },
+     {
+      "addr": 11545724,
+      "bytes": "0000a041"
+     },
+     {
+      "addr": 11545768,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0000803f00000040000040400000003f0000003f0000003f"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "0000803f00000040000040400000003f0000003f0000003f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RainObj_MoveDrops:0",
+    "test_node": "tests/native/test_RainObj_MoveDrops.py::test_RainObj_MoveDrops_drops_stay_above_limit"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_RainObj_MoveDrops_drops_removed_below_limit-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11545416,
+      "bytes": "000000000001b1000000b100"
+     },
+     {
+      "addr": 11545420,
+      "bytes": "0001b1000000b100"
+     },
+     {
+      "addr": 11545724,
+      "bytes": "0000a041"
+     },
+     {
+      "addr": 11545768,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0000c03f000020400000ecc10000003f0000003f0000003f"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "0000803f00000040000040400000003f0000003f0000003f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "62a7a4c9080f25390a5368557719e3d0ea753313b543e8b1f52b7cbac2259890",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11545416,
+      "bytes": "000000000000000000000000"
+     },
+     {
+      "addr": 11545420,
+      "bytes": "0000b1000001b100"
+     },
+     {
+      "addr": 11545724,
+      "bytes": "0000a041"
+     },
+     {
+      "addr": 11545768,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0000803f000000400000f0c10000003f0000003f0000003f"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "0000803f00000040000040400000003f0000003f0000003f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RainObj_MoveDrops:1",
+    "test_node": "tests/native/test_RainObj_MoveDrops.py::test_RainObj_MoveDrops_drops_removed_below_limit"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "bcfe44f4e21fda8c925f0619759800eafec13923a10808cc76a1b6702358430b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T20:59:37Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "fbc38f7f65b811722eb85ef1bb5003ddc9cb1938b92ae870d30aefa08c06949a",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@c919db2d3"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5206192,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "fx",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void RainObj_MoveDrops(RainObj * rainObj)",
+  "source": "src/fx/RainObj_MoveDrops.c",
+  "symbol": "RainObj_MoveDrops"
+ }
+}

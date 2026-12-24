@@ -17,21 +17,38 @@
 
 void Mesh3D_GetVertex(float * floatPtr, RigidMeshObj * rigidMeshObj, int intValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
-  int32_t object = (int32_t)igi_guest_addr((const void *)(rigidMeshObj));
-  int32_t index = (int32_t)(intValue);
-  int32_t intValue1;
-  float * floatPtr2;
+  rt_native_method_enter(0x004D0970u, "Mesh3D_GetVertex", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(rigidMeshObj)), (uint64_t)(uint32_t)(intValue));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)floatPtr);
+  uint8_t * object = (uint8_t *)igi_ptr((uintptr_t)rigidMeshObj);
+  int32_t index = (int32_t)intValue;
+  uint32_t holder;
+  uint32_t model;
+  uint32_t list;
+  uint32_t vertices;
+  uint32_t vertex;
+  int component;
 
-  if ((*(int32_t **)(object + 0x6c) != (int32_t *)0x0) && (intValue1 = **(int32_t **)(object + 0x6c), intValue1 != 0))
-  {
-    floatPtr2 = (float *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(intValue1 + 0xc) + 0xc) + 0x88) + index * 0x10);
-    *out = *floatPtr2;
-    out[1] = floatPtr2[1];
-    out[2] = floatPtr2[2];
-    *out = *(float *)(object + 0x98) * *out;
-    out[1] = *(float *)(object + 0x9c) * out[1];
-    out[2] = *(float *)(object + 0xa0) * out[2];
+  holder = *((uint32_t *)igi_ptr((uintptr_t)(object + 0x6c)));
+  if (holder == 0) {
+    return;
+  }
+  model = *((uint32_t *)igi_ptr((uintptr_t)holder));
+  if (model == 0) {
+    return;
+  }
+  list = *((uint32_t *)igi_ptr((uintptr_t)(model + 0x0c)));
+  vertices = *((uint32_t *)igi_ptr((uintptr_t)(list + 0x0c)));
+  vertices = *((uint32_t *)igi_ptr((uintptr_t)(vertices + 0x88)));
+  vertex = vertices + (uint32_t)index * 0x10;
+  for (component = 0; component < 3; component++) {
+    *((uint32_t *)igi_ptr((uintptr_t)(out + component * 4))) =
+        *((uint32_t *)igi_ptr((uintptr_t)(vertex + component * 4)));
+  }
+  for (component = 0; component < 3; component++) {
+    uint32_t scale = *((uint32_t *)igi_ptr((uintptr_t)(object + 0x98 + component * 4)));
+    uint32_t value = *((uint32_t *)igi_ptr((uintptr_t)(out + component * 4)));
+    *((uint32_t *)igi_ptr((uintptr_t)(out + component * 4))) =
+        igi_float_bits(igi_bits_float(scale) * igi_bits_float(value));
   }
   return;
 

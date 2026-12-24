@@ -17,22 +17,27 @@
 
 void Human_GetEyePos(double * doublePtr, Human * human2)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(doublePtr));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
+  rt_native_method_enter(0x00465820u, "Human_GetEyePos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(doublePtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)doublePtr);
+  uint8_t * human = (uint8_t *)igi_ptr((uintptr_t)human2);
   char crouching;
+  union { __typeof__(1.0) value; uint64_t bits; } eye, offset;
 
-  out[4] = 0xe147ae14;
-  out[5] = 0x40a6147a;
-  crouching = Human_IsCrouching((Human *)(uintptr_t)(human));
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x10))) = 0xe147ae14u;
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x14))) = 0x40a6147au;
+  crouching = Human_IsCrouching(((Human *)igi_ptr((uintptr_t)(human2))));
   if (crouching != '\0') {
-    out[4] = 0x66666666;
-    out[5] = 0x40966666;
+    *((uint32_t *)igi_ptr((uintptr_t)(out + 0x10))) = 0x66666666u;
+    *((uint32_t *)igi_ptr((uintptr_t)(out + 0x14))) = 0x40966666u;
   }
-  *out = *(uint32_t *)(human + 0x20);
-  out[1] = *(uint32_t *)(human + 0x24);
-  out[2] = *(uint32_t *)(human + 0x28);
-  out[3] = *(uint32_t *)(human + 0x2c);
-  *(double *)(out + 4) = *(double *)(human + 0x30) + *(double *)(out + 4);
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x00))) = *((uint32_t *)igi_ptr((uintptr_t)(human + 0x20)));
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x04))) = *((uint32_t *)igi_ptr((uintptr_t)(human + 0x24)));
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x08))) = *((uint32_t *)igi_ptr((uintptr_t)(human + 0x28)));
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x0c))) = *((uint32_t *)igi_ptr((uintptr_t)(human + 0x2c)));
+  eye.bits = *((uint64_t *)igi_ptr((uintptr_t)(human + 0x30)));
+  offset.bits = *((uint64_t *)igi_ptr((uintptr_t)(out + 0x10)));
+  eye.value = eye.value + offset.value;
+  *((uint64_t *)igi_ptr((uintptr_t)(out + 0x10))) = eye.bits;
   return;
 
 }

@@ -119,3 +119,5 @@
 0x004DDF60 SectorObject_Create src/object/SectorObject_Create.c
 0x00485D20 StatusMessageScreen_RemoveLine src/menu/StatusMessageScreen_RemoveLine.c
 0x00401270 TaskEvent_WarnLeaks src/qtask/TaskEvent_WarnLeaks.c
+0x00460210 Human_GetViewPartHandler src/human/Human_GetViewPartHandler.c
+0x004601A0 Human_GetViewBarrelHandler src/human/Human_GetViewBarrelHandler.c

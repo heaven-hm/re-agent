@@ -1,0 +1,180 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Human_GetViewPartHandler_writes_part_view_offset-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11535596,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 11599904,
+      "bytes": "000000000000594000000000000069400000000000c07240"
+     },
+     {
+      "addr": 11599984,
+      "bytes": "0000b200"
+     },
+     {
+      "addr": 11600089,
+      "bytes": "01"
+     },
+     {
+      "addr": 11672692,
+      "bytes": "0000c03f000020c000005040"
+     },
+     {
+      "addr": 11672704,
+      "bytes": "0100000002000000030000000400000005000000060000000700000008000000090000000a000000"
+     },
+     {
+      "addr": 11730944,
+      "bytes": "00000000006059400000000000b068400000000000f472400100000002000000030000000400000005000000060000000700000008000000090000000a000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ec72f919de4b79acec1215fffc7edcc6acdb031da4f04d52612f9e6c95de1936",
+   "inputs": {
+    "args": [
+     11534336,
+     11730944
+    ],
+    "mem": [
+     {
+      "addr": 11535596,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 11599904,
+      "bytes": "000000000000594000000000000069400000000000c07240"
+     },
+     {
+      "addr": 11599984,
+      "bytes": "0000b200"
+     },
+     {
+      "addr": 11600089,
+      "bytes": "01"
+     },
+     {
+      "addr": 11672692,
+      "bytes": "0000c03f000020c000005040"
+     },
+     {
+      "addr": 11672704,
+      "bytes": "0100000002000000030000000400000005000000060000000700000008000000090000000a000000"
+     },
+     {
+      "addr": 11730944,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_GetViewPartHandler:0",
+    "test_node": "tests/native/test_Human_GetViewPartHandler.py::test_Human_GetViewPartHandler_writes_part_view_offset"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Human_GetViewPartHandler_inactive_part_no_write-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11535596,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 11600089,
+      "bytes": "00"
+     },
+     {
+      "addr": 11730944,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a0de9699fe0b226d1c16e34a39a84096ca459c5f09edc8f224027332f85cae8e",
+   "inputs": {
+    "args": [
+     11534336,
+     11730944
+    ],
+    "mem": [
+     {
+      "addr": 11535596,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 11600089,
+      "bytes": "00"
+     },
+     {
+      "addr": 11730944,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_GetViewPartHandler:1",
+    "test_node": "tests/native/test_Human_GetViewPartHandler.py::test_Human_GetViewPartHandler_inactive_part_no_write"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7738bde1d1185e9726c39a8d590afc002331cac1ee45b084b5e19344df6807eb",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T20:59:37Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "fbc38f7f65b811722eb85ef1bb5003ddc9cb1938b92ae870d30aefa08c06949a",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@c919db2d3"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4588048,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Human_GetViewPartHandler(Human * human, double * out)",
+  "source": "src/human/Human_GetViewPartHandler.c",
+  "symbol": "Human_GetViewPartHandler"
+ }
+}

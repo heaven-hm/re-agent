@@ -3016,6 +3016,24 @@
       "test_node": "tests/native/test_ComputerItem_AddToList.py::test_ComputerItem_AddToList_adds_item_node",
       "test_result": ""
     },
+    "ComputerMap_ClampCamera": {
+      "accepted": true,
+      "fixture_provenance": "A computer limit centred at (100,200,50) with a 4.0 half-size and camera offsets far outside the 8192 extent; retail clamps them to the extent and recentres.",
+      "limitations": [],
+      "notes": "",
+      "observables": [
+        "0x005bdd78..0x005bdd8f",
+        "eax"
+      ],
+      "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046A200, executed in the Unicorn oracle.",
+      "retail_disassembly_inspected": true,
+      "reviewed_at": "2026-12-25",
+      "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+      "side_effects": [],
+      "source_inspected": true,
+      "test_node": "tests/native/test_ComputerMap_ClampCamera.py::test_ComputerMap_ClampCamera_clamps_camera_to_extent",
+      "test_result": ""
+    },
     "ComputerMap_ClearTarget": {
       "accepted": true,
       "fixture_provenance": "Seeds a live target task reference at map+0x90 so both the removal and the zero store are executed.",
@@ -6893,6 +6911,24 @@
       "test_node": "tests/native/test_HumanAI_GetTarget.py::test_HumanAI_GetTarget_walks_three_hops",
       "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
     },
+    "HumanAI_GetTargetPos": {
+      "accepted": true,
+      "fixture_provenance": "An AI whose target cube pointer chain resolves to a seeded cube; the standing cube contributes the 2048.0 double offset to the third component.",
+      "limitations": [],
+      "notes": "",
+      "observables": [
+        "out[0..5]",
+        "eax"
+      ],
+      "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00451380, executed in the Unicorn oracle.",
+      "retail_disassembly_inspected": true,
+      "reviewed_at": "2026-12-25",
+      "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+      "side_effects": [],
+      "source_inspected": true,
+      "test_node": "tests/native/test_HumanAI_GetTargetPos.py::test_HumanAI_GetTargetPos_crouching_target_position",
+      "test_result": ""
+    },
     "HumanAI_GetTopAction": {
       "accepted": true,
       "fixture_provenance": "tests/native/test_HumanAI_GetTopAction.py seeds the AI state at 0x00B00000 (0x900 bytes) pointing at a 0x40-byte list at 0x00B10000, and calls once with the list's first word 0x00C0FFEE and once with 0.",
@@ -7526,6 +7562,25 @@
       "test_node": "tests/native/test_HumanPlayer_WeaponWaitRun.py::test_HumanPlayer_WeaponWaitRun_advances_a_ready_state_machine",
       "test_result": "1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee."
     },
+    "HumanPlayer_ZiplineUpdate": {
+      "accepted": true,
+      "fixture_provenance": "A human with no climb object and a 4.0 previous speed, with the three seeded position floats at +0xda4; retail computes the blended speed and scales the three floats.",
+      "limitations": [],
+      "notes": "",
+      "observables": [
+        "human+0x664..0x66f",
+        "human+0xdb0",
+        "eax"
+      ],
+      "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040DEF0, executed in the Unicorn oracle.",
+      "retail_disassembly_inspected": true,
+      "reviewed_at": "2026-12-25",
+      "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+      "side_effects": [],
+      "source_inspected": true,
+      "test_node": "tests/native/test_HumanPlayer_ZiplineUpdate.py::test_HumanPlayer_ZiplineUpdate_zipline_speed_from_gravity_term",
+      "test_result": ""
+    },
     "HumanState_Update17": {
       "accepted": true,
       "fixture_provenance": "Seeds a state machine whose +4 points to a 0x400-byte handler table with the real active recorder AppContext_SetActiveCallback (0x0048F180) at the selected slot, flag word +8, +0x10 = 0x55 and a zeroed actor buffer. flags 0x0 selects slot 0x74 and next state 0x1d; flags 0x5 selects slot 0x4c and next state 0x13. Asserts the recorded (state machine, actor) arguments, the +0xC prior-state rotation, the new state at +0x10 and the handler installed at +0x14.",
@@ -7785,6 +7840,24 @@
       "test_node": "tests/native/test_Human_GetEvent1.py::test_Human_GetEvent1_returns_the_stored_slot",
       "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases."
     },
+    "Human_GetEyePos": {
+      "accepted": true,
+      "fixture_provenance": "A standing human with a 2.5 double eye offset at +0x30 and four dwords at +0x20..+0x2c; retail writes the standing offset constant and adds the human's eye height.",
+      "limitations": [],
+      "notes": "",
+      "observables": [
+        "out+0x00..out+0x1c",
+        "eax"
+      ],
+      "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00465820, executed in the Unicorn oracle.",
+      "retail_disassembly_inspected": true,
+      "reviewed_at": "2026-12-25",
+      "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+      "side_effects": [],
+      "source_inspected": true,
+      "test_node": "tests/native/test_Human_GetEyePos.py::test_Human_GetEyePos_crouching_eye_position",
+      "test_result": ""
+    },
     "Human_GetGround": {
       "accepted": true,
       "fixture_provenance": "tests/native/test_Human_GetGround.py seeds the human at 0x00B00000 and the pointed-at node at 0x00B01000, covering a null slot and slots pointing at 0x11223344, 1 and 0xFFFFFFFF.",
@@ -7824,6 +7897,42 @@
       "side_effects": [],
       "source_inspected": true,
       "test_node": "tests/native/test_Human_GetMatrix.py::test_Human_GetMatrix_returns_matrix_pointer",
+      "test_result": ""
+    },
+    "Human_GetViewBarrelHandler": {
+      "accepted": true,
+      "fixture_provenance": "A human with a loaded view barrel whose three offsets and 10 extra words are seeded; retail adds each float offset to the double base and copies the words.",
+      "limitations": [],
+      "notes": "",
+      "observables": [
+        "out+0x00..out+0x3f",
+        "eax"
+      ],
+      "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004601A0, executed in the Unicorn oracle.",
+      "retail_disassembly_inspected": true,
+      "reviewed_at": "2026-12-25",
+      "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+      "side_effects": [],
+      "source_inspected": true,
+      "test_node": "tests/native/test_Human_GetViewBarrelHandler.py::test_Human_GetViewBarrelHandler_inactive_barrel_no_write",
+      "test_result": ""
+    },
+    "Human_GetViewPartHandler": {
+      "accepted": true,
+      "fixture_provenance": "A human with a loaded view part whose three part offsets and 10 extra words are seeded; retail adds each float offset to the double base and copies the words.",
+      "limitations": [],
+      "notes": "",
+      "observables": [
+        "out+0x00..out+0x3f",
+        "eax"
+      ],
+      "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00460210, executed in the Unicorn oracle.",
+      "retail_disassembly_inspected": true,
+      "reviewed_at": "2026-12-25",
+      "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+      "side_effects": [],
+      "source_inspected": true,
+      "test_node": "tests/native/test_Human_GetViewPartHandler.py::test_Human_GetViewPartHandler_inactive_part_no_write",
       "test_result": ""
     },
     "Human_GetWeaponHandler": {
@@ -9667,6 +9776,24 @@
       "test_node": "tests/native/test_Mesh3D_GetBoneWorldVertex.py::test_Mesh3D_GetBoneWorldVertex_clears_six_dwords",
       "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
     },
+    "Mesh3D_GetVertex": {
+      "accepted": true,
+      "fixture_provenance": "A rigid mesh whose table chain resolves vertex 2 at table base+0x20 and a non-unit scale vector; retail copies the vertex and multiplies each component by its scale.",
+      "limitations": [],
+      "notes": "",
+      "observables": [
+        "out[0..2]",
+        "eax"
+      ],
+      "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D0970, executed in the Unicorn oracle.",
+      "retail_disassembly_inspected": true,
+      "reviewed_at": "2026-12-25",
+      "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+      "side_effects": [],
+      "source_inspected": true,
+      "test_node": "tests/native/test_Mesh3D_GetVertex.py::test_Mesh3D_GetVertex_null_mesh_no_vertex",
+      "test_result": ""
+    },
     "Mesh3D_SetLodScale": {
       "accepted": true,
       "fixture_provenance": "tests/native/test_Mesh3D_SetLodScale.py seeds 0x00548370 with a sentinel and calls with 0, 1, 0x3F800000 (1.0f), 0x3FC00000 (1.5f), 0x41C80000, 0xBF800000, 0x7F7FFFFF and 0xFFFFFFFF, asserting the global equals the argument dword.",
@@ -11223,6 +11350,25 @@
       "side_effects": [],
       "source_inspected": true,
       "test_node": "tests/native/test_RainObj_IsCameraOutside.py::test_RainObj_IsCameraOutside_camera_beyond_bound_returns_one",
+      "test_result": ""
+    },
+    "RainObj_MoveDrops": {
+      "accepted": true,
+      "fixture_provenance": "Two drops with position (1,2,3) and velocity (0.5,0.5,0.5) and a bound of 20.0: the moved height 3.5 stays above the -10.0 removal limit.",
+      "limitations": [],
+      "notes": "",
+      "observables": [
+        "rain+0x2b4c..0x2b53",
+        "both drop velocities",
+        "rain+0x2ca8"
+      ],
+      "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F70B0, executed in the Unicorn oracle.",
+      "retail_disassembly_inspected": true,
+      "reviewed_at": "2026-12-25",
+      "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+      "side_effects": [],
+      "source_inspected": true,
+      "test_node": "tests/native/test_RainObj_MoveDrops.py::test_RainObj_MoveDrops_drops_removed_below_limit",
       "test_result": ""
     },
     "Rain_SetFalling": {
@@ -13918,6 +14064,25 @@
       "test_node": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete",
       "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee."
     },
+    "SplinePathGuide_SetStart": {
+      "accepted": true,
+      "fixture_provenance": "A spline task with four nodes of lengths 1, 2, 3 and 4 and a 1.0 scale: the scaled total 6 locates node index 2 with ratio 1.0.",
+      "limitations": [],
+      "notes": "",
+      "observables": [
+        "group+0x28",
+        "group+0x38",
+        "eax"
+      ],
+      "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051B0B0, executed in the Unicorn oracle.",
+      "retail_disassembly_inspected": true,
+      "reviewed_at": "2026-12-25",
+      "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+      "side_effects": [],
+      "source_inspected": true,
+      "test_node": "tests/native/test_SplinePathGuide_SetStart.py::test_SplinePathGuide_SetStart_locates_segment_by_length",
+      "test_result": ""
+    },
     "SplinePathNode_Close": {
       "accepted": true,
       "fixture_provenance": "tests/native/test_SplinePathNode_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -15913,6 +16078,27 @@
       "source_inspected": true,
       "test_node": "tests/native/test_Water_PostDraw.py::test_Water_PostDraw",
       "test_result": "4 dedicated cases passed against retail; golden vector recorded."
+    },
+    "Water_PreDraw": {
+      "accepted": true,
+      "fixture_provenance": "A water object with a 3.5 float level at +0x4c1c and seeded render vectors; retail halves the three copied vectors, widens the level to the double slot, points the renderer at it and pushes the level onto the stack.",
+      "limitations": [],
+      "notes": "",
+      "observables": [
+        "water+0x4b4c..0x4b63",
+        "0x00ba2040",
+        "0x00a81020",
+        "0x00a80308",
+        "renderer+0xdfc"
+      ],
+      "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00518A00, executed in the Unicorn oracle.",
+      "retail_disassembly_inspected": true,
+      "reviewed_at": "2026-12-25",
+      "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+      "side_effects": [],
+      "source_inspected": true,
+      "test_node": "tests/native/test_Water_PreDraw.py::test_Water_PreDraw_predraw_halves_level_vectors",
+      "test_result": ""
     },
     "Water_PushLevel": {
       "accepted": true,

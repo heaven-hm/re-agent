@@ -1,0 +1,356 @@
+{
+ "name": "x87-float-batch10",
+ "rows": [
+  {
+   "function": "Human_GetEyePos",
+   "va": "0x00465820",
+   "module": "human",
+   "case": "standing_eye_position",
+   "code": "import struct\nhuman, out = 0x00B00000, 0x00B02000\nmem = {\n    human + 0x20: struct.pack(\"<4I\", 0x3F800000, 0x40000000, 0x40400000, 0x40800000),\n    human + 0x30: struct.pack(\"<d\", 2.5),\n    human + 0x33D: bytes(1),\n    out: bytes(0x20),\n}\nres = h.check(\"Human_GetEyePos\", args=[out, human], mem=mem, watch={out: 0x20})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00465820, executed in the Unicorn oracle.",
+    "fixture_provenance": "A standing human with a 2.5 double eye offset at +0x30 and four dwords at +0x20..+0x2c; retail writes the standing offset constant and adds the human's eye height.",
+    "observables": [
+     "out+0x00..out+0x1c",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Human_GetEyePos",
+   "va": "0x00465820",
+   "module": "human",
+   "case": "crouching_eye_position",
+   "code": "import struct\nhuman, out = 0x00B00000, 0x00B02000\nmem = {\n    human + 0x20: struct.pack(\"<4I\", 0x3F800000, 0x40000000, 0x40400000, 0x40800000),\n    human + 0x30: struct.pack(\"<d\", -1.25),\n    human + 0x33D: b\"\\x01\",\n    out: bytes(0x20),\n}\nres = h.check(\"Human_GetEyePos\", args=[out, human], mem=mem, watch={out: 0x20})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00465820, executed in the Unicorn oracle.",
+    "fixture_provenance": "A crouching human (crouch byte at +0x33d set) with eye height -1.25; retail selects the crouching offset constants and adds the eye height.",
+    "observables": [
+     "out+0x10..out+0x17",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "HumanAI_GetTargetPos",
+   "va": "0x00451380",
+   "module": "human",
+   "case": "standing_target_position",
+   "code": "import struct\nai, out = 0x00B00000, 0x00B20000\nblock, cube_list, cube = 0x00B10000, 0x00B11000, 0x00B12000\nmem = {\n    ai + 0x3AA8: struct.pack(\"<I\", block),\n    block + 0x0C: struct.pack(\"<I\", cube_list),\n    cube_list: struct.pack(\"<I\", cube),\n    cube + 0x20: struct.pack(\"<6I\", 0x3F800000, 0x40000000, 0x40400000, 0, 0, 0),\n    cube + 0x33D: bytes(1),\n    out: struct.pack(\"<6I\", 0, 0, 0, 0, 0, 0),\n}\nres = h.check(\"HumanAI_GetTargetPos\", args=[out, ai], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00451380, executed in the Unicorn oracle.",
+    "fixture_provenance": "An AI whose target cube pointer chain resolves to a seeded cube; the standing cube contributes the 2048.0 double offset to the third component.",
+    "observables": [
+     "out[0..5]",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "HumanAI_GetTargetPos",
+   "va": "0x00451380",
+   "module": "human",
+   "case": "crouching_target_position",
+   "code": "import struct\nai, out = 0x00B00000, 0x00B20000\nblock, cube_list, cube = 0x00B10000, 0x00B11000, 0x00B12000\nmem = {\n    ai + 0x3AA8: struct.pack(\"<I\", block),\n    block + 0x0C: struct.pack(\"<I\", cube_list),\n    cube_list: struct.pack(\"<I\", cube),\n    cube + 0x20: struct.pack(\"<6I\", 0x3F800000, 0x40000000, 0x40400000, 0, 0, 0),\n    cube + 0x33D: b\"\\x01\",\n    out: struct.pack(\"<6I\", 0, 0, 0, 0, 0, 0),\n}\nres = h.check(\"HumanAI_GetTargetPos\", args=[out, ai], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00451380, executed in the Unicorn oracle.",
+    "fixture_provenance": "A crouching AI target cube; retail adds the 1024.0 double offset instead of 2048.0.",
+    "observables": [
+     "out[0..5]",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Mesh3D_GetVertex",
+   "va": "0x004D0970",
+   "module": "render",
+   "case": "scaled_vertex_components",
+   "code": "import struct\nobj, out = 0x00B00000, 0x00B05000\nholder, model, chain, table = 0x00B01000, 0x00B02000, 0x00B03000, 0x00B04000\nmem = {\n    obj + 0x6C: struct.pack(\"<I\", holder),\n    holder: struct.pack(\"<I\", model),\n    model + 0x0C: struct.pack(\"<I\", chain),\n    chain + 0x0C: struct.pack(\"<I\", table),\n    table + 0x88: struct.pack(\"<I\", 0x00B30000),\n    obj + 0x98: struct.pack(\"<3I\", 0x40000000, 0x3F000000, 0xBF800000),\n    0x00B30020: struct.pack(\"<3I\", 0x3FC00000, 0xC0000000, 0x3E800000),\n    out: bytes(0x0C),\n}\nres = h.check(\"Mesh3D_GetVertex\", args=[out, obj, 2], mem=mem, watch={out: 0x0C})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D0970, executed in the Unicorn oracle.",
+    "fixture_provenance": "A rigid mesh whose table chain resolves vertex 2 at table base+0x20 and a non-unit scale vector; retail copies the vertex and multiplies each component by its scale.",
+    "observables": [
+     "out[0..2]",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Mesh3D_GetVertex",
+   "va": "0x004D0970",
+   "module": "render",
+   "case": "null_mesh_no_vertex",
+   "code": "import struct\nobj, out = 0x00B00000, 0x00B05000\nmem = {\n    obj + 0x6C: struct.pack(\"<I\", 0),\n    out: struct.pack(\"<3I\", 0x3F800000, 0x40000000, 0x40400000),\n}\nres = h.check(\"Mesh3D_GetVertex\", args=[out, obj, 1], mem=mem, watch={out: 0x0C})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D0970, executed in the Unicorn oracle.",
+    "fixture_provenance": "A mesh whose vertex holder is null; retail returns without touching the output.",
+    "observables": [
+     "out[0..2]",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_ZiplineUpdate",
+   "va": "0x0040DEF0",
+   "module": "human",
+   "case": "zipline_speed_from_gravity_term",
+   "code": "import struct\nhuman, sm = 0x00B00000, 0x00B02000\nmem = {\n    human + 0x7B4: struct.pack(\"<I\", 0),\n    human + 0xDA4: struct.pack(\"<3I\", 0x3F800000, 0x40000000, 0x00000000),\n    human + 0xDB0: struct.pack(\"<I\", 0x40800000),\n    human + 0x664: bytes(0x0C),\n}\nres = h.check(\"HumanPlayer_ZiplineUpdate\", args=[sm, human], mem=mem, watch={human + 0x664: 0x0C, human + 0xDB0: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040DEF0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A human with no climb object and a 4.0 previous speed, with the three seeded position floats at +0xda4; retail computes the blended speed and scales the three floats.",
+    "observables": [
+     "human+0x664..0x66f",
+     "human+0xdb0",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_ZiplineUpdate",
+   "va": "0x0040DEF0",
+   "module": "human",
+   "case": "zipline_velocity_term_only",
+   "code": "import struct\nhuman, sm = 0x00B00000, 0x00B02000\nmem = {\n    human + 0x7B4: struct.pack(\"<I\", 0),\n    human + 0xDA4: struct.pack(\"<3I\", 0x3F800000, 0x3F800000, 0x3F000000),\n    human + 0xDB0: struct.pack(\"<I\", 0x00000000),\n    human + 0x664: bytes(0x0C),\n}\nres = h.check(\"HumanPlayer_ZiplineUpdate\", args=[sm, human], mem=mem, watch={human + 0x664: 0x0C, human + 0xDB0: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040DEF0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A human with a 0.5 velocity term at +0xdac and zero previous speed; retail negates and scales the term, then scales the three floats.",
+    "observables": [
+     "human+0x664..0x66f",
+     "human+0xdb0",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Water_PreDraw",
+   "va": "0x00518A00",
+   "module": "fx",
+   "case": "predraw_halves_level_vectors",
+   "code": "import struct\nwater, renderer = 0x00B00000, 0x00B10000\nmem = {\n    0x00A758BD: bytes(2),\n    0x00B818A0: struct.pack(\"<3I\", 0x3F800000, 0x40000000, 0x40400000),\n    0x00BA2030: struct.pack(\"<3I\", 0x40800000, 0x40A00000, 0x40C00000),\n    0x00BA2040: bytes(8),\n    0x00A44344: struct.pack(\"<I\", renderer),\n    renderer + 0xDFC: bytes(4),\n    0x00A81020: struct.pack(\"<i\", 0),\n    0x00A80308: bytes(0x10),\n    water + 0x4B4C: bytes(0x18),\n    water + 0x4C1C: struct.pack(\"<I\", 0x40600000),\n}\nres = h.check(\"Water_PreDraw\", args=[water], mem=mem, watch={0x00BA2040: 8, renderer + 0xDFC: 4, 0x00A81020: 4, 0x00A80308: 0x10, water + 0x4B4C: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00518A00, executed in the Unicorn oracle.",
+    "fixture_provenance": "A water object with a 3.5 float level at +0x4c1c and seeded render vectors; retail halves the three copied vectors, widens the level to the double slot, points the renderer at it and pushes the level onto the stack.",
+    "observables": [
+     "water+0x4b4c..0x4b63",
+     "0x00ba2040",
+     "0x00a81020",
+     "0x00a80308",
+     "renderer+0xdfc"
+    ]
+   }
+  },
+  {
+   "function": "SplinePathGuide_SetStart",
+   "va": "0x0051B0B0",
+   "module": "anim",
+   "case": "locates_segment_by_length",
+   "code": "import struct\ngroup, task, task_table = 0x00B00000, 0x00B11000, 0x00A71890\nmem = {\n    group + 0x20: struct.pack(\"<I\", 7),\n    group + 0x40: struct.pack(\"<I\", 0x3F800000),\n    group + 0x28: bytes(4),\n    group + 0x38: bytes(4),\n    task_table + 7 * 4: struct.pack(\"<I\", 0x00B10000),\n    0x00B10000: struct.pack(\"<I\", task),\n    task + 0x1F8: struct.pack(\"<I\", 4),\n    task + 0x68: struct.pack(\"<4I\", 0x00B20000, 0x00B20100, 0x00B20200, 0x00B20300),\n    0x00B20098: struct.pack(\"<I\", 0x3F800000),\n    0x00B20198: struct.pack(\"<I\", 0x40000000),\n    0x00B20298: struct.pack(\"<I\", 0x40400000),\n    0x00B20398: struct.pack(\"<I\", 0x40800000),\n}\nres = h.check(\"SplinePathGuide_SetStart\", args=[group], mem=mem, watch={group + 0x28: 4, group + 0x38: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051B0B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A spline task with four nodes of lengths 1, 2, 3 and 4 and a 1.0 scale: the scaled total 6 locates node index 2 with ratio 1.0.",
+    "observables": [
+     "group+0x28",
+     "group+0x38",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "SplinePathGuide_SetStart",
+   "va": "0x0051B0B0",
+   "module": "anim",
+   "case": "short_task_leaves_start",
+   "code": "import struct\ngroup, task, task_table = 0x00B00000, 0x00B11000, 0x00A71890\nmem = {\n    group + 0x20: struct.pack(\"<I\", 7),\n    group + 0x40: struct.pack(\"<I\", 0x3F800000),\n    group + 0x28: struct.pack(\"<I\", 0xA5A5A5A5),\n    group + 0x38: struct.pack(\"<I\", 0x5A5A5A5A),\n    task_table + 7 * 4: struct.pack(\"<I\", 0x00B10000),\n    0x00B10000: struct.pack(\"<I\", task),\n    task + 0x1F8: struct.pack(\"<I\", 2),\n}\nres = h.check(\"SplinePathGuide_SetStart\", args=[group], mem=mem, watch={group + 0x28: 4, group + 0x38: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051B0B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A spline task with only two nodes; retail returns before writing the start index or ratio.",
+    "observables": [
+     "group+0x28",
+     "group+0x38",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "RainObj_MoveDrops",
+   "va": "0x004F70B0",
+   "module": "fx",
+   "case": "drops_stay_above_limit",
+   "code": "import struct\nrain, drop0, drop1 = 0x00B00000, 0x00B10000, 0x00B10100\nmem = {\n    rain + 0x2CA8: struct.pack(\"<I\", 2),\n    rain + 0x2C7C: struct.pack(\"<I\", 0x41A00000),\n    rain + 0x2B4C: struct.pack(\"<2I\", drop0, drop1),\n    drop0: struct.pack(\"<6I\", 0x3F800000, 0x40000000, 0x40400000, 0x3F000000, 0x3F000000, 0x3F000000),\n    drop1: struct.pack(\"<6I\", 0x3F800000, 0x40000000, 0x40400000, 0x3F000000, 0x3F000000, 0x3F000000),\n}\nres = h.check(\"RainObj_MoveDrops\", args=[rain], mem=mem, watch={rain + 0x2B4C: 8, drop0: 0x18, drop1: 0x18, rain + 0x2CA8: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F70B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Two drops with position (1,2,3) and velocity (0.5,0.5,0.5) and a bound of 20.0: the moved height 3.5 stays above the -10.0 removal limit.",
+    "observables": [
+     "rain+0x2b4c..0x2b53",
+     "both drop velocities",
+     "rain+0x2ca8"
+    ]
+   }
+  },
+  {
+   "function": "RainObj_MoveDrops",
+   "va": "0x004F70B0",
+   "module": "fx",
+   "case": "drops_removed_below_limit",
+   "code": "import struct\nrain, drop0, drop1 = 0x00B00000, 0x00B10000, 0x00B10100\nmem = {\n    rain + 0x2CA8: struct.pack(\"<I\", 2),\n    rain + 0x2C7C: struct.pack(\"<I\", 0x41A00000),\n    rain + 0x2B48: bytes(12),\n    rain + 0x2B4C: struct.pack(\"<2I\", drop0, drop1),\n    drop0: struct.pack(\"<6I\", 0x3F800000, 0x40000000, 0xC1F00000, 0x3F000000, 0x3F000000, 0x3F000000),\n    drop1: struct.pack(\"<6I\", 0x3F800000, 0x40000000, 0x40400000, 0x3F000000, 0x3F000000, 0x3F000000),\n}\nres = h.check(\"RainObj_MoveDrops\", args=[rain], mem=mem, watch={rain + 0x2B48: 12, drop0: 0x18, drop1: 0x18, rain + 0x2CA8: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F70B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The first drop is 30 below zero, so its moved height falls under the -10.0 limit and retail removes it, swapping the second drop into slot 0.",
+    "observables": [
+     "rain+0x2b48..0x2b53",
+     "both drop velocities",
+     "rain+0x2ca8"
+    ]
+   }
+  },
+  {
+   "function": "Human_GetViewPartHandler",
+   "va": "0x00460210",
+   "module": "human",
+   "case": "writes_part_view_offset",
+   "code": "import struct\nhuman, part, source, out = 0x00B00000, 0x00B10000, 0x00B20000, 0x00B30000\nmem = {\n    human + 0x4EC: struct.pack(\"<I\", part),\n    part + 0xD9: b\"\\x01\",\n    part + 0x70: struct.pack(\"<I\", source),\n    part + 0x20: struct.pack(\"<3d\", 100.0, 200.0, 300.0),\n    source + 0x1C74: struct.pack(\"<3f\", 1.5, -2.5, 3.25),\n    source + 0x1C80: struct.pack(\"<10I\", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10),\n    out: bytes(0x40),\n}\nres = h.check(\"Human_GetViewPartHandler\", args=[human, out], mem=mem, watch={out: 0x40})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00460210, executed in the Unicorn oracle.",
+    "fixture_provenance": "A human with a loaded view part whose three part offsets and 10 extra words are seeded; retail adds each float offset to the double base and copies the words.",
+    "observables": [
+     "out+0x00..out+0x3f",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Human_GetViewPartHandler",
+   "va": "0x00460210",
+   "module": "human",
+   "case": "inactive_part_no_write",
+   "code": "import struct\nhuman, part, out = 0x00B00000, 0x00B10000, 0x00B30000\nmem = {\n    human + 0x4EC: struct.pack(\"<I\", part),\n    part + 0xD9: bytes(1),\n    out: bytes(0x40),\n}\nres = h.check(\"Human_GetViewPartHandler\", args=[human, out], mem=mem, watch={out: 0x40})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00460210, executed in the Unicorn oracle.",
+    "fixture_provenance": "A view part whose ready byte is clear; retail returns without writing the output.",
+    "observables": [
+     "out+0x00..out+0x3f",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Human_GetViewBarrelHandler",
+   "va": "0x004601A0",
+   "module": "human",
+   "case": "writes_barrel_view_offset",
+   "code": "import struct\nhuman, part, source, out = 0x00B00000, 0x00B10000, 0x00B20000, 0x00B30000\nmem = {\n    human + 0x4EC: struct.pack(\"<I\", part),\n    part + 0xD9: b\"\\x01\",\n    part + 0x70: struct.pack(\"<I\", source),\n    part + 0x20: struct.pack(\"<3d\", -10.0, -20.0, -30.0),\n    source + 0x1AE8: struct.pack(\"<3f\", 0.5, 1.25, -3.75),\n    source + 0x1AF4: struct.pack(\"<10I\", 11, 12, 13, 14, 15, 16, 17, 18, 19, 20),\n    out: bytes(0x40),\n}\nres = h.check(\"Human_GetViewBarrelHandler\", args=[human, out], mem=mem, watch={out: 0x40})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004601A0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A human with a loaded view barrel whose three offsets and 10 extra words are seeded; retail adds each float offset to the double base and copies the words.",
+    "observables": [
+     "out+0x00..out+0x3f",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Human_GetViewBarrelHandler",
+   "va": "0x004601A0",
+   "module": "human",
+   "case": "inactive_barrel_no_write",
+   "code": "import struct\nhuman, part, out = 0x00B00000, 0x00B10000, 0x00B30000\nmem = {\n    human + 0x4EC: struct.pack(\"<I\", part),\n    part + 0xD9: bytes(1),\n    out: bytes(0x40),\n}\nres = h.check(\"Human_GetViewBarrelHandler\", args=[human, out], mem=mem, watch={out: 0x40})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004601A0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A view barrel whose ready byte is clear; retail returns without writing the output.",
+    "observables": [
+     "out+0x00..out+0x3f",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "ComputerMap_ClampCamera",
+   "va": "0x0046A200",
+   "module": "menu",
+   "case": "clamps_camera_to_extent",
+   "code": "import struct\nbase, limit = 0x00B00000, 0x00B00020\nmem = {\n    0x005BDC68: struct.pack(\"<I\", base),\n    limit: struct.pack(\"<3d\", 100.0, 200.0, 50.0),\n    limit + 0x18: struct.pack(\"<f\", 4.0),\n    0x005BDD78: struct.pack(\"<3d\", 100000.0, -100000.0, 51.0),\n}\nres = h.check(\"ComputerMap_ClampCamera\", args=[], mem=mem, watch={0x005BDD78: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046A200, executed in the Unicorn oracle.",
+    "fixture_provenance": "A computer limit centred at (100,200,50) with a 4.0 half-size and camera offsets far outside the 8192 extent; retail clamps them to the extent and recentres.",
+    "observables": [
+     "0x005bdd78..0x005bdd8f",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "ComputerMap_ClampCamera",
+   "va": "0x0046A200",
+   "module": "menu",
+   "case": "no_limit_returns_zero",
+   "code": "import struct\nmem = {\n    0x005BDC68: struct.pack(\"<I\", 0),\n    0x005BDD78: struct.pack(\"<3d\", 101.0, 195.0, 50.0),\n}\nres = h.check(\"ComputerMap_ClampCamera\", args=[], mem=mem, watch={0x005BDD78: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046A200, executed in the Unicorn oracle.",
+    "fixture_provenance": "A null computer limit; retail returns zero without touching the camera globals.",
+    "observables": [
+     "0x005bdd78..0x005bdd8f",
+     "eax"
+    ]
+   }
+  }
+ ]
+}
