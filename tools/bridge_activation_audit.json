@@ -60,6 +60,13 @@
    "rule": "a comment naming another function read as taking its address",
    "measured": "activated by this rule change only: 1694 -> 1695 active, and 45 -> 44 takes-func-ptr rejections, measured twice from scratch at b7326d2c9",
    "test": "tests/native/test_Expr_IsUnary.py"
+  },
+  "AppContext_SetCountry": {
+   "address": "0x0048F300",
+   "reason": "gate-fail",
+   "rule": "a gate=FAIL label nobody can recompute (STRICT_VERIFY_GATE.md 3a) on a body whose retail code has no control flow",
+   "measured": "activated by this row only: 1714 -> 1715 active and 167 -> 166 gate-fail rejections at this branch's head; the row is refused once its symbol no longer matches",
+   "test": "tests/test_direct_diff_setcountry.py (8 cases) + tests/test_gate_fail_evidence.py"
   }
  },
  "rule_changes": [
@@ -153,6 +160,31 @@
     "conclusion": "the three bridge rules are acceptance of an explicit model: (1) the bad-token scan matches CodePointer as a whole word so the accepted GuestCodePointer type does not trip it, (2) GuestCodePointer is canonicalised to uint32_t for the safe-scalar check, and (3) a new rejection (unknown-guest-function) refuses an igi_guest_function literal that is not a recovered symbol. No previously rejected body spells GuestCodePointer or igi_guest_function, so the rule change activates zero files on its own; all 27 activations come from the rewritten bodies in src/."
    },
    "records": {},
+   "rejected_by_this_rule": []
+  },
+  {
+   "rule": "gate-fail (the differential-evidence register at tools/gate_fail_differential_evidence.txt)",
+   "branch": "laneC/gate-fail-differential-evidence",
+   "activating": true,
+   "measured_with": "bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01 at this branch: AppContext_SetCountry refused at safety/gate-fail until its row existed, accepted after the body's two pointer hazards were also cleared (implicit-int-to-ptr-assign, then multi-level-ptr from a block comment)",
+   "measurement": {
+    "commit": null,
+    "active_before": 1714,
+    "active_after": 1715,
+    "delta": 1,
+    "gate_fail_rejections_before": 167,
+    "gate_fail_rejections_after": 166,
+    "conclusion": "exactly one native moves: AppContext_SetCountry (0x0048F300). The row clears the gate refusal for that address only; the same body still had to pass every other safety rule, and its direct differential (tests/test_direct_diff_setcountry.py, 8 cases) compares the compiled body against the retail bytes at 0x0048F300 in the Unicorn oracle."
+   },
+   "records": {
+    "AppContext_SetCountry": {
+     "address": "0x0048F300",
+     "reason": "gate-fail",
+     "rule": "a gate=FAIL label nobody can recompute (STRICT_VERIFY_GATE.md 3a) on a body whose retail code has no control flow",
+     "measured": "activated by this row only: 1714 -> 1715 active and 167 -> 166 gate-fail rejections at this branch's head; the row is refused once its symbol no longer matches",
+     "test": "tests/test_direct_diff_setcountry.py (8 cases) + tests/test_gate_fail_evidence.py"
+    }
+   },
    "rejected_by_this_rule": []
   }
  ]
