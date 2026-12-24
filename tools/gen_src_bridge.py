@@ -1105,7 +1105,12 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
     for am in re.finditer(r"&\s*([A-Za-z_]\w*)", clean_body):
         if am.group(1) in stack_vars:
             return fail("takes-host-stack-addr", am.group(0), expression=am.group(0))
-    fd = re.search(r"\b(?:float|double)\b", body)
+    # Comments and string literals are not code: `clean_body` above has them removed, so a
+    # body that only *documents* a float or double is not refused for using one. The token
+    # scan read the raw body until 2026-12-24, and a comment naming the word was enough to
+    # keep a body out of the dispatch table (reported by PROJ-17; the same class as the
+    # takes-func-ptr comment scan).
+    fd = re.search(r"\b(?:float|double)\b", clean_body)
     if fd:
         return fail("uses-float-double", fd.group(0), token=fd.group(0))
     # Guest pointers are 32-bit addresses stored in 32-bit slots.  A multi-level

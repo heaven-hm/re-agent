@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_SetFont
  * Module    : fx
- * Signature : void BandFilter_SetFont(const char * text, float floatValue, float floatValue2, float floatValue3, float floatValue4)
+ * Signature : void BandFilter_SetFont(const char * text, uint32_t value_a, uint32_t value_b, uint32_t count_value, uint32_t distance_value)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "fx.h"
 
-void BandFilter_SetFont(const char * text, float floatValue, float floatValue2, float floatValue3, float floatValue4)
+void BandFilter_SetFont(const char * text, uint32_t value_a, uint32_t value_b, uint32_t count_value, uint32_t distance_value)
 {
-  uint32_t font = (uint32_t)igi_guest_addr((const void *)(text));
-  uint32_t valueA = (uint32_t)(floatValue);
-  uint32_t valueB = (uint32_t)(floatValue2);
-  uint32_t count = (uint32_t)(floatValue3);
-  uint32_t distance = (uint32_t)(floatValue4);
+  rt_native_method_enter(0x004A28B0u, "BandFilter_SetFont", 5u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)(value_a), (uint64_t)(uint32_t)(value_b), (uint64_t)(uint32_t)(count_value), (uint64_t)(uint32_t)(distance_value));
+  uint32_t font = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
+  uint32_t valueA = value_a;
+  uint32_t valueB = value_b;
+  uint32_t count = count_value;
+  uint32_t distance = distance_value;
   globalData_00935c04 = font;
   _globalData_0093603c = valueA;
   _globalData_00936040 = valueB;

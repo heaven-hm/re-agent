@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_InitFade
  * Module    : anim
- * Signature : void BoneObj_InitFade(Fade * fade, float floatValue, int intValue)
+ * Signature : void BoneObj_InitFade(Fade * fade, uint32_t duration_bits, int32_t result_value)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,12 @@
  */
 #include "anim.h"
 
-void BoneObj_InitFade(Fade * fade, float floatValue, int intValue)
+void BoneObj_InitFade(Fade * fade, uint32_t duration_bits, int32_t result_value)
 {
+  rt_native_method_enter(0x004D5FD0u, "BoneObj_InitFade", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(fade)), (uint64_t)(uint32_t)(duration_bits), (uint64_t)(uint32_t)(result_value));
   uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(fade));
-  uint32_t duration = (uint32_t)(floatValue);
-  uint32_t result = (uint32_t)(intValue);
+  uint32_t duration = duration_bits;
+  uint32_t result = (uint32_t)result_value;
   *filePtr = 0;
   filePtr[1] = duration;
   filePtr[2] = 0x3f800000;
