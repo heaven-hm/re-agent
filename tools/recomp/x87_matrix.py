@@ -178,6 +178,11 @@ def build_matrix(exe: str, with_stack_analysis: bool = True) -> dict:
     promotable = [f for f in per_function if f["all_supported"]
                   and not f["stack_conflict"] and f["stack_proven"]
                   and f["stack_summary"] == 0]
+    # Verified manifest entries are also allowed when their own x87 stack is
+    # supported and balanced even if a transitive callee is unproven: their
+    # differential test, not the interprocedural proof, is the evidence.
+    balanced = [f for f in per_function if f["all_supported"]
+                and not f["stack_conflict"] and f["stack_summary"] == 0]
     return {
         "generated_by": "tools/recomp/x87_matrix.py",
         "executable": os.path.basename(exe),
@@ -191,6 +196,7 @@ def build_matrix(exe: str, with_stack_analysis: bool = True) -> dict:
         "stack_proven_functions": sum(1 for f in per_function if f["stack_proven"]
                                       and not f["stack_conflict"] and f["stack_summary"] is not None),
         "promotion_candidates": promotable,
+        "balanced_functions": [f["address"] for f in balanced],
     }
 
 
@@ -253,6 +259,11 @@ def to_markdown(matrix: dict) -> str:
         "- `fyl2x` on a negative ST(0) with the invalid-operation exception masked",
         "  diverges from Unicorn/QEMU (which leaves the stack untouched); the x87",
         "  architecture returns the QNaN indefinite and pops.",
+        "- `fprem1` has the same kind of oracle gap: Unicorn/QEMU leaves ST(0) unchanged",
+        "  when |ST(0)| < |ST(1)| even if the nearest-integer quotient is +-1 (for example",
+        "  0.3 remainder 0.5 should be -0.2). The generated C uses IEEE remainder and",
+        "  `tools/recomp/difftest.py` corrects that specific Unicorn divergence before",
+        "  comparing.",
         "- A function is promoted out of the `uses-x87` rejection only through",
         "  `tools/x87_verified_functions.txt`, after a passing differential test",
         "  (`tests/test_x87_native_batch.py`).",

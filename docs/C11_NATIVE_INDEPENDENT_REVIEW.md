@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 651 |
-| - oracle bucket | 651 |
+| VERIFIED (total) | 653 |
+| - oracle bucket | 653 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 651 |
+| VERIFIED | 653 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -7876,17 +7876,41 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
-### `AIGraph_Shutdown` @ `0x00509650`
+### `Water_PostDraw` @ `0x00518AB0`
 
-- Source: `src/ai/AIGraph_Shutdown.c`
-- Test: `tests/native/test_AIGraph_Shutdown.py::test_AIGraph_Shutdown_sweep`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00509650: NodeCriteria_Unregister over the 0x00A7B2D0/0x00A7B2D4/0x00A7B2D8 criteria bits, QTaskList_Free on the list pointer at 0x00A7B2CC, TaskEvent_Free on the byte at 0x0054E83E when it is not the 0xFF sentinel (`cmp al,0xff` at 0x00509684), and TaskType_Free with the 16-bit id at 0x0054E83C (`mov dx, word ptr [0x54e83c]` at 0x0050968C, so the register's upper half is stale, not an argument).
-- Fixture provenance: the fixture seeds a real Mem block behind the list pointer (mem_block + link_mem_blocks), a task-type table entry with used=1 and pooled=0 for the swept id and the event-table slot for the swept byte, then sweeps the type id through 0, 1, 0x7FFF and 0xFFFE and the event byte through the 0xFF sentinel, a live slot 0x05 and slot 0x00, comparing the entry, the event used byte, the two globals and the freed block against retail.
-- Observables compared: eax and the freed task-type entry used byte against retail, the event slot used byte: the 0xFF sentinel must skip TaskEvent_Free while a live slot is cleared, the Mem allocator list and the 0x00A7B2CC/0x0054E83E globals against retail
-- Side effects: N, o, d, e, C, r, i, t, e, r, i, a, _, U, n, r, e, g, i, s, t, e, r, ,,  , Q, T, a, s, k, L, i, s, t, _, F, r, e, e, ,,  , T, a, s, k, E, v, e, n, t, _, F, r, e, e,  , a, n, d,  , T, a, s, k, T, y, p, e, _, F, r, e, e,  , r, u, n,  , f, o, r,  , r, e, a, l,  , o, n,  , b, o, t, h,  , s, i, d, e, s, ;,  , t, h, e,  , f, i, x, t, u, r, e,  , s, e, e, d, s,  , t, h, e,  , s, t, a, t, e,  , e, a, c, h,  , o, f,  , t, h, e, m,  , r, e, a, d, s, .
-- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on every sweep case); a golden vector recorded from the same case rides with the activation.
-- Limitations: The 32 task-registry records at 0x0057D844 and the nine script slots at 0x0058A9F4 are seeded zero so the TaskRef_Remove and Script_Free branches are not exercised.; The shared callees run on both sides; this record verifies the caller's own arguments and branches, not the callees.
-- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The body no longer carries the decompiler's uninitialised high half into the TaskType_Free argument, and the event byte is compared against its 0xFF sentinel instead of -1.
+- Source: `src/fx/Water_PostDraw.c`
+- Test: `tests/native/test_Water_PostDraw.py::test_Water_PostDraw`
+- Oracle provenance: US retail 0x00518AB0: same pop-level sequence as Water_PopLevel (counter 0x00a81020, table 0x00a80308, renderer slot [0xa44344+0xdfc], level slot 0x00ba2040) with fld m32/fstp m64 widening of the top water's level at +0x4c1c.
+- Fixture provenance: Four cases seed counter values 1, 2, 5 and 4 with water entries at table indices and distinct float levels; the whole water, renderer, counter, table and level slot memory is compared after the call.
+- Observables compared: counter and stack table after the call versus retail, renderer slot and 8-byte widened level value at 0x00ba2040, eax versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , w, i, d, e, n, e, d,  , f, l, o, a, t,  , o, r,  , c, l, e, a, r, s,  , t, h, e,  , r, e, n, d, e, r, e, r,  , s, l, o, t, ,,  , a, n, d,  , u, p, d, a, t, e, s,  , t, h, e,  , c, o, u, n, t, e, r
+- Test result: 4 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Counter values are sampled at 1, 2, 5 and 4 only.
+- Notes: x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.
+
+### `Water_PushLevel` @ `0x00518B00`
+
+- Source: `src/fx/Water_PushLevel.c`
+- Test: `tests/native/test_Water_PushLevel.py::test_Water_PushLevel`
+- Oracle provenance: US retail 0x00518B00: reads water at [esp+4], loads its float level at +0x4c1c with fld m32, stores the 64-bit widened value at 0x00ba2040 with fstp m64, sets renderer slot [0xa44344+0xdfc] to 0x00ba2040, increments the stack counter at 0x00a81020 and stores the water pointer into table 0x00a80308.
+- Fixture provenance: Four cases seed stack counter values 0, 1, 7 and 3, distinct water float fields at +0x4c1c, renderer object at a44344 and stack table entries; the whole water, renderer, counter, table and level slot memory is compared after the call.
+- Observables compared: counter and stack table after the call versus retail, renderer slot and 8-byte widened level value at 0x00ba2040, eax versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , w, i, d, e, n, e, d,  , f, l, o, a, t, ,,  , r, e, n, d, e, r, e, r,  , s, l, o, t, ,,  , c, o, u, n, t, e, r,  , a, n, d,  , s, t, a, c, k,  , t, a, b, l, e,  , e, n, t, r, y
+- Test result: 4 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Counter values are sampled at 0, 1, 7 and 3 only.
+- Notes: x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.
+
+### `Water_PopLevel` @ `0x00518B40`
+
+- Source: `src/fx/Water_PopLevel.c`
+- Test: `tests/native/test_Water_PopLevel.py::test_Water_PopLevel`
+- Oracle provenance: US retail 0x00518B40: decrements counter 0x00a81020 and returns zero with renderer slot [0xa44344+0xdfc] cleared when it becomes zero; otherwise reloads the top water pointer from table 0x00a80308+index*4, loads float level at +0x4c1c with fld m32 and stores the widened 64-bit value at 0x00ba2040 with fstp m64, then points the renderer slot at it.
+- Fixture provenance: Four cases seed counter values 1, 2, 5 and 4 with water entries at table indices and distinct float levels; the whole water, renderer, counter, table and level slot memory is compared after the call.
+- Observables compared: counter and stack table after the call versus retail, renderer slot and 8-byte widened level value at 0x00ba2040, eax versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , w, i, d, e, n, e, d,  , f, l, o, a, t,  , o, r,  , c, l, e, a, r, s,  , t, h, e,  , r, e, n, d, e, r, e, r,  , s, l, o, t, ,,  , a, n, d,  , u, p, d, a, t, e, s,  , t, h, e,  , c, o, u, n, t, e, r
+- Test result: 4 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Counter values are sampled at 1, 2, 5 and 4 only.
+- Notes: x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.
 
 ## Faulted functions
 
@@ -7990,7 +8014,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2054 retail-evidenced functions; only the entries
+1. Manually inspect the 2056 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
