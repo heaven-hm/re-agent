@@ -781,6 +781,19 @@ MenuItemTask_AddToList	0x00504DC0	cdecl	c3 at 0x00504DE1 -- `ret` with no immedi
 SoundList_Add	0x00496250	cdecl	c3 at 0x0049627A -- `ret` with no immediate, caller pops the arguments
 MenuExpr_Eval	0x00419070	cdecl	c3 at 0x00419086 -- `ret` with no immediate, caller pops the arguments
 Human_DetectInfoHandler	0x0045FE30	cdecl	c3 at 0x0045FE6C -- `ret` with no immediate, cdecl
+HumanAI_ClearMoveQueue	0x0044FF80	cdecl	c3 at 0x0044FFBD -- `ret` with no immediate, cdecl
+ConditionalSound_UpdatePlaying	0x004252E0	cdecl	c3 at 0x00425337 -- `ret` with no immediate, cdecl
+PatrolRoute_Seek	0x00453880	cdecl	c3 at 0x004538DF -- `ret` with no immediate, cdecl
+HitZone_ClearHit	0x00427F90	cdecl	c3 at 0x00427FAE -- `ret` with no immediate, caller pops the arguments
+Regex_Push	0x004B0690	cdecl	c3 at 0x004B06DB and 0x004B0710 -- `ret` with no immediate, caller pops the arguments
+Regex_Pop	0x004B0720	cdecl	c3 at 0x004B0799 -- `ret` with no immediate, caller pops the arguments
+MenuManager_SetFocus	0x004186E0	cdecl	c3 at 0x00418708 -- `ret` with no immediate, caller pops the arguments
+SectorObject_MatchLightmaps	0x004DBF00	cdecl	c3 at 0x004DBF22 and 0x004DBF2A -- `ret` with no immediate, caller pops the arguments
+Particle2D_Remove	0x004FDD30	cdecl	c3 at 0x004FDD6D -- `ret` with no immediate, caller pops the arguments
+SlideBar_SetRange	0x00420240	cdecl	c3 at 0x00420284 -- `ret` with no immediate, caller pops the arguments
+GlobalLightKeyframe_Delete	0x00528400	cdecl	c3 at 0x00528411 -- `ret` with no immediate, caller pops the arguments
+TransparencyList_Start	0x00532100	cdecl	c3 at 0x00532137 -- `ret` with no immediate, caller pops the arguments
+TextureModifier_Collect	0x00505F20	cdecl	c3 at 0x00505F58 -- `ret` with no immediate, caller pops the arguments
 Body_Reset	0x004EC660	cdecl	c3 at 0x004EC69C -- bare `ret`, the one body pointer is popped by the caller (void Body_Reset(Body * body))
 SoundDefSound_Reset	0x004E8780	cdecl	c3 at 0x004E883A -- bare `ret`, the one sound definition pointer is popped by the caller (void SoundDefSound_Reset(SoundDefSound * soundDefSound))
 SoundDefTriggerOnce_Reset	0x004E99D0	cdecl	c3 at 0x004E9A96 -- bare `ret`, the one sound definition pointer is popped by the caller (void SoundDefTriggerOnce_Reset(SoundDefTriggerOnce * soundDefTriggerOnce))

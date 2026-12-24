@@ -139,3 +139,12 @@
 0x00504DC0 MenuItemTask_AddToList src/menu/MenuItemTask_AddToList.c
 0x00496250 SoundList_Add src/sound/SoundList_Add.c
 0x00419070 MenuExpr_Eval src/menu/MenuExpr_Eval.c
+0x00427F90 HitZone_ClearHit src/hitzone/HitZone_ClearHit.c
+0x004B0690 Regex_Push src/script/Regex_Push.c
+0x004B0720 Regex_Pop src/script/Regex_Pop.c
+0x004186E0 MenuManager_SetFocus src/menu/MenuManager_SetFocus.c
+0x004DBF00 SectorObject_MatchLightmaps src/object/SectorObject_MatchLightmaps.c
+0x004FDD30 Particle2D_Remove src/fx/Particle2D_Remove.c
+0x00420240 SlideBar_SetRange src/menu/SlideBar_SetRange.c
+0x00528400 GlobalLightKeyframe_Delete src/misc/GlobalLightKeyframe_Delete.c
+0x00532100 TransparencyList_Start src/transparencylist/TransparencyList_Start.c
