@@ -1634,7 +1634,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
@@ -1658,7 +1658,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
@@ -1682,7 +1682,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
@@ -1706,7 +1706,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
@@ -1730,7 +1730,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
@@ -1754,7 +1754,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
@@ -1778,7 +1778,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
@@ -1802,7 +1802,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
@@ -1826,7 +1826,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
@@ -1850,7 +1850,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
@@ -1874,7 +1874,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
@@ -1898,7 +1898,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
@@ -1922,7 +1922,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
@@ -1946,7 +1946,7 @@
    "observables": [
     "eax (the void return) versus retail for every case",
     "the task-type table entries, the seeded globals and the freed Mem block, byte for byte, versus retail",
-    "eflags after the call"
+    "eflags after the call (not compared by the harness)"
    ],
    "side_effects": [
     "each callee marks its slot free; the freed Mem block leaves the allocator list"
