@@ -25,6 +25,18 @@ SIZE = 0x40
 GARBAGE_HIGH = 0x02670000
 
 
+HANDLER_WATCH_ROWS = 4
+
+
+def _handler_rows(rows: int) -> bytes:
+    """Distinct handler per column and row, so a copy from the wrong offset cannot hide."""
+    blob = bytearray()
+    for row in range(rows):
+        for column in range(HANDLER_STRIDE):
+            blob += struct.pack("<I", 0xA5000000 | (row << 16) | column)
+    return bytes(blob)
+
+
 def _entry(used: int, mask: int) -> bytes:
     blob = bytearray(ENTRY_STRIDE)
     blob[ENTRY_USED_OFFSET] = used
@@ -37,6 +49,8 @@ def test_TaskType_New(h) -> None:
         (0, BUILTIN_PARENT, 0),
         (1, BUILTIN_PARENT, 0),
         (0, 2, 0),
+        (2, BUILTIN_PARENT, 0),
+        (2, 2, 0),
         (0, GARBAGE_HIGH | BUILTIN_PARENT, 0),
         (0, GARBAGE_HIGH | 2, 0),
         (1, 2, 0),
@@ -44,7 +58,7 @@ def test_TaskType_New(h) -> None:
     for used_entries, parent, pool_count in cases:
         parent_index = parent & 0xFFFF
         mem = {ENTRY_TABLE: b"".join(_entry(1 if i < used_entries else 0, 0x20000000) for i in range(8)),
-               HANDLER_TABLE: b"\xA5" * (4 * HANDLER_STRIDE * 4)}
+               HANDLER_TABLE: _handler_rows(HANDLER_WATCH_ROWS)}
         if parent_index != BUILTIN_PARENT:
             mem[ENTRY_TABLE + parent_index * ENTRY_STRIDE + 0x2C] = struct.pack("<I", 0x20000000)
         res = h.check(
@@ -52,7 +66,7 @@ def test_TaskType_New(h) -> None:
             [NAME_INDEX, SIZE, parent, pool_count],
             mem=mem,
             watch={ENTRY_TABLE: 8 * ENTRY_STRIDE,
-                   HANDLER_TABLE: 4 * HANDLER_STRIDE * 4},
+                   HANDLER_TABLE: HANDLER_WATCH_ROWS * HANDLER_STRIDE * 4},
         )
         assert (res.eax & 0xFFFF) == used_entries, (
             f"used={used_entries} parent={parent:#x}: eax={res.eax:#x}"
