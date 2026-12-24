@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TerrainMesh_Init_registers_the_render_method-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11000336,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a5ae57db4520e4c87ad850a477d9d84231cafe5159e49757dce7ae7e27871c39",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 11000336,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TerrainMesh_Init:0",
+    "test_node": "tests/native/test_TerrainMesh_Init.py::test_TerrainMesh_Init_registers_the_render_method"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5fcaa3b9afa7be2d72c00b803ebac9757c64da87daed5880e594cbe6ef6b03e8",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T19:24:30Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "91d1cdd922e228e7f6bbf2bc92abfa100dfdb9c64b93436b07e7f6e50cabba82",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@6f735bd08"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5307072,
+  "arg_is_ptr": [],
+  "module": "render",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void TerrainMesh_Init(void)",
+  "source": "src/render/TerrainMesh_Init.c",
+  "symbol": "TerrainMesh_Init"
+ }
+}
