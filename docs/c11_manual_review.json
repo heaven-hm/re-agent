@@ -8917,6 +8917,27 @@
    "test_node": "tests/native/test_List_RemHead.py::test_List_RemHead_non_empty",
    "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
+  "LocalDevice_Register": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_LocalDevice_Register.py runs the body through h.check with the seeded guest memory it writes (the device table entry) and watches that region; the fixture passes the state the callee needs.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared where retail returns no value.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare handler name LocalDevice_Init was replaced by igi_guest_function(\"LocalDevice_Init\") as the 32-bit guest address retail pushes to Device_Register.",
+   "observables": [
+    "the device table entry after the call versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005098B0; retail pushes the guest address of LocalDevice_Init to Device_Register and returns at 0x0x005098C2 (c3).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "calls Device_Register with the guest address of LocalDevice_Init",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_LocalDevice_Register.py::test_LocalDevice_Register",
+   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c."
+  },
   "LocalDevice_Tell": {
    "accepted": true,
    "fixture_provenance": "the fixture builds a CRT stream whose buffered position is 0x40 with the text and read flags clear and stores it at device+0x98, so Crt_FileTell returns the buffered position on both sides.",
@@ -10229,6 +10250,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ParamEnum_Free.py::test_ParamEnum_Free_unlinks_and_frees_all_but_the_tail and ::test_ParamEnum_Free_head_only_chain_is_left_alone",
    "test_result": "Passes in the held-session differential run after the body rewrite."
+  },
+  "ParamEnum_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_ParamEnum_Init.py runs the body through h.check with the seeded guest memory it writes (the ParamEnum header at the argument pointer) and watches that region; the fixture passes the state the callee needs.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared where retail returns no value.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare handler name ParamEnum_ForEachConstant was replaced by igi_guest_function(\"ParamEnum_ForEachConstant\") as the 32-bit guest address retail pushes to ParamEnum_Setup.",
+   "observables": [
+    "the ParamEnum header at the argument pointer after the call versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1CD0; retail pushes the guest address of ParamEnum_ForEachConstant to ParamEnum_Setup and returns at 0x0x004F1CE2 (c3).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "calls ParamEnum_Setup with the guest address of ParamEnum_ForEachConstant",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_ParamEnum_Init.py::test_ParamEnum_Init",
+   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c."
   },
   "ParamEnum_Setup": {
    "accepted": true,
@@ -12218,6 +12260,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Siren_Delete.py::test_Siren_Delete",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
+  },
+  "SkyDome_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_SkyDome_Init.py runs the body through h.check with the seeded guest memory it writes (the SkyDome restore callback slot) and watches that region; the fixture passes the state the callee needs.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared where retail returns no value.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare handler name SkyDome_Restore was replaced by igi_guest_function(\"SkyDome_Restore\") as the 32-bit guest address retail pushes to Direct3D_AddRestoreCallback.",
+   "observables": [
+    "the SkyDome restore callback slot after the call versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052D360; retail pushes the guest address of SkyDome_Restore to Direct3D_AddRestoreCallback and returns at 0x0x0052D36B (c3).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "calls Direct3D_AddRestoreCallback with the guest address of SkyDome_Restore",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_SkyDome_Init.py::test_SkyDome_Init",
+   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c."
   },
   "SkyTask_Shutdown": {
    "accepted": true,
