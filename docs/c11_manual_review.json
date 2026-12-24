@@ -14118,6 +14118,28 @@
    "test_node": "tests/native/test_TaskRef_Add.py::test_TaskRef_Add_allocates_and_counts",
    "test_result": "passed at 6fc8efe21: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
+  "TaskType_Find": {
+   "accepted": true,
+   "fixture_provenance": "the fixture seeds entry zero's name pointer at 0x00AF5EE0 and its flag byte at 0x00AF5F05 so the scan compares a real name.",
+   "limitations": [
+    "The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+   "observables": [
+    "eax (the matched index) against retail",
+    "the stack frame and callee-saved registers against retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00401A70, which walk the task-type table from 0x00AF5F05 in 0x30-byte strides; for each entry whose flag byte at +0x25 is set, compare TaskType_GetName(index) with the queried text and return the index. The bridge refused the recovered body at implicit-int-to-ptr-assign; the pointer local assignment now goes through the explicit guest-pointer adapter, igi_ptr((uintptr_t)(...)), which leaves the addressing unchanged.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "side_effects": [
+    "The body walks guest memory the fixture seeded; the compared region covers every byte it writes."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_TaskType_Find.py::test_TaskType_Find_returns_the_matching_index",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation."
+  },
   "TaskType_IsA": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_TaskType_IsA.py Seeds 0x30-byte type-graph nodes at 0x00AF5EE8 covering the direct match, a one-hop chain to the base and a chain ending at the 0x0181 sentinel; each compares the table and eax with the oracle.",
@@ -14909,6 +14931,28 @@
    "source_inspected": true,
    "test_node": "tests/native/test_VarString_CheckRefs.py::test_VarString_CheckRefs_keeps_the_object_when_every_reference_is_live",
    "test_result": ""
+  },
+  "VarString_Free": {
+   "accepted": true,
+   "fixture_provenance": "the fixture gives the VarString an empty entry list (count at +0x4C is zero) and cleared text and expression slots so both sides walk the same path.",
+   "limitations": [
+    "The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+   "observables": [
+    "eax and the string's cleared slots against retail",
+    "the stack frame and callee-saved registers against retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1340, which release the TaskRef entries a VarString owns, then its text buffer and expression, clearing each pointer. The bridge refused the recovered body at implicit-int-to-ptr-assign; the pointer local assignment now goes through the explicit guest-pointer adapter, igi_ptr((uintptr_t)(...)), which leaves the addressing unchanged.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "side_effects": [
+    "The body walks guest memory the fixture seeded; the compared region covers every byte it writes."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_VarString_Free.py::test_VarString_Free_clears_an_empty_string",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation."
   },
   "Vec3d_Equal": {
    "accepted": true,
