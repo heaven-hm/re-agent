@@ -1,0 +1,105 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SoundDefGroup_Info_calls_handler_and_sets_default-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539859,
+      "bytes": "02"
+     },
+     {
+      "addr": 11106036,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000000000000000000000000000100000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554672,
+      "bytes": "a8000002000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e74c99fa015c817ad9784010daa3c07253bca0104e093e32b672caae9dcb6dbb",
+   "inputs": {
+    "args": [
+     33554528,
+     33554672
+    ],
+    "mem": [
+     {
+      "addr": 5539859,
+      "bytes": "02"
+     },
+     {
+      "addr": 11106036,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000000000000000000000000000100000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554672,
+      "bytes": "00000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundDefGroup_Info:0",
+    "test_node": "tests/native/test_SoundDefGroup_Info.py::test_SoundDefGroup_Info_calls_handler_and_sets_default"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "9404f9743fb861220b1d29dcbeeb6f2c47f1860674473a711b7e77d361daa4a4",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T16:11:57Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b18ef612536720b51ca553a3234ac8b54424b00ba5ef682b5d31dd4b0e2276f3",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "540bd971a049ce724f565343d7cfc5d1fddf9abd"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5158432,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "sound",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void SoundDefGroup_Info(SoundDefGroup * soundDefGroup, SoundInfo * soundInfo)",
+  "source": "src/sound/SoundDefGroup_Info.c",
+  "symbol": "SoundDefGroup_Info"
+ }
+}

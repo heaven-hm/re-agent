@@ -14,18 +14,20 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "anim.h"
-
 void BoneObj_ReleaseBlendNodeData(BlendNode * blendNode)
 {
-  int32_t node = (int32_t)igi_guest_addr((const void *)(blendNode));
-  Task_Nothing(node);
-  if (*(CodePointer **)(node + 0x10) != (CodePointer *)0x0) {
-    (**(CodePointer **)(node + 0x10))(*(uint32_t *)(node + 0x18));
+  rt_native_method_enter(0x004D36E0u, "BoneObj_ReleaseBlendNodeData", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(blendNode)));
+  int32_t node = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((blendNode)))));
+  Task_Nothing();
+  if (*(uint32_t *)igi_ptr((uintptr_t)(node + 0x10)) != 0u) {
+    uint32_t codePointerSlot = *(uint32_t *)igi_ptr((uintptr_t)(node + 0x10));
+    GuestCodePointer handler = codePointerSlot;
+    uint32_t arguments[1] = { *(uint32_t *)igi_ptr((uintptr_t)(node + 0x18)) };
+    (void)igi_call_guest(handler, 1u, arguments);
   }
-  *(uint32_t *)(node + 0x18) = 0;
-  *(uint32_t *)(node + 0x10) = 0;
-  *(uint32_t *)(node + 0xc) = 0;
-  *(uint32_t *)(node + 0x14) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(node + 0x18)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(node + 0x10)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(node + 0xc)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(node + 0x14)) = 0;
   return;
-
 }
