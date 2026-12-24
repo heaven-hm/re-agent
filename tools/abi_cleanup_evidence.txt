@@ -657,3 +657,6 @@ Lzss_AddString	0x00530630	cdecl	ret with no immediate at the end of 0x00530649 -
 TransContext_Project	0x00497F20	cdecl	c3 at 0x00497FF6 -- `ret` with no immediate, cdecl
 View_Project	0x00470EC0	cdecl	c3 at 0x00470F61 -- `ret` with no immediate, cdecl
 RainObj_IsCameraOutside	0x004F6FE0	cdecl	c3 at 0x004F70A1 -- `ret` with no immediate, cdecl
+Vec2_Normalize	0x004B2900	cdecl	c3 at 0x004B2925 -- `ret` with no immediate, cdecl
+Vec2d_Normalize	0x004B29A0	cdecl	c3 at 0x004B29C1 -- `ret` with no immediate, cdecl
+Vec3d_Normalize	0x004B3100	cdecl	c3 at 0x004B3129 -- `ret` with no immediate, cdecl
