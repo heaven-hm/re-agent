@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch5` at `c85e92039` - c85e92039 Record golden vectors and review evidence for the nine batch-5 natives
-**Integration base:** `origin/develop` at `7e94f9d51` (merge-base `07dc92995`)
+**Branch:** branch `swarm2700/indirect-call-batch5` at `4dafa40b8` - 4dafa40b8 Refresh status table and dispatch count after merging develop
+**Integration base:** `origin/develop` at `1e9828b40` (merge-base `7e94f9d51`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2204 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 2220 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 221 (221 names, 221 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2205 | tree |
+| `tests/native/test_*.py` files | 2207 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 97 | tree |
-| Test modules reaching the retail oracle | 2182 of 2362 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2184 of 2364 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **248 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2195 of 2204 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2211 of 2220 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,42 +62,12 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-32 test files exist on the integration base and are absent from this branch: **16** per-function native tests and **16** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+2 test files exist on the integration base and are absent from this branch: **2** per-function native tests and **0** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/core/Level_Clear.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/core/Level_ClearTaskId.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/core/Level_SetTaskId.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/d3d/Direct3DRender_UnloadModel.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/fx/Lightmaps_Free.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/human/Human_ResetDamage.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/qtask/Qvm_OpPushS.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/render/Grid_LoadCharMap.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/render/Scene_QueueClipWindow.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/render/TransContext_Queue.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/sound/Sound_StopAll.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/varstring/VarString_AddRef.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/varstring/VarString_CheckRefs.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/vehicle/Car_InitWheels.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/vehicle/Train_SaveState.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_Car_InitWheels.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_Direct3DRender_UnloadModel.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_Grid_LoadCharMap.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_Human_ResetDamage.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_Level_Clear.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_Level_ClearTaskId.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_Level_SetTaskId.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_Lightmaps_Free.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_Qvm_OpPushS.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_Scene_QueueClipWindow.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_Sound_StopAll.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_Train_SaveState.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_TransContext_Queue.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_VarString_AddRef.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_VarString_CheckRefs.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_VirModel_InitAllLods.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/test_coverage_score_register.py` | test module | 1bb758dde Add four-measure coverage score tool and baseline register |
+| `tests/native/test_ModelViewBox_Activate.py` | per-function test | a9be9bcb2 Recover the guest stack frame in the ModelViewBox activate/deactivate handlers |
+| `tests/native/test_ModelViewBox_Deactivate.py` | per-function test | a9be9bcb2 Recover the guest stack frame in the ModelViewBox activate/deactivate handlers |
 
 ## Test modules in this tree
 
@@ -105,8 +75,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 97 | 97 | 41 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2205 | 2205 | 2081 |
-| **total** | **2362** | **2362** | **2182** |
+| `native` | 2207 | 2207 | 2083 |
+| **total** | **2364** | **2364** | **2184** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -1431,6 +1401,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_ModelLod_GetTexAnimStateSize.py` | 1 | 1 | yes |
 | `tests/native/test_ModelLod_GetVertexCount.py` | 1 | 1 | yes |
 | `tests/native/test_ModelLod_SetTexAnimFrame.py` | 1 | 1 | yes |
+| `tests/native/test_ModelViewBox_Activate.py` | 2 | 2 | yes |
+| `tests/native/test_ModelViewBox_Deactivate.py` | 2 | 2 | yes |
 | `tests/native/test_ModelViewBox_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_ModelViewBox_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Model_GetDeinitMethod.py` | 1 | 1 | yes |
@@ -2458,7 +2430,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/test_sweep_entry_point_lookup.py` | 2 | 2 | no |
 | `tests/test_typed_globals.py` | 4 | 4 | no |
 | `tests/test_unicorn_parity.py` | 1 | 1 | yes |
-| `tests/test_us_catalog_guest_parity.py` | 38 | 41 | no |
+| `tests/test_us_catalog_guest_parity.py` | 40 | 43 | no |
 | `tests/test_us_native_batch.py` | 2 | 2 | yes |
 | `tests/test_us_verified_igire.py` | 78 | 87 | yes |
 | `tests/test_verified_native_manifest_coverage.py` | 3 | 3 | no |
