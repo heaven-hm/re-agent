@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2432,
-  "measured_head": "9d359cb80",
+  "active": 2436,
+  "measured_head": "908209589",
   "measured_at": "2026-12-25",
-  "source": "build/gen/src_dispatch.c from a configure of swarm/pointer-width-guest-b6 after merging origin/develop 4204abf79 (g_src_compiled_total, g_src_active_total); includes the six guest-read/store-width activations"
+  "source": "build/gen/src_dispatch.c from a configure of swarm/pointer-width-guest-b6 after merging origin/develop 2e0d64f4c (g_src_compiled_total, g_src_active_total); includes the six guest-read/store-width activations"
  }
 }
