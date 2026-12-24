@@ -31,7 +31,7 @@ from tests.emu import find_igi1_binary, find_retail_exe, verify_retail_sha256
 
 FRONTIER_RE = re.compile(
     r"native mode: cannot execute (?P<symbol>\w+) @ (?P<address>[0-9A-F]{8}) "
-    r"\(caller (?P<caller>[0-9A-F]{8})\): no registered native C11 implementation"
+    r"\(caller (?P<caller>[0-9A-F]{8})\): no registered native (?:C11 )?implementation"
 )
 
 # The CRT bootstrap is host code; the boot must get past it to reach game code.
@@ -75,4 +75,9 @@ def test_the_native_boot_stops_at_the_first_unregistered_native(tmp_path: Path) 
         "this test is about")
     assert "native execution policy: strict (guest game code forbidden)" in proc.stderr
     assert "guest x86 call" not in proc.stderr, "a guest body ran before the frontier"
-    assert "src C11 execution summary: 0 calls" in proc.stderr
+    summary = re.search(r"src C11 execution summary: (\d+) calls", proc.stderr)
+    assert summary, "the run printed no C11 execution summary"
+    dispatches = re.findall(r"dispatch #\d+: \w+ @ [0-9A-F]{8} -> native C11", proc.stderr)
+    assert int(summary.group(1)) == len(dispatches), (
+        "the C11 call count must equal the number of native dispatches; a difference means "
+        "a body ran outside the dispatch table")
