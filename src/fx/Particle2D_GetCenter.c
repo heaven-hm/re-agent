@@ -17,14 +17,23 @@
 
 void Particle2D_GetCenter(Vec3d * vec3D, Particle2DTask * particle2DTask)
 {
-  double * out = (double *)igi_ptr((uintptr_t)(vec3D));
-  int32_t task = (int32_t)igi_guest_addr((const void *)(particle2DTask));
-  *out = *(double *)(task + 0xa0) + *(double *)(task + 0x88);
-  out[1] = *(double *)(task + 0xa8) + *(double *)(task + 0x90);
-  out[2] = *(double *)(task + 0xb0) + *(double *)(task + 0x98);
-  *out = *out * 0.5;
-  out[1] = out[1] * 0.5;
-  out[2] = out[2] * 0.5;
+  rt_native_method_enter(0x004FDCD0u, "Particle2D_GetCenter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(particle2DTask)));
+  uint8_t * task = (uint8_t *)igi_ptr((uintptr_t)particle2DTask);
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)vec3D);
+  union { uint64_t bits; __typeof__(1.0) value; } a, b;
+
+  a.bits = *((uint64_t *)igi_ptr((uintptr_t)((task + 0xa0))));
+  b.bits = *((uint64_t *)igi_ptr((uintptr_t)((task + 0x88))));
+  a.value = (a.value + b.value) * 0.5;
+  *((uint64_t *)igi_ptr((uintptr_t)((out)))) = a.bits;
+  a.bits = *((uint64_t *)igi_ptr((uintptr_t)((task + 0xa8))));
+  b.bits = *((uint64_t *)igi_ptr((uintptr_t)((task + 0x90))));
+  a.value = (a.value + b.value) * 0.5;
+  *((uint64_t *)igi_ptr((uintptr_t)((out + 8)))) = a.bits;
+  a.bits = *((uint64_t *)igi_ptr((uintptr_t)((task + 0xb0))));
+  b.bits = *((uint64_t *)igi_ptr((uintptr_t)((task + 0x98))));
+  a.value = (a.value + b.value) * 0.5;
+  *((uint64_t *)igi_ptr((uintptr_t)((out + 0x10)))) = a.bits;
   return;
 
 }

@@ -17,11 +17,14 @@
 
 void SlideBar_SetPos(SlideBar * slideBar2, int pos)
 {
-  int32_t slideBar = (int32_t)igi_guest_addr((const void *)(slideBar2));
-  int32_t position = (int32_t)(pos);
-  if (*(int32_t *)(slideBar + 0x248) != 0) {
-    *(double *)(slideBar + 0xa0) =
-         (double)(((float)position + 0.5) / (float)*(int32_t *)(slideBar + 0x248));
+  rt_native_method_enter(0x004202D0u, "SlideBar_SetPos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(slideBar2)), (uint64_t)(uint32_t)(pos));
+  uint8_t * slideBar = (uint8_t *)igi_ptr((uintptr_t)slideBar2);
+  int32_t count = *((int32_t *)igi_ptr((uintptr_t)((slideBar + 0x248))));
+  union { uint64_t bits; __typeof__(1.0) value; } ratio;
+
+  if (count != 0) {
+    ratio.value = ((__typeof__(1.0))pos + 0.5) / (__typeof__(1.0))count;
+    *((uint64_t *)igi_ptr((uintptr_t)((slideBar + 0xa0)))) = ratio.bits;
   }
   return;
 
