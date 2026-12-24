@@ -204367,7 +204367,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-    "review_commit": "8eefb3c0c",
+    "review_commit": "6db990ec1",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_HumanAI_GetEventSlot.py::test_HumanAI_GetEventSlot_returns_the_stored_slot",
     "source_inspected": true,
@@ -204485,7 +204485,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-    "review_commit": "8eefb3c0c",
+    "review_commit": "6db990ec1",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_HumanAI_GetDoorSlot.py::test_HumanAI_GetDoorSlot_returns_the_stored_slot",
     "source_inspected": true,
@@ -204603,7 +204603,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-    "review_commit": "8eefb3c0c",
+    "review_commit": "6db990ec1",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_HumanAI_GetEvent3Slot.py::test_HumanAI_GetEvent3Slot_returns_the_stored_slot",
     "source_inspected": true,
@@ -204721,7 +204721,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-    "review_commit": "8eefb3c0c",
+    "review_commit": "6db990ec1",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Human_GetEvent0.py::test_Human_GetEvent0_returns_the_stored_slot",
     "source_inspected": true,
@@ -204839,7 +204839,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-    "review_commit": "8eefb3c0c",
+    "review_commit": "6db990ec1",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Human_GetEvent1.py::test_Human_GetEvent1_returns_the_stored_slot",
     "source_inspected": true,
@@ -204957,7 +204957,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-    "review_commit": "8eefb3c0c",
+    "review_commit": "6db990ec1",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_ComputerObject_GetEvent0.py::test_ComputerObject_GetEvent0_returns_the_stored_slot",
     "source_inspected": true,
@@ -205075,7 +205075,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-    "review_commit": "8eefb3c0c",
+    "review_commit": "6db990ec1",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_ComputerObject_GetEvent1.py::test_ComputerObject_GetEvent1_returns_the_stored_slot",
     "source_inspected": true,
@@ -205193,7 +205193,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-    "review_commit": "8eefb3c0c",
+    "review_commit": "6db990ec1",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_ComputerObject_GetEvent2.py::test_ComputerObject_GetEvent2_returns_the_stored_slot",
     "source_inspected": true,
@@ -205311,7 +205311,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-    "review_commit": "8eefb3c0c",
+    "review_commit": "6db990ec1",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_AIGraph_GetEvent.py::test_AIGraph_GetEvent_returns_the_stored_slot",
     "source_inspected": true,
