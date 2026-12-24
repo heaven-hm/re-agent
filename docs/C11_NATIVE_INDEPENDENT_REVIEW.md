@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 637 |
-| - oracle bucket | 637 |
+| VERIFIED (total) | 645 |
+| - oracle bucket | 645 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 637 |
+| VERIFIED | 645 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -7612,6 +7612,102 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The callee runs on both sides; this record verifies the caller's return value, not the callee.
 - Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero.
 
+### `HumanView_GetForward` @ `0x004658A0`
+
+- Source: `src/human/HumanView_GetForward.c`
+- Test: `tests/native/test_HumanView_GetForward.py::test_HumanView_GetForward_copies_matrix_forward_vector`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004658A0, executed in the Unicorn oracle.
+- Fixture provenance: GuestHumanView seeded with a deterministic byte pattern; retail copies the three forward-axis matrix entries into the out vector.
+- Observables compared: out[0..2]
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoundDefGraph_SetVolume` @ `0x004EABD0`
+
+- Source: `src/sound/SoundDefGraph_SetVolume.c`
+- Test: `tests/native/test_SoundDefGraph_SetVolume.py::test_SoundDefGraph_SetVolume_accepts_nonnegative_and_skips_negative`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EABD0, executed in the Unicorn oracle.
+- Fixture provenance: Volume pair 1.0f and -1.0f; retail stores only a nonnegative value (fcomp with C0 test).
+- Observables compared: task+0xb8, task+0xbc
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoundDefSound_SetVolume` @ `0x004E8B20`
+
+- Source: `src/sound/SoundDefSound_SetVolume.c`
+- Test: `tests/native/test_SoundDefSound_SetVolume.py::test_SoundDefSound_SetVolume_accepts_nonnegative_and_skips_negative`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E8B20, executed in the Unicorn oracle.
+- Fixture provenance: Volume pair 1.0f and -1.0f; retail stores only a nonnegative value into text+0xc4 and text+200.
+- Observables compared: text+0xc4, text+200
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `TransparencyList_Compare` @ `0x005320D0`
+
+- Source: `src/transparencylist/TransparencyList_Compare.c`
+- Test: `tests/native/test_TransparencyList_Compare.py::test_TransparencyList_Compare_equal_depths_return_zero`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005320D0, executed in the Unicorn oracle.
+- Fixture provenance: Two float depths 1.0f and 2.0f; retail returns -1 when the first is deeper and 1 for the reverse.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SCameraLens_Hit` @ `0x004422B0`
+
+- Source: `src/scameralens/SCameraLens_Hit.c`
+- Test: `tests/native/test_SCameraLens_Hit.py::test_SCameraLens_Hit_accumulates_damage_past_threshold`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004422B0, executed in the Unicorn oracle.
+- Fixture provenance: Active lens owner flag 0, damage 1.0f added to 1.0f, threshold 2.0f; retail stores the sum and sets the hit byte.
+- Observables compared: lens+0x104, lens+0x25cc
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ExplodeObject_HitHandler` @ `0x00481E60`
+
+- Source: `src/fx/ExplodeObject_HitHandler.c`
+- Test: `tests/native/test_ExplodeObject_HitHandler.py::test_ExplodeObject_HitHandler_accumulates_hit_and_clears_at_threshold`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00481E60, executed in the Unicorn oracle.
+- Fixture provenance: Explode object not yet hit, damage 1.0f added to 1.0f, threshold 2.0f; retail stores the sum and clears the hit counter.
+- Observables compared: object+0x1e8, object+0x1ec, object+500
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Water_GetInfo` @ `0x00519220`
+
+- Source: `src/fx/Water_GetInfo.c`
+- Test: `tests/native/test_Water_GetInfo.py::test_Water_GetInfo_fills_object_info_and_doubled_lod_scale`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148146f9679915a01) at 0x00519220, executed in the Unicorn oracle.
+- Fixture provenance: Water source words and a lod shift of 2; retail fills the obj info block and stores twice the converted scale.
+- Observables compared: info[0..0x15]
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanPlayer_FadeHitFlash` @ `0x00411300`
+
+- Source: `src/human/HumanPlayer_FadeHitFlash.c`
+- Test: `tests/native/test_HumanPlayer_FadeHitFlash.py::test_HumanPlayer_FadeHitFlash_decrements_and_clamps_flash_values`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x00411300, executed in the Unicorn oracle.
+- Fixture provenance: Four flash timer floats; retail decrements non-zero values by 0.022222223f and clamps below zero to zero.
+- Observables compared: human+0xdcc..+0xddc
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `BandFilter_DrawPrim` @ `0x004A36B0`
 
 - Source: `src/fx/BandFilter_DrawPrim.c`
@@ -7822,7 +7918,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2040 retail-evidenced functions; only the entries
+1. Manually inspect the 2048 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "efbdc24e477f2f58d079e8a8419f3475b79e1521",
+  "head": "e4de7ebb69c39e5adc7a69e9eb3f8275307e9469",
   "branch": "swarm2700/indirect-call-batch5",
-  "describe": "efbdc24e4 Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch5",
-  "base": "1e2c81a2fd7ed31a06a8f4797413fdb33908d796",
-  "develop": "29aff28e5497cd881e722144ba11a46395ec2d98"
+  "describe": "e4de7ebb6 Refresh status table and dispatch count after merging latest develop",
+  "base": "29aff28e5497cd881e722144ba11a46395ec2d98",
+  "develop": "11aace492d04fe778c8ab8b0392ea68034b0a853"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2273,
-  "manifest_entries": 249,
-  "manifest_unique_names": 249,
-  "manifest_unique_addresses": 249,
+  "active_natives": 2285,
+  "manifest_entries": 256,
+  "manifest_unique_names": 256,
+  "manifest_unique_addresses": 256,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2270,
+  "native_test_files": 2278,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2428,
-  "test_modules_reaching_oracle": 2248
+  "test_modules_total": 2436,
+  "test_modules_reaching_oracle": 2256
  },
  "suite": null,
  "verified_manifest": {
@@ -2769,10 +2769,87 @@
     "retail_oracle_test": "tests/native/test_SoldierRPG_UpdateInput.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
+   },
+   {
+    "name": "SoundDefGraph_SetVolume",
+    "addr": "0x004EABD0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/sound/SoundDefGraph_SetVolume.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_SoundDefGraph_SetVolume.py",
+    "retail_oracle_test": "tests/native/test_SoundDefGraph_SetVolume.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "SoundDefSound_SetVolume",
+    "addr": "0x004E8B20",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/sound/SoundDefSound_SetVolume.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_SoundDefSound_SetVolume.py",
+    "retail_oracle_test": "tests/native/test_SoundDefSound_SetVolume.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "TransparencyList_Compare",
+    "addr": "0x005320D0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/transparencylist/TransparencyList_Compare.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_TransparencyList_Compare.py",
+    "retail_oracle_test": "tests/native/test_TransparencyList_Compare.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "SCameraLens_Hit",
+    "addr": "0x004422B0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/scameralens/SCameraLens_Hit.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_SCameraLens_Hit.py",
+    "retail_oracle_test": "tests/native/test_SCameraLens_Hit.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "ExplodeObject_HitHandler",
+    "addr": "0x00481E60",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/fx/ExplodeObject_HitHandler.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_ExplodeObject_HitHandler.py",
+    "retail_oracle_test": "tests/native/test_ExplodeObject_HitHandler.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Water_GetInfo",
+    "addr": "0x00519220",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/fx/Water_GetInfo.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Water_GetInfo.py",
+    "retail_oracle_test": "tests/native/test_Water_GetInfo.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "HumanPlayer_FadeHitFlash",
+    "addr": "0x00411300",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/HumanPlayer_FadeHitFlash.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_HumanPlayer_FadeHitFlash.py",
+    "retail_oracle_test": "tests/native/test_HumanPlayer_FadeHitFlash.py",
+    "ledger_status": null,
+    "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 249,
-  "with_dedicated_file": 245,
+  "with_retail_oracle_test": 256,
+  "with_dedicated_file": 252,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -3022,7 +3099,14 @@
    "BandFilter_FillStripes",
    "HumanPlayer_UpdateBodyInput",
    "HumanPlayer_UpdateWeaponInput",
-   "SoldierRPG_UpdateInput"
+   "SoldierRPG_UpdateInput",
+   "SoundDefGraph_SetVolume",
+   "SoundDefSound_SetVolume",
+   "TransparencyList_Compare",
+   "SCameraLens_Hit",
+   "ExplodeObject_HitHandler",
+   "Water_GetInfo",
+   "HumanPlayer_FadeHitFlash"
   ]
  },
  "targets": {
@@ -12961,9 +13045,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2273,
+  "active_natives": 2285,
   "with_passing_retail_comparison": 9,
-  "without_passing_retail_comparison": 2264,
+  "without_passing_retail_comparison": 2276,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -13100,6 +13184,7 @@
    "AnimObj_GetInputInfo",
    "AnimObj_GetStateSize",
    "AnimScaleTask_Close",
+   "AnimScaleTask_Create",
    "AnimSound_Close",
    "AnimSound_Fire",
    "AnimSound_GetSize",
@@ -13196,6 +13281,7 @@
    "BinocularHolder_GetParams",
    "BinocularOverlay_Close",
    "BinocularOverlay_Delete",
+   "BinocularOverlay_DrawHandler",
    "BinocularOverlay_SetDir",
    "Binocular_Close",
    "BitStream_WriteBit",
@@ -13278,6 +13364,7 @@
    "Car_GetDefSize",
    "Car_GetFrame",
    "Car_GetLight",
+   "Car_GetMountedGun",
    "Car_GetParamTable",
    "Car_GetSoundParams",
    "Car_GetType",
@@ -13820,6 +13907,7 @@
    "Grid_Get",
    "Grid_Height",
    "Grid_LoadCharMap",
+   "Grid_Print",
    "Grid_Width",
    "GuardGenerator_Activate",
    "GuardGenerator_Changed",
@@ -13887,6 +13975,7 @@
    "HeliWheel_GetType",
    "Heli_Close",
    "Heli_Create",
+   "Heli_FindDoor",
    "Heli_GetConfigSize",
    "Heli_GetControlInfo",
    "Heli_GetParamTable",
@@ -13897,6 +13986,7 @@
    "Heli_ParseArgs",
    "Heli_ParseConfig",
    "Heli_SaveState",
+   "Hemicube_Free",
    "HitZone_ClearHit",
    "HitZone_Close",
    "HitZone_Create",
@@ -14060,6 +14150,7 @@
    "InputBox_Shutdown",
    "InputPort_New",
    "InputPort_ResetUnused",
+   "InputPort_Run",
    "InputPort_Shutdown",
    "IntroScreen_Delete",
    "Joystick_InitInput",
@@ -14161,6 +14252,7 @@
    "LocalDevice_GetUnused",
    "LocalDevice_Read",
    "LocalDevice_Size",
+   "LocalDevice_Tell",
    "LocalDevice_Unregister",
    "LocalDevice_Write",
    "Lzss_ContractNode",
@@ -14377,6 +14469,7 @@
    "ParamEnum_Setup",
    "ParamEvent_Alloc",
    "ParamEvent_Free",
+   "ParamExpression_Parse",
    "ParamGraphEnvelope_ArgCount",
    "ParamGraphEnvelope_Copy",
    "ParamGraphEnvelope_Paste",
@@ -14392,6 +14485,7 @@
    "ParamOp_Parse",
    "ParamOp_Paste",
    "ParamOp_Size",
+   "ParamQTaskNote_Copy",
    "ParamQTaskNote_Size",
    "ParamQuat32_Copy",
    "ParamQuat32_Paste",
@@ -14627,6 +14721,7 @@
    "RenderMode_SetMethod",
    "RenderQueue_Add",
    "RenderQueue_Init",
+   "Resource_Find",
    "Resource_FreeAll",
    "Resource_Hash",
    "Resource_Init",
@@ -14887,6 +14982,7 @@
    "Spas12_Close",
    "SplineCache_Remove",
    "SplineCache_Reset",
+   "SplineObjSegment_Delete",
    "SplineObjSegment_GetType",
    "SplineObjSegment_Shutdown",
    "SplineObjWaypoint_CollLine",
@@ -16338,52 +16434,88 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/core/Resource_Find.json",
+   "path": "tests/golden/fx/ExplodeObject_HitHandler.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "13aa27a1f Record the four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell"
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
   },
   {
-   "path": "tests/golden/localdevice/LocalDevice_Tell.json",
+   "path": "tests/golden/fx/Water_GetInfo.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "13aa27a1f Record the four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell"
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
   },
   {
-   "path": "tests/golden/vehicle/Car_GetMountedGun.json",
+   "path": "tests/golden/human/HumanPlayer_FadeHitFlash.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "13aa27a1f Record the four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell"
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
   },
   {
-   "path": "tests/native/test_Car_GetMountedGun.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "d83c5ce5d Activate four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell"
-  },
-  {
-   "path": "tests/native/test_Heli_FindDoor.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "d83c5ce5d Activate four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell"
-  },
-  {
-   "path": "tests/native/test_LocalDevice_Tell.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "d83c5ce5d Activate four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell"
-  },
-  {
-   "path": "tests/native/test_Resource_Find.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "d83c5ce5d Activate four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell"
-  },
-  {
-   "path": "tests/test_difftest_data_restore.py",
+   "path": "tests/golden/human/HumanView_GetForward.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "3c15b1092 difftest: restore and compare the whole image window, not .data+.bss only"
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+  },
+  {
+   "path": "tests/golden/scameralens/SCameraLens_Hit.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+  },
+  {
+   "path": "tests/golden/sound/SoundDefSound_SetVolume.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+  },
+  {
+   "path": "tests/native/test_ExplodeObject_HitHandler.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+  },
+  {
+   "path": "tests/native/test_HumanPlayer_FadeHitFlash.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+  },
+  {
+   "path": "tests/native/test_HumanView_GetForward.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+  },
+  {
+   "path": "tests/native/test_SCameraLens_Hit.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+  },
+  {
+   "path": "tests/native/test_SoundDefGraph_SetVolume.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+  },
+  {
+   "path": "tests/native/test_SoundDefSound_SetVolume.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+  },
+  {
+   "path": "tests/native/test_TransparencyList_Compare.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
+  },
+  {
+   "path": "tests/native/test_Water_GetInfo.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "ba620f241 x87 batch 3: eight more natives verified through the batch recorder"
   }
  ]
 }

@@ -1,0 +1,135 @@
+{
+ "name": "x87-float-batch3",
+ "rows": [
+  {
+   "function": "HumanView_GetForward",
+   "va": "0x004658A0",
+   "module": "human",
+   "case": "copies_matrix_forward_vector",
+   "code": "view, out = 0x00B00000, 0x00B10000\nmem = {view: bytes((i * 37 + 11) & 0xFF for i in range(0x200))}\nres = h.check(\"HumanView_GetForward\", args=[view, out], mem=mem, watch={out: 12})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true, "source_inspected": true, "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004658A0, executed in the Unicorn oracle.",
+    "fixture_provenance": "GuestHumanView seeded with a deterministic byte pattern; retail copies the three forward-axis matrix entries into the out vector.",
+    "observables": ["out[0..2]"]
+   }
+  },
+  {
+   "function": "SoundDefGraph_SetVolume",
+   "va": "0x004EABD0",
+   "module": "sound",
+   "case": "accepts_nonnegative_and_skips_negative",
+   "code": "import struct\ntask, vec = 0x00B00000, 0x00B00400\nmem = {vec: struct.pack(\"<II\", 0x3F800000, 0xBF800000)}\nres = h.check(\"SoundDefGraph_SetVolume\", args=[task, vec], mem=mem, watch={task + 0xb8: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true, "source_inspected": true, "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EABD0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Volume pair 1.0f and -1.0f; retail stores only a nonnegative value (fcomp with C0 test).",
+    "observables": ["task+0xb8", "task+0xbc"]
+   }
+  },
+  {
+   "function": "SoundDefSound_SetVolume",
+   "va": "0x004E8B20",
+   "module": "sound",
+   "case": "accepts_nonnegative_and_skips_negative",
+   "code": "import struct\ntask, vec = 0x00B00000, 0x00B00400\nmem = {vec: struct.pack(\"<II\", 0x3F800000, 0xBF800000)}\nres = h.check(\"SoundDefSound_SetVolume\", args=[task, vec], mem=mem, watch={task + 0xc4: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true, "source_inspected": true, "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E8B20, executed in the Unicorn oracle.",
+    "fixture_provenance": "Volume pair 1.0f and -1.0f; retail stores only a nonnegative value into text+0xc4 and text+200.",
+    "observables": ["text+0xc4", "text+200"]
+   }
+  },
+  {
+   "function": "TransparencyList_Compare",
+   "va": "0x005320D0",
+   "module": "transparencylist",
+   "case": "orders_two_depths",
+   "code": "import struct\na, b = 0x00B00000, 0x00B00010\nmem = {a: struct.pack(\"<I\", 0x3F800000), b: struct.pack(\"<I\", 0x40000000)}\nres = h.check(\"TransparencyList_Compare\", args=[a, b], mem=mem)\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true, "source_inspected": true, "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005320D0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Two float depths 1.0f and 2.0f; retail returns -1 when the first is deeper and 1 for the reverse.",
+    "observables": ["eax"]
+   }
+  },
+  {
+   "function": "TransparencyList_Compare",
+   "va": "0x005320D0",
+   "module": "transparencylist",
+   "case": "equal_depths_return_zero",
+   "code": "import struct\na, b = 0x00B00000, 0x00B00010\nmem = {a: struct.pack(\"<I\", 0x3F800000), b: struct.pack(\"<I\", 0x3F800000)}\nres = h.check(\"TransparencyList_Compare\", args=[a, b], mem=mem)\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true, "source_inspected": true, "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005320D0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Equal float depths; retail returns 0.",
+    "observables": ["eax"]
+   }
+  },
+  {
+   "function": "TransparencyList_Compare",
+   "va": "0x005320D0",
+   "module": "transparencylist",
+   "case": "unordered_returns_one_like_retail",
+   "code": "import struct\na, b = 0x00B00000, 0x00B00010\nmem = {a: struct.pack(\"<I\", 0x7FC00000), b: struct.pack(\"<I\", 0x3F800000)}\nres = h.check(\"TransparencyList_Compare\", args=[a, b], mem=mem)\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true, "source_inspected": true, "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005320D0, executed in the Unicorn oracle.",
+    "fixture_provenance": "First depth is a quiet NaN; both x87 comparisons set C0 so retail reaches the second test and returns 1.",
+    "observables": ["eax"]
+   }
+  },
+  {
+   "function": "SCameraLens_Hit",
+   "va": "0x004422B0",
+   "module": "scameralens",
+   "case": "accumulates_damage_past_threshold",
+   "code": "import struct\nlens, arg, owner = 0x00B00000, 0x00B00400, 0x00B10000\nmem = {lens + 0x25d0: struct.pack(\"<I\", owner), owner + 0x170: b\"\\x00\", arg + 4: struct.pack(\"<I\", 0x3F800000), lens + 0x104: struct.pack(\"<I\", 0x3F800000), lens + 0x108: struct.pack(\"<I\", 0x40000000)}\nres = h.check(\"SCameraLens_Hit\", args=[lens, arg], mem=mem, watch={lens + 0x104: 4, lens + 0x25cc: 1})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true, "source_inspected": true, "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004422B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Active lens owner flag 0, damage 1.0f added to 1.0f, threshold 2.0f; retail stores the sum and sets the hit byte.",
+    "observables": ["lens+0x104", "lens+0x25cc"]
+   }
+  },
+  {
+   "function": "ExplodeObject_HitHandler",
+   "va": "0x00481E60",
+   "module": "fx",
+   "case": "accumulates_hit_and_clears_at_threshold",
+   "code": "import struct\nobj, arg = 0x00B00000, 0x00B00400\nmem = {obj + 400: b\"\\x00\", arg + 4: struct.pack(\"<I\", 0x3F800000), obj + 0x1e8: struct.pack(\"<I\", 0x3F800000), obj + 0x1ec: struct.pack(\"<I\", 0x40000000)}\nres = h.check(\"ExplodeObject_HitHandler\", args=[obj, arg], mem=mem, watch={obj + 0x1e8: 8, obj + 500: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true, "source_inspected": true, "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00481E60, executed in the Unicorn oracle.",
+    "fixture_provenance": "Explode object not yet hit, damage 1.0f added to 1.0f, threshold 2.0f; retail stores the sum and clears the hit counter.",
+    "observables": ["object+0x1e8", "object+0x1ec", "object+500"]
+   }
+  },
+  {
+   "function": "Water_GetInfo",
+   "va": "0x00519220",
+   "module": "fx",
+   "case": "fills_object_info_and_doubled_lod_scale",
+   "code": "import struct\nwater, info = 0x00B00000, 0x00B00400\nmem = {water + 0x20: struct.pack(\"<II\", 0x11223344, 0x55667788), water + 0x4c24: struct.pack(\"<I\", 2)}\nres = h.check(\"Water_GetInfo\", args=[water, info], mem=mem, watch={info: 0x58})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true, "source_inspected": true, "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148146f9679915a01) at 0x00519220, executed in the Unicorn oracle.",
+    "fixture_provenance": "Water source words and a lod shift of 2; retail fills the obj info block and stores twice the converted scale.",
+    "observables": ["info[0..0x15]"]
+   }
+  },
+  {
+   "function": "HumanPlayer_FadeHitFlash",
+   "va": "0x00411300",
+   "module": "human",
+   "case": "decrements_and_clamps_flash_values",
+   "code": "import struct\nhuman = 0x00B00000\nmem = {human + 0xdcc: struct.pack(\"<IIII\", 0x3F800000, 0x3D000000, 0x00000000, 0x3F000000)}\nres = h.check(\"HumanPlayer_FadeHitFlash\", args=[human], mem=mem, watch={human + 0xdcc: 16})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true, "source_inspected": true, "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x00411300, executed in the Unicorn oracle.",
+    "fixture_provenance": "Four flash timer floats; retail decrements non-zero values by 0.022222223f and clamps below zero to zero.",
+    "observables": ["human+0xdcc..+0xddc"]
+   }
+  }
+ ]
+}

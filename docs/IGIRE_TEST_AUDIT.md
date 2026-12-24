@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch5` at `efbdc24e4` - efbdc24e4 Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch5
-**Integration base:** `origin/develop` at `29aff28e5` (merge-base `1e2c81a2f`)
+**Branch:** branch `swarm2700/indirect-call-batch5` at `e4de7ebb6` - e4de7ebb6 Refresh status table and dispatch count after merging latest develop
+**Integration base:** `origin/develop` at `11aace492` (merge-base `29aff28e5`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2273 | `build/gen/active_src_files.txt` |
-| Verified manifest entries | 249 (249 names, 249 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
+| Active C11 natives | 2285 | `build/gen/active_src_files.txt` |
+| Verified manifest entries | 256 (256 names, 256 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2270 | tree |
+| `tests/native/test_*.py` files | 2278 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2248 of 2428 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2256 of 2436 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -26,9 +26,9 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 1. **retail oracle test** - some test module feeds the name or its US address to `Harness.check`, `check_native_file`, or `UnicornOracle.run` (guests-only `Emu.diff` modules do not count);
 2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
-- Entries with a retail-oracle test: **249 / 249**
-- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **245 / 249**
-- Entries without any recorded passing retail comparison in the last session: **249** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
+- Entries with a retail-oracle test: **256 / 256**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **252 / 256**
+- Entries without any recorded passing retail comparison in the last session: **256** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **248 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2264 of 2273 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2276 of 2285 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,18 +62,24 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-8 test files exist on the integration base and are absent from this branch: **4** per-function native tests and **4** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+14 test files exist on the integration base and are absent from this branch: **8** per-function native tests and **6** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/core/Resource_Find.json` | test module | 13aa27a1f Record the four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
-| `tests/golden/localdevice/LocalDevice_Tell.json` | test module | 13aa27a1f Record the four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
-| `tests/golden/vehicle/Car_GetMountedGun.json` | test module | 13aa27a1f Record the four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
-| `tests/native/test_Car_GetMountedGun.py` | per-function test | d83c5ce5d Activate four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
-| `tests/native/test_Heli_FindDoor.py` | per-function test | d83c5ce5d Activate four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
-| `tests/native/test_LocalDevice_Tell.py` | per-function test | d83c5ce5d Activate four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
-| `tests/native/test_Resource_Find.py` | per-function test | d83c5ce5d Activate four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
-| `tests/test_difftest_data_restore.py` | test module | 3c15b1092 difftest: restore and compare the whole image window, not .data+.bss only |
+| `tests/golden/fx/ExplodeObject_HitHandler.json` | test module | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
+| `tests/golden/fx/Water_GetInfo.json` | test module | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
+| `tests/golden/human/HumanPlayer_FadeHitFlash.json` | test module | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
+| `tests/golden/human/HumanView_GetForward.json` | test module | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
+| `tests/golden/scameralens/SCameraLens_Hit.json` | test module | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
+| `tests/golden/sound/SoundDefSound_SetVolume.json` | test module | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
+| `tests/native/test_ExplodeObject_HitHandler.py` | per-function test | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
+| `tests/native/test_HumanPlayer_FadeHitFlash.py` | per-function test | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
+| `tests/native/test_HumanView_GetForward.py` | per-function test | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
+| `tests/native/test_SCameraLens_Hit.py` | per-function test | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
+| `tests/native/test_SoundDefGraph_SetVolume.py` | per-function test | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
+| `tests/native/test_SoundDefSound_SetVolume.py` | per-function test | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
+| `tests/native/test_TransparencyList_Compare.py` | per-function test | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
+| `tests/native/test_Water_GetInfo.py` | per-function test | ba620f241 x87 batch 3: eight more natives verified through the batch recorder |
 
 ## Test modules in this tree
 
@@ -81,8 +87,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2270 | 2270 | 2146 |
-| **total** | **2428** | **2428** | **2248** |
+| `native` | 2278 | 2278 | 2154 |
+| **total** | **2436** | **2436** | **2256** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -775,6 +781,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_ExplodeObject_GetParamTableHandler.py` | 1 | 1 | yes |
 | `tests/native/test_ExplodeObject_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_ExplodeObject_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_ExplodeObject_HitHandler.py` | 1 | 1 | yes |
 | `tests/native/test_ExplodeObject_ParamChangedHandler.py` | 1 | 1 | no |
 | `tests/native/test_ExplodeObject_RegisterVarsHandler.py` | 2 | 2 | yes |
 | `tests/native/test_ExplodeObject_Setup.py` | 1 | 1 | no |
@@ -1081,6 +1088,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HumanPlayer_ClearFlagD68.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_Close.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_DeactivateHandler.py` | 2 | 2 | yes |
+| `tests/native/test_HumanPlayer_FadeHitFlash.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_GetParamTableHandler.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_InputChannelHandler.py` | 1 | 1 | yes |
@@ -1117,6 +1125,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HumanView_ClearCamOverride.py` | 1 | 1 | yes |
 | `tests/native/test_HumanView_ClearWeaponAngles.py` | 1 | 1 | yes |
 | `tests/native/test_HumanView_Free.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_GetForward.py` | 1 | 1 | yes |
 | `tests/native/test_HumanView_JoinWorldHandler.py` | 1 | 1 | yes |
 | `tests/native/test_HumanView_LeaveWorldHandler.py` | 1 | 1 | yes |
 | `tests/native/test_HumanView_LockPitch.py` | 1 | 1 | yes |
@@ -1781,6 +1790,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SCameraControl_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_SCameraControl_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SCameraLens_GetList.py` | 1 | 1 | yes |
+| `tests/native/test_SCameraLens_Hit.py` | 1 | 1 | yes |
 | `tests/native/test_SCameraLens_IsOther.py` | 1 | 1 | yes |
 | `tests/native/test_SCamera_AddSymbols.py` | 2 | 2 | yes |
 | `tests/native/test_SCamera_Close.py` | 1 | 1 | yes |
@@ -1922,6 +1932,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SoundDefGraph_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_Run.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_SetPitch.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGraph_SetVolume.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_Stop.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_Update.py` | 1 | 1 | no |
@@ -1937,6 +1948,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SoundDefSound_GetName.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefSound_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefSound_SetPitch.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefSound_SetVolume.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefSound_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefSound_Stop.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefSound_Update.py` | 1 | 1 | no |
@@ -2209,6 +2221,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_TransContext_Invalidate.py` | 1 | 1 | yes |
 | `tests/native/test_TransContext_Queue.py` | 1 | 1 | yes |
 | `tests/native/test_TransContext_SetAutoNear.py` | 1 | 1 | yes |
+| `tests/native/test_TransparencyList_Compare.py` | 3 | 3 | yes |
 | `tests/native/test_TransparencyList_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_TransparencyList_Start.py` | 1 | 1 | yes |
 | `tests/native/test_TypeWriterBox_Activate.py` | 1 | 1 | yes |
@@ -2270,6 +2283,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Water_Create.py` | 1 | 1 | yes |
 | `tests/native/test_Water_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_Water_FindById.py` | 1 | 1 | yes |
+| `tests/native/test_Water_GetInfo.py` | 1 | 1 | yes |
 | `tests/native/test_Water_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_Water_SetTint.py` | 1 | 1 | yes |
 | `tests/native/test_WeaponConfigContainer_Create.py` | 1 | 1 | no |
