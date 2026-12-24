@@ -17,6 +17,7 @@
 
 void VirModel_InitAllLods(void)
 {
+  rt_native_method_enter(0x004CF050u, "VirModel_InitAllLods", 0u);
   uint32_t * model_record;
 
   model_record = &globalData_00a443a0;
