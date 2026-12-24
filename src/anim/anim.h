@@ -181,7 +181,7 @@ void BoneObj_PruneBone(Bone * bone2);
 void BoneObj_ReleaseBlendNodeData(BlendNode * blendNode);
 void BoneObj_SetBlendNode(BlendNode * blendNode, BlendNode * blendNode2, int intValue, void * dataPtr, int intValue2, void * dataPtr2, int intValue3, void * dataPtr3, void * dataPtr4, void * dataPtr5, void * dataPtr6, void * dataPtr7);
 void BoneObj_SetBlendSource(BlendSource * blendSource, void * dataPtr, void * dataPtr2, void * dataPtr3, void * dataPtr4, void * dataPtr5);
-void BoneObj_SetFrameRate(float floatValue);
+void BoneObj_SetFrameRate(uint32_t rate_bits);
 void BoneObj_SetOrientation(OrientData * orientData, int intValue, int intValue2, const Quat * quat2);
 uint32_t BoneObj_SetRoot();
 void BoneObj_Shutdown(void);
