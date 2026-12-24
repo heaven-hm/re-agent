@@ -87,28 +87,11 @@ LightSource_Add	0x005268E0	cdecl	c3 at 0x00526919 -- `ret` with no immediate; th
 TaskRef_Add	0x00401AE0	cdecl	c3 at 0x00401B1C -- `ret` with no immediate; the declaration has one parameter
 TaskType_ResetAll	0x004011B0	cdecl	c3 at 0x004011C6 -- `ret` with no immediate; the declaration has no parameters
 ParamEnum_Setup	0x004F1D60	cdecl	c3 at 0x004F1D79 -- `ret` with no immediate; the declaration has two parameters
-AIDetector_RemoveSlot	0x004894E0	cdecl	c3 at 0x004894FC -- `ret` with no immediate
-AIKickGrenade_End	0x0048E230	cdecl	c3 at 0x0048E248 -- `ret` with no immediate
-AISetCombat_End	0x0048E5F0	cdecl	c3 at 0x0048E61C -- `ret` with no immediate
-AITarget_Free	0x004511D0	cdecl	c3 at 0x004511EC -- `ret` with no immediate
-AmbientArea_Delete	0x0044C700	cdecl	c3 at 0x0044C728 -- `ret` with no immediate
-Human_RemoveRefs	0x0045EFD0	cdecl	c3 at 0x0045F048 -- `ret` with no immediate
-Soldier_EnsureWeapon	0x0045D360	cdecl	c3 at 0x0045D3BD -- `ret` with no immediate
-ComputerItem_AddToList	0x0046B940	cdecl	c3 at 0x0046B955 -- `ret` with no immediate
-ComputerMap_ClearTarget	0x0046A0A0	cdecl	c3 at 0x0046A0C3 -- `ret` with no immediate
-ComputerMap_Delete	0x0046AA80	cdecl	c3 at 0x0046AAC3 -- `ret` with no immediate
-SoundManager_Delete	0x0051C0A0	cdecl	c3 at 0x0051C0B2 -- `ret` with no immediate
-Car_SaveState	0x0042FB10	cdecl	c3 at 0x0042FB39 -- `ret` with no immediate
-Heli_LoadState	0x00432F20	cdecl	c3 at 0x00432F32 -- `ret` with no immediate
-Heli_SaveState	0x00432F40	cdecl	c3 at 0x00432F5D -- `ret` with no immediate
-Plane_SaveState	0x00434DA0	cdecl	c3 at 0x00434DE5 -- `ret` with no immediate
 AlarmLight_Destroy	0x0043A5F0	cdecl	c3 at 0x0043A65B -- `ret` with no immediate
 HumanAI_IsDead	0x00451330	cdecl	c3 at 0x00451340 -- `ret` with no immediate
 Primitive_Register	0x004978D0	cdecl	c3 at 0x004978DD -- `ret` with no immediate
 Sprite_GetHeight	0x004B70F0	cdecl	c3 at 0x004B70FD -- `ret` with no immediate
 Sound_Find	0x00496450	cdecl	c3 at 0x00496467 -- `ret` with no immediate
-AnimCam_LoadState	0x0052A1F0	cdecl	c3 at 0x0052A20B -- `ret` with no immediate
-AnimCam_SaveState	0x0052A1D0	cdecl	c3 at 0x0052A1EB -- `ret` with no immediate
 BoneDynCubeObj_GetInfo	0x004D9480	cdecl	c3 at 0x004D94E4 -- `ret` with no immediate
 Lexer_IsInteger	0x004C01D0	cdecl	c3 at 0x004C01F6 -- `ret` with no immediate
 Grid_Width	0x004B7BF0	cdecl	c3 at 0x004B7C14 -- `ret` with no immediate
