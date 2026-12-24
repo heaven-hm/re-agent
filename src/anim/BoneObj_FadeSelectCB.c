@@ -17,16 +17,16 @@
 
 int BoneObj_FadeSelectCB(Fade * fade)
 {
-  float * filePtr = (float *)igi_ptr((uintptr_t)(fade));
-  float floatValue1;
+  rt_native_method_enter(0x004D63B0u, "BoneObj_FadeSelectCB", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(fade)));
+  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(fade));
 
-  floatValue1 = *filePtr + 1.0;
-  *filePtr = floatValue1;
-  if (filePtr[1] <= floatValue1) {
-    filePtr[2] = 0.0;
+  uint32_t floatValue1 = igi_float_bits(igi_bits_float(filePtr[0]) + igi_bits_float(0x3f800000u));
+  filePtr[0] = floatValue1;
+  if (igi_bits_float(filePtr[1]) <= igi_bits_float(floatValue1)) {
+    filePtr[2] = 0;
     return (int)(filePtr[3]);
   }
-  filePtr[2] = 1.0 - floatValue1 / filePtr[1];
-  return (int)(-NAN);
+  filePtr[2] = igi_float_bits(igi_bits_float(0x3f800000u) - igi_bits_float(floatValue1) / igi_bits_float(filePtr[1]));
+  return -1;
 
 }
