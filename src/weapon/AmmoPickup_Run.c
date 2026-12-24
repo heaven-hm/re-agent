@@ -17,7 +17,7 @@
 
 void AmmoPickup_Run(AmmoPickup * ammoPickup)
 {
-  rt_native_method_enter(0x0046D740u, "AmmoPickup_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ammoPickup)));
+  rt_native_method_enter(0x0046D740u, "AmmoPickup_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ammoPickup))))));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ammoPickup)))));
   if (*((char *)igi_ptr((uintptr_t)((task + 0x109)))) != '\0') {
     Task_Delete(((Task *)igi_ptr((uintptr_t)((task)))));

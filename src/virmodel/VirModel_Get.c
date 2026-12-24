@@ -26,7 +26,7 @@
 
 VirModel * VirModel_Get(const char * text)
 {
-  rt_native_method_enter(0x004CEC40u, "VirModel_Get", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  rt_native_method_enter(0x004CEC40u, "VirModel_Get", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
   uint8_t * query_name;
   uint8_t name_byte;
   uint8_t * entry_name;

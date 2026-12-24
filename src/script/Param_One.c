@@ -17,7 +17,7 @@
 
 void Param_One(void * dataPtr, int * intPtr)
 {
-  rt_native_method_enter(0x004EFA10u, "Param_One", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  rt_native_method_enter(0x004EFA10u, "Param_One", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
   uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t * num = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   *num = 1;

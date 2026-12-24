@@ -19,7 +19,7 @@
 
 void ParamReal32x3_Copy(uint32_t * vector, uint32_t ** dst)
 {
-  rt_native_method_enter(0x004EFB60u, "ParamReal32x3_Copy", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vector)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)));
+  rt_native_method_enter(0x004EFB60u, "ParamReal32x3_Copy", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vector))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dst))))));
   uint32_t *source = (uint32_t *)igi_ptr((uintptr_t)(vector));
   /* dst is a guest slot holding the guest address of the destination. */
   uint32_t *slot = (uint32_t *)igi_ptr((uintptr_t)(dst));

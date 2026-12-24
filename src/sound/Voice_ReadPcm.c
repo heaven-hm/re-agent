@@ -17,7 +17,7 @@
 
 void Voice_ReadPcm(void * dst, Voice * voice, int intValue, int intValue2)
 {
-  rt_native_method_enter(0x00496D80u, "Voice_ReadPcm", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(voice)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
+  rt_native_method_enter(0x00496D80u, "Voice_ReadPcm", 4u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dst))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((voice))))), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
   uint32_t destination = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dst)))));
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((voice)))));
   int32_t frames = (int32_t)(intValue);

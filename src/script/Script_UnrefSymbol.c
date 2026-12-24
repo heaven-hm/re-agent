@@ -18,7 +18,7 @@
 
 void Script_UnrefSymbol(ScriptRef *ref)
 {
-  rt_native_method_enter(0x004BACA0u, "Script_UnrefSymbol", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ref)));
+  rt_native_method_enter(0x004BACA0u, "Script_UnrefSymbol", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ref))))));
   uint32_t *count = (uint32_t *)igi_ptr((uintptr_t)US_SCRIPT_REF_COUNT_ADDR);
 
   List_Remove(((Node *)igi_ptr((uintptr_t)(ref))));

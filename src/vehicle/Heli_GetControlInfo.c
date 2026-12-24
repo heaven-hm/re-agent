@@ -17,7 +17,7 @@
 
 void Heli_GetControlInfo(Heli * heli, int * intPtr)
 {
-  rt_native_method_enter(0x00432BE0u, "Heli_GetControlInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heli)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  rt_native_method_enter(0x00432BE0u, "Heli_GetControlInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
   uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli)))));
   int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   int32_t intValue1;

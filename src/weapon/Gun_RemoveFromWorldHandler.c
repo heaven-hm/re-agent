@@ -17,7 +17,7 @@
 
 void Gun_RemoveFromWorldHandler(Gun * gun)
 {
-  rt_native_method_enter(0x00479C10u, "Gun_RemoveFromWorldHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)));
+  rt_native_method_enter(0x00479C10u, "Gun_RemoveFromWorldHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun))))));
   uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun)))));
   Gun_RemoveFromWorld(((Gun *)igi_ptr((uintptr_t)((group)))));
   return;

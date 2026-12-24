@@ -17,7 +17,7 @@
 
 void TransparencyList_Start(TransListNode * transListNode)
 {
-  rt_native_method_enter(0x00532100u, "TransparencyList_Start", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(transListNode)));
+  rt_native_method_enter(0x00532100u, "TransparencyList_Start", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((transListNode))))));
   int32_t list_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((transListNode)))));
   int32_t list_state;
 

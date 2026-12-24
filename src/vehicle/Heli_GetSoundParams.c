@@ -17,7 +17,7 @@
 
 void Heli_GetSoundParams(Heli * heli, void ** dataPtr)
 {
-  rt_native_method_enter(0x00432BB0u, "Heli_GetSoundParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heli)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x00432BB0u, "Heli_GetSoundParams", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli)))));
   int32_t * out = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
   out[1] = 0;

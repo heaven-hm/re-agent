@@ -17,7 +17,7 @@
 
 void QvmDis_OpPlain(QvmDis * qvmDis)
 {
-  rt_native_method_enter(0x004C11F0u, "QvmDis_OpPlain", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvmDis)));
+  rt_native_method_enter(0x004C11F0u, "QvmDis_OpPlain", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvmDis))))));
   uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(qvmDis));
   File_Write(((void *)igi_ptr((uintptr_t)(*data))),&globalData_00534364,2);
   data[2] = data[2] + 1;

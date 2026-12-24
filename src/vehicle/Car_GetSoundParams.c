@@ -17,7 +17,7 @@
 
 void Car_GetSoundParams(Car * car, void ** dataPtr)
 {
-  rt_native_method_enter(0x0042F850u, "Car_GetSoundParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(car)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x0042F850u, "Car_GetSoundParams", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((car))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((car)))));
   int32_t * out = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
   out[1] = 0;

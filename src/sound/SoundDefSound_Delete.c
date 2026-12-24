@@ -18,7 +18,7 @@
 
 void SoundDefSound_Delete(SoundDefSound * soundDef)
 {
-  rt_native_method_enter(0x004E88E0u, "SoundDefSound_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundDef)));
+  rt_native_method_enter(0x004E88E0u, "SoundDefSound_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundDef))))));
   GuestSoundDefSound *self = (GuestSoundDefSound *)igi_ptr((uintptr_t)(soundDef));
   if (self->isDef == 0) {
     Sound_RemoveTask(((void *)igi_ptr((uintptr_t)(self))));

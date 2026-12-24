@@ -134,6 +134,8 @@ void rt_missing_import(Ctx *c, const char *name);
 /* Look up active recovered C11 metadata by guest address (NULL if unregistered). */
 const SrcFuncMeta *src_active_lookup(uint32_t addr);
 int src_is_active_addr(uint32_t addr);
+/* Retail address of a recovered symbol name, from symbols/symbols.tsv (0 if unknown). */
+uint32_t src_symbol_address(const char *function_name);
 
 /* Game data directory (contains IGI.exe and the game folders). */
 extern char g_game_dir[1024];

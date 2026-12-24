@@ -17,7 +17,7 @@
 
 void Train_GetSoundSource(Train * train, void ** msg)
 {
-  rt_native_method_enter(0x0042B220u, "Train_GetSoundSource", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(train)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
+  rt_native_method_enter(0x0042B220u, "Train_GetSoundSource", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((train))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((msg))))));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((train)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   message[1] = 0;

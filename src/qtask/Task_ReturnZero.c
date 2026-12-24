@@ -17,7 +17,7 @@
 
 void Task_ReturnZero(void * dataPtr, int * intPtr)
 {
-  rt_native_method_enter(0x004F64E0u, "Task_ReturnZero", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  rt_native_method_enter(0x004F64E0u, "Task_ReturnZero", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   *size = 0;

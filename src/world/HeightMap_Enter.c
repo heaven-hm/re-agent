@@ -18,7 +18,7 @@
 
 void HeightMap_Enter(HeightMap * heightMap2)
 {
-  rt_native_method_enter(0x00506F00u, "HeightMap_Enter", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heightMap2)));
+  rt_native_method_enter(0x00506F00u, "HeightMap_Enter", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heightMap2))))));
   GuestHeightMap *heightMap = (GuestHeightMap *)igi_ptr(igi_guest_addr(heightMap2));
   GuestTerrainHmpState *worldState;
   GuestTerrainMap *maps;

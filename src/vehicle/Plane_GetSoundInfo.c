@@ -17,7 +17,7 @@
 
 void Plane_GetSoundInfo(Plane * plane, void ** dataPtr)
 {
-  rt_native_method_enter(0x00434A30u, "Plane_GetSoundInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(plane)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x00434A30u, "Plane_GetSoundInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((plane))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((plane)))));
   int32_t * out = (int32_t *)igi_ptr((uintptr_t)(dataPtr));
   out[1] = 0;

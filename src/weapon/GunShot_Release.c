@@ -17,7 +17,7 @@
 
 void GunShot_Release(GunShot * gunShot, int intValue)
 {
-  rt_native_method_enter(0x0047B170u, "GunShot_Release", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gunShot)), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x0047B170u, "GunShot_Release", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunShot))))), (uint64_t)(uint32_t)(intValue));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunShot)))));
   uint32_t value = (uint32_t)(intValue);
   if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x94)))) == 0) {

@@ -18,7 +18,7 @@
 
 void Qvm_PushSymbol(Qvm * qvm, ScriptSymbol * symbol)
 {
-  rt_native_method_enter(0x004BEC10u, "Qvm_PushSymbol", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvm)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(symbol)));
+  rt_native_method_enter(0x004BEC10u, "Qvm_PushSymbol", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvm))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((symbol))))));
   GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)qvm);
   int32_t stackIndex = machine->sp - 1;
   int32_t typeIndex = machine->tsp - 1;

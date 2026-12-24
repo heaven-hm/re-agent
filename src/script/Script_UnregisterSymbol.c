@@ -17,7 +17,7 @@
 
 void Script_UnregisterSymbol(const char * text)
 {
-  rt_native_method_enter(0x004B8920u, "Script_UnregisterSymbol", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  rt_native_method_enter(0x004B8920u, "Script_UnregisterSymbol", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   Script_DeleteSymbol(((const char *)igi_ptr((uintptr_t)((name)))));
   return;

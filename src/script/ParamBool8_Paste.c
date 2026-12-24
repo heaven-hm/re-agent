@@ -17,7 +17,7 @@
 
 void ParamBool8_Paste(char * field, char ** src)
 {
-  rt_native_method_enter(0x004F0570u, "ParamBool8_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(field)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
+  rt_native_method_enter(0x004F0570u, "ParamBool8_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((field))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((src))))));
   uint8_t *destination = (uint8_t *)igi_ptr((uintptr_t)(field));
   uint32_t *sourceSlot = (uint32_t *)igi_ptr((uintptr_t)(src));
   *destination = *((uint8_t *)igi_ptr((uintptr_t)(*sourceSlot)));
