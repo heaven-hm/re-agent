@@ -1,0 +1,153 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AIDetection_AddMaskType_uses_the_first_free_slot-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6064836,
+      "bytes": "77070100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f02698e9d466cfc62d256a1cf20cda9944e95635bd358d96388642a3affe638b",
+   "inputs": {
+    "args": [
+     1911
+    ],
+    "mem": [
+     {
+      "addr": 6064836,
+      "bytes": "81010100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIDetection_AddMaskType:0",
+    "test_node": "tests/native/test_AIDetection_AddMaskType.py::test_AIDetection_AddMaskType_uses_the_first_free_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIDetection_AddMaskType_uses_the_first_free_slot-1",
+   "expected": {
+    "eax": 4,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6064836,
+      "bytes": "01000100770701000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a774e22a48a393fce734b71f058ae5effc3f8aa857ac1eee9bfb68d37aa969bb",
+   "inputs": {
+    "args": [
+     1911
+    ],
+    "mem": [
+     {
+      "addr": 6064836,
+      "bytes": "01000100810101000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIDetection_AddMaskType:1",
+    "test_node": "tests/native/test_AIDetection_AddMaskType.py::test_AIDetection_AddMaskType_uses_the_first_free_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIDetection_AddMaskType_uses_the_first_free_slot-2",
+   "expected": {
+    "eax": 2147483648,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6064836,
+      "bytes": "01000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001007707"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "231ca12bfda75a442656401026dcd8dfeec47102e5fe69cee16a7b962fc172eb",
+   "inputs": {
+    "args": [
+     1911
+    ],
+    "mem": [
+     {
+      "addr": 6064836,
+      "bytes": "01000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001008101"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIDetection_AddMaskType:2",
+    "test_node": "tests/native/test_AIDetection_AddMaskType.py::test_AIDetection_AddMaskType_uses_the_first_free_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "e3bb2392156c7d31d38e37257299a1f32a073d4e9fda58f56378bb889de32e02",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:53:26Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "63fa32560bda1177a539cdd582047b4b5cee414a99ce1107f7460a87023393dd",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@784626c02"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4757056,
+  "arg_is_ptr": [],
+  "module": "ai",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/ai/AIDetection_AddMaskType.c",
+  "symbol": "AIDetection_AddMaskType"
+ }
+}

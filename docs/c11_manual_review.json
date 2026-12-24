@@ -2548,26 +2548,23 @@
    "test_result": ""
   },
   "AnimCam_LoadState": {
-   "test_node": "tests/native/test_AnimCam_LoadState.py::test_AnimCam_LoadState_copies_block",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052a1f0: esi = [msg] (source guest pointer); edi = animCam+0x100; ecx = 0x2a; rep movsd; ret. The body copies the 0x2a dwords the caller's message points at onto the state block.",
-   "fixture_provenance": "tests/native/test_AnimCam_LoadState.py seeds a message slot at 0x00B10000 pointing at 0x00B20000, a 0xa8-byte pattern there (two seeds), and a zeroed 0x1a8-byte animCam at 0x00B00000; it asserts the copied block and the untouched prefix.",
-   "observables": [
-    "eax versus retail",
-    "the animCam, message and source regions, byte for byte, versus retail"
-   ],
-   "side_effects": [
-    "0x2a dword stores at animCam+0x100 onwards"
-   ],
-   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "Only two source patterns are swept; the length is fixed at 0x2a dwords by the instruction sequence."
-   ],
-   "notes": "The pointer locals the decompiler stepped were replaced by guest-address arithmetic, so the body reads and writes through igi_ptr instead of host pointers.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
+   "fixture_provenance": "Seeds the message word with the source buffer and a zeroed camera state; the 0x2a-dword copy fills cam+0x100.",
+   "limitations": [
+    "Fixture-driven only; no further branches."
+   ],
+   "notes": "",
+   "observables": [
+    "the 0x2a dwords copied into the camera at +0x100"
+   ],
+   "oracle_provenance": "0052a1f0 mov eax, dword ptr [esp + 4]; 0052a1f4 mov edx, dword ptr [esp + 8]; 0052a1f8 push esi; 0052a1f9 push edi; 0052a1fa mov esi, dword ptr [edx]; 0052a1fc lea edi, [eax + 0x100]; 0052a202 mov ecx, 0x2a; 0052a207 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052a209 pop edi; 0052a20a pop esi; 0052a20b ret",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AnimCam_LoadState.py::test_AnimCam_LoadState_copies_save_block",
+   "test_result": ""
   },
   "Human_RemoveRefs": {
    "accepted": true,
@@ -2807,26 +2804,23 @@
    "test_result": ""
   },
   "AnimCam_SaveState": {
-   "test_node": "tests/native/test_AnimCam_SaveState.py::test_AnimCam_SaveState_copies_block",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052a1d0: edi = [msg] (destination guest pointer); esi = animCam+0x100; ecx = 0x2a; rep movsd; ret. The body copies the 0x2a dwords at animCam+0x100 to the address the caller's message holds.",
-   "fixture_provenance": "tests/native/test_AnimCam_SaveState.py seeds a 0xa8-byte pattern at animCam+0x100 and a message slot at 0x00B10000 pointing at 0x00B20000, with two source patterns; it asserts the destination block.",
-   "observables": [
-    "eax versus retail",
-    "the animCam, message and destination regions, byte for byte, versus retail"
-   ],
-   "side_effects": [
-    "0x2a dword stores at the destination address onwards"
-   ],
-   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "Only two source patterns are swept; the length is fixed at 0x2a dwords by the instruction sequence."
-   ],
-   "notes": "The pointer locals the decompiler stepped were replaced by guest-address arithmetic, so the body reads and writes through igi_ptr instead of host pointers.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
+   "fixture_provenance": "Seeds the camera state and a message word pointing at the destination buffer; the 0x2a-dword copy fills the destination.",
+   "limitations": [
+    "Fixture-driven only; no further branches."
+   ],
+   "notes": "",
+   "observables": [
+    "the 0x2a dwords written into the destination buffer"
+   ],
+   "oracle_provenance": "0052a1d0 mov eax, dword ptr [esp + 4]; 0052a1d4 mov edx, dword ptr [esp + 8]; 0052a1d8 push esi; 0052a1d9 push edi; 0052a1da mov edi, dword ptr [edx]; 0052a1dc lea esi, [eax + 0x100]; 0052a1e2 mov ecx, 0x2a; 0052a1e7 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052a1e9 pop edi; 0052a1ea pop esi; 0052a1eb ret",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AnimCam_SaveState.py::test_AnimCam_SaveState_copies_camera_block",
+   "test_result": ""
   },
   "ComputerMap_ClearTarget": {
    "accepted": true,
@@ -3325,910 +3319,384 @@
    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
    "reviewed_at": "2026-12-24"
   },
-  "GraphNode_HasCriteria": {
-   "test_node": "tests/native/test_GraphNode_HasCriteria.py::test_GraphNode_HasCriteria",
+  "Game_SetPaused": {
+   "test_node": "tests/native/test_Game_SetPaused.py::test_Game_SetPaused_stores_the_byte",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00509890: 8b 4c 24 04 mov ecx,[esp+4] (node); 8b 44 24 08 mov eax,[esp+8] (mask); 85 41 30 test dword [ecx+0x30],eax; 0f 95 c0 setne al; c3 ret. One dword read at node+0x30 and a non-destructive AND with the mask, normalised to 0/1 in EAX.",
-   "fixture_provenance": "tests/native/test_GraphNode_HasCriteria.py seeds a 0x40-byte node at 0x00B00000 with the criteria word at +0x30 and sweeps seven criteria/mask pairs: overlapping, disjoint, both zero, all ones, the high bit, and mask zero against a full word.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 00416D60: 8b0dbcba5700 mov ecx, dword ptr [0x57babc] | 00416D66: 8a442404 mov al, byte ptr [esp + 4] | 00416D6A: 8881e0000000 mov byte ptr [ecx + 0xe0], al | 00416D70: c3 ret.",
+   "fixture_provenance": "tests/native/test_Game_SetPaused.py Seeds the object pointer at 0x0057BABC with a 0x100-byte zeroed state buffer at 0x00B00000 and calls with 1, 0 and 0xFF; the harness compares the whole state buffer and eax against the oracle.",
    "observables": [
-    "eax (the 0/1 result) versus retail for every case",
-    "the seeded node, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "the byte at state+0xE0 after the call, byte for byte against retail",
+    "eax"
    ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 7 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Stores the low byte of the argument at [state+0xE0]; no other memory.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "A node whose criteria word lies at the edge of mapped memory is not swept; retail reads an unmapped page there and the oracle refuses."
+    "Only store targets inside the 0x100-byte watched state buffer are exercised."
    ],
-   "notes": "The rewritten body parenthesises the mask only so the bridge's stack-address scan does not read the bitwise AND as an address-of a parameter; the emitted C is semantically identical.",
+   "notes": "Narrow byte read `mov al, byte [esp+4]` recorded in tools/narrow_param_verified.txt; the declared `char` parameter matches the 1-byte slot read.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "Human_HideShadow": {
-   "test_node": "tests/native/test_Human_HideShadow.py::test_Human_HideShadow",
+  "Keyboard_SetBlocked": {
+   "test_node": "tests/native/test_Keyboard_SetBlocked.py::test_Keyboard_SetBlocked_stores_the_byte",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00464230: 8b 44 24 04 mov eax,[esp+4]; c7 80 e8 07 00 00 00 00 00 00 mov dword [eax+0x7e8],0; c3 ret. One dword store of zero at human+0x7e8.",
-   "fixture_provenance": "tests/native/test_Human_HideShadow.py seeds a 0x800-byte human at 0x00B00000 with a sentinel at +0x7e8 (0xDEADBEEF, 1, 0xFFFFFFFF, 0) so the store has to replace non-zero values.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 00490350: 8a442404 mov al, byte ptr [esp + 4] | 00490354: a2608cc200 mov byte ptr [0xc28c60], al | 00490359: c3 ret.",
+   "fixture_provenance": "tests/native/test_Keyboard_SetBlocked.py Zeroes the global at 0x00C28C60 and calls with 1, 0 and 0xFF; the watched byte and eax are compared against the oracle.",
    "observables": [
-    "the whole 0x800-byte human region, byte for byte, versus retail",
-    "eax versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "the byte at 0x00C28C60 after the call against retail",
+    "eax"
    ],
-   "side_effects": [
-    "one dword store of zero at human+0x7e8"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Stores the low argument byte at 0x00C28C60.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "Only the four seeded sentinels are swept; nothing else in the human is touched."
+    "Single store target; a caller reading the stored byte is not part of this function."
    ],
-   "notes": "The body stores through the guest-pointer adapter instead of the raw uintptr_t/int64_t dereference the decompiler emitted at host width.",
+   "notes": "Narrow byte read recorded in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "Human_ShowShadow": {
-   "test_node": "tests/native/test_Human_ShowShadow.py::test_Human_ShowShadow",
+  "AppMain_SetRunning": {
+   "test_node": "tests/native/test_AppMain_SetRunning.py::test_AppMain_SetRunning_stores_the_byte",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00464240: 8b 44 24 04 mov eax,[esp+4]; c7 80 e8 07 00 00 01 00 00 00 mov dword [eax+0x7e8],1; c3 ret. One dword store of one at human+0x7e8.",
-   "fixture_provenance": "tests/native/test_Human_ShowShadow.py seeds a 0x800-byte human at 0x00B00000 with the word at +0x7e8 set to 0, 0xDEADBEEF, 0xFFFFFFFF and 2 so the store has to replace it.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 0048F480: 8a442404 mov al, byte ptr [esp + 4] | 0048F484: a2e88d5c00 mov byte ptr [0x5c8de8], al | 0048F489: c3 ret.",
+   "fixture_provenance": "tests/native/test_AppMain_SetRunning.py Zeroes the global at 0x005C8DE8 and calls with 1, 0 and 0xFF; the watched byte and eax are compared against the oracle.",
    "observables": [
-    "the whole 0x800-byte human region, byte for byte, versus retail",
-    "eax versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "the byte at 0x005C8DE8 after the call against retail",
+    "eax"
    ],
-   "side_effects": [
-    "one dword store of one at human+0x7e8"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Stores the low argument byte at 0x005C8DE8.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "Only the four seeded values are swept; nothing else in the human is touched."
+    "Single store target."
    ],
-   "notes": "The body stores through the guest-pointer adapter instead of the raw uintptr_t/int64_t dereference the decompiler emitted at host width.",
+   "notes": "Narrow byte read recorded in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "StatusScreen_ResetBlink": {
-   "test_node": "tests/native/test_StatusScreen_ResetBlink.py::test_StatusScreen_ResetBlink",
+  "TextWin_SetVisible": {
+   "test_node": "tests/native/test_TextWin_SetVisible.py::test_TextWin_SetVisible_stores_the_sign_extended_flag",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004872b0: 8b 44 24 04 mov eax,[esp+4]; c7 80 e8 04 00 00 00 00 00 00 mov dword [eax+0x4e8],0; c3 ret. One dword store of zero at statusScreen+0x4e8.",
-   "fixture_provenance": "tests/native/test_StatusScreen_ResetBlink.py seeds a 0x500-byte screen at 0x00B00000 with the word at +0x4e8 set to 0xDEADBEEF, 1, 0xFFFFFFFF and 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 004E7830: 0fbe442408 movsx eax, byte ptr [esp + 8] | 004E7835: 8b4c2404 mov ecx, dword ptr [esp + 4] | 004E7839: 894104 mov dword ptr [ecx + 4], eax | 004E783C: c3 ret.",
+   "fixture_provenance": "tests/native/test_TextWin_SetVisible.py Points a 0x40-byte zeroed TextWin buffer at 0x00B00000 through the argument and calls with 1, 0 and 0xFF; the buffer and eax are compared against the oracle and the stored dword is asserted to be the sign-extended value.",
    "observables": [
-    "the whole 0x500-byte screen region, byte for byte, versus retail",
-    "eax versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "the dword at textWin+4 after the call against retail, including the 0xFFFFFFFF sign extension for 0xFF",
+    "eax"
    ],
-   "side_effects": [
-    "one dword store of zero at statusScreen+0x4e8"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Stores the sign-extended argument as a 32-bit value at textWin+4.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "Only the four seeded sentinels are swept; nothing else in the screen is touched."
+    "Only the +4 field the retail code writes is inspected."
    ],
-   "notes": "The body stores through the guest-pointer adapter instead of the raw uintptr_t/int64_t dereference the decompiler emitted at host width.",
+   "notes": "`movsx eax, byte [esp+8]` makes the sign extension observable; the declared `char` parameter matches the signed narrow read recorded in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "MenuManager_GetBackgroundFX": {
-   "test_node": "tests/native/test_MenuManager_GetBackgroundFX.py::test_MenuManager_GetBackgroundFX",
+  "Lzss_FindNextNode": {
+   "test_node": "tests/native/test_Lzss_FindNextNode.py::test_Lzss_FindNextNode_returns_the_parent_of_a_leaf",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00419040: 8b 44 24 04 mov eax,[esp+4]; 8b 80 e0 27 00 00 mov eax,[eax+0x27e0]; c3 ret. One dword read at menuManager+0x27e0 returned in EAX.",
-   "fixture_provenance": "tests/native/test_MenuManager_GetBackgroundFX.py seeds a 0x2800-byte manager at 0x00B00000 with +0x27e0 set to 0, 0x00A12345, 0x00C0FFEE and 0xDEADBEEF and asserts the returned EAX equals it.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 005305F0: 0fbf442408 movsx eax, word ptr [esp + 8] | 005305F5: 8b542404 mov edx, dword ptr [esp + 4] | 005305F9: 8d0440 lea eax, [eax + eax*2] | 005305FC: 668b4c4202 mov cx, word ptr [edx + eax*2 + 2] | 00530601: 0fbfc1 movsx eax, cx | 00530604: 8d0440 lea eax, [eax + eax*2] | 00530607: 668b444204 mov ax, word ptr [edx + eax*2 + 4] | 0053060C: 6685c0 test ax, ax | 0053060F: 7412 je 0x530623 | 00530611: 8bc8 mov ecx, eax | 00530613: 0fbfc1 movsx eax, cx | 00530616: 8d0440 lea eax, [eax + eax*2] | 00530619: 668b444204 mov ax, word ptr [edx + eax*2 + 4] | 0053061E: 6685c0 test ax, ax | 00530621: 75ee jne 0x530611 | 00530623: 0fbfc1 movsx eax, cx | 00530626: c3 ret.",
+   "fixture_provenance": "tests/native/test_Lzss_FindNextNode.py Builds 6-byte LZSS nodes in a 0x180-byte buffer at 0x00B00000: one node whose +2 parent is a leaf (link 0) and one two-step chain; the buffer and eax are compared against the oracle for both.",
    "observables": [
-    "eax (the slot value) versus retail for every case",
-    "the seeded manager region, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "the whole tree buffer after the call against retail",
+    "eax (returned node index)"
    ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Read only: walks the +4 links, writes nothing.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "Only the four seeded values are swept; the slot is returned untranslated by use, so an unmapped guest pointer there is not a separate behaviour."
+    "The sweep covers a one-hop and a two-hop chain ending at a null link; a cyclic tree is not compared."
    ],
-   "notes": "The body reads the slot at guest width and translates it with igi_guest_ptr; the low 32 bits of that host pointer are the guest word retail returns.",
+   "notes": "Narrow signed word read `movsx eax, word [esp+8]` recorded in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "Human_GetAttached": {
-   "test_node": "tests/native/test_Human_GetAttached.py::test_Human_GetAttached_non_null_slot",
+  "Graph_SetNodeSize": {
+   "test_node": "tests/native/test_Graph_SetNodeSize.py::test_Graph_SetNodeSize_updates_a_known_type",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00463740: 8b 4c 24 04 mov ecx,[esp+4]; 33 c0 xor eax,eax; 8b 89 b0 07 00 00 mov ecx,[ecx+0x7b0]; 85 c9 test ecx,ecx; 74 02 je +2; 8b 01 mov eax,[ecx]; c3 ret. The slot at human+0x7b0 is a guest pointer; a non-null slot yields the dword it points at, a null slot yields 0.",
-   "fixture_provenance": "tests/native/test_Human_GetAttached.py seeds the human at 0x00B00000 and the pointed-at node at 0x00B01000, covering a null slot and slots pointing at 0x11223344, 1 and 0xFFFFFFFF.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 004F9460: 56 push esi | 004F9461: 668b742408 mov si, word ptr [esp + 8] | 004F9466: 83caff or edx, 0xffffffff | 004F9469: 33c9 xor ecx, ecx | 004F946B: b82872a700 mov eax, 0xa77228 | 004F9470: 83faff cmp edx, -1 | 004F9473: 7509 jne 0x4f947e | 004F9475: 6681388101 cmp word ptr [eax], 0x181 | 004F947A: 7502 jne 0x4f947e | 004F947C: 8bd1 mov edx, ecx | 004F947E: 663930 cmp word ptr [eax], si | 004F9481: 7425 je 0x4f94a8 | 004F9483: 83c008 add eax, 8 | 004F9486: 41 inc ecx | 004F9487: 3d4872a700 cmp eax, 0xa77248 | 004F948C: 7ce2 jl 0x4f9470 | 004F948E: 83faff cmp edx, -1 | 004F9491: 7422 je 0x4f94b5 | 004F9493: 8b4c240c mov ecx, dword ptr [esp + 0xc] | 004F9497: 668934d52872a700 mov word ptr [edx*8 + 0xa77228], si | 004F949F: 890cd52c72a700 mov dword ptr [edx*8 + 0xa7722c], ecx | 004F94A6: 5e pop esi | 004F94A7: c3 ret.",
+   "fixture_provenance": "tests/native/test_Graph_SetNodeSize.py Seeds the four 8-byte node-size entries at 0x00A77228 with (5,10),(0x181,0),(7,30),(0x181,0); one case updates type 5 and one fills the first free slot with type 42; the table and eax are compared against the oracle.",
    "observables": [
-    "eax (the pointed-at word or zero) versus retail for every case",
-    "the human and node regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "all four table entries after the call against retail",
+    "eax"
    ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Writes the matched or first-free entry's size (and type when filling a free slot).",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "A slot holding an unmapped guest address is not swept: retail reads it and the oracle refuses."
+    "The full-table Error_Show path is not exercised: retail enters an infinite loop after the warning, so no final state exists to compare."
    ],
-   "notes": "The body translates the slot as a guest word, then reads the target word through the adapter, matching mov ecx,[ecx+0x7b0]; mov eax,[ecx].",
+   "notes": "Also carries a relaxed_verified manifest row for its untyped global table indexing; the loop bound and 8-byte stride match retail's `add eax,8; cmp eax,0xA77248; jl`.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "Human_GetGround": {
-   "test_node": "tests/native/test_Human_GetGround.py::test_Human_GetGround_non_null_slot",
+  "TaskEvent_Set": {
+   "test_node": "tests/native/test_TaskEvent_Set.py::test_TaskEvent_Set_writes_the_event_record",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00463680: 8b 4c 24 04 mov ecx,[esp+4]; 33 c0 xor eax,eax; 8b 89 68 07 00 00 mov ecx,[ecx+0x768]; 85 c9 test ecx,ecx; 74 02 je +2; 8b 01 mov eax,[ecx]; c3 ret. The slot at human+0x768 is a guest pointer; a non-null slot yields the dword it points at, a null slot yields 0.",
-   "fixture_provenance": "tests/native/test_Human_GetGround.py seeds the human at 0x00B00000 and the pointed-at node at 0x00B01000, covering a null slot and slots pointing at 0x11223344, 1 and 0xFFFFFFFF.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 00401860: 8b442408 mov eax, dword ptr [esp + 8] | 00401864: 668b542404 mov dx, word ptr [esp + 4] | 00401869: 25ff000000 and eax, 0xff | 0040186E: b101 mov cl, 1 | 00401870: 8d0440 lea eax, [eax + eax*2] | 00401873: d1e0 shl eax, 1 | 00401875: 888832f95400 mov byte ptr [eax + 0x54f932], cl | 0040187B: 66899030f95400 mov word ptr [eax + 0x54f930], dx | 00401882: 888833f95400 mov byte ptr [eax + 0x54f933], cl | 00401888: c3 ret.",
+   "fixture_provenance": "tests/native/test_TaskEvent_Set.py Seeds the 6-byte event record at 0x0054F930 + 6*(index & 0xFF) for indices 0, 5 and 0x1FF (masked to 0xFF) and compares the whole 0x600-byte table with the oracle.",
    "observables": [
-    "eax (the pointed-at word or zero) versus retail for every case",
-    "the human and node regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "the event record type word, used byte and flag byte after the call against retail",
+    "eax"
    ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Writes the type word at +0, used=1 at +2 and flag=1 at +3 of the masked slot.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "A slot holding an unmapped guest address is not swept: retail reads it and the oracle refuses."
+    "The unmasked index 0x1FF proves the byte mask; the free-slot and full-table paths belong to the allocation functions."
    ],
-   "notes": "The body translates the slot as a guest word, then reads the target word through the adapter, matching mov ecx,[ecx+0x768]; mov eax,[ecx].",
+   "notes": "Narrow word read `mov dx, word [esp+4]` and the `and eax,0xff` index mask recorded in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "HumanAI_GetTarget": {
-   "test_node": "tests/native/test_HumanAI_GetTarget.py::test_HumanAI_GetTarget_walks_three_hops",
+  "TaskEvent_Set2": {
+   "test_node": "tests/native/test_TaskEvent_Set2.py::test_TaskEvent_Set2_writes_the_event_record",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004513e0: 8b 44 24 04 mov eax,[esp+4]; 8b 88 a8 3a 00 00 mov ecx,[eax+0x3aa8]; 8b 51 0c mov edx,[ecx+0xc]; 8b 02 mov eax,[edx]; c3 ret. Three guest-pointer hops: aiState+0x3aa8 holds a list, list+0xc holds a node, and the node's first word is returned.",
-   "fixture_provenance": "tests/native/test_HumanAI_GetTarget.py seeds the AI state at 0x00B00000 (0x3aac bytes), the list at 0x00B10000 with +0xc pointing at the node, and the node at 0x00B11000 holding 0x00C0FFEE, 1, 0xFFFFFFFF and 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 00401890: 8b442408 mov eax, dword ptr [esp + 8] | 00401894: 668b4c2404 mov cx, word ptr [esp + 4] | 00401899: 8d0440 lea eax, [eax + eax*2] | 0040189C: d1e0 shl eax, 1 | 0040189E: c68032f9540001 mov byte ptr [eax + 0x54f932], 1 | 004018A5: 66898830f95400 mov word ptr [eax + 0x54f930], cx | 004018AC: c68033f9540000 mov byte ptr [eax + 0x54f933], 0 | 004018B3: c3 ret.",
+   "fixture_provenance": "tests/native/test_TaskEvent_Set2.py Seeds the 6-byte event record for indices 0, 3 and 0x100 and compares the record and eax with the oracle.",
    "observables": [
-    "eax (the target word) versus retail for every case",
-    "all three seeded regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "the event record type word, used byte and flag byte after the call against retail",
+    "eax"
    ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Writes the type word at +0, used=1 at +2 and flag=0 at +3 of the unmasked slot.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "Each hop is a real guest address; a null intermediate is not swept because retail dereferences it unconditionally."
+    "The unmasked 32-bit index is faithful retail behaviour, so an index past the table is a real out-of-range write and is not swept."
    ],
-   "notes": "The decompiled body's nested double dereference was expanded into three explicit guest-word reads and translations, one per retail load.",
+   "notes": "Retail scales the unmasked dword argument by 6; the body matches. Narrow word read recorded in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "HumanAI_GetTopAction": {
-   "test_node": "tests/native/test_HumanAI_GetTopAction.py::test_HumanAI_GetTopAction_returns_list_when_populated",
+  "TaskType_IsA": {
+   "test_node": "tests/native/test_TaskType_IsA.py::test_TaskType_IsA_follows_one_hop_to_the_base",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450dc0: 8b 44 24 04 mov eax,[esp+4]; 8b 88 fc 08 00 00 mov ecx,[eax+0x8fc]; 8b 01 mov eax,[ecx]; f7 d8 neg eax; 1b c0 sbb eax,eax; 23 c1 and eax,ecx; c3 ret. neg/sbb turns the first word into an all-ones mask iff it is non-zero, so the list pointer is returned when the list is populated and zero when empty.",
-   "fixture_provenance": "tests/native/test_HumanAI_GetTopAction.py seeds the AI state at 0x00B00000 (0x900 bytes) pointing at a 0x40-byte list at 0x00B10000, and calls once with the list's first word 0x00C0FFEE and once with 0.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 00401CF0: 8b442404 mov eax, dword ptr [esp + 4] | 00401CF4: 668b4c2408 mov cx, word ptr [esp + 8] | 00401CF9: 663bc1 cmp ax, cx | 00401CFC: 741d je 0x401d1b | 00401CFE: 25ffff0000 and eax, 0xffff | 00401D03: 8d0440 lea eax, [eax + eax*2] | 00401D06: c1e004 shl eax, 4 | 00401D09: 668b80e85eaf00 mov ax, word ptr [eax + 0xaf5ee8] | 00401D10: 663d8101 cmp ax, 0x181 | 00401D14: 7408 je 0x401d1e | 00401D16: 663bc1 cmp ax, cx | 00401D19: 75e3 jne 0x401cfe | 00401D1B: b001 mov al, 1 | 00401D1D: c3 ret.",
+   "fixture_provenance": "tests/native/test_TaskType_IsA.py Seeds 0x30-byte type-graph nodes at 0x00AF5EE8 covering the direct match, a one-hop chain to the base and a chain ending at the 0x0181 sentinel; each compares the table and eax with the oracle.",
    "observables": [
-    "eax (the list pointer or zero) versus retail for both cases",
-    "the AI state and list regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "eax (0 or 1) for each chain shape against retail",
+    "the seeded table after the call"
    ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Read only: walks the type graph, writes nothing.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "Only the list's first word is used as the non-zero discriminator; the rest of the list is not read by retail."
+    "A chain that never reaches the base or the sentinel is an infinite loop in retail and is not swept."
    ],
-   "notes": "The mask arithmetic is expressed as an explicit null test in C; the comparison covers both the returned pointer's low 32 bits and the branch taken.",
+   "notes": "Narrow word reads recorded in tools/narrow_param_verified.txt; the 0x30 stride matches `lea eax,[eax+eax*2]; shl eax,4`.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "StatusMessageScreen_GetMessage": {
-   "test_node": "tests/native/test_StatusMessageScreen_GetMessage.py::test_StatusMessageScreen_GetMessage_stride",
+  "AIDetection_AddMaskType": {
+   "test_node": "tests/native/test_AIDetection_AddMaskType.py::test_AIDetection_AddMaskType_uses_the_first_free_slot",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00485d00: the multiply chain on the index (3*index, <<3, -index, *5, *9, *4) is index*0x102c; 8b 54 81 20 mov edx,[ecx+eax*4+0x20] reads the slot guest pointer at base+0x20+index*0x102c, and 8b 02 mov eax,[edx]; c3 ret returns the pointed-at word.",
-   "fixture_provenance": "tests/native/test_StatusMessageScreen_GetMessage.py seeds slots at index 0, 1 and 2 with targets 0x00B10000, 0x00B10100 and 0x00B10200, each holding a distinct message address, so the 0x102c stride and the slot offset are both exercised.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 00489640: 33c9 xor ecx, ecx | 00489642: b8c48a5c00 mov eax, 0x5c8ac4 | 00489647: 6681388101 cmp word ptr [eax], 0x181 | 0048964C: 741b je 0x489669 | 0048964E: 83c002 add eax, 2 | 00489651: 41 inc ecx | 00489652: 3d048b5c00 cmp eax, 0x5c8b04 | 00489657: 7cee jl 0x489647 | 00489659: 6880125400 push 0x541280 | 0048965E: e8ad610200 call 0x4af810 | 00489663: 83c404 add esp, 4 | 00489666: 33c0 xor eax, eax | 00489668: c3 ret.",
+   "fixture_provenance": "tests/native/test_AIDetection_AddMaskType.py Seeds the 32-entry mask-type table at 0x005C8AC4 with 0x0181 in slot 0, 2 and 31 in three cases and compares the table and eax with the oracle.",
    "observables": [
-    "eax (the message address) versus retail for every index",
-    "the screen region and all target words, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "eax (1 << slot) against retail",
+    "the filled slot and the rest of the table"
    ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Stores the type word in the first free slot; returns 1 << slot.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "A zero slot pointer is not swept; retail dereferences it unconditionally."
+    "The full-table path calls Warning_Show and returns 0; only the found-slot path is compared."
    ],
-   "notes": "The double dereference was expanded into the guest word read and the translation of that word, matching mov edx,[ecx+eax*4+0x20]; mov eax,[edx].",
+   "notes": "`mov eax,1; shl eax,cl` matches the body's 1 << index. Cleared warning callee is not needed on the swept path.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "Grid_Height": {
-   "test_node": "tests/native/test_Grid_Height.py::test_Grid_Height_first_frame",
+  "ParamEvent_Free": {
+   "test_node": "tests/native/test_ParamEvent_Free.py::test_ParamEvent_Free_clears_the_indexed_byte",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004b7c20: 56 push esi; 8b 74 24 08 mov esi,[esp+8]; 8b 46 08 mov eax,[esi+8]; 50 push eax; e8 d2 f0 ff ff call 0x004b6d00 (Sprite_Height); 0f bf 4e 06 movsx ecx,word [esi+6]; 83 c4 04 add esp,4; 0f af c1 imul eax,ecx; 5e pop esi; c3 ret. The sprite at grid+8 is measured by Sprite_Height and multiplied by the signed 16-bit height at grid+6.",
-   "fixture_provenance": "tests/native/test_Grid_Height.py seeds a real sprite (frames pointer at +8, frame count at +0x14) and frame table so the real Sprite_Height native runs on the C11 side; two cases cover frame 0 (height 7 * 3) and frame 1 with a negative frame height (-2 * 5).",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 004F1B50: 0fbe442404 movsx eax, byte ptr [esp + 4] | 004F1B55: c680c858a70000 mov byte ptr [eax + 0xa758c8], 0 | 004F1B5C: c3 ret.",
+   "fixture_provenance": "tests/native/test_ParamEvent_Free.py Seeds a 0x200-byte window around 0x00A758C8 and calls with indices 0, 5 and 0xFF, which sign-extends to -1 and clears the byte before the table.",
    "observables": [
-    "eax (the product) versus retail for both cases",
-    "grid, sprite and frame regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "the cleared byte and the whole watched window after the call against retail",
+    "eax"
    ],
-   "side_effects": [
-    "none: the body reads guest memory and calls Sprite_Height, which also reads only"
-   ],
-   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Clears the byte at 0x00A758C8 + sign-extended index.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "Sprite_Height is a real callee here, not a fake; its own evidence is separate."
+    "Only three index values are swept."
    ],
-   "notes": "The decompiled uintptr_t/int64_t dereferences of the sprite pointer and the signed height were rewritten to guest-word reads through igi_ptr.",
+   "notes": "The signed read `movsx eax, byte [esp+4]` is observable through 0xFF; the declared `char` parameter matches.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "List_AddTail": {
-   "test_node": "tests/native/test_List_AddTail.py::test_List_AddTail_two_node_list",
+  "TaskEvent_Alloc2": {
+   "test_node": "tests/native/test_TaskEvent_Alloc2.py::test_TaskEvent_Alloc2_returns_the_first_free_slot",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004af8f0: 8b 44 24 04 mov eax,[esp+4] (list); 8b 4c 24 08 mov ecx,[esp+8] (node); 8b 50 08 mov edx,[eax+8] (tail); 89 51 04 mov [ecx+4],edx; 8d 50 04 lea edx,[eax+4] (sentinel); 89 11 mov [ecx],edx; 8b 50 08 mov edx,[eax+8]; 89 0a mov [edx],ecx; 89 48 08 mov [eax+8],ecx; c3 ret. The new node is linked in front of the sentinel and the tail slot moves to it.",
-   "fixture_provenance": "tests/native/test_List_AddTail.py seeds a 0x10-byte list at 0x00B00000 with the sentinel at list+4, covering the empty list (head 0, tail sentinel) and a two-node list whose tail is 0x00B01100; the new node is 0x00B01200.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 00401810: b820000000 mov eax, 0x20 | 00401815: b9f2f95400 mov ecx, 0x54f9f2 | 0040181A: 803900 cmp byte ptr [ecx], 0 | 0040181D: 741b je 0x40183a | 0040181F: 83c106 add ecx, 6 | 00401822: 40 inc eax | 00401823: 81f926ff5400 cmp ecx, 0x54ff26 | 00401829: 7cef jl 0x40181a | 0040182B: 68a8615300 push 0x5361a8 | 00401830: e87bdf0a00 call 0x4af7b0 | 00401835: 83c404 add esp, 4 | 00401838: ebfe jmp 0x401838 | 0040183A: 668b542404 mov dx, word ptr [esp + 4] | 0040183F: 8d0c40 lea ecx, [eax + eax*2] | 00401842: d1e1 shl ecx, 1 | 00401844: c68132f9540001 mov byte ptr [ecx + 0x54f932], 1 | 0040184B: 66899130f95400 mov word ptr [ecx + 0x54f930], dx | 00401852: c68133f9540000 mov byte ptr [ecx + 0x54f933], 0 | 00401859: c3 ret.",
+   "fixture_provenance": "tests/native/test_TaskEvent_Alloc2.py Leaves slot 0x20 free and calls to get 0x20; a second case marks slot 0x20 used and expects 0x21. The record and eax are compared with the oracle.",
    "observables": [
-    "eax and the whole list and node regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "eax (the slot index) against retail",
+    "the written event record"
    ],
-   "side_effects": [
-    "four dword stores: node.next, node.prev, the previous tail's next pointer, and the list's tail slot"
-   ],
-   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Writes the type word, used=1 and flag=0 of the first free slot from 0x20 upward.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "No case reaches List_AddTail with a list whose tail slot holds zero, because retail dereferences it unconditionally."
+    "The full-table Error_Show path is an infinite loop after the warning and is not swept."
    ],
-   "notes": "The decompiled body stored an 8-byte host pointer through an int32_t ** cast into the 4-byte tail slot; the rewritten body stores the 4-byte guest address, which is what the retail mov writes.",
+   "notes": "Narrow word read recorded in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "List_InsertBefore": {
-   "test_node": "tests/native/test_List_InsertBefore.py::test_List_InsertBefore_middle",
+  "NodeGrid_Stamp": {
+   "test_node": "tests/native/test_NodeGrid_Stamp.py::test_NodeGrid_Stamp_adds_the_stamp_value",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004af990: 8b 44 24 04 mov eax,[esp+4] (before); 8b 4c 24 08 mov ecx,[esp+8] (node); 8b 50 04 mov edx,[eax+4] (predecessor); 89 0a mov [edx],ecx; 8b 50 04 mov edx,[eax+4]; 89 51 04 mov [ecx+4],edx; 89 48 04 mov [eax+4],ecx; 89 01 mov [ecx],eax; c3 ret. The new node is spliced in front of the node through its +4 predecessor link.",
-   "fixture_provenance": "tests/native/test_List_InsertBefore.py seeds a middle-of-chain case (before 0x00B01000, predecessor 0x00B01100, node 0x00B01200) and an at-tail case whose predecessor link points at the sentinel, asserting each rewritten link.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 00452B80: 8b542408 mov edx, dword ptr [esp + 8] | 00452B84: 53 push ebx | 00452B85: 8a5c2414 mov bl, byte ptr [esp + 0x14] | 00452B89: 55 push ebp | 00452B8A: 8b6c2414 mov ebp, dword ptr [esp + 0x14] | 00452B8E: 56 push esi | 00452B8F: 57 push edi | 00452B90: 8b7c2414 mov edi, dword ptr [esp + 0x14] | 00452B94: bea0ca5300 mov esi, 0x53caa0 | 00452B99: 8b46f8 mov eax, dword ptr [esi - 8] | 00452B9C: 8b4efc mov ecx, dword ptr [esi - 4] | 00452B9F: 03c2 add eax, edx | 00452BA1: 03cd add ecx, ebp | 00452BA3: 85c0 test eax, eax | 00452BA5: 7c24 jl 0x452bcb | 00452BA7: 3b4714 cmp eax, dword ptr [edi + 0x14] | 00452BAA: 7d1f jge 0x452bcb | 00452BAC: 85c9 test ecx, ecx | 00452BAE: 7c1b jl 0x452bcb | 00452BB0: 3b4f18 cmp ecx, dword ptr [edi + 0x18] | 00452BB3: 7d16 jge 0x452bcb | 00452BB5: 8d0480 lea eax, [eax + eax*4] | 00452BB8: 84db test bl, bl | 00452BBA: 8d0c81 lea ecx, [ecx + eax*4] | 00452BBD: 8d448f20 lea eax, [edi + ecx*4 + 0x20] | 00452BC1: 8b0e mov ecx, dword ptr [esi] | 00452BC3: 7404 je 0x452bc9 | 00452BC5: 0108 add dword ptr [eax], ecx | 00452BC7: eb02 jmp 0x452bcb | 00452BC9: 2908 sub dword ptr [eax], ecx | 00452BCB: 83c60c add esi, 0xc | 00452BCE: 81fecccb5300 cmp esi, 0x53cbcc | 00452BD4: 7cc3 jl 0x452b99 | 00452BD6: 5f pop edi | 00452BD7: 5e pop esi | 00452BD8: 5d pop ebp | 00452BD9: 5b pop ebx | 00452BDA: c3 ret.",
+   "fixture_provenance": "tests/native/test_NodeGrid_Stamp.py Seeds the first of the 25 12-byte stamp records at 0x0053CA98 with (1,1,100) and a 4x4 node grid at 0x00B00000; one case adds and one subtracts (flag 0), comparing the grid with the oracle.",
    "observables": [
-    "eax and the before, predecessor and node regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "the whole 0x200-byte grid after the call against retail",
+    "eax"
    ],
-   "side_effects": [
-    "four dword stores rewriting predecessor.next, node.prev, before.prev and node.next"
-   ],
-   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Adds or subtracts the stamp value to the cell at grid+0x20+(y+5x)*4.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "No null predecessor is swept, because retail dereferences it unconditionally."
+    "Only the first stamp record is non-zero; the remaining 24 records add/subtract zero at cell (0,0), which still exercises the bounds check."
    ],
-   "notes": "The decompiled body stored an 8-byte host pointer through an int32_t ** cast into the 4-byte predecessor slot; the rewritten body stores the 4-byte guest address.",
+   "notes": "The 20-column row stride (0x14) matches retail's `lea eax,[eax+eax*4]` shape; narrow flag read recorded in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "List_AddHead": {
-   "test_node": "tests/native/test_List_AddHead.py::test_List_AddHead_one_node",
+  "Lzss_ContractNode": {
+   "test_node": "tests/native/test_Lzss_ContractNode.py::test_Lzss_ContractNode_rewrites_the_left_link",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004af910: 8b 44 24 04 mov eax,[esp+4] (list); 8b 4c 24 08 mov ecx,[esp+8] (node); 8b 10 mov edx,[eax] (old head); 89 41 04 mov [ecx+4],eax; 89 11 mov [ecx],edx; 8b 10 mov edx,[eax]; 89 4a 04 mov [edx+4],ecx; 89 08 mov [eax],ecx; c3 ret. The new node becomes the list head; its prev is the list address and the old head's prev is updated.",
-   "fixture_provenance": "tests/native/test_List_AddHead.py seeds a 4-byte head slot at 0x00B00000 over a one-node list (old head 0x00B01000) and a two-node list (old head followed by 0x00B01100).",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 00530520: 53 push ebx | 00530521: 56 push esi | 00530522: 668b742410 mov si, word ptr [esp + 0x10] | 00530527: 8b4c240c mov ecx, dword ptr [esp + 0xc] | 0053052B: 0fbfc6 movsx eax, si | 0053052E: 57 push edi | 0053052F: 668b7c2418 mov di, word ptr [esp + 0x18] | 00530534: 8d0440 lea eax, [eax + eax*2] | 00530537: 0fbfd7 movsx edx, di | 0053053A: 668b1c41 mov bx, word ptr [ecx + eax*2] | 0053053E: 8d0441 lea eax, [ecx + eax*2] | 00530541: 8d1452 lea edx, [edx + edx*2] | 00530544: 66891c51 mov word ptr [ecx + edx*2], bx | 00530548: 0fbf10 movsx edx, word ptr [eax] | 0053054B: 8d1452 lea edx, [edx + edx*2] | 0053054E: 6639745104 cmp word ptr [ecx + edx*2 + 4], si | 00530553: 8d0c51 lea ecx, [ecx + edx*2] | 00530556: 750d jne 0x530565 | 00530558: 66897904 mov word ptr [ecx + 4], di | 0053055C: 5f pop edi | 0053055D: 5e pop esi | 0053055E: 66c7000000 mov word ptr [eax], 0 | 00530563: 5b pop ebx | 00530564: c3 ret.",
+   "fixture_provenance": "tests/native/test_Lzss_ContractNode.py Builds 6-byte LZSS nodes at 0x00B00000: node 3 parented by 5, then contracts node 3 into 2 with the parent's left link and right link in two cases; the whole tree is compared with the oracle.",
    "observables": [
-    "eax and the list and node regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "the whole tree buffer after the call against retail",
+    "eax"
    ],
-   "side_effects": [
-    "four dword stores: list[0], node.prev, node.next and the old head's prev"
-   ],
-   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Copies the old parent into the new node, clears the old parent and rewrites the parent link that pointed at the old node.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "A null old head is not swept, because retail dereferences it unconditionally."
+    "Both the left-link and right-link branches are swept; a parent of 0 is not."
    ],
-   "notes": "The decompiled body stored an 8-byte host pointer through an int32_t ** cast into the 4-byte prev slot; the rewritten body stores the 4-byte guest address.",
+   "notes": "Narrow signed short read recorded in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "Human_GetClimbObject": {
-   "test_node": "tests/native/test_Human_GetClimbObject.py::test_Human_GetClimbObject_non_null_slot",
+  "Tga_WriteHeader": {
+   "test_node": "tests/native/test_Tga_WriteHeader.py::test_Tga_WriteHeader_fills_the_header",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004636e0: 8b 4c 24 04 mov ecx,[esp+4]; 33 c0 xor eax,eax; 8b 89 b4 07 00 00 mov ecx,[ecx+0x7b4]; 85 c9 test ecx,ecx; 74 02 je +2; 8b 01 mov eax,[ecx]; c3 ret. The slot at human+0x7b4 is a guest pointer; a non-null slot yields the dword it points at, a null slot yields 0.",
-   "fixture_provenance": "tests/native/test_Human_GetClimbObject.py seeds a 0x800-byte human at 0x00B00000 with the slot at +0x7b4 and a node at 0x00B01000, covering a null slot and slots pointing at 0x11223344, 1 and 0xFFFFFFFF.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 004EE8E0: 8b442408 mov eax, dword ptr [esp + 8] | 004EE8E4: 668b54240c mov dx, word ptr [esp + 0xc] | 004EE8E9: 33c9 xor ecx, ecx | 004EE8EB: 6689500c mov word ptr [eax + 0xc], dx | 004EE8EF: 668b542410 mov dx, word ptr [esp + 0x10] | 004EE8F4: 6689500e mov word ptr [eax + 0xe], dx | 004EE8F8: 8b542404 mov edx, dword ptr [esp + 4] | 004EE8FC: 3bd1 cmp edx, ecx | 004EE8FE: 8808 mov byte ptr [eax], cl | 004EE900: 884801 mov byte ptr [eax + 1], cl | 004EE903: c6400202 mov byte ptr [eax + 2], 2 | 004EE907: 884803 mov byte ptr [eax + 3], cl | 004EE90A: 884804 mov byte ptr [eax + 4], cl | 004EE90D: 884805 mov byte ptr [eax + 5], cl | 004EE910: 884806 mov byte ptr [eax + 6], cl | 004EE913: 884807 mov byte ptr [eax + 7], cl | 004EE916: 66894808 mov word ptr [eax + 8], cx | 004EE91A: 6689480a mov word ptr [eax + 0xa], cx | 004EE91E: c6401018 mov byte ptr [eax + 0x10], 0x18 | 004EE922: c6401120 mov byte ptr [eax + 0x11], 0x20 | 004EE926: 740c je 0x4ee934 | 004EE928: 6a12 push 0x12 | 004EE92A: 50 push eax | 004EE92B: 52 push edx | 004EE92C: e8cf2dfcff call 0x4b1700 | 004EE931: 83c40c add esp, 0xc | 004EE934: c3 ret.",
+   "fixture_provenance": "tests/native/test_Tga_WriteHeader.py Passes a 0x20-byte zeroed header buffer at 0x00B00000 and no file handle, with width 0x0123 and height 0x4567; the header buffer and eax are compared with the oracle.",
    "observables": [
-    "eax (the pointed-at word or zero) versus retail for every case",
-    "the human and node regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
+    "the 0x12-byte TGA header after the call against retail",
+    "eax"
    ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Fills the 18-byte header; the File_Write call is skipped because the handle is null.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "A slot holding an unmapped guest address is not swept: retail reads it and the oracle refuses."
+    "The File_Write path (non-null handle) is not swept because the file service is out of scope for an isolated call."
    ],
-   "notes": "The body translates the slot as a guest word, then reads the target word through the adapter, matching mov ecx,[ecx+0x7b4]; mov eax,[ecx].",
+   "notes": "Narrow word reads for both dimensions recorded in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "HumanAI_AllocParam": {
-   "test_node": "tests/native/test_HumanAI_AllocParam.py::test_HumanAI_AllocParam_returns_unlinked_node",
+  "Task_FindLastChild": {
+   "test_node": "tests/native/test_Task_FindLastChild.py::test_Task_FindLastChild_returns_a_matching_node",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00451030: 8b 4c 24 04 mov ecx,[esp+4]; 33 c0 xor eax,eax; 8b b1 08 15 00 00 mov esi,[ecx+0x1508]; 83 3e 00 cmp dword [esi],0; 74 0b je; 56 push esi; call 0x004af960 (List_Remove); 8b c6 mov eax,esi; ret. A zero first word returns 0, otherwise the node is unlinked and returned.",
-   "fixture_provenance": "tests/native/test_HumanAI_AllocParam.py seeds the AI state at 0x00B00000 (0x150c bytes) pointing at a node at 0x00B10000 with next/prev links so the real active List_Remove callee runs on the C11 side; one case leaves the node's first word zero and one sets it non-zero.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 00401C10: 8b442404 mov eax, dword ptr [esp + 4] | 00401C14: 8b4010 mov eax, dword ptr [eax + 0x10] | 00401C17: 8b4804 mov ecx, dword ptr [eax + 4] | 00401C1A: 85c9 test ecx, ecx | 00401C1C: 7414 je 0x401c32 | 00401C1E: 668b542408 mov dx, word ptr [esp + 8] | 00401C23: 6639501c cmp word ptr [eax + 0x1c], dx | 00401C27: 740b je 0x401c34 | 00401C29: 8bc1 mov eax, ecx | 00401C2B: 8b4904 mov ecx, dword ptr [ecx + 4] | 00401C2E: 85c9 test ecx, ecx | 00401C30: 75f1 jne 0x401c23 | 00401C32: 33c0 xor eax, eax | 00401C34: c3 ret.",
+   "fixture_provenance": "tests/native/test_Task_FindLastChild.py Builds a two-node sibling chain from the task's +0x10 first-child pointer with the type word at +0x1C on each node, and calls with a matching and a non-matching type.",
    "observables": [
-    "eax (the node address or zero) versus retail for both cases",
-    "the AI state, node and link targets, byte for byte, versus retail"
+    "eax (the matched node address or NULL) against retail",
+    "the seeded nodes after the call"
    ],
-   "side_effects": [
-    "on the non-zero path the node is unlinked by List_Remove (its next/prev targets and its own two words are rewritten)"
-   ],
-   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Read only: walks the sibling chain, writes nothing.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "A null slot at aiState+0x1508 is not swept, because retail dereferences it unconditionally."
+    "Two-node chain only."
    ],
-   "notes": "The guest-read-width fix reads the slot as a guest word and translates it; List_Remove is a real C11 callee and the fixture seeds the links it requires.",
+   "notes": "Narrow word read recorded in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "Gun_GetShotSourceHandler": {
-   "test_node": "tests/native/test_Gun_GetShotSourceHandler.py::test_Gun_GetShotSourceHandler_writes_both_words",
+  "Task_FindNext": {
+   "test_node": "tests/native/test_Task_FindNext.py::test_Task_FindNext_returns_the_matching_node",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0047a940: 8b 44 24 04 mov eax,[esp+4]; 8b 88 30 01 00 00 mov ecx,[eax+0x130]; 05 78 01 00 00 add eax,0x178; 8b 11 mov edx,[ecx]; 8b 4c 24 08 mov ecx,[esp+8]; 89 11 mov [ecx],edx; 89 41 04 mov [ecx+4],eax; c3 ret. Two guest-pointer hops: the word at the object pointed to by gun+0x130 goes to out[0], gun+0x178 goes to out[1].",
-   "fixture_provenance": "tests/native/test_Gun_GetShotSourceHandler.py seeds the gun at 0x00B00000 with +0x130 pointing at 0x00B01000, whose word is swept (0x00410000, 0, 0xFFFFFFFF), and a two-word output buffer at 0x00B02000; each case asserts both output words.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 00401C40: 8b442404 mov eax, dword ptr [esp + 4] | 00401C44: 8b00 mov eax, dword ptr [eax] | 00401C46: 85c0 test eax, eax | 00401C48: 7425 je 0x401c6f | 00401C4A: 833800 cmp dword ptr [eax], 0 | 00401C4D: 7420 je 0x401c6f | 00401C4F: 85c0 test eax, eax | 00401C51: 741e je 0x401c71 | 00401C53: 668b4c2408 mov cx, word ptr [esp + 8] | 00401C58: 6639481c cmp word ptr [eax + 0x1c], cx | 00401C5C: 7413 je 0x401c71 | 00401C5E: 8b00 mov eax, dword ptr [eax] | 00401C60: 85c0 test eax, eax | 00401C62: 740b je 0x401c6f | 00401C64: 833800 cmp dword ptr [eax], 0 | 00401C67: 7406 je 0x401c6f | 00401C69: 85c0 test eax, eax | 00401C6B: 7404 je 0x401c71 | 00401C6D: ebe9 jmp 0x401c58 | 00401C6F: 33c0 xor eax, eax | 00401C71: c3 ret.",
+   "fixture_provenance": "tests/native/test_Task_FindNext.py Points the argument slot at a node whose next link is a tail node and whose type word is 5; one case matches at the head, one walks to the tail without a match.",
    "observables": [
-    "eax versus retail",
-    "the gun, source and output regions, byte for byte, versus retail"
+    "eax (the matched node address or NULL) against retail",
+    "the seeded nodes after the call"
    ],
-   "side_effects": [
-    "two dword stores to the output buffer at out[0] and out[1]"
-   ],
-   "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Read only: walks the next links, writes nothing.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "The object pointer at gun+0x130 is a real guest address in both cases; a null source is not swept because retail dereferences it unconditionally."
+    "Terminating chains only; a cyclic list is not swept."
    ],
-   "notes": "The decompiled nested double dereference is expanded into a guest-word read and the translation of that word, matching mov edx,[ecx].",
+   "notes": "Narrow word read recorded in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "Sound_ListPush": {
-   "test_node": "tests/native/test_Sound_ListPush.py::test_Sound_ListPush_existing_head",
+  "Task_FindPrev": {
+   "test_node": "tests/native/test_Task_FindPrev.py::test_Task_FindPrev_returns_a_matching_node",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00495620: 8b 4c 24 08 mov ecx,[esp+8] (head slot); 8b 44 24 04 mov eax,[esp+4] (node); 8b 11 mov edx,[ecx]; c7 40 04 00 00 00 00 mov dword [eax+4],0; 89 10 mov [eax],edx; 8b 11 mov edx,[ecx]; 85 d2 test edx,edx; 74 03 je; 89 42 04 mov [edx+4],eax; 89 01 mov [ecx],eax; c3 ret. The node is pushed onto the head of the singly-linked node chain.",
-   "fixture_provenance": "tests/native/test_Sound_ListPush.py seeds a head slot at 0x00B02000 and a new node at 0x00B01000, covering an empty list and a list whose head is 0x00B03000; each case asserts the head slot, the node links and the old head's back pointer.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 00401C80: 8b442404 mov eax, dword ptr [esp + 4] | 00401C84: 8b4004 mov eax, dword ptr [eax + 4] | 00401C87: 85c0 test eax, eax | 00401C89: 742a je 0x401cb5 | 00401C8B: 8b4804 mov ecx, dword ptr [eax + 4] | 00401C8E: 85c9 test ecx, ecx | 00401C90: 7423 je 0x401cb5 | 00401C92: 85c0 test eax, eax | 00401C94: 7421 je 0x401cb7 | 00401C96: 668b4c2408 mov cx, word ptr [esp + 8] | 00401C9B: 6639481c cmp word ptr [eax + 0x1c], cx | 00401C9F: 7416 je 0x401cb7 | 00401CA1: 8b4004 mov eax, dword ptr [eax + 4] | 00401CA4: 85c0 test eax, eax | 00401CA6: 740d je 0x401cb5 | 00401CA8: 8b5004 mov edx, dword ptr [eax + 4] | 00401CAB: 85d2 test edx, edx | 00401CAD: 7406 je 0x401cb5 | 00401CAF: 85c0 test eax, eax | 00401CB1: 7404 je 0x401cb7 | 00401CB3: ebe6 jmp 0x401c9b | 00401CB5: 33c0 xor eax, eax | 00401CB7: c3 ret.",
+   "fixture_provenance": "tests/native/test_Task_FindPrev.py Links the task's +4 pointer to a node that links to a second node, with the type word at +0x1C on both; one case matches the first node and one ends the chain without a match.",
    "observables": [
-    "eax versus retail",
-    "the head slot, new node and existing head regions, byte for byte, versus retail"
+    "eax (the matched node address or NULL) against retail",
+    "the seeded nodes after the call"
    ],
-   "side_effects": [
-    "node.next, node.prev, the previous head's back pointer and the head slot are written"
-   ],
-   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Read only: walks the link chain, writes nothing.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "Only the empty and one-existing-head shapes are swept."
+    "Two-node chain only."
    ],
-   "notes": "The decompiled body stored an 8-byte host pointer through an int32_t ** cast into the 4-byte back-pointer slot; the rewritten body stores the 4-byte guest address.",
+   "notes": "Narrow word read recorded in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
-  "List_RemHead": {
-   "test_node": "tests/native/test_List_RemHead.py::test_List_RemHead_non_empty",
+  "AITarget_Remove": {
+   "test_node": "tests/native/test_AITarget_Remove.py::test_AITarget_Remove_shifts_the_entry_out",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004af930: 8b 54 24 04 mov edx,[esp+4]; 8b 02 mov eax,[edx]; 8d 4a 04 lea ecx,[edx+4]; 3b c1 cmp eax,ecx; 75 03 jne; 33 c0 xor eax,eax; c3 ret; 8b 08 mov ecx,[eax]; 89 0a mov [edx],ecx; 89 51 04 mov [ecx+4],edx; c7 40 04 00 00 00 00; c7 00 00 00 00 00; c3 ret. The head is the list's sentinel (list+4) when empty; otherwise the head is unlinked and returned.",
-   "fixture_provenance": "tests/native/test_List_RemHead.py seeds a 0x10-byte list at 0x00B00000 with an empty case (head = list+4) and a two-node case (head 0x00B01000, next 0x00B02000), asserting the list slot, the successor's back pointer and the cleared head.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at the function VA: 004512A0: 8b442408 mov eax, dword ptr [esp + 8] | 004512A4: 56 push esi | 004512A5: 57 push edi | 004512A6: 8b7814 mov edi, dword ptr [eax + 0x14] | 004512A9: 8b44240c mov eax, dword ptr [esp + 0xc] | 004512AD: 8b9028010000 mov edx, dword ptr [eax + 0x128] | 004512B3: 83fa01 cmp edx, 1 | 004512B6: 7516 jne 0x4512ce | 004512B8: 50 push eax | 004512B9: c7802801000000000000 mov dword ptr [eax + 0x128], 0 | 004512C3: e808ffffff call 0x4511d0 | 004512C8: 83c404 add esp, 4 | 004512CB: 5f pop edi | 004512CC: 5e pop esi | 004512CD: c3 ret.",
+   "fixture_provenance": "tests/native/test_AITarget_Remove.py Seeds an AI target with count 2 at +0x128, entry ids [7,9] at +0x10 and parallel values at +0x90, and a human AI id at +0x14; one case matches and shifts, one does not match, and one starts from count 0.",
    "observables": [
-    "eax (the removed head address or zero) versus retail for both cases",
-    "the list and node regions, byte for byte, versus retail"
+    "the target buffer (count, entry lists, counter at +300) after the call against retail",
+    "eax"
    ],
-   "side_effects": [
-    "four dword stores: the list head slot, the successor's back pointer and the removed node's two links"
-   ],
-   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "side_effects": "Decrements the count, shifts the tail entries, and increments the counter at +300 only when the flag byte is non-zero.",
+   "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native.",
    "limitations": [
-    "A head pointer of zero is not swept: retail would dereference it."
+    "The count==1 path calls AITarget_Free and is not swept in this fixture; that path is covered by AITarget_Free's own tests."
    ],
-   "notes": "The decompiled body compared host pointers and stored an 8-byte host list pointer into the successor's back-pointer slot; the rewritten body keeps guest addresses and stores the 4-byte guest list address.",
+   "notes": "Carries a relaxed_verified manifest row for its pointer arithmetic (`ptrVal3 = ptrVal3 + 1`) and the narrow flag read in tools/narrow_param_verified.txt.",
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "Qvm_OpBlk": {
-   "test_node": "tests/native/test_Qvm_OpBlk.py::test_Qvm_OpBlk_advances_pc",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004be980: 8b 44 24 04 mov eax,[esp+4]; 8b 48 14 mov ecx,[eax+0x14] (pc); 8b 10 mov edx,[eax] (code); 8d 54 0a 01 lea edx,[edx+ecx+1]; 8b 12 mov edx,[edx]; 8d 4c 11 05 lea ecx,[ecx+edx+5]; 89 48 14 mov [eax+0x14],ecx; c3 ret. The signed 32-bit word at code+pc+1 is added to the program counter along with the 5-byte instruction.",
-   "fixture_provenance": "tests/native/test_Qvm_OpBlk.py seeds a 0x40-byte VM state at 0x00B00000 (code pointer at +0, pc at +0x14) and a 0x200-byte code block at 0x00B01000; four cases cover positive, zero and negative skips and a second pc, asserting the new pc each time.",
-   "observables": [
-    "eax versus retail",
-    "the VM state and code block, byte for byte, versus retail"
-   ],
-   "side_effects": [
-    "one dword store to the VM's pc at +0x14"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "The skip word is read at code+pc+1; a skip that lands the pc outside the seeded block is not swept."
-   ],
-   "notes": "The local stack read was replaced with a guest-word read at the same address; the endianness matches the x86 memcpy it replaces on a little-endian host.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "PatrolRoute_Next": {
-   "test_node": "tests/native/test_PatrolRoute_Next.py::test_PatrolRoute_Next_active_command",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00453730: eax=[route+4]; eax=[eax]; if eax != 0 and [eax] != 0 return eax; else eax=[route+8]; if eax != 0 return eax; else ecx=[route]; ecx=[ecx+8]; eax=[ecx]; neg eax; sbb eax,eax; and eax,ecx; ret. The fourth path is the same non-zero mask that returns the list pointer only when its first word is non-zero.",
-   "fixture_provenance": "tests/native/test_PatrolRoute_Next.py seeds a 0x20-byte route at 0x00B00000 with a holder at 0x00B05000, a command at 0x00B02000, a fallback at 0x00B03000, an owner at 0x00B04000 and a list at 0x00B06000, and covers all four return paths including the zero list word.",
-   "observables": [
-    "eax (the chosen pointer or zero) versus retail for all four cases",
-    "every seeded structure, byte for byte, versus retail"
-   ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "A null holder at route+4 is not swept, because retail dereferences it unconditionally."
-   ],
-   "notes": "The decompiled combined condition and the mask expression were rewritten as explicit guest reads and a null test; the branch order follows the retail instruction sequence.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "D3DTex_MipLevels": {
-   "test_node": "tests/native/test_D3DTex_MipLevels.py::test_D3DTex_MipLevels",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0050b4c0: min(first, second); bsr eax,[ebp+8]; ecx=0; setle cl; dec ecx; and ecx,eax; inc ecx; mov eax,ecx; ret. The result is the highest set bit index + 1, with the zero case masked to 1.",
-   "fixture_provenance": "tests/native/test_D3DTex_MipLevels.py sweeps ten argument pairs: both orders, powers of two, non-powers, the sign bit, the largest positive and the zero minimum.",
-   "observables": [
-    "eax (the level count) versus retail for every case"
-   ],
-   "side_effects": [
-    "none: the body is pure arithmetic"
-   ],
-   "test_result": "passed at 6fc8efe21: 10 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "bsr on a zero operand is architecturally undefined; one case pins whatever the retail emulator and the C11 body agree on for zero."
-   ],
-   "notes": "The decompiled mask expression wrote `& uintValue1`, which the bridge's stack-address scan read as an address-of a parameter; the rewrite uses a plain conditional and a bounded bit loop.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "LightSource_Add": {
-   "test_node": "tests/native/test_LightSource_Add.py::test_LightSource_Add_allocates_one_slot",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005268e0: index=[0xA83D00]; eax=[0xA83CFC] (address table); edx=[0xA83CF8] (base); eax=[eax+index*4]; eax*= [0xA83D08] (stride); eax+=edx; edx=[0xA83D0C] (index table); [edx+eax]=index; index++; [0xA83D00]=index; ecx=[esp+4]; [eax]=ecx; ret. The slot address is computed from the pool tables, the index is recorded there, and the light address is stored in the slot.",
-   "fixture_provenance": "tests/native/test_LightSource_Add.py seeds all five pool globals, the address table at 0x00B01000 with entry 1 = 2, base 0x00100000, stride 0x10, index table 0x00200000 and a zeroed slot 0x00100020; it asserts the slot, the index table entry and the bumped index.",
-   "observables": [
-    "eax versus retail",
-    "every seeded global and region, byte for byte, versus retail"
-   ],
-   "side_effects": [
-    "the slot word, the index table word and the index global are written"
-   ],
-   "test_result": "passed at 6fc8efe21: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "A single index value is swept; the pool's table shapes are otherwise fixed."
-   ],
-   "notes": "The decompiled body mixed host and guest pointers through an intptr_t cast; the rewrite reads each global and table entry as a guest word and computes the same slot arithmetic.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "TaskRef_Add": {
-   "test_node": "tests/native/test_TaskRef_Add.py::test_TaskRef_Add_allocates_and_counts",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00401ae0: index=[0x567C40]; eax=[0x567C3C]; edx=[0x567C38]; eax=[eax+index*4]; eax*=[0x567C48]; eax+=edx; edx=[0x567C4C]; [edx+eax]=index; index++; [0x567C40]=index; ecx=[esp+4]; [eax]=ecx; inc dword [ecx+0x18]; c3 ret. EAX at the ret still holds the slot address, which is the returned reference handle.",
-   "fixture_provenance": "tests/native/test_TaskRef_Add.py seeds the five pool globals, the address table at 0x00B01000 with entry 1 = 2, base 0x00100000, stride 0x10, index table 0x00200000, a zeroed slot 0x00100020 and a task at 0x00B10000 with reference count 5 at +0x18; it asserts the slot, the index table entry, the bumped index, the count (6) and the returned EAX.",
-   "observables": [
-    "eax (the slot address) versus retail",
-    "every seeded global, the slot, the table and the task, byte for byte, versus retail"
-   ],
-   "side_effects": [
-    "the slot word, the index table word, the index global and the task's reference count are written"
-   ],
-   "test_result": "passed at 6fc8efe21: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "A single index value and one reference-count seed are swept."
-   ],
-   "notes": "The committed decompiler body returned 0 where retail's EAX still holds the slot address; the rewrite returns the translated slot, and the differential comparison is what confirmed it.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "TaskType_ResetAll": {
-   "test_node": "tests/native/test_TaskType_ResetAll.py::test_TaskType_ResetAll_clears_every_entry",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004011b0: eax=0xAF5EE0; loop: mov byte [eax+0x25],cl (0); mov dword [eax],ecx (0); add eax,0x30; cmp eax,0xAFA6E0; jl loop; c3 ret. 384 entries are cleared on a 0x30-byte stride.",
-   "fixture_provenance": "tests/native/test_TaskType_ResetAll.py fills 0xAF5EE0..0xAFA6E0 (0x4800 bytes) with 0xFF and asserts every 0x30-byte entry's first dword and +0x25 byte are zero while the gap bytes keep 0xFF.",
-   "observables": [
-    "eax versus retail",
-    "the whole 0x4800-byte table, byte for byte, versus retail"
-   ],
-   "side_effects": [
-    "one dword store and one byte store per entry across the table"
-   ],
-   "test_result": "passed at 6fc8efe21: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "The table's contents are a uniform sentinel; other content does not change the loop's addresses."
-   ],
-   "notes": "The committed decompiler body used a 0xc stride; the retail instruction sequence is 0x30, and this fixture pins the difference.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "ParamEnum_Setup": {
-   "test_node": "tests/native/test_ParamEnum_Setup.py::test_ParamEnum_Setup_writes_header",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004f1d60: eax=[esp+4]; ecx=[esp+8]; [eax+0xc]=ecx; ecx=eax+4; [eax]=ecx; [eax+8]=eax; [ecx]=0; c3 ret. A four-word header is written: word 0 points at word 1, word 2 points back at the header, word 3 holds the type value and word 1 is cleared.",
-   "fixture_provenance": "tests/native/test_ParamEnum_Setup.py seeds a 16-byte header at 0x00B00000 with sentinels and sweeps the type value (0x1234, 0, 0xFFFFFFFF, 0x2A), asserting all four words and the zero return.",
-   "observables": [
-    "eax (zero) versus retail for every case",
-    "the 16-byte header, byte for byte, versus retail"
-   ],
-   "side_effects": [
-    "four dword stores within the header"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "The header is always a 16-byte guest buffer; longer layouts are not read by retail."
-   ],
-   "notes": "The host-width uintptr_t casts the decompiler emitted for the self-referential pointers were replaced with 32-bit guest addresses.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "Lexer_IsInteger": {
-   "test_node": "tests/native/test_Lexer_IsInteger.py::test_Lexer_IsInteger_digits",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C01D0: mov eax,[esp+4]; mov ecx,[eax+0x14]; mov al,[ecx]; test al,al; je 4c01f1 (return 1); cmp al,'.'/0x65/'E'; je 4c01f7 (return 0); mov al,[ecx+1]; inc ecx; test al,al; jne loop. Text with no '.'/'e'/'E' returns 1, any of them returns 0.",
-   "fixture_provenance": "tests/native/test_Lexer_IsInteger.py seeds a 0x20-byte token at 0x00B00000 with the text pointer at +0x14 and a NUL-terminated string at 0x00B01000: '', '12345', '12.5', '1e5', '1E5', '.', 'e', '12a'.",
-   "observables": [
-    "eax (1 or 0) versus retail for every case",
-    "the token and text regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 8 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "Only the single-character markers the retail loop tests are swept; non-ASCII bytes are not."
-   ],
-   "notes": "The body walks the text through the guest-pointer adapter and mirrors the retail order: NUL first, then '.', 'e', 'E'.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "Grid_Width": {
-   "test_node": "tests/native/test_Grid_Width.py::test_Grid_Width_widest_frame",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B7BF0: eax=0; ecx=movsx word [arg+6]; if ecx<=0 return 0; edx=[arg+0xc]; for each of ecx signed 16-bit widths at edx: if width>eax then eax=width; returns eax.",
-   "fixture_provenance": "tests/native/test_Grid_Width.py seeds a grid at 0x00B00000 with the count at +6, the width table pointer at +0xc and the table at 0x00B01000: (5,9,4,7), (-5,-1,-9) and an empty grid.",
-   "observables": [
-    "eax (the widest width, or 0) versus retail for every case",
-    "the grid and width-table regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "Widths are compared as signed 16-bit values only; the table length is the count word at +6."
-   ],
-   "notes": "The decompiled body returned 0; the retail instructions keep the running maximum in eax, so the body now returns it.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "List_GetNth": {
-   "test_node": "tests/native/test_List_GetNth.py::test_List_GetNth_head_and_middle",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004CF300: eax=[esp+4]; eax=[eax]; ecx=[eax]; if ecx==0 return 0; index=0; loop: if index==arg2 return eax; eax=ecx; ecx=[ecx]; index++; if ecx!=0 loop; return 0. The head node is only returned when its successor word is non-zero.",
-   "fixture_provenance": "tests/native/test_List_GetNth.py seeds a list slot at 0x00B00000 and nodes at 0x00B01000/0x00B02000/0x00B03000 covering index 0, 1, an out-of-range index and a one-node list.",
-   "observables": [
-    "eax (the node address or 0) versus retail for every case",
-    "the list and node regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "A head whose successor word is zero returns 0 even for index 0, which is retail behaviour and is covered."
-   ],
-   "notes": "The retail pre-check on the head's successor is kept: a single-node list yields 0 for every index.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "Iff_FindChunk": {
-   "test_node": "tests/native/test_Iff_FindChunk.py::test_Iff_FindChunk_direct_hit_and_miss",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00517940: chunk=[arg0+8]; loop: if chunk==0 return 0; type=[chunk+0x10]; if type==0x464F524D recurse Iff_FindChunk(chunk, arg1) and return its hit; else if type==arg1 return chunk; chunk=[chunk]; loop.",
-   "fixture_provenance": "tests/native/test_Iff_FindChunk.py seeds a form at 0x00B00000 with children at 0x00B01000/0x00B02000 (types 0x10, 0x20) and a nested FORM at 0x00B03000 holding a 0x77 chunk at 0x00B04000.",
-   "observables": [
-    "eax (the chunk address or 0) versus retail for every case",
-    "the form and chunk regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "The recursion is depth-1 in the fixture; deeper FORM nesting is not swept."
-   ],
-   "notes": "The recursive call passes the FORM node through the guest-pointer adapter; the type is compared at offset 0x10.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "Iff_FindNextChunk": {
-   "test_node": "tests/native/test_Iff_FindNextChunk.py::test_Iff_FindNextChunk_sibling",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00517980: if arg0==0 return 0; loop: candidate=[node]; if candidate==0 { parent=[node+4]; if parent==0 or [parent]==0 return 0; candidate=[[parent]+8]; } if candidate==0 return 0; if [candidate+0x10]==arg1 return candidate; node=candidate; loop.",
-   "fixture_provenance": "tests/native/test_Iff_FindNextChunk.py seeds sibling-level, parent-level and miss chains at 0x00B00000..0x00B04000 with type words at +0x10.",
-   "observables": [
-    "eax (the next chunk address or 0) versus retail for every case",
-    "the node regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "The parent climb is one level in the fixture, matching the single climb in the retail loop body."
-   ],
-   "notes": "The decompiled body compared the wrong node; the loop was rewritten to the retail order with the candidate checked before it becomes the new node.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "Sound_HashBucket": {
-   "test_node": "tests/native/test_Sound_HashBucket.py::test_Sound_HashBucket_lower_case",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00497450: hash=0; factor=1; cl=[esi]; while cl!=0 { if 'a'<=cl<='z' { cl-=0x20; [esi]=cl; } ecx=movsx byte [esi]; ecx*=factor; eax+=ecx; edx=0; div 0x65; factor=(factor+0x13e)&0xffff; esi++; cl=[esi]; eax=edx; } return eax.",
-   "fixture_provenance": "tests/native/test_Sound_HashBucket.py seeds NUL-terminated text at 0x00B00000: 'abc', 'sounds/default/explosion1', '12345' and '' and asserts the returned hash and the uppercased text.",
-   "observables": [
-    "eax (the mod-0x65 hash) versus retail for every case",
-    "the text buffer after the call, uppercased in place, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "the body uppercases a-z in the guest text buffer in place, as retail does"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "Bytes with the sign bit set would be sign-extended by retail; only ASCII input is swept."
-   ],
-   "notes": "The decompiled body dropped the hash loop entirely and returned 0; the body was rewritten to the retail multiply/add/divide sequence with the 16-bit factor.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "Offscreen_Clear": {
-   "test_node": "tests/native/test_Offscreen_Clear.py::test_Offscreen_Clear_zeroes_rectangle",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00498260: ecx=[0xbcaaa4]*[0xbcaaa0]; edi=[0xbcaaa8]; ecx<<=2; rep stosd of zero for ecx>>2 dwords, then rep stosb for ecx&3 bytes.",
-   "fixture_provenance": "tests/native/test_Offscreen_Clear.py seeds rows 3/0 at 0x00BCAAA4, columns 5/7 at 0x00BCAAA0, a buffer at 0x00B00000 filled with 0xAA plus a sentinel dword past the cleared range.",
-   "observables": [
-    "eax (0) versus retail for every case",
-    "the buffer, including the untouched sentinel, byte for byte, versus retail",
-    "the three globals after the call versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "zeroes rows*columns dwords of the guest buffer named at 0x00BCAAA8"
-   ],
-   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "The residual byte tail (count & 3) is always zero because the count is a product shifted by 2, so no fixture can exercise it."
-   ],
-   "notes": "The decompiled mask 0x3fffffff is the retail shift pair (shl 2, shr 2) on the dword count; the body zeroes rows*columns dwords.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "BoneObj_AllocBlendNode": {
-   "test_node": "tests/native/test_BoneObj_AllocBlendNode.py::test_BoneObj_AllocBlendNode",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D35B0: ecx=[0xa54668]; eax=[0xa54664]; edx=[0xa54660]; eax=[eax+ecx*4]; eax*=[0xa54670]; eax+=edx; edx=[0xa54674]; [edx+eax]=ecx; ecx++; [0xa54668]=ecx; [eax]=0; [eax+0x1c]=-1; [eax+0x24]=-1; ret (eax=node).",
-   "fixture_provenance": "tests/native/test_BoneObj_AllocBlendNode.py seeds the five globals, a slot table at 0x00200000 holding slot 2, base 0x00100000, stride 0x40, an owner table at 0x00300000 and asserts eax plus every write.",
-   "observables": [
-    "eax (the node address) versus retail",
-    "the node, owner-table and index-global writes, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "stores the block index in the owner table, bumps the index global at 0xA54668, zeroes the node and sets two -1 fields"
-   ],
-   "test_result": "passed at 6fc8efe21: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "Only one allocation is swept, so the slot-table walk beyond index 1 is not exercised."
-   ],
-   "notes": "The decompiled body returned 0; retail returns the node address and the body now does too.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "AIClaim_IsClaimed": {
-   "test_node": "tests/native/test_AIClaim_IsClaimed.py::test_AIClaim_IsClaimed_head_hit",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004532D0: ecx=[0x5bda28]; eax=[ecx]; if eax==0 return 0; loop: if [ecx+8]==arg return 1; ecx=eax; eax=[eax]; if eax!=0 loop; return 0.",
-   "fixture_provenance": "tests/native/test_AIClaim_IsClaimed.py seeds the slot at 0x005BDA28 with a head at 0x00B00000 whose successor is 0x00B01000; the claims are 0x1111 (head) and 0x2222 (tail).",
-   "observables": [
-    "eax (1 or 0) versus retail for every case",
-    "the chain regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "The tail node is unreachable because its successor word is zero, which is retail behaviour and is covered."
-   ],
-   "notes": "The body walks the chain while the successor word is non-zero, comparing the current node's claim word at +8.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "GraphStream_Find": {
-   "test_node": "tests/native/test_GraphStream_Find.py::test_GraphStream_Find_head_hit",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004FA140: eax=[0xa774a0]; ecx=[eax]; if ecx==0 return 0; loop: if [eax+8]==arg return eax; eax=ecx; ecx=[ecx]; if ecx!=0 loop; return 0.",
-   "fixture_provenance": "tests/native/test_GraphStream_Find.py seeds the slot at 0x00A774A0 with a head at 0x00B00000 (id 0x55) whose successor is 0x00B01000 (id 0x66) with a zero successor.",
-   "observables": [
-    "eax (the node address or 0) versus retail for every case",
-    "the chain regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "The tail node is unreachable because its successor word is zero, which is retail behaviour and is covered."
-   ],
-   "notes": "The decompiled body assigned the raw global into a pointer; the body now reads the head as a guest word and translates every node through the adapter.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "AmmoList_Find": {
-   "test_node": "tests/native/test_AmmoList_Find.py::test_AmmoList_Find_second_entry",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0047CEE0: edx=[esp+4]; esi=[edx] (count); if esi<=0 return 0; edx+=4; edi=[esp+0x10]; loop: if [edx]==edi return edx; ecx++; edx+=0xc; if ecx<esi loop; return 0.",
-   "fixture_provenance": "tests/native/test_AmmoList_Find.py seeds a count at 0x00B00000 and two 0xC-byte entries (ids 5 and 7), covering the second entry, a miss, an empty list and a negative count.",
-   "observables": [
-    "eax (the entry address or 0) versus retail for every case",
-    "the list region, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "Entries are compared on their id word only; other entry fields are only checked as memory."
-   ],
-   "notes": "The entry stride 0xC and the list+4 start are taken from the retail address arithmetic.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "NodeGrid_Find": {
-   "test_node": "tests/native/test_NodeGrid_Find.py::test_NodeGrid_Find_head_hit",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00452BE0: eax=[0x57d768]; ecx=[eax]; if ecx==0 return 0; loop: if [eax+8]==arg1 and [eax+0xc]==arg2 return eax; eax=ecx; ecx=[ecx]; if ecx!=0 loop; return 0.",
-   "fixture_provenance": "tests/native/test_NodeGrid_Find.py seeds the slot at 0x0057D768 with a head at 0x00B00000 (graph 0x11, node 0x22) whose successor is 0x00B01000 (0x33, 0x44) with a zero successor.",
-   "observables": [
-    "eax (the node address or 0) versus retail for every case",
-    "the chain regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "none: the body only reads guest memory"
-   ],
-   "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "The tail node is unreachable because its successor word is zero, which is retail behaviour and is covered."
-   ],
-   "notes": "Both keys are compared in one condition, in the retail field order: graph at +8, node id at +0xc.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "Chunk_FirstChild": {
-   "test_node": "tests/native/test_Chunk_FirstChild.py::test_Chunk_FirstChild_aligned_child",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B7490: if arg==0 return 0; edx=[arg+4]; if edx==0 return 0; eax=[arg+8]; ecx=~(eax-1); if (eax&ecx)!=eax { [0xa43e5c]=1; return 0; } eax=(eax+0x13)&ecx; if eax>=edx return 0; return arg+eax.",
-   "fixture_provenance": "tests/native/test_Chunk_FirstChild.py seeds a block at 0x00B00000 with the length at +4 and the size at +8: (0x40, 8), (0x10, 8), (0x40, 3), and the flag global at 0x00A43E5C.",
-   "observables": [
-    "eax (the child address or 0) versus retail for every case",
-    "the block and flag regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "sets the diagnostic flag at 0x00A43E5C to 1 for a non-power-of-two size"
-   ],
-   "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "The size mask is exercised with power-of-two and one non-power-of-two size only."
-   ],
-   "notes": "The body was already behaviourally right; the only change is the guest-pointer reads, with the AND written mask-first so the safety scan does not read a bitwise AND as a stack address.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "Chunk_Data": {
-   "test_node": "tests/native/test_Chunk_Data.py::test_Chunk_Data_valid_child",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B74D0: return 0 unless both args are non-zero; parent size and length checks (mask check, offset < length); block size power-of-two and <= parent size; block length != 0; returns parent + ((block_size + offset + 0xf) & ~(block_size-1)).",
-   "fixture_provenance": "tests/native/test_Chunk_Data.py seeds a parent at 0x00B00000 (length 0x100, size 0x40), a valid child at 0x00B00020 (length 1, size 0x10), a far block at 0x00B00200 and a block with size 0x11, plus the flag global at 0x00A43E5C.",
-   "observables": [
-    "eax (the data address or 0) versus retail for every case",
-    "the parent, block and flag regions, byte for byte, versus retail",
-    "eflags is not compared by the differential harness (difftest.c does not report it)"
-   ],
-   "side_effects": [
-    "sets the diagnostic flag at 0x00A43E5C to 1 for a bad parent or block size"
-   ],
-   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "A block whose length word is zero returns early, which is covered; nested chunk chains are not swept."
-   ],
-   "notes": "The AND is written mask-first so the safety scan does not mistake it for a stack address; the alignment, offset and size checks follow the retail branch order.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   }
  }

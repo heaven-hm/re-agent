@@ -3,7 +3,7 @@
  *
  * Name      : TaskEvent_Set2
  * Module    : qtask
- * Signature : void TaskEvent_Set2(uint16_t uint16Value, int intValue)
+ * Signature : void TaskEvent_Set2(uint16_t event_type, int slot_index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,11 @@
  */
 #include "qtask.h"
 
-void TaskEvent_Set2(uint16_t uint16Value, int intValue)
+void TaskEvent_Set2(uint16_t event_type, int slot_index)
 {
-  uint32_t type = (uint32_t)(uint16Value);
-  int32_t index = (int32_t)(intValue);
+  rt_native_method_enter(0x00401890u, "TaskEvent_Set2", 2u, (uint64_t)(uint32_t)(event_type), (uint64_t)(uint32_t)(slot_index));
+  uint32_t type = (uint32_t)(event_type);
+  int32_t index = (int32_t)(slot_index);
   index = index * 6;
   (&globalData_0054f932)[index] = 1;
   *((uint16_t *)igi_ptr((uintptr_t)((&globalData_0054f930 + index)))) = type;

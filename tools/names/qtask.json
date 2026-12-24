@@ -1,0 +1,100 @@
+{
+ "module": "qtask",
+ "functions": {
+  "TaskEvent_Alloc2": {
+   "address": "00401810",
+   "parameters": [
+    {
+     "index": 0,
+     "original": "uint16Value",
+     "type": "uint16_t",
+     "name": "event_type"
+    }
+   ]
+  },
+  "TaskEvent_Set": {
+   "address": "00401860",
+   "parameters": [
+    {
+     "index": 0,
+     "original": "uint16Value",
+     "type": "uint16_t",
+     "name": "event_type"
+    },
+    {
+     "index": 1,
+     "original": "byteValue",
+     "type": "uint8_t",
+     "name": "slot_index"
+    }
+   ]
+  },
+  "TaskEvent_Set2": {
+   "address": "00401890",
+   "parameters": [
+    {
+     "index": 0,
+     "original": "uint16Value",
+     "type": "uint16_t",
+     "name": "event_type"
+    },
+    {
+     "index": 1,
+     "original": "intValue",
+     "type": "int",
+     "name": "slot_index"
+    }
+   ]
+  },
+  "TaskType_IsA": {
+   "address": "00401CF0",
+   "parameters": [
+    {
+     "index": 0,
+     "original": "uint16Value",
+     "type": "uint16_t",
+     "name": "start_type"
+    },
+    {
+     "index": 1,
+     "original": "uint16Value2",
+     "type": "uint16_t",
+     "name": "base_type"
+    }
+   ]
+  },
+  "Task_FindLastChild": {
+   "address": "00401C10",
+   "parameters": [
+    {
+     "index": 1,
+     "original": "uint16Value",
+     "type": "uint16_t",
+     "name": "task_type"
+    }
+   ]
+  },
+  "Task_FindNext": {
+   "address": "00401C40",
+   "parameters": [
+    {
+     "index": 1,
+     "original": "uint16Value",
+     "type": "uint16_t",
+     "name": "task_type"
+    }
+   ]
+  },
+  "Task_FindPrev": {
+   "address": "00401C80",
+   "parameters": [
+    {
+     "index": 1,
+     "original": "uint16Value",
+     "type": "uint16_t",
+     "name": "task_type"
+    }
+   ]
+  }
+ }
+}
