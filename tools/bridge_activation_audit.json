@@ -145,6 +145,12 @@
    "rule": "body fix: igi_guest_function() for callback registration",
    "measured": "activated by this body fix only: 2165 -> 2168 active with no native removed, measured from a configure of this branch at cc05b780c",
    "test": "tests/native/test_TerrDraw_Init.py"
+  },
+  "App_SetErrorHandlers": {
+   "address": "0x00498900",
+   "rule": "body fix: igi_guest_function() for the handlers and 32-bit handler stores in the three callees",
+   "measured": "activated by this body fix only: 2262 -> 2263 active with no native removed, measured from a configure of this branch at af2b2b71e",
+   "test": "tests/native/test_App_SetErrorHandlers.py"
   }
  },
  "rule_changes": [
