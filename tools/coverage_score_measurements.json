@@ -1,7 +1,7 @@
 {
- "committed_sha256": "8d3d9efc5ee860cfcb9e47b7093614cc5a603a1005ef21ed35a4e036ae17dfb8",
+ "committed_sha256": "7a720e0449eadff0d683b108b388da92a3d04a3ba908b0791d3ca66395296921",
  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
- "measurement_commit": "0636291edc819806690a5c111bcd21ec36132f5d",
+ "measurement_commit": "8d105f82cf184335616dfe4048d737b33248cab8",
  "natives": {
   "AIAction_Activate": {
    "address": 4510752,
@@ -311,6 +311,115 @@
     "unsupported": 2
    },
    "symbol": "AIAction_Idle"
+  },
+  "AIAction_MoveToEvent": {
+   "address": 4511696,
+   "arg_is_ptr": [
+    0,
+    1,
+    2
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4511696,
+     "last": "ret",
+     "n_instr": 36,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "2": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     11665408
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4511696,
+     4511712,
+     4511723,
+     4511735,
+     4511746,
+     4511758,
+     4511808,
+     4511810,
+     4511824,
+     4511836,
+     4511850,
+     4511852,
+     4525536,
+     4525578,
+     4525584,
+     4525595,
+     4525661,
+     4526128,
+     4526146,
+     4526152,
+     4913392,
+     4913504,
+     4950560,
+     4950586,
+     4950602,
+     4952352,
+     4952369,
+     4952382,
+     4952416,
+     4952425,
+     4952432
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 6,
+    "fault_inputs": [
+     "4e39e46f3f5cc61a",
+     "7a099cd2a1ecf047",
+     "b65b0d54433c991d",
+     "e09adffe3101222a"
+    ]
+   },
+   "module": "ai",
+   "nargs": 3,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     11665408,
+     11665409
+    ],
+    "fault": 15,
+    "fault_inputs": [
+     "2a1585be784eed25",
+     "3b320dd9f3eae93b",
+     "3d5eb262cae151cd",
+     "486976d8951cd10c",
+     "4d48778a37863942",
+     "4e39e46f3f5cc61a",
+     "7a099cd2a1ecf047",
+     "a33bf1bbf9b8b487",
+     "b25b63d21a527d33",
+     "e09adffe3101222a"
+    ],
+    "ok": 15,
+    "timeout": 0,
+    "unsupported": 2
+   },
+   "symbol": "AIAction_MoveToEvent"
   },
   "AIAction_Patrol": {
    "address": 4509920,
@@ -2369,6 +2478,91 @@
     "unsupported": 0
    },
    "symbol": "AIEvent_GetCurrent"
+  },
+  "AIEvent_GetPos": {
+   "address": 4511824,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4511824,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4511854
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4511836
+      }
+     ]
+    },
+    {
+     "addr": 4511836,
+     "last": "pop",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4511854
+      }
+     ]
+    },
+    {
+     "addr": 4511854,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     4511824,
+     4511836,
+     4511850,
+     4511852,
+     4511854
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "31b0033799ae28b0",
+     "341fed86a4c6e6f4"
+    ]
+   },
+   "module": "ai",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 2,
+    "fault_inputs": [
+     "341fed86a4c6e6f4"
+    ],
+    "ok": 30,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "AIEvent_GetPos"
   },
   "AIFallFlat_Start": {
    "address": 4778816,
@@ -163905,7 +164099,7 @@
      0,
      1
     ],
-    "cases": 3,
+    "cases": 5,
     "executed_blocks": [
      4199600,
      4199609,
@@ -163950,34 +164144,34 @@
     ],
     "fault": 29,
     "fault_inputs": [
-     "00d2f521177aab31",
-     "020977c1fd5f4753",
      "0613e5df0fb5d5a7",
+     "1ef8b9a9062484a8",
      "204df4b401d8125c",
      "2306c0c9027fc5f1",
      "2509f654ba2c9517",
-     "3717403804413a89",
-     "3dffe247c9668407",
-     "462d261e5477cd10",
      "48482980db3b4b57",
      "4c2e107e81cc4702",
+     "4ca7a9ce8c495f10",
      "4f56154cca868f7e",
      "509d10639488034a",
-     "5ae1cee6c6df5e5e",
-     "5e37d8f3fc9aeace",
+     "5d7e5582a50c02e6",
+     "62a6ecfe570198b8",
      "6a54455678d12692",
-     "790400c69b66baea",
-     "8ec112be59a02d98",
+     "84bf1725eb2b123c",
+     "888a63048dc49c63",
      "9064a18850d42204",
+     "91628b4665ddb867",
+     "91e3cc50615269a6",
      "91e5d1ec5a3b8bc7",
      "92b76a9b0ee5ad97",
+     "9ae0b5fb636b47dd",
+     "9b083f685f70bd27",
      "9db97c764dff8df2",
-     "9f7f72954bb39bd4",
-     "a223b67324c4c6ea",
-     "b33d960bd2593939",
-     "c80be3b85e482d42",
-     "d86b27227a8fa1b5",
-     "e79f9439fef476a7",
+     "b0cc89158fecb27a",
+     "b3bfb459002e74b9",
+     "e862e1b4440ee833",
+     "effd6f4a543b2ce1",
+     "f5174cadb0df9be0",
      "fffad82c1bfd0e0a"
     ],
     "ok": 2,
