@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 781 |
-| - oracle bucket | 781 |
+| VERIFIED (total) | 783 |
+| - oracle bucket | 783 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 781 |
+| VERIFIED | 783 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9376,6 +9376,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Matrix_SetScale` @ `0x004B3C20`
+
+- Source: `src/core/Matrix_SetScale.c`
+- Test: `tests/native/test_Matrix_SetScale.py::test_Matrix_SetScale`
+- Oracle provenance: US retail 0x004B3C20: `mov eax,[esp+4]` / `mov ecx,[esp+0xc]` / `fld dword ptr [esp+8]` / `mov edx,[esp+0x10]` / `mov [eax+0x10],ecx` / `fstp dword ptr [eax]` / `xor ecx,ecx` / `mov [eax+0x20],edx` / eight `mov [eax+off],ecx` stores / `ret`. Only the X scale goes through the x87 stack.
+- Fixture provenance: Three cases seed a 40-byte matrix with 0xA5A5A5A5 dwords and pass scale patterns 0x3F800000/0x40000000/0x40400000, 0x00000000/0xBF800000/0x45960000 and 0x7FC00000/0x7F800001/0xFF800000; the whole 40-byte matrix is watched and asserted.
+- Observables compared: matrix[0] = X scale bit pattern through the x87 stack, matrix[4] = Y scale, matrix[8] = Z scale, the seven off-diagonal dwords zeroed, eax/esp/x87 top and control word versus retail
+- Side effects: f, i, l, l, s,  , a,  , 4, x, 4,  , s, c, a, l, e,  , m, a, t, r, i, x,  , a, t,  , t, h, e,  , g, i, v, e, n,  , p, o, i, n, t, e, r
+- Test result: 3 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: The matrix is a synthetic 40-byte block; no caller-side use of the matrix is exercised.
+- Notes: The decompiled body converted the float arguments numerically; retail copies the X scale through ST(0) and moves the Y/Z scales as dwords, so the parameters are uint32_t bit patterns.
+
+### `Qvm_PushFloat` @ `0x004BDA30`
+
+- Source: `src/qtask/Qvm_PushFloat.c`
+- Test: `tests/native/test_Qvm_PushFloat.py::test_Qvm_PushFloat`
+- Oracle provenance: US retail 0x004BDA30: `mov eax,[esp+4]` / `fld dword ptr [esp+8]` / `mov edx,[eax+0x18]` / `mov ecx,[eax+0x1c]` / `dec edx` / `dec ecx` / store both / `mov edx,[eax+0x28]` / `mov [edx+ecx*4],2` / `mov ecx,[eax+0x18]` / `mov edx,[eax+0x24]` / `fstp dword ptr [edx+ecx*4]` / `ret`.
+- Fixture provenance: Three cases seed a Qvm block at 0x00B00000 with value-index/type-index 5/4, 1/1 and 8/7, type stack 0x00B10000 and value stack 0x00B20000 filled with 0x11111111 / 0x22222222, and pass the float patterns 0x3F800000, 0x00000000 and 0x7FC00000. Counters, tag dword and value dword are asserted.
+- Observables compared: both qvm counters decremented by one, type tag 2 written at the new type-stack index, float bit pattern written at the new value-stack index, eax/esp/x87 top and control word versus retail
+- Side effects: p, u, s, h, e, s,  , a,  , f, l, o, a, t,  , c, o, n, s, t, a, n, t,  , o, n, t, o,  , t, h, e,  , q, v, m,  , v, a, l, u, e,  , s, t, a, c, k,  , a, n, d,  , i, t, s,  , t, y, p, e,  , t, a, g,  , o, n, t, o,  , t, h, e,  , t, y, p, e,  , s, t, a, c, k
+- Test result: 3 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: Synthetic stacks; the qvm interpreter that consumes the pushed value is not exercised.
+- Notes: The decompiled body converted the float numerically; retail keeps it on ST(0) and stores the pattern with fstp.
+
 ### `HumanView_ClearAngles` @ `0x00464720`
 
 - Source: `src/human/HumanView_ClearAngles.c`
@@ -9384,7 +9408,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: tests/native/test_HumanView_ClearAngles.py seeds a 0x180-byte view with a byte pattern and watches the whole region; the six angle words at +0x120..+0x134 start non-zero and retail clears them.
 - Observables compared: the six angle words at view+0x120..+0x134 versus retail, every other byte of the watched 0x180-byte view versus retail
 - Side effects: writes six zero dwords into the view struct
-- Test result: 0 dedicated differential case(s) green against the US retail oracle on this head.
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
 - Limitations: One seeded struct layout is swept.
 - Notes: 
 
@@ -9396,7 +9420,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: tests/native/test_HumanView_GetEye.py seeds a 0x180-byte view with a byte pattern and a 24-byte output buffer filled with 0xFF, and watches the output buffer.
 - Observables compared: the 24-byte output buffer versus retail
 - Side effects: writes six dwords into the caller's output buffer
-- Test result: 0 dedicated differential case(s) green against the US retail oracle on this head.
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
 - Limitations: One seeded struct layout is swept.
 - Notes: 
 
@@ -9408,7 +9432,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: tests/native/test_HumanView_GetMatrix.py seeds a 0x180-byte view with a byte pattern and a 40-byte output buffer filled with 0xFF, and watches the output buffer.
 - Observables compared: the 40-byte output matrix versus retail
 - Side effects: writes ten dwords into the caller's output matrix
-- Test result: 0 dedicated differential case(s) green against the US retail oracle on this head.
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
 - Limitations: One seeded struct layout is swept.
 - Notes: 
 
@@ -9420,7 +9444,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: tests/native/test_BinocularOverlay_SetPos.py seeds a 0x100-byte overlay and a 24-byte position, and watches the overlay region around the +0x60 target.
 - Observables compared: the overlay position words at +0x60..+0x74 versus retail, every other byte of the watched 0x100-byte overlay versus retail
 - Side effects: writes six dwords into the overlay struct
-- Test result: 0 dedicated differential case(s) green against the US retail oracle on this head.
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
 - Limitations: One seeded struct layout is swept.
 - Notes: 
 
@@ -9432,7 +9456,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: tests/native/test_SectorObject_SetMatrix.py seeds a 0x100-byte sector object and a 40-byte matrix, and watches the sector object region around the +0x70 target.
 - Observables compared: the sector object matrix words at +0x70..+0x94 versus retail, every other byte of the watched 0x100-byte sector object versus retail
 - Side effects: writes ten dwords into the sector object struct
-- Test result: 0 dedicated differential case(s) green against the US retail oracle on this head.
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
 - Limitations: One seeded struct layout is swept.
 - Notes: 
 
@@ -9444,7 +9468,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: tests/native/test_Gun_Reset.py seeds a 0x200-byte gun with 0xFF and watches the whole region; the two flag bytes and nine dwords start non-zero and retail clears them.
 - Observables compared: the two flag bytes at +0xf0 and +0x134 and the nine cleared dwords versus retail, every other byte of the watched 0x200-byte gun versus retail
 - Side effects: writes two zero bytes and nine zero dwords into the gun struct
-- Test result: 0 dedicated differential case(s) green against the US retail oracle on this head.
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
 - Limitations: One seeded struct layout is swept.
 - Notes: 
 
@@ -9550,7 +9574,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2184 retail-evidenced functions; only the entries
+1. Manually inspect the 2186 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

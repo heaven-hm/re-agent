@@ -16801,9 +16801,53 @@
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
   },
+  "Matrix_SetScale": {
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Matrix_SetScale.py::test_Matrix_SetScale",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x004B3C20: `mov eax,[esp+4]` / `mov ecx,[esp+0xc]` / `fld dword ptr [esp+8]` / `mov edx,[esp+0x10]` / `mov [eax+0x10],ecx` / `fstp dword ptr [eax]` / `xor ecx,ecx` / `mov [eax+0x20],edx` / eight `mov [eax+off],ecx` stores / `ret`. Only the X scale goes through the x87 stack.",
+   "fixture_provenance": "Three cases seed a 40-byte matrix with 0xA5A5A5A5 dwords and pass scale patterns 0x3F800000/0x40000000/0x40400000, 0x00000000/0xBF800000/0x45960000 and 0x7FC00000/0x7F800001/0xFF800000; the whole 40-byte matrix is watched and asserted.",
+   "observables": [
+    "matrix[0] = X scale bit pattern through the x87 stack",
+    "matrix[4] = Y scale, matrix[8] = Z scale",
+    "the seven off-diagonal dwords zeroed",
+    "eax/esp/x87 top and control word versus retail"
+   ],
+   "side_effects": "fills a 4x4 scale matrix at the given pointer",
+   "test_result": "3 dedicated cases passed against the retail oracle; golden vector recorded.",
+   "limitations": [
+    "The matrix is a synthetic 40-byte block; no caller-side use of the matrix is exercised."
+   ],
+   "notes": "The decompiled body converted the float arguments numerically; retail copies the X scale through ST(0) and moves the Y/Z scales as dwords, so the parameters are uint32_t bit patterns.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice"
+  },
+  "Qvm_PushFloat": {
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Qvm_PushFloat.py::test_Qvm_PushFloat",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x004BDA30: `mov eax,[esp+4]` / `fld dword ptr [esp+8]` / `mov edx,[eax+0x18]` / `mov ecx,[eax+0x1c]` / `dec edx` / `dec ecx` / store both / `mov edx,[eax+0x28]` / `mov [edx+ecx*4],2` / `mov ecx,[eax+0x18]` / `mov edx,[eax+0x24]` / `fstp dword ptr [edx+ecx*4]` / `ret`.",
+   "fixture_provenance": "Three cases seed a Qvm block at 0x00B00000 with value-index/type-index 5/4, 1/1 and 8/7, type stack 0x00B10000 and value stack 0x00B20000 filled with 0x11111111 / 0x22222222, and pass the float patterns 0x3F800000, 0x00000000 and 0x7FC00000. Counters, tag dword and value dword are asserted.",
+   "observables": [
+    "both qvm counters decremented by one",
+    "type tag 2 written at the new type-stack index",
+    "float bit pattern written at the new value-stack index",
+    "eax/esp/x87 top and control word versus retail"
+   ],
+   "side_effects": "pushes a float constant onto the qvm value stack and its type tag onto the type stack",
+   "test_result": "3 dedicated cases passed against the retail oracle; golden vector recorded.",
+   "limitations": [
+    "Synthetic stacks; the qvm interpreter that consumes the pushed value is not exercised."
+   ],
+   "notes": "The decompiled body converted the float numerically; retail keeps it on ST(0) and stores the pattern with fstp.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice"
+  },
   "HumanView_ClearAngles": {
    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "review_commit": "00e549da3",
+   "review_commit": "da302658b",
    "reviewed_at": "2026-12-25",
    "test_node": "tests/native/test_HumanView_ClearAngles.py::test_HumanView_ClearAngles_zeroes_the_six_angle_words",
    "source_inspected": true,
@@ -16817,7 +16861,7 @@
    "side_effects": [
     "writes six zero dwords into the view struct"
    ],
-   "test_result": "0 dedicated differential case(s) green against the US retail oracle on this head.",
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
    "limitations": [
     "One seeded struct layout is swept."
    ],
@@ -16826,7 +16870,7 @@
   },
   "HumanView_GetEye": {
    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "review_commit": "00e549da3",
+   "review_commit": "da302658b",
    "reviewed_at": "2026-12-25",
    "test_node": "tests/native/test_HumanView_GetEye.py::test_HumanView_GetEye_copies_the_six_word_eye_vector",
    "source_inspected": true,
@@ -16839,7 +16883,7 @@
    "side_effects": [
     "writes six dwords into the caller's output buffer"
    ],
-   "test_result": "0 dedicated differential case(s) green against the US retail oracle on this head.",
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
    "limitations": [
     "One seeded struct layout is swept."
    ],
@@ -16848,7 +16892,7 @@
   },
   "HumanView_GetMatrix": {
    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "review_commit": "00e549da3",
+   "review_commit": "da302658b",
    "reviewed_at": "2026-12-25",
    "test_node": "tests/native/test_HumanView_GetMatrix.py::test_HumanView_GetMatrix_copies_the_ten_word_matrix",
    "source_inspected": true,
@@ -16861,7 +16905,7 @@
    "side_effects": [
     "writes ten dwords into the caller's output matrix"
    ],
-   "test_result": "0 dedicated differential case(s) green against the US retail oracle on this head.",
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
    "limitations": [
     "One seeded struct layout is swept."
    ],
@@ -16870,7 +16914,7 @@
   },
   "BinocularOverlay_SetPos": {
    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "review_commit": "00e549da3",
+   "review_commit": "da302658b",
    "reviewed_at": "2026-12-25",
    "test_node": "tests/native/test_BinocularOverlay_SetPos.py::test_BinocularOverlay_SetPos_copies_the_six_word_position",
    "source_inspected": true,
@@ -16884,7 +16928,7 @@
    "side_effects": [
     "writes six dwords into the overlay struct"
    ],
-   "test_result": "0 dedicated differential case(s) green against the US retail oracle on this head.",
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
    "limitations": [
     "One seeded struct layout is swept."
    ],
@@ -16893,7 +16937,7 @@
   },
   "SectorObject_SetMatrix": {
    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "review_commit": "00e549da3",
+   "review_commit": "da302658b",
    "reviewed_at": "2026-12-25",
    "test_node": "tests/native/test_SectorObject_SetMatrix.py::test_SectorObject_SetMatrix_copies_the_ten_word_matrix",
    "source_inspected": true,
@@ -16907,7 +16951,7 @@
    "side_effects": [
     "writes ten dwords into the sector object struct"
    ],
-   "test_result": "0 dedicated differential case(s) green against the US retail oracle on this head.",
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
    "limitations": [
     "One seeded struct layout is swept."
    ],
@@ -16916,7 +16960,7 @@
   },
   "Gun_Reset": {
    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "review_commit": "00e549da3",
+   "review_commit": "da302658b",
    "reviewed_at": "2026-12-25",
    "test_node": "tests/native/test_Gun_Reset.py::test_Gun_Reset_clears_the_flag_bytes_and_dwords",
    "source_inspected": true,
@@ -16930,7 +16974,7 @@
    "side_effects": [
     "writes two zero bytes and nine zero dwords into the gun struct"
    ],
-   "test_result": "0 dedicated differential case(s) green against the US retail oracle on this head.",
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
    "limitations": [
     "One seeded struct layout is swept."
    ],
