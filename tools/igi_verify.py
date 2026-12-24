@@ -2647,6 +2647,18 @@ def _declaration_for(root: Path, symbol: str) -> tuple[str | None, int | None]:
     return None, None
 
 
+def _outer_declaration(signature: str) -> str:
+    """The declaration up to its own parameter list, with any parameter-list markers cut off.
+
+    `convention_for` reads a convention marker anywhere in the string, so a callback parameter --
+    `void Foo(void (__stdcall *cb)(int))` -- made the *outer* function look like stdcall and would
+    refuse a valid cdecl activation. The outer convention is written before the function's own
+    parameter list, so the marker is looked for there and nowhere inside the parameters.
+    """
+    head, separator, _parameters = signature.partition("(")
+    return head if separator else signature
+
+
 def check_callee_cleanup(root: Path, base_ref: str | None):
     """Every native a diff activates declares the callee cleanup its retail bytes perform.
 
@@ -2709,7 +2721,7 @@ def check_callee_cleanup(root: Path, base_ref: str | None):
             continue
         try:
             params = abi_model.declared_params(signature)
-            convention = abi_model.convention_for(signature)
+            convention = abi_model.convention_for(_outer_declaration(signature))
         except Exception as exc:
             failures.append(
                 f"{symbol}: the recovered declaration {signature!r} cannot be read "

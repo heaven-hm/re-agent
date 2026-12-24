@@ -631,6 +631,24 @@ def test_an_activation_whose_declaration_describes_ret_0x10_passes(tmp_path):
     assert "stdcall" in check["detail"]
 
 
+def test_a_callback_parameter_convention_does_not_make_the_outer_function_stdcall(tmp_path):
+    """`void Foo(void (__stdcall *cb)(int))` is cdecl: the marker belongs to the callback type.
+
+    `convention_for` scans the whole signature, so a nested `__stdcall` in a parameter made the outer
+    function read as stdcall and would have refused a valid cdecl activation. The outer convention is
+    what precedes the function's own parameter list, and that is what is compared now.
+    """
+    signature = "void Thing_WithCallback(void (__stdcall *callback)(int), int arg)"
+    man = _abi_cleanup_tree(tmp_path, signature, "AppMain_WinMain\t0x0048F530\tcdecl\tret with no immediate at 0x0048F8E0\n")
+    proc, data = run_cli(
+        tmp_path, "--scope", "static",
+        "--exe", "/nonexistent/IGI.EXE", "--igi1", "/nonexistent/igi1",
+        "--base-ref", "HEAD~1", "--manifests", str(man),
+    )
+    check = find_check(data, "callee_cleanup")
+    assert check["status"] == "PASS", check["detail"]
+
+
 def test_an_activation_with_no_recorded_cleanup_is_unsupported_not_passed(tmp_path):
     man = _abi_cleanup_tree(tmp_path, APPMAIN_SIGNATURE_STDCALL_4, None)
     proc, data = run_cli(
