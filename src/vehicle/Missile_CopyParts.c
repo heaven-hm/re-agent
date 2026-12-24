@@ -51,7 +51,7 @@ void Missile_CopyParts(Missile * missile)
     uintPtr1 = uintPtr1 + 1;
     uintPtr4 = uintPtr4 + 1;
   }
-  *(uint32_t *)(matrix + 0x794) = *(uint32_t *)(matrix + 0x794) ^ 0x80000000u;
+  *(float *)(matrix + 0x794) = -*(float *)(matrix + 0x794);
   uintPtr1 = (uint32_t *)(matrix + 0x764);
   uintPtr4 = (uint32_t *)(matrix + 0x79c);
   for (intValue3 = 7; intValue3 != 0; intValue3 = intValue3 + -1) {
@@ -59,7 +59,7 @@ void Missile_CopyParts(Missile * missile)
     uintPtr1 = uintPtr1 + 1;
     uintPtr4 = uintPtr4 + 1;
   }
-  *(uint32_t *)(matrix + 0x7b0) = *(uint32_t *)(matrix + 0x7b0) ^ 0x80000000u;
+  *(float *)(matrix + 0x7b0) = -*(float *)(matrix + 0x7b0);
   return;
 
 }
