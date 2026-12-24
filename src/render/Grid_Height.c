@@ -17,10 +17,8 @@
 
 int Grid_Height(Grid * grid)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(grid));
-  int32_t intValue1;
-
-  intValue1 = Sprite_Height((Sprite *)(uintptr_t)(*(uint32_t *)(group + 8)));
-  return (int)(intValue1 * *(int16_t *)(group + 6));
-
+  rt_native_method_enter(0x004B7C20u, "Grid_Height", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(grid)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grid)))));
+  int32_t height = Sprite_Height((Sprite *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((group + 8)))))));
+  return height * (int32_t)*((int16_t *)igi_ptr((uintptr_t)((group + 6))));
 }

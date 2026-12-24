@@ -15,22 +15,24 @@
  */
 #include "config.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 uint32_t Config_SetContentControlPassword(uint32_t * out, uint32_t data, uint32_t args)
 {
-  int32_t intValue1;
-  uint8_t ** uintPtrPtr2;
-  uint8_t * stackPtrArray_18 [6];
+  rt_native_method_enter(0x00403C10u, "Config_SetContentControlPassword", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(out)), (uint64_t)(uint32_t)(data), (uint64_t)(uint32_t)(args));
+  int32_t word_index;
+  uint32_t frame = src_guest_stack_alloc(24u);
+  uint32_t * value_words = (uint32_t *)igi_ptr((uintptr_t)(frame + 0u));
 
   Script_GetArgString(args,0,&globalData_00bc79c8,0x20);
-  stackPtrArray_18[0] = (uint8_t *)0x0;
-  stackPtrArray_18[2] = (uint8_t *)0x0;
-  stackPtrArray_18[3] = (uint8_t *)0x0;
-  stackPtrArray_18[4] = &globalData_00567c74;
-  uintPtrPtr2 = stackPtrArray_18;
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *out = *uintPtrPtr2;
-    uintPtrPtr2 = uintPtrPtr2 + 1;
-    out = out + 1;
+  value_words[0] = 0u;
+  value_words[2] = 0u;
+  value_words[3] = 0u;
+  value_words[4] = 0x00567C74u;
+  for (word_index = 0; word_index != 6; word_index = word_index + 1) {
+    out[word_index] = value_words[word_index];
   }
-  return 0;
+  src_guest_stack_free(24u);
+  return (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(out))));
 }

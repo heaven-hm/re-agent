@@ -17,22 +17,17 @@
 
 GraphStreamHandler * GraphStream_Find(int intValue)
 {
-  int32_t hash = (int32_t)(intValue);
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
-
-  uintPtr3 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a774a0));
-  uintPtr2 = globalData_00a774a0;
-  while( true ) {
-    uintPtr1 = uintPtr3;
-    if (uintPtr1 == (uint32_t *)0x0) {
-      return (GraphStreamHandler *)((uint32_t *)0x0);
+  rt_native_method_enter(0x004FA140u, "GraphStream_Find", 1u, (uint64_t)(uint32_t)(intValue));
+  int32_t head_slot_address = (int32_t)0x00A774A0;
+  uint32_t stream_id = (uint32_t)intValue;
+  uint32_t node = *((uint32_t *)igi_ptr((uintptr_t)(head_slot_address)));
+  uint32_t next_node = *((uint32_t *)igi_ptr((uintptr_t)(node)));
+  while (next_node != 0) {
+    if (*((uint32_t *)igi_ptr((uintptr_t)((node + 8)))) == stream_id) {
+      return (GraphStreamHandler *)igi_ptr((uintptr_t)(igi_guest_ptr(node)));
     }
-    if (uintPtr2[2] == hash) break;
-    uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
-    uintPtr2 = uintPtr1;
+    node = next_node;
+    next_node = *((uint32_t *)igi_ptr((uintptr_t)(node)));
   }
-  return (GraphStreamHandler *)(uintPtr2);
-
+  return (GraphStreamHandler *)0;
 }

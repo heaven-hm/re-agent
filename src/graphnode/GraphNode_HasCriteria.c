@@ -17,5 +17,7 @@
 
 bool GraphNode_HasCriteria(int32_t node, uint32_t mask)
 {
-  return (*((uint32_t *)igi_ptr((uintptr_t)((node + 0x30)))) & mask) != 0;
+  rt_native_method_enter(0x00509890u, "GraphNode_HasCriteria", 2u, (uint64_t)(uint32_t)(node), (uint64_t)(uint32_t)(mask));
+  uint32_t criteria = *((uint32_t *)igi_ptr((uintptr_t)((node + 0x30))));
+  return (criteria & (mask)) != 0;
 }
