@@ -282684,6 +282684,250 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "TaskEvent_UnmapSlot",
+   "address": "0x00401D50",
+   "module": "qtask",
+   "source": "src/qtask/TaskEvent_UnmapSlot.c",
+   "signature": "void TaskEvent_UnmapSlot(uint8_t byteValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TaskEvent_UnmapSlot.py::test_TaskEvent_UnmapSlot"
+   ],
+   "test_files": [
+    "tests/native/test_TaskEvent_UnmapSlot.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_TaskEvent_UnmapSlot.py::test_TaskEvent_UnmapSlot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_TaskEvent_UnmapSlot.py"
+    ],
+    "watch": [
+     "tests/native/test_TaskEvent_UnmapSlot.py"
+    ],
+    "direct_check": [
+     "tests/native/test_TaskEvent_UnmapSlot.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_TaskEvent_UnmapSlot.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00401D50: TaskEvent_UnmapSlot"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/TaskEvent_UnmapSlot.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 gate-fail slice",
+    "review_commit": "e2d1b9f45",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_TaskEvent_UnmapSlot.py::test_TaskEvent_UnmapSlot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x00401D50: `mov eax,[esp+4]` / `and eax,0xff` / `movsx ecx, byte ptr [eax+0xa969e0]` / `lea eax,[eax+0xa969e0]` / `mov byte ptr [ecx+0x54ff24],0xff` / `mov byte ptr [eax],0xff` / `jmp 0x4014b0` (tail call to TaskType_UpdateMasks).",
+    "fixture_provenance": "Three cases pass slots 0, 5 and 0xff with the slot byte seeded to signed event ids 0, 7 and 0x7f in the table at 0x00A969E0 and the mask byte at 0x0054FF24+id pre-cleared; slot byte and mask byte are watched.",
+    "observables": [
+     "slot byte at 0x00A969E0+slot becomes 0xff",
+     "mask byte at 0x0054FF24+id becomes 0xff",
+     "TaskType_UpdateMasks side effects",
+     "eax/esp versus retail"
+    ],
+    "side_effects": "marks the slot and its event mask as unused, then refreshes the task-type masks",
+    "test_result": "3 dedicated cases passed against the retail oracle; golden vector recorded.",
+    "limitations": [
+     "A zeroed task-type table, so TaskType_UpdateMasks walks empty entries.",
+     "Negative (>= 0x80) event ids are not exercised."
+    ],
+    "notes": "Gate-fail row cleared through tools/gate_fail_differential_evidence.txt; the CFG gate cannot derive FAIL from a branchless body whose only control transfer is a tail call.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "D3DTex_Unregister",
+   "address": "0x00509920",
+   "module": "core",
+   "source": "src/core/D3DTex_Unregister.c",
+   "signature": "void D3DTex_Unregister(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_D3DTex_Unregister.py::test_D3DTex_Unregister"
+   ],
+   "test_files": [
+    "tests/native/test_D3DTex_Unregister.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_D3DTex_Unregister.py::test_D3DTex_Unregister": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_D3DTex_Unregister.py"
+    ],
+    "fakes": [
+     "tests/native/test_D3DTex_Unregister.py"
+    ],
+    "direct_check": [
+     "tests/native/test_D3DTex_Unregister.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_D3DTex_Unregister.py"
+    ],
+    "calls_assert": [
+     "tests/native/test_D3DTex_Unregister.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 1,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00509920: D3DTex_Unregister"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/D3DTex_Unregister.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 gate-fail slice",
+    "review_commit": "e2d1b9f45",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_D3DTex_Unregister.py::test_D3DTex_Unregister",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x00509920: `call 0x50bd70` (D3DTex_Shutdown) then `jmp 0x4c1780` (Debug_Log, a tail call); the only bytes are e8 4b 24 00 00 / e9 56 7e fb ff.",
+    "fixture_provenance": "One case seeds a real Mem_Alloc-shaped block (tests/fixtures/res_sprite.py mem_block + link_mem_blocks) behind the D3DTex pool head at 0x00A7C128; crt_free is faked on both sides and the pool head and free order are asserted.",
+    "observables": [
+     "pool head at 0x00A7C128 zeroed by D3DTex_Shutdown",
+     "crt_free argument (the Mem_Alloc base)",
+     "allocator list restored",
+     "eax versus retail"
+    ],
+    "side_effects": "frees the D3DTex pool and logs",
+    "test_result": "1 dedicated case passed against the retail oracle; golden vector recorded.",
+    "limitations": [
+     "A single pool configuration; the pooled branch of TaskType/Pool_Free is not exercised beyond this block."
+    ],
+    "notes": "Gate-fail row cleared through tools/gate_fail_differential_evidence.txt.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -284964,8 +285208,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 820,
-  "VERIFIED_oracle_bucket": 820,
+  "VERIFIED_total": 822,
+  "VERIFIED_oracle_bucket": 822,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -284973,7 +285217,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2476
+  "total_records": 2478
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -284987,7 +285231,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 820,
+  "VERIFIED": 822,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
