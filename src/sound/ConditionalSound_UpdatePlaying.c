@@ -17,26 +17,24 @@
 
 void ConditionalSound_UpdatePlaying(ConditionalSound * conditionalSound)
 {
-  int32_t section = (int32_t)igi_guest_addr((const void *)(conditionalSound));
-  char playing;
-
-  if (*(char *)(section + 0xa8) == '\0') {
-    if (*(int32_t **)(section + 0x120) != (int32_t *)0x0) {
-      if (**(int32_t **)(section + 0x120) != 0) {
-        *(uint8_t *)(section + 0xb2) = 1;
-        return;
-      }
-      *(uint8_t *)(section + 0xb2) = 0;
+  rt_native_method_enter(0x004252E0u, "ConditionalSound_UpdatePlaying", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(conditionalSound)));
+  uint32_t sound_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(conditionalSound)));
+  uint32_t play_flag = (uint32_t)*(uint8_t *)igi_ptr((uintptr_t)(sound_address + 0xa8u));
+  if (play_flag != 0) {
+    uint8_t playing = (uint8_t)SoundHandle_IsPlaying((const SoundHandle *)igi_ptr((uintptr_t)(sound_address + 0xb8u)));
+    *(uint8_t *)igi_ptr((uintptr_t)(sound_address + 0xb2u)) = playing;
+    if (playing != 0) {
+      SoundHandle_Play((SoundHandle *)igi_ptr((uintptr_t)(sound_address + 0xb8u)));
     }
+    return;
   }
-  else {
-    playing = SoundHandle_IsPlaying((const SoundHandle *)(uintptr_t)(section + 0xb8));
-    *(char *)(section + 0xb2) = playing;
-    if (playing != '\0') {
-      SoundHandle_Play((SoundHandle *)(uintptr_t)(section + 0xb8));
-      return;
-    }
+  uint32_t trigger = *(uint32_t *)igi_ptr((uintptr_t)(sound_address + 0x120u));
+  if (trigger == 0) {
+    return;
   }
-  return;
-
+  if (*(uint32_t *)igi_ptr((uintptr_t)(trigger)) != 0) {
+    *(uint8_t *)igi_ptr((uintptr_t)(sound_address + 0xb2u)) = 1;
+    return;
+  }
+  *(uint8_t *)igi_ptr((uintptr_t)(sound_address + 0xb2u)) = 0;
 }
