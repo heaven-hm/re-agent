@@ -13487,6 +13487,54 @@
    ],
    "notes": "",
    "accepted": true
+  },
+  "AIAction_KickGrenade": {
+   "reviewer": "Particle-1 (Capy AIAction copy-6 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "b5f3dd227",
+   "reviewed_at": "2026-12-24",
+   "test_node": "tests/native/test_AIAction_KickGrenade.py::test_AIAction_KickGrenade_pushes_action_and_returns_script_value",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The handler reads the current event; when the event's +0x28 task pointer is set, copies its six-word position at +0x10 into a fresh parameter node, stores a TaskRef_Add reference at node+0x28 and pushes the kick-grenade action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d960 sub esp, 0x18; 0044d963 push ebp; 0044d964 push esi; 0044d965 push edi; 0044d966 call 0x44c8c0; 0044d96b mov ebp, eax; 0044d96d mov eax, dword ptr [esp + 0x30]; 0044d971 push 0; 0044d973 push eax; 0044d974 call 0x4b8a20; 0044d979 mov ecx, dword ptr [ebp + 0x28]; 0044d97c mov dword ptr [esp + 0x38], eax; 0044d980 add esp, 8; 0044d983 cmp dword ptr [ecx], 0; 0044d986 je 0x44d9c6; 0044d988 mov edx, dword ptr [0x5bda58]; 0044d98e push ebx; 0044d98f push edx; 0044d990 call 0x451030; 0044d995 mov ebx, eax; 0044d997 lea esi, [ebp + 0x10]; 0044d99a mov ecx, 6; 0044d99f lea edi, [ebx + 8]; 0044d9a2 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d9a4 mov eax, dword ptr [ebp + 0x28]; 0044d9a7 mov ecx, dword ptr [eax]; 0044d9a9 push ecx; 0044d9aa call 0x401ae0; 0044d9af mov edx, dword ptr [esp + 0x3c]; 0044d9b3 mov dword ptr [ebx + 0x28], eax; 0044d9b6 push edx; 0044d9b7 push ebx; 0044d9b8 push 0x48e1e0; 0044d9bd call 0x450e10; 0044d9c2 add esp, 0x14; 0044d9c5 pop ebx; 0044d9c6 mov eax, dword ptr [esp + 0x28]; 0044d9ca mov ecx, 6; 0044d9cf lea esi, [esp + 0xc]; 0044d9d3 mov edi, eax; 0044d9d5 mov dword ptr [esp + 0xc], 1; 0044d9dd mov dword ptr [esp + 0x14], 0; 0044d9e5 mov dword ptr [esp + 0x18], 0x3ff00000; 0044d9ed mov dword ptr [esp + 0x1c], 0x567c74; 0044d9f5 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d9f7 pop edi; 0044d9f8 pop esi; 0044d9f9 pop ebp; 0044d9fa add esp, 0x18; 0044d9fd ret",
+   "fixture_provenance": "tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.",
+   "observables": [
+    "eax (the out pointer) versus retail",
+    "the six-word ScriptValue written to the out buffer",
+    "the pushed action slot, the list block and the parameter node versus retail"
+   ],
+   "side_effects": [
+    "HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "The fixture exercises the first free action slot only; the full action stack path is not covered."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "AIAction_SetCombat": {
+   "reviewer": "Particle-1 (Capy AIAction copy-6 lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "b5f3dd227",
+   "reviewed_at": "2026-12-24",
+   "test_node": "tests/native/test_AIAction_SetCombat.py::test_AIAction_SetCombat_pushes_action_and_returns_script_value",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The handler allocates the parameter node, then when the current event's +0x2c task pointer is set copies its six-word position at +0x10 and fills the node's +0x20/+0x24 task references from the events +0x28/+0x2c, then pushes the set-combat action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044dae0 sub esp, 0x18; 0044dae3 mov eax, dword ptr [0x5bda58]; 0044dae8 push ebx; 0044dae9 push ebp; 0044daea push esi; 0044daeb push edi; 0044daec push eax; 0044daed call 0x451030; 0044daf2 mov ebp, eax; 0044daf4 call 0x44c8c0; 0044daf9 mov ecx, dword ptr [esp + 0x38]; 0044dafd push 0; 0044daff push ecx; 0044db00 mov ebx, eax; 0044db02 call 0x4b8a20; 0044db07 add esp, 0xc; 0044db0a mov dword ptr [esp + 0x34], eax; 0044db0e test ebx, ebx; 0044db10 je 0x44db78; 0044db12 mov eax, dword ptr [ebx + 0x2c]; 0044db15 test eax, eax; 0044db17 je 0x44db78; 0044db19 cmp dword ptr [eax], 0; 0044db1c je 0x44db78; 0044db1e lea esi, [ebx + 0x10]; 0044db21 lea edi, [ebp + 8]; 0044db24 mov ecx, 6; 0044db29 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044db2b xor esi, esi; 0044db2d mov dword ptr [ebp + 0x24], esi; 0044db30 mov dword ptr [ebp + 0x20], esi; 0044db33 mov eax, dword ptr [ebx + 0x28]; 0044db36 cmp eax, esi; 0044db38 je 0x44db4c; 0044db3a mov eax, dword ptr [eax]; 0044db3c cmp eax, esi; 0044db3e je 0x44db4c; 0044db40 push eax; 0044db41 call 0x401ae0; 0044db46 add esp, 4; 0044db49 mov dword ptr [ebp + 0x20], eax; 0044db4c mov ebx, dword ptr [ebx + 0x2c]; 0044db4f cmp ebx, esi; 0044db51 je 0x44db65; 0044db53 mov ebx, dword ptr [ebx]; 0044db55 cmp ebx, esi; 0044db57 je 0x44db65; 0044db59 push ebx; 0044db5a call 0x401ae0; 0044db5f add esp, 4; 0044db62 mov dword ptr [ebp + 0x24], eax; 0044db65 mov edx, dword ptr [esp + 0x34]; 0044db69 push edx; 0044db6a push ebp; 0044db6b push 0x48e540; 0044db70 call 0x450e10; 0044db75 add esp, 0xc; 0044db78 mov eax, dword ptr [esp + 0x2c]; 0044db7c mov ecx, 6; 0044db81 lea esi, [esp + 0x10]; 0044db85 mov edi, eax; 0044db87 mov dword ptr [esp + 0x10], 1; 0044db8f mov dword ptr [esp + 0x18], 0; 0044db97 mov dword ptr [esp + 0x1c], 0x3ff00000; 0044db9f mov dword ptr [esp + 0x20], 0x567c74; 0044dba7 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044dba9 pop edi; 0044dbaa pop esi; 0044dbab pop ebp; 0044dbac pop ebx; 0044dbad add esp, 0x18; 0044dbb0 ret",
+   "fixture_provenance": "tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.",
+   "observables": [
+    "eax (the out pointer) versus retail",
+    "the six-word ScriptValue written to the out buffer",
+    "the pushed action slot, the list block and the parameter node versus retail"
+   ],
+   "side_effects": [
+    "HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "The fixture exercises the first free action slot only; the full action stack path is not covered."
+   ],
+   "notes": "",
+   "accepted": true
   }
  },
  "reviewed_at": "2026-12-23",
