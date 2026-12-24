@@ -718,6 +718,4 @@ HumanAI_GetTargetPos	0x00451380	cdecl	c3 at 0x004513d0 -- `ret` with no immediat
 HumanPlayer_ZiplineUpdate	0x0040DEF0	cdecl	c3 at 0x0040DF61 -- `ret` with no immediate, cdecl
 Water_PreDraw	0x00518A00	cdecl	c3 at 0x00518AAF -- `ret` with no immediate, cdecl
 SplinePathGuide_SetStart	0x0051B0B0	cdecl	c3 at 0x0051B120 -- `ret` with no immediate, cdecl
-Human_GetViewPartHandler	0x00460210	cdecl	c3 at 0x0046027F -- `ret` with no immediate, cdecl
-Human_GetViewBarrelHandler	0x004601A0	cdecl	c3 at 0x0046020F -- `ret` with no immediate, cdecl
 ComputerMap_ClampCamera	0x0046A200	cdecl	c3 at 0x0046A2CA -- `ret` with no immediate, cdecl

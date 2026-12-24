@@ -17,35 +17,30 @@
 
 void Human_GetViewBarrelHandler(Human * human, double * out)
 {
-  rt_native_method_enter(0x004601A0u, "Human_GetViewBarrelHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(out)));
-  uint8_t * humanState = (uint8_t *)igi_ptr((uintptr_t)human);
-  uint8_t * view = (uint8_t *)igi_ptr((uintptr_t)out);
-  uint8_t * part;
-  uint8_t * source;
-  int index;
-  union { __typeof__(1.0) value; uint64_t bits; } offset;
-  union { __typeof__(1.0) value; uint64_t bits; } result;
+  int32_t param1 = (int32_t)igi_guest_addr((const void *)(human));
+  double * param2 = (double *)igi_ptr((uintptr_t)(out));
+  int32_t intValue1;
+  float floatValue2;
+  float floatValue3;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  double * doublePtr6;
 
-  part = (uint8_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(humanState + 0x4ec)))));
-  if (*((uint8_t *)igi_ptr((uintptr_t)(part + 0xd9))) == 0) {
-    return;
-  }
-  source = (uint8_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(part + 0x70)))));
-  offset.bits = *((uint64_t *)igi_ptr((uintptr_t)(part + 0x20)));
-  result.value = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(source + 0x1ae8)))) +
-      offset.value;
-  *((uint64_t *)igi_ptr((uintptr_t)(view + 0x00))) = result.bits;
-  offset.bits = *((uint64_t *)igi_ptr((uintptr_t)(part + 0x28)));
-  result.value = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(source + 0x1aec)))) +
-      offset.value;
-  *((uint64_t *)igi_ptr((uintptr_t)(view + 0x08))) = result.bits;
-  offset.bits = *((uint64_t *)igi_ptr((uintptr_t)(part + 0x30)));
-  result.value = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(source + 0x1af0)))) +
-      offset.value;
-  *((uint64_t *)igi_ptr((uintptr_t)(view + 0x10))) = result.bits;
-  for (index = 0; index < 10; index++) {
-    *((uint32_t *)igi_ptr((uintptr_t)(view + 0x18 + index * 4))) =
-        *((uint32_t *)igi_ptr((uintptr_t)(source + 0x1af4 + index * 4)));
+  intValue1 = *(int32_t *)(param1 + 0x4ec);
+  if (*(char *)(intValue1 + 0xd9) != '\0') {
+    intValue4 = *(int32_t *)(intValue1 + 0x70);
+    floatValue2 = *(float *)(intValue4 + 0x1aec);
+    floatValue3 = *(float *)(intValue4 + 0x1af0);
+    *param2 = (double)(*(float *)(intValue4 + 0x1ae8) + (float)*(double *)(intValue1 + 0x20));
+    param2[1] = (double)(floatValue2 + (float)*(double *)(intValue1 + 0x28));
+    param2[2] = (double)(floatValue3 + (float)*(double *)(intValue1 + 0x30));
+    uintPtr5 = (uint32_t *)(*(int32_t *)(intValue1 + 0x70) + 0x1af4);
+    doublePtr6 = param2 + 3;
+    for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+      *(uint32_t *)doublePtr6 = *uintPtr5;
+      uintPtr5 = uintPtr5 + 1;
+      doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + 4));
+    }
   }
   return;
 

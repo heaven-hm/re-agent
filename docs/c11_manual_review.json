@@ -8049,42 +8049,6 @@
    "test_node": "tests/native/test_Human_GetMatrix.py::test_Human_GetMatrix_returns_matrix_pointer",
    "test_result": ""
   },
-  "Human_GetViewBarrelHandler": {
-   "accepted": true,
-   "fixture_provenance": "A human with a loaded view barrel whose three offsets and 10 extra words are seeded; retail adds each float offset to the double base and copies the words.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "out+0x00..out+0x3f",
-    "eax"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004601A0, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Human_GetViewBarrelHandler.py::test_Human_GetViewBarrelHandler_inactive_barrel_no_write",
-   "test_result": ""
-  },
-  "Human_GetViewPartHandler": {
-   "accepted": true,
-   "fixture_provenance": "A human with a loaded view part whose three part offsets and 10 extra words are seeded; retail adds each float offset to the double base and copies the words.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "out+0x00..out+0x3f",
-    "eax"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00460210, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Human_GetViewPartHandler.py::test_Human_GetViewPartHandler_inactive_part_no_write",
-   "test_result": ""
-  },
   "Human_GetWeaponHandler": {
    "accepted": true,
    "fixture_provenance": "Seeds human+0x4c4 with the handler pointer the cut-down body now returns from WeaponSlots_Get (slot 0).",

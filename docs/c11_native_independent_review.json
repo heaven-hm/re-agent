@@ -278299,236 +278299,6 @@
    "status": "VERIFIED"
   },
   {
-   "symbol": "Human_GetViewPartHandler",
-   "address": "0x00460210",
-   "module": "human",
-   "source": "src/human/Human_GetViewPartHandler.c",
-   "signature": "void Human_GetViewPartHandler(Human * human, double * out)",
-   "return_type": "void",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_Human_GetViewPartHandler.py::test_Human_GetViewPartHandler_inactive_part_no_write",
-    "tests/native/test_Human_GetViewPartHandler.py::test_Human_GetViewPartHandler_writes_part_view_offset"
-   ],
-   "test_files": [
-    "tests/native/test_Human_GetViewPartHandler.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_Human_GetViewPartHandler.py::test_Human_GetViewPartHandler_inactive_part_no_write": "handwritten",
-    "tests/native/test_Human_GetViewPartHandler.py::test_Human_GetViewPartHandler_writes_part_view_offset": "handwritten"
-   },
-   "fixture_markers": {
-    "mem": [
-     "tests/native/test_Human_GetViewPartHandler.py"
-    ],
-    "watch": [
-     "tests/native/test_Human_GetViewPartHandler.py"
-    ],
-    "direct_check": [
-     "tests/native/test_Human_GetViewPartHandler.py"
-    ]
-   },
-   "ledger": {
-    "status": "oracle_verified",
-    "counts": {
-     "diff_identical": 2,
-     "diff_different": 0,
-     "diff_fault": 0,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 0,
-     "oracle_ok": 2,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "",
-    "verified_cases": 2
-   },
-   "observable_comparison": {
-    "return_eax_vs_retail": true,
-    "memory_vs_retail": true,
-    "faked_calls_vs_retail": true,
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "x87_return_value": true,
-    "edx_high_return": true,
-    "eflags": false
-   },
-   "oracle_blocked_cases": 0,
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "ok": true,
-     "detail": "symbols.tsv 00460210: Human_GetViewPartHandler"
-    },
-    {
-     "check": "source_provenance",
-     "ok": true,
-     "detail": "src/human/Human_GetViewPartHandler.c: address/name header"
-    },
-    {
-     "check": "test_nodes_exist",
-     "ok": true,
-     "detail": "2 nodes in 1 files (1 existing)"
-    },
-    {
-     "check": "c11_executed",
-     "ok": true,
-     "detail": "src cases: 2"
-    },
-    {
-     "check": "retail_oracle_executed",
-     "ok": true,
-     "detail": "oracle_ok: 2"
-    },
-    {
-     "check": "ledger_status_matches",
-     "ok": true,
-     "detail": "ledger status: oracle_verified"
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "ok": true,
-     "detail": "function under test must not be a fake"
-    }
-   ],
-   "reasons": [],
-   "manual_review": {
-    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "c919db2d3",
-    "reviewed_at": "2026-12-25",
-    "test_node": "tests/native/test_Human_GetViewPartHandler.py::test_Human_GetViewPartHandler_inactive_part_no_write",
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00460210, executed in the Unicorn oracle.",
-    "fixture_provenance": "A human with a loaded view part whose three part offsets and 10 extra words are seeded; retail adds each float offset to the double base and copies the words.",
-    "observables": [
-     "out+0x00..out+0x3f",
-     "eax"
-    ],
-    "side_effects": [],
-    "test_result": "",
-    "limitations": [],
-    "notes": "",
-    "accepted": true
-   },
-   "status": "VERIFIED"
-  },
-  {
-   "symbol": "Human_GetViewBarrelHandler",
-   "address": "0x004601A0",
-   "module": "human",
-   "source": "src/human/Human_GetViewBarrelHandler.c",
-   "signature": "void Human_GetViewBarrelHandler(Human * human, double * out)",
-   "return_type": "void",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_Human_GetViewBarrelHandler.py::test_Human_GetViewBarrelHandler_inactive_barrel_no_write",
-    "tests/native/test_Human_GetViewBarrelHandler.py::test_Human_GetViewBarrelHandler_writes_barrel_view_offset"
-   ],
-   "test_files": [
-    "tests/native/test_Human_GetViewBarrelHandler.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_Human_GetViewBarrelHandler.py::test_Human_GetViewBarrelHandler_inactive_barrel_no_write": "handwritten",
-    "tests/native/test_Human_GetViewBarrelHandler.py::test_Human_GetViewBarrelHandler_writes_barrel_view_offset": "handwritten"
-   },
-   "fixture_markers": {
-    "mem": [
-     "tests/native/test_Human_GetViewBarrelHandler.py"
-    ],
-    "watch": [
-     "tests/native/test_Human_GetViewBarrelHandler.py"
-    ],
-    "direct_check": [
-     "tests/native/test_Human_GetViewBarrelHandler.py"
-    ]
-   },
-   "ledger": {
-    "status": "oracle_verified",
-    "counts": {
-     "diff_identical": 2,
-     "diff_different": 0,
-     "diff_fault": 0,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 0,
-     "oracle_ok": 2,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "",
-    "verified_cases": 2
-   },
-   "observable_comparison": {
-    "return_eax_vs_retail": true,
-    "memory_vs_retail": true,
-    "faked_calls_vs_retail": true,
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "x87_return_value": true,
-    "edx_high_return": true,
-    "eflags": false
-   },
-   "oracle_blocked_cases": 0,
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "ok": true,
-     "detail": "symbols.tsv 004601A0: Human_GetViewBarrelHandler"
-    },
-    {
-     "check": "source_provenance",
-     "ok": true,
-     "detail": "src/human/Human_GetViewBarrelHandler.c: address/name header"
-    },
-    {
-     "check": "test_nodes_exist",
-     "ok": true,
-     "detail": "2 nodes in 1 files (1 existing)"
-    },
-    {
-     "check": "c11_executed",
-     "ok": true,
-     "detail": "src cases: 2"
-    },
-    {
-     "check": "retail_oracle_executed",
-     "ok": true,
-     "detail": "oracle_ok: 2"
-    },
-    {
-     "check": "ledger_status_matches",
-     "ok": true,
-     "detail": "ledger status: oracle_verified"
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "ok": true,
-     "detail": "function under test must not be a fake"
-    }
-   ],
-   "reasons": [],
-   "manual_review": {
-    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "c919db2d3",
-    "reviewed_at": "2026-12-25",
-    "test_node": "tests/native/test_Human_GetViewBarrelHandler.py::test_Human_GetViewBarrelHandler_inactive_barrel_no_write",
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004601A0, executed in the Unicorn oracle.",
-    "fixture_provenance": "A human with a loaded view barrel whose three offsets and 10 extra words are seeded; retail adds each float offset to the double base and copies the words.",
-    "observables": [
-     "out+0x00..out+0x3f",
-     "eax"
-    ],
-    "side_effects": [],
-    "test_result": "",
-    "limitations": [],
-    "notes": "",
-    "accepted": true
-   },
-   "status": "VERIFIED"
-  },
-  {
    "symbol": "ComputerMap_ClampCamera",
    "address": "0x0046A200",
    "module": "menu",
@@ -280922,8 +280692,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 788,
-  "VERIFIED_oracle_bucket": 788,
+  "VERIFIED_total": 786,
+  "VERIFIED_oracle_bucket": 786,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -280931,7 +280701,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2444
+  "total_records": 2442
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -280945,7 +280715,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 788,
+  "VERIFIED": 786,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
