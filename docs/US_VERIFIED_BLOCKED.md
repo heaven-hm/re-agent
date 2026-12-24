@@ -4120,3 +4120,17 @@ Members (1):
 - **Why:** Process entry point (WinMain). Reached only by the loader at process start, so no fixture can call it in isolation and no differential of its C11 body against the retail x86 exists; its two x87 instructions are proven only in instruction scope, and its 185-instruction setup path is transcribed but not compared.
 - **Unblock:** AppContext_SetActive (0x0048F140) given a native implementation that models the guest code pointer at 0x005C8C18 and its context at 0x005C8C1C, then the setup path compared region by region and the mode=native boot re-run. The earlier Game_DataSymbolLoad fault is cleared and is no longer the frontier.
 - **Register:** `tools/entry_point_natives.txt`.
+
+## SymbolTable_Find — 0x004C04B0 — BLOCKED
+
+- **Status:** BLOCKED — the source bridge refuses the body at `implicit-int-to-ptr-assign`
+  (local `bytePtr5 = name`), so no differential run of the C11 body is possible yet.
+- **Source:** `src/script/SymbolTable_Find.c`.
+- **Change in this branch:** the bucket slot at `(*table + hash*0xc)` holds a 32-bit guest
+  address. The body read it through `*((uint32_t **)igi_ptr(...))` — a pointer-sized read that
+  left a guest address in a host pointer — and now reads a dword and translates it
+  (`igi_ptr(*(uint32_t *)igi_ptr(...))`). Pinned by `tests/native/test_SymbolTable_Find.py`.
+- **Unblock condition:** the `bytePtr5 = name` implicit int-to-pointer assignment is written as a
+  translated pointer (or the rule's cast form), after which the removal chain can be compared
+  end to end through `tests/symbol_table_fixtures.py`.
+
