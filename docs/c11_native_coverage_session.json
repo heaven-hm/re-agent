@@ -43,7 +43,7 @@
  "dispatch_current": {
   "compiled": 5724,
   "active": 2368,
-  "measured_head": "pending",
+  "measured_head": "c38b4a170",
   "measured_at": "2026-12-24",
   "source": "build/gen/src_dispatch.c from a configure of swarm2700/evidence-only-batch after merging origin/develop (g_src_compiled_total, g_src_active_total); includes the three evidence-only activations"
  }
