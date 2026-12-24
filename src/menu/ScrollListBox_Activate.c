@@ -15,18 +15,23 @@
  */
 #include "menu.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 void ScrollListBox_Activate(ScrollListBox * scrollListBox)
 {
-  int32_t listBox = (int32_t)igi_guest_addr((const void *)(scrollListBox));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
-
-  if (*(char *)(listBox + 0x12a8) == '\0') {
-    *(uint8_t *)(listBox + 0x12a8) = 1;
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(listBox));
-    Game_DataSymbolLoad(stackBytes_80,string_s_nActiveID_0053b5e4,stackBytes_c0);
-    Script_RegisterInt2((const char *)(uintptr_t)(stackBytes_80), (int *)(uintptr_t)(listBox + 0x12a0));
+  rt_native_method_enter(0x0041C5A0u, "ScrollListBox_Activate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scrollListBox)));
+  int32_t listBox = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scrollListBox)))));
+  uint32_t frame = src_guest_stack_alloc(0xc0u);
+  char * task_name = (char *)igi_ptr((uintptr_t)(frame + 0u));
+  char * symbol_name = (char *)igi_ptr((uintptr_t)(frame + 0x40u));
+  if (*((char *)igi_ptr((uintptr_t)((listBox + 0x12a8)))) == '\0') {
+    *((uint8_t *)igi_ptr((uintptr_t)((listBox + 0x12a8)))) = 1;
+    Task_GetName(((char *)igi_ptr((uintptr_t)((task_name)))), ((Task *)igi_ptr((uintptr_t)((listBox)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_nActiveID_0053b5e4,task_name);
+    Script_RegisterInt2(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((int *)igi_ptr((uintptr_t)((listBox + 0x12a0)))));
   }
+  src_guest_stack_free(0xc0u);
   return;
 
 }
