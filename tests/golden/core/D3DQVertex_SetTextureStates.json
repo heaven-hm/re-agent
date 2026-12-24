@@ -1,0 +1,249 @@
+{
+ "cases": [
+  {
+   "case_id": "test_D3DQVertex_SetTextureStates_without_texture-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "c0000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040f548000000000030f548000000000000000000"
+     },
+     {
+      "addr": 33554624,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554672,
+      "bytes": "00000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "e50caffae703028c0d72d7e19ce0114505b3fe3f92f38ff6dc584a9938587c32",
+   "inputs": {
+    "args": [
+     33554672
+    ],
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "c0000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040f548000000000030f548000000000000000000"
+     },
+     {
+      "addr": 33554624,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554672,
+      "bytes": "00000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "D3DQVertex_SetTextureStates:0",
+    "test_node": "tests/native/test_D3DQVertex_SetTextureStates.py::test_D3DQVertex_SetTextureStates_without_texture"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DQVertex_SetTextureStates_branch_defaults-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "c0000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040f548000000000030f548000000000000000000"
+     },
+     {
+      "addr": 33554624,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554672,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000078563412000000000000000000000000"
+     },
+     {
+      "addr": 33554736,
+      "bytes": "00000000f00000020000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "911856b147698308ec23258b6d04a14a94fb15136ecab62a13cbdbbfb6694ff6",
+   "inputs": {
+    "args": [
+     33554736
+    ],
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "c0000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040f548000000000030f548000000000000000000"
+     },
+     {
+      "addr": 33554624,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554672,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000078563412000000000000000000000000"
+     },
+     {
+      "addr": 33554736,
+      "bytes": "00000000f00000020000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "D3DQVertex_SetTextureStates:1",
+    "test_node": "tests/native/test_D3DQVertex_SetTextureStates.py::test_D3DQVertex_SetTextureStates_branch_defaults"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DQVertex_SetTextureStates_branch_flags-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "c0000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040f548000000000030f548000000000000000000"
+     },
+     {
+      "addr": 33554624,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554672,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000df0ad0b000000000000000000000000"
+     },
+     {
+      "addr": 33554736,
+      "bytes": "00004001f00000020000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "105d3148620e84a10bda293432e378748b84b8dda3d3f7cf986fd0015a73292f",
+   "inputs": {
+    "args": [
+     33554736
+    ],
+    "mem": [
+     {
+      "addr": 6070548,
+      "bytes": "c0000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040f548000000000030f548000000000000000000"
+     },
+     {
+      "addr": 33554624,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554672,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000df0ad0b000000000000000000000000"
+     },
+     {
+      "addr": 33554736,
+      "bytes": "00004001f00000020000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "D3DQVertex_SetTextureStates:2",
+    "test_node": "tests/native/test_D3DQVertex_SetTextureStates.py::test_D3DQVertex_SetTextureStates_branch_flags"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3ba0861d048ab1a66ce1e499b8c87ce3d2360d419d2c5073034cc77d010c3ebd",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T16:36:01Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "46af5487639d48f0cac250247b06cad1feac9505b153b73566c382249f0f8bbc",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "2132947994846eb847a889d2e3e709c7e0e5d5b8"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5299712,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "core",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void D3DQVertex_SetTextureStates(StripState * stripState)",
+  "source": "src/core/D3DQVertex_SetTextureStates.c",
+  "symbol": "D3DQVertex_SetTextureStates"
+ }
+}
