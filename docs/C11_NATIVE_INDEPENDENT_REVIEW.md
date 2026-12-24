@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 818 |
-| - oracle bucket | 818 |
+| VERIFIED (total) | 819 |
+| - oracle bucket | 819 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 818 |
+| VERIFIED | 819 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9820,6 +9820,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The comparison is exact-match only; the sign of the retail byte-wise compare is not observable through this function's return.
 - Notes: The decompiled pair-wise byte comparison is expressed with strcmp over guest-resolved string pointers; the text pointer is read as a 32-bit slot through igi_ptr.
 
+### `SoundSysMicrophone_Run` @ `0x004EBCD0`
+
+- Source: `src/sound/SoundSysMicrophone_Run.c`
+- Test: `tests/native/test_SoundSysMicrophone_Run.py::test_SoundSysMicrophone_Run_calls_list_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004EBCD0: 4ebcd0: 83 ec 08                     	sub	esp, 0x8; 4ebcd3: 55                           	push	ebp; 4ebcd4: 8b 6c 24 10                  	mov	ebp, dword ptr [esp + 0x10]; 4ebcd8: 56                           	push	esi; 4ebcd9: 57                           	push	edi; 4ebcda: 89 6c 24 0c                  	mov	dword ptr [esp + 0xc], ebp; 4ebcde: c6 44 24 10 01               	mov	byte ptr [esp + 0x10], 0x1; 4ebce3: 33 ff                        	xor	edi, edi; 4ebce5: e8 46 b6 ff ff               	call	0x4e7330 <.text+0xe6330>; 4ebcea: 83 38 00                     	cmp	dword ptr [eax], 0x0; 4ebced: 7e 4b                        	jle	0x4ebd3a <.text+0xead3a>; 4ebcef: 53                           	push	ebx; 4ebcf0: be 08 00 00 00               	mov	esi, 0x8; 4ebcf5: e8 36 b6 ff ff               	call	0x4e7330 <.text+0xe6330>; 4ebcfa: 8b 04 30                     	mov	eax, dword ptr [eax + esi]; 4ebcfd: 33 c9                        	xor	ecx, ecx; 4ebcff: 66 8b 48 1c                  	mov	cx, word ptr [eax + 0x1c]; 4ebd03: 33 c0                        	xor	eax, eax; 4ebd05: a0 6a db 54 00               	mov	al, byte ptr [0x54db6a]; 4ebd0a: 8d 14 40                     	lea	edx, [eax + 2*eax]; 4ebd0d: 8d 44 24 10                  	lea	eax, [esp + 0x10]; 4ebd11: c1 e2 07                     	shl	edx, 0x7; 4ebd14: 03 ca                        	add	ecx, edx; 4ebd16: 50                           	push	eax; 4ebd17: 8b 1c 8d e0 6a a9 00         	mov	ebx, dword ptr [4*ecx + 0xa96ae0]; 4ebd1e: e8 0d b6 ff ff               	call	0x4e7330 <.text+0xe6330>; 4ebd23: 8b 0c 30                     	mov	ecx, dword ptr [eax + esi]; 4ebd26: 51                           	push	ecx; 4ebd27: ff d3                        	call	ebx; 4ebd29: 83 c4 08                     	add	esp, 0x8; 4ebd2c: 47                           	inc	edi; 4ebd2d: 83 c6 04                     	add	esi, 0x4; 4ebd30: e8 fb b5 ff ff               	call	0x4e7330 <.text+0xe6330>; 4ebd35: 3b 38                        	cmp	edi, dword ptr [eax]; 4ebd37: 7c bc                        	jl	0x4ebcf5 <.text+0xeacf5>; 4ebd39: 5b                           	pop	ebx; 4ebd3a: 8b 4d 08                     	mov	ecx, dword ptr [ebp + 0x8]; 4ebd3d: 83 39 00                     	cmp	dword ptr [ecx], 0x0; 4ebd40: 74 59                        	je	0x4ebd9b <.text+0xead9b>; 4ebd42: 85 c9                        	test	ecx, ecx; 4ebd44: 74 55                        	je	0x4ebd9b <.text+0xead9b>; 4ebd46: 8b 15 e0 a7 af 00            	mov	edx, dword ptr [0xafa7e0]; 4ebd4c: 8b 31                        	mov	esi, dword ptr [ecx]; 4ebd4e: 85 f6                        	test	esi, esi; 4ebd50: 74 0a                        	je	0x4ebd5c <.text+0xead5c>; 4ebd52: 8b 06                        	mov	eax, dword ptr [esi]; 4ebd54: f7 d8                        	neg	eax; 4ebd56: 1b c0                        	sbb	eax, eax; 4ebd58: 23 c6                        	and	eax, esi; 4ebd5a: eb 02                        	jmp	0x4ebd5e <.text+0xead5e>; 4ebd5c: 33 c0                        	xor	eax, eax; 4ebd5e: 89 04 95 e0 a6 af 00         	mov	dword ptr [4*edx + 0xafa6e0], eax; 4ebd65: 42                           	inc	edx; 4ebd66: 33 c0                        	xor	eax, eax; 4ebd68: 89 15 e0 a7 af 00            	mov	dword ptr [0xafa7e0], edx; 4ebd6e: 66 8b 41 1c                  	mov	ax, word ptr [ecx + 0x1c]; 4ebd72: 8b 04 85 e0 70 a9 00         	mov	eax, dword ptr [4*eax + 0xa970e0]; 4ebd79: 85 c0                        	test	eax, eax; 4ebd7b: 74 0c                        	je	0x4ebd89 <.text+0xead89>; 4ebd7d: 51                           	push	ecx; 4ebd7e: ff d0                        	call	eax; 4ebd80: 8b 15 e0 a7 af 00            	mov	edx, dword ptr [0xafa7e0]; 4ebd86: 83 c4 04                     	add	esp, 0x4; 4ebd89: 8b 0c 95 dc a6 af 00         	mov	ecx, dword ptr [4*edx + 0xafa6dc]; 4ebd90: 4a                           	dec	edx; 4ebd91: 85 c9                        	test	ecx, ecx; 4ebd93: 89 15 e0 a7 af 00            	mov	dword ptr [0xafa7e0], edx; 4ebd99: 75 b1                        	jne	0x4ebd4c <.text+0xead4c>; 4ebd9b: 5f                           	pop	edi; 4ebd9c: 5e                           	pop	esi; 4ebd9d: 5d                           	pop	ebp; 4ebd9e: 83 c4 08                     	add	esp, 0x8; 4ebda1: c3                           	ret; 4ebda2: 90                           	nop; 4ebda3: 90                           	nop; 4ebda4: 90                           	nop; 4ebda5: 90                           	nop; 4ebda6: 90                           	nop; 4ebda7: 90                           	nop; 4ebda8: 90                           	nop; 4ebda9: 90                           	nop; 4ebdaa: 90                           	nop; 4ebdab: 90                           	nop; 4ebdac: 90                           	nop; 4ebdad: 90                           	nop; 4ebdae: 90                           	nop; 4ebdaf: 90                           	nop.
+- Fixture provenance: Seeds the sound task list at 0x00A5E60C with a zero task count, and a sound-object list head with event index 7 and a terminal node; the 0x00A970E0 handler slot is faked. Cases cover a populated list and an empty list.
+- Observables compared: the list handler receives the list-head pointer; the empty-list case makes no handler call.
+- Side effects: walks the sound task list through 0x00A96AE0 event slots when tasks exist, then walks the object+8 list through 0x00A970E0 while maintaining the 0x00AFA6E0 depth stack.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ### `Human_GetEyePos` @ `0x00465820`
 
 - Source: `src/human/Human_GetEyePos.c`
@@ -9994,7 +10006,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2221 retail-evidenced functions; only the entries
+1. Manually inspect the 2222 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
