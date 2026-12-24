@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 354,
+  "VERIFIED": 361,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 354,
-  "VERIFIED_oracle_bucket": 354,
+  "VERIFIED_total": 361,
+  "VERIFIED_oracle_bucket": 361,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2010
+  "total_records": 2017
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -220260,6 +220260,657 @@
     "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8]; the body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
     "accepted": true
    }
+  },
+  {
+   "symbol": "Game_CountHuman",
+   "address": "0x00416FC0",
+   "module": "core",
+   "source": "src/core/Game_CountHuman.c",
+   "signature": "int Game_CountHuman(void)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Game_CountHuman.py::test_Game_CountHuman"
+   ],
+   "test_files": [
+    "tests/native/test_Game_CountHuman.py"
+   ],
+   "disassembly": "0x00416FC0: mov ecx,[0x0057BABC]; mov eax,[ecx+0xE4]; lea edx,[eax+1]; mov [ecx+0xE4],edx; ret -- loads the human counter, stores the incremented value, and returns the value it loaded, i.e. the count before the increment",
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": false,
+    "eflags": false
+   },
+   "fakes": "none: the body calls nothing out, so the compiled body and the retail bytes are compared over the same guest memory",
+   "defect_fixed": "the decompiled body returned 0 although retail leaves its result in eax",
+   "mutations": [
+    {
+     "body": "returned the incremented count instead of the loaded one",
+     "observed": "all four cases failed with a DIFFERENT comparison (src vs recompiled) while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "incremented the counter by two",
+     "observed": "all four cases failed with a DIFFERENT comparison while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "test_node": "tests/native/test_Game_CountHuman.py::test_Game_CountHuman",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00416FC0: 0x00416FC0: mov ecx,[0x0057BABC]; mov eax,[ecx+0xE4]; lea edx,[eax+1]; mov [ecx+0xE4],edx; ret -- loads the human counter, stores the incremented value, and returns the value it loaded, i.e. the count before the increment",
+    "fixture_provenance": "tests/native/test_Game_CountHuman.py seeds the game-context global with a real buffer and the counter at +0xE4 with 0, 1, 0x7FFFFFFF and 0xFFFFFFFF, compares eax and the stored counter against US retail through igi1 DIFF + Unicorn, and asserts the counter advanced by one (wrapping).",
+    "observables": [
+     "eax versus retail for every seeded count",
+     "the counter word at [context + 0xE4] after the call, byte for byte versus retail",
+     "the watched counter window"
+    ],
+    "side_effects": "Increments the human counter at [game_context + 0xE4].",
+    "test_result": "dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head",
+    "limitations": [
+     "Only the four seeded counts are swept; the function reads no other state."
+    ],
+    "notes": "The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.",
+    "accepted": true,
+    "reviewer": "Particle-1 (AI agent, Capy) - body-return-value lane",
+    "reviewed_at": "2026-12-24"
+   },
+   "status": "VERIFIED",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00416FC0: Game_CountHuman"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/Game_CountHuman.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node in 1 file (1 existing): tests/native/test_Game_CountHuman.py::test_Game_CountHuman"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "the dedicated cases drive the compiled C11 body and two mutants reddened all of them"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "the Unicorn oracle ran the retail bytes over the same memory for every case"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": []
+  },
+  {
+   "symbol": "BoneObj_FindBlendParent",
+   "address": "0x004D47B0",
+   "module": "anim",
+   "source": "src/anim/BoneObj_FindBlendParent.c",
+   "signature": "Bone * BoneObj_FindBlendParent(Bone * bone)",
+   "return_type": "Bone *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BoneObj_FindBlendParent.py::test_BoneObj_FindBlendParent"
+   ],
+   "test_files": [
+    "tests/native/test_BoneObj_FindBlendParent.py"
+   ],
+   "disassembly": "0x004D47B0: mov eax,[esp+4]; mov eax,[eax+0x74]; test eax,eax; je 0x004D47CC; mov ecx,0x20000; test [eax+4],ecx; jne 0x004D47CC; mov eax,[eax+0x74]; test eax,eax; jne 0x004D47C0; ret -- walks the parent chain from bone+0x74 and stops at the first node whose flags carry bit 0x20000 or at a null link, returning that node in eax",
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": false,
+    "eflags": false
+   },
+   "fakes": "none: the body calls nothing out, so the compiled body and the retail bytes are compared over the same guest memory",
+   "defect_fixed": "the decompiled body returned 0 although retail leaves its result in eax",
+   "mutations": [
+    {
+     "body": "returned the node four bytes past the link value",
+     "observed": "all three cases failed with a DIFFERENT comparison while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "stopped on flag 0x40000 instead of 0x20000",
+     "observed": "all three cases failed with a DIFFERENT comparison while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "test_node": "tests/native/test_BoneObj_FindBlendParent.py::test_BoneObj_FindBlendParent",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D47B0: 0x004D47B0: mov eax,[esp+4]; mov eax,[eax+0x74]; test eax,eax; je 0x004D47CC; mov ecx,0x20000; test [eax+4],ecx; jne 0x004D47CC; mov eax,[eax+0x74]; test eax,eax; jne 0x004D47C0; ret -- walks the parent chain from bone+0x74 and stops at the first node whose flags carry bit 0x20000 or at a null link, returning that node in eax",
+    "fixture_provenance": "tests/native/test_BoneObj_FindBlendParent.py builds a chain of 0x80-byte bones in guest memory (flags at +4, parent link at +0x74) and covers a null link, a two-node chain ending on the flag, and a chain that stops one node earlier.",
+    "observables": [
+     "eax versus retail for each chain shape"
+    ],
+    "side_effects": "None: the function only reads the chain.",
+    "test_result": "dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head",
+    "limitations": [
+     "The chain shapes are three of the possible shapes; the walk is a two-instruction loop and every branch of it is exercised."
+    ],
+    "notes": "The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.",
+    "accepted": true,
+    "reviewer": "Particle-1 (AI agent, Capy) - body-return-value lane",
+    "reviewed_at": "2026-12-24"
+   },
+   "status": "VERIFIED",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D47B0: BoneObj_FindBlendParent"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/BoneObj_FindBlendParent.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node in 1 file (1 existing): tests/native/test_BoneObj_FindBlendParent.py::test_BoneObj_FindBlendParent"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "the dedicated cases drive the compiled C11 body and two mutants reddened all of them"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "the Unicorn oracle ran the retail bytes over the same memory for every case"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": []
+  },
+  {
+   "symbol": "HumanAI_FindFreeAction",
+   "address": "0x00450DE0",
+   "module": "human",
+   "source": "src/human/HumanAI_FindFreeAction.c",
+   "signature": "AIAction * HumanAI_FindFreeAction(HumanAI * humanAI)",
+   "return_type": "AIAction *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanAI_FindFreeAction.py::test_HumanAI_FindFreeAction"
+   ],
+   "test_files": [
+    "tests/native/test_HumanAI_FindFreeAction.py"
+   ],
+   "disassembly": "0x00450DE0: mov eax,[esp+4]; xor ecx,ecx; add eax,0x908; mov dl,[eax+0x2c]; test dl,dl; je 0x00450E0A; inc ecx; add eax,0x30; cmp ecx,0x20; jl 0x00450DEB; push 0x53DE98; call 0x004AF7B0; add esp,4; jmp 0x00450E08; 0x00450E0A: ret -- returns the address of the first of the 32 0x30-byte action slots whose byte at +0x2C is zero; the full stack calls Error_Show and never returns",
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": false,
+    "eflags": false
+   },
+   "fakes": "none: the body calls nothing out, so the compiled body and the retail bytes are compared over the same guest memory",
+   "defect_fixed": "the decompiled body returned 0 although retail leaves its result in eax",
+   "mutations": [
+    {
+     "body": "returned the next slot address instead of the free one",
+     "observed": "all three cases failed with a DIFFERENT comparison while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "treated a marker value of 1 as free",
+     "observed": "all three cases failed with a DIFFERENT comparison while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "test_node": "tests/native/test_HumanAI_FindFreeAction.py::test_HumanAI_FindFreeAction",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450DE0: 0x00450DE0: mov eax,[esp+4]; xor ecx,ecx; add eax,0x908; mov dl,[eax+0x2c]; test dl,dl; je 0x00450E0A; inc ecx; add eax,0x30; cmp ecx,0x20; jl 0x00450DEB; push 0x53DE98; call 0x004AF7B0; add esp,4; jmp 0x00450E08; 0x00450E0A: ret -- returns the address of the first of the 32 0x30-byte action slots whose byte at +0x2C is zero; the full stack calls Error_Show and never returns",
+    "fixture_provenance": "tests/native/test_HumanAI_FindFreeAction.py seeds a 0x1600-byte human block with every action marker non-zero except one, placing the free slot first, in the middle (index 7) and last (index 31), and compares eax against US retail.",
+    "observables": [
+     "eax versus retail for each seeded free slot"
+    ],
+    "side_effects": "None on the compared paths: only the slot markers are read. The full-stack path calls Error_Show and hangs in retail, so it is not seeded.",
+    "test_result": "dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head",
+    "limitations": [
+     "The full-stack path (no free slot) is deliberately not swept: it calls Error_Show and enters an infinite loop."
+    ],
+    "notes": "The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.",
+    "accepted": true,
+    "reviewer": "Particle-1 (AI agent, Capy) - body-return-value lane",
+    "reviewed_at": "2026-12-24"
+   },
+   "status": "VERIFIED",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00450DE0: HumanAI_FindFreeAction"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanAI_FindFreeAction.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node in 1 file (1 existing): tests/native/test_HumanAI_FindFreeAction.py::test_HumanAI_FindFreeAction"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "the dedicated cases drive the compiled C11 body and two mutants reddened all of them"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "the Unicorn oracle ran the retail bytes over the same memory for every case"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": []
+  },
+  {
+   "symbol": "BoneObj_AllocAnimInst",
+   "address": "0x004D4F20",
+   "module": "anim",
+   "source": "src/anim/BoneObj_AllocAnimInst.c",
+   "signature": "AnimInst * BoneObj_AllocAnimInst(void)",
+   "return_type": "AnimInst *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BoneObj_AllocAnimInst.py::test_BoneObj_AllocAnimInst"
+   ],
+   "test_files": [
+    "tests/native/test_BoneObj_AllocAnimInst.py"
+   ],
+   "disassembly": "0x004D4F20: mov ecx,[0xA54628]; mov eax,[0xA54624]; mov edx,[0xA54620]; mov eax,[eax+ecx*4]; imul eax,[0xA54630]; add eax,edx; mov edx,[0xA54634]; mov [edx+eax],ecx; mov ecx,[0xA54628]; inc ecx; mov [0xA54628],ecx; ret -- the free-list index selects a table entry, the slot address is entry*stride+base, the index is stored at store_base+slot in eax, and eax still holds the slot address on return",
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": false,
+    "eflags": false
+   },
+   "fakes": "none: the body calls nothing out, so the compiled body and the retail bytes are compared over the same guest memory",
+   "defect_fixed": "the decompiled body returned 0 although retail leaves its result in eax",
+   "mutations": [
+    {
+     "body": "returned slot_address + 4",
+     "observed": "all three cases failed with a DIFFERENT comparison while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "stored entry_index + 1 into the table",
+     "observed": "all three cases failed with a DIFFERENT comparison while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "test_node": "tests/native/test_BoneObj_AllocAnimInst.py::test_BoneObj_AllocAnimInst",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D4F20: 0x004D4F20: mov ecx,[0xA54628]; mov eax,[0xA54624]; mov edx,[0xA54620]; mov eax,[eax+ecx*4]; imul eax,[0xA54630]; add eax,edx; mov edx,[0xA54634]; mov [edx+eax],ecx; mov ecx,[0xA54628]; inc ecx; mov [0xA54628],ecx; ret -- the free-list index selects a table entry, the slot address is entry*stride+base, the index is stored at store_base+slot in eax, and eax still holds the slot address on return",
+    "fixture_provenance": "tests/native/test_BoneObj_AllocAnimInst.py seeds an 8-entry table in guest memory and the five globals with distinct values (index 0, 3, 5; stride 0x40; base 0x10), then compares eax, the stored index at store_base+slot and the advanced index global against US retail.",
+    "observables": [
+     "eax (the slot address) versus retail for every index",
+     "the stored index word at store_base+slot versus retail",
+     "the advanced free-list index global versus retail",
+     "the watched store window byte for byte versus retail"
+    ],
+    "side_effects": "Stores the index into the store table and advances the free-list index global.",
+    "test_result": "dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head",
+    "limitations": [
+     "Three indices are swept; the arithmetic has no branches."
+    ],
+    "notes": "The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.",
+    "accepted": true,
+    "reviewer": "Particle-1 (AI agent, Capy) - body-return-value lane",
+    "reviewed_at": "2026-12-24"
+   },
+   "status": "VERIFIED",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D4F20: BoneObj_AllocAnimInst"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/BoneObj_AllocAnimInst.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node in 1 file (1 existing): tests/native/test_BoneObj_AllocAnimInst.py::test_BoneObj_AllocAnimInst"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "the dedicated cases drive the compiled C11 body and two mutants reddened all of them"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "the Unicorn oracle ran the retail bytes over the same memory for every case"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": []
+  },
+  {
+   "symbol": "BoneObj_AllocBlendSource",
+   "address": "0x004D4710",
+   "module": "anim",
+   "source": "src/anim/BoneObj_AllocBlendSource.c",
+   "signature": "BlendSource * BoneObj_AllocBlendSource(void)",
+   "return_type": "BlendSource *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BoneObj_AllocBlendSource.py::test_BoneObj_AllocBlendSource"
+   ],
+   "test_files": [
+    "tests/native/test_BoneObj_AllocBlendSource.py"
+   ],
+   "disassembly": "0x004D4710: mov ecx,[0xA545F8]; mov eax,[0xA545F4]; mov edx,[0xA545F0]; mov eax,[eax+ecx*4]; imul eax,[0xA54600]; add eax,edx; mov edx,[0xA54604]; mov [edx+eax],ecx; mov ecx,[0xA545F8]; inc ecx; mov [0xA545F8],ecx; ret -- the free-list index selects a table entry, the slot address is entry*stride+base, the index is stored at store_base+slot in eax, and eax still holds the slot address on return",
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": false,
+    "eflags": false
+   },
+   "fakes": "none: the body calls nothing out, so the compiled body and the retail bytes are compared over the same guest memory",
+   "defect_fixed": "the decompiled body returned 0 although retail leaves its result in eax",
+   "mutations": [
+    {
+     "body": "returned slot_address + 4",
+     "observed": "all three cases failed with a DIFFERENT comparison while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "stored entry_index + 1 into the table",
+     "observed": "all three cases failed with a DIFFERENT comparison while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "test_node": "tests/native/test_BoneObj_AllocBlendSource.py::test_BoneObj_AllocBlendSource",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D4710: 0x004D4710: mov ecx,[0xA545F8]; mov eax,[0xA545F4]; mov edx,[0xA545F0]; mov eax,[eax+ecx*4]; imul eax,[0xA54600]; add eax,edx; mov edx,[0xA54604]; mov [edx+eax],ecx; mov ecx,[0xA545F8]; inc ecx; mov [0xA545F8],ecx; ret -- the free-list index selects a table entry, the slot address is entry*stride+base, the index is stored at store_base+slot in eax, and eax still holds the slot address on return",
+    "fixture_provenance": "tests/native/test_BoneObj_AllocBlendSource.py seeds an 8-entry table in guest memory and the five globals with distinct values (index 0, 3, 5; stride 0x40; base 0x10), then compares eax, the stored index at store_base+slot and the advanced index global against US retail.",
+    "observables": [
+     "eax (the slot address) versus retail for every index",
+     "the stored index word at store_base+slot versus retail",
+     "the advanced free-list index global versus retail",
+     "the watched store window byte for byte versus retail"
+    ],
+    "side_effects": "Stores the index into the store table and advances the free-list index global.",
+    "test_result": "dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head",
+    "limitations": [
+     "Three indices are swept; the arithmetic has no branches."
+    ],
+    "notes": "The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.",
+    "accepted": true,
+    "reviewer": "Particle-1 (AI agent, Capy) - body-return-value lane",
+    "reviewed_at": "2026-12-24"
+   },
+   "status": "VERIFIED",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D4710: BoneObj_AllocBlendSource"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/BoneObj_AllocBlendSource.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node in 1 file (1 existing): tests/native/test_BoneObj_AllocBlendSource.py::test_BoneObj_AllocBlendSource"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "the dedicated cases drive the compiled C11 body and two mutants reddened all of them"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "the Unicorn oracle ran the retail bytes over the same memory for every case"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": []
+  },
+  {
+   "symbol": "BoneObj_AllocFade",
+   "address": "0x004D5F90",
+   "module": "anim",
+   "source": "src/anim/BoneObj_AllocFade.c",
+   "signature": "Fade * BoneObj_AllocFade(void)",
+   "return_type": "Fade *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BoneObj_AllocFade.py::test_BoneObj_AllocFade"
+   ],
+   "test_files": [
+    "tests/native/test_BoneObj_AllocFade.py"
+   ],
+   "disassembly": "0x004D5F90: mov ecx,[0xA54648]; mov eax,[0xA54644]; mov edx,[0xA54640]; mov eax,[eax+ecx*4]; imul eax,[0xA54650]; add eax,edx; mov edx,[0xA54654]; mov [edx+eax],ecx; mov ecx,[0xA54648]; inc ecx; mov [0xA54648],ecx; ret -- the free-list index selects a table entry, the slot address is entry*stride+base, the index is stored at store_base+slot in eax, and eax still holds the slot address on return",
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": false,
+    "eflags": false
+   },
+   "fakes": "none: the body calls nothing out, so the compiled body and the retail bytes are compared over the same guest memory",
+   "defect_fixed": "the decompiled body returned 0 although retail leaves its result in eax",
+   "mutations": [
+    {
+     "body": "returned slot_address + 4",
+     "observed": "all three cases failed with a DIFFERENT comparison while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "stored entry_index + 1 into the table",
+     "observed": "all three cases failed with a DIFFERENT comparison while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "test_node": "tests/native/test_BoneObj_AllocFade.py::test_BoneObj_AllocFade",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D5F90: 0x004D5F90: mov ecx,[0xA54648]; mov eax,[0xA54644]; mov edx,[0xA54640]; mov eax,[eax+ecx*4]; imul eax,[0xA54650]; add eax,edx; mov edx,[0xA54654]; mov [edx+eax],ecx; mov ecx,[0xA54648]; inc ecx; mov [0xA54648],ecx; ret -- the free-list index selects a table entry, the slot address is entry*stride+base, the index is stored at store_base+slot in eax, and eax still holds the slot address on return",
+    "fixture_provenance": "tests/native/test_BoneObj_AllocFade.py seeds an 8-entry table in guest memory and the five globals with distinct values (index 0, 3, 5; stride 0x40; base 0x10), then compares eax, the stored index at store_base+slot and the advanced index global against US retail.",
+    "observables": [
+     "eax (the slot address) versus retail for every index",
+     "the stored index word at store_base+slot versus retail",
+     "the advanced free-list index global versus retail",
+     "the watched store window byte for byte versus retail"
+    ],
+    "side_effects": "Stores the index into the store table and advances the free-list index global.",
+    "test_result": "dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head",
+    "limitations": [
+     "Three indices are swept; the arithmetic has no branches."
+    ],
+    "notes": "The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.",
+    "accepted": true,
+    "reviewer": "Particle-1 (AI agent, Capy) - body-return-value lane",
+    "reviewed_at": "2026-12-24"
+   },
+   "status": "VERIFIED",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D5F90: BoneObj_AllocFade"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/BoneObj_AllocFade.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node in 1 file (1 existing): tests/native/test_BoneObj_AllocFade.py::test_BoneObj_AllocFade"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "the dedicated cases drive the compiled C11 body and two mutants reddened all of them"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "the Unicorn oracle ran the retail bytes over the same memory for every case"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": []
+  },
+  {
+   "symbol": "BoneObj_AllocOrientation",
+   "address": "0x004D5750",
+   "module": "anim",
+   "source": "src/anim/BoneObj_AllocOrientation.c",
+   "signature": "OrientData * BoneObj_AllocOrientation(void)",
+   "return_type": "OrientData *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BoneObj_AllocOrientation.py::test_BoneObj_AllocOrientation"
+   ],
+   "test_files": [
+    "tests/native/test_BoneObj_AllocOrientation.py"
+   ],
+   "disassembly": "0x004D5750: mov ecx,[0xA54610]; mov eax,[0xA5460C]; mov edx,[0xA54608]; mov eax,[eax+ecx*4]; imul eax,[0xA54618]; add eax,edx; mov edx,[0xA5461C]; mov [edx+eax],ecx; mov ecx,[0xA54610]; inc ecx; mov [0xA54610],ecx; ret -- the free-list index selects a table entry, the slot address is entry*stride+base, the index is stored at store_base+slot in eax, and eax still holds the slot address on return",
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": false,
+    "eflags": false
+   },
+   "fakes": "none: the body calls nothing out, so the compiled body and the retail bytes are compared over the same guest memory",
+   "defect_fixed": "the decompiled body returned 0 although retail leaves its result in eax",
+   "mutations": [
+    {
+     "body": "returned slot_address + 4",
+     "observed": "all three cases failed with a DIFFERENT comparison while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    },
+    {
+     "body": "stored entry_index + 1 into the table",
+     "observed": "all three cases failed with a DIFFERENT comparison while the native stayed active",
+     "result": "test fails as a real comparison, active count unchanged at 1868",
+     "verified_on_disk_after_build": true
+    }
+   ],
+   "manual_review": {
+    "test_node": "tests/native/test_BoneObj_AllocOrientation.py::test_BoneObj_AllocOrientation",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D5750: 0x004D5750: mov ecx,[0xA54610]; mov eax,[0xA5460C]; mov edx,[0xA54608]; mov eax,[eax+ecx*4]; imul eax,[0xA54618]; add eax,edx; mov edx,[0xA5461C]; mov [edx+eax],ecx; mov ecx,[0xA54610]; inc ecx; mov [0xA54610],ecx; ret -- the free-list index selects a table entry, the slot address is entry*stride+base, the index is stored at store_base+slot in eax, and eax still holds the slot address on return",
+    "fixture_provenance": "tests/native/test_BoneObj_AllocOrientation.py seeds an 8-entry table in guest memory and the five globals with distinct values (index 0, 3, 5; stride 0x40; base 0x10), then compares eax, the stored index at store_base+slot and the advanced index global against US retail.",
+    "observables": [
+     "eax (the slot address) versus retail for every index",
+     "the stored index word at store_base+slot versus retail",
+     "the advanced free-list index global versus retail",
+     "the watched store window byte for byte versus retail"
+    ],
+    "side_effects": "Stores the index into the store table and advances the free-list index global.",
+    "test_result": "dedicated case green against the retail oracle at 7dbc98201 in this worktree; two mutation rounds reddened every case while the native stayed active; the golden vector was recorded at that head",
+    "limitations": [
+     "Three indices are swept; the arithmetic has no branches."
+    ],
+    "notes": "The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.",
+    "accepted": true,
+    "reviewer": "Particle-1 (AI agent, Capy) - body-return-value lane",
+    "reviewed_at": "2026-12-24"
+   },
+   "status": "VERIFIED",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D5750: BoneObj_AllocOrientation"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/BoneObj_AllocOrientation.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 node in 1 file (1 existing): tests/native/test_BoneObj_AllocOrientation.py::test_BoneObj_AllocOrientation"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "the dedicated cases drive the compiled C11 body and two mutants reddened all of them"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "the Unicorn oracle ran the retail bytes over the same memory for every case"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": []
   },
   {
    "symbol": "HumanAI_GetEventSlot",
