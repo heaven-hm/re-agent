@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 653,
+  "VERIFIED": 655,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 653,
-  "VERIFIED_oracle_bucket": 653,
+  "VERIFIED_total": 655,
+  "VERIFIED_oracle_bucket": 655,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2309
+  "total_records": 2311
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -256622,6 +256622,231 @@
      "Counter values are sampled at 1, 2, 5 and 4 only."
     ],
     "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanCamera_Close",
+   "address": "0x00484CF0",
+   "module": "human",
+   "source": "src/human/HumanCamera_Close.c",
+   "signature": "void HumanCamera_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanCamera_Close.py::test_HumanCamera_Close"
+   ],
+   "test_files": [
+    "tests/native/test_HumanCamera_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanCamera_Close.py::test_HumanCamera_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_HumanCamera_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanCamera_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00484CF0: HumanCamera_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanCamera_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 bucket slice",
+    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_HumanCamera_Close.py::test_HumanCamera_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x00484CF0: mov al,byte ptr [0x540992] / push eax / call 0x4018c0 (TaskEvent_Free), mov cx,word ptr [0x540990] / push ecx / call 0x401a20 (TaskType_Free), then a byte walk from 0x5c118d stepping 8 to 0x5c158d that raises Error_Show on a non-zero byte, and ret.",
+    "fixture_provenance": "Four cases seed the 16-bit task-type id and the 8-bit event id (0/0, 1/2, 12/7, 0xFFFF/0xFF) with their task-type and task-event entries (pooled=0, used=1, event used=1); the entries are compared after the call while the walked list stays clear.",
+    "observables": [
+     "task-event slot and task-type entry after the call versus retail",
+     "eax versus retail"
+    ],
+    "side_effects": "clears the task-event used flag and the task-type used flag",
+    "test_result": "4 dedicated cases passed against retail; golden vector recorded.",
+    "limitations": [
+     "The error path (non-zero human-list byte) is not exercised: it never returns by design."
+    ],
+    "notes": "The decompiler extraOutVar was the high half of the word read from 0x540990; retail emits mov cx (16-bit) and TaskType_Free takes a uint16_t. The list walk reads only guest memory, so the pointer was rewritten as a guest address walk.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Viewport_Shutdown",
+   "address": "0x004E80D0",
+   "module": "camera",
+   "source": "src/camera/Viewport_Shutdown.c",
+   "signature": "void Viewport_Shutdown(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Viewport_Shutdown.py::test_Viewport_Shutdown"
+   ],
+   "test_files": [
+    "tests/native/test_Viewport_Shutdown.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Viewport_Shutdown.py::test_Viewport_Shutdown": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Viewport_Shutdown.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Viewport_Shutdown.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E80D0: Viewport_Shutdown"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/camera/Viewport_Shutdown.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 bucket slice",
+    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Viewport_Shutdown.py::test_Viewport_Shutdown",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x004E80D0: push 0x4e7e20 / call 0x4916e0 (Display_RemoveFrameCallback(Viewport_ResetFrame)), mov ax,word ptr [0x54d98c] / push eax / call 0x401a20 (TaskType_Free of the 16-bit id), then mov byte ptr [0xa5ec64],0 and ret.",
+    "fixture_provenance": "Four cases seed task-type ids 0, 1, 9 and 16 with their table entries (pooled=0, used=1) and the flag byte at 0xa5ec64 (0, 0, 1, 255); the byte and the task-type entry are compared after the call.",
+    "observables": [
+     "task-type entry used flag cleared through TaskType_Free versus retail",
+     "byte at 0x00a5ec64 zeroed",
+     "eax versus retail"
+    ],
+    "side_effects": "clears the task-type used flag and the byte at 0x00a5ec64",
+    "test_result": "4 dedicated cases passed against retail; golden vector recorded.",
+    "limitations": [
+     "Task-type ids are sampled at 0, 1, 9 and 16 only; the pooled branch of TaskType_Free is not taken."
+    ],
+    "notes": "The decompiler extraOutVar was the high half of the word read from 0x54d98c; retail emits mov ax (16-bit) and TaskType_Free takes a uint16_t, so the body passes the global word directly.",
     "accepted": true
    },
    "status": "VERIFIED"
