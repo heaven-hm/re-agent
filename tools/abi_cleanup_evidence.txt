@@ -711,3 +711,4 @@ Mesh3D_GetVertex	0x004D0970	cdecl	c3 at 0x004D09D2 -- `ret` with no immediate, c
 Mesh3D_GetWorldVertex	0x004D0A50	cdecl	c3 at 0x004D0B24 -- `ret` with no immediate, cdecl
 Line2_Intersect	0x005251D0	cdecl	c3 at 0x00525202 -- `ret` with no immediate, cdecl
 AIDetection_Init	0x00489560	cdecl	c3 at 0x004895C7 -- bare `ret`, no arguments (void AIDetection_Init(void))
+Asm_FindLabel	0x004BAFA0	cdecl	c3 at 0x004BAFC7 -- bare `ret`, the two arguments are popped by the caller (AsmLabel * Asm_FindLabel(QvmAsm * qvmAsm, const char * text))
