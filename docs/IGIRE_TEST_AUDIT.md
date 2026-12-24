@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch5` at `4dafa40b8` - 4dafa40b8 Refresh status table and dispatch count after merging develop
-**Integration base:** `origin/develop` at `1e9828b40` (merge-base `7e94f9d51`)
+**Branch:** branch `swarm2700/indirect-call-batch5` at `78f2cc7dd` - 78f2cc7dd Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch5
+**Integration base:** `origin/develop` at `955d96137` (merge-base `1e9828b40`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2220 | `build/gen/active_src_files.txt` |
-| Verified manifest entries | 221 (221 names, 221 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
+| Active C11 natives | 2222 | `build/gen/active_src_files.txt` |
+| Verified manifest entries | 223 (223 names, 223 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2207 | tree |
+| `tests/native/test_*.py` files | 2209 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 97 | tree |
-| Test modules reaching the retail oracle | 2184 of 2364 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2186 of 2366 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -26,9 +26,9 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 1. **retail oracle test** - some test module feeds the name or its US address to `Harness.check`, `check_native_file`, or `UnicornOracle.run` (guests-only `Emu.diff` modules do not count);
 2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
-- Entries with a retail-oracle test: **221 / 221**
-- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **217 / 221**
-- Entries without any recorded passing retail comparison in the last session: **221** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
+- Entries with a retail-oracle test: **223 / 223**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **219 / 223**
+- Entries without any recorded passing retail comparison in the last session: **223** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **248 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2211 of 2220 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2213 of 2222 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,12 +62,49 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-2 test files exist on the integration base and are absent from this branch: **2** per-function native tests and **0** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+39 test files exist on the integration base and are absent from this branch: **20** per-function native tests and **19** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/native/test_ModelViewBox_Activate.py` | per-function test | a9be9bcb2 Recover the guest stack frame in the ModelViewBox activate/deactivate handlers |
-| `tests/native/test_ModelViewBox_Deactivate.py` | per-function test | a9be9bcb2 Recover the guest stack frame in the ModelViewBox activate/deactivate handlers |
+| `tests/golden/camera/CameraControl_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/core/GameScreen_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/core/Level_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/cursor/Cursor_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/discardterrain/DiscardTerrain_GetInfo.json` | test module | bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest |
+| `tests/golden/discardterrainarea/DiscardTerrainArea_GetInfo.json` | test module | bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest |
+| `tests/golden/fx/BackgroundFX_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/inputport/InputPort_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/menu/ComputerObject_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/menu/MenuButton_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/menu/MenuItemTask_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/menu/MenuWindow_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/menu/StatusScreen_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/misc/LineFilter_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/object/MagicObjContainer_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/screen/Screen_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/script/ParamTable_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/sortrender/SortRender_NewList.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/sound/SoundSysMicrophone_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_BackgroundFX_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_CameraControl_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_ComputerObject_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_Cursor_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_DiscardTerrainArea_GetInfo.py` | per-function test | bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest |
+| `tests/native/test_DiscardTerrain_GetInfo.py` | per-function test | bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest |
+| `tests/native/test_GameScreen_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_HumanCamera_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_InputPort_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_Level_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_LineFilter_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_MagicObjContainer_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_MenuButton_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_MenuItemTask_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_MenuWindow_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_ParamTable_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_Screen_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_SortRender_NewList.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_SoundSysMicrophone_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_StatusScreen_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 
 ## Test modules in this tree
 
@@ -75,8 +112,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 97 | 97 | 41 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2207 | 2207 | 2083 |
-| **total** | **2364** | **2364** | **2184** |
+| `native` | 2209 | 2209 | 2085 |
+| **total** | **2366** | **2366** | **2186** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -641,8 +678,10 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Dirlight_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Dirlight_IsLightSource.py` | 1 | 1 | yes |
 | `tests/native/test_DiscardTerrainArea_Create.py` | 1 | 1 | yes |
+| `tests/native/test_DiscardTerrainArea_GetInfo.py` | 1 | 1 | yes |
 | `tests/native/test_DiscardTerrainArea_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_DiscardTerrainArea_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_DiscardTerrain_GetInfo.py` | 1 | 1 | yes |
 | `tests/native/test_DiscardTerrain_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_DiscardTerrain_MaskVisible.py` | 1 | 1 | yes |
 | `tests/native/test_DiscardTerrain_Shutdown.py` | 1 | 1 | yes |

@@ -12533,6 +12533,46 @@
    "notes": "The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.",
    "accepted": true
   },
+  "DiscardTerrainArea_GetInfo": {
+   "reviewed_at": "2026-12-24",
+   "test_node": "tests/native/test_DiscardTerrainArea_GetInfo.py::test_DiscardTerrainArea_GetInfo",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x0052BE70 copies six dwords from [arg1+0x20] to ObjInfo, stores zero/0x3f800000 identity slots at +0x18..+0x48, reads field [arg1+0x68], computes 0x40000000 >> (cl & 0x1f) with sar, converts that signed int with fild m32 and stores the 32-bit result at ObjInfo+0x4c with fstp m32.",
+   "fixture_provenance": "Six cases seed distinct terrain dwords at +0x20 and lod words at +0x68 whose high bits are set; only the low five bits drive the x86 shift. The whole ObjInfo and terrain buffers are compared after the call.",
+   "observables": [
+    "ObjInfo 0x60 bytes and terrain bytes after the call versus retail",
+    "eax versus retail"
+   ],
+   "side_effects": "writes the 0x60-byte ObjInfo block",
+   "test_result": "6 dedicated cases passed against retail; golden vector recorded.",
+   "limitations": [
+    "The LOD index is sampled at shift counts 0, 1, 5, 15, 20 and 31; the identity stores are fixed constants."
+   ],
+   "notes": "x87 use is only fild m32/fstp m32 (signed int to single), so the standard C cast reproduces it after the bridge float-token rewrite.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane"
+  },
+  "DiscardTerrain_GetInfo": {
+   "reviewed_at": "2026-12-24",
+   "test_node": "tests/native/test_DiscardTerrain_GetInfo.py::test_DiscardTerrain_GetInfo",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x0052C510 copies six dwords from [arg1+0xf0] to ObjInfo, stores zero/0x3f800000 identity slots at +0x18..+0x48, reads field [arg1+0x150], computes 0x40000000 >> (cl & 0x1f) with sar, converts that signed int with fild m32 and stores the 32-bit result at ObjInfo+0x4c with fstp m32.",
+   "fixture_provenance": "Six cases seed distinct terrain dwords at +0xf0 and lod words at +0x150 whose high bits are set; only the low five bits drive the x86 shift. The whole ObjInfo and terrain buffers are compared after the call.",
+   "observables": [
+    "ObjInfo 0x60 bytes and terrain bytes after the call versus retail",
+    "eax versus retail"
+   ],
+   "side_effects": "writes the 0x60-byte ObjInfo block",
+   "test_result": "6 dedicated cases passed against retail; golden vector recorded.",
+   "limitations": [
+    "The LOD index is sampled at shift counts 0, 1, 5, 15, 20 and 31; the identity stores are fixed constants."
+   ],
+   "notes": "x87 use is only fild m32/fstp m32 (signed int to single), so the standard C cast reproduces it after the bridge float-token rewrite.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane"
+  },
   "BandFilter_DrawPrim": {
    "test_node": "tests/native/test_BandFilter_DrawPrim.py::test_BandFilter_DrawPrim_calls_handler_with_primitive",
    "source_inspected": true,

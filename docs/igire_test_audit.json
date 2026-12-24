@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "4dafa40b85a1cfa472e941cc170a27a1e2aa245c",
+  "head": "78f2cc7dd2cf5935a99d34d1548bce1dfa40b157",
   "branch": "swarm2700/indirect-call-batch5",
-  "describe": "4dafa40b8 Refresh status table and dispatch count after merging develop",
-  "base": "7e94f9d511cd17d24320264bf233878b8d29315c",
-  "develop": "1e9828b403001c47c8580ecfb9af3be98e5aed81"
+  "describe": "78f2cc7dd Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch5",
+  "base": "1e9828b403001c47c8580ecfb9af3be98e5aed81",
+  "develop": "955d96137fb99cff6b85a06a0ae35127fa4db8e8"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2220,
-  "manifest_entries": 221,
-  "manifest_unique_names": 221,
-  "manifest_unique_addresses": 221,
+  "active_natives": 2222,
+  "manifest_entries": 223,
+  "manifest_unique_names": 223,
+  "manifest_unique_addresses": 223,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2207,
+  "native_test_files": 2209,
   "module_test_files": 60,
   "runtime_test_files": 97,
-  "test_modules_total": 2364,
-  "test_modules_reaching_oracle": 2184
+  "test_modules_total": 2366,
+  "test_modules_reaching_oracle": 2186
  },
  "suite": null,
  "verified_manifest": {
@@ -2461,10 +2461,32 @@
     "retail_oracle_test": "tests/native/test_MipMapControl_Create.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
+   },
+   {
+    "name": "DiscardTerrainArea_GetInfo",
+    "addr": "0x0052BE70",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/discardterrainarea/DiscardTerrainArea_GetInfo.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_DiscardTerrainArea_GetInfo.py",
+    "retail_oracle_test": "tests/native/test_DiscardTerrainArea_GetInfo.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "DiscardTerrain_GetInfo",
+    "addr": "0x0052C510",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/discardterrain/DiscardTerrain_GetInfo.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_DiscardTerrain_GetInfo.py",
+    "retail_oracle_test": "tests/native/test_DiscardTerrain_GetInfo.py",
+    "ledger_status": null,
+    "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 221,
-  "with_dedicated_file": 217,
+  "with_retail_oracle_test": 223,
+  "with_dedicated_file": 219,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -2686,7 +2708,9 @@
    "Alias_Remove",
    "Vec3d_IsZero",
    "Vec3d_Equal",
-   "MipMapControl_Create"
+   "MipMapControl_Create",
+   "DiscardTerrainArea_GetInfo",
+   "DiscardTerrain_GetInfo"
   ]
  },
  "targets": {
@@ -12625,9 +12649,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2220,
+  "active_natives": 2222,
   "with_passing_retail_comparison": 9,
-  "without_passing_retail_comparison": 2211,
+  "without_passing_retail_comparison": 2213,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -13946,6 +13970,8 @@
    "ModelLod_LoadTexAnimState",
    "ModelLod_SaveTexAnimState",
    "ModelLod_SetTexAnimFrame",
+   "ModelViewBox_Activate",
+   "ModelViewBox_Deactivate",
    "ModelViewBox_GetParams",
    "ModelViewBox_Shutdown",
    "Model_GetDeinitMethod",
@@ -15949,16 +15975,238 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/native/test_ModelViewBox_Activate.py",
-   "kind": "per-function test",
+   "path": "tests/golden/camera/CameraControl_New.json",
+   "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "a9be9bcb2 Recover the guest stack frame in the ModelViewBox activate/deactivate handlers"
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
   },
   {
-   "path": "tests/native/test_ModelViewBox_Deactivate.py",
+   "path": "tests/golden/core/GameScreen_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/core/Level_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/cursor/Cursor_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/discardterrain/DiscardTerrain_GetInfo.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest"
+  },
+  {
+   "path": "tests/golden/discardterrainarea/DiscardTerrainArea_GetInfo.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest"
+  },
+  {
+   "path": "tests/golden/fx/BackgroundFX_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/inputport/InputPort_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/menu/ComputerObject_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/menu/MenuButton_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/menu/MenuItemTask_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/menu/MenuWindow_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/menu/StatusScreen_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/misc/LineFilter_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/object/MagicObjContainer_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/screen/Screen_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/script/ParamTable_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/sortrender/SortRender_NewList.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/sound/SoundSysMicrophone_New.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_BackgroundFX_New.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "a9be9bcb2 Recover the guest stack frame in the ModelViewBox activate/deactivate handlers"
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_CameraControl_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_ComputerObject_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_Cursor_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_DiscardTerrainArea_GetInfo.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest"
+  },
+  {
+   "path": "tests/native/test_DiscardTerrain_GetInfo.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest"
+  },
+  {
+   "path": "tests/native/test_GameScreen_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_HumanCamera_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_InputPort_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_Level_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_LineFilter_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_MagicObjContainer_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_MenuButton_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_MenuItemTask_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_MenuWindow_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_ParamTable_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_Screen_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_SortRender_NewList.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_SoundSysMicrophone_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_StatusScreen_New.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
   }
  ]
 }
