@@ -9298,6 +9298,48 @@
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - body-unsupported-token lane",
    "reviewed_at": "2026-12-24"
+  },
+  "TaskType_UpdateMasks": {
+   "test_node": "tests/native/test_TaskType_UpdateMasks.py::test_TaskType_UpdateMasks",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004014B0: 0x004014B0: push esi; push edi; xor edi,edi; mov esi,0x00AF5F08; loop: mov al,[esi-3]; test al,al; je skip; push edi; call 0x004014E0 (TaskType_GetMask); add esp,4; mov [esi],ax; skip: add esi,0x30; inc edi; cmp esi,0x00AFA708; jl loop; pop edi; pop esi; ret -- walks the 768 type entries in 0x30-byte steps and rewrites the handler mask of every used entry",
+   "fixture_provenance": "tests/native/test_TaskType_UpdateMasks.py seeds the walk region with used bytes at entries 0 and 1, a 16-slot handler table (two live slots), and the handler rows TaskType_GetMask reads; it compares the whole 0x4800-byte walk window and every other touched byte against US retail.",
+   "observables": [
+    "the 0x4800-byte walk window at 0x00AF5F08 byte for byte versus retail",
+    "the masks TaskType_GetMask produces, written through the entry pointer"
+   ],
+   "side_effects": "Rewrites the 16-bit handler mask at [0x00AF5F08 + entry*0x30] for every used type entry.",
+   "test_result": "dedicated case green against the retail oracle; mutation round reddened the case while the native stayed active",
+   "limitations": [
+    "The fixture seeds used entries at indices 0 and 1 in 0x30-byte steps; entries beyond that are unused in the sweep."
+   ],
+   "notes": "Callee-chain activation.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - callee-chain lane",
+   "reviewed_at": "2026-12-24"
+  },
+  "TaskType_New": {
+   "test_node": "tests/native/test_TaskType_New.py::test_TaskType_New",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00401900: 0x00401900: push ebp; xor ebp,ebp; mov eax,0xAF5F05; loop over the 0x30-byte type table for the first unused entry; fill size at 0xAF5EE4+entry, name at 0xAF5EE0+entry, parent word at 0xAF5EE8+entry, mask at 0xAF5F0C+entry (0x20000000 for the builtin parent 0x181, else copied from the parent row), optionally Pool_Init; for a non-builtin parent copy 0xFE handler rows at 0x600 bytes each; call TaskType_UpdateMasks (0x004014B0); 0x004019E5: mov ax,bp; pop ...; ret -- the return value is the 16-bit entry index in ax",
+   "fixture_provenance": "tests/native/test_TaskType_New.py seeds the type table at 0x00AF5EE0 with N used entries and calls TaskType_New(name, size, parent, pool_count) for a free first entry, a free second entry and an inherited parent; it compares eax and the whole 8-entry table window against US retail.",
+   "observables": [
+    "eax (the 16-bit entry index) versus retail",
+    "the type table window 0x00AF5EE0..+0x180 byte for byte versus retail",
+    "the handler rows copied for an inherited parent"
+   ],
+   "side_effects": "Fills the first free type entry, may Pool_Init its pool, copies handler rows for a non-builtin parent, rewrites masks through TaskType_UpdateMasks and returns the entry index.",
+   "test_result": "dedicated case green against the retail oracle; mutation round reddened the case while the native stayed active",
+   "limitations": [
+    "The pool_count path calls Pool_Init and HeapAlloc, which the oracle does not stub; it is not swept here.",
+    "The error path (table full) calls Error_Show and hangs in retail and is not seeded."
+   ],
+   "notes": "Callee-chain activation.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - callee-chain lane",
+   "reviewed_at": "2026-12-24"
   }
  }
 }

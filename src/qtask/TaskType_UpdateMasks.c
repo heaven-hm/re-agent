@@ -17,6 +17,7 @@
 
 void TaskType_UpdateMasks(void)
 {
+  rt_native_method_enter(0x004014B0u, "TaskType_UpdateMasks", 0u);
   uint16_t mask;
   uint16_t * uintPtr2;
   int32_t intValue3;
@@ -24,7 +25,7 @@ void TaskType_UpdateMasks(void)
   intValue3 = 0;
   uintPtr2 = &globalData_00af5f08;
   do {
-    if (*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + -3)) != '\0') {
+    if (*(((char *)igi_ptr((uintptr_t)(uintPtr2))) - 3) != '\0') {
       mask = TaskType_GetMask((uint16_t)(intValue3));
       *uintPtr2 = mask;
     }

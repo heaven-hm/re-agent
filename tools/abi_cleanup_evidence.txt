@@ -420,3 +420,5 @@ WeaponType_GetSizeEvent2	0x00413B30	cdecl	c3 at 0x00413B35 -- `ret` with no imme
 Weapon_GetFireEvent	0x00413B20	cdecl	c3 at 0x00413B25 -- `ret` with no immediate, cdecl; the body pops no argument
 Weapon_GetTypeEvent	0x00413B50	cdecl	c3 at 0x00413B55 -- `ret` with no immediate, cdecl; the body pops no argument
 Weapon_GetUnusedPointsEvent	0x00413B60	cdecl	c3 at 0x00413B65 -- `ret` with no immediate, cdecl; the body pops no argument
+TaskType_New	0x00401900	cdecl	c3 at 0x004019EA -- plain ret, no immediate: the caller pops the four argument dwords (uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t pool_count))
+TaskType_UpdateMasks	0x004014B0	cdecl	c3 at 0x004014DA -- plain ret, no immediate: the void body pops nothing (void TaskType_UpdateMasks(void))
