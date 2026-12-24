@@ -17,14 +17,16 @@
 
 void ExplodeObject_HitHandler(ExplodeObject * explodeObject, HitArg * hitArg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(explodeObject));
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(hitArg));
-  float floatValue1;
+  rt_native_method_enter(0x00481E60u, "ExplodeObject_HitHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(explodeObject)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(hitArg)));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((explodeObject)))));
+  int32_t arg = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((hitArg)))));
 
-  if ((*(char *)(object + 400) == '\0') &&
-     (floatValue1 = *(float *)(arg + 4) + *(float *)(uintptr_t)(int64_t)((object + 0x1e8)),
-     *(float *)(uintptr_t)(int64_t)((object + 0x1e8)) = floatValue1, *(float *)(object + 0x1ec) <= floatValue1)) {
-    *(uint32_t *)(object + 500) = 0;
+  if (*((char *)igi_ptr((uintptr_t)((object + 400)))) == '\0') {
+    uint32_t sum = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((arg + 4))))) + igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x1e8))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((object + 0x1e8)))) = sum;
+    if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x1ec))))) <= igi_bits_float(sum)) {
+      *((uint32_t *)igi_ptr((uintptr_t)((object + 500)))) = 0;
+    }
   }
   return;
 

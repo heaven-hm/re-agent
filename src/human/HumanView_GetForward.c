@@ -18,11 +18,12 @@
 
 void HumanView_GetForward(float * out, HumanView * view)
 {
-  float *forward = (float *)igi_ptr((uintptr_t)(out));
+  rt_native_method_enter(0x004658A0u, "HumanView_GetForward", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(out)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(view)));
+  uint32_t *forward = (uint32_t *)igi_ptr((uintptr_t)(out));
   GuestHumanView *self = (GuestHumanView *)igi_ptr((uintptr_t)(view));
-  forward[0] = self->cam.m[1];
-  forward[1] = self->cam.m[4];
-  forward[2] = self->cam.m[7];
+  forward[0] = igi_float_bits(self->cam.m[1]);
+  forward[1] = igi_float_bits(self->cam.m[4]);
+  forward[2] = igi_float_bits(self->cam.m[7]);
   return;
 
 }
