@@ -17,19 +17,19 @@ status: NOT ACHIEVED
 # would need a measured run that reaches the game loop with zero guest game-code execution;
 # nothing here may say ACHIEVED on the strength of a build succeeding.
 
-frontier_symbol: AppContext_SetCountry
-frontier_address: 0x0048F300
+frontier_symbol: AppMain_ParseCmdLineArgs
+frontier_address: 0x0048F360
 frontier_caller: FDFDFD00
-refusal_text: native mode: cannot execute AppContext_SetCountry @ 0048F300 (caller FDFDFD00): no registered native implementation
+refusal_text: native mode: cannot execute AppMain_ParseCmdLineArgs @ 0048F360 (caller FDFDFD00): no registered native implementation
 c11_calls_measured: 1
-active_functions_compiled: 1714
+active_functions_compiled: 1715
 
 blocking_stage: safety
-blocking_reason: gate-fail
-blocking_evidence: the bridge's safety stage refuses the body with evidence gate=FAIL -- the recovery-confidence gate, not a differential mismatch (its direct differential, tests/test_direct_diff_setcountry.py, passes). Frontier evidence: two identical headless native boots both print the refusal_text line at 0.021s and 0.064s and then "src C11 execution summary: 1 calls across 1714 active functions", so exactly one C11 body ran before the stop, and it is AppMain_WinMain
-cleared_when: AppContext_SetCountry passes the recovery-confidence gate so it appears in build/gen/src_dispatch.c; the boot must then advance past 0x0048F300 with c11_calls_measured greater than 1 and a frontier further into the entry chain
+blocking_reason: indirect-call
+blocking_evidence: the bridge's safety stage refuses the body with "call through function-pointer expression": the parser invokes a callback it was handed. Frontier evidence: two identical headless native boots print the refusal_text line and "src C11 execution summary: 1 calls across 1715 active functions", so the entry point ran and the stop is this dispatch
+cleared_when: the indirect call in AppMain_ParseCmdLineArgs is modelled through igi_call_guest (the guest-call adapter that reports NATIVE or GUEST and honours the callee's ret form) so the body passes the bridge and appears in build/gen/src_dispatch.c; the boot must then advance past 0x0048F360 with a frontier further into the entry chain
 
 measured_at: 2026-12-23
 measured_head: 94a70b848
-measured_binary_sha256: d9a236f256387fd4a48425ce2f708a347e591dfa85d2fd7ff74d749e7d8cfacf
+measured_binary_sha256: a45791062ae576cc996b3b035b0192b203a44b7f3ed1db356ecbb6fbe5ca1a9e
 measured_by: from-scratch build at 4fdbac1fc (rm -rf build build/gen, cmake -G Ninja -DCMAKE_BUILD_TYPE=Release), then two `IGI_EXEC_MODE=native IGI_HEADLESS=1 ./build/igi1` runs; re-confirmed after each develop merge -- f5ef967db (develop f6ee5d716) and a4983d0de (develop 3673aa409), 7f577cd72 (develop 2ff5598fc), c321626d0 (develop 10e1ba932, v0.2.0) -- and again after AppMain_WinMain's signature gained its fourth parameter and its __stdcall marker (ret 0x10), where two more runs print the same frontier and the rebuilt igi1 is 78836398...

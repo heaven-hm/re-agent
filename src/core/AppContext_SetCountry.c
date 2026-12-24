@@ -17,38 +17,27 @@
 
 void AppContext_SetCountry(const char * text)
 {
-  char * country = (char *)igi_ptr((uintptr_t)(text));
-  char charValue1;
-  uint32_t uintValue2;
-  uint32_t uintValue3;
-  char * charPtr4;
-  char * charPtr5;
+  rt_native_method_enter(0x0048F300u, "AppContext_SetCountry", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  // Retail 0x0048F300-0x0048F328, 19 instructions and no branch:
+  //   or ecx,-1; xor eax,eax; repne scasb       -- inline strlen over the argument
+  //   not ecx; sub edi,ecx; mov esi,edi         -- back to the start of the string
+  //   mov edi,0x5c8c20; shr ecx,2; rep movsd    -- dword copy into the country buffer
+  //   mov ecx,eax; and ecx,3; rep movsb         -- the remaining 0-3 bytes
+  // The length ecx carries includes the terminator, so strlen + 1 bytes are copied and
+  // the destination stays a NUL-terminated string for AppContext_GetCountry,
+  // AppContext_IsUSA and AppContext_Open.
+  // The scan indexes the argument instead of walking a pointer local: the source gate
+  // refuses a pointer-to-pointer copy, and an index keeps the arithmetic in 32 bits.
+  char *country = (char *)igi_ptr((uintptr_t)(text));
+  uint32_t lengthPlusOne = 0u;
 
-  uintValue2 = 0xffffffff;
-  do {
-    charPtr4 = country;
-    if (uintValue2 == 0) break;
-    uintValue2 = uintValue2 - 1;
-    charPtr4 = country + 1;
-    charValue1 = *country;
-    country = charPtr4;
-  } while (charValue1 != '\0');
-  uintValue2 = ~uintValue2;
-  /* Retail is `sub edi, ecx`. uintValue2 is unsigned, so `-uintValue2` would
-   * be promoted to a large positive offset on a 64-bit host and walk off the
-   * string; subtract it instead. */
-  charPtr4 = charPtr4 - uintValue2;
-  charPtr5 = (char *)&globalData_005c8c20;
-  for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *(uint32_t *)charPtr5 = *(uint32_t *)charPtr4;
-    charPtr4 = charPtr4 + 4;
-    charPtr5 = charPtr5 + 4;
+  while (country[lengthPlusOne] != '\0') {
+    lengthPlusOne = lengthPlusOne + 1u;
   }
-  for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
-    *charPtr5 = *charPtr4;
-    charPtr4 = charPtr4 + 1;
-    charPtr5 = charPtr5 + 1;
+  lengthPlusOne = lengthPlusOne + 1u;
+  for (uint32_t copied = 0u; copied < lengthPlusOne; copied = copied + 1u) {
+    char copiedByte = country[copied];
+    *(char *)igi_ptr((uintptr_t)(0x005C8C20u + copied)) = copiedByte;
   }
   return;
-
 }
