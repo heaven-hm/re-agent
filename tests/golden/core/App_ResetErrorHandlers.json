@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_App_ResetErrorHandlers_resets_then_sets_the_handlers-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12779520,
+      "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7ad1a5db25f3d7f2089cc1a512c33c06aa4d36e19df27066d0555066c053eb0c",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 12779520,
+      "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "App_ResetErrorHandlers:0",
+    "test_node": "tests/native/test_App_ResetErrorHandlers.py::test_App_ResetErrorHandlers_resets_then_sets_the_handlers"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7596ed22b83975f1d0a97e895e77f96e348daf3983de0158c34486023e735322",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T19:04:24Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "18b60d3602b09258108fb7e5d092d6bb2a8178badd9f23b97d19970f3648cb53",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@27416bf03"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4819280,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void App_ResetErrorHandlers(void)",
+  "source": "src/core/App_ResetErrorHandlers.c",
+  "symbol": "App_ResetErrorHandlers"
+ }
+}

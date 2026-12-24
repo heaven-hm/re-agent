@@ -1,0 +1,463 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SymbolTable_Find_first_node-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b00001000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b0000000000000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000000000000050b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0040b000000000000051b000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000000000000052b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "616c70686100"
+     },
+     {
+      "addr": 11555072,
+      "bytes": "6265746100"
+     },
+     {
+      "addr": 11555328,
+      "bytes": "67616d6d6100"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11563008,
+      "bytes": "616c70686100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ce8c775331a983fc8b3591ed880dabd94006dfa8007eb90aa62e14248b245dc1",
+   "inputs": {
+    "args": [
+     11534336,
+     11558912,
+     11563008
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b00001000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b0000000000000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000000000000050b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0040b000000000000051b000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000000000000052b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "616c70686100"
+     },
+     {
+      "addr": 11555072,
+      "bytes": "6265746100"
+     },
+     {
+      "addr": 11555328,
+      "bytes": "67616d6d6100"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 11563008,
+      "bytes": "616c70686100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Find:0",
+    "test_node": "tests/native/test_SymbolTable_Find.py::test_SymbolTable_Find_first_node"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Find_second_node-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b00001000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b0000000000000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000000000000050b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0040b000000000000051b000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000000000000052b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "616c70686100"
+     },
+     {
+      "addr": 11555072,
+      "bytes": "6265746100"
+     },
+     {
+      "addr": 11555328,
+      "bytes": "67616d6d6100"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11563008,
+      "bytes": "6265746100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "780f63934541abc07fb5550dffd04d52779e816f9083546b2e2d57d791475ed7",
+   "inputs": {
+    "args": [
+     11534336,
+     11558912,
+     11563008
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b00001000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b0000000000000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000000000000050b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0040b000000000000051b000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000000000000052b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "616c70686100"
+     },
+     {
+      "addr": 11555072,
+      "bytes": "6265746100"
+     },
+     {
+      "addr": 11555328,
+      "bytes": "67616d6d6100"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 11563008,
+      "bytes": "6265746100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Find:1",
+    "test_node": "tests/native/test_SymbolTable_Find.py::test_SymbolTable_Find_second_node"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Find_miss_and_short_chain-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b00001000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b0000000000000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000000000000050b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0040b000000000000051b000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000000000000052b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "616c70686100"
+     },
+     {
+      "addr": 11555072,
+      "bytes": "6265746100"
+     },
+     {
+      "addr": 11555328,
+      "bytes": "67616d6d6100"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11563008,
+      "bytes": "64656c746100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bb85318f3045f1d0dfea34a5292bff7ca1c7456a71a0676aa38fd8556d845005",
+   "inputs": {
+    "args": [
+     11534336,
+     11558912,
+     11563008
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b00001000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b0000000000000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000000000000050b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0040b000000000000051b000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000000000000052b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "616c70686100"
+     },
+     {
+      "addr": 11555072,
+      "bytes": "6265746100"
+     },
+     {
+      "addr": 11555328,
+      "bytes": "67616d6d6100"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 11563008,
+      "bytes": "64656c746100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Find:2",
+    "test_node": "tests/native/test_SymbolTable_Find.py::test_SymbolTable_Find_miss_and_short_chain"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Find_miss_and_short_chain-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b00001000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b0000000000000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "00000000000000000050b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "616c70686100"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11563008,
+      "bytes": "616c70686100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "35f35d9e0c84544ce4bd8930aa056687857f8e01b35e6fb36d63319106df8311",
+   "inputs": {
+    "args": [
+     11534336,
+     11558912,
+     11563008
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b00001000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b0000000000000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "00000000000000000050b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "616c70686100"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 11563008,
+      "bytes": "616c70686100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Find:3",
+    "test_node": "tests/native/test_SymbolTable_Find.py::test_SymbolTable_Find_miss_and_short_chain"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0a89b91f7d3543c8c246693e32393c73061b891841c6efd74c70647650bfea1d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T11:17:25Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "8738d56b577fb6418117bf0537d6f3a16a488cfa1246bea95d23111f2e521d5d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@7cd77462a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4981936,
+  "arg_is_ptr": [
+   0,
+   1,
+   2
+  ],
+  "module": "script",
+  "nargs": 3,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/script/SymbolTable_Find.c",
+  "symbol": "SymbolTable_Find"
+ }
+}

@@ -17,6 +17,7 @@
 
 void GlowTask_Draw(void)
 {
+  rt_native_method_enter(0x004E94D0u, "GlowTask_Draw", 0u);
   Glow_QueueAll();
   return;
 

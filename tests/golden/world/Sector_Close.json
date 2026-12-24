@@ -1,0 +1,221 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Sector_Close-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539476,
+      "bytes": "0200"
+     },
+     {
+      "addr": 5539478,
+      "bytes": "0100"
+     },
+     {
+      "addr": 5539480,
+      "bytes": "0300"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10871576,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10871608,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 11493172,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493173,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493220,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493221,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493268,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493269,
+      "bytes": "00"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000026000000040000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554568,
+      "bytes": "9c0000026000000040000000"
+     },
+     {
+      "addr": 33554584,
+      "bytes": "80000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "60aaeba3dd37069669257c6a7ec705a31fe5e880b71b33c395b555b0735964aa",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539476,
+      "bytes": "0200"
+     },
+     {
+      "addr": 5539478,
+      "bytes": "0100"
+     },
+     {
+      "addr": 5539480,
+      "bytes": "0300"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 10871576,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 10871608,
+      "bytes": "9c000002"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "100000020000000080000002"
+     },
+     {
+      "addr": 11493172,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493173,
+      "bytes": "01"
+     },
+     {
+      "addr": 11493220,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493221,
+      "bytes": "01"
+     },
+     {
+      "addr": 11493268,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493269,
+      "bytes": "01"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "80000002f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000026000000040000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "f460a90010000002"
+     },
+     {
+      "addr": 33554568,
+      "bytes": "9c0000026000000040000000"
+     },
+     {
+      "addr": 33554584,
+      "bytes": "80000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sector_Close:0",
+    "test_node": "tests/native/test_Sector_Close.py::test_Sector_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5086906c1cca9f88df1f79dff9e4666da2663b557d01c8dcd76271dedfb58821",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T18:29:39Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b77e0774e9b6dc1ff7cab173aed2574d29b03be55ce9a7d7cee40cb62b6bf29f",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@60c46a025"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5107264,
+  "arg_is_ptr": [],
+  "module": "world",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Sector_Close(void)",
+  "source": "src/world/Sector_Close.c",
+  "symbol": "Sector_Close"
+ }
+}
