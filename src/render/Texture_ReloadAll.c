@@ -17,12 +17,13 @@
 
 void Texture_ReloadAll(void)
 {
+  rt_native_method_enter(0x004B26C0u, "Texture_ReloadAll", 0u);
   int32_t reloadId;
 
   reloadId = Texture_GetReloadId();
-  if ((&globalData_00a94e84)[reloadId] != 0) {
+  if (igi_guest_code_pointer(0x00a94e84u + ((reloadId) * 4u)) != 0u) {
     reloadId = Texture_GetReloadId();
-    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[reloadId]))(0);
+    { GuestCodePointer handler = igi_guest_code_pointer(0x00a94e84u + ((reloadId) * 4u)); { uint32_t arguments[1] = { 0 }; (void)igi_call_guest(handler, 1u, arguments); } }
   }
   return;
 
