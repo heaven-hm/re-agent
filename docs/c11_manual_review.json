@@ -15958,6 +15958,54 @@
    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
    "reviewed_at": "2026-12-24"
   },
+  "ControlsMenu_Shutdown": {
+   "test_node": "tests/native/test_ControlsMenu_Shutdown.py::test_ControlsMenu_Shutdown",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00423F90. The decompiled argument carried the Ghidra extraOutVar pseudo local (the high half of the register the decompiler could not name) under an enclosing (uint16_t) cast; retail loads the word directly (mov cx, word ptr ...), so the cast discards the high half and the argument is the 16-bit task-type global.",
+   "fixture_provenance": "tests/native/test_ControlsMenu_Shutdown.py seeds a real symbol table (real Mem_Alloc nodes from tests.symbol_table_fixtures) holding ControlsMenu_ConvertFloatFromOffset and ControlsMenu_ConvertOffsetFromFloat, the task-type entry and its 16-bit id global, and sweeps boundary type ids.",
+   "observables": [
+    "the watched global windows, the task-type entry and the seeded symbol-table state byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "Script_UnregisterSymbol removes each named symbol from the seeded table and frees its node; TaskType_Free clears the entry; TaskEvent_Free clears the slot; the differential compares the result"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "While building this fixture the bucket sentinel link was found wrong: a removed node's prev link must name the slot that points at it, otherwise List_Remove leaves the bucket head on the freed node and the next lookup loops. Fixed in tests/symbol_table_fixtures.py.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+   "reviewed_at": "2026-12-24"
+  },
+  "MenuWindow_Shutdown": {
+   "test_node": "tests/native/test_MenuWindow_Shutdown.py::test_MenuWindow_Shutdown",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00424790. The decompiled argument carried the Ghidra extraOutVar pseudo local (the high half of the register the decompiler could not name) under an enclosing (uint16_t) cast; retail loads the word directly (mov cx, word ptr ...), so the cast discards the high half and the argument is the 16-bit task-type global.",
+   "fixture_provenance": "tests/native/test_MenuWindow_Shutdown.py seeds a real symbol table holding the nine LINEUPMODE_* names, the task-type entry and the six task-event slots, and sweeps boundary type ids.",
+   "observables": [
+    "the watched global windows, the task-type entry and the seeded symbol-table state byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "Script_UnregisterSymbol removes each named symbol from the seeded table and frees its node; TaskType_Free clears the entry; TaskEvent_Free clears the slot; the differential compares the result"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "While building this fixture the bucket sentinel link was found wrong: a removed node's prev link must name the slot that points at it, otherwise List_Remove leaves the bucket head on the freed node and the next lookup loops. Fixed in tests/symbol_table_fixtures.py.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+   "reviewed_at": "2026-12-24"
+  },
   "Anim_GetPosKeyCount": {
    "test_node": "tests/native/test_Anim_GetPosKeyCount.py::test_Anim_GetPosKeyCount_non_zero_indices",
    "source_inspected": true,
