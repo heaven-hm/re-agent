@@ -668,6 +668,8 @@ SymbolTable_Find	0x004C04B0	cdecl	c3 at 0x004C0522 -- bare `ret`, the three argu
 TagItem_Find	0x004FE730	cdecl	c3 at 0x004FE7B2 -- bare `ret`, the two arguments are popped by the caller (TagItem * TagItem_Find(Task * task, const char * text))
 TaskNote_Find	0x004F11A0	cdecl	c3 at 0x004F11E3 -- bare `ret`, the task argument is popped by the caller (TaskNote * TaskNote_Find(Task * task2))
 ModelLod_Find	0x004CEE30	cdecl	c3 at 0x004CEE93 -- bare `ret`, the text argument is popped by the caller (ModelLod * ModelLod_Find(const char * text))
+ControlsMenu_Shutdown	0x00423F90	cdecl	c3 at 0x00423FBC -- bare `ret`, the void(void) body pops nothing; ControlsMenu_Shutdown
+MenuWindow_Shutdown	0x00424790	cdecl	c3 at 0x00424848 -- bare `ret`, the void(void) body pops nothing; MenuWindow_Shutdown
 Vec2_Normalize	0x004B2900	cdecl	c3 at 0x004B2925 -- `ret` with no immediate, cdecl
 Vec2d_Normalize	0x004B29A0	cdecl	c3 at 0x004B29C1 -- `ret` with no immediate, cdecl
 Vec3d_Normalize	0x004B3100	cdecl	c3 at 0x004B3129 -- `ret` with no immediate, cdecl
