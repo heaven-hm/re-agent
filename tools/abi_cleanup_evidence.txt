@@ -357,3 +357,5 @@ HumanAI_GetEvent3Slot	0x00450CC0	cdecl	c3 at 0x00450CD8 -- `ret` with no immedia
 HumanAI_GetEventSlot	0x00450C80	cdecl	c3 at 0x00450C98 -- `ret` with no immediate, caller pops the arguments
 Human_GetEvent0	0x00460BF0	cdecl	c3 at 0x00460C08 -- `ret` with no immediate, caller pops the arguments
 Human_GetEvent1	0x00460C10	cdecl	c3 at 0x00460C28 -- `ret` with no immediate, caller pops the arguments
+DiscardTerrainArea_GetInfo	0x0052BE70	cdecl	c3 at 0x0052BED0 -- `ret` with no immediate, cdecl
+DiscardTerrain_GetInfo	0x0052C510	cdecl	c3 at 0x0052C576 -- `ret` with no immediate, cdecl
