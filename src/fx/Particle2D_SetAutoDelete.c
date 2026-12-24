@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_SetAutoDelete
  * Module    : fx
- * Signature : uint32_t Particle2D_SetAutoDelete(int32_t particleSystem, uint32_t enabled)
+ * Signature : void Particle2D_SetAutoDelete(int32_t particleSystem, uint8_t enabled)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_SetAutoDelete(int32_t particleSystem, uint32_t enabled)
+void Particle2D_SetAutoDelete(int32_t particleSystem, uint8_t enabled)
 {
+  rt_native_method_enter(0x004FE5D0u, "Particle2D_SetAutoDelete", 2u, (uint64_t)(uint32_t)(particleSystem), (uint64_t)(uint32_t)(enabled));
   *((uint8_t *)igi_ptr((uintptr_t)((particleSystem + 0xfd)))) = enabled;
-  return 0;
+  return;
 }

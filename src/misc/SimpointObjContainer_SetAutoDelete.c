@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjContainer_SetAutoDelete
  * Module    : misc
- * Signature : uint32_t SimpointObjContainer_SetAutoDelete(int32_t count, uint32_t enabled)
+ * Signature : void SimpointObjContainer_SetAutoDelete(int32_t container, uint8_t enabled)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t SimpointObjContainer_SetAutoDelete(int32_t count, uint32_t enabled)
+void SimpointObjContainer_SetAutoDelete(int32_t container, uint8_t enabled)
 {
-  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x60)))) = enabled;
-  return 0;
+  rt_native_method_enter(0x00503D50u, "SimpointObjContainer_SetAutoDelete", 2u, (uint64_t)(uint32_t)(container), (uint64_t)(uint32_t)(enabled));
+  *((uint8_t *)igi_ptr((uintptr_t)((container + 0x60)))) = enabled;
+  return;
 }

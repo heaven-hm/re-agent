@@ -3,7 +3,7 @@
  *
  * Name      : TaskEvent_Alloc2
  * Module    : qtask
- * Signature : int TaskEvent_Alloc2(uint16_t uint16Value)
+ * Signature : int TaskEvent_Alloc2(uint16_t event_type)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,10 @@
  */
 #include "qtask.h"
 
-int TaskEvent_Alloc2(uint16_t uint16Value)
+int TaskEvent_Alloc2(uint16_t event_type)
 {
-  uint32_t type = (uint32_t)(uint16Value);
+  rt_native_method_enter(0x00401810u, "TaskEvent_Alloc2", 1u, (uint64_t)(uint32_t)(event_type));
+  uint32_t type = (uint32_t)(event_type);
   int32_t intValue1;
   int32_t slot;
   char * charPtr2;
@@ -36,7 +37,7 @@ int TaskEvent_Alloc2(uint16_t uint16Value)
     charPtr2 = charPtr2 + 6;
     intValue1 = intValue1 + 1;
   } while ((int32_t)charPtr2 < 0x54ff26);
-  Error_Show((const char *)(uintptr_t)(string_Unable_to_allocate_event_005361a8));
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Unable_to_allocate_event_005361a8)))));
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

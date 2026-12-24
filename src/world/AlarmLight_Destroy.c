@@ -17,7 +17,7 @@
 
 void AlarmLight_Destroy(AlarmLight * alarmLight)
 {
-  rt_native_method_enter(0x0043A5F0u, "AlarmLight_Destroy", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((alarmLight))))));
+  rt_native_method_enter(0x0043A5F0u, "AlarmLight_Destroy", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(alarmLight)));
   int32_t alphaAngle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((alarmLight)))));
   uint32_t find;
 
